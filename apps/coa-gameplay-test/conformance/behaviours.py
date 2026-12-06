@@ -21,7 +21,7 @@ from metric_delta_options.use_time_contrast import class_model as use_time_class
 from metric_delta_options import (checked_options, forbids_expected, option_after_trigger_steps,
                                   option_attack_phase_steps, option_class_file, option_fixtures, option_model,
                                   option_phase_steps, option_setup_cast_steps, option_setup_cast_target,
-                                  parsed_options)
+                                  option_trigger_cast, parsed_options)
 from procs import cast_interval, swing_interval
 from profile import (CASTER, DBC_DIR, DISPEL_TYPE_NAMES, base_steps, measurement, off_hand_steps, off_hand_weapon,
                      USES_RANGED_SLOT_ATTRIBUTE, one_hand_main, player_fixture)
@@ -1724,6 +1724,7 @@ class MetricDeltaStrike:
     striker_entry: int | None = None
     attack_after: bool = False
     melee_hit_bonus: bool = False
+    triggered: bool = True
 
 
 def strike_cast_steps(strike: 'MetricDeltaStrike') -> list[dict]:
@@ -1732,7 +1733,8 @@ def strike_cast_steps(strike: 'MetricDeltaStrike') -> list[dict]:
     target = ({'target': CASTER} if strike.owned_entry is None
               else {'target_owner': CASTER, 'target_owned_entry': strike.owned_entry})
     for _ in range(strike.count):
-        steps += [{'action': 'cast', 'actor': STRIKER, 'spell': strike.spell, **target},
+        steps += [{'action': 'cast', 'actor': STRIKER, 'spell': strike.spell, **target,
+                   **({} if strike.triggered else {'triggered': False})},
                   {'action': 'wait', 'label': 'strike', 'ms': strike.wait_ms}]
     if strike.attack_after:
         steps.append({'action': 'creature_attack', 'label': 'the striker melees the caster', 'actor': STRIKER,
@@ -1806,7 +1808,8 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
     if raw is None:
         return None
     unknown = set(raw) - {'spell', 'health', 'max_health', 'count', 'wait_ms', 'dx', 'after_trigger_ms', 'in_before',
-                          'owned_entry', 'reaction', 'striker_entry', 'attack_after', 'melee_hit_bonus'}
+                          'owned_entry', 'reaction', 'striker_entry', 'attack_after', 'melee_hit_bonus',
+                          'triggered'}
     if unknown:
         raise ValueError(f'metric_delta strike fields {sorted(unknown)} are unknown')
     strike = MetricDeltaStrike(int(raw['spell']), int(raw['health']), int(raw['max_health']),
@@ -1815,9 +1818,11 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
                                raw.get('in_before', False),
                                None if raw.get('owned_entry') is None else int(raw['owned_entry']),
                                raw.get('reaction'), raw.get('striker_entry'), raw.get('attack_after', False),
-                               raw.get('melee_hit_bonus', False))
+                               raw.get('melee_hit_bonus', False), raw.get('triggered', True))
     if type(strike.melee_hit_bonus) is not bool:
         raise ValueError('metric_delta strike melee_hit_bonus is a boolean')
+    if type(strike.triggered) is not bool:
+        raise ValueError('metric_delta strike triggered is a boolean')
     if strike.striker_entry is not None and (type(strike.striker_entry) is not int or strike.striker_entry < 1):
         raise ValueError('metric_delta strike striker_entry names a positive creature entry')
     if strike.reaction is not None and (type(strike.reaction) is not int or strike.reaction not in (0, 1, 2)):
@@ -2107,7 +2112,8 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
             steps.append({'action': 'use_item', 'actor': CASTER, 'item': spec.trigger_item,
                           'spell': spec.trigger_spell})
         else:
-            steps.append({'action': 'cast', 'actor': CASTER, 'spell': spec.trigger_spell, 'target': spec.target})
+            steps.append(option_trigger_cast(spec, {'action': 'cast', 'actor': CASTER, 'spell': spec.trigger_spell,
+                                                    'target': spec.target}))
         if after_trigger:
             steps += [{'action': 'wait', 'label': 'before the strike', 'ms': spec.strike.after_trigger_ms}]
             steps += strike_steps(after)
@@ -2378,6 +2384,9 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         if spec.strike.melee_hit_bonus:
             scenario['contract'] += (' The striker\'s melee_hit_bonus is 100, so its melee strikes cannot miss the '
                                      'caster.')
+        if not spec.strike.triggered:
+            scenario['contract'] += (' The striker casts its strikes untriggered, so a taken-damage proc without '
+                                     'PROC_ATTR_TRIGGERED_CAN_PROC still reaches its check.')
         if spec.strike.reaction is not None:
             scenario['contract'] += (f' The striker\'s react state is {reaction}, so it fights only through its '
                                      f'scripted casts.' if reaction == 0 else
@@ -4829,10 +4838,13 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                          {'action': 'wait', 'ms': SINGLE_TARGET_GCD_WAIT_MS}])
         return steps
 
-    if spec.charges is not None and (spec.charges < 1 or spec.resource != 'cooldown' or not spec.talent_aura
+    if spec.charges is not None and (spec.charges < 1 or not spec.talent_aura
                                      or spec.resets or lengthens(spec) or spec.setup_casts or spec.after_casts):
-        raise ValueError(f'{spec.spell} cost_gate charges chain a cooldown gate of a talent aura with no setup or '
-                         f'after casts')
+        raise ValueError(f'{spec.spell} cost_gate charges chain a gate of a talent aura with no setup or after casts')
+    if spec.charges is not None and spec.resource == 'power' and (
+            not spec.talent_aura_each_arm or spec.next_arm or spec.unset_arm or spec.aura_duration_ms is not None):
+        raise ValueError(f'{spec.spell} cost_gate power charges need talent_aura_each_arm and no next, unset or '
+                         f'duration arm, so the chain alone spends the aura')
     if spec.target_health_pct is not None and (spec.target != TARGET or not 0 < spec.target_health_pct < 100):
         raise ValueError(f'{spec.spell} cost_gate holds a target health of {spec.target_health_pct}, which needs the '
                          f'dummy as its target and a percent between 0 and 100')
@@ -4979,7 +4991,27 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
         expectations.append(Expectation(label, BEHAVIOUR_CAST_CONDITION, spec.spell, spec.gated_spell, None,
                                         str(arm.result), rule,
                                         {**model, 'arm': arm.name, 'level': arm.level, 'held_ms': arm.held_ms}))
-        if spec.charges and arm.name == 'with':
+        if spec.charges and arm.name == 'with' and spec.resource == 'power':
+            power_level = [{'action': 'set_power', 'actor': CASTER, 'power': facts.power_type,
+                            'value': int(arm.level)}]
+            for cast in range(2, spec.charges + 2):
+                chained = cost_gate_label(spec, f'cast_{cast}')
+                if cast == spec.charges + 1:
+                    spent = cost_gate_label(spec, f'cast_{spec.charges} aura')
+                    steps.append(measurement(spent, CASTER, 'aura', spell=spec.talent_aura))
+                    expectations.append(Expectation(spent, BEHAVIOUR_CAST_CONDITION, spec.spell, spec.talent_aura,
+                                                    None, str(STATE_ABSENT), rule,
+                                                    {**model, 'arm': f'cast_{spec.charges}', 'reading': 'aura'}))
+                steps += ([{'action': 'wait', 'label': f'{chained} global cooldown',
+                            'ms': SINGLE_TARGET_GCD_WAIT_MS + spec.arm_wait_ms}]
+                          + ([{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.gated_spell}]
+                             if facts.recast_ms > 0 else [])
+                          + attempt(chained, power_level))
+                result = NO_CAST_FAILURE if cast <= spec.charges else COST_GATE_RESOURCES[spec.resource]
+                expectations.append(Expectation(chained, BEHAVIOUR_CAST_CONDITION, spec.spell, spec.gated_spell,
+                                                None, str(result), rule,
+                                                {**model, 'arm': f'cast_{cast}', 'level': arm.level, 'held_ms': 0}))
+        elif spec.charges and arm.name == 'with':
             for cast in range(3, spec.charges + 3):
                 chained = cost_gate_label(spec, f'cast_{cast}')
                 steps += ([{'action': 'wait', 'label': f'{chained} cooldown wait', 'ms': cooldown_wait(arm)}]
@@ -5030,7 +5062,13 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                     + (f' After the with arm, {spec.gated_spell} is attempted again at the same wait after each cast, '
                        f'without a fresh {spec.talent_aura}: casts 3 to {spec.charges + 1} go through and cast '
                        f'{spec.charges + 2} is refused, since only the first {spec.charges} casts are reduced.'
-                       if spec.charges else '')
+                       if spec.charges and spec.resource != 'power' else '')
+                    + (f' After the with arm, whose attempt is cast 1, {spec.gated_spell} is attempted again at the '
+                       f'same {spec.reduction:g}-less power after each global cooldown, without a fresh '
+                       f'{spec.talent_aura}: casts up to {spec.charges} go through, {spec.talent_aura} is read absent '
+                       f'after cast {spec.charges} and cast {spec.charges + 1} is refused, since only '
+                       f'{spec.charges} casts are reduced.'
+                       if spec.charges and spec.resource == 'power' else '')
                     + (f' The reduction is negative, a longer cooldown: without {spec.spell} the cast goes through '
                        f'{spec.margin_ms} ms after the base cooldown, with it it is refused there, goes through '
                        f'{spec.margin_ms} ms after the lengthened cooldown and is refused {spec.margin_ms} ms before '
@@ -5052,8 +5090,8 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                        f'priming cast, in every arm except {spec.spell} itself, which only the arms with it cast and '
                        f'learn.' if spec.after_casts else '')
                     + (f' The caster holds {FORCED_CRIT_RATING} {FORCE_CRIT_RATINGS[spec.force_crit]} in every arm, '
-                       f'so every after cast strikes critically (a forced-crit fixture).'
-                       if spec.force_crit is not None else '')
+                       f'so every {"setup" if spec.resource == "power" else "after"} cast strikes critically (a '
+                       f'forced-crit fixture).' if spec.force_crit is not None else '')
                     + (f' This scenario runs the {spec.only_arm} arm alone, so no other arm leaves an aura or a cooldown '
                        f'behind.' if spec.only_arm else '')
                     + (f' Before the priming cast of {spec.gated_spell}, the auras {[aura for aura, _ in spec.priming_reads]} '
@@ -5148,10 +5186,13 @@ def cost_gate_force_crit(entry: dict) -> str | None:
     raw = entry.get('force_crit')
     if raw is None:
         return None
-    if raw not in FORCE_CRIT_RATINGS or entry.get('resource') != 'cooldown' or not entry.get('after_casts') \
-            or entry.get('resets'):
+    cooldown_gate = entry.get('resource') == 'cooldown' and entry.get('after_casts') and not entry.get('resets')
+    power_gate = (entry.get('resource') == 'power' and entry.get('setup_casts') and not entry.get('after_casts')
+                  and not entry.get('next_arm') and not entry.get('unset_arm') and entry.get('charges') is None)
+    if raw not in FORCE_CRIT_RATINGS or not (cooldown_gate or power_gate):
         raise ValueError(f'{entry["spell"]} cost_gate force_crit is one of {sorted(FORCE_CRIT_RATINGS)} on a cooldown '
-                         f'gate cut by after_casts, with no reset, not {raw!r}')
+                         f'gate cut by after_casts, with no reset, or on a power gate opened by setup_casts, with no '
+                         f'after_casts, next, unset or charge arms, not {raw!r}')
     return raw
 
 
@@ -7637,10 +7678,11 @@ class HitArm:
     casts_wait_ms: int = 0
     auras_after_required: tuple[tuple[int, int], ...] = ()
     caster_health_pct: int | None = None
+    cast_power: int | None = None
 
 
 HIT_ARM_FIELDS = frozenset({'auras', 'casts', 'learn', 'target_health_pct', 'aura_amounts', 'target_aura_amounts',
-                            'casts_wait_ms', 'auras_after_required', 'caster_health_pct'})
+                            'casts_wait_ms', 'auras_after_required', 'caster_health_pct', 'cast_power'})
 HIT_ARM_ENTRY_HEALTH_KEYS = ('caster_health', 'caster_health_pct')
 HIT_ARM_MAX_CASTS_WAIT_MS = 30000
 
@@ -7737,6 +7779,7 @@ class HitRatioSpec:
     read_target: str | None = None
     stat_slope: dict | None = None
     restore_charges: bool = False
+    relocate_before_cast: float | None = None
     stated_additive: bool = False
 
 
@@ -7774,6 +7817,7 @@ WEAPON_FORCE_CRIT = 'weapon'
 HIT_RATIO_FORCE_CRIT_FIELDS = {**{name: (field,) for name, field in FORCE_CRIT_RATINGS.items()},
                                WEAPON_FORCE_CRIT: (FORCE_CRIT_RATINGS['melee'], FORCE_CRIT_RATINGS['ranged'])}
 LANDED_COUNT_METRIC = 'spell_go_count'
+SPELL_EFFECT_CHARGE = 96
 
 
 def hit_ratio_fixture(raw: dict) -> tuple[tuple[str, int], ...]:
@@ -7805,15 +7849,18 @@ def hit_arm(raw: dict) -> HitArm:
                          f'auras')
     casts, routes = hit_arm_casts(list(raw.get('casts', ())))
     lead = raw.get('casts_wait_ms', 0)
-    if type(lead) is not int or not 0 <= lead <= HIT_ARM_MAX_CASTS_WAIT_MS or (lead and not casts):
+    if type(lead) is not int or not 0 <= lead <= HIT_ARM_MAX_CASTS_WAIT_MS:
         raise ValueError(f'hit_ratio arm casts_wait_ms {lead!r} is a whole number of 0 to '
-                         f'{HIT_ARM_MAX_CASTS_WAIT_MS} ms after the casts of its arm')
+                         f'{HIT_ARM_MAX_CASTS_WAIT_MS} ms after the auras and casts of its arm')
     after = tuple((int(spell), int(stacks)) for spell, stacks in raw.get('auras_after_required', ()))
     if any(spell < 1 or stacks < 0 for spell, stacks in after) or len({spell for spell, _ in after}) != len(after):
         raise ValueError(f'hit_ratio arm auras_after_required {list(after)} are [spell, stacks] of distinct spells')
+    power = raw.get('cast_power')
+    if power is not None and (type(power) is not int or power < 0):
+        raise ValueError(f'hit_ratio arm cast_power {power!r} is a whole power of at least 0')
     return HitArm(auras, casts, tuple(int(spell) for spell in raw.get('learn', ())),
                   None if health is None else int(health), amounts, target_amounts, routes, lead, after,
-                  caster_health)
+                  caster_health, power)
 
 
 def checked_arm_leads(records: Records, spec: HitRatioSpec, observed: tuple[int, ...], swinging: bool) -> None:
@@ -7835,8 +7882,9 @@ def arm_lead_contract(records: Records, spec: HitRatioSpec, observed: tuple[int,
     for name in HIT_RATIO_ARMS:
         arm = getattr(spec, name)
         if arm.casts_wait_ms:
-            parts.append(f'the {name} arm waits {arm.casts_wait_ms} ms after its casts {list(arm.casts)} before the '
-                         f'observed cast of every trial')
+            after = f'its casts {list(arm.casts)}' if arm.casts else 'its auras'
+            parts.append(f'the {name} arm waits {arm.casts_wait_ms} ms after {after} before the observed cast of '
+                         f'every trial')
         if arm.auras_after_required:
             gated = [spell for spell in dict.fromkeys((*arm.casts, *observed))
                      if facts_of(records, spell).caster_aura_spell]
@@ -7895,6 +7943,10 @@ def hit_ratio_cast(records: Records, spell: int, actor: str = CASTER, target: st
     steps.append({'action': 'cast', 'actor': actor, 'spell': spell, 'target': target})
     steps.append({'action': 'wait', 'ms': max(GCD_WAIT_MS, facts.cast_time_ms + GCD_WAIT_MS)})
     return steps
+
+
+def arm_cast_power(spec: HitRatioSpec, arm: HitArm) -> int | None:
+    return spec.cast_power if arm.cast_power is None else arm.cast_power
 
 
 def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> list[dict]:
@@ -8009,10 +8061,13 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
                     metric, read_fields = hit_ratio_stat_slope.read_step(
                         spec.stat_slope, read, spec.observe_spell, spec.target,
                         int(records.field('Spell', spec.observe_spell, 'DmgClass')))
-                    steps.append(measurement(hit_ratio_stat_slope.label(versus_prefix, name, read, trial), CASTER,
+                    steps.append(measurement(hit_ratio_stat_slope.label(versus_prefix, name, read, trial),
+                                             hit_ratio_stat_slope.read_actor(read, CASTER, spec.target),
                                              metric, **read_fields))
+            if spec.relocate_before_cast is not None:
+                steps.append({'action': 'relocate', 'actor': CASTER, 'dx': spec.relocate_before_cast})
             steps += healed + hit_ratio_cast(records, spec.cast_spell or spec.observe_spell, spec.caster, spec.target,
-                                             spec.cast_power, after_required=arm, preceding=steps,
+                                             arm_cast_power(spec, arm), after_required=arm, preceding=steps,
                                              restore_charges=spec.restore_charges)
             if spec.cast_wait_ms:
                 steps.append({'action': 'wait', 'label': f'{name} trial {trial} hits', 'ms': spec.cast_wait_ms})
@@ -8022,7 +8077,7 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
             if spec.second_hit_expected is not None:
                 second_marks = hit_ratio_second_reads(spec, name)
                 steps += healed + hit_ratio_cast(records, spec.observe_spell, spec.caster, spec.target,
-                                                 spec.cast_power, after_required=arm,
+                                                 arm_cast_power(spec, arm), after_required=arm,
                                                  restore_charges=spec.restore_charges)
                 if spec.cast_wait_ms:
                     steps.append({'action': 'wait', 'label': f'{name} trial {trial} second hits',
@@ -8089,6 +8144,10 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
     if spec.restore_charges and (spec.swing_hand is not None or spec.caster != CASTER):
         raise ValueError(f'{spec.spell} hit_ratio restore_charges restores the player\'s charges of its trial cast, '
                          f'with no swings')
+    if spec.relocate_before_cast is not None and (spec.swing_hand is not None or spec.caster != CASTER
+                                                  or spec.target != TARGET or spec.second_hit_expected is not None):
+        raise ValueError(f'{spec.spell} hit_ratio relocate_before_cast moves the player before each observed cast at '
+                         f'the dummy, with no swings and no second cast')
     if (spec.expected_token or spec.scale_auras) and spec.swing_hand is None:
         raise ValueError(f'{spec.spell} hit_ratio judges a flat expected_token on swings only')
     if spec.scale_auras and not spec.expected_token:
@@ -8107,9 +8166,16 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
             'mean_ratio': spec.mean_ratio is not None, 'second_hit_expected': spec.second_hit_expected is not None,
             'control_residual': spec.control_residual is not None, 'band_points': spec.band_points is not None,
             'caster': spec.caster != CASTER})
+        slope_records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
         hit_ratio_stat_slope.check_damage_class(spec.spell, spec.stat_slope, spec.observe_spell,
-                                                int(Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
-                                                    .field('Spell', spec.observe_spell, 'DmgClass')))
+                                                int(slope_records.field('Spell', spec.observe_spell, 'DmgClass')))
+        hit_ratio_stat_slope.check_armor(spec.spell, spec.stat_slope, spec.observe_spell,
+                                         int(slope_records.field('Spell', spec.observe_spell, 'SchoolMask')))
+        if hit_ratio_stat_slope.spell_path(spec.stat_slope):
+            effect = spec.stat_slope[hit_ratio_stat_slope.DONE_EFFECT]
+            hit_ratio_stat_slope.check_done_effect(
+                spec.spell, spec.stat_slope, spec.observe_spell,
+                int(slope_records.field('Spell', spec.observe_spell, f'Effect[{effect}]')))
     if spec.mean_ratio is not None and (spec.swing_hand is not None or spec.rate or spec.versus is not None
                                         or spec.expected_token or spec.stated is not None):
         raise ValueError(f'{spec.spell} hit_ratio {hit_ratio_mean_ratio.NAME} compares plain per-hit means: no swings, '
@@ -8192,6 +8258,12 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         raise ValueError(f'{spec.spell} hit_ratio arm casts target {unrouted}, not a unit of its scenario '
                          f'{sorted(routed_units)}')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
+    if spec.relocate_before_cast is not None:
+        cast_spell = spec.cast_spell or spec.observe_spell
+        if not any(records.field('Spell', cast_spell, f'Effect[{effect}]') == SPELL_EFFECT_CHARGE
+                   for effect in range(3)):
+            raise ValueError(f'{spec.spell} hit_ratio relocate_before_cast requires SPELL_EFFECT_CHARGE on '
+                             f'{cast_spell} to return the caster to the dummy')
     entry = behaviour_entry(records, spec.spell, spec.name, 'hit_ratio', spec.quote, spec.expected)
     checked_arm_leads(records, spec, () if swinging else (spec.cast_spell or spec.observe_spell,), swinging)
     if spec.off_hand_item is not None:
@@ -8274,6 +8346,9 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
     if distance != DUMMY_DISTANCE:
         scenario['contract'] += f'; the dummy stands {distance:g} yd from the caster'
     scenario['contract'] += hit_arm_route_contract(spec)
+    if spec.control.cast_power is not None:
+        scenario['contract'] += (f'; the caster\'s power is set to {spec.control.cast_power} / '
+                                 f'{spec.treatment.cast_power} before every control / treatment observed cast')
     if spec.control.caster_health_pct is not None:
         scenario['contract'] += (f'; the caster is set to {spec.control.caster_health_pct}% / '
                                  f'{spec.treatment.caster_health_pct}% of a {FIXTURE_MAX_HEALTH} health maximum at '
@@ -8282,6 +8357,11 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         scenario['contract'] += arm_lead_contract(records, spec, (spec.cast_spell or spec.observe_spell,))
     if spec.restore_charges:
         scenario['contract'] += restore_charges_contract(spec.cast_spell or spec.observe_spell)
+    if spec.relocate_before_cast is not None:
+        scenario['contract'] += (f'; right before every observed cast of {spec.cast_spell or spec.observe_spell} the '
+                                 f'caster is moved {spec.relocate_before_cast:g} yd along x from where it stands, '
+                                 f'facing unchanged (the dummy stands on +x), so a charge among the earlier casts does '
+                                 f'not leave the caster too close for the next one')
     if spec.expected_token:
         delta = hit_ratio_level_value(records, class_file, spec)
         scenario['contract'] += (f'; the treatment arm\'s non-critical, non-glancing swings must exceed the control '
@@ -8311,7 +8391,8 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         observed_class = int(records.field('Spell', spec.observe_spell, 'DmgClass'))
         model[hit_ratio_stat_slope.NAME] = hit_ratio_stat_slope.model(spec.stat_slope,
                                                                       hit_ratio_label(spec.spell, spec.label_suffix),
-                                                                      spec.trials, observed_class)
+                                                                      spec.trials, observed_class,
+                                                                      int(class_file['level']))
         scenario['contract'] += hit_ratio_stat_slope.contract(spec.stat_slope, CASTER, observed_class)
     if spec.avoided_grant is not None:
         model[hit_ratio_avoided.NAME] = hit_ratio_avoided.model(spec.avoided_grant,
@@ -8482,6 +8563,11 @@ def hit_ratio_spec(entry: dict) -> HitRatioSpec:
     if phase_health and any('caster_health_pct' in entry.get(name, {}) for name in HIT_RATIO_ARMS):
         raise ValueError(f'{entry["spell"]} hit_ratio arm caster_health_pct cannot share its entry with the phase '
                          f'key {phase_health[0]}')
+    arm_power = [name for name in HIT_RATIO_ARMS if 'cast_power' in entry.get(name, {})]
+    if arm_power and (len(arm_power) != len(HIT_RATIO_ARMS) or 'cast_power' in entry
+                      or entry.get('swing_hand') is not None):
+        raise ValueError(f'{entry["spell"]} hit_ratio arm cast_power is set in both arms, without the entry '
+                         f'cast_power, for an observed cast')
     return HitRatioSpec(entry['spell'], entry['name'], entry['quote'], entry['expected'], observe,
                         hit_arm(entry.get('control', {})), hit_arm(entry.get('treatment', {})),
                         tuple(entry.get('learn', ())), entry.get('trials', HIT_RATIO_TRIALS), entry.get('critical'),
@@ -8512,7 +8598,19 @@ def hit_ratio_spec(entry: dict) -> HitRatioSpec:
                         hit_ratio_mean_ratio.parse(entry.get(hit_ratio_mean_ratio.NAME)),
                         None if entry.get('second_hit_expected') is None else float(entry['second_hit_expected']),
                         entry.get('read_target'), hit_ratio_stat_slope.parse(entry.get(hit_ratio_stat_slope.NAME)),
-                        hit_ratio_restore_charges(entry), bool((entry.get('stated') or {}).get('additive', False)))
+                        hit_ratio_restore_charges(entry), hit_ratio_relocate_before_cast(entry),
+                        bool((entry.get('stated') or {}).get('additive', False)))
+
+
+def hit_ratio_relocate_before_cast(entry: dict) -> float | None:
+    raw = entry.get('relocate_before_cast')
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) != {'dx'} or isinstance(raw['dx'], bool) \
+            or not isinstance(raw['dx'], (int, float)) or not 0 < abs(raw['dx']) <= RELOCATE_STEP_LIMIT_YD:
+        raise ValueError(f'{entry["spell"]} hit_ratio relocate_before_cast is {{"dx": yards}}, nonzero and at most '
+                         f'{RELOCATE_STEP_LIMIT_YD:g} yd (one relocate step), not {raw!r}')
+    return float(raw['dx'])
 
 
 def hit_ratio_band_points(entry: dict) -> float | None:

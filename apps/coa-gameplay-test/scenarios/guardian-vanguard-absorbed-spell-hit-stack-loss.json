@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "name": "Guardian Vanguard loses a stack on a fully absorbed spell hit",
+  "contract": "Vanguard 804384 states 'Whenever you are hit by a spell, you lose 1 stack of this effect'. Unit.cpp:7814 types an incoming direct spell hit with damage == 0 and absorb > 0 as PROC_SPELL_TYPE_DAMAGE because DamageInfo::GetAbsorb() is nonzero, and the 804383 spell_proc row keeps SpellTypeMask 1 and HitMask 9283 (including PROC_HIT_ABSORB = 1024) with ProcFlags 139308. Fixture: Power Word: Shield 48066 (set_aura amount 50000) fully absorbs Light of the Naaru 41394 (Holy direct damage, ~1100 base, untriggered from enemy dummy 36 with spell_hit_bonus 100) with 5 stacks of 804384 set on the level-60 Guardian. Control before learning 804383: 48066 absorb decreases, Guardian health stays full, spell_damage_total is 0, spell_absorb_total increases, and 804384 remains at 5 stacks. Treatment after learning 804383 and refreshing both auras: 48066 absorb decreases, Guardian health stays full, spell_damage_total is 0, spell_absorb_total increases, and 804384 drops from 5 to 4 stacks.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 18,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "spell_hit_bonus": 100
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login and level scaling settle", "ms": 3000 },
+    { "action": "set_health", "actor": "caster", "value": 100000, "maximum": 100000 },
+    { "action": "set_aura", "actor": "caster", "spell": 804384, "stacks": 5, "caster": "caster" },
+    { "action": "set_aura", "actor": "caster", "spell": 48066, "stacks": 1, "effect": 0, "amount": 50000, "caster": "caster" },
+    { "action": "wait", "ms": 100 },
+    { "action": "snapshot", "actor": "caster", "metric": "aura_amount", "spell": 48066, "caster": "caster", "save_as": "shield_before" },
+    { "action": "snapshot", "actor": "caster", "metric": "health", "save_as": "hp_before" },
+    { "action": "cast", "actor": "dummy", "spell": 41394, "target": "caster", "triggered": false },
+    { "action": "wait", "label": "Let absorbed control hit resolve", "ms": 500 },
+    {
+      "action": "assert",
+      "label": "CONTROL: Power Word Shield absorbed the spell hit",
+      "actor": "caster",
+      "metric": "aura_amount",
+      "spell": 48066,
+      "caster": "caster",
+      "relative_to": "shield_before",
+      "max": -1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Guardian lost no health",
+      "actor": "caster",
+      "metric": "health",
+      "relative_to": "hp_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: 41394 dealt 0 unabsorbed spell damage",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 41394,
+      "caster": "dummy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: 41394 logged positive spell absorb",
+      "actor": "caster",
+      "metric": "spell_absorb_total",
+      "spell": 41394,
+      "caster": "dummy",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: unlearned 804383 leaves 5 stacks of Vanguard",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804384,
+      "caster": "caster",
+      "equals": 5
+    },
+    { "action": "learn", "actor": "caster", "spell": 804383 },
+    { "action": "set_aura", "actor": "caster", "spell": 804384, "stacks": 5, "caster": "caster" },
+    { "action": "set_aura", "actor": "caster", "spell": 48066, "stacks": 1, "effect": 0, "amount": 50000, "caster": "caster" },
+    { "action": "wait", "ms": 100 },
+    { "action": "snapshot", "actor": "caster", "metric": "aura_amount", "spell": 48066, "caster": "caster", "save_as": "shield_after" },
+    { "action": "snapshot", "actor": "caster", "metric": "health", "save_as": "hp_after" },
+    { "action": "snapshot", "actor": "caster", "metric": "spell_absorb_total", "spell": 41394, "caster": "dummy", "save_as": "absorb_after" },
+    { "action": "cast", "actor": "dummy", "spell": 41394, "target": "caster", "triggered": false },
+    { "action": "wait", "label": "Let absorbed treatment hit resolve", "ms": 500 },
+    {
+      "action": "assert",
+      "label": "TREATMENT: Power Word Shield absorbed the spell hit",
+      "actor": "caster",
+      "metric": "aura_amount",
+      "spell": 48066,
+      "caster": "caster",
+      "relative_to": "shield_after",
+      "max": -1
+    },
+    {
+      "action": "assert",
+      "label": "TREATMENT: Guardian lost no health",
+      "actor": "caster",
+      "metric": "health",
+      "relative_to": "hp_after",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "TREATMENT: 41394 dealt 0 unabsorbed spell damage",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 41394,
+      "caster": "dummy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "TREATMENT: 41394 logged positive spell absorb",
+      "actor": "caster",
+      "metric": "spell_absorb_total",
+      "spell": 41394,
+      "caster": "dummy",
+      "relative_to": "absorb_after",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "TREATMENT: fully absorbed spell hit removes 1 stack of Vanguard",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804384,
+      "caster": "caster",
+      "equals": 4
+    }
+  ]
+}

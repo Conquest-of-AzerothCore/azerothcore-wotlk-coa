@@ -127,6 +127,24 @@ is named `out_of_combat` and a held control stamps the `condition` contrast inst
 check against a run: a cast at a hostile unit enters combat in `Spell::HandleLaunchPhase` before the
 `OnSpellCast` hook, so a hook that tests `IsInCombat` sees combat for such a cast even right after the stop.
 
+`ally` (`{"source": text}`, ADR
+[1558](../../../../../docs/adr/1558-a-flat-chance-can-count-a-grouped-allys-swings.md), provisional) is for a chance
+that the caster's aura gives its allies ("allies within 10 yds of you have a 5% chance to trigger a Sound of War on any
+damage dealt", Hero's March 801774): every stream adds an ally player with the caster's class, race, level, ratings and
+weapons (`ally`, `ally1`, ...), moved onto its caster's place (asserted within 0.5 yd of the caster and at the dummy
+distance from the own dummy). A layout step `{"do": "ally_attack", "wait_ms": n}` has every ally auto attack its own
+dummy for `n` ms and stop. A read with `"actor": "ally"` is that ally's own count; the trial is then
+`melee_damage_count` (the ally's damaging swings, no other key) or any trial metric, and the event any event metric
+but `aura` and `spell_charges`. The contrast is the group: in the control arm every ally stays outside any group, and
+between the arms each ally joins its own caster's group (harness `group`), so the control is named `ungrouped` and a
+held control stamps the `condition` contrast. `talents` must be empty; `out_of_combat_control`, `charge_slots`,
+`rating_bonus` and `also_spells` are refused, and so is a single stream (the ally rides the stream placement). With
+more than 8 players the scenario takes schema 2. Generation also asserts no damage of the trigger spells by an ally on
+another stream's dummy. The ally option needs the ally's trial and an `ally_attack` step, and neither exists without it;
+an entry without `ally` is unchanged. Guardian Hero's March 801774 `ally_sow_rate`: each 15500 ms cycle casts Hero's
+March, the allies swing from 1000 to 14500 ms after the cast (803524 leaves with 801774 at 15000 ms,
+`AscensionGuardianCompletion.cpp`), 6144 trials per run.
+
 ## Streams
 
 `streams` (default 1) runs that many independent copies of the design in one scenario, so a part gathers that many

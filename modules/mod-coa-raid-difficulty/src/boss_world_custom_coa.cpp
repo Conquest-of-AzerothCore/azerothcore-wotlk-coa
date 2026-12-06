@@ -42,15 +42,20 @@
  *                                     that grows with them
  *   Fierce Blow         every 9s      tank
  *
- * The Will of Soggoth (shielded, bound by his heralds' beams, until all three die;
+ * The Will of Soggoth (hidden and shielded, bound by his heralds' beams, until all three
+ * are beaten to 1%: they rise, a void rift opens and he steps out as they fall;
  * a wipe brings every herald back)
  *   Corla               Mind Flay every 6s, Shadow Nova every 20s
- *   Azil                Horror Bolt every 3s, Waking Tear every 20s
- *   Drahga              Scorching Ray every 3s, Meteor every 20s
+ *   Azil                Horror Bolt every 3s, Waking Tear every 20s (3s cast,
+ *                       cannot be interrupted)
+ *   Drahga              Scorching Ray every 3s, Meteor every 20s (2s cast,
+ *                       cannot be interrupted)
+ *   the heralds cannot be crowd-controlled or silenced
  *   all three           Fierce Blow every 8s, Blink to a player every 25s
  *   Void Beam           every 2s      a random player
  *   Waking Tear         every 22.1s   3s cast: a tear at a player for 20s
- *   Waking Nightmare    every 33.1s   six Psychophages rise around a player
+ *   Waking Nightmare    every 33.1s   three void rifts open around a player and
+ *                                     six Psychophages come out of them
  *   Visions of Ny'alotha every 45s    4s cast marks everyone; 5s later each
  *                                     marked player is hit and explodes (5 yards)
  *   Fierce Blow         every 7.8s    tank
@@ -293,6 +298,10 @@ namespace
     };
 
     constexpr float SETIS_MELEE_REACH = 8.0f;
+    constexpr float SETIS_METEOR_RADIUS = 10.0f;
+    constexpr int32 SETIS_METEOR_SOLO = 7000;
+    constexpr int32 SETIS_METEOR_PER_EXTRA = 1000;
+    constexpr int32 SETIS_METEOR_CAP = 14000;
     constexpr uint32 GO_SETIS_EXIT = 64601;
     constexpr uint32 SETIS_MAP = 880;
     constexpr uint32 SETIS_SHRINE_TEXT = 64600;
@@ -379,7 +388,7 @@ namespace
                     {
                         _meteorTarget = t->GetGUID();
                         me->CastSpell(t, SPELL_METEOR_MARK, true);
-                        DoCast(t, SPELL_METEOR);
+                        me->CastCustomSpell(SPELL_METEOR, SPELLVALUE_BASE_POINT0, 1, t, TRIGGERED_NONE);
                     }
                     events.Repeat(32s);
                     break;
@@ -450,8 +459,25 @@ namespace
             else if (spell->Id == SPELL_ARMAGEDDON)
                 DoCastAOE(SPELL_ARMAGEDDON_BLAST, true);
             else if (spell->Id == SPELL_METEOR)
-                if (Unit* target = ObjectAccessor::GetUnit(*me, _meteorTarget))
-                    target->RemoveAurasDueToSpell(SPELL_METEOR_MARK, me->GetGUID());
+            {
+                Unit* target = ObjectAccessor::GetUnit(*me, _meteorTarget);
+                if (!target)
+                    return;
+                target->RemoveAurasDueToSpell(SPELL_METEOR_MARK, me->GetGUID());
+                Position const spot = target->GetPosition();
+                std::vector<Player*> hit = Players(me, [&](Player* x)
+                {
+                    return x->IsWithinDist3d(&spot, SETIS_METEOR_RADIUS) &&
+                        !x->IsImmunedToDamage(SPELL_SCHOOL_MASK_FIRE);
+                });
+                if (hit.empty())
+                    return;
+                int32 const total = std::min(SETIS_METEOR_SOLO + SETIS_METEOR_PER_EXTRA * int32(hit.size() - 1),
+                    SETIS_METEOR_CAP);
+                uint32 const share = uint32(total / hit.size());
+                for (Player* p : hit)
+                    SpellDamage(me, p, SPELL_METEOR, share, SPELL_SCHOOL_MASK_FIRE);
+            }
         }
 
         void DamageTaken(Unit* attacker, uint32& damage, DamageEffectType type, SpellSchoolMask school) override
@@ -594,14 +620,15 @@ namespace
     constexpr float RING_THROW_Z      = 4.0f;
     constexpr uint8 GRASP_RINGS       = 6;
     constexpr uint32 GO_STALACTITE    = 978099;
-    constexpr float STALACTITE_GRID   = 12.0f;
+    constexpr float STALACTITE_GRID   = 14.0f;
+    constexpr float STALACTITE_SCALE  = 1.5f;
     constexpr float STALACTITE_REACH  = 115.0f;
     constexpr float CEILING_SEARCH    = 90.0f;
-    constexpr float STALACTITE_SINK   = 4.0f;
+    constexpr float STALACTITE_SINK   = 6.0f;
     constexpr Milliseconds ICICLE_IMPACT = 4000ms;
     constexpr uint32 NPC_FALLING_ICICLE = 978100;
     constexpr float CAVE_FLOOR_STEP   = 10.0f;
-    constexpr float STALACTITE_PICK   = 10.0f;
+    constexpr float STALACTITE_PICK   = 13.0f;
     constexpr float SNOWGRAVE_LEASH   = 120.0f;
 
     struct boss_snowgrave_coa : public custom_world_boss_coa
@@ -676,13 +703,14 @@ namespace
                         continue;
                     float rx, ry, rz;
                     if (!tree.GetObjectHitPos(x, y, ground + 2.0f, x, y, ground + CEILING_SEARCH, rx, ry, rz, -0.5f) ||
-                        rz >= ground + CEILING_SEARCH - 1.0f)
+                        rz >= ground + CEILING_SEARCH - 1.0f || rz - STALACTITE_SINK <= ground + 2.0f)
                         continue;
                     float const turn = frand(0.0f, 2 * float(M_PI));
                     if (GameObject* hanging = me->SummonGameObject(GO_STALACTITE, x, y, rz - STALACTITE_SINK, turn,
                             0, 0, 0, 0, 0))
                     {
                         hanging->SetTransportPathRotation(1.0f, 0.0f, 0.0f, 0.0f);
+                        hanging->SetObjectScale(hanging->GetObjectScale() * STALACTITE_SCALE);
                         _stalactites.push_back({ Position(x, y, ground), rz - STALACTITE_SINK, hanging->GetGUID() });
                     }
                 }
@@ -723,6 +751,7 @@ namespace
             if (Creature* falling = me->SummonCreature(NPC_FALLING_ICICLE, ground.GetPositionX(), ground.GetPositionY(),
                     ceiling, frand(0.0f, 2 * float(M_PI)), TEMPSUMMON_TIMED_DESPAWN, 6000))
             {
+                falling->SetObjectScale(falling->GetObjectScale() * STALACTITE_SCALE);
                 falling->GetMotionMaster()->MoveFall();
                 _falling.push_back(falling->GetGUID());
             }
@@ -780,6 +809,7 @@ namespace
                     {
                         // Less further out: full next to him, a fifth at 40 yards and beyond.
                         float const falloff = std::clamp(1.0f - me->GetDistance(p) / 50.0f, 0.2f, 1.0f);
+                        p->RemoveAurasDueToSpell(SPELL_FROZEN_SOLID);
                         Hit(me, p, SPELL_STOMP_DAMAGE, int32(base * falloff) - 1);
                         me->CastSpell(p, SPELL_STOMP_KNOCKBACK, true);
                     }
@@ -865,7 +895,10 @@ namespace
                         CastAt(pos, SPELL_WATER_SPIKE);
                         if (GameObject* icicle = me->SummonGameObject(GO_FALLEN_ICICLE, pos.GetPositionX(),
                                 pos.GetPositionY(), pos.GetPositionZ(), frand(0.0f, 2 * float(M_PI)), 0, 0, 0, 0, 0))
+                        {
+                            icicle->SetObjectScale(icicle->GetObjectScale() * STALACTITE_SCALE);
                             _fallen.push_back(icicle->GetGUID());
+                        }
                     }
                     break;
                 case TW_HAIL:
@@ -1010,12 +1043,38 @@ namespace
         NPC_CORLA               = 64606,
         NPC_AZIL                = 64607,
         NPC_DRAHGA              = 64608,
+        NPC_BEAM_FOCUS          = 12999,
+        GO_SOGGOTH_RIFT         = 978100,
+        GO_PHAGE_RIFT           = 978101,
+        SPELL_SHADOWFORM        = 16592,
     };
 
     constexpr std::array<uint32, 3> SoggothHeralds = { NPC_CORLA, NPC_AZIL, NPC_DRAHGA };
     constexpr float HERALD_RANGE = 200.0f;
     constexpr float VOID_REND_RADIUS = 5.0f;
     constexpr uint32 SOGGOTH_HEALTH_OFFSET = 14;
+    constexpr float HERALD_RISE = 30.0f;
+    constexpr int32 ACTION_HERALD_RESET = 1;
+    constexpr uint8 PHAGE_RIFTS = 3;
+    constexpr float PHAGE_RIFT_DISTANCE = 8.0f;
+    constexpr uint32 PHAGE_RIFT_SECONDS = 8;
+    constexpr uint32 SOGGOTH_RIFT_SECONDS = 20;
+
+    bool HeraldAloft(Creature const* herald)
+    {
+        return herald->IsAlive() && herald->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE)
+            && herald->GetPositionZ() >= herald->GetHomePosition().GetPositionZ() + HERALD_RISE - 2.0f;
+    }
+
+    Creature* BeamFocus(Creature* boss)
+    {
+        std::list<Creature*> found;
+        boss->GetCreatureListWithEntryInGrid(found, NPC_BEAM_FOCUS, HERALD_RANGE);
+        for (Creature* focus : found)
+            if (focus->IsSummon() && focus->ToTempSummon()->GetSummonerGUID() == boss->GetGUID())
+                return focus;
+        return nullptr;
+    }
 
     void RespawnHeralds(Creature* me)
     {
@@ -1025,7 +1084,8 @@ namespace
             std::list<Creature*> members;
             me->GetCreatureListWithEntryInGrid(members, entry, HERALD_RANGE);
             for (Creature* member : members)
-                if (member != me && member->IsAlive() && member->IsInCombat())
+                if (member != me && member->IsAlive() && member->IsInCombat()
+                    && !member->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE))
                     return;
         }
         for (uint32 entry : SoggothHeralds)
@@ -1035,6 +1095,8 @@ namespace
             for (Creature* herald : heralds)
                 if (!herald->IsAlive())
                     herald->Respawn(true);
+                else
+                    herald->AI()->DoAction(ACTION_HERALD_RESET);
         }
     }
 
@@ -1056,6 +1118,9 @@ namespace
             custom_world_boss_coa::Reset();
             _summons.DespawnAll();
             _tears.clear();
+            _rp.CancelAll();
+            _landing.CancelAll();
+            _rising = false;
             ApplyFlexHealth(me, SOGGOTH_HEALTH_OFFSET);
             Shield(HeraldsAlive());
         }
@@ -1074,12 +1139,87 @@ namespace
             return false;
         }
 
+        bool HeraldsFallen()
+        {
+            for (uint32 entry : SoggothHeralds)
+            {
+                Creature* herald = me->FindNearestCreature(entry, HERALD_RANGE, true);
+                if (herald && herald->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE))
+                    return true;
+            }
+            return false;
+        }
+
+        bool HeraldsAloft()
+        {
+            for (uint32 entry : SoggothHeralds)
+            {
+                Creature* herald = me->FindNearestCreature(entry, HERALD_RANGE, true);
+                if (!herald || !HeraldAloft(herald))
+                    return false;
+            }
+            return true;
+        }
+
+        void EnsureFocus()
+        {
+            if (!me->IsInWorld() || BeamFocus(me))
+                return;
+            Position const& home = me->GetHomePosition();
+            if (TempSummon* focus = me->SummonCreature(NPC_BEAM_FOCUS, home.GetPositionX(), home.GetPositionY(),
+                home.GetPositionZ() + 1.5f, 0.0f, TEMPSUMMON_MANUAL_DESPAWN))
+                focus->SetReactState(REACT_PASSIVE);
+        }
+
+        void Ground()
+        {
+            me->RemoveAurasDueToSpell(SPELL_HOVER_FALL);
+            me->SetHover(false);
+            me->SetDisableGravity(false);
+            me->SetCanFly(false);
+        }
+
+        void Rise()
+        {
+            _rising = true;
+            _rp.Schedule(0s, [this](TaskContext)
+            {
+                me->SummonGameObject(GO_SOGGOTH_RIFT, me->GetPositionX(), me->GetPositionY(),
+                    me->GetPositionZ(), me->GetOrientation(), 0, 0, 0, 0, SOGGOTH_RIFT_SECONDS, true,
+                    GO_SUMMON_TIMED_DESPAWN);
+            }).Schedule(3s, [this](TaskContext)
+            {
+                me->SetVisible(true);
+            }).Schedule(5s, [this](TaskContext)
+            {
+                for (uint32 entry : SoggothHeralds)
+                    if (Creature* herald = me->FindNearestCreature(entry, HERALD_RANGE, true))
+                        Unit::Kill(me, herald);
+                _rising = false;
+                Shield(false);
+            });
+        }
+
+        void AbandonRite()
+        {
+            _rp.CancelAll();
+            _rising = false;
+            if (GameObject* rift = me->FindNearestGameObject(GO_SOGGOTH_RIFT, HERALD_RANGE))
+                rift->Delete();
+            Shield(true);
+            RespawnHeralds(me);
+        }
+
         void Shield(bool shield)
         {
             _shielded = shield;
             me->SetReactState(shield ? REACT_PASSIVE : REACT_AGGRESSIVE);
             if (shield)
             {
+                _landing.CancelAll();
+                Ground();
+                me->SetVisible(false);
+                EnsureFocus();
                 me->SetUnitFlag(UNIT_FLAG_NON_ATTACKABLE | UNIT_FLAG_NOT_SELECTABLE);
                 if (!me->HasAura(SPELL_TWILIGHT_SHIELD))
                     DoCastSelf(SPELL_TWILIGHT_SHIELD, true);
@@ -1088,26 +1228,46 @@ namespace
                 return;
             }
             me->RemoveUnitFlag(UNIT_FLAG_NON_ATTACKABLE | UNIT_FLAG_NOT_SELECTABLE);
+            me->SetVisible(true);
             me->RemoveAurasDueToSpell(SPELL_TWILIGHT_SHIELD);
             me->RemoveAurasDueToSpell(SPELL_TWILIGHT_BEAM);
             me->RemoveAurasDueToSpell(SPELL_GHOSTLY);
+            if (Creature* focus = BeamFocus(me))
+                focus->DespawnOrUnsummon();
             DoCastSelf(SPELL_HOVER_FALL, true);
+            _landing.CancelAll();
+            _landing.Schedule(2s, [this](TaskContext) { Ground(); });
             DoZoneInCombat(me, 200.0f);
         }
 
         void UpdateAI(uint32 diff) override
         {
+            _landing.Update(diff);
             if (!me->IsInCombat())
             {
+                if (_rising && PlayersWithin(me, HERALD_RANGE).empty())
+                    AbandonRite();
+                else
+                    _rp.Update(diff);
                 _heraldCheck -= Milliseconds(diff);
                 if (_heraldCheck <= 0ms)
                 {
                     _heraldCheck = 1s;
                     bool const alive = HeraldsAlive();
-                    if (alive && (!_shielded || !me->HasAura(SPELL_TWILIGHT_SHIELD)))
+                    if (!_rising && HeraldsFallen() && PlayersWithin(me, HERALD_RANGE).empty())
+                        AbandonRite();
+                    else if (_rising)
+                        return;
+                    else if (alive && (!_shielded || !me->HasAura(SPELL_TWILIGHT_SHIELD)))
                         Shield(true);
                     else if (!alive && _shielded)
                         Shield(false);
+                    else if (alive)
+                    {
+                        EnsureFocus();
+                        if (HeraldsAloft())
+                            Rise();
+                    }
                 }
                 if (_shielded)
                     return;
@@ -1121,9 +1281,17 @@ namespace
             custom_world_boss_coa::JustEngagedWith(who);
         }
 
-        void JustDied(Unit* /*killer*/) override { _summons.DespawnAll(); }
+        void JustDied(Unit* /*killer*/) override
+        {
+            _summons.DespawnAll();
+            if (Creature* focus = BeamFocus(me))
+                focus->DespawnOrUnsummon();
+        }
+
         void JustSummoned(Creature* summon) override
         {
+            if (summon->GetEntry() != NPC_PSYCHOPHAGE)
+                return;
             _summons.Summon(summon);
             if (Unit* t = SelectTarget(SelectTargetMethod::Random, 0, 100.0f, true))
                 summon->AI()->AttackStart(t);
@@ -1162,9 +1330,19 @@ namespace
                     if (Unit* t = RandomPlayer())
                     {
                         me->CastSpell(t, SPELL_WAKING_NIGHTMARE, true);
-                        _nightmare = t->GetPosition();
+                        float const turn = frand(0.0f, 2 * float(M_PI));
+                        for (uint8 i = 0; i < PHAGE_RIFTS; ++i)
+                        {
+                            Position pos = t->GetNearPosition(PHAGE_RIFT_DISTANCE,
+                                turn + i * 2 * float(M_PI) / PHAGE_RIFTS);
+                            pos.SetOrientation(pos.GetAngle(t->GetPositionX(), t->GetPositionY()));
+                            _rifts[i] = pos;
+                            me->SummonGameObject(GO_PHAGE_RIFT, pos.GetPositionX(), pos.GetPositionY(),
+                                pos.GetPositionZ(), pos.GetOrientation(), 0, 0, 0, 0, PHAGE_RIFT_SECONDS, true,
+                                GO_SUMMON_TIMED_DESPAWN);
+                        }
                         _phages = 6;
-                        _clock.ScheduleEvent(TG_NIGHTMARE, 500ms);
+                        _clock.ScheduleEvent(TG_NIGHTMARE, 1500ms);
                     }
                     events.Repeat(33100ms);
                     break;
@@ -1202,11 +1380,8 @@ namespace
                     break;
                 case TG_NIGHTMARE:
                 {
-                    Position pos = _nightmare;
-                    pos.m_positionX += frand(-6.0f, 6.0f);
-                    pos.m_positionY += frand(-6.0f, 6.0f);
-                    pos.m_positionZ = me->GetMap()->GetHeight(me->GetPhaseMask(), pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ() + 5.0f);
-                    me->SummonCreature(NPC_PSYCHOPHAGE, pos, TEMPSUMMON_CORPSE_TIMED_DESPAWN, 10000);
+                    me->SummonCreature(NPC_PSYCHOPHAGE, _rifts[_phages % PHAGE_RIFTS],
+                        TEMPSUMMON_CORPSE_TIMED_DESPAWN, 10000);
                     if (--_phages)
                         _clock.ScheduleEvent(TG_NIGHTMARE, 500ms);
                     break;
@@ -1224,7 +1399,7 @@ namespace
                         for (Player* p : players)
                             if (p->IsWithinDist3d(marked, VOID_REND_RADIUS))
                                 SpellDamage(me, p, SPELL_VOID_REND,
-                                    uint32(Info(me, SPELL_VOID_REND, 1)), SPELL_SCHOOL_MASK_SHADOW);
+                                    uint32(Info(me, SPELL_VOID_REND, 1)) * 2, SPELL_SCHOOL_MASK_SHADOW);
                     }
                     break;
                 }
@@ -1233,10 +1408,13 @@ namespace
 
     private:
         bool _shielded = false;
+        bool _rising = false;
         Milliseconds _heraldCheck = 1s;
+        TaskScheduler _landing;
+        TaskScheduler _rp;
         SummonList _summons;
         Position _tearSpot;
-        Position _nightmare;
+        Position _rifts[PHAGE_RIFTS];
         uint8 _phages = 0;
         std::vector<std::pair<Position, uint32>> _tears;
     };
@@ -1274,9 +1452,81 @@ namespace
 
         void Reset() override
         {
+            if (_fallen)
+                Restore();
             custom_world_boss_coa::Reset();
             ApplyFlexHealth(me);
             _tears.clear();
+        }
+
+        void Restore()
+        {
+            _fallen = false;
+            _rising = false;
+            me->GetMotionMaster()->Clear();
+            me->SetDisableGravity(false);
+            me->SetCanFly(false);
+            me->RemoveUnitFlag(UNIT_FLAG_NON_ATTACKABLE | UNIT_FLAG_NOT_SELECTABLE);
+            me->SetReactState(REACT_AGGRESSIVE);
+        }
+
+        void DoAction(int32 action) override
+        {
+            if (action != ACTION_HERALD_RESET || !_fallen)
+                return;
+            Restore();
+            Position const& home = me->GetHomePosition();
+            me->NearTeleportTo(home.GetPositionX(), home.GetPositionY(), home.GetPositionZ(), home.GetOrientation());
+            me->SetFullHealth();
+            Reset();
+        }
+
+        void DamageTaken(Unit* attacker, uint32& damage, DamageEffectType type, SpellSchoolMask school) override
+        {
+            custom_world_boss_coa::DamageTaken(attacker, damage, type, school);
+            if (_fallen)
+            {
+                damage = 0;
+                return;
+            }
+            uint32 const left = std::max<uint32>(1, me->GetMaxHealth() / 100);
+            if (damage + left < me->GetHealth())
+                return;
+            damage = me->GetHealth() > left ? me->GetHealth() - left : 0;
+            _fallen = true;
+        }
+
+        void Rise()
+        {
+            _rising = true;
+            events.Reset();
+            _clock.Reset();
+            _tears.clear();
+            me->InterruptNonMeleeSpells(true);
+            me->SetReactState(REACT_PASSIVE);
+            me->SetUnitFlag(UNIT_FLAG_NON_ATTACKABLE | UNIT_FLAG_NOT_SELECTABLE);
+            me->AttackStop();
+            me->CombatStop(true);
+            me->SetDisableGravity(true);
+            me->SetCanFly(true);
+            me->SetWalk(false);
+            Position up = me->GetHomePosition();
+            up.m_positionZ += HERALD_RISE;
+            me->GetMotionMaster()->MovePoint(1, up, FORCED_MOVEMENT_NONE, 0.f, false);
+        }
+
+        void Beam(uint32 diff)
+        {
+            _beamCheck -= Milliseconds(diff);
+            if (_beamCheck > 0ms)
+                return;
+            _beamCheck = 2s;
+            if (me->HasUnitState(UNIT_STATE_CASTING))
+                return;
+            if (Creature* boss = me->FindNearestCreature(NPC_SOGGOTH, HERALD_RANGE, true))
+                if (boss->HasAura(SPELL_TWILIGHT_SHIELD))
+                    if (Creature* focus = BeamFocus(boss))
+                        me->CastSpell(focus, SPELL_TWILIGHT_BEAM, true);
         }
 
         void JustEngagedWith(Unit* who) override
@@ -1288,24 +1538,23 @@ namespace
 
         void EnterEvadeMode(EvadeReason why) override
         {
+            if (_fallen)
+                return;
             custom_world_boss_coa::EnterEvadeMode(why);
             RespawnHeralds(me);
         }
 
         void UpdateAI(uint32 diff) override
         {
-            if (!me->IsInCombat())
+            if (_fallen)
             {
-                _beamCheck -= Milliseconds(diff);
-                if (_beamCheck <= 0ms)
-                {
-                    _beamCheck = 2s;
-                    if (!me->HasUnitState(UNIT_STATE_CASTING))
-                        if (Creature* boss = me->FindNearestCreature(NPC_SOGGOTH, HERALD_RANGE, true))
-                            if (boss->HasAura(SPELL_TWILIGHT_SHIELD))
-                                me->CastSpell(boss, SPELL_TWILIGHT_BEAM, true);
-                }
+                if (!_rising)
+                    Rise();
+                Beam(diff);
+                return;
             }
+            if (!me->IsInCombat())
+                Beam(diff);
             custom_world_boss_coa::UpdateAI(diff);
         }
 
@@ -1350,7 +1599,10 @@ namespace
                         else if (me->GetEntry() == NPC_AZIL)
                             DoCast(t, SPELL_HORROR_BOLT);
                         else
-                            Hit(me, t, SPELL_SCORCHING_RAY, Info(me, SPELL_SCORCHING_INFO));
+                        {
+                            int32 const damage = Info(me, SPELL_SCORCHING_INFO);
+                            me->CastCustomSpell(t, SPELL_SCORCHING_RAY, &damage, nullptr, nullptr, false);
+                        }
                     }
                     events.Repeat(me->GetEntry() == NPC_CORLA ? 6s : 3s);
                     break;
@@ -1364,9 +1616,8 @@ namespace
                     }
                     else if (t)
                     {
-                        _meteor = t->GetPosition();
-                        CastAt(_meteor, SPELL_HERALD_METEOR);
-                        _clock.ScheduleEvent(TH_METEOR, 3s);
+                        _meteorTarget = t->GetGUID();
+                        DoCast(t, SPELL_HERALD_METEOR);
                     }
                     events.Repeat(20s);
                     break;
@@ -1381,6 +1632,12 @@ namespace
             {
                 CastAt(_spot, SPELL_HERALD_TEAR_FALL);
                 _tears.push_back({ _spot, TEAR_SECONDS });
+            }
+            else if (spell->Id == SPELL_HERALD_METEOR)
+            {
+                if (Unit* mark = ObjectAccessor::GetUnit(*me, _meteorTarget))
+                    _meteor = mark->GetPosition();
+                _clock.ScheduleEvent(TH_METEOR, 3s);
             }
         }
 
@@ -1420,8 +1677,11 @@ namespace
         }
 
     private:
+        bool _fallen = false;
+        bool _rising = false;
         Milliseconds _beamCheck = 0ms;
         ObjectGuid _target;
+        ObjectGuid _meteorTarget;
         Position _spot;
         Position _meteor;
         uint8 _flays = 0;
@@ -1438,6 +1698,8 @@ namespace
             ApplyLevelHealth(me);
             _damage = LevelOf(me) ? LevelOf(me)->damage : 1.0f;
             _fierce = 8s;
+            if (me->GetEntry() == NPC_PSYCHOPHAGE && !me->HasAura(SPELL_SHADOWFORM))
+                me->AddAura(SPELL_SHADOWFORM, me);
         }
 
         void DamageDealt(Unit* victim, uint32& damage, DamageEffectType type, SpellSchoolMask school) override
@@ -1472,6 +1734,7 @@ namespace
         SPELL_LAND_OF_THE_DEAD  = 2119806,
         SPELL_RAISE_DEAD        = 2119807,
         SPELL_CHOKING_CLOUD     = 2119810,
+        SPELL_CLOUD_SILENCE     = 22666,
         SPELL_SPECTRAL_VEIL     = 2119816,
         SPELL_VEIL_TRIGGER      = 2119817,
         SPELL_SPECTRAL_BOMB     = 2119819,
@@ -1509,7 +1772,7 @@ namespace
         NPC_VESSEL_ANCHOR       = 67538,
     };
 
-    enum AtalzulEvents { EA_BOLT = 1, EA_VOLLEY, EA_LAND };
+    enum AtalzulEvents { EA_BOLT = 1, EA_VOLLEY, EA_LAND, TA_SILENCE };
 
     enum VesselState { VESSEL_IDLE, VESSEL_LINKED, VESSEL_SHIELDED, VESSEL_OPEN, VESSEL_BROKEN };
 
@@ -1822,6 +2085,7 @@ namespace
             _phase = false;
             _dormant = true;
             _raise = 0;
+            _clouds.clear();
             me->RemoveAurasDueToSpell(SPELL_VEIL_POWER);
             me->ApplySpellImmune(0, IMMUNITY_EFFECT, SPELL_EFFECT_INTERRUPT_CAST, true);
             me->ApplySpellImmune(0, IMMUNITY_MECHANIC, MECHANIC_INTERRUPT, true);
@@ -1891,6 +2155,29 @@ namespace
             events.ScheduleEvent(EA_BOLT, 700ms);
             events.ScheduleEvent(EA_VOLLEY, 8400ms);
             events.ScheduleEvent(EA_LAND, 11400ms);
+            _clock.ScheduleEvent(TA_SILENCE, 1s);
+        }
+
+        void Tick(uint32 tick) override
+        {
+            if (tick != TA_SILENCE)
+                return;
+            SpellInfo const* info = sSpellMgr->GetSpellInfo(SPELL_CHOKING_CLOUD);
+            for (auto it = _clouds.begin(); it != _clouds.end();)
+            {
+                Creature* cloud = ObjectAccessor::GetCreature(*me, *it);
+                if (!cloud || !cloud->IsAlive())
+                {
+                    it = _clouds.erase(it);
+                    continue;
+                }
+                float const radius = info->Effects[EFFECT_1].CalcRadius(cloud);
+                for (Player* p : Players(me, [&](Player* x) { return x->GetExactDist2d(cloud) <= radius; }))
+                    if (Aura* silence = cloud->AddAura(SPELL_CLOUD_SILENCE, p))
+                        silence->SetDuration(2000);
+                ++it;
+            }
+            _clock.ScheduleEvent(TA_SILENCE, 1s);
         }
 
         void Execute(uint32 eventId) override
@@ -1920,11 +2207,20 @@ namespace
                     return;
                 if (_raise++ % 2 == 0)
                 {
-                    _cloud = t->GetPosition();
+                    float const angle = me->GetAngle(t);
+                    float const dist = frand(8.5f, 10.0f);
+                    _cloud = me->GetPosition();
+                    _cloud.m_positionX += dist * std::cos(angle);
+                    _cloud.m_positionY += dist * std::sin(angle);
+                    _cloud.m_positionZ = me->GetMap()->GetHeight(me->GetPhaseMask(), _cloud.GetPositionX(),
+                        _cloud.GetPositionY(), me->GetPositionZ() + 2.0f);
+                    if (_cloud.GetPositionZ() <= INVALID_HEIGHT)
+                        _cloud.m_positionZ = me->GetPositionZ();
                     if (Creature* cloud = me->SummonCreature(NPC_INVISIBLE_TRIGGER, _cloud,
                             TEMPSUMMON_TIMED_DESPAWN, 60000))
                     {
                         cloud->SetFaction(me->GetFaction());
+                        _clouds.push_back(cloud->GetGUID());
                         cloud->CastSpell(_cloud.GetPositionX(), _cloud.GetPositionY(), _cloud.GetPositionZ(),
                             SPELL_CHOKING_CLOUD, true);
                     }
@@ -2064,6 +2360,7 @@ namespace
         uint8 _nextVeil = 80;
         uint32 _raise = 0;
         Position _cloud;
+        std::vector<ObjectGuid> _clouds;
         bool _phase = false;
         bool _dormant = true;
     };
@@ -2210,11 +2507,24 @@ namespace
         SPELL_CRUSHING_ROCKS    = 700128,
         SPELL_SEISMIC_SMASH     = 700129,
         SPELL_SWELLING_ANGER    = 700136,
+        SPELL_CHAIN_LIGHTNING   = 700140,
+        SPELL_SIREN_SYNAPSE     = 700142,
 
         NPC_KALDROS_CRAB        = 978083,
+        NPC_KALDROS_WITCH       = 978084,
     };
 
     constexpr uint32 KALDROS_CRAB_PCT = 85;
+    constexpr float KALDROS_CRAB_ANGLE = -float(M_PI) / 2;
+    constexpr float KALDROS_CRAB_MIN_DIST = 10.0f;
+    constexpr float KALDROS_CRAB_MAX_DIST = 40.0f;
+    constexpr float KALDROS_CRAB_MAX_RISE = 4.0f;
+
+    constexpr float KALDROS_WITCH_RADIUS = 38.0f;
+    constexpr float KALDROS_WITCH_BEARING = 2.5114f;
+    constexpr float KALDROS_WITCH_ARCS[] = { 0.0f, float(M_PI) / 2, -float(M_PI) / 2 };
+
+    enum KaldrosWitchEvents { EKW_LIGHTNING = 1, EKW_SYNAPSE };
 
     enum KaldrosEvents
     {
@@ -2238,6 +2548,16 @@ namespace
         {
             ApplyFlexHealth(me);
             custom_world_boss_coa::JustEngagedWith(who);
+            Position const center = me->GetHomePosition();
+            for (float arc : KALDROS_WITCH_ARCS)
+            {
+                float angle = KALDROS_WITCH_BEARING + arc;
+                Position pos(center.GetPositionX() + KALDROS_WITCH_RADIUS * std::cos(angle),
+                    center.GetPositionY() + KALDROS_WITCH_RADIUS * std::sin(angle), center.GetPositionZ());
+                pos.SetOrientation(pos.GetAngle(center.GetPositionX(), center.GetPositionY()));
+                pos.m_positionZ = GroundZ(pos.GetPositionX(), pos.GetPositionY(), center.GetPositionZ());
+                me->SummonCreature(NPC_KALDROS_WITCH, pos, TEMPSUMMON_CORPSE_TIMED_DESPAWN, 10000);
+            }
         }
 
         void JustDied(Unit* /*killer*/) override { _summons.DespawnAll(); }
@@ -2245,8 +2565,10 @@ namespace
         void JustSummoned(Creature* summon) override
         {
             _summons.Summon(summon);
-            if (Unit* t = SelectTarget(SelectTargetMethod::Random, 0, 100.0f, true))
-                summon->AI()->AttackStart(t);
+            Unit* target = summon->GetEntry() == NPC_KALDROS_CRAB ? me->GetVictim()
+                : SelectTarget(SelectTargetMethod::Random, 0, 100.0f, true);
+            if (target)
+                summon->AI()->AttackStart(target);
         }
 
         void SummonedCreatureDespawn(Creature* summon) override { _summons.Despawn(summon); }
@@ -2280,7 +2602,16 @@ namespace
                 case EK2_DROWN: DoCastAOE(SPELL_DROWN); events.Repeat(30s); break;
                 case EK2_ROCKFALL:
                     if (Unit* t = RandomPlayer(false))
-                        CastAt(t->GetPosition(), SPELL_ROCKFALL);
+                    {
+                        Position rock = t->GetPosition();
+                        if (Creature* trigger = me->SummonCreature(NPC_INVISIBLE_TRIGGER, rock,
+                                TEMPSUMMON_TIMED_DESPAWN, 10000))
+                        {
+                            trigger->SetFaction(me->GetFaction());
+                            trigger->CastSpell(rock.GetPositionX(), rock.GetPositionY(), rock.GetPositionZ(),
+                                SPELL_ROCKFALL, true);
+                        }
+                    }
                     events.Repeat(30s);
                     break;
                 case EK2_CRUSH: DoCastAOE(SPELL_CRUSHING_ROCKS); events.Repeat(35s); break;
@@ -2294,8 +2625,7 @@ namespace
             if (!_crab && me->HealthBelowPctDamaged(KALDROS_CRAB_PCT, damage))
             {
                 _crab = true;
-                me->SummonCreature(NPC_KALDROS_CRAB, me->GetNearPosition(6.0f, frand(0.0f, 2 * float(M_PI))),
-                    TEMPSUMMON_CORPSE_TIMED_DESPAWN, 10000);
+                me->SummonCreature(NPC_KALDROS_CRAB, CrabPosition(), TEMPSUMMON_CORPSE_TIMED_DESPAWN, 10000);
             }
             if (!_angry && me->HealthBelowPctDamaged(30, damage))
             {
@@ -2305,9 +2635,83 @@ namespace
         }
 
     private:
+        float GroundZ(float x, float y, float fallback) const
+        {
+            float z = me->GetMap()->GetHeight(me->GetPhaseMask(), x, y, fallback + 2.0f);
+            return z > INVALID_HEIGHT ? z : fallback;
+        }
+
+        Position CrabPosition() const
+        {
+            Position fallback = me->GetPosition();
+            bool haveFallback = false;
+            for (float dist = KALDROS_CRAB_MIN_DIST; dist <= KALDROS_CRAB_MAX_DIST; dist += 2.0f)
+            {
+                float angle = me->GetOrientation() + KALDROS_CRAB_ANGLE;
+                float x = me->GetPositionX() + dist * std::cos(angle);
+                float y = me->GetPositionY() + dist * std::sin(angle);
+                float z = me->GetMap()->GetHeight(me->GetPhaseMask(), x, y, me->GetPositionZ() + 2.0f);
+                if (z <= INVALID_HEIGHT || std::fabs(z - me->GetPositionZ()) > KALDROS_CRAB_MAX_RISE)
+                    continue;
+                Position pos(x, y, z, me->GetOrientation());
+                if (!me->GetMap()->IsInWater(me->GetPhaseMask(), x, y, z, 0.0f))
+                    return pos;
+                if (!haveFallback)
+                {
+                    fallback = pos;
+                    haveFallback = true;
+                }
+            }
+            return fallback;
+        }
+
         bool _angry = false;
         bool _crab = false;
         SummonList _summons;
+    };
+
+    struct npc_kaldros_witch_coa : public custom_world_boss_coa
+    {
+        explicit npc_kaldros_witch_coa(Creature* creature) : custom_world_boss_coa(creature) { }
+
+        void Reset() override
+        {
+            custom_world_boss_coa::Reset();
+            me->SetCombatMovement(false);
+            me->SetControlled(true, UNIT_STATE_ROOT);
+            ApplyFlexHealth(me);
+        }
+
+        void JustEngagedWith(Unit* who) override
+        {
+            ApplyFlexHealth(me);
+            custom_world_boss_coa::JustEngagedWith(who);
+        }
+
+        void Schedule() override
+        {
+            events.ScheduleEvent(EKW_LIGHTNING, 4s);
+            events.ScheduleEvent(EKW_SYNAPSE, 12s);
+        }
+
+        void Execute(uint32 eventId) override
+        {
+            Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 100.0f, true);
+            if (!target)
+                target = me->GetVictim();
+            if (!target)
+                return;
+            if (eventId == EKW_LIGHTNING)
+            {
+                DoCast(target, SPELL_CHAIN_LIGHTNING);
+                events.Repeat(8s);
+            }
+            else
+            {
+                DoCast(target, SPELL_SIREN_SYNAPSE);
+                events.Repeat(25s);
+            }
+        }
     };
 
     struct npc_kaldros_crab_coa : public custom_world_boss_coa
@@ -2566,6 +2970,7 @@ void AddCoaCustomWorldBossScripts()
     new custom_script<npc_feather_storm_coa>("npc_feather_storm_coa");
     new custom_script<boss_kaldros_coa>("boss_kaldros_coa");
     new custom_script<npc_kaldros_crab_coa>("npc_kaldros_crab_coa");
+    new custom_script<npc_kaldros_witch_coa>("npc_kaldros_witch_coa");
     void AddCoaKaldrosInstanceScripts();
     AddCoaKaldrosInstanceScripts();
 }

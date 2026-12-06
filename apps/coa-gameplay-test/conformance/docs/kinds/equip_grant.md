@@ -22,3 +22,12 @@ equip. Omitting both produces a byte-identical scenario.
 
 Bloodmage: Eternal Curse 92114 (`specialization: 99`, `unlearn_after_specialization: [92114, 800157, 674]`, pair
 2534 / 2534 Rondel, skill line 173 Daggers).
+
+`refused_hand: "main_hand"` (ADR 1545, provisional; default `"off_hand"`, omitting it produces a byte-identical
+scenario) is for a grant whose main-hand item is itself refused without it: the unlearned arm only adds both items and
+sends the main-hand equip with `rejected: true`; the learned arm equips the main hand, then the off hand, both
+accepted. The verdict is `ok` when the main hand does not hold its item without the grant and both hands hold their
+items with it.
+
+Guardian: Polearm Training 802299 / 803832 / 807892, pair polearm 420 / shield 17190 (skill line 229). The unlearned
+polearm is refused with equip error 8 (`EQUIP_ERR_NO_REQUIRED_PROFICIENCY`) beside the reference shield.

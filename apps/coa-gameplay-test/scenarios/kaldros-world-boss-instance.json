@@ -132,6 +132,16 @@
       "within_ms": 3000
     },
     {
+      "action": "assert",
+      "label": "He is 2.4 times his model's size",
+      "actor": "raider",
+      "metric": "nearby_creature_scale",
+      "entry": 978080,
+      "min": 2.39,
+      "max": 2.41,
+      "within_ms": 3000
+    },
+    {
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 978080
@@ -153,12 +163,60 @@
     },
     {
       "action": "assert",
+      "label": "Three Naga Witches stand around the arena",
+      "actor": "raider",
+      "metric": "nearby_creature_count",
+      "entry": 978084,
+      "equals": 3,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "A Naga Witch casts Chain Lightning",
+      "actor": "raider",
+      "metric": "spell_go_count",
+      "spell": 700140,
+      "entry": 978084,
+      "min": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "Chain Lightning damages the player",
+      "actor": "raider",
+      "metric": "spell_damage_total",
+      "spell": 700140,
+      "caster_entry": 978084,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
       "label": "He calls his crab at 85% health",
       "actor": "raider",
       "metric": "nearby_creature_count",
       "entry": 978083,
       "min": 1,
       "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "His crab wears the plain crab display 5557",
+      "actor": "raider",
+      "metric": "nearby_creature_display",
+      "entry": 978083,
+      "equals": 5557,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "His crab is of normal size",
+      "actor": "raider",
+      "metric": "nearby_creature_scale",
+      "entry": 978083,
+      "min": 0.99,
+      "max": 1.01,
+      "within_ms": 3000
     },
     {
       "action": "assert",

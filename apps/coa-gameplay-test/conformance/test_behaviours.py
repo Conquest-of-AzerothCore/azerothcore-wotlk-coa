@@ -4074,6 +4074,21 @@ class HitRatioArmLeadTests(unittest.TestCase):
         _, (without,) = behaviour_scenario(CLASS_FILE, plain)
         self.assertLess(expectation.model['trial_limit'], without.model['trial_limit'])
 
+    def test_a_lead_wait_without_arm_casts_follows_the_auras_of_every_trial(self):
+        entry = {**marionette_lead_entry(), 'treatment': {'auras': [[823764, 1]], 'casts_wait_ms': 1100}}
+        scenario, _ = behaviour_scenario(CLASS_FILE, entry)
+        steps = run.validate(scenario)['steps']
+        leads = [index for index, step in enumerate(steps) if step['action'] == 'wait'
+                 and str(step.get('label', '')).endswith(' lead')]
+        self.assertEqual([steps[index]['label'] for index in leads],
+                         [f'treatment trial {trial} lead' for trial in range(1, entry['trials'] + 1)])
+        for index in leads:
+            self.assertEqual(steps[index]['ms'], 1100)
+            self.assertEqual(steps[index - 1]['action'], 'set_aura')
+            after = min(at for at in range(index + 1, len(steps)) if steps[at]['action'] == 'cast')
+            self.assertEqual(steps[after]['spell'], MALEFIC_WRATH)
+        self.assertIn('the treatment arm waits 1100 ms after its auras before the observed cast', scenario['contract'])
+
     def test_the_lead_wait_precedes_every_treatment_cast_of_a_crit_rate(self):
         entry = marionette_lead_entry('crit_rate')
         scenario, _ = behaviour_scenario(CLASS_FILE, entry)
@@ -4103,7 +4118,7 @@ class HitRatioArmLeadTests(unittest.TestCase):
 
     def test_bad_leads_are_refused(self):
         entry = marionette_lead_entry()
-        for treatment in ({'casts_wait_ms': 500}, {'casts': [MARIONETTE], 'casts_wait_ms': -1},
+        for treatment in ({'casts': [MARIONETTE], 'casts_wait_ms': -1},
                           {'casts': [MARIONETTE], 'casts_wait_ms': 30001},
                           {'casts': [MARIONETTE], 'casts_wait_ms': 1.5},
                           {'casts': [MARIONETTE], 'auras_after_required': [[SPIRIT, 5]]},
@@ -14414,6 +14429,7 @@ from test_cost_gate_relocate import CostGateRelocateBeforeAttemptTests  # noqa: 
 from test_cost_gate_aura_removal import CostGateCooldownOnEventTests  # noqa: E402,F401
 from test_cost_gate_cast_end import CostGateCooldownFromCastEndTests  # noqa: E402,F401
 from test_cost_gate_excluding_aura import CostGateExcludingAuraTests  # noqa: E402,F401
+from test_cost_gate_power_force_crit import CostGatePowerForceCritTests  # noqa: E402,F401
 from test_dispel_count_group import DispelCountGroupTests  # noqa: E402,F401
 from test_cast_applies_aura_ranged_slot import CastAppliesAuraRangedSlotTests  # noqa: E402,F401
 from test_cast_applies_aura_target_auras import CastAppliesAuraTargetAurasTests  # noqa: E402,F401
