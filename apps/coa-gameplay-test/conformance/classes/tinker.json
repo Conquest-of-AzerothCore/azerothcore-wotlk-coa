@@ -346,6 +346,37 @@
       "dummy_distance": 7,
       "base_mana_per_attempt": true,
       "baseline": true
+    },
+    {
+      "aura": 572367,
+      "name": "Ventilation (direct magic damage taken)",
+      "tooltip": "Direct magic damage taken now has a $h% chance to increase all magic resistances of allies within $572369a1 yds of you by $572369s1 for $572369d.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "Direct magic damage taken",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 572369,
+      "proc_spell_source": "A proc casts Steam Vent 572369 from the caster on every ally within its radius, the caster included (AscensionTinkerEvents.cpp:192-194, Allies(player, player, Radius)); the caster is the only player, so each proc is one cast of 572369 by the caster",
+      "events_per_proc": 1,
+      "handler": "AscensionTinkerEvents.cpp:105-107 rolls Chance(player, 572367) = DBC ProcChance 50 on a direct (not periodic) magic damage event taken by the caster; the spell_proc row (572367, ProcFlags 1048575, Chance 100) leaves only the script roll",
+      "dbc": {
+        "572367": {
+          "ProcChance": 50,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "sized_attempts": 29079
     }
   ],
   "triggers": [
@@ -6272,6 +6303,1663 @@
       "wait_ms": 300,
       "expire_ms": 500,
       "observe_source": "503549 Effect[0] aura 344 and Effect[1] aura 345, BasePoints 8 + 1 die, RealPointsPerLevel 0.25: plan C1 states the server amount 20 at level 60; the aura is set on the caster after the control read (the proc itself is the rate claim 56) and its effect amount read."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (3 charges, 15 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 15 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 15000,
+      "target": "caster",
+      "observe_source": "SpellCharges.dbc row 560750 -> Category 13 (SpellChargesCategory.dbc: 3 charges, 15000 ms recharge), shared by all beacons. Spends 3 charges one cast at a time, confirms the 4th is refused, brackets the recharge at 5%."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (shares its charge pool with other Beacons)",
+      "kind": "metric_delta",
+      "variant": "shared_pool",
+      "label_suffix": "shared_pool",
+      "quote": "Shares a cooldown with other Beacons",
+      "learn": [
+        560750,
+        801801
+      ],
+      "trigger_spell": 801801,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 560750
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "SpellCharges.dbc puts all nine beacon spells in Category 13 (3 charges, 15000 ms). Reads the charges of Replenishment Beacon (3) before and after one real cast of Restorative Beacon 801801 (2): the shared pool is spent by another beacon."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (3 charges, 15 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 15 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 15000,
+      "target": "caster",
+      "observe_source": "SpellCharges.dbc row 560754 -> Category 13 (SpellChargesCategory.dbc: 3 charges, 15000 ms recharge), shared by all beacons. Spends 3 charges one cast at a time, confirms the 4th is refused, brackets the recharge at 5%."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (shares its charge pool with other Beacons)",
+      "kind": "metric_delta",
+      "variant": "shared_pool",
+      "label_suffix": "shared_pool",
+      "quote": "Shares a cooldown with other Beacons",
+      "learn": [
+        560754,
+        801801
+      ],
+      "trigger_spell": 801801,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 560754
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "SpellCharges.dbc puts all nine beacon spells in Category 13 (3 charges, 15000 ms). Reads the charges of Alarm Beacon (3) before and after one real cast of Restorative Beacon 801801 (2): the shared pool is spent by another beacon."
+    },
+    {
+      "spell": 803802,
+      "name": "Build: Shield Beacon (3 charges, 15 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 15 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 15000,
+      "target": "caster",
+      "observe_source": "SpellCharges.dbc row 803802 -> Category 13 (SpellChargesCategory.dbc: 3 charges, 15000 ms recharge), shared by all beacons. Spends 3 charges one cast at a time, confirms the 4th is refused, brackets the recharge at 5%."
+    },
+    {
+      "spell": 803802,
+      "name": "Build: Shield Beacon (shares its charge pool with other Beacons)",
+      "kind": "metric_delta",
+      "variant": "shared_pool",
+      "label_suffix": "shared_pool",
+      "quote": "Shares a cooldown with other Beacons",
+      "learn": [
+        803802,
+        801801
+      ],
+      "trigger_spell": 801801,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 803802
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "SpellCharges.dbc puts all nine beacon spells in Category 13 (3 charges, 15000 ms). Reads the charges of Shield Beacon (3) before and after one real cast of Restorative Beacon 801801 (2): the shared pool is spent by another beacon."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (summons beacon 500361 for 10 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d",
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500361
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9300,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9000,
+          9900
+        ],
+        "expired": [
+          10100,
+          11000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "560754 Effect[1] SPELL_EFFECT_SUMMON MiscValue 500361, duration 10000 ms (SpellDuration.dbc, $d). Uncast control 0; owned_creature_count(500361) reads 1 inside the stated window and 0 after the +10% bound."
+    },
+    {
+      "spell": 803802,
+      "name": "Build: Shield Beacon (summons beacon 55036 for 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d",
+      "trigger_spell": 803802,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 55036
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14000,
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13600,
+          14800
+        ],
+        "expired": [
+          15200,
+          16400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "803802 Effect[1] SPELL_EFFECT_SUMMON MiscValue 55036, duration 15000 ms (SpellDuration.dbc, $d). Uncast control 0; owned_creature_count(55036) reads 1 inside the stated window and 0 after the +10% bound."
+    },
+    {
+      "spell": 707688,
+      "name": "Power Module (casting it ends the other Module on the first ally)",
+      "kind": "metric_delta",
+      "variant": "one_module",
+      "label_suffix": "one_module",
+      "quote": "Only one Module per Tinker can be active.",
+      "learn": [
+        707688,
+        803663
+      ],
+      "trigger_spell": 707688,
+      "target": "ally2",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 803663
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_casts": [
+          803663
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 707688
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Power Module 707688 is cast after the Tinker's 803663; the new Module holds its aura on its own recipient"
+          }
+        ]
+      },
+      "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 707688 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 803663 (cast at it as the option's pre-trigger cast) and loses it when 707688 is cast. Tooltip: Only one Module per Tinker can be active.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 803663,
+      "name": "Mana Module (casting it ends the other Module on the first ally)",
+      "kind": "metric_delta",
+      "variant": "one_module",
+      "label_suffix": "one_module",
+      "quote": "Only one Module per Tinker can be active.",
+      "learn": [
+        707688,
+        803663
+      ],
+      "trigger_spell": 803663,
+      "target": "ally2",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 707688
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_casts": [
+          707688
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803663
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Mana Module 803663 is cast after the Tinker's 707688; the new Module holds its aura on its own recipient"
+          }
+        ]
+      },
+      "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 803663 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 707688 (cast at it as the option's pre-trigger cast) and loses it when 803663 is cast. Tooltip: Only one Module per Tinker can be active.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 680315,
+      "name": "Greater Power Module (casting it ends the other Module on the first ally)",
+      "kind": "metric_delta",
+      "variant": "one_module",
+      "label_suffix": "one_module",
+      "quote": "Only one Module per Tinker can be active.",
+      "learn": [
+        680315,
+        803663
+      ],
+      "trigger_spell": 680315,
+      "target": "caster",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 803663
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_casts": [
+          803663
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 680315
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Greater Power Module 680315 is cast after the Tinker's 803663; the new Module holds its aura on its own recipient"
+          }
+        ]
+      },
+      "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 680315 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 803663 (cast at it as the option's pre-trigger cast) and loses it when 680315 is cast. Tooltip: Only one Module per Tinker can be active.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 803665,
+      "name": "Greater Mana Module (casting it ends the other Module on the first ally)",
+      "kind": "metric_delta",
+      "variant": "one_module",
+      "label_suffix": "one_module",
+      "quote": "Only one Module per Tinker can be active.",
+      "learn": [
+        707688,
+        803665
+      ],
+      "trigger_spell": 803665,
+      "target": "caster",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 707688
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_casts": [
+          707688
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803665
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Greater Mana Module 803665 is cast after the Tinker's 707688; the new Module holds its aura on its own recipient"
+          }
+        ]
+      },
+      "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 803665 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 707688 (cast at it as the option's pre-trigger cast) and loses it when 803665 is cast. Tooltip: Only one Module per Tinker can be active.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 707688,
+      "name": "Power Module (an ally gains 232 attack power and 232 ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "ally_ap",
+      "label_suffix": "ally_ap",
+      "quote": "Activates power module on an allied player, increasing attack power by $s1 for $d.",
+      "learn": [
+        707688
+      ],
+      "trigger_spell": 707688,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 285,
+      "expected": 517,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "ranged_attack_power",
+            "fields": {},
+            "before_expected": 236,
+            "expected": 468,
+            "tolerance": 0,
+            "source": "707688 Effect[1] aura 124 SPELL_AURA_MOD_RANGED_ATTACK_POWER BasePoints 231 + 1 = 232 (Spell.dbc)"
+          }
+        ]
+      },
+      "expected_source": "707688 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER BasePoints 231 + DieSides 1 = 232 (Spell.dbc); C0 aura_amount e0 reads 232. The ally's attack power reads the class reference 285 before and 285+232 after."
+    },
+    {
+      "spell": 680315,
+      "name": "Greater Power Module (an ally gains 232 attack power and 232 ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "ally_ap",
+      "label_suffix": "ally_ap",
+      "quote": "Activates power module on raid and party members, increasing attack power by $s1 for $d.",
+      "learn": [
+        680315
+      ],
+      "trigger_spell": 680315,
+      "target": "caster",
+      "measure_actor": "ally",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 285,
+      "expected": 517,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "ranged_attack_power",
+            "fields": {},
+            "before_expected": 236,
+            "expected": 468,
+            "tolerance": 0,
+            "source": "680315 Effect[1] aura 124 SPELL_AURA_MOD_RANGED_ATTACK_POWER BasePoints 231 + 1 = 232 (Spell.dbc)"
+          }
+        ]
+      },
+      "expected_source": "680315 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER BasePoints 231 + DieSides 1 = 232 (Spell.dbc); C0 aura_amount e0 reads 232. The ally's attack power reads the class reference 285 before and 285+232 after."
+    },
+    {
+      "spell": 803552,
+      "name": "Nanobot Recharger (first tick at 5 s restores 82 mana)",
+      "kind": "metric_delta",
+      "variant": "tick1",
+      "label_suffix": "tick1",
+      "quote": "Send Nanobots to an ally, regenerating ${$m1} mana every $t1 sec for $d.",
+      "learn": [
+        803552
+      ],
+      "trigger_spell": 803552,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 803552,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 82,
+      "wait_ms": 5500,
+      "tolerance": 0,
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected_source": "803552 Effect[0] aura 24 SPELL_AURA_PERIODIC_ENERGIZE power 0, amplitude 5000 ms, BasePoints 12 (script-scaled to 82, C0 read 82), duration index 3 = 60000 ms; the ally starts at 0 mana and the first tick falls at 5 s: one energize of 82 at 5.5 s."
+    },
+    {
+      "spell": 803552,
+      "name": "Nanobot Recharger (two ticks by 10.5 s restore 164 mana)",
+      "kind": "metric_delta",
+      "variant": "tick2",
+      "label_suffix": "tick2",
+      "quote": "Send Nanobots to an ally, regenerating ${$m1} mana every $t1 sec for $d.",
+      "learn": [
+        803552
+      ],
+      "trigger_spell": 803552,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 803552,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 164,
+      "wait_ms": 10500,
+      "tolerance": 0,
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected_source": "Same aura: the second tick falls at 10 s, a third would need 15 s: 164 at 10.5 s."
+    },
+    {
+      "spell": 803552,
+      "name": "Nanobot Recharger (the Nanobots last 60 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Send Nanobots to an ally, regenerating ${$m1} mana every $t1 sec for $d.",
+      "learn": [
+        803552
+      ],
+      "trigger_spell": 803552,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 803552
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 58000,
+      "expiry_wait_ms": 4000,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "game_time": {
+        "after": [
+          54000,
+          59900
+        ],
+        "expired": [
+          60100,
+          66000
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "expected_source": "803552 DurationIndex 3 = 60000 ms (SpellDuration.dbc, $d). Uncast control 0; the ally holds the aura inside game_time [54000, 59900] (-10% bound) and not inside [60100, 66000] (+10% bound).",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 803631,
+      "kind": "peaceful_resurrect",
+      "variant": "peaceful",
+      "label_suffix": "peaceful",
+      "name": "Defibrillate (resurrects a dead ally with 820 health and 1030 mana out of combat, refused in combat)",
+      "quote": "Brings up to $i dead allies within $a1 yds back to life with $s1 health",
+      "combat_cast": 500232,
+      "claims": [
+        {
+          "claim": "health",
+          "quote": "Brings up to $i dead allies within $a1 yds back to life with $s1 health"
+        },
+        {
+          "claim": "mana",
+          "quote": "and $q1 mana."
+        },
+        {
+          "claim": "refusal",
+          "quote": "Cannot be cast when in combat."
+        }
+      ],
+      "observe_source": "Defibrillate 803631: Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW, EffectBasePoints[0] 819 + DieSides 1 = 820 health ($s1), EffectMiscValue[0] 1030 mana ($q1); Attributes 268500992 holds SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL, so Spell::CheckCast refuses the cast in combat with SPELL_FAILED_AFFECTING_COMBAT. The dead ally first answers with no offer (stays dead); out of combat the cast completes and the ally accepts and reads alive with 820 health and 1030 mana; the ally dies again, the caster casts Sticky Bomb 500232 (instant, hostile aura) at the dummy, waits past the global cooldown and the same cast is refused. Only one dead ally is raised (the up-to-5 count is not read)."
+    },
+    {
+      "spell": 520445,
+      "name": "Auto Resuscitation Device (the device lasts 20 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Attach a resuscitation device to your target ally for $d.",
+      "learn": [
+        520445
+      ],
+      "trigger_spell": 520445,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 520445
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 20000,
+      "expiry_wait_ms": 4000,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "game_time": {
+        "after": [
+          19500,
+          21400
+        ],
+        "expired": [
+          23500,
+          25500
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "expected_source": "520445 DurationIndex 18 = 20000 ms (SpellDuration.dbc, $d); CastingTimeIndex 16 = 1500 ms, so the aura starts at game time 1500 ms after the cast. Uncast control 0; present at 90% of the duration (19500 ms) up to just before its end (21400 ms), absent from 110% (23500 ms)."
+    },
+    {
+      "spell": 505327,
+      "name": "Medical Degree (Med Pack cooldown +30 sec)",
+      "kind": "metric_delta",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "Increases the cooldown of Med Pack by 30 sec,",
+      "learn": [
+        502536
+      ],
+      "trigger_spell": 502536,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 502536
+      },
+      "before_expected": 59500,
+      "expected": 89500,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1
+      },
+      "expected_source": "Med Pack 502536 RecoveryTime 60000 ms; Medical Degree 505327 Effect[0] aura 107 SPELLMOD_COOLDOWN (misc 11) BasePoints 29999 + 1 = +30000 ms (Spell.dbc). cooldown_ms is read 500 ms after the cast; the 100 ms band covers the harness step overhead (read 59494 for 60000 after the 500 ms wait) and is far below the 30000 ms shift."
+    },
+    {
+      "spell": 505327,
+      "name": "Medical Degree (Med Pack reaches up to 4 additional allies)",
+      "kind": "metric_delta",
+      "variant": "extra_targets",
+      "label_suffix": "extra_targets",
+      "quote": "but allows it to affect up to 4 additional targets around your ally.",
+      "learn": [
+        502536
+      ],
+      "trigger_spell": 502536,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 502536
+      },
+      "before_expected": 1,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 6,
+        "sum_all_players": true,
+        "reach_source": "Med Pack 502536 targets are single friendly (ImplicitTargetA 21); the extra targets come from Medical Degree 505327 Effect[1] aura 107 SPELLMOD_JUMP_TARGETS (misc 17) +4: ally5 and ally6 stand in raid subgroups outside the caster's party, so only a spell that reaches the raid (not the party) counts them; the entry reads their auras as part of the total."
+      },
+      "expected_source": "Without the talent one Med Pack aura (on the target ally); with it up to 4 additional targets around the ally (BasePoints 4 + 1... per tooltip 'up to 4 additional targets'): 1 + 4 = 5 auras among the caster and six grouped allies (7 candidates)."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (a Warrior ally gains 5 Rage (50) per pulse)",
+      "kind": "metric_delta",
+      "variant": "pulse_rage",
+      "label_suffix": "pulse_rage",
+      "quote": "Throw down a replenishment beacon for $d which projects a force field restoring $/10;560751s1 Rage,",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 1,
+        "power": 1
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Replenishment Beacon 500360 pulses every 2500 ms (AscensionTinkerSummons.cpp:364, 500360 first event at 2500 ms; Beacon Replenishment 560751 Effect[0..2] amplitude 2500 = $560751T1). Effect[0] BasePoints 49 + 1 = 50 internal Rage units = $/10;560751s1 = 5 Rage; the tooltip lists the same amount for Energy, Focus and Runic Power (5 each; Rage and Runic Power are stored x10)."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (two pulses by 5.6 s give a Warrior ally 10 Rage)",
+      "kind": "metric_delta",
+      "variant": "pulse_rage_two",
+      "label_suffix": "pulse_rage_two",
+      "quote": "Throw down a replenishment beacon for $d which projects a force field restoring $/10;560751s1 Rage,",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 0,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 1,
+        "power": 1
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Replenishment Beacon 500360 pulses every 2500 ms (AscensionTinkerSummons.cpp:364, 500360 first event at 2500 ms; Beacon Replenishment 560751 Effect[0..2] amplitude 2500 = $560751T1). Effect[0] BasePoints 49 + 1 = 50 internal Rage units = $/10;560751s1 = 5 Rage; the tooltip lists the same amount for Energy, Focus and Runic Power (5 each; Rage and Runic Power are stored x10). A third pulse would need 7500 ms."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (no pulse before 2.2 s: a Warrior ally still has 0 Rage)",
+      "kind": "metric_delta",
+      "variant": "pulse_rage_none",
+      "label_suffix": "pulse_rage_none",
+      "quote": "Throw down a replenishment beacon for $d which projects a force field restoring $/10;560751s1 Rage,",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2200,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 1,
+        "power": 1
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Replenishment Beacon 500360 pulses every 2500 ms (AscensionTinkerSummons.cpp:364, 500360 first event at 2500 ms; Beacon Replenishment 560751 Effect[0..2] amplitude 2500 = $560751T1). Effect[0] BasePoints 49 + 1 = 50 internal Rage units = $/10;560751s1 = 5 Rage; the tooltip lists the same amount for Energy, Focus and Runic Power (5 each; Rage and Runic Power are stored x10). The first pulse falls at 2500 ms."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (a Rogue ally gains 5 Energy per pulse)",
+      "kind": "metric_delta",
+      "variant": "pulse_energy",
+      "label_suffix": "pulse_energy",
+      "quote": "Energy, Focus, Runic Power and $560819s1% base mana every $560751T1 sec to allies.",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 4,
+        "power": 3
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Replenishment Beacon 500360 pulses every 2500 ms (AscensionTinkerSummons.cpp:364, 500360 first event at 2500 ms; Beacon Replenishment 560751 Effect[0..2] amplitude 2500 = $560751T1). Effect[0] BasePoints 49 + 1 = 50 internal Rage units = $/10;560751s1 = 5 Rage; the tooltip lists the same amount for Energy, Focus and Runic Power (5 each; Rage and Runic Power are stored x10)."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (a Ranger ally gains 5 Focus per pulse)",
+      "kind": "metric_delta",
+      "variant": "pulse_focus",
+      "label_suffix": "pulse_focus",
+      "quote": "Energy, Focus, Runic Power and $560819s1% base mana every $560751T1 sec to allies.",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 21,
+        "power": 2
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Replenishment Beacon 500360 pulses every 2500 ms (AscensionTinkerSummons.cpp:364, 500360 first event at 2500 ms; Beacon Replenishment 560751 Effect[0..2] amplitude 2500 = $560751T1). Effect[0] BasePoints 49 + 1 = 50 internal Rage units = $/10;560751s1 = 5 Rage; the tooltip lists the same amount for Energy, Focus and Runic Power (5 each; Rage and Runic Power are stored x10)."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (a Tinker ally gains 5% base mana (87) per pulse)",
+      "kind": "metric_delta",
+      "variant": "pulse_mana",
+      "label_suffix": "pulse_mana",
+      "quote": "Energy, Focus, Runic Power and $560819s1% base mana every $560751T1 sec to allies.",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 87,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 28,
+        "power": 0
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Beacon Replenishment 560819 Effect[0] BasePoints 4 + 1 = 5 % ($560819s1); the beacon grants CalculatePct(base mana 1740 at level 60, 5) = 87 mana (base_mana of the class file, read in player_class_stats) to every ally in 15 yd each pulse."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (a class 23 ally gains 5 Runic Power (50) per pulse)",
+      "kind": "metric_delta",
+      "variant": "pulse_runic",
+      "label_suffix": "pulse_runic",
+      "quote": "Energy, Focus, Runic Power and $560819s1% base mana every $560751T1 sec to allies.",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 23,
+        "power": 6
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Replenishment Beacon 500360 pulses every 2500 ms (AscensionTinkerSummons.cpp:364, 500360 first event at 2500 ms; Beacon Replenishment 560751 Effect[0..2] amplitude 2500 = $560751T1). Effect[0] BasePoints 49 + 1 = 50 internal Rage units = $/10;560751s1 = 5 Rage; the tooltip lists the same amount for Energy, Focus and Runic Power (5 each; Rage and Runic Power are stored x10)."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (summons beacon 500360 for 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d",
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500360
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14000,
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13600,
+          14800
+        ],
+        "expired": [
+          15200,
+          16400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "560750 Effect[1] SPELL_EFFECT_SUMMON MiscValue 500360, DurationIndex 8 = 15000 ms (SpellDuration.dbc, $d). Uncast control 0; owned_creature_count(500360) reads 1 inside game_time [13600, 14800] ms and 0 inside [15200, 16400] ms."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (Overcharge restores 10% of the maximum mana of an ally)",
+      "kind": "metric_delta",
+      "variant": "overcharge_mana",
+      "label_suffix": "overcharge_mana",
+      "quote": "Overcharge: Restores $560753s1% maximum mana to all allies within 15 yds.",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        560750
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "setup_casts": [
+        560750
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.1,
+      "tolerance": 0.003,
+      "wait_ms": 1500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "observe_source": "Overcharge 524835 with Beacon Charging 524834 gives each ally within 15 yd of a Replenishment Beacon CalculatePct(max mana, Amount(560753)) = 10% (560753 Effect[0] BasePoints 9 + 1 = 10, AscensionTinkerSummons.cpp:209-221); the beacon is built first (before the gate is learned the Overcharge is refused and the ally's mana, set to 0 each phase, stays 0). The grouped ally's mana reads 0 before and 10% of its maximum after; the beacon's own mana pulse (first at 2.5 s) falls after the 1.5 s read. The beacon's own pulse (87 mana, first at 2.5 s from the cast) lands in both phases before the read (about 0.04 of the maximum), so the entry judges the gain of the Overcharge: after less before, 0.1.",
+      "expected_gain": 0.1
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (one feared ally of two is freed by the first pulse)",
+      "kind": "metric_delta",
+      "variant": "alarm_one_pulse",
+      "label_suffix": "alarm_one_pulse",
+      "quote": "removing fear, charm and sleep effects from up to $?s705811[2][1] all$?s705811[ies][y] within $560755a1 yds every $560755t1 sec.",
+      "learn": [
+        560754
+      ],
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 5782
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "sum_all_players": true,
+        "ally_auras": [
+          [
+            5782,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            5782,
+            1,
+            "ally2",
+            "ally2"
+          ]
+        ]
+      },
+      "expected_source": "Alarm Beacon 500361 pulses every 1000 ms (Alarm Field 560755 amplitude 1000, radius 20 yd) and each pulse removes the Fear, Charm and Sleep mechanics from at most 1 ally, 2 with Cybernetic Revivification 705811 (AscensionTinkerSummons.cpp:569-579, the limit resets each pulse). Two allies carry Fear 5782 (10 s); at 1.5 s one pulse (at 1 s) has run."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (both feared allies are freed by the second pulse)",
+      "kind": "metric_delta",
+      "variant": "alarm_second_pulse",
+      "label_suffix": "alarm_second_pulse",
+      "quote": "removing fear, charm and sleep effects from up to $?s705811[2][1] all$?s705811[ies][y] within $560755a1 yds every $560755t1 sec.",
+      "learn": [
+        560754
+      ],
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 5782
+      },
+      "before_expected": 2,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "sum_all_players": true,
+        "ally_auras": [
+          [
+            5782,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            5782,
+            1,
+            "ally2",
+            "ally2"
+          ]
+        ]
+      },
+      "expected_source": "Alarm Beacon 500361 pulses every 1000 ms (Alarm Field 560755 amplitude 1000, radius 20 yd) and each pulse removes the Fear, Charm and Sleep mechanics from at most 1 ally, 2 with Cybernetic Revivification 705811 (AscensionTinkerSummons.cpp:569-579, the limit resets each pulse). Two pulses (1 s and 2 s) free one ally each."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (with Cybernetic Revivification both feared allies are freed by the first pulse)",
+      "kind": "metric_delta",
+      "variant": "alarm_two_with_705811",
+      "label_suffix": "alarm_two_with_705811",
+      "quote": "removing fear, charm and sleep effects from up to $?s705811[2][1] all$?s705811[ies][y] within $560755a1 yds every $560755t1 sec.",
+      "learn": [
+        560754,
+        705811
+      ],
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 5782
+      },
+      "before_expected": 2,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "sum_all_players": true,
+        "ally_auras": [
+          [
+            5782,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            5782,
+            1,
+            "ally2",
+            "ally2"
+          ]
+        ]
+      },
+      "expected_source": "Alarm Beacon 500361 pulses every 1000 ms (Alarm Field 560755 amplitude 1000, radius 20 yd) and each pulse removes the Fear, Charm and Sleep mechanics from at most 1 ally, 2 with Cybernetic Revivification 705811 (AscensionTinkerSummons.cpp:569-579, the limit resets each pulse). Cybernetic Revivification 705811 raises the limit to 2."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (a sleeping ally is freed)",
+      "kind": "metric_delta",
+      "variant": "alarm_sleep",
+      "label_suffix": "alarm_sleep",
+      "quote": "removing fear, charm and sleep effects from up to $?s705811[2][1] all$?s705811[ies][y] within $560755a1 yds every $560755t1 sec.",
+      "learn": [
+        560754
+      ],
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 2637
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "sum_all_players": true,
+        "ally_auras": [
+          [
+            2637,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "expected_source": "Alarm Beacon 500361 pulses every 1000 ms (Alarm Field 560755 amplitude 1000, radius 20 yd) and each pulse removes the Fear, Charm and Sleep mechanics from at most 1 ally, 2 with Cybernetic Revivification 705811 (AscensionTinkerSummons.cpp:569-579, the limit resets each pulse). One ally carries Hibernate 2637 (Sleep mechanic, 20 s)."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (a charmed ally is freed)",
+      "kind": "metric_delta",
+      "variant": "alarm_charm",
+      "label_suffix": "alarm_charm",
+      "quote": "removing fear, charm and sleep effects from up to $?s705811[2][1] all$?s705811[ies][y] within $560755a1 yds every $560755t1 sec.",
+      "learn": [
+        560754
+      ],
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 605
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "sum_all_players": true,
+        "ally_auras": [
+          [
+            605,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "expected_source": "Alarm Beacon 500361 pulses every 1000 ms (Alarm Field 560755 amplitude 1000, radius 20 yd) and each pulse removes the Fear, Charm and Sleep mechanics from at most 1 ally, 2 with Cybernetic Revivification 705811 (AscensionTinkerSummons.cpp:569-579, the limit resets each pulse). One ally carries Mind Control 605 (Charm mechanic, 60 s)."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (Overcharge dispels one harmful magic effect of two)",
+      "kind": "metric_delta",
+      "variant": "overcharge_magic",
+      "label_suffix": "overcharge_magic",
+      "quote": "Overcharge: Dispels $560757s1 harmful magic and curse effect from all allies within 15 yds.",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        560754
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "setup_casts": [
+        560754
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "metric": "aura",
+      "fields": {
+        "spell": 770
+      },
+      "fields_sum": {
+        "spell": 116
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            770,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            116,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "observe_source": "Overcharge 524835 with Beacon Charging 524834 casts Overcharge: Alarm 560757 (AscensionTinkerSummons.cpp:209-221): Effect[0] SPELL_EFFECT_DISPEL MiscValue 1 (magic) and Effect[1] MiscValue 2 (curse), BasePoints 0 + 1 = one effect each ($560757s1). Without the gate Overcharge is refused (before reading). The ally carries Faerie Fire 770 and Frostbolt 116 (Dispel 1 magic): exactly one is removed."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (Overcharge dispels a curse)",
+      "kind": "metric_delta",
+      "variant": "overcharge_curse",
+      "label_suffix": "overcharge_curse",
+      "quote": "Overcharge: Dispels $560757s1 harmful magic and curse effect from all allies within 15 yds.",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        560754
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "setup_casts": [
+        560754
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "metric": "aura",
+      "fields": {
+        "spell": 1490
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            1490,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "observe_source": "Overcharge 524835 with Beacon Charging 524834 casts Overcharge: Alarm 560757 (AscensionTinkerSummons.cpp:209-221): Effect[0] SPELL_EFFECT_DISPEL MiscValue 1 (magic) and Effect[1] MiscValue 2 (curse), BasePoints 0 + 1 = one effect each ($560757s1). Without the gate Overcharge is refused (before reading). The ally carries Curse of the Elements 1490 (Dispel 2 curse): removed."
+    },
+    {
+      "spell": 803663,
+      "name": "Mana Module (an ally regenerates 33 mana every 5 seconds)",
+      "kind": "metric_delta",
+      "variant": "ally_regen",
+      "label_suffix": "ally_regen",
+      "quote": "Empower an ally with a mana module, restoring $s1 mana every 5 seconds for $d.",
+      "learn": [
+        803663
+      ],
+      "trigger_spell": 803663,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 6.6,
+      "expected_gain": 6.6,
+      "tolerance": 0.05,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_arm": {
+        "allies": 1
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "803663 Effect[0] aura 85 SPELL_AURA_MOD_POWER_REGEN (mana), BasePoints 32 + 1 = 33 mana per 5 seconds ($s1; C0 aura_amount reads 33), i.e. a flat regeneration rate of 6.6 mana per second on the recipient (UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER)."
+    },
+    {
+      "spell": 803665,
+      "name": "Greater Mana Module (an ally regenerates 33 mana every 5 seconds)",
+      "kind": "metric_delta",
+      "variant": "ally_regen",
+      "label_suffix": "ally_regen",
+      "quote": "Empower nearby party and raid members with a mana module, restoring $s1 mana every 5 seconds for $d.",
+      "learn": [
+        803665
+      ],
+      "trigger_spell": 803665,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 6.6,
+      "expected_gain": 6.6,
+      "tolerance": 0.05,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_arm": {
+        "allies": 1
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "803665 Effect[0] aura 85 SPELL_AURA_MOD_POWER_REGEN (mana), BasePoints 32 + 1 = 33 mana per 5 seconds ($s1; C0 aura_amount reads 33), i.e. a flat regeneration rate of 6.6 mana per second on the recipient (UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER)."
+    },
+    {
+      "spell": 502536,
+      "name": "Med Pack (heals 6 ticks of 208-211, x0.8, over 6 s)",
+      "kind": "metric_delta",
+      "variant": "heal_total",
+      "label_suffix": "heal_total",
+      "quote": "Toss a med pack to an ally, healing for ${($d*1000/$T1)*($m1+$SP*.2)} over $d and cleanses all bleed, poison and disease effects.",
+      "learn": [
+        502536
+      ],
+      "trigger_spell": 502536,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "spell_effective_heal_total",
+      "fields": {
+        "spell": 502536,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1002,
+      "after_at_least": 996,
+      "after_at_most": 1008,
+      "tolerance": 0,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          2000,
+          10000
+        ]
+      },
+      "expected_source": "Med Pack 502536 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL, amplitude 1000 ms, duration index 32 = 6000 ms: 6 ticks ($d*1000/$T1). BasePoints 199 + 1..4 (DieSides 4) + 2.02244 per level over BaseLevel 56 (60-56 = 4: +8) = 208..211 per tick, rolled once per aura; the class tuning aura 887016 takes 20% of healing done (X-1: floor(x0.8) per tick, 166..168), no spell power: 6 x 166..168 = 996..1008. The ally starts at 2000 of 10000 health so every tick is effective."
+    },
+    {
+      "spell": 502536,
+      "name": "Med Pack (cleanses bleeds, poisons and diseases)",
+      "kind": "metric_delta",
+      "variant": "cleanse",
+      "label_suffix": "cleanse",
+      "quote": "Toss a med pack to an ally, healing for ${($d*1000/$T1)*($m1+$SP*.2)} over $d and cleanses all bleed, poison and disease effects.",
+      "learn": [
+        502536
+      ],
+      "trigger_spell": 502536,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 772
+      },
+      "fields_sum": {
+        "spell": 1822
+      },
+      "before_expected": 2,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            772,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            1822,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            55095,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            55078,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            2818,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            25810,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 55095
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Fever 55095 (disease) is removed by the Med Pack cleanse 806158"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 55078
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Blood Plague 55078 (disease)"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 2818
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Deadly Poison 2818 (poison)"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 25810
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Crippling Poison 25810 (poison)"
+          }
+        ]
+      },
+      "expected_source": "Med Pack 502536 Effect[2] SPELL_EFFECT_TRIGGER_SPELL 806158 (misc 524287 mechanic mask) cleanses bleeds, poisons and diseases from the target ally. The ally carries Rend 772 and Rake 1822 (bleeds), Frost Fever 55095 and Blood Plague 55078 (diseases), Deadly Poison 2818 and Crippling Poison 25810 (poisons), all longer than the 1.5 s window; all six are gone after the cast."
+    },
+    {
+      "spell": 502536,
+      "name": "Med Pack (at 5000 spell power each tick adds 20%: 6 ticks of 1208-1211, x0.8)",
+      "kind": "metric_delta",
+      "variant": "heal_total_sp",
+      "label_suffix": "heal_total_sp",
+      "quote": "Toss a med pack to an ally, healing for ${($d*1000/$T1)*($m1+$SP*.2)} over $d and cleanses all bleed, poison and disease effects.",
+      "learn": [
+        502536
+      ],
+      "trigger_spell": 502536,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502536,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 5802,
+      "after_at_least": 5796,
+      "after_at_most": 5808,
+      "tolerance": 0,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          2000,
+          10000
+        ]
+      },
+      "expected_source": "Med Pack 502536 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL, amplitude 1000 ms, duration index 32 = 6000 ms: 6 ticks ($d*1000/$T1). BasePoints 199 + 1..4 (DieSides 4) + 2.02244 per level over BaseLevel 56 (60-56 = 4: +8) = 208..211 per tick, rolled once per aura; the class tuning aura 887016 takes 20% of healing done (X-1: floor(x0.8) per tick, 166..168), no spell power: 6 x 166..168 = 996..1008. The ally starts at 2000 of 10000 health so every tick is effective. With 5000 spell power each tick gains 0.2 x 5000 = 1000 ($SP*.2, the coefficient row 502536 0.2): (1208..1211) x 0.8 floored = 966..968 per tick, 5796..5808 in all.",
+      "player_spell_power": {
+        "amount": 5000,
+        "hit_arm": true
+      }
+    },
+    {
+      "spell": 803802,
+      "name": "Build: Shield Beacon (Overcharge shields an ally for 896-907 at 92 Stamina)",
+      "kind": "metric_delta",
+      "variant": "overcharge_shield",
+      "label_suffix": "overcharge_shield",
+      "quote": "Overcharge: Applies a shield to allies within $706829a yds, absorbing ${$560709m1*$<scalingbp>+$STA*1+$bh*1.5} damage, scaling with the ally's Stamina.",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        803802
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "setup_casts": [
+        803802
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 560709,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 901,
+      "after_at_least": 896,
+      "after_at_most": 907,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ],
+          [
+            560709,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "observe_source": "Overcharge 524835 with Beacon Charging 524834 casts Overcharge: Shield Beacon 560709 on every ally within Radius(706829) of a Shield Beacon (AscensionTinkerSummons.cpp:209-221). Effect[0] aura 69 SPELL_AURA_SCHOOL_ABSORB BasePoints 814 + 1d12 = 815..826 (Spell.dbc, the tooltip $560709m1) x ScalingBase(60) 0.98744 (0.0267291844 + 0.0048541098 x 60 + 0.0001859598 x 3600; tinker-scalingbp-single-curve) = 804..815, plus the ally's Stamina 92 (reference stat 2) x 1, plus 1.5 x healing power 0 = 896..907 truncated. Before the gate is learned Overcharge is refused (0)."
     }
   ],
   "player_observations": [],
