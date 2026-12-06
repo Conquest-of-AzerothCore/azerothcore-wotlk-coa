@@ -1091,6 +1091,7 @@ namespace
             _summons.DespawnAll();
             _tears.clear();
             _rp.CancelAll();
+            _landing.CancelAll();
             _rising = false;
             ApplyFlexHealth(me, SOGGOTH_HEALTH_OFFSET);
             Shield(HeraldsAlive());
@@ -1144,7 +1145,6 @@ namespace
 
         void Ground()
         {
-            _landing.CancelAll();
             me->RemoveAurasDueToSpell(SPELL_HOVER_FALL);
             me->SetHover(false);
             me->SetDisableGravity(false);
@@ -1188,6 +1188,7 @@ namespace
             me->SetReactState(shield ? REACT_PASSIVE : REACT_AGGRESSIVE);
             if (shield)
             {
+                _landing.CancelAll();
                 Ground();
                 me->SetVisible(false);
                 EnsureFocus();
@@ -1206,6 +1207,7 @@ namespace
             if (Creature* focus = BeamFocus(me))
                 focus->DespawnOrUnsummon();
             DoCastSelf(SPELL_HOVER_FALL, true);
+            _landing.CancelAll();
             _landing.Schedule(2s, [this](TaskContext) { Ground(); });
             DoZoneInCombat(me, 200.0f);
         }
