@@ -2786,6 +2786,146 @@
         ]
       },
       "observe_source": "Control of considered_frozen: Frost Nova and an instant Fire Blast (it breaks the nova root at 6000 ms) without Permafrost: Ice Rune 524930 attempted at 12000 ms is refused with 111."
+    },
+    {
+      "spell": 804060,
+      "name": "Permafrost Rune (damage taken ends the effect)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage taken will end the effect.",
+      "trigger_spell": 2136,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        122,
+        804060
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 2136,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the instant Fire Blast 2136 landed on the dummy."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 804060,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804060 has no AuraInterruptFlags in Spell.dbc. Frost Nova 122 freezes the dummy (the gate), Permafrost Rune 804060 is cast (aura 1 read), then an instant Fire Blast 2136 lands: the tooltip says damage ends the effect (0 expected). Observation only, no server change in a lot (fix note 03)."
+    },
+    {
+      "spell": 807842,
+      "name": "Glacial Rune (explodes after its delay)",
+      "kind": "event_delay",
+      "variant": "delay",
+      "label_suffix": "delay",
+      "quote": "explodes after $/1000;T1 sec",
+      "observe_spell": 805730,
+      "expected_ms": 1000,
+      "trials": 3,
+      "observe_source": "807842 CastingTimeIndex 206 = 1250 ms, Effect[0] 27 persistent area aura 23 with EffectAmplitude 1000 and EffectTriggerSpell 805730. The rune is placed when the cast ends and explodes one amplitude later: 1000 ms from the end of the cast (the cast packet stamped at the spell go) to the cast of 805730 (measured 975-993 ms in prove p22)."
+    },
+    {
+      "spell": 807842,
+      "name": "Glacial Rune (damage taken interrupts the freeze)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 2136,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        807842
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 3300,
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 2136,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the instant Fire Blast 2136 landed on the dummy."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 805730,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805730 (the freeze of the Glacial Rune explosion, aura 26) carries AuraInterruptFlags 4718592 without a damage bit. The rune is cast at the dummy and has exploded (aura 1 read), then an instant Fire Blast 2136 lands: the tooltip says damage may interrupt the effect (0 expected)."
     }
   ],
   "player_observations": [],
