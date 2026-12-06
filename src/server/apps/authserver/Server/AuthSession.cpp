@@ -32,6 +32,8 @@
 #include "TOTP.h"
 #include "Util.h"
 #include <boost/lexical_cast.hpp>
+#include <algorithm>
+#include <ctime>
 #include <utility>
 
 using boost::asio::ip::tcp;
@@ -116,7 +118,8 @@ static_assert(sizeof(sAuthReconnectProof_C) == (1 + 16 + 20 + 20 + 1));
 
 std::array<uint8, 16> VersionChallenge = { { 0xBA, 0xA3, 0x1E, 0x99, 0xA0, 0x0B, 0x21, 0x57, 0xFC, 0x37, 0x3F, 0xB3, 0x69, 0xCD, 0xD2, 0xF1 } };
 
-#define MAX_ACCEPTED_CHALLENGE_SIZE (sizeof(AUTH_LOGON_CHALLENGE_C) + 16)
+#define MAX_LEGACY_CHALLENGE_SIZE (sizeof(AUTH_LOGON_CHALLENGE_C) + 16)
+#define MAX_ACCEPTED_CHALLENGE_SIZE (MAX_LEGACY_CHALLENGE_SIZE + Acore::Hwid::MaxTrailerSize)
 
 #define AUTH_LOGON_CHALLENGE_INITIAL_SIZE 4
 #define REALM_LIST_PACKET_SIZE 5
@@ -127,6 +130,39 @@ uint16 constexpr ASCENSION_AUTH_CHALLENGE_SIZE = 0x0276;
 bool IsAscensionAuthChallenge(sAuthLogonChallenge_C const* challenge)
 {
     return challenge->error == ASCENSION_AUTH_MARKER && challenge->size == ASCENSION_AUTH_CHALLENGE_SIZE;
+}
+
+struct HwidBanRow
+{
+    uint8 Kind;
+    std::array<uint8, Acore::Hwid::HashSize> Hash;
+    Acore::Hwid::BanTerm Term;
+    std::string Reason;
+    std::string BannedBy;
+    uint32 AccountId;
+    uint64 AccountsWithHash;
+};
+
+bool IsHwidEnabled()
+{
+    return sConfigMgr->GetOption<bool>("HWID.Enabled", true);
+}
+
+std::vector<HwidBanRow> LoadHwidBanRows(PreparedQueryResult const& result)
+{
+    std::vector<HwidBanRow> rows;
+    if (!result)
+        return rows;
+
+    do
+    {
+        Field* fields = result->Fetch();
+        rows.push_back({ fields[0].Get<uint8>(), fields[1].Get<Binary, Acore::Hwid::HashSize>(),
+            { fields[2].Get<uint32>(), fields[3].Get<uint32>() }, fields[4].Get<std::string>(), fields[5].Get<std::string>(),
+            fields[6].Get<uint32>(), fields[7].Get<uint64>() });
+    } while (result->NextRow());
+
+    return rows;
 }
 
 template <typename Container>
@@ -199,6 +235,7 @@ bool AuthSession::Update()
         return false;
 
     _queryProcessor.ProcessReadyCallbacks();
+    _transactionCallbacks.ProcessReadyCallbacks();
 
     return true;
 }
@@ -270,7 +307,8 @@ SocketReadCallbackResult AuthSession::ReadHandler()
         {
             sAuthLogonChallenge_C* challenge = reinterpret_cast<sAuthLogonChallenge_C*>(packet.GetReadPointer());
             size += challenge->size;
-            if (size > MAX_ACCEPTED_CHALLENGE_SIZE && !IsAscensionAuthChallenge(challenge))
+            std::size_t const maxChallengeSize = IsHwidEnabled() ? MAX_ACCEPTED_CHALLENGE_SIZE : MAX_LEGACY_CHALLENGE_SIZE;
+            if (size > maxChallengeSize && !IsAscensionAuthChallenge(challenge))
             {
                 CloseSocket();
                 return SocketReadCallbackResult::Stop;
@@ -321,7 +359,8 @@ bool AuthSession::HandleLogonChallenge()
     }
     else
     {
-        if (challenge->size - (sizeof(sAuthLogonChallenge_C) - AUTH_LOGON_CHALLENGE_INITIAL_SIZE - 1) != challenge->I_len)
+        int32 const tailLength = int32(challenge->size) - int32(sizeof(sAuthLogonChallenge_C) - AUTH_LOGON_CHALLENGE_INITIAL_SIZE - 1) - challenge->I_len;
+        if (!ReadHwidTrailer(challenge->I + challenge->I_len, tailLength))
             return false;
 
         login.assign((char const*)challenge->I, challenge->I_len);
@@ -424,6 +463,18 @@ void AuthSession::LogonChallengeCallback(PreparedQueryResult result)
         }
     }
 
+    CheckHwidThen(AUTH_LOGON_CHALLENGE, [this, result]() { ContinueLogonChallenge(result); });
+}
+
+void AuthSession::ContinueLogonChallenge(PreparedQueryResult result)
+{
+    ByteBuffer pkt;
+    pkt << uint8(AUTH_LOGON_CHALLENGE);
+    pkt << uint8(0x00);
+
+    Field* fields = result->Fetch();
+    std::string ipAddress = GetRemoteIpAddress().to_string();
+    uint16 port = GetRemotePort();
     uint8 securityFlags = 0;
 
     // Check if a TOTP token is needed
@@ -563,49 +614,33 @@ bool AuthSession::HandleLogonProof()
         stmt->SetData(2, GetLocaleByName(_localizationName));
         stmt->SetData(3, _os);
         stmt->SetData(4, _accountInfo.Login);
-        _queryProcessor.AddCallback(LoginDatabase.AsyncQuery(stmt)
-            .WithPreparedCallback([this, M2 = Acore::Crypto::SRP6::GetSessionVerifier(logonProof->A, logonProof->clientM, _sessionKey)](PreparedQueryResult const&)
+        Acore::Crypto::SHA1::Digest const M2 = Acore::Crypto::SRP6::GetSessionVerifier(logonProof->A, logonProof->clientM, _sessionKey);
+        if (!_hwidActive)
         {
-            // Finish SRP6 and send the final result to the client
+            _queryProcessor.AddCallback(LoginDatabase.AsyncQuery(stmt)
+                .WithPreparedCallback([this, M2](PreparedQueryResult const&) { SendLogonProofSuccess(M2); }));
+            return true;
+        }
+
+        LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
+        trans->Append(stmt);
+        AppendHwidRecords(trans);
+        _transactionCallbacks.AddCallback(LoginDatabase.AsyncCommitTransaction(trans)).AfterComplete([this, M2](bool success)
+        {
+            if (success)
+            {
+                SendLogonProofSuccess(M2);
+                return;
+            }
+
+            LOG_ERROR("server.authserver", "'{}:{}' [AuthChallenge] Could not record the login of account {}",
+                GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login);
             ByteBuffer packet;
-            if (_expversion & POST_BC_EXP_FLAG)                 // 2.x and 3.x clients
-            {
-                sAuthLogonProof_S proof;
-                proof.M2 = M2;
-                proof.cmd = AUTH_LOGON_PROOF;
-                proof.error = 0;
-                proof.AccountFlags = _accountInfo.Flags;
-                proof.SurveyId = 0;
-                proof.LoginFlags = 0;               // 0x1 = has account message
-
-                packet.resize(sizeof(proof));
-                std::memcpy(packet.contents(), &proof, sizeof(proof));
-            }
-            else
-            {
-                sAuthLogonProof_S_Old proof;
-                proof.M2 = M2;
-                proof.cmd = AUTH_LOGON_PROOF;
-                proof.error = 0;
-                proof.unk2 = 0x00;
-
-                packet.resize(sizeof(proof));
-                std::memcpy(packet.contents(), &proof, sizeof(proof));
-            }
-
-            if (_isAscensionLocalClient)
-            {
-                LOG_INFO("server.authserver", "Sending stock logon proof response: bytes={} M2={}",
-                    packet.size(), GetSha1Fingerprint(M2));
-            }
-
+            packet << uint8(AUTH_LOGON_PROOF);
+            packet << uint8(WOW_FAIL_DB_BUSY);
+            packet << uint16(0);    // LoginFlags, 1 has account message
             SendPacket(packet);
-
-            if (_isAscensionLocalClient)
-                LOG_INFO("server.authserver", "Queued stock logon proof response");
-
-            _status = STATUS_AUTHED;
-        }));
+        });
     }
     else
     {
@@ -679,12 +714,56 @@ bool AuthSession::HandleLogonProof()
     return true;
 }
 
+void AuthSession::SendLogonProofSuccess(Acore::Crypto::SHA1::Digest const& M2)
+{
+    // Finish SRP6 and send the final result to the client
+    ByteBuffer packet;
+    if (_expversion & POST_BC_EXP_FLAG)                 // 2.x and 3.x clients
+    {
+        sAuthLogonProof_S proof;
+        proof.M2 = M2;
+        proof.cmd = AUTH_LOGON_PROOF;
+        proof.error = 0;
+        proof.AccountFlags = _accountInfo.Flags;
+        proof.SurveyId = 0;
+        proof.LoginFlags = 0;               // 0x1 = has account message
+
+        packet.resize(sizeof(proof));
+        std::memcpy(packet.contents(), &proof, sizeof(proof));
+    }
+    else
+    {
+        sAuthLogonProof_S_Old proof;
+        proof.M2 = M2;
+        proof.cmd = AUTH_LOGON_PROOF;
+        proof.error = 0;
+        proof.unk2 = 0x00;
+
+        packet.resize(sizeof(proof));
+        std::memcpy(packet.contents(), &proof, sizeof(proof));
+    }
+
+    if (_isAscensionLocalClient)
+    {
+        LOG_INFO("server.authserver", "Sending stock logon proof response: bytes={} M2={}",
+            packet.size(), GetSha1Fingerprint(M2));
+    }
+
+    SendPacket(packet);
+
+    if (_isAscensionLocalClient)
+        LOG_INFO("server.authserver", "Queued stock logon proof response");
+
+    _status = STATUS_AUTHED;
+}
+
 bool AuthSession::HandleReconnectChallenge()
 {
     _status = STATUS_CLOSED;
 
     sAuthLogonChallenge_C* challenge = reinterpret_cast<sAuthLogonChallenge_C*>(GetReadBuffer().GetReadPointer());
-    if (challenge->size - (sizeof(sAuthLogonChallenge_C) - AUTH_LOGON_CHALLENGE_INITIAL_SIZE - 1) != challenge->I_len)
+    int32 const tailLength = int32(challenge->size) - int32(sizeof(sAuthLogonChallenge_C) - AUTH_LOGON_CHALLENGE_INITIAL_SIZE - 1) - challenge->I_len;
+    if (!ReadHwidTrailer(challenge->I + challenge->I_len, tailLength))
         return false;
 
     std::string login((char const*)challenge->I, challenge->I_len);
@@ -730,14 +809,20 @@ void AuthSession::ReconnectChallengeCallback(PreparedQueryResult result)
 
     _accountInfo.LoadResult(fields);
     _sessionKey = fields[12].Get<Binary, SESSION_KEY_LENGTH>();
-    Acore::Crypto::GetRandomBytes(_reconnectProof);
-    _status = STATUS_RECONNECT_PROOF;
 
-    pkt << uint8(WOW_SUCCESS);
-    pkt.append(_reconnectProof);
-    pkt.append(VersionChallenge.data(), VersionChallenge.size());
+    CheckHwidThen(AUTH_RECONNECT_CHALLENGE, [this]()
+    {
+        Acore::Crypto::GetRandomBytes(_reconnectProof);
+        _status = STATUS_RECONNECT_PROOF;
 
-    SendPacket(pkt);
+        ByteBuffer reply;
+        reply << uint8(AUTH_RECONNECT_CHALLENGE);
+        reply << uint8(WOW_SUCCESS);
+        reply.append(_reconnectProof);
+        reply.append(VersionChallenge.data(), VersionChallenge.size());
+
+        SendPacket(reply);
+    });
 }
 
 bool AuthSession::HandleReconnectProof()
@@ -768,13 +853,30 @@ bool AuthSession::HandleReconnectProof()
             return true;
         }
 
-        // Sending response
-        ByteBuffer pkt;
-        pkt << uint8(AUTH_RECONNECT_PROOF);
-        pkt << uint8(WOW_SUCCESS);
-        pkt << uint16(0);    // LoginFlags, 1 has account message
-        SendPacket(pkt);
-        _status = STATUS_AUTHED;
+        if (!_hwidActive)
+        {
+            SendReconnectProofSuccess();
+            return true;
+        }
+
+        LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
+        AppendHwidRecords(trans);
+        _transactionCallbacks.AddCallback(LoginDatabase.AsyncCommitTransaction(trans)).AfterComplete([this](bool success)
+        {
+            if (success)
+            {
+                SendReconnectProofSuccess();
+                return;
+            }
+
+            LOG_ERROR("server.authserver", "'{}:{}' [ReconnectProof] Could not record the login of account {}",
+                GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login);
+            ByteBuffer packet;
+            packet << uint8(AUTH_RECONNECT_PROOF);
+            packet << uint8(WOW_FAIL_DB_BUSY);
+            packet << uint16(0);    // LoginFlags, 1 has account message
+            SendPacket(packet);
+        });
         return true;
     }
     else
@@ -783,6 +885,16 @@ bool AuthSession::HandleReconnectProof()
             GetRemotePort(), _accountInfo.Login);
         return false;
     }
+}
+
+void AuthSession::SendReconnectProofSuccess()
+{
+    ByteBuffer pkt;
+    pkt << uint8(AUTH_RECONNECT_PROOF);
+    pkt << uint8(WOW_SUCCESS);
+    pkt << uint16(0);    // LoginFlags, 1 has account message
+    SendPacket(pkt);
+    _status = STATUS_AUTHED;
 }
 
 bool AuthSession::HandleRealmList()
@@ -964,4 +1076,164 @@ bool AuthSession::VerifyVersion(uint8 const* a, int32 aLength, Acore::Crypto::SH
     version.Finalize();
 
     return (versionProof == version.GetDigest());
+}
+
+bool AuthSession::ReadHwidTrailer(uint8 const* tail, int32 tailLength)
+{
+    _hwid.reset();
+    _hwidActive = IsHwidEnabled();
+    if (!_hwidActive)
+        return tailLength == 0;
+
+    if (tailLength < 0)
+        return false;
+
+    Acore::Hwid::Trailer trailer;
+    switch (Acore::Hwid::ParseTrailer(tail, std::size_t(tailLength), trailer))
+    {
+        case Acore::Hwid::ParseResult::Ok:
+            _hwid = std::move(trailer);
+            return true;
+        case Acore::Hwid::ParseResult::NoTrailer:
+            return true;
+        default:
+            LOG_DEBUG("server.authserver", "'{}:{}' sent a malformed hardware ID trailer of {} bytes",
+                GetRemoteIpAddress().to_string(), GetRemotePort(), tailLength);
+            return false;
+    }
+}
+
+void AuthSession::CheckHwidThen(uint8 challengeCmd, std::function<void()> proceed)
+{
+    if (!_hwidActive)
+    {
+        proceed();
+        return;
+    }
+
+    if (!Acore::Hwid::IsTrailerAccepted(_hwid, sConfigMgr->GetOption<bool>("HWID.Required", true)))
+    {
+        LOG_INFO("server.authserver", "'{}:{}' Account {} refused: the client sent no usable hardware ID trailer",
+            GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login);
+        SendChallengeFailure(challengeCmd, WOW_FAIL_VERSION_INVALID);
+        return;
+    }
+
+    if (!_hwid || _hwid->components.empty())
+    {
+        proceed();
+        return;
+    }
+
+    std::array<uint8, Acore::Hwid::HashSize> const unusedSlot{};
+    LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_BANNED_MATCH);
+    for (uint8 slot = 0; slot < Acore::Hwid::MaxComponents; ++slot)
+        stmt->SetData(slot, slot < _hwid->components.size() ? _hwid->components[slot].hash : unusedSlot);
+
+    _queryProcessor.AddCallback(LoginDatabase.AsyncQuery(stmt).WithPreparedCallback(
+        [this, challengeCmd, proceed = std::move(proceed)](PreparedQueryResult result)
+    {
+        HwidMatchCallback(challengeCmd, std::move(result), proceed);
+    }));
+}
+
+void AuthSession::HwidMatchCallback(uint8 challengeCmd, PreparedQueryResult result, std::function<void()> const& proceed)
+{
+    std::vector<HwidBanRow> const banRows = LoadHwidBanRows(result);
+    uint32 const commonHashLimit = sConfigMgr->GetOption<uint32>("HWID.CommonHashLimit", 0);
+    auto const countedBanOf = [&](Acore::Hwid::Component const& component) -> HwidBanRow const*
+    {
+        HwidBanRow const* longest = nullptr;
+        for (HwidBanRow const& row : banRows)
+            if (row.Hash == component.hash && Acore::Hwid::CountsAsMatch(row.AccountsWithHash, commonHashLimit)
+                && (!longest || Acore::Hwid::OutlastsBan(row.Term, longest->Term)))
+                longest = &row;
+        return longest;
+    };
+
+    uint32 const threshold = Acore::Hwid::EffectiveMatchThreshold(sConfigMgr->GetOption<int32>("HWID.MatchThreshold", 2));
+    if (!Acore::Hwid::IsBanned(*_hwid, [&](Acore::Hwid::Component const& component) { return countedBanOf(component) != nullptr; }, threshold))
+    {
+        proceed();
+        return;
+    }
+
+    HwidBanRow const* sourceBan = nullptr;
+    std::size_t matches = 0;
+    for (Acore::Hwid::Component const& component : _hwid->components)
+    {
+        HwidBanRow const* ban = countedBanOf(component);
+        if (!ban)
+            continue;
+
+        ++matches;
+        if (!sourceBan || Acore::Hwid::OutlastsBan(ban->Term, sourceBan->Term))
+            sourceBan = ban;
+    }
+
+    uint32 const duration = Acore::Hwid::ExtensionDuration(sourceBan->Term, uint32(time(nullptr)));
+    LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
+    for (Acore::Hwid::Component const& component : _hwid->components)
+    {
+        bool const alreadyBanned = std::any_of(banRows.begin(), banRows.end(),
+            [&](HwidBanRow const& row) { return row.Hash == component.hash; });
+        if (alreadyBanned)
+            continue;
+
+        LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_INS_HWID_BANNED);
+        stmt->SetData(0, component.kind);
+        stmt->SetData(1, component.hash);
+        stmt->SetData(2, sourceBan->AccountId);
+        stmt->SetData(3, duration);
+        stmt->SetData(4, sourceBan->BannedBy);
+        stmt->SetData(5, sourceBan->Reason);
+        trans->Append(stmt);
+    }
+
+    if (trans->GetSize())
+        LoginDatabase.CommitTransaction(trans);
+
+    LOG_INFO("server.authserver.banned", "'{}:{}' [AuthChallenge] Account {} refused: {} hardware IDs match the hardware ID ban of account {}",
+        GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login, matches, sourceBan->AccountId);
+    SendChallengeFailure(challengeCmd, WOW_FAIL_BANNED);
+}
+
+void AuthSession::SendChallengeFailure(uint8 challengeCmd, AuthResult error)
+{
+    ByteBuffer pkt;
+    pkt << uint8(challengeCmd);
+    if (challengeCmd == AUTH_LOGON_CHALLENGE)
+        pkt << uint8(0x00);
+    pkt << uint8(error);
+    SendPacket(pkt);
+}
+
+void AuthSession::AppendHwidRecords(LoginDatabaseTransaction& trans)
+{
+    uint32 const loginTime = uint32(time(nullptr));
+    std::vector<uint8> sessionHashes;
+    if (_hwid)
+    {
+        for (Acore::Hwid::Component const& component : _hwid->components)
+        {
+            LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_INS_ACCOUNT_HWID);
+            stmt->SetData(0, _accountInfo.Id);
+            stmt->SetData(1, component.kind);
+            stmt->SetData(2, component.hash);
+            stmt->SetData(3, loginTime);
+            stmt->SetData(4, loginTime);
+            trans->Append(stmt);
+        }
+
+        sessionHashes = Acore::Hwid::EncodeSessionHashes(*_hwid);
+        if (_hwid->components.empty())
+            LOG_INFO("server.authserver", "'{}' Account {} logged in without usable hardware IDs (platform {})",
+                GetRemoteIpAddress().to_string(), _accountInfo.Login, _hwid->platform);
+    }
+
+    LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_REP_ACCOUNT_HWID_SESSION);
+    stmt->SetData(0, _accountInfo.Id);
+    stmt->SetData(1, loginTime);
+    stmt->SetData(2, sessionHashes);
+    trans->Append(stmt);
 }

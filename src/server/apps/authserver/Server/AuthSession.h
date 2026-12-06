@@ -19,14 +19,18 @@
 #define __AUTHSESSION_H__
 
 #include "AsyncCallbackProcessor.h"
+#include "AuthCodes.h"
 #include "BigNumber.h"
 #include "ByteBuffer.h"
 #include "Common.h"
 #include "CryptoHash.h"
+#include "DatabaseEnvFwd.h"
+#include "HwidTrailer.h"
 #include "Optional.h"
 #include "QueryResult.h"
 #include "SRP6.h"
 #include "Socket.h"
+#include "Transaction.h"
 #include <boost/asio/ip/tcp.hpp>
 
 using boost::asio::ip::tcp;
@@ -88,7 +92,16 @@ private:
     void CheckIpCallback(PreparedQueryResult result);
     void LogonChallengeCallback(PreparedQueryResult result);
     void ReconnectChallengeCallback(PreparedQueryResult result);
+    void ContinueLogonChallenge(PreparedQueryResult result);
     void RealmListCallback(PreparedQueryResult result);
+
+    bool ReadHwidTrailer(uint8 const* tail, int32 tailLength);
+    void CheckHwidThen(uint8 challengeCmd, std::function<void()> proceed);
+    void HwidMatchCallback(uint8 challengeCmd, PreparedQueryResult result, std::function<void()> const& proceed);
+    void SendChallengeFailure(uint8 challengeCmd, AuthResult error);
+    void AppendHwidRecords(LoginDatabaseTransaction& trans);
+    void SendLogonProofSuccess(Acore::Crypto::SHA1::Digest const& M2);
+    void SendReconnectProofSuccess();
 
     bool VerifyVersion(uint8 const* a, int32 aLength, Acore::Crypto::SHA1::Digest const& versionProof, bool isReconnect);
 
@@ -106,8 +119,11 @@ private:
     uint8 _expversion;
     bool _loggedInitialPacket = false;
     bool _isAscensionLocalClient = false;
+    bool _hwidActive = false;
+    std::optional<Acore::Hwid::Trailer> _hwid;
 
     QueryCallbackProcessor _queryProcessor;
+    AsyncCallbackProcessor<TransactionCallback> _transactionCallbacks;
 };
 
 #pragma pack(push, 1)

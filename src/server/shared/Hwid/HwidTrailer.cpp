@@ -100,4 +100,53 @@ namespace Acore::Hwid
 
         return matches > 0 && (matches >= threshold || count == 1);
     }
+
+    bool IsTrailerAccepted(std::optional<Trailer> const& trailer, bool required)
+    {
+        if (!required)
+            return true;
+
+        if (!trailer)
+            return false;
+
+        return !trailer->components.empty() || trailer->platform != PlatformWindows;
+    }
+
+    uint32 EffectiveMatchThreshold(int32 configured)
+    {
+        return uint32(std::max<int32>(configured, 1));
+    }
+
+    bool CountsAsMatch(uint64 accountsWithHash, uint32 commonHashLimit)
+    {
+        return commonHashLimit == 0 || accountsWithHash <= commonHashLimit;
+    }
+
+    bool OutlastsBan(BanTerm const& candidate, BanTerm const& current)
+    {
+        if (current.IsPermanent())
+            return false;
+
+        return candidate.IsPermanent() || candidate.unbandate > current.unbandate;
+    }
+
+    uint32 ExtensionDuration(BanTerm const& ban, uint32 now)
+    {
+        if (ban.IsPermanent())
+            return 0;
+
+        return ban.unbandate > now ? ban.unbandate - now : 1;
+    }
+
+    std::vector<uint8> EncodeSessionHashes(Trailer const& trailer)
+    {
+        std::vector<uint8> bytes;
+        bytes.reserve(trailer.components.size() * ComponentSize);
+        for (Component const& component : trailer.components)
+        {
+            bytes.push_back(component.kind);
+            bytes.insert(bytes.end(), component.hash.begin(), component.hash.end());
+        }
+        return bytes;
+    }
 }

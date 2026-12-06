@@ -22,6 +22,7 @@
 #include <array>
 #include <cstddef>
 #include <functional>
+#include <optional>
 #include <vector>
 
 namespace Acore::Hwid
@@ -33,6 +34,7 @@ namespace Acore::Hwid
     constexpr size_t PayloadHeaderSize = 3;
     constexpr size_t TrailerFooterSize = 2 + 4;
     constexpr size_t MaxTrailerSize = PayloadHeaderSize + MaxComponents * ComponentSize + TrailerFooterSize;
+    constexpr uint8 PlatformWindows = 0;
 
     struct Component
     {
@@ -54,9 +56,23 @@ namespace Acore::Hwid
         Malformed
     };
 
+    struct BanTerm
+    {
+        uint32 bandate;
+        uint32 unbandate;
+
+        bool IsPermanent() const { return unbandate == bandate; }
+    };
+
     ParseResult ParseTrailer(uint8 const* tail, size_t tailLen, Trailer& out);
     std::vector<uint8> EncodeTrailer(Trailer const& trailer);
     bool IsBanned(Trailer const& trailer, std::function<bool(Component const&)> const& isBannedHash, uint32 threshold);
+    bool IsTrailerAccepted(std::optional<Trailer> const& trailer, bool required);
+    uint32 EffectiveMatchThreshold(int32 configured);
+    bool CountsAsMatch(uint64 accountsWithHash, uint32 commonHashLimit);
+    bool OutlastsBan(BanTerm const& candidate, BanTerm const& current);
+    uint32 ExtensionDuration(BanTerm const& ban, uint32 now);
+    std::vector<uint8> EncodeSessionHashes(Trailer const& trailer);
 }
 
 #endif

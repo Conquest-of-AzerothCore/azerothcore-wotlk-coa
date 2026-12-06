@@ -200,3 +200,101 @@ TEST(Hwid, Ban_NoMatchNeverBans)
     Trailer const trailer = MakeTrailer({ MakeComponent(1, 1), MakeComponent(2, 2) });
     EXPECT_FALSE(IsBanned(trailer, BannedKinds({}), 0));
 }
+
+TEST(Hwid, Accept_NotRequiredAcceptsAnything)
+{
+    EXPECT_TRUE(IsTrailerAccepted(std::nullopt, false));
+    EXPECT_TRUE(IsTrailerAccepted(MakeTrailer({}), false));
+}
+
+TEST(Hwid, Accept_RequiredRefusesMissingTrailer)
+{
+    EXPECT_FALSE(IsTrailerAccepted(std::nullopt, true));
+}
+
+TEST(Hwid, Accept_RequiredRefusesEmptyWindowsTrailer)
+{
+    Trailer windows = MakeTrailer({});
+    windows.platform = PlatformWindows;
+    EXPECT_FALSE(IsTrailerAccepted(windows, true));
+}
+
+TEST(Hwid, Accept_RequiredAcceptsEmptyWineTrailer)
+{
+    for (uint8 platform : { 1, 2, 3 })
+    {
+        Trailer wine = MakeTrailer({});
+        wine.platform = platform;
+        EXPECT_TRUE(IsTrailerAccepted(wine, true)) << int(platform);
+    }
+}
+
+TEST(Hwid, Accept_RequiredAcceptsComponents)
+{
+    EXPECT_TRUE(IsTrailerAccepted(MakeTrailer({ MakeComponent(1, 1) }), true));
+}
+
+TEST(Hwid, Threshold_ClampedToOne)
+{
+    EXPECT_EQ(EffectiveMatchThreshold(-5), 1u);
+    EXPECT_EQ(EffectiveMatchThreshold(0), 1u);
+    EXPECT_EQ(EffectiveMatchThreshold(1), 1u);
+    EXPECT_EQ(EffectiveMatchThreshold(3), 3u);
+}
+
+TEST(Hwid, CommonHash_LimitZeroCountsEverything)
+{
+    EXPECT_TRUE(CountsAsMatch(100000, 0));
+}
+
+TEST(Hwid, CommonHash_AboveLimitIgnored)
+{
+    EXPECT_TRUE(CountsAsMatch(3, 3));
+    EXPECT_FALSE(CountsAsMatch(4, 3));
+}
+
+TEST(Hwid, Extend_PermanentOutlastsTemporary)
+{
+    BanTerm const permanent{ 100, 100 };
+    BanTerm const temporary{ 100, 999999 };
+    EXPECT_TRUE(OutlastsBan(permanent, temporary));
+    EXPECT_FALSE(OutlastsBan(temporary, permanent));
+    EXPECT_FALSE(OutlastsBan(permanent, permanent));
+}
+
+TEST(Hwid, Extend_LaterUnbandateOutlasts)
+{
+    EXPECT_TRUE(OutlastsBan(BanTerm{ 100, 500 }, BanTerm{ 200, 400 }));
+    EXPECT_FALSE(OutlastsBan(BanTerm{ 200, 400 }, BanTerm{ 100, 500 }));
+}
+
+TEST(Hwid, Extend_PermanentDurationIsZero)
+{
+    EXPECT_EQ(ExtensionDuration(BanTerm{ 100, 100 }, 5000), 0u);
+}
+
+TEST(Hwid, Extend_TemporaryDurationIsRemainder)
+{
+    EXPECT_EQ(ExtensionDuration(BanTerm{ 100, 1000 }, 400), 600u);
+}
+
+TEST(Hwid, Extend_TemporaryDurationAtLeastOne)
+{
+    EXPECT_EQ(ExtensionDuration(BanTerm{ 100, 1000 }, 1000), 1u);
+    EXPECT_EQ(ExtensionDuration(BanTerm{ 100, 1000 }, 5000), 1u);
+}
+
+TEST(Hwid, SessionHashes_KindThenHash)
+{
+    std::vector<uint8> const encoded = EncodeSessionHashes(MakeTrailer({ MakeComponent(1, 0x11), MakeComponent(7, 0xAB) }));
+    ASSERT_EQ(encoded.size(), 2 * ComponentSize);
+    EXPECT_EQ(encoded[0], 1);
+    EXPECT_TRUE(std::all_of(encoded.begin() + 1, encoded.begin() + ComponentSize, [](uint8 b) { return b == 0x11; }));
+    EXPECT_EQ(encoded[ComponentSize], 7);
+    EXPECT_TRUE(std::all_of(encoded.begin() + ComponentSize + 1, encoded.end(), [](uint8 b) { return b == 0xAB; }));
+}
+
+TEST(Hwid, SessionHashes_EmptyForNoComponents)
+{
+    EXPECT_TRUE(EncodeSessionHashes(MakeTrailer({})).empty());
+}

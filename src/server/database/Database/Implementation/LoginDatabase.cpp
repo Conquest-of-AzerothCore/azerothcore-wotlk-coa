@@ -49,8 +49,10 @@ void LoginDatabaseConnection::DoPrepareStatements()
 
     // Unused hash slots are bound to 32 zero bytes, which never match a stored hash.
     PrepareStatement(LOGIN_SEL_HWID_BANNED_MATCH,
-        "SELECT kind, hash FROM hwid_banned WHERE active = 1 AND (unbandate = bandate OR unbandate > UNIX_TIMESTAMP()) "
-        "AND hash IN (?, ?, ?, ?, ?, ?, ?, ?)", CONNECTION_ASYNC);
+        "SELECT hb.kind, hb.hash, hb.bandate, hb.unbandate, hb.banreason, hb.bannedby, hb.account_id, "
+        "(SELECT COUNT(DISTINCT ah.account_id) FROM account_hwid ah WHERE ah.hash = hb.hash) "
+        "FROM hwid_banned hb WHERE hb.active = 1 AND (hb.unbandate = hb.bandate OR hb.unbandate > UNIX_TIMESTAMP()) "
+        "AND hb.hash IN (?, ?, ?, ?, ?, ?, ?, ?)", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_INS_HWID_BANNED,
         "INSERT IGNORE INTO hwid_banned (kind, hash, account_id, bandate, unbandate, bannedby, banreason, active) "
         "VALUES (?, ?, ?, UNIX_TIMESTAMP(), UNIX_TIMESTAMP() + ?, ?, ?, 1)", CONNECTION_ASYNC);
