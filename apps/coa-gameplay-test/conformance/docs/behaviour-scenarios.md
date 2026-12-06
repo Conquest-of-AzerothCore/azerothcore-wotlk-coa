@@ -2781,6 +2781,8 @@ Options with a module:
   gate learn, through the named point `phase_steps` (ADR 0690)
 - [`moving_before_trigger`](metric_delta_options/moving_before_trigger.md): the caster's movement flag held from each
   trigger cast to the reading after it (ADR 0731)
+- [`airborne_before_reading`](metric_delta_options/airborne_before_reading.md): the caster's falling flag set, then
+  cleared, right before each judged reading, so the server sees it airborne and then landed (ADR 1593, provisional)
 - [`relocate_during_wait`](metric_delta_options/relocate_during_wait.md): the caster moved back and forth at fixed
   intervals after each trigger cast, through the named point `after_trigger_steps` (ADR 0993)
 - [`teleport_site`](metric_delta_options/teleport_site.md): the caster teleported once, right after the base steps,

@@ -14363,6 +14363,100 @@
       ]
     },
     {
+      "spell": 801389,
+      "name": "Mechsuit: Activate Jets (no blast while the caster never falls)",
+      "kind": "metric_delta",
+      "variant": "landing_no_fall",
+      "label_suffix": "landing_no_fall",
+      "quote": "When you hit the ground you blast nearby enemies",
+      "trigger_spell": 801389,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801390,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same suit, Scrap, penetration and dummy as landing_blast, without the falling flag fixture: 801389 is cast in the after phase and 2000 ms pass (eight 250 ms ticks of Effect[2]); the tick casts Jet Exhaust 801390 only after a tick saw the caster airborne (AscensionTinkerAuras.cpp:166-176), so the dummy takes 0 hits of 801390 in both phases: the landing_blast hit comes from the landing, not from the cast."
+    },
+    {
+      "spell": 801389,
+      "name": "Mechsuit: Activate Jets (the landing blasts a nearby enemy)",
+      "kind": "metric_delta",
+      "variant": "landing_blast",
+      "label_suffix": "landing_blast",
+      "quote": "When you hit the ground you blast nearby enemies",
+      "trigger_spell": 801389,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801390,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "airborne_before_reading": {
+        "airborne_ms": 750,
+        "landed_ms": 750
+      },
+      "observe_source": "801389 Effect[2] aura 23 PERIODIC_TRIGGER_SPELL, EffectAmplitude 250. Its tick (AscensionTinkerAuras.cpp:166-176) marks the aura airborne while the player has MOVEMENTFLAG_FALLING or FALLING_FAR, and on the first tick after that without the flag casts Jet Exhaust 801390 (Effect[0] SCHOOL_DAMAGE, TARGET_UNIT_DEST_AREA_ENEMY, radius index 32 = 12 yd) and removes the aura. The socketless harness session sends no client fall, so the falling flag is a precondition fixture (set_moving falling 750 ms, cleared, 750 ms more: three ticks airborne, three landed). In the suit (Scrap 100, Mechsuit 801384), spell penetration 823764 on. Dummy 5 yd away. Control: the same airborne and landed fixture without 801389: 0 hits of 801390; after the 801389 cast: 1 hit."
+    },
+    {
       "spell": 802052,
       "kind": "metric_delta",
       "variant": "redirect_factory",
