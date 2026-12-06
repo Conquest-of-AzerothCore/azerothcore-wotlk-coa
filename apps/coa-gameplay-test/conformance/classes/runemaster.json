@@ -2005,6 +2005,399 @@
       "void_on_cast_failure": true,
       "observe_source": "800752 Effect[0] aura 4 DUMMY: spell_ascension_runemaster_glyph_payload (AscensionRunemasterGlyphs.cpp LaunchPrimordialSalvo) casts the Arcane Salvo 800731 at the target of every unleashed Glyph while 800752 is on the caster. 800731 Effect[0] SCHOOL_DAMAGE BasePoints 114 (+1 = 115), spell_bonus_data direct 0.06 (rev_20260926_61). Real Thaumaturgy 804550 at the dummy with the Arcane Glyph set in both phases (the before arm unleashes it without 800752: 800731 reads 0) and 800752 learned in the after arm; done multiplier of 800731 1.110 (p10 diag). 823764 and 984954 on the caster. 115 x 1.110 = 127.65 at spell power 0.",
       "gate_spell": 800752
+    },
+    {
+      "spell": 520099,
+      "name": "Glyphic Overload (usable while stealthed)",
+      "kind": "metric_delta",
+      "variant": "stealth",
+      "label_suffix": "stealth",
+      "quote": "Usable while stealthed.",
+      "trigger_spell": 520099,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520099
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "520099 AttributesEx 32 = SPELL_ATTR1_ALLOW_WHILE_STEALTHED. Runeshroud 500288 (Effect[0] aura 36 MOD_SHAPESHIFT form 30, stealth) is set on the caster in both phases (the same fixture as cast_auras for the stealth-only spells); one real cast of Glyphic Overload then reads its aura at 1 stack (not refused for the form), 0 before the cast."
+    },
+    {
+      "spell": 520106,
+      "name": "Glyphic Overload (Unleashed Arcane Glyph deals 100% more damage)",
+      "kind": "metric_delta",
+      "variant": "arcane_double",
+      "label_suffix": "arcane_double",
+      "quote": "Deals $520099s1% increased damage.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520098,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 604.0,
+      "after_at_least": 602.5,
+      "after_at_most": 605.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520099 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 99 (+100%, $520099s1) on class mask 67108864 (the Glyph payload spells); 520098 base int(276 x 0.98743) = 272, doubled = 544, times the done multiplier 1.110 = 603.8 (p03: 301.9 without Overload). One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. ",
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520108,
+      "name": "Glyphic Overload (Frost root does not break on damage taken)",
+      "kind": "metric_delta",
+      "variant": "root_holds",
+      "label_suffix": "root_holds",
+      "quote": "Does not break on damage taken.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520108
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520108 Overloaded Frost Glyph Effect[0]/[1] aura 26 MOD_ROOT, DurationIndex 27; the unleash damage lands at once and the Flame Glyph periodic damage (520097, Amplitude 2000 ms, and Overloaded Flame 520107, Amplitude 1500 ms) ticks on the same dummy before the read at 2600 ms, the root still reads 1 stack. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. ",
+      "measure_actor": "dummy",
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520107,
+      "name": "Glyphic Overload (Overloaded Flame periodic damage per tick)",
+      "kind": "metric_delta",
+      "variant": "flame_dot",
+      "label_suffix": "flame_dot",
+      "quote": "and deals an additional ${($d*1000/$t1)*($m1*$<scalingbp>+$spfi*0.4)} Fire Damage over $d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520107,
+        "effect": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 103.25,
+      "after_at_least": 102.5,
+      "after_at_most": 104,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520107 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 94 (+1 = 95), Amplitude 1500 ms, spell_bonus_data dot 0.4 (rev_20260907_22): the payload script sets int(95 x 0.98743) = 93 and the tick (aura_amount, effect 0) is (93 + 0.4 x spell power) x 1.110. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. At spell power 0: 93 x 1.110 = 103.2.",
+      "measure_actor": "dummy",
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520107,
+      "name": "Glyphic Overload (Overloaded Flame periodic damage per tick at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "flame_dot_sp",
+      "label_suffix": "flame_dot_sp",
+      "quote": "and deals an additional ${($d*1000/$t1)*($m1*$<scalingbp>+$spfi*0.4)} Fire Damage over $d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520107,
+        "effect": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 8983.5,
+      "after_at_least": 8982.5,
+      "after_at_most": 8984.5,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520107 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 94 (+1 = 95), Amplitude 1500 ms, spell_bonus_data dot 0.4 (rev_20260907_22): the payload script sets int(95 x 0.98743) = 93 and the tick (aura_amount, effect 0) is (93 + 0.4 x spell power) x 1.110. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. At spell power 20000: (93 + 8000) x 1.110 = 8983.2.",
+      "measure_actor": "dummy",
+      "player_spell_power": 20000,
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520107,
+      "name": "Glyphic Overload (Overloaded Flame reaches the extra enemy area1)",
+      "kind": "metric_delta",
+      "variant": "extra_area1",
+      "label_suffix": "extra_area1",
+      "quote": "Flame Glyph now affects 2 additional enemies,",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520107,
+        "target": "area1"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520107 description: Flame Glyph now affects 2 additional enemies. Two more dummies (area1, area2, 10 yd from the caster beside the primary) stand near the target; after a real Glyphic Overload and Thaumaturgy at the primary the Overloaded Flame Glyph 520107 is read on each. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. ",
+      "measure_actor": "area1",
+      "area_dummies": [
+        10,
+        10
+      ],
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520107,
+      "name": "Glyphic Overload (Overloaded Flame reaches the extra enemy area2)",
+      "kind": "metric_delta",
+      "variant": "extra_area2",
+      "label_suffix": "extra_area2",
+      "quote": "Flame Glyph now affects 2 additional enemies,",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520107,
+        "target": "area2"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520107 description: Flame Glyph now affects 2 additional enemies. Two more dummies (area1, area2, 10 yd from the caster beside the primary) stand near the target; after a real Glyphic Overload and Thaumaturgy at the primary the Overloaded Flame Glyph 520107 is read on each. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. ",
+      "measure_actor": "area2",
+      "area_dummies": [
+        10,
+        10
+      ],
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520099,
+      "name": "Glyphic Overload (the overload ends with the next unleash)",
+      "kind": "metric_delta",
+      "variant": "consumed",
+      "label_suffix": "consumed",
+      "quote": "granting all active Glyphs an additional effect the next time you unleash them on an enemy.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520099
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 0.0,
+      "after_at_least": -0.5,
+      "after_at_most": 0.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionRunemasterGlyphs.cpp removes Glyphic Overload 520099 once a releaser has unleashed an active Glyph; the aura reads 1 right after the cast (gives_* and stealth variants) and 0 after the Thaumaturgy unleash. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. ",
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
     }
   ],
   "player_observations": [],
