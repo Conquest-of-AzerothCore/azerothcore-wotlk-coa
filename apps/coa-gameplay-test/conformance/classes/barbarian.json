@@ -7745,6 +7745,46 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "AscensionBarbarianCompletion.cpp:511-515: with 712429 known, the first Warband 560883 clears its cooldown and starts a 90000 ms cooldown on 712429 (Warband RecoveryTime 90000 ms). 712429 stays known in both phases; the before phase attempts Warband as the first use (accepted, 0), the after phase makes one setup cast (the free use) and attempts again within the window: refused with SPELL_FAILED_NOT_READY 67."
+    },
+    {
+      "spell": 561314,
+      "name": "Plugging the Hole (Skull Smash removes bleeds: Rend 772 gone)",
+      "kind": "metric_delta",
+      "variant": "bleed_removed",
+      "label_suffix": "bleed_removed",
+      "quote": "Your Skull Smash now removes all bleed effects on the enemy.",
+      "trigger_spell": 560532,
+      "gate_spell": 561314,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          772,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 772,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Skull Smash 560532 Effect[2] 140 SPELL_EFFECT_FORCE_CAST triggers 560554 (Effect[0] 108 SPELL_EFFECT_DISPEL_MECHANIC, MiscValue 15 bleed; Spell.dbc); the server runs that effect only when the caster has 561314 (ADR conformance/barbarian/0009). 561314's own effects (Effect[0] aura 107 cooldown modifier, Effect[1] 3 SPELL_EFFECT_DUMMY with trigger 560460) remove nothing. Rend 772 (Mechanic 15 bleed, periodic 3000 ms) is set on Kobold Vermin 6 from the caster at the start of each phase (a precondition fixture, not the subject); Skull Smash is cast at it with Energy 100 before the learn (Rend stays: 1) and after a real learn of 561314 (Rend gone: 0), read 800 ms after the cast."
     }
   ],
   "player_observations": [],
