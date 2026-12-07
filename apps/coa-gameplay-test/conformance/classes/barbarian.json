@@ -6977,6 +6977,185 @@
         ]
       },
       "expected_source": "706558 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 19 + 1 = 20 ($s1) after lane F4 (ADR barbarian/0008), applied while Unbridled Rage 801761 is on the caster. The dummy (Harvest Golem 36, min_level_armor) has 528 armor; Unit::CalcArmorReducedDamage at level 60 uses the classic constant 85 x 60 + 400 = 5500: 1000 x (1 - (528/5500)/(1 + 528/5500)) = 912.4 -> 913; ignoring 20% leaves 422.4: 1000 x (1 - (422.4/5500)/(1 + 422.4/5500)) = 928.7 -> 929 (regression barbarian-hunting-for-sport-armor-penetration-14185.json). Smash 501034 is read per 1000 (armor_reduced_damage); a no-op trigger carries the phases because Smash's own cast needs an Enrage state and would void the trial. Fixture: Lesser Armor 673 effect 0 set to 2000 on the dummy (armor 2528 = 528 + 2000, a fixture size as in Icebound Ancestry 705216), Unbridled Rage 801761 held in both arms (its +10% Physical cancels in the ratio). Armor 2528 sits below the armor penetration cap of Unit::CalcArmorReducedDamage (min((armor + 5500) / 3, armor) = armor up to 2750), so 20% of the whole armor is ignored: damage kept = 5500 / (5500 + armor), without the talent 5500/8028, with 20% ignored (armor 2022.4) 5500/7522.4, ratio 8028 / 7522.4 = 1.0672 (an unaffected server reads 1.0)."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 501062,
+      "gate_spell": 705162,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "spell": 705162,
+      "name": "Uniting Voice (Ancestral Roar hastes a grouped ally by 5%)",
+      "variant": "ally_haste",
+      "label_suffix": "ally_haste",
+      "quote": "Casting Ancestral Roar now increases haste of party and raid members by $560946s1% for $560946d.",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3200,
+      "expected": 3047.6190476190477,
+      "expected_gain": -152.3809523809523,
+      "tolerance": 5,
+      "observe_source": "705162 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 560946 on an outgoing damage critical hit or a cast of Ancestral Roar (spell_proc, AscensionBarbarianEvents.cpp:183, 317); 560946 Uniting Voice Effect[0] 65 APPLY_AREA_AURA_RAID aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 4 + 1 = 5% ($560946s1), DurationIndex 18 = 20000 ms ($560946d), EffectRadiusIndex 12, TargetA 22 TargetB 30 (Spell.dbc, SpellDuration.dbc). A grouped ally 3 yd from the caster reads its main hand attack time after a cast of Ancestral Roar 501062 without 705162 (3200 ms) and after one with it learned (3200 / 1.05 = 3047.6 ms); the Roar cast carries the Enrage state marker 705213 (class cast_auras)."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 501062,
+      "gate_spell": 705162,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "spell": 705162,
+      "name": "Uniting Voice (the ally's buff lasts 20 s)",
+      "variant": "ally_duration",
+      "label_suffix": "ally_duration",
+      "quote": "Casting Ancestral Roar now increases haste of party and raid members by $560946s1% for $560946d.",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 560946
+      },
+      "before_expected": 0,
+      "expected": 18400,
+      "expected_gain": 18400,
+      "tolerance": 300,
+      "observe_source": "705162 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 560946 on an outgoing damage critical hit or a cast of Ancestral Roar (spell_proc, AscensionBarbarianEvents.cpp:183, 317); 560946 Uniting Voice Effect[0] 65 APPLY_AREA_AURA_RAID aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 4 + 1 = 5% ($560946s1), DurationIndex 18 = 20000 ms ($560946d), EffectRadiusIndex 12, TargetA 22 TargetB 30 (Spell.dbc, SpellDuration.dbc). The grouped ally's remaining duration of 560946 1600 ms after the Roar cast (the raid area aura reaches the ally on its next update) is the full 20000 ms ($560946d) less that wait, so 18400 within 300; 0 without 705162."
+    },
+    {
+      "spell": 705162,
+      "name": "Uniting Voice (does not stack with Monster Hunting 300872)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 501062,
+      "gate_spell": 705162,
+      "target": "caster",
+      "phase_auras": [
+        [
+          300872,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3272.7272727272725,
+      "expected": 3272.7272727272725,
+      "expected_gain": 0,
+      "tolerance": 5,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "observe_source": "705162 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 560946 on an outgoing damage critical hit or a cast of Ancestral Roar (spell_proc, AscensionBarbarianEvents.cpp:183, 317); 560946 Uniting Voice Effect[0] 65 APPLY_AREA_AURA_RAID aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 4 + 1 = 5% ($560946s1), DurationIndex 18 = 20000 ms ($560946d), EffectRadiusIndex 12, TargetA 22 TargetB 30 (Spell.dbc, SpellDuration.dbc). data/sql/updates/pending_db_world/rev_20260908_06_barbarian_completion.sql:312-313 puts 560946 in spell_group 2000182 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) with Monster Hunting 300872 and Ancestral Fury 804731, aura 192 +10% each. The caster holds Monster Hunting (phase aura) in both phases: its main hand attack time is 3600 / 1.10 = 3272.7 ms after a Roar cast without 705162 and must stay 3272.7 after one with it (the stronger amount only), not 3600 / 1.155."
+    },
+    {
+      "spell": 705162,
+      "name": "Uniting Voice (a critical strike extends the buff by 1 s)",
+      "kind": "metric_delta",
+      "variant": "crit_extension",
+      "label_suffix": "crit_extension",
+      "quote": "Critical strikes extend the duration of the buff by $/1000;573259s1 sec.",
+      "trigger_spell": 560558,
+      "gate_spell": 705162,
+      "setup_casts": [
+        501062
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 560946
+      },
+      "before_expected": 0,
+      "expected": 17885,
+      "after_at_least": 17585,
+      "after_at_most": 18185,
+      "wait_ms": 1500,
+      "expire_ms": 1000,
+      "observe_source": "705162 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 560946 on an outgoing damage critical hit or a cast of Ancestral Roar (spell_proc, AscensionBarbarianEvents.cpp:183, 317); 560946 Uniting Voice Effect[0] 65 APPLY_AREA_AURA_RAID aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 4 + 1 = 5% ($560946s1), DurationIndex 18 = 20000 ms ($560946d), EffectRadiusIndex 12, TargetA 22 TargetB 30 (Spell.dbc, SpellDuration.dbc). 573259 Effect[0] misc 560946 base 999 + 1 = +1000 ms ($/1000;573259s1); AscensionBarbarianEvents.cpp:317 extends 560946 by 1000 ms per outgoing damage critical hit. 705162 stays learned in both phases; the after phase casts Ancestral Roar (the buff, 20000 ms), waits 1600 ms, then a forced ranged critical Barbed Spear 560558 and reads the remaining duration 1500 ms later: 20000 + 1000 - elapsed (measured). Without the extension the read would be 1000 ms lower."
+    },
+    {
+      "spell": 705162,
+      "name": "Uniting Voice (control: alone it hastes the caster by 5%)",
+      "kind": "metric_delta",
+      "variant": "stack_cap_control",
+      "label_suffix": "stack_cap_control",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 501062,
+      "gate_spell": 705162,
+      "target": "caster",
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3600,
+      "expected": 3428.5714285714284,
+      "expected_gain": -171.42857142857156,
+      "tolerance": 5,
+      "observe_source": "705162 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 560946 on an outgoing damage critical hit or a cast of Ancestral Roar (spell_proc, AscensionBarbarianEvents.cpp:183, 317); 560946 Uniting Voice Effect[0] 65 APPLY_AREA_AURA_RAID aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 4 + 1 = 5% ($560946s1), DurationIndex 18 = 20000 ms ($560946d), EffectRadiusIndex 12, TargetA 22 TargetB 30 (Spell.dbc, SpellDuration.dbc). Control arm of the stack cap: without Monster Hunting the Roar cast hastes the caster itself (party member) from 3600 ms to 3600 / 1.05 = 3428.6 ms, so the unchanged 3272.7 of the stack_cap entry is the cap, not a missing buff."
     }
   ],
   "player_observations": [],
