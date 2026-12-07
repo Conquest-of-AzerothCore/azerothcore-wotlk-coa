@@ -221,10 +221,15 @@ public:
         if (!spender || !SpendsStatic(spender->GetSpellInfo()->Id))
             return;
         result = SPELL_FAILED_DONT_REPORT;
-        player->m_Events.AddEventAtOffset([guid = player->GetGUID()]()
+        CastOnSelfAfterSpend(player, SPELL_REFUND_STATIC_5);
+    }
+
+    static void CastOnSelfAfterSpend(Player* player, uint32 spellId)
+    {
+        player->m_Events.AddEventAtOffset([guid = player->GetGUID(), spellId]()
         {
             if (Player* owner = ObjectAccessor::FindPlayer(guid))
-                owner->CastSpell(owner, SPELL_REFUND_STATIC_5, true);
+                owner->CastSpell(owner, spellId, true);
         }, Milliseconds(1));
     }
 
@@ -298,7 +303,7 @@ public:
             SpendsStatic(info->Id) && !spell->GetScriptValue(SPELL_CRITICAL_CIRCUIT))
         {
             spell->SetScriptValue(SPELL_CRITICAL_CIRCUIT, 1);
-            player->CastSpell(player, SPELL_REFUND_STATIC_10, true);
+            CastOnSelfAfterSpend(player, SPELL_REFUND_STATIC_10);
         }
 
         if (damage && !spell->IsTriggered() && player->HasSpell(SPELL_LIGHTNING_ROD) &&
