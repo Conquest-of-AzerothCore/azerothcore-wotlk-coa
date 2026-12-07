@@ -7929,6 +7929,106 @@
       "dummy_distance": 15
     },
     {
+      "spell": 500534,
+      "name": "500534 ancestor_share",
+      "kind": "metric_delta",
+      "variant": "ancestor_share",
+      "label_suffix": "ancestor_share",
+      "quote": "Your Honored Ancestor receives $500061s2% of your healing taken.",
+      "trigger_spell": 561013,
+      "gate_spell": 500061,
+      "learn": [
+        560205
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 500534
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "wait_ms": 5200,
+      "expire_ms": 1000,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 100,
+        "pet_health": [
+          2000
+        ]
+      },
+      "same_arm_ratio": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 560521
+        },
+        "ratio": 0.3,
+        "tolerance": 0.02,
+        "least": 1,
+        "source": "500534 tooltip $500061s2% = 30 (500061 EffectBasePoints[1] 29 + 1)"
+      },
+      "observe_source": "804729 @ext 500534 text: $500061s2% = 30 (500061 EffectBasePoints[1] 29 + 1). 500061 Effect[1] aura 354 procs on the heals the Barbarian takes (spell_proc ProcFlags 559104, SpellTypeMask 2); the class code casts 500534 (Effect[0] SPELL_EFFECT_HEAL, TARGET_UNIT_PET) at the Honored Ancestor 51265 with 30% of the heal. Fix F-bb-21 (ADR barbarian 0021): (a) spell_ascension_barbarian_conversion sets the heal at hit instead of launch, where the value was lost, so 500534 lands. Ancestor health set to 2000 of 3052 (pet_health) so the heal is effective."
+    },
+    {
+      "spell": 500534,
+      "name": "500534 ancestor_share_pet",
+      "kind": "metric_delta",
+      "variant": "ancestor_share_pet",
+      "label_suffix": "ancestor_share_pet",
+      "quote": "Your Honored Ancestor receives $500061s2% of your healing taken.",
+      "trigger_spell": 561013,
+      "gate_spell": 500061,
+      "learn": [
+        560205
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "pet_health",
+      "fields": {},
+      "before_expected": 2000,
+      "expected": 2001,
+      "wait_ms": 5200,
+      "expire_ms": 1000,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 100,
+        "pet_health": [
+          2000
+        ]
+      },
+      "observe_source": "804729 @ext 500534 text: $500061s2% = 30 (500061 EffectBasePoints[1] 29 + 1). 500061 Effect[1] aura 354 procs on the heals the Barbarian takes (spell_proc ProcFlags 559104, SpellTypeMask 2); the class code casts 500534 (Effect[0] SPELL_EFFECT_HEAL, TARGET_UNIT_PET) at the Honored Ancestor 51265 with 30% of the heal. Fix F-bb-21 (ADR barbarian 0021): (a) spell_ascension_barbarian_conversion sets the heal at hit instead of launch, where the value was lost, so 500534 lands. Ancestor health set to 2000 of 3052 (pet_health) so the heal is effective.",
+      "after_at_least": 2001,
+      "tolerance": 100
+    },
+    {
       "spell": 705221,
       "name": "Rage of the North (ally_ale)",
       "kind": "metric_delta",
@@ -15796,6 +15896,65 @@
       "label_suffix": "agility_heal",
       "variant": "agility_heal",
       "observe_source": "The server adds Agility x 0.1 to effect 0 of Born in Blood 560521 while 705235 is known (AscensionBarbarianCompletion.cpp:314-315), a value with no tooltip source, not judged. Born in Blood 560521: instant self cast, no cost, Effect[0] aura 8 PERIODIC_HEAL amplitude 1000 ms, Effect[1] aura 24 PERIODIC_ENERGIZE, 4000 ms (Spell.dbc); 705235 raises the tick rate by 25% (AscensionBarbarianCompletion.cpp:476-481) and lets the heals crit (Effect[0] aura 286), so the sample of a cast is its mean non-critical heal (sample heal, ADR 1620), not its total. cast_wait_ms 4300 lets each 4000 ms aura end before the next cast. Agility fixture: +300 Agility with the attack power held equal (power_companions); the Agility and the attack power are read before and after each arm, and a fixture that moves inside an arm voids the run. Reference search 2026-12-07: coa-history spell 560521: 102721 SPELL_PERIODIC_HEAL events in 43 logs, 0 crits, mean 111; 705235: 0 events in 279 logs (passive). Direction only (no figure judged), the Felsworn 574145 shape (mentor D-94, B-PTD)."
+    },
+    {
+      "spell": 520539,
+      "name": "heal_proc",
+      "kind": "metric_delta",
+      "variant": "heal_proc",
+      "label_suffix": "heal_proc",
+      "quote": "Melee attacks now have an $h% chance to heal you for $s1% of the damage dealt",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 524675
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "caster_health": [
+        2000,
+        100000
+      ],
+      "trigger_spell": 802450,
+      "gate_spell": 520539,
+      "forced_roll": {
+        "talent": 520539,
+        "forced_percent": 1200
+      },
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          500061,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520539 Effect[0] aura 354 BasePoints 9 + 1 = 10% of the damage, trigger 524675 (Spell.dbc); AscensionBarbarianEvents.cpp:188 (melee check), :265-267 (CastCustomSpell 524675 with damage/10). Roll forced (forced_roll 520539). Fix F-bb-21 (a) (ADR barbarian 0021): 524675 is bound to spell_ascension_barbarian_conversion, which now sets its heal at hit; before, the launch-phase value was lost and 524675 healed nothing. forced_percent 1200: $h = 8, so the default +1000% gives 88% and left one run of two without a proc (prove f9); 8 x 13 = 104%.",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "disable_regeneration": true
     }
   ],
   "player_observations": [],

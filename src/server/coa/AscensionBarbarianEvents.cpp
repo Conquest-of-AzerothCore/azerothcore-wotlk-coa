@@ -370,19 +370,34 @@ class spell_ascension_barbarian_conversion : public SpellScript
 {
     PrepareSpellScript(spell_ascension_barbarian_conversion);
 
+    int32 Value(SpellEffIndex index)
+    {
+        return GetSpellValue()->EffectBasePoints[index] + (GetSpellInfo()->Effects[index].DieSides ? 1 : 0);
+    }
+
+    bool Heals(SpellEffIndex index)
+    {
+        return GetSpellInfo()->Effects[index].Effect == SPELL_EFFECT_HEAL;
+    }
+
     void Convert(SpellEffIndex index)
     {
         PreventHitDefaultEffect(index);
-        int32 value = GetSpellValue()->EffectBasePoints[index] + (GetSpellInfo()->Effects[index].DieSides ? 1 : 0);
-        if (GetSpellInfo()->Effects[index].Effect == SPELL_EFFECT_HEAL)
-            SetHitHeal(std::max(0, value));
-        else
-            SetHitDamage(std::max(0, value));
+        if (!Heals(index))
+            SetHitDamage(std::max(0, Value(index)));
+    }
+
+    void Heal(SpellEffIndex index)
+    {
+        if (Heals(index))
+            SetHitHeal(std::max(0, Value(index)));
     }
 
     void Register() override
     {
         OnEffectLaunchTarget += SpellEffectFn(spell_ascension_barbarian_conversion::Convert,
+            EFFECT_0, SPELL_EFFECT_ANY);
+        OnEffectHitTarget += SpellEffectFn(spell_ascension_barbarian_conversion::Heal,
             EFFECT_0, SPELL_EFFECT_ANY);
     }
 };
