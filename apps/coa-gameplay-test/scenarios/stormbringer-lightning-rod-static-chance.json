@@ -1,0 +1,6052 @@
+{
+  "schema": 1,
+  "name": "Stormbringer: Lightning Rod's chance follows the Static spell modifier (Q-sb-7 A)",
+  "contract": "Owner answer Q-sb-7 A (2026-12-07): the chance of Lightning Rod 300609 ('Damage dealt by Forked Lightning now has a $h% chance to spread an active Volt on your target to each affected enemy. Chance increases based on Static level') follows the Static 803102 record: Static effect 1 is SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 18 (SPELLMOD_CHANCE_OF_SUCCESS), 4 + 1 = 5 per stack, SpellClassMask word 2 524288 = SpellFamilyFlags[2] of 300609, so the chance is ProcChance 15 x (1 + 5% x Static): 15% at 0 Static and 90% at 100 (the replaced server formula read 15 + Static / 5 points, 35% at 100). One level-60 Stormbringer with the talent, Volt 501409 and Forked Lightning 582304 (the level-58 rank) faces dummy p at 10 yd and dummy q 3 yd behind it, inside the 8 yd spread radius (300928 EffectRadiusIndex 14, MaxAffectedTargets 1). Each trial removes Volt from q, casts Volt on p, then Forked Lightning on p (global cooldown cancelled, mana set). The hit on p rolls once and a success copies p's Volt onto q; the bounce onto q rolls too, but q holds no Volt of its own before p's copy, and a copy from q finds p already holding Volt of equal duration, so each trial reads 0 or 1 Volt application on q (timeline_count of aura_applied 501409 on q). Arm 1 holds Thunder Ward 800098, renewed every trial, so Forked Lightning's +5 per enemy and Volt's ticks add no Static and Static stays 0; arm 2 holds 100 Static (the stack cap). Windows are the exact binomial 0.05% and 99.95% quantiles of 60 rolls: 1..19 at 15% and 45..60 at 90% (residual failure 0.04% and 0.02%); a 35% server passes the 100-Static window with probability 3e-10. Exact class-file rates wait the percent-of-base per_stack_chance mode (lane T).",
+  "timeout_ms": 400000,
+  "players": [
+    {
+      "id": "c",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "p",
+      "owner": "c",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 10,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "q",
+      "owner": "c",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 13,
+      "dy": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "c",
+      "spell": 300609
+    },
+    {
+      "action": "learn",
+      "actor": "c",
+      "spell": 501409
+    },
+    {
+      "action": "learn",
+      "actor": "c",
+      "spell": 582304
+    },
+    {
+      "action": "encounter_start",
+      "actor": "c",
+      "boss_entry": 36
+    },
+    {
+      "action": "snapshot",
+      "actor": "c",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 501409,
+      "target_actors": [
+        "q"
+      ],
+      "save_as": "spread_0_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "c",
+      "metric": "spell_damage_count",
+      "spell": 582304,
+      "target": "p",
+      "save_as": "hits_0_before"
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Static stayed 0 under Thunder Ward",
+      "actor": "c",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 60 Forked Lightning hits on p at 0 Static",
+      "actor": "c",
+      "metric": "spell_damage_count",
+      "spell": 582304,
+      "target": "p",
+      "relative_to": "hits_0_before",
+      "equals": 60
+    },
+    {
+      "action": "assert",
+      "label": "RATE: at 0 Static 60 rolls at 15% spread Volt to q 1..19 times (99.9%)",
+      "actor": "c",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 501409,
+      "target_actors": [
+        "q"
+      ],
+      "relative_to": "spread_0_before",
+      "min": 1,
+      "max": 19
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 800098,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "c",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 501409,
+      "target_actors": [
+        "q"
+      ],
+      "save_as": "spread_100_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "c",
+      "metric": "spell_damage_count",
+      "spell": 582304,
+      "target": "p",
+      "save_as": "hits_100_before"
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "q",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 501409,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "c",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 582304,
+      "target": "p",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Static stayed 100",
+      "actor": "c",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 60 Forked Lightning hits on p at 100 Static",
+      "actor": "c",
+      "metric": "spell_damage_count",
+      "spell": 582304,
+      "target": "p",
+      "relative_to": "hits_100_before",
+      "equals": 60
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at 100 Static 60 rolls at 15% x (1 + 5% x 100) = 90% spread Volt to q 45..60 times (99.9%; the old 35% reads about 21)",
+      "actor": "c",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 501409,
+      "target_actors": [
+        "q"
+      ],
+      "relative_to": "spread_100_before",
+      "min": 45,
+      "max": 60
+    }
+  ]
+}

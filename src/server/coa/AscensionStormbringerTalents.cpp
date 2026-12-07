@@ -152,10 +152,11 @@ void ApplyUnboundElementalistContract(SpellInfo* info)
     owner.BasePoints = elemental.BasePoints;
 }
 
-uint32 StaticScaledChance(Player const* player, uint32 talent)
+float StaticScaledChance(Player* player, uint32 talent)
 {
-    Aura const* staticAura = player->GetAura(SPELL_STATIC);
-    return TalentProcChance(talent) + (staticAura ? staticAura->GetStackAmount() / 5 : 0);
+    float chance = float(TalentProcChance(talent));
+    player->ApplySpellMod(talent, SPELLMOD_CHANCE_OF_SUCCESS, chance);
+    return chance;
 }
 
 std::list<Unit*> NearbyUnits(Unit* center, float range)
@@ -287,7 +288,7 @@ public:
 
         if (damage && !spell->IsTriggered() &&
             (player->HasSpell(SPELL_ELECTROCUTIONER_PASSIVE) || player->HasSpell(SPELL_ELECTROCUTIONER_TALENT)) &&
-            roll_chance_i(StaticScaledChance(player, SPELL_ELECTROCUTIONER_TALENT)))
+            roll_chance_f(StaticScaledChance(player, SPELL_ELECTROCUTIONER_TALENT)))
             player->CastSpell(player, SPELL_ELECTROCUTIONER, true);
 
         if (damage && !spell->IsTriggered() && !player->HasAura(SPELL_THUNDER_WARD) &&
@@ -308,7 +309,7 @@ public:
 
         if (damage && !spell->IsTriggered() && player->HasSpell(SPELL_LIGHTNING_ROD) &&
             sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_FORKED_LIGHTNING &&
-            roll_chance_i(StaticScaledChance(player, SPELL_LIGHTNING_ROD)))
+            roll_chance_f(StaticScaledChance(player, SPELL_LIGHTNING_ROD)))
         {
             if (SpellInfo const* spread = sSpellMgr->GetSpellInfo(SPELL_LIGHTNING_ROD_SPREAD))
                 SpreadVolt(player, target, spread->MaxAffectedTargets,
