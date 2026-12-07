@@ -14213,11 +14213,13 @@
       "target": "dummy",
       "setup_casts": [
         802168,
-        572622
+        572622,
+        572806
       ],
       "setup_cast_targets": [
         "caster",
-        "dummy"
+        "dummy",
+        "caster"
       ],
       "setup_wait_ms": 3500,
       "cast_in_before": false,
@@ -16011,7 +16013,6 @@
           "caster"
         ]
       ],
-      "cast_power": 1213,
       "expire_ms": 1500,
       "observe_source": "One cooldown modification per Heat gain with the talent, none without."
     },
@@ -16061,7 +16062,6 @@
           "caster"
         ]
       ],
-      "cast_power": 1213,
       "tolerance": 600,
       "expire_ms": 1500,
       "observe_source": "$520824s1 = 3: read 2 s after the cast, 178000 without the talent, 172600 with it."
@@ -16112,7 +16112,6 @@
           "caster"
         ]
       ],
-      "cast_power": 1213,
       "expire_ms": 1500,
       "observe_source": "One cooldown modification per Heat gain with the talent, none without."
     },
@@ -16162,7 +16161,6 @@
           "caster"
         ]
       ],
-      "cast_power": 1213,
       "tolerance": 600,
       "expire_ms": 1500,
       "observe_source": "$520824s1 = 3: read 2 s after the cast, 118000 without the talent, 114400 with it."
@@ -16218,7 +16216,6 @@
           "caster"
         ]
       ],
-      "cast_power": 1213,
       "expire_ms": 1500,
       "observe_source": "Gains 200 ms apart cut 1 time(s): once per second."
     },
@@ -16273,7 +16270,6 @@
           "caster"
         ]
       ],
-      "cast_power": 1213,
       "expire_ms": 1500,
       "observe_source": "Gains 1100 ms apart cut 3 time(s): once per second."
     },
@@ -16474,11 +16470,13 @@
       "target": "dummy",
       "setup_casts": [
         802119,
-        572622
+        572622,
+        572806
       ],
       "setup_cast_targets": [
         "caster",
-        "dummy"
+        "dummy",
+        "caster"
       ],
       "setup_wait_ms": 1600,
       "cast_in_before": false,
@@ -18146,12 +18144,14 @@
       "setup_casts": [
         802168,
         567590,
-        567590
+        567590,
+        572806
       ],
       "setup_cast_targets": [
         "caster",
         "dummy",
-        "dummy"
+        "dummy",
+        "caster"
       ],
       "setup_wait_ms": 3500,
       "phase_auras": [
@@ -18193,7 +18193,7 @@
           -100
         ]
       ],
-      "cast_power": 3000,
+      "cast_power": 2500,
       "expire_ms": 2000,
       "observe_source": "Natural crits off: one critical Echo after the blessing without the talent, three with it (1 + 3 cumulated)."
     },
@@ -18226,13 +18226,15 @@
         802168,
         567590,
         567590,
-        567590
+        567590,
+        572806
       ],
       "setup_cast_targets": [
         "caster",
         "dummy",
         "dummy",
-        "dummy"
+        "dummy",
+        "caster"
       ],
       "setup_wait_ms": 3500,
       "cast_in_before": false,
@@ -18275,7 +18277,7 @@
           -100
         ]
       ],
-      "cast_power": 3000,
+      "cast_power": 2500,
       "ally_arm": {
         "allies": 0,
         "arms": [
@@ -18456,7 +18458,13 @@
       "area_sum": true,
       "setup_casts": [
         572160,
-        570750
+        570750,
+        572806
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "caster"
       ],
       "target": "dummy",
       "setup_wait_ms": 3500,
@@ -18486,7 +18494,6 @@
           "caster"
         ]
       ],
-      "cast_power": 3000,
       "expire_ms": 20000,
       "observe_source": "Blaze on the primary spread to a second enemy by Overwhelming Flames 704813; a third enemy 30 yd away has none. Roll forced: one Ember consumed gives one 802173 hit on each Blazed enemy (2)."
     },
@@ -18566,7 +18573,13 @@
       "target": "dummy",
       "setup_casts": [
         572622,
-        572622
+        572622,
+        572806
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "caster"
       ],
       "setup_wait_ms": 3500,
       "phase_auras": [
@@ -18601,7 +18614,7 @@
           "caster"
         ]
       ],
-      "cast_power": 3000,
+      "cast_power": 2500,
       "expire_ms": 16000,
       "observe_source": "Two Flames of Neltharion then one Echo of Nozdormu: 807400 applied once with the talent, never without."
     },
@@ -18628,7 +18641,12 @@
       ],
       "target": "dummy",
       "setup_casts": [
-        567590
+        567590,
+        572806
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
       ],
       "setup_wait_ms": 3500,
       "cast_in_before": false,
@@ -18664,7 +18682,7 @@
           "caster"
         ]
       ],
-      "cast_power": 3000,
+      "cast_power": 2500,
       "ally_arm": {
         "allies": 0,
         "arms": [
@@ -18725,7 +18743,14 @@
       "setup_casts": [
         572622,
         572622,
-        572622
+        572622,
+        572806
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "dummy",
+        "caster"
       ],
       "setup_wait_ms": 3500,
       "cast_in_before": false,
@@ -18761,7 +18786,7 @@
           "caster"
         ]
       ],
-      "cast_power": 3000,
+      "cast_power": 2500,
       "observe_source": "Three real casts then a fourth Flames of Neltharion: 807540 deals damage under the target."
     },
     {
@@ -19604,7 +19629,6 @@
           "source": "fixture reset before every attempt"
         }
       ],
-      "cast_power": 1213,
       "setup": {
         "spell": 572160,
         "target": "dummy",
