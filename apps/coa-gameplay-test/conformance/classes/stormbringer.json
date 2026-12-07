@@ -687,6 +687,84 @@
       "before_expected": 0,
       "expected": 1,
       "observe_source": "Torrential Wrath 503359 at the dummy: no Conduction 567560 hit without 92098 and without Conductive; with 92098 learned and Conductive 567559 held by the dummy, one Conduction hit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806409,
+      "name": "Kinetic Energy (Torrential Wrath grants one stack)",
+      "variant": "wrath_stack",
+      "label_suffix": "wrath_stack",
+      "quote": "Casting Torrential Wrath or Deluge now grants you a stack of Kinetic Energy.",
+      "trigger_spell": 503359,
+      "gate_spell": 806409,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806410
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "806409 Effect[0] aura 42 proc trigger of 806410 (ProcChance 100, StackAmount 3, DurationIndex 29): one Torrential Wrath 503359 cast leaves one Kinetic Energy stack on the caster only with 806409 learned."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806409,
+      "name": "Kinetic Energy (Deluge grants one stack)",
+      "variant": "deluge_stack",
+      "label_suffix": "deluge_stack",
+      "quote": "Casting Torrential Wrath or Deluge now grants you a stack of Kinetic Energy.",
+      "trigger_spell": 807716,
+      "gate_spell": 806409,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806410
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Same proc, one Deluge 807716 cast (cost rule 807713-807717, 50 Static, marker 707050) at the dummy."
     }
   ],
   "player_observations": [],
