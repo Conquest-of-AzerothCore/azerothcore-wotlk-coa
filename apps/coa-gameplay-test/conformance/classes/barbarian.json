@@ -6746,6 +6746,237 @@
       },
       "trials": 20,
       "expected_source": "560441 Effect[0] BasePoints 9 + 1 = 10 ($s1, Spell.dbc); the server carries it as SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (all schools) while Unbridled Rage 801761 is active (ADR conformance/barbarian/0008). The engine applies a crit damage aura to the crit bonus, not the whole hit (Unit::CalculateSpellDamageTaken, GetTotalCritDamageBonusAuraModifier): a melee-class crit deals hit + 100% bonus, +10% of the bonus makes it 2.1 / 2.0 = 1.05 (M-4-5; owner ruling 2026-11-12 on the same wording, Templar precedent only). Forced melee crits of Smash 501034, attack power fixture 20000. Both arms carry Unbridled Rage 801761 (it enrages the caster for Smash); the treatment adds the learn of 560441. Only non-critical hits compared: unchanged, 1.00."
+    },
+    {
+      "spell": 705212,
+      "name": "Unified Rage (Ancestral Combat 25% -> 50% while Unbridled Rage is active)",
+      "kind": "hit_ratio",
+      "variant": "unbridled_rage_chance",
+      "label_suffix": "unbridled_rage_chance",
+      "quote": "Your Unbridled Rage now increases your chance to trigger Ancestral Combat by $s1%.",
+      "expected": 1.0,
+      "rate": "proc",
+      "rate_spell": 801783,
+      "expected_points": 25,
+      "observe_spell": 802450,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "learn": [
+          801782
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "learn": [
+          801782,
+          705212
+        ]
+      },
+      "trials": 166,
+      "parts": 266,
+      "expected_source": "705212 Effect[0] aura 107 SPELLMOD_EFFECT2 (misc 12) BasePoints 24 + 1 = +25 flat on Unbridled Rage 801761 (class mask word 0 134217728); 801761 Effect[1] aura 107 SPELLMOD_CHANCE_OF_SUCCESS (misc 18, BasePoints -1 = 0) on Ancestral Combat 801782 (class mask word 1 33554432). Both arms learn 801782 and hold Unbridled Rage 801761 active; the treatment also learns 705212, so the points are the added share of hits followed by a cast of 801783 (F-1 candidate of the plan)."
+    },
+    {
+      "spell": 706558,
+      "name": "Hunting for Sport (armor ignored during Unbridled Rage: 913 -> 929 of 1000)",
+      "kind": "metric_delta",
+      "variant": "armor_ignore",
+      "label_suffix": "armor_ignore",
+      "quote": "While Unbridled Rage is active, your attacks now ignore $s1% of the target's Armor.",
+      "trigger_spell": 60235,
+      "gate_spell": 706558,
+      "setup_actor_aura": 801761,
+      "target": "dummy",
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "metric": "armor_reduced_damage",
+      "fields": {
+        "spell": 501034,
+        "target": "dummy"
+      },
+      "before_expected": 913,
+      "expected": 929,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "observe_source": "706558 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 19 + 1 = 20 ($s1) after lane F4 (ADR barbarian/0008), applied while Unbridled Rage 801761 is on the caster. The dummy (Harvest Golem 36, min_level_armor) has 528 armor; Unit::CalcArmorReducedDamage at level 60 uses the classic constant 85 x 60 + 400 = 5500: 1000 x (1 - (528/5500)/(1 + 528/5500)) = 912.4 -> 913; ignoring 20% leaves 422.4: 1000 x (1 - (422.4/5500)/(1 + 422.4/5500)) = 928.7 -> 929 (regression barbarian-hunting-for-sport-armor-penetration-14185.json). Smash 501034 is read per 1000 (armor_reduced_damage); a no-op trigger carries the phases because Smash's own cast needs an Enrage state and would void the trial. Unbridled Rage 801761 is set on the caster in both phases (the talent is the only variable); the before read is the talent unknown."
+    },
+    {
+      "spell": 706558,
+      "name": "Hunting for Sport (no armor ignored without Unbridled Rage: 913 -> 913)",
+      "kind": "metric_delta",
+      "variant": "no_rage",
+      "label_suffix": "no_rage",
+      "quote": "While Unbridled Rage is active, your attacks now ignore $s1% of the target's Armor.",
+      "trigger_spell": 60235,
+      "gate_spell": 706558,
+      "target": "dummy",
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "metric": "armor_reduced_damage",
+      "fields": {
+        "spell": 501034,
+        "target": "dummy"
+      },
+      "before_expected": 913,
+      "expected": 913,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "observe_source": "706558 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 19 + 1 = 20 ($s1) after lane F4 (ADR barbarian/0008), applied while Unbridled Rage 801761 is on the caster. The dummy (Harvest Golem 36, min_level_armor) has 528 armor; Unit::CalcArmorReducedDamage at level 60 uses the classic constant 85 x 60 + 400 = 5500: 1000 x (1 - (528/5500)/(1 + 528/5500)) = 912.4 -> 913; ignoring 20% leaves 422.4: 1000 x (1 - (422.4/5500)/(1 + 422.4/5500)) = 928.7 -> 929 (regression barbarian-hunting-for-sport-armor-penetration-14185.json). Smash 501034 is read per 1000 (armor_reduced_damage); a no-op trigger carries the phases because Smash's own cast needs an Enrage state and would void the trial. Contrast arm: Unbridled Rage is not on the caster in either phase, so the talent learned in the after phase must leave the armor reduction at 913."
+    },
+    {
+      "spell": 800132,
+      "name": "Thane's Guard (main hand attack time 2200 -> 1571.4 ms with a shield)",
+      "kind": "metric_delta",
+      "variant": "shield_haste",
+      "label_suffix": "shield_haste",
+      "quote": "Gain the Shield proficiency and while wearing a shield you gain $s1% increased attack speed",
+      "trigger_spell": 60235,
+      "gate_spell": 800132,
+      "target": "caster",
+      "weapon_set": "Dual Wield",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2200,
+      "expected": 1571.4285714285716,
+      "expected_gain": -628.5714285714284,
+      "tolerance": 10,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "shield_after_learn": {
+        "item": 17190,
+        "slot": 16,
+        "rejected_before": true
+      },
+      "observe_source": "800132 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 39 + 1 = 40% ($s1), Effect[1] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT MiscValue 1 MiscValueB 64 (shield armor) BasePoints 99 + 1 = 100% ($s2), EquippedItemClass 4 SubClassMask 64 (Spell.dbc); TalentProficiencies {12, 800132, 9116} (AscensionCustomClassData.h:1525) teaches Shield 9116. Shield 17190 Ornate Buckler (item_template: class 4 subclass 6, InventoryType 14, template armor 1377 (worn 1212, see shield_armor), RequiredLevel 42). The Dual Wield weapon set (2029 main hand, no learned 800132) is used because the Ancestry Thane's Guard set learns 800132 itself: the shield equip is refused before the learn (shield_after_learn, rejected_before) and accepted after it. Expected main hand attack time 2200 / 1.40 = 1571.4 ms."
+    },
+    {
+      "spell": 800132,
+      "name": "Thane's Guard (shield armor +100%: gain 2 x 1212)",
+      "kind": "metric_delta",
+      "variant": "shield_armor",
+      "label_suffix": "shield_armor",
+      "quote": "and $s2% increased Armor contribution from your shield.",
+      "trigger_spell": 60235,
+      "gate_spell": 800132,
+      "target": "caster",
+      "weapon_set": "Dual Wield",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 287,
+      "expected": 2711,
+      "expected_gain": 2424,
+      "tolerance": 3,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "shield_after_learn": {
+        "item": 17190,
+        "slot": 16,
+        "rejected_before": true
+      },
+      "observe_source": "800132 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 39 + 1 = 40% ($s1), Effect[1] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT MiscValue 1 MiscValueB 64 (shield armor) BasePoints 99 + 1 = 100% ($s2), EquippedItemClass 4 SubClassMask 64 (Spell.dbc); TalentProficiencies {12, 800132, 9116} (AscensionCustomClassData.h:1525) teaches Shield 9116. Shield 17190 Ornate Buckler (item_template: class 4 subclass 6, InventoryType 14, template armor 1377 (worn 1212, see shield_armor), RequiredLevel 42). The Dual Wield weapon set (2029 main hand, no learned 800132) is used because the Ancestry Thane's Guard set learns 800132 itself: the shield equip is refused before the learn (shield_after_learn, rejected_before) and accepted after it. Expected armor gain after learn and equip: the worn shield armor 1212 (Player::GetItemArmorBySubclass(6), level-scaled by LocalLevelScaling::WornArmorFor, Player.cpp:7354; read 1212 for this item by the Guardian fixture entry 705331) plus 100% of it = 2424, against a gain of 1212 if only the shield counted. Before: 287 measured with the Dual Wield set and no shield."
+    },
+    {
+      "spell": 800132,
+      "name": "Thane's Guard fixture (worn shield 17190 armor of subclass 6: 0 -> 1212)",
+      "kind": "metric_delta",
+      "variant": "fixture_shield_sub6",
+      "label_suffix": "fixture_shield_sub6",
+      "quote": "and $s2% increased Armor contribution from your shield.",
+      "trigger_spell": 60235,
+      "gate_spell": 800132,
+      "target": "caster",
+      "weapon_set": "Dual Wield",
+      "metric": "item_armor_by_subclass",
+      "fields": {
+        "subclass": 6
+      },
+      "before_expected": 0,
+      "expected": 1212,
+      "expected_gain": 1212,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "shield_after_learn": {
+        "item": 17190,
+        "slot": 16,
+        "rejected_before": true
+      },
+      "observe_source": "Fixture state, not a claim: the worn shield armor read by Player::GetItemArmorBySubclass(6) is 1212 once 800132 is learned and the shield is equipped (Guardian fixture entry 705331 reads 1212 for the same item); it grounds the shield_armor expectation 2 x 1212."
+    },
+    {
+      "spell": 706558,
+      "name": "Hunting for Sport (damage vs 2528 armor while Unbridled Rage is active: x1.0672)",
+      "kind": "hit_ratio",
+      "variant": "armor_ratio",
+      "label_suffix": "armor_ratio",
+      "quote": "While Unbridled Rage is active, your attacks now ignore $s1% of the target's Armor.",
+      "observe_spell": 501034,
+      "critical": false,
+      "trials": 155,
+      "parts": 5,
+      "expected": 1.0672125917260449,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            2000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            2000
+          ]
+        ],
+        "learn": [
+          706558
+        ]
+      },
+      "expected_source": "706558 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 19 + 1 = 20 ($s1) after lane F4 (ADR barbarian/0008), applied while Unbridled Rage 801761 is on the caster. The dummy (Harvest Golem 36, min_level_armor) has 528 armor; Unit::CalcArmorReducedDamage at level 60 uses the classic constant 85 x 60 + 400 = 5500: 1000 x (1 - (528/5500)/(1 + 528/5500)) = 912.4 -> 913; ignoring 20% leaves 422.4: 1000 x (1 - (422.4/5500)/(1 + 422.4/5500)) = 928.7 -> 929 (regression barbarian-hunting-for-sport-armor-penetration-14185.json). Smash 501034 is read per 1000 (armor_reduced_damage); a no-op trigger carries the phases because Smash's own cast needs an Enrage state and would void the trial. Fixture: Lesser Armor 673 effect 0 set to 2000 on the dummy (armor 2528 = 528 + 2000, a fixture size as in Icebound Ancestry 705216), Unbridled Rage 801761 held in both arms (its +10% Physical cancels in the ratio). Armor 2528 sits below the armor penetration cap of Unit::CalcArmorReducedDamage (min((armor + 5500) / 3, armor) = armor up to 2750), so 20% of the whole armor is ignored: damage kept = 5500 / (5500 + armor), without the talent 5500/8028, with 20% ignored (armor 2022.4) 5500/7522.4, ratio 8028 / 7522.4 = 1.0672 (an unaffected server reads 1.0)."
     }
   ],
   "player_observations": [],
