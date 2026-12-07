@@ -1554,6 +1554,518 @@
           -100
         ]
       ]
+    },
+    {
+      "spell": 800098,
+      "name": "Thunder Ward (immune to physical attacks and spells)",
+      "kind": "immunity",
+      "quote": "making you immune to all physical attacks and spells for $d.",
+      "effects": [
+        {
+          "spell": 38767,
+          "words": "physical attacks"
+        },
+        {
+          "spell": 35317,
+          "words": "spells"
+        }
+      ],
+      "caster_auras": [
+        803102
+      ],
+      "observe_source": "800098 Effect[0] aura 39 SCHOOL_IMMUNITY MiscValue 1 (Physical) and Effect[2] aura 39 MiscValue 126 (every magic school), DurationIndex 1. Fixtures landed by real creature casts at the caster inside the window: Daze 38767 (Physical, one aura 33 effect) and Chilled Blood 35317 (Frost, magic); both land again after expiry (control). Static 1 set as the cost rule precondition (cost rule 800098 All needs Static >= 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800098,
+      "name": "Thunder Ward (depletes all Static)",
+      "variant": "depletes_static",
+      "label_suffix": "depletes_static",
+      "quote": "Depletes All Static",
+      "target": "caster",
+      "trigger_spell": 800098,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 0,
+      "observe_source": "Static 803102 set to 100 as a fixture; one real Thunder Ward cast leaves 0 (cost rule {16, 800098, 800098, 803102, 1, All}, tooltip Depletes All Static)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800098,
+      "name": "Thunder Ward (cannot generate Static while active)",
+      "variant": "no_static_gain",
+      "label_suffix": "no_static_gain",
+      "quote": "Cannot generate Static for the duration.",
+      "target": "dummy",
+      "trigger_spell": 582304,
+      "gate_spell": 800098,
+      "setup_only_after": true,
+      "setup_casts": [
+        800098
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 2500,
+      "wait_ms": 2500,
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 6,
+      "expected": 0,
+      "observe_source": "Control phase: Forked Lightning 582304 at one dummy from Static 1 gains 5 (M-1-4, tooltip) and reads 6; treatment phase: Thunder Ward 800098 first (Static 1 -> 0, window 10 s), then the same Forked Lightning: Static stays 0 (SpellEffects.cpp Thunder Ward blocks every generator)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 532751,
+      "name": "Stormfury (lasts 20 sec on enemies in the area), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "Summon a flurry of rain, wind, and lightning from the sky for $d.",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "metric": "aura",
+      "fields": {
+        "spell": 532751
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19500,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          19000,
+          20000
+        ],
+        "expired": [
+          20000,
+          21000
+        ]
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY (radius index 10 = 30 yd) with aura 23 PERIODIC_TRIGGER_SPELL, DurationIndex 18 = 20000 ms. The dummy 8 yd away holds the aura 19.5 s after the cast and has lost it 20.5 s after."
+    },
+    {
+      "kind": "aura_tick_period",
+      "spell": 532751,
+      "name": "Stormfury (zaps every 2 sec)",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "Every $T1 sec,",
+      "amplitude": [
+        532751,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 532753,
+      "on": "dummy",
+      "trigger_spell": 532751,
+      "trigger_target": "caster",
+      "learn": [
+        532751
+      ],
+      "fixtures": [
+        [
+          803102,
+          "caster",
+          100
+        ],
+        [
+          707050,
+          "caster"
+        ],
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "window_ms": 12000,
+      "poll_ms": 10
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560020,
+      "name": "Tempest Sovereign (Shock becomes Brine)",
+      "variant": "shock_to_brine",
+      "label_suffix": "shock_to_brine",
+      "quote": "transforming your Shock into Brine",
+      "trigger_spell": 60235,
+      "gate_spell": 560020,
+      "target": "caster",
+      "cast_in_before": true,
+      "learn": [
+        504634
+      ],
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 504634,
+      "expected": 807111,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionTalentReplacementData.h:48 {16, 14, 560020, 804020 Shock, ranks 807105..807111 (807111 from level 58)}; Brine 807111 is not known with Shock alone and known once 560020 is learned.",
+      "specialization": 14,
+      "unlearn_after_specialization": [
+        560020,
+        804020
+      ],
+      "measure_actor": "caster"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560020,
+      "name": "Tempest Sovereign (Call Lightning becomes Torrential Wrath)",
+      "variant": "call_to_wrath",
+      "label_suffix": "call_to_wrath",
+      "quote": "Call Lightning into Torrential Wrath",
+      "trigger_spell": 60235,
+      "gate_spell": 560020,
+      "target": "caster",
+      "cast_in_before": true,
+      "learn": [
+        501395
+      ],
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 501395
+      },
+      "before_expected": 501395,
+      "expected": 503359,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionTalentReplacementData.h:52 {16, 14, 560020, 500040 Call Lightning, ranks 804017 .. 503359 (503359 from level 58)}.",
+      "specialization": 14,
+      "unlearn_after_specialization": [
+        560020,
+        500040
+      ],
+      "measure_actor": "caster"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807111,
+      "name": "Tempest Sovereign (Brine generates 25 Static)",
+      "variant": "brine_static",
+      "label_suffix": "brine_static",
+      "quote": "Generates 25 Static",
+      "trigger_spell": 807111,
+      "gate_spell": 560020,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "learn": [
+        804020
+      ],
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "observe_source": "Brine 807111 cast at the dummy from Static 0: gain rule {16, 807105, 807111, 803102, 25, AuraStacks} (AscensionCustomResourceData.h:139), tooltip Generates 25 Static."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503359,
+      "name": "Tempest Sovereign (Torrential Wrath depletes 40 Static)",
+      "variant": "wrath_static",
+      "label_suffix": "wrath_static",
+      "quote": "Depletes 40 Static",
+      "trigger_spell": 503359,
+      "gate_spell": 560020,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "learn": [
+        500040
+      ],
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 60,
+      "observe_source": "Torrential Wrath 503359 (level 58 rank) with Static 100: cost rule {16, 503352, 503360, 803102, 40, Fixed}, marker 573249 set by the scenario, tooltip Depletes 40 Static."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92098,
+      "name": "Conductive (Shock grants one Conductive stack)",
+      "variant": "shock_stack",
+      "label_suffix": "shock_stack",
+      "quote": "now grants Conductive for",
+      "trigger_spell": 504634,
+      "gate_spell": 92098,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 567559
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "92098 learned: one Shock 504634 cast at the dummy leaves one stack of Conductive 567559 (StackAmount 10, DurationIndex 9); without 92098 the cast leaves none."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92098,
+      "name": "Conductive (stacks at most 10 times, 9 stacks plus one cast)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "now grants Conductive for",
+      "trigger_spell": 504634,
+      "gate_spell": 92098,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          567559,
+          9,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 567559
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "observe_source": "Conductive set to its cap 10 on the dummy (precondition fixture), then one real Shock cast with 92098 learned: the stacks stay 10 (cap of $567559u)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92098,
+      "name": "Conductive (Torrential Wrath triggers Conduction on a Conductive enemy)",
+      "variant": "wrath_conduction",
+      "label_suffix": "wrath_conduction",
+      "quote": "Torrential Wrath triggers Conduction while an enemy has Conductive active.",
+      "trigger_spell": 503359,
+      "gate_spell": 92098,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          567559,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Torrential Wrath 503359 at the dummy: no Conduction 567560 hit without 92098 and without Conductive; with 92098 learned and Conductive 567559 held by the dummy, one Conduction hit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806409,
+      "name": "Kinetic Energy (Torrential Wrath grants one stack)",
+      "variant": "wrath_stack",
+      "label_suffix": "wrath_stack",
+      "quote": "Casting Torrential Wrath or Deluge now grants you a stack of Kinetic Energy.",
+      "trigger_spell": 503359,
+      "gate_spell": 806409,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806410
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "806409 Effect[0] aura 42 proc trigger of 806410 (ProcChance 100, StackAmount 3, DurationIndex 29): one Torrential Wrath 503359 cast leaves one Kinetic Energy stack on the caster only with 806409 learned."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806409,
+      "name": "Kinetic Energy (Deluge grants one stack)",
+      "variant": "deluge_stack",
+      "label_suffix": "deluge_stack",
+      "quote": "Casting Torrential Wrath or Deluge now grants you a stack of Kinetic Energy.",
+      "trigger_spell": 807716,
+      "gate_spell": 806409,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806410
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Same proc, one Deluge 807716 cast (cost rule 807713-807717, 50 Static, marker 707050) at the dummy."
     }
   ],
   "player_observations": [],
