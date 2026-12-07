@@ -8001,6 +8001,209 @@
       "wait_ms": 800,
       "expire_ms": 5000,
       "observe_source": "712468 Effect[1] aura 42 PROC_TRIGGER_SPELL of 560521 (Spell.dbc); AscensionBarbarianEvents.cpp:216 passes an outgoing killing blow (PROC_FLAG_KILL) and :242 casts Born in Blood 560521 on the owner. Spirit of Bloodshed is cast on the caster in both phases (setup cast); Smash 501034 hits the dummy at full health in the control phase (no kill) and at 1 health in the treatment phase (after_target_health: the cast kills it). 560521 Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 2 + 1 = 3 per 1000 ms for 4000 ms (Spell.dbc)."
+    },
+    {
+      "spell": 804748,
+      "kind": "metric_delta",
+      "trigger_spell": 570762,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570762
+      },
+      "before_expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Entering combat or moving while drinking from the keg will end the effect.",
+      "name": "Ancestral Keg (the drink aura ends when the drinker moves)",
+      "label_suffix": "drink_moves",
+      "relocate_during_wait": {
+        "every_ms": 1000,
+        "count": 2,
+        "dy": 3
+      },
+      "expected": 0,
+      "observe_source": "804748 Ancestral Keg places gameobject 9000118 (type 22 spellcaster, Data0 570762); the drink aura 570762 (Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 2000 ms of 572066) has AuraInterruptFlags 8 (AURA_INTERRUPT_FLAG_MOVE) (Spell.dbc). The caster casts the drink aura 570762 on itself, the spell the keg casts on its user (fixture: the aura cast directly, not through the keg), then moves 3 yd and back (two harness relocations 1000 ms apart, which run the native movement interrupts); the aura is read 500 ms later: gone.",
+      "variant": "drink_moves"
+    },
+    {
+      "spell": 804748,
+      "kind": "metric_delta",
+      "trigger_spell": 570762,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570762
+      },
+      "before_expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Entering combat or moving while drinking from the keg will end the effect.",
+      "name": "Ancestral Keg (the drink aura stays while the drinker stands still)",
+      "label_suffix": "drink_holds",
+      "expected": 1,
+      "observe_source": "804748 Ancestral Keg places gameobject 9000118 (type 22 spellcaster, Data0 570762); the drink aura 570762 (Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 2000 ms of 572066) has AuraInterruptFlags 8 (AURA_INTERRUPT_FLAG_MOVE) (Spell.dbc). Control of drink_moves: the same cast of 570762 on the caster without the moves, read 500 ms later: present, so the moves are what end it.",
+      "variant": "drink_holds"
+    },
+    {
+      "spell": 804337,
+      "name": "Barbaric Rage (global cooldown reduced while enraged: a second ability 800 ms after the first is accepted with it, refused without)",
+      "kind": "metric_delta",
+      "label_suffix": "gcd_enraged",
+      "quote": "While enraged, the global cooldown of Barbarian abilities is reduced by 30%.",
+      "trigger_spell": 520716,
+      "gate_spell": 804337,
+      "target": "dummy",
+      "setup_casts": [
+        802450
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 800,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520716
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "expected_gain": -67,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "observe_source": "804337 Barbaric Rage Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 21 (SPELLMOD_GLOBAL_COOLDOWN) BasePoints -501 + 1 = -500 ms flat on the Barbarian class mask, CasterAuraState 17 (Spell.dbc). Ancestral Strike 802450 and Disembowel 520716 are instant, StartRecoveryTime 1500 ms, no cooldown. Setup cast of 802450 at the dummy, then 520716 attempted 800 ms later; the refusal code is the one the first read gives for a global cooldown not yet over. Enraged in both phases by the neutral enrage carrier 705213 (fixture), 804337 learned between the phases. The harness wait to the second cast is not the elapsed game time against the 1500 ms global cooldown: the controls gcd_base_holds and gcd_base_ends measure that an unenraged global cooldown of 1500 ms is still held at a 1050 ms wait and over at 1150 ms (offset between 350 and 450 ms, cause not investigated). At 800 ms the attempt is refused without the passive (global cooldown above 800 ms plus that offset) and accepted with it, so the enraged global cooldown is shorter than 1500 ms: at most 800 + 450 = 1250 ms, a reduction of at least 17%.",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "variant": "gcd_enraged"
+    },
+    {
+      "spell": 804337,
+      "name": "Barbaric Rage (global cooldown not below about 850 ms while enraged)",
+      "kind": "metric_delta",
+      "label_suffix": "gcd_floor",
+      "quote": "While enraged, the global cooldown of Barbarian abilities is reduced by 30%.",
+      "trigger_spell": 520716,
+      "gate_spell": 804337,
+      "target": "dummy",
+      "setup_casts": [
+        802450
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 500,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520716
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "observe_source": "804337 Barbaric Rage Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 21 (SPELLMOD_GLOBAL_COOLDOWN) BasePoints -501 + 1 = -500 ms flat on the Barbarian class mask, CasterAuraState 17 (Spell.dbc). Ancestral Strike 802450 and Disembowel 520716 are instant, StartRecoveryTime 1500 ms, no cooldown. Setup cast of 802450 at the dummy, then 520716 attempted 500 ms later; the refusal code is the one the first read gives for a global cooldown not yet over. Same fixture at a 500 ms wait: refused in both phases, so the enraged global cooldown is above 500 + 350 = 850 ms (a reduction of at most 43%). With gcd_enraged the bracket is 850 to 1250 ms, 17% to 43%, which holds the DBC's 1000 ms (-500 ms flat, 33.3%) and the tooltip's 30% (1050 ms); the exact value is the DBC and the live step (M-5-2).",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "variant": "gcd_floor"
+    },
+    {
+      "spell": 804337,
+      "name": "Barbaric Rage (global cooldown not reduced when not enraged)",
+      "kind": "metric_delta",
+      "label_suffix": "gcd_unenraged",
+      "quote": "While enraged, the global cooldown of Barbarian abilities is reduced by 30%.",
+      "trigger_spell": 520716,
+      "gate_spell": 804337,
+      "target": "dummy",
+      "setup_casts": [
+        802450
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 800,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520716
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "observe_source": "804337 Barbaric Rage Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 21 (SPELLMOD_GLOBAL_COOLDOWN) BasePoints -501 + 1 = -500 ms flat on the Barbarian class mask, CasterAuraState 17 (Spell.dbc). Ancestral Strike 802450 and Disembowel 520716 are instant, StartRecoveryTime 1500 ms, no cooldown. Setup cast of 802450 at the dummy, then 520716 attempted 800 ms later; the refusal code is the one the first read gives for a global cooldown not yet over. Control: no enrage aura in either phase, 804337 learned between the phases, 800 ms wait: refused in both, so the reduction applies only while enraged (the same 800 ms attempt is accepted when enraged, gcd_enraged).",
+      "variant": "gcd_unenraged"
+    },
+    {
+      "spell": 804337,
+      "name": "Barbaric Rage (global cooldown calibration: 1500 ms still held at a 1050 ms wait)",
+      "kind": "metric_delta",
+      "label_suffix": "gcd_base_holds",
+      "quote": "While enraged, the global cooldown of Barbarian abilities is reduced by 30%.",
+      "trigger_spell": 520716,
+      "gate_spell": 804337,
+      "target": "dummy",
+      "setup_casts": [
+        802450
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1050,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520716
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "observe_source": "804337 Barbaric Rage Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 21 (SPELLMOD_GLOBAL_COOLDOWN) BasePoints -501 + 1 = -500 ms flat on the Barbarian class mask, CasterAuraState 17 (Spell.dbc). Ancestral Strike 802450 and Disembowel 520716 are instant, StartRecoveryTime 1500 ms, no cooldown. Setup cast of 802450 at the dummy, then 520716 attempted 1050 ms later; the refusal code is the one the first read gives for a global cooldown not yet over. Calibration: no enrage aura, 804337 learned between the phases, 1050 ms wait: refused in both phases (the 1500 ms global cooldown is still held).",
+      "variant": "gcd_base_holds"
+    },
+    {
+      "spell": 804337,
+      "name": "Barbaric Rage (global cooldown calibration: 1500 ms over at a 1150 ms wait)",
+      "kind": "metric_delta",
+      "label_suffix": "gcd_base_ends",
+      "quote": "While enraged, the global cooldown of Barbarian abilities is reduced by 30%.",
+      "trigger_spell": 520716,
+      "gate_spell": 804337,
+      "target": "dummy",
+      "setup_casts": [
+        802450
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1150,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520716
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "observe_source": "804337 Barbaric Rage Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 21 (SPELLMOD_GLOBAL_COOLDOWN) BasePoints -501 + 1 = -500 ms flat on the Barbarian class mask, CasterAuraState 17 (Spell.dbc). Ancestral Strike 802450 and Disembowel 520716 are instant, StartRecoveryTime 1500 ms, no cooldown. Setup cast of 802450 at the dummy, then 520716 attempted 1150 ms later; the refusal code is the one the first read gives for a global cooldown not yet over. Calibration: no enrage aura, 804337 learned between the phases, 1150 ms wait: accepted in both phases (the 1500 ms global cooldown is over); with gcd_base_holds it brackets the offset between the harness wait and the global cooldown.",
+      "variant": "gcd_base_ends"
     }
   ],
   "player_observations": [],
