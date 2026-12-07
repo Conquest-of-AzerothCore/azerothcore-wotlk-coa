@@ -476,6 +476,8 @@ struct ItemPreviewHooks
     void (*MailListed)(Player* player);
     /// The level an auction of the instance `itemGuidLow` lists, zero for none.
     std::uint32_t (*AuctionLevel)(std::uint32_t itemGuidLow, ItemTemplate const* proto);
+    /// The required level an auction of the instance `itemGuidLow` shows at its scaling level.
+    std::uint32_t (*AuctionRequiredLevel)(std::uint32_t itemGuidLow, ItemTemplate const* proto);
 };
 inline std::atomic<ItemPreviewHooks const*> ItemPreviewOwner{nullptr};
 
@@ -514,6 +516,13 @@ inline std::uint32_t AuctionPreviewLevel(std::uint32_t itemGuidLow, ItemTemplate
 {
     ItemPreviewHooks const* hooks = ItemPreviewOwner.load(std::memory_order_relaxed);
     return hooks && proto ? hooks->AuctionLevel(itemGuidLow, proto) : 0;
+}
+
+inline std::uint32_t AuctionRequiredLevel(std::uint32_t itemGuidLow, ItemTemplate const* proto,
+    std::uint32_t authored)
+{
+    ItemPreviewHooks const* hooks = ItemPreviewOwner.load(std::memory_order_relaxed);
+    return hooks && proto ? hooks->AuctionRequiredLevel(itemGuidLow, proto) : authored;
 }
 }
 

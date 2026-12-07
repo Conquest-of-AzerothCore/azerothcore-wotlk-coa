@@ -29,6 +29,8 @@ namespace AscensionPersonalBank
 
     void SendKindHint(Player* player, uint8 kind);
 
+    void ClearKindHint(Player* player);
+
     using AccessGuard = bool (*)(Player*, uint8 kind);
 
     void RegisterAccessGuard(AccessGuard guard);

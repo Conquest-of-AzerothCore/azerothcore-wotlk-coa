@@ -1175,6 +1175,14 @@ void SendKindHint(Player* player, uint8 kind)
     player->GetSession()->SendPacket(&packet);
 }
 
+void ClearKindHint(Player* player)
+{
+    WorldPacket packet(SMSG_BANK_PERMISSIONS, 2);
+    packet << uint8(0);
+    packet << uint8(0);
+    player->GetSession()->SendPacket(&packet);
+}
+
 bool IsOpen(Player* player)
 {
     return player && openBanks.find(player->GetGUID().GetCounter()) != openBanks.end();
