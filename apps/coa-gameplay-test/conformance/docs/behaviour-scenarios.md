@@ -2244,7 +2244,10 @@ Four kinds can set auras around their casts. Without the fields every scenario i
   ChannelInterruptFlags hold the interrupt flag); the caster then casts `cast_spell`, an instant spell, at it. The
   stated end is the DBC duration of `interrupt_spell`, timed from the cast (an act-anchored arm), and read with the
   harness metric `school_prohibited` (`Creature::IsSpellProhibited`) for the channel's school mask. The pair needs
-  the dummy channelling and its school free just before the cast. Divine Force 806153: 807805 casts
+  the dummy channelling and its school free just before the cast. Optional `duration_mod_effect` (an effect index of
+  the entry's `spell`, ADR 1665, provisional): the stated end adds that effect's flat amount, refused unless it is aura
+  107 (flat modifier) with misc 1 (duration) whose class mask meets the family flags of `interrupt_spell`; Constant
+  Burning 707126 effect 1 raises Spellburn 800808's 5000 ms lockout to 6000 ms. Divine Force 806153: 807805 casts
   SPELL_INTERRUPT_NONPLAYER 32747 at a creature target; Evocation 12051's Arcane school is locked 2876 ms after the
   cast and free 3026 ms after it, against 3000 ms. The 6 s stun of the same cast does not change that read.
   Optional `target_auras` (`[[spell, stacks], ...]`, Witch Hunter ADR 0019): fixture auras set on the dummy before

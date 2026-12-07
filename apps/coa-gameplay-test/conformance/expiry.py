@@ -12,6 +12,7 @@ from behaviours import (CAST_SETTLE_MS, MECHANIC_DR_RESET_MS, MECHANIC_GAP_MARGI
 from hits import MAIN_HAND, MAX_ACCELERATED_SCENARIO_MS, UNMODELLED, creature_fixture, records_of, timed
 from procs import swing_interval
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
+from stack import CLASS_MASK_WORDS, class_mask, family_flags
 from tooltip import Records
 from values import (FORCED_CRIT_RATING, TARGET, Expectation, armed_for, dataset, facts_of, pay_power_steps,
                     required_aura_steps)
@@ -37,6 +38,9 @@ BEHAVIOUR_KINDS = frozenset({'cast_applies_aura', 'duration_refresh', 'duration_
 SCHOOL_LOCKOUT = 'school_lockout'
 LOCKOUT_METRIC = 'school_prohibited'
 SILENCE_PREVENTION = 1
+APPLY_AURA_EFFECT = 6
+ADD_FLAT_MODIFIER_AURA = 107
+SPELLMOD_DURATION = 1
 CHANNEL_INTERRUPT = 0x8
 CHANNEL_SETTLE_MS = 300
 TRIGGER_KINDS = frozenset({'duration_delta'})
@@ -554,6 +558,7 @@ class SchoolLockoutSpec:
     ten_percent_shift: bool = False
     tamed_pet: object | None = None
     cast_power: int | None = None
+    duration_mod_effect: int | None = None
 
 
 def ten_percent_shift_of(entry: dict) -> bool:
@@ -577,10 +582,14 @@ def school_lockout_spec(entry: dict) -> SchoolLockoutSpec:
     cast_power = entry.get('cast_power')
     if cast_power is not None and (type(cast_power) is not int or cast_power < 0):
         raise ValueError(f'{entry["spell"]} {SCHOOL_LOCKOUT} cast_power must be a non-negative int, not {cast_power!r}')
+    modifier = entry.get('duration_mod_effect')
+    if modifier is not None and (type(modifier) is not int or modifier not in range(CLASS_MASK_WORDS)):
+        raise ValueError(f'{entry["spell"]} duration_mod_effect {modifier!r} is not an effect index')
     return SchoolLockoutSpec(entry['spell'], entry['name'], entry['quote'], entry['interrupt_spell'],
                              entry['cast_spell'], entry['channel_spell'], entry.get('label_suffix', ''),
                              tuple((int(spell), int(stacks)) for spell, stacks in entry.get('target_auras', ())),
-                             ten_percent_shift_of(entry), pet, cast_power)
+                             ten_percent_shift_of(entry), pet, cast_power,
+                             modifier)
 
 
 def lockout_fixture_steps(spec: SchoolLockoutSpec) -> list[dict]:
@@ -619,10 +628,25 @@ def interruptible_channel_school(records: Records, spell: int) -> int:
     return int(records.field('Spell', spell, 'SchoolMask'))
 
 
+def lockout_duration_mod_ms(records: Records, spec: SchoolLockoutSpec) -> float:
+    effect = spec.duration_mod_effect
+    if effect is None:
+        return 0.0
+    kind, aura, misc = (records.field('Spell', spec.spell, f'{name}[{effect}]')
+                        for name in ('Effect', 'EffectApplyAuraName', 'EffectMiscValue'))
+    met = any(mask & flag for mask, flag in zip(class_mask(records, spec.spell, effect),
+                                                 family_flags(records, spec.interrupt_spell)))
+    if (kind, aura, misc) != (APPLY_AURA_EFFECT, ADD_FLAT_MODIFIER_AURA, SPELLMOD_DURATION) or not met:
+        raise ValueError(f'{spec.spell} effect {effect} is not a flat duration modifier of {spec.interrupt_spell} '
+                         f'(effect {kind}, aura {aura}, misc {misc}, class mask met {met})')
+    return records.single_value(spec.spell, effect)
+
+
 def school_lockout_scenario(class_file: dict, entry: dict) -> tuple[dict, list[Expectation]]:
     spec = school_lockout_spec(entry)
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
-    expected_ms = records.duration_ms(spec.interrupt_spell)
+    modifier_ms = lockout_duration_mod_ms(records, spec)
+    expected_ms = records.duration_ms(spec.interrupt_spell) + modifier_ms
     behaviour_entry(records, spec.spell, spec.name, SCHOOL_LOCKOUT, spec.quote, expected_ms)
     school = interruptible_channel_school(records, spec.channel_spell)
     facts = facts_of(records, spec.cast_spell)
@@ -661,6 +685,9 @@ def school_lockout_scenario(class_file: dict, entry: dict) -> tuple[dict, list[E
                 f'{arm.before_margin_ms} ms before the stated {expected_ms:g} ms end and free {arm.after_margin_ms} '
                 f'ms after it, timed from the cast; not locked while the channel runs before the cast.'
                 f'{widened_shift_text(arm)}')
+    if spec.duration_mod_effect is not None:
+        contract += (f' The stated end is the duration of {spec.interrupt_spell} plus the {modifier_ms:+g} ms of '
+                     f'effect {spec.duration_mod_effect} of {spec.spell}, learned before the cast.')
     if spec.target_auras:
         contract += (f' The fixture auras {[list(aura) for aura in spec.target_auras]} are set on the {TARGET} '
                      f'before its channel; after the pair the {TARGET} reads not stunned and no longer channelling, '
