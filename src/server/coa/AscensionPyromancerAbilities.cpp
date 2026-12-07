@@ -337,12 +337,16 @@ class pyromancer_spells : public AllSpellScript
                         Copy(player, ally, 704274, CalculatePct(healing, Amount(tender->GetId())));
             }
         }
-        if (Named(info, 800818) && spell->GetScriptHealingIncludingOverheal() &&
-            player->GetOwnedAura(806747, player->GetGUID()) && target->ToCreature() && AnyPet(target))
+        Player* holder = target->ToCreature() && AnyPet(target) ? Owner(target) : nullptr;
+        if (holder && Named(info, 800818) && spell->GetScriptHealingIncludingOverheal() &&
+            holder->GetOwnedAura(806747, holder->GetGUID()))
         {
             SpellInfo const* fuel = sSpellMgr->GetSpellInfo(806749);
-            for (Unit* ally : Allies(player, target, fuel->Effects[0].CalcRadius(player), fuel->MaxAffectedTargets))
-                Cast(player, ally, 806749);
+            bool const holderEvent = State(holder).event;
+            State(holder).event = true;
+            for (Unit* ally : Allies(holder, target, fuel->Effects[0].CalcRadius(holder), fuel->MaxAffectedTargets))
+                Cast(holder, ally, 806749);
+            State(holder).event = holderEvent;
         }
         if (id == 802120 && target != player && player->HasAura(807686))
             Mana(player, (player->GetMaxPower(POWER_MANA) - player->GetPower(POWER_MANA)) / 4);
