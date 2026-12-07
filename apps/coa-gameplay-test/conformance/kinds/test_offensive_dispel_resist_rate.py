@@ -312,5 +312,81 @@ class UndispellableBuffTests(unittest.TestCase):
         self.assertNotIn(TREATMENT_CONTROL, expectation.model['rates'])
 
 
+
+RESISTED_ENTRY = {
+    'spell': 807622, 'kind': 'offensive_dispel_resist_rate', 'variant': 'dispel_resist',
+    'label_suffix': 'dispel_resist', 'name': 'Volcanic Shell',
+    'quote': 'While active, you have $s3% increased resistance to Dispel mechanics.',
+    'buff_spell': 807622, 'control_buff_spell': 48161, 'treatment_resist_pct': 70, 'parts': 6}
+
+
+def pyromancer_scenario_of(entry: dict):
+    return behaviour_scenario(load_class_file(24), entry)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class ResistedBuffTests(unittest.TestCase):
+    def test_the_control_dispels_the_magic_buff_and_the_treatment_holds_the_resisted_buff_alone(self):
+        scenario, [expectation] = pyromancer_scenario_of(RESISTED_ENTRY)
+        steps = run.validate(scenario)['steps']
+        model = expectation.model
+        self.assertEqual(model['arms'], [CONTROL, TREATMENT])
+        self.assertEqual(model['rates'], {CONTROL: 0.0, TREATMENT: 0.7})
+        self.assertEqual(model['control_buff_spell'], 48161)
+        self.assertEqual(expectation.displayed, '0.7000')
+        learn = next(index for index, step in enumerate(steps)
+                     if step['action'] == 'learn' and step.get('spell') == 807622)
+        applied = [(index, step['spell']) for index, step in enumerate(steps)
+                   if step['action'] == 'set_aura' and step.get('stacks') == 1]
+        self.assertEqual({spell for index, spell in applied if index < learn}, {48161})
+        self.assertEqual([spell for index, spell in applied if index > learn],
+                         [807622] * model['trials'][TREATMENT])
+        dispels = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['actor'] == STRIKER]
+        self.assertEqual(len(dispels), model['trials'][CONTROL] + model['trials'][TREATMENT])
+        first = next(index for index in dispels if index > learn)
+        self.assertEqual((steps[first + 1]['label'], steps[first + 1]['spell']),
+                         (read_label(model['prefix'], TREATMENT, 1), 807622))
+        self.assertEqual(steps[first + 2]['action'], 'set_aura')
+        self.assertIn('SPELL_AURA_MOD_DISPEL_RESIST (235)', scenario['contract'])
+        self.assertIn('expected 0.7000', scenario['contract'])
+
+    def test_one_draw_per_dispel_gives_the_resist_as_the_survive_rate(self):
+        spec = offensive_dispel_resist_spec(RESISTED_ENTRY)
+        self.assertEqual(clamped_survive_rate(spec.treatment_resist_pct), 0.7)
+        risk = arm_risk(spec)
+        self.assertLessEqual(risk['false_fail_pair'], spec.residual)
+        self.assertLessEqual(risk['max_false_pass_pair'], spec.residual)
+
+    def test_a_resist_at_the_expected_rate_passes(self):
+        _, [expectation] = pyromancer_scenario_of(RESISTED_ENTRY)
+        verdict = offensive_dispel_resist_verdict(base_verdict(expectation),
+                                                  seeded_runs(expectation.model, {CONTROL: 0.0, TREATMENT: 0.7}, 6),
+                                                  expectation.model)
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertAlmostEqual(verdict.measured, 0.7, places=3)
+
+    def test_no_resist_a_dispel_that_never_lands_or_a_shared_draw_alerts(self):
+        _, [expectation] = pyromancer_scenario_of(RESISTED_ENTRY)
+        for rates in ({CONTROL: 0.0, TREATMENT: 0.0},
+                      {CONTROL: 0.0, TREATMENT: 1.0},
+                      {CONTROL: 0.0, TREATMENT: 0.6},
+                      {CONTROL: 0.5, TREATMENT: 0.7}):
+            with self.subTest(rates=rates):
+                verdict = offensive_dispel_resist_verdict(base_verdict(expectation),
+                                                          seeded_runs(expectation.model, rates, 6), expectation.model)
+                self.assertEqual(verdict.status, 'alert', verdict.explanation)
+
+    def test_refuses_a_buff_without_its_own_resist_a_resisting_control_or_a_multiple_dispel(self):
+        for bad in ({**RESISTED_ENTRY, 'buff_spell': 48161, 'control_buff_spell': 1243},
+                    {**RESISTED_ENTRY, 'control_buff_spell': 807623},
+                    {**RESISTED_ENTRY, 'control_buff_spell': 807622},
+                    {**RESISTED_ENTRY, 'treatment_resist_pct': 0},
+                    {**RESISTED_ENTRY, 'control_resist_pct': 20},
+                    {**RESISTED_ENTRY, 'learn': [520326], 'gate_cast': 520326},
+                    {**RESISTED_ENTRY, 'dispel_spell': 988}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                pyromancer_scenario_of(bad)
+
+
 if __name__ == '__main__':
     unittest.main()
