@@ -3915,13 +3915,22 @@ public:
         }
     }
 
+    static bool IsStormbringerCastWhileCasting(Player const* player, Spell const* spell)
+    {
+        constexpr uint32 castWhileCastingFlags = TRIGGERED_IGNORE_CAST_IN_PROGRESS | TRIGGERED_CAST_DIRECTLY;
+        return player->getClass() == CLASS_STORMBRINGER &&
+            spell->GetSpellInfo()->HasAttribute(SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING) &&
+            !(uint32(spell->GetTriggeredCastFlags()) & TRIGGERED_FULL_MASK & ~castWhileCastingFlags);
+    }
+
     void OnSpellCast(Spell* spell) const
     {
-        if (!spell || spell->IsTriggered())
+        if (!spell)
             return;
 
         Player* player = spell->GetCaster()->ToPlayer();
-        if (!player || !IsAscensionCustomClass(player))
+        if (!player || !IsAscensionCustomClass(player) ||
+            (spell->IsTriggered() && !IsStormbringerCastWhileCasting(player, spell)))
             return;
 
         SpellInfo const* spellInfo = spell->GetSpellInfo();
