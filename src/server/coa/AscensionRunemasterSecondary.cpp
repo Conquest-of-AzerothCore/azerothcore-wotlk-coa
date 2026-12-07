@@ -48,7 +48,9 @@ enum RunemasterSecondarySpells : uint32
     SPELL_FIREBRAND = 653210,
     SPELL_WIZARDRY = 705632,
     SPELL_LEYLINE_ADJUSTMENT = 561265,
-    SPELL_POWER_ENGRAVING = 500296
+    SPELL_POWER_ENGRAVING = 500296,
+    SPELL_AIR_ENGRAVING = 653223,
+    SPELL_EXPANSIVE_ENGRAVER = 807496
 };
 
 bool IsPrimordialBlast(uint32 spellId)
@@ -306,21 +308,8 @@ class aura_ascension_runemaster_fire_engraving : public AuraScript
 {
     PrepareAuraScript(aura_ascension_runemaster_fire_engraving);
 
-    bool Check(ProcEventInfo& event)
+    static void Brand(Unit* player, Unit* target)
     {
-        Unit* player = GetTarget();
-        DamageInfo const* damage = event.GetDamageInfo();
-        Unit* target = event.GetActionTarget();
-        return player->IsPlayer() && player->getClass() == CLASS_SPIRIT_MAGE && event.GetActor() == player &&
-            target && target != player && target->IsAlive() && damage && damage->GetDamage() &&
-            damage->GetDamageType() != DOT;
-    }
-
-    void Proc(AuraEffect const*, ProcEventInfo& event)
-    {
-        PreventDefaultAction();
-        Unit* player = GetTarget();
-        Unit* target = event.GetActionTarget();
         if (Aura* brand = target->GetAura(SPELL_FIREBRAND, player->GetGUID()))
         {
             int32 const duration = brand->GetDuration();
@@ -329,6 +318,39 @@ class aura_ascension_runemaster_fire_engraving : public AuraScript
             return;
         }
         player->CastSpell(target, SPELL_FIREBRAND, true);
+    }
+
+    int32 ExpansiveChanceBonus() const
+    {
+        Unit* player = GetTarget();
+        AuraEffect const* expansive = player->GetAuraEffect(SPELL_EXPANSIVE_ENGRAVER, EFFECT_0);
+        return expansive && player->HasAura(SPELL_AIR_ENGRAVING, player->GetGUID()) ? expansive->GetAmount() : 0;
+    }
+
+    bool Check(ProcEventInfo& event)
+    {
+        Unit* player = GetTarget();
+        DamageInfo const* damage = event.GetDamageInfo();
+        Unit* target = event.GetActionTarget();
+        if (!player->IsPlayer() || player->getClass() != CLASS_SPIRIT_MAGE || event.GetActor() != player ||
+            !target || target == player || !target->IsAlive() || !damage || !damage->GetDamage() ||
+            damage->GetDamageType() == DOT)
+            return false;
+        int32 const bonus = ExpansiveChanceBonus();
+        SpellProcEntry const* entry = sSpellMgr->GetSpellProcEntry(GetId());
+        if (!bonus || !entry)
+            return true;
+        float chance = entry->Chance + float(bonus);
+        player->ToPlayer()->ApplySpellMod(GetId(), SPELLMOD_CHANCE_OF_SUCCESS, chance);
+        if (roll_chance_f(chance))
+            Brand(player, target);
+        return false;
+    }
+
+    void Proc(AuraEffect const*, ProcEventInfo& event)
+    {
+        PreventDefaultAction();
+        Brand(GetTarget(), event.GetActionTarget());
     }
 
     void Register() override
