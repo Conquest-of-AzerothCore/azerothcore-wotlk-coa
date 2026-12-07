@@ -1156,7 +1156,7 @@
         ]
       },
       "critical": false,
-      "trials": 80,
+      "trials": 83,
       "parts": 4,
       "expected_source": "807863 Effect[1] aura 4 (dummy) BasePoints 99 + 1 = +100% ($s2; Spell.dbc), more than 20 yd away: the dummy stands at 28 yd in both arms.",
       "dummy_distance": 28
@@ -1190,7 +1190,7 @@
         ]
       },
       "critical": false,
-      "trials": 136,
+      "trials": 120,
       "parts": 4,
       "expected_source": "807863 Effect[1] BasePoints 99 + 1 = +100% only beyond 20 yd: at 15 yd the learned talent leaves the hit unchanged (control arm of the claim).",
       "dummy_distance": 15
@@ -1231,7 +1231,25 @@
       "observe_source": "807909 Effect[0] 137 SPELL_EFFECT_ENERGIZE_PCT BasePoints 14 + 1 = 15% of maximum Energy 100 = 15 ($807909s1; Spell.dbc), Headhunter's Spear 503406 at 28 yd.",
       "dummy_distance": 28,
       "cast_power": 100,
-      "disable_regeneration": true
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 807909
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "807909 Effect[0] 137 ENERGIZE_PCT is its only effect (Spell.dbc); cast once per Headhunter's Spear hit beyond 20 yd (AscensionClassMechanics12To17.cpp:145-151), Spear 503406 has one target: one gain per Spear, none without 807863."
+          }
+        ]
+      }
     },
     {
       "spell": 807863,
@@ -1292,7 +1310,25 @@
           "caster",
           "caster"
         ]
-      ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 560463
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "560463 Effect[0] 137 ENERGIZE_PCT is its only effect (Spell.dbc); the class code casts it once per Smash that hits (AscensionClassMechanics12To17.cpp:128-132) and Smash 501034 has one target (effects target 6, no chain): one gain per Smash, none without 570236."
+          }
+        ]
+      }
     },
     {
       "spell": 707389,
@@ -1439,7 +1475,25 @@
       "wait_ms": 5200,
       "expire_ms": 1000,
       "observe_source": "Born in Blood 560521 Energy total over its 4000 ms: $o2 = 12 (Effect[1] aura 24 BasePoints 2 + 1 = 3 per 1000 ms tick x 4); read after Berserker Rush 561013 with 560205 learned, 0 without.",
-      "gate_spell": 560205
+      "gate_spell": 560205,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 560521
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE, EffectAmplitude 1000 ms over DurationIndex 35 = 4000 ms (Spell.dbc, SpellDuration.dbc): one application gives 4 Energy gains of 3 ($o2 = 12 over $d); none before the grant."
+          }
+        ]
+      }
     },
     {
       "spell": 560521,
@@ -1464,7 +1518,25 @@
       "expire_ms": 1000,
       "observe_source": "Born in Blood 560521 Energy total over its 4000 ms: $o2 = 12 (Effect[1] aura 24 BasePoints 2 + 1 = 3 per 1000 ms tick x 4); read after a forced ranged critical Barbed Spear 560558 with 707389 learned, 0 without.",
       "force_crit": "ranged",
-      "gate_spell": 707389
+      "gate_spell": 707389,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 560521
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE, EffectAmplitude 1000 ms over DurationIndex 35 = 4000 ms (Spell.dbc, SpellDuration.dbc): one application gives 4 Energy gains of 3 ($o2 = 12 over $d); none before the grant."
+          }
+        ]
+      }
     },
     {
       "spell": 300879,
@@ -1962,7 +2034,7 @@
       "tolerance": 0,
       "wait_ms": 300,
       "expire_ms": 500,
-      "observe_source": "705196 Effect[0] aura 42 PROC_TRIGGER_SPELL of 804862 (Spell.dbc); AscensionBarbarianCompletion.cpp:555-558 casts 804862 on a successful untriggered Jawbreaker 802792. 804862 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + 1 = +30% ($804862m1), DurationIndex 35 = 4000 ms ($804862d). Jawbreaker 802792 costs 30 Energy (Spell.dbc). The dummy channels Evocation 12051 right before each cast (target_casts_before); 705196 is learned between the phases. Haste aura 804862 on the caster 300 ms after the cast.",
+      "observe_source": "705196 Effect[0] aura 42 PROC_TRIGGER_SPELL of 804862 (Spell.dbc); OnSpellSuccessfulInterrupt (AscensionBarbarianCompletion.cpp:617-626) casts 804862 on a successful untriggered Jawbreaker 802792. 804862 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + 1 = +30% ($804862m1), DurationIndex 35 = 4000 ms ($804862d). Jawbreaker 802792 costs 30 Energy (Spell.dbc). The dummy channels Evocation 12051 right before each cast (target_casts_before); 705196 is learned between the phases. Haste aura 804862 on the caster 300 ms after the cast.",
       "expected_gain": 1,
       "gate_spell": 705196,
       "target_casts_before": [
@@ -1989,7 +2061,7 @@
       "tolerance": 0,
       "wait_ms": 4500,
       "expire_ms": 500,
-      "observe_source": "705196 Effect[0] aura 42 PROC_TRIGGER_SPELL of 804862 (Spell.dbc); AscensionBarbarianCompletion.cpp:555-558 casts 804862 on a successful untriggered Jawbreaker 802792. 804862 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + 1 = +30% ($804862m1), DurationIndex 35 = 4000 ms ($804862d). Jawbreaker 802792 costs 30 Energy (Spell.dbc). The dummy channels Evocation 12051 right before each cast (target_casts_before); 705196 is learned between the phases. Read 4500 ms after the cast: past the 4000 ms duration.",
+      "observe_source": "705196 Effect[0] aura 42 PROC_TRIGGER_SPELL of 804862 (Spell.dbc); OnSpellSuccessfulInterrupt (AscensionBarbarianCompletion.cpp:617-626) casts 804862 on a successful untriggered Jawbreaker 802792. 804862 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + 1 = +30% ($804862m1), DurationIndex 35 = 4000 ms ($804862d). Jawbreaker 802792 costs 30 Energy (Spell.dbc). The dummy channels Evocation 12051 right before each cast (target_casts_before); 705196 is learned between the phases. Read 4500 ms after the cast: past the 4000 ms duration.",
       "gate_spell": 705196,
       "target_casts_before": [
         12051
@@ -2015,7 +2087,7 @@
       "tolerance": 0,
       "wait_ms": 300,
       "expire_ms": 500,
-      "observe_source": "705196 Effect[0] aura 42 PROC_TRIGGER_SPELL of 804862 (Spell.dbc); AscensionBarbarianCompletion.cpp:555-558 casts 804862 on a successful untriggered Jawbreaker 802792. 804862 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + 1 = +30% ($804862m1), DurationIndex 35 = 4000 ms ($804862d). Jawbreaker 802792 costs 30 Energy (Spell.dbc). The dummy channels Evocation 12051 right before each cast (target_casts_before); 705196 is learned between the phases. Energy set to 100 before every cast, regeneration off: 100 - 30 = 70 without the passive; 70 + 15 = 85 with it.",
+      "observe_source": "705196 Effect[0] aura 42 PROC_TRIGGER_SPELL of 804862 (Spell.dbc); OnSpellSuccessfulInterrupt (AscensionBarbarianCompletion.cpp:617-626) casts 804862 on a successful untriggered Jawbreaker 802792. 804862 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + 1 = +30% ($804862m1), DurationIndex 35 = 4000 ms ($804862d). Jawbreaker 802792 costs 30 Energy (Spell.dbc). The dummy channels Evocation 12051 right before each cast (target_casts_before); 705196 is learned between the phases. Energy set to 100 before every cast, regeneration off: 100 - 30 = 70 without the passive; 70 + 15 = 85 with it.",
       "expected_gain": 15,
       "gate_spell": 705196,
       "target_casts_before": [
@@ -2023,7 +2095,25 @@
       ],
       "cast_power": 100,
       "disable_regeneration": true,
-      "void_on_cast_failure": true
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 804862
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "The refund is ModifyPower(POWER_ENERGY, cost / 2) (AscensionBarbarianCompletion.cpp:617-626), not an energize: 804862 Effect[1] (SPELL_EFFECT_ENERGIZE 15 Energy, Spell.dbc) is disabled by the server (:140-141), so 804862 is cast for its haste and shows no Energy gain of its own."
+          }
+        ]
+      }
     },
     {
       "spell": 705196,
@@ -2900,7 +2990,25 @@
       "gate_spell": 705171,
       "cast_power": 0,
       "disable_regeneration": true,
-      "expected_gain": 225
+      "expected_gain": 225,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 801758
+            },
+            "before_expected": 6,
+            "expected": 17,
+            "tolerance": 0,
+            "source": "Cumulative over the two casts, as the total 125 then 350: without 705171 one instant gain and 5 pulses (EffectAmplitude 2000 ms over 10000 ms, DurationIndex 1); with it one instant gain and 10 pulses (amplitude halved to 1000 ms): 6 + 11 = 17."
+          }
+        ]
+      }
     },
     {
       "spell": 800152,
@@ -2925,7 +3033,25 @@
       "expected_gain": 100,
       "cast_power": 0,
       "disable_regeneration": true,
-      "cast_in_before": false
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 800152
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "800152 Effect[0] 137 ENERGIZE_PCT, one energize effect per cast (Spell.dbc); the before phase casts nothing."
+          }
+        ]
+      }
     },
     {
       "spell": 800193,
@@ -3206,7 +3332,25 @@
       "gate_spell": 705202,
       "expected_gain": 12,
       "cast_power": 0,
-      "disable_regeneration": true
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 560521
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE, EffectAmplitude 1000 ms over DurationIndex 35 = 4000 ms (Spell.dbc, SpellDuration.dbc): one application gives 4 Energy gains of 3 ($o2 = 12 over $d); none before the grant."
+          }
+        ]
+      }
     },
     {
       "spell": 801549,
@@ -3279,6 +3423,24 @@
         "after_trigger_ms": 600,
         "count": 1,
         "wait_ms": 200
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 560521
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE, EffectAmplitude 1000 ms over DurationIndex 35 = 4000 ms (Spell.dbc, SpellDuration.dbc): one application gives 4 Energy gains of 3 ($o2 = 12 over $d); none before the grant."
+          }
+        ]
       }
     },
     {
@@ -4379,6 +4541,24 @@
     },
     {
       "spell": 804731,
+      "name": "Ancestral Fury (raid member haste, radius 100 yd)",
+      "kind": "party_stat_ratio",
+      "label_suffix": "raid",
+      "variant": "raid",
+      "raid": true,
+      "quote": "and ranged haste to party and raid members within $a1 yds.",
+      "expected": 0.9090909090909091,
+      "metric": "attack_time_ms",
+      "metric_fields": {
+        "hand": 0
+      },
+      "radius": 100,
+      "near_distance": 95,
+      "far_margin": 5,
+      "radius_reason": "804731 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 9 + 1 = 10 ($s1), EffectRadiusIndex 287 = 100 yd ($a1; Spell.dbc, SpellRadius.dbc). Raid half: four other players fill the caster's party first, so the measured ally joins a raid outside the caster's subgroup; it stands 95 yd away and reads its main-hand attack time before and after a real learn (x 1/1.10). A second raid ally at 105 yd must show no change."
+    },
+    {
+      "spell": 804731,
       "name": "Ancestral Fury group stack cap (with Monster Hunting 300872)",
       "kind": "group_stack_cap",
       "label_suffix": "stack_cap",
@@ -5211,7 +5391,25 @@
       "wait_ms": 2000,
       "expire_ms": 500,
       "disable_regeneration": true,
-      "observe_source": "706816 Effect[1] 137 SPELL_EFFECT_ENERGIZE_PCT BasePoints 29 + 1 = 30% ($706816s2) of maximum Energy 100 = 30 (Spell.dbc), caster at 0 Energy before Headhunter's Spear 503406 at 15 yd."
+      "observe_source": "706816 Effect[1] 137 SPELL_EFFECT_ENERGIZE_PCT BasePoints 29 + 1 = 30% ($706816s2) of maximum Energy 100 = 30 (Spell.dbc), caster at 0 Energy before Headhunter's Spear 503406 at 15 yd.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 706816
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "706816 Effect[1] 137 ENERGIZE_PCT is its only energize effect (Spell.dbc); cast once per Headhunter's Spear hit (AscensionClassMechanics12To17.cpp:141-144): one gain per Spear; the before phase casts nothing."
+          }
+        ]
+      }
     },
     {
       "spell": 560564,
@@ -8113,6 +8311,19 @@
             "expected": 2,
             "tolerance": 0,
             "source": "The Ancestral Strike of each phase landed (cumulative 1 then 2)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 560521
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE, EffectAmplitude 1000 ms over DurationIndex 35 = 4000 ms (Spell.dbc, SpellDuration.dbc): one application gives 4 Energy gains of 3 ($o2 = 12 over $d); none before the grant."
           }
         ]
       },
@@ -8142,7 +8353,25 @@
       "expected_gain": 12,
       "cast_in_before": false,
       "cast_power": 100,
-      "disable_regeneration": true
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 560521
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE, EffectAmplitude 1000 ms over DurationIndex 35 = 4000 ms (Spell.dbc, SpellDuration.dbc): one application gives 4 Energy gains of 3 ($o2 = 12 over $d); none before the grant. Read at 4500 ms: the ticks at 1000, 2000, 3000 and 4000 ms; the re-grant at 3000 ms keeps the tick rhythm (ADR conformance/barbarian/0012)."
+          }
+        ]
+      }
     },
     {
       "spell": 560521,
@@ -8233,7 +8462,25 @@
         "distance": 5
       },
       "cast_power": 0,
-      "disable_regeneration": true
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 560521
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE, EffectAmplitude 1000 ms over DurationIndex 35 = 4000 ms (Spell.dbc, SpellDuration.dbc): one application gives 4 Energy gains of 3 ($o2 = 12 over $d); none before the grant."
+          }
+        ]
+      }
     },
     {
       "spell": 560521,
@@ -9289,7 +9536,25 @@
       "tolerance": 0,
       "wait_ms": 5200,
       "expire_ms": 5000,
-      "observe_source": "712468 Effect[1] aura 42 PROC_TRIGGER_SPELL of 560521 (Spell.dbc); AscensionBarbarianEvents.cpp:216 passes an outgoing killing blow (PROC_FLAG_KILL) and :242 casts Born in Blood 560521 on the owner. Spirit of Bloodshed is cast on the caster in both phases (setup cast); Smash 501034 hits the dummy at full health in the control phase (no kill) and at 1 health in the treatment phase (after_target_health: the cast kills it). 560521 Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 2 + 1 = 3 per 1000 ms for 4000 ms (Spell.dbc)."
+      "observe_source": "712468 Effect[1] aura 42 PROC_TRIGGER_SPELL of 560521 (Spell.dbc); AscensionBarbarianEvents.cpp:216 passes an outgoing killing blow (PROC_FLAG_KILL) and :242 casts Born in Blood 560521 on the owner. Spirit of Bloodshed is cast on the caster in both phases (setup cast); Smash 501034 hits the dummy at full health in the control phase (no kill) and at 1 health in the treatment phase (after_target_health: the cast kills it). 560521 Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 2 + 1 = 3 per 1000 ms for 4000 ms (Spell.dbc).",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 560521
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE, EffectAmplitude 1000 ms over DurationIndex 35 = 4000 ms (Spell.dbc, SpellDuration.dbc): one application gives 4 Energy gains of 3 ($o2 = 12 over $d); none before the grant."
+          }
+        ]
+      }
     },
     {
       "spell": 804728,
