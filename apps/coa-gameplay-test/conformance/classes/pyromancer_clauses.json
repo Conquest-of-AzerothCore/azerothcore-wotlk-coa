@@ -2202,9 +2202,9 @@
     "clause": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
     "labels": [],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p1b",
+    "source_prove": "g2-sbf",
     "claims": [
       {
         "claim": "Healing critical strikes now apply an absorption shield to allies",
@@ -2216,7 +2216,10 @@
       {
         "claim": "equal to $s1% of the healing done",
         "labels": [
-          "704275 effect_value e0 #0"
+          "704275 effect_value e0 #0",
+          "704275 behaviour_metric_delta shield_share",
+          "704275 behaviour_metric_delta overheal_share",
+          "704275 behaviour_metric_delta absorbed_share"
         ]
       },
       {
@@ -3306,12 +3309,13 @@
     "clause": "and increases its duration by $/1000;s2 sec.",
     "labels": [
       "707126 behaviour_metric_delta longer",
-      "707126 behaviour_metric_delta longer_ends"
+      "707126 behaviour_metric_delta longer_ends",
+      "707126 behaviour_expiry lockout"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a1"
+    "source_prove": "g2-rest"
   },
   {
     "spell": 707217,
@@ -4040,12 +4044,13 @@
       "801911 behaviour_metric_delta free_stun",
       "801911 behaviour_metric_delta free_root",
       "801911 behaviour_metric_delta path_damage",
-      "801911 behaviour_metric_delta path_damage_sp"
+      "801911 behaviour_metric_delta path_damage_sp",
+      "801911 behaviour_metric_delta cone_beside_path"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g1-c1"
+    "source_prove": "g2-rest"
   },
   {
     "spell": 572622,
@@ -4558,15 +4563,32 @@
     "spell": 803546,
     "clause": "you deal ${$803547m1+$803547ppl1+$spfi*3} Fire damage to nearby enemies, ignoring absorption effects, resistances, and immunities.",
     "labels": [
-      "803546 effect_value 803547e0 #4"
+      "803546 effect_value 803547e0 #4",
+      "803546 behaviour_metric_delta amount_sp0",
+      "803546 behaviour_metric_delta amount_sp1000",
+      "803546 behaviour_metric_delta through_absorb",
+      "803546 behaviour_metric_delta through_immunity",
+      "803546 behaviour_metric_delta no_resist"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2-sn"
   },
   {
     "spell": 803546,
     "clause": "While channeling, you are immune to crowd control but cannot move or cancel the effect once begun.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803546 behaviour_metric_delta cc_immune",
+      "803546 behaviour_metric_delta cannot_move",
+      "803546 behaviour_metric_delta cannot_cancel",
+      "803546 behaviour_metric_delta exploded",
+      "680369 behaviour_metric_delta cancel_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2-sn"
   },
   {
     "spell": 808012,
@@ -5219,8 +5241,16 @@
   {
     "spell": 806747,
     "clause": "Allied Pyromancers can also fuel the fire with your Roaring Pyre and Phoenix.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806747 behaviour_metric_delta ally_fuels_phoenix",
+      "806747 behaviour_metric_delta ally_fuels_pyre",
+      "806747 behaviour_metric_delta holder_on_stranger_phoenix_none",
+      "806747 behaviour_metric_delta holder_on_stranger_pyre_none"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2-rest"
   },
   {
     "spell": 806779,

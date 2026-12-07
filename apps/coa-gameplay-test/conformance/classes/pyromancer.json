@@ -24979,7 +24979,7 @@
     },
     {
       "spell": 704275,
-      "name": "Shielded by Flames: absorb = 30% of the healing done",
+      "name": "Shielded by Flames: 30% of the healing done plus the level and Spirit terms",
       "kind": "metric_delta",
       "variant": "shield_share",
       "label_suffix": "shield_share",
@@ -24991,7 +24991,7 @@
         "effect": 0
       },
       "before_expected": 0,
-      "expected": 0.3,
+      "expected": 0.3897,
       "wait_ms": 1000,
       "void_on_cast_failure": true,
       "gate_spell": 704275,
@@ -25012,7 +25012,7 @@
         "actor": "caster",
         "increments": true
       },
-      "tolerance": 0.002,
+      "tolerance": 0.0045,
       "target": "ally",
       "measure_actor": "ally",
       "phase_auras": [
@@ -25036,11 +25036,11 @@
         ]
       ],
       "force_crit": "spell",
-      "observe_source": "704277 effect 0 amount over the effective Ember Touch heal = $s1 30%."
+      "observe_source": "Damaged ally, effective heal. shield = int(30% x heal) + 46 (level term) + int(0.30 x 130.x Spirit = 39) (live, M-2e-1; owner answer Q-py-7 A; ADR 0038), so shield / heal = 0.30 + 85 / heal. A critical Ember Touch of this character heals 907 to 985 (DBC roll 474-526), which gives 0.3858 to 0.3937; without the Spirit term it would read at most 0.351, with a 25% share at most 0.344."
     },
     {
       "spell": 704275,
-      "name": "Shielded by Flames: a critical overheal gives 30% of the whole heal plus the level term",
+      "name": "Shielded by Flames: a critical overheal counts the whole heal, plus the level and Spirit terms",
       "kind": "metric_delta",
       "variant": "overheal_share",
       "label_suffix": "overheal_share",
@@ -25052,7 +25052,7 @@
         "effect": 0
       },
       "before_expected": 0,
-      "expected": 0.3477,
+      "expected": 0.3897,
       "wait_ms": 1000,
       "void_on_cast_failure": true,
       "gate_spell": 704275,
@@ -25073,7 +25073,7 @@
         "actor": "caster",
         "increments": true
       },
-      "tolerance": 0.003,
+      "tolerance": 0.0045,
       "target": "ally",
       "measure_actor": "ally",
       "phase_auras": [
@@ -25097,7 +25097,7 @@
         ]
       ],
       "force_crit": "spell",
-      "observe_source": "Full-health ally: 704277 amount over the whole Ember Touch heal = 30% + the DBC level term 46 / heal (M-2c-5, F12); heals near 964 give 0.3477."
+      "observe_source": "Full-health ally, whole heal. shield = int(30% x heal) + 46 (level term) + int(0.30 x 130.x Spirit = 39) (live, M-2e-1; owner answer Q-py-7 A; ADR 0038), so shield / heal = 0.30 + 85 / heal. A critical Ember Touch of this character heals 907 to 985 (DBC roll 474-526), which gives 0.3858 to 0.3937; without the Spirit term it would read at most 0.351, with a 25% share at most 0.344."
     },
     {
       "spell": 704275,
@@ -65335,6 +65335,274 @@
         ]
       ],
       "observe_source": "Descension 1119751 Effect[2] aura 149 REDUCE_PUSHBACK 35 held on the caster in every cast; 525059 learned between the phases: Effect[0] REDUCE_PUSHBACK 50 and Effect[1] SPELLMOD_EFFECT3 +15 on Descension. Spell::Delayed sums the auras (Spell.cpp:8153-8160): 35 -> 100, so the 325 ms pushback of the hit cast (500 x 65%) is gone: reduction 100% of the Descension-only pushback; without the +15 it would be 76.9%. Flare Bolt 502019 cast time 2500 ms (CastingTimeIndex 19)."
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova stays after a client cancel",
+      "kind": "metric_delta",
+      "variant": "cannot_cancel",
+      "label_suffix": "cannot_cancel",
+      "quote": "While channeling, you are immune to crowd control but cannot move or cancel the effect once begun.",
+      "trigger_spell": 803546,
+      "metric": "aura",
+      "fields": {
+        "spell": 803546
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Client cancel at 2 s of the channel; the aura is read at 3 s.",
+      "void_on_cast_failure": true,
+      "wait_ms": 3000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ],
+      "select_dummy": true,
+      "target": "caster",
+      "cancel_aura_after_ms": {
+        "spell": 803546,
+        "ms": 2000
+      }
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis Ultimatus ends on the same client cancel",
+      "kind": "metric_delta",
+      "variant": "cancel_control",
+      "label_suffix": "cancel_control",
+      "quote": "Channel for $d,",
+      "trigger_spell": 680369,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Control of 803546 cannot_cancel: the same client cancel at 0.5 s of the 2 s channel ends it; casting is read at 0.7 s.",
+      "void_on_cast_failure": true,
+      "wait_ms": 700,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false,
+      "cancel_aura_after_ms": {
+        "spell": 680369,
+        "ms": 500
+      }
+    },
+    {
+      "spell": 707126,
+      "name": "Constant Burning: Spellburn's school lockout lasts 6 s",
+      "kind": "school_lockout",
+      "variant": "lockout",
+      "label_suffix": "lockout",
+      "quote": "and increases its duration by $/1000;s2 sec.",
+      "interrupt_spell": 800808,
+      "cast_spell": 800808,
+      "channel_spell": 12051,
+      "duration_mod_effect": 1,
+      "observe_source": "800808 DurationIndex 28 = 5000 ms; 707126 Effect[1] aura 107 SPELLMOD_DURATION BP 999+1 = +1000 ms on mask word 0 = 8 (800808 SpellFamilyFlags[0]): locked before and free after 6000 ms."
+    },
+    {
+      "spell": 801911,
+      "name": "Flame Step hits an enemy inside its cone, beside the walked line",
+      "kind": "metric_delta",
+      "variant": "cone_beside_path",
+      "label_suffix": "cone_beside_path",
+      "quote": "dealing ${$801929m2+$801929ppl2+$spfi*.4} Fire Damage to enemies in your path, freeing the caster from stuns and bonds.",
+      "trigger_spell": 801911,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803459,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "801929 e1 and 803459 e0 target TARGET_UNIT_CONE_ENEMY_24 with a 20 yd radius (M-2h-3). The dummy at (18, 3), 3 yd beside the walked line (outside the old 2 yd corridor) and 9.5 degrees off the facing, is struck once; the dummy at (8, 6), 36.9 degrees off, is not.",
+      "void_on_cast_failure": true,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "wait_ms": 2000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "learn": [
+        801911
+      ],
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 18,
+            "dy": 3,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 8,
+            "dy": 6,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      }
+    },
+    {
+      "spell": 704275,
+      "name": "Shielded by Flames: the shield absorbs 30% of the heal plus the level and Spirit terms",
+      "kind": "metric_delta",
+      "variant": "absorbed_share",
+      "label_suffix": "absorbed_share",
+      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+      "trigger_spell": 572894,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0.3897,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 704275,
+      "expire_ms": 1000,
+      "ratio_to_metric": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 572894,
+          "target": "caster"
+        },
+        "increments": true
+      },
+      "tolerance": 0.0045,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "observe_source": "Self heal, then one Light of the Naaru 41394 (1100 Holy) far above the shield: the damage absorbed over the Ember Touch heal is the shield. shield = int(30% x heal) + 46 (level term) + int(0.30 x 130.x Spirit = 39) (live, M-2e-1; owner answer Q-py-7 A; ADR 0038), so shield / heal = 0.30 + 85 / heal. A critical Ember Touch of this character heals 907 to 985 (DBC roll 474-526), which gives 0.3858 to 0.3937; without the Spirit term it would read at most 0.351, with a 25% share at most 0.344.",
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 1500
+      }
     }
   ],
   "player_observations": [],
