@@ -214,8 +214,6 @@ void ApplyContracts(SpellInfo* info)
             hit.BasePoints = step->Effects[EFFECT_1].BasePoints;
             hit.DieSides = step->Effects[EFFECT_1].DieSides;
             hit.RealPointsPerLevel = step->Effects[EFFECT_1].RealPointsPerLevel;
-            hit.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ENEMY);
-            hit.TargetB = SpellImplicitTargetInfo();
         }
     if (id == PyromancerSupernovaGrip || id == PyromancerSupernovaPull ||
         std::find(std::begin(PyromancerSupernovaWards), std::end(PyromancerSupernovaWards), id) !=
