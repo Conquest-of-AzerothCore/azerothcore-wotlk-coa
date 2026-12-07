@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "The Fishing Stool Kit places a Fishing Stool that grants Enhanced Fishing (#12418)",
+  "contract": [
+    "#12418: Fishing Stool Kit 808966 casts 809367, whose effect 0 (SUMMON_OBJECT_WILD) summons gameobject 1190362.",
+    "That gameobject_template row was missing, so the kit was used and nothing appeared. rev_20261207_12418 adds",
+    "the Fishing Stool from the AscensionDB client capture of 2026-09-04: a goober (type 10, display 138) whose Data10",
+    "spell 809368 Enhanced Fishing (+30 Fishing) is cast on the user. A wild summon has no owner, so the stool is",
+    "counted as a nearby gameobject."
+  ],
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -8771.9, "y": 412.5, "z": 103.921, "o": 1.57},
+  "players": [
+    {"id": "fisher", "race": 1, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI settle", "ms": 2000},
+    {"action": "add_item", "actor": "fisher", "item": 808966},
+    {"action": "assert", "label": "No Fishing Stool stands here yet", "actor": "fisher",
+     "metric": "nearby_gameobject_count", "entry": 1190362, "equals": 0},
+    {"action": "use_item", "label": "Use the Fishing Stool Kit", "actor": "fisher", "item": 808966, "spell": 809367},
+    {"action": "assert", "label": "DISCRIMINATING: the Fishing Stool is placed", "actor": "fisher",
+     "metric": "nearby_gameobject_count", "entry": 1190362, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "No Enhanced Fishing before using the stool", "actor": "fisher", "metric": "aura",
+     "spell": 809368, "equals": 0},
+    {"action": "use_nearby_gameobject", "label": "Sit on the Fishing Stool", "actor": "fisher", "entry": 1190362},
+    {"action": "assert", "label": "Using the stool grants Enhanced Fishing", "actor": "fisher", "metric": "aura",
+     "spell": 809368, "equals": 1, "within_ms": 5000}
+  ]
+}
