@@ -2256,6 +2256,340 @@
       },
       "cast_power": 1535,
       "expected_source": "Deluge (Nature spell power term, Nature only raised): tooltip term of 807716 ($spn*0.3, Frost spell power not strictly higher than Nature). Owner answer Q-sb-5 A (M-3-3): the Frost coefficient applies only when Frost spell power is strictly higher, else the Nature one. Spell power read before every cast; +1000 then +3000 of aura 7690 (Nature only, M-2-13); hit difference = coefficient x read difference x damage-done factor. 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "Scales with modifiers to",
+      "observe_spell": 807111,
+      "name": "Tempest Sovereign (Brine takes the Shock damage modifier Electric Energy 804278)",
+      "variant": "brine_shock_mod",
+      "label_suffix": "brine_shock_mod",
+      "expected": 1.2,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "learn": [
+        560020,
+        804020
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          804278
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Electric Energy 804278 Effect[0] aura 108 (BasePoints 19 + DieSides 1 = +20%) with EffectSpellClassMask[0] 2048 (Shock family flags word 0), not Brine's word 1 128: the Brine hit must still rise by the Shock modifier ('Scales with modifiers to Shock'). Landed non-critical Brine hits, 823764, with and without the modifier.",
+      "parts": 3
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 504634,
+      "quote": "Shock an enemy for",
+      "observe_spell": 504634,
+      "name": "Shock (control: Electric Energy 804278 raises the Shock hit by 20 percent)",
+      "variant": "electric_energy_control",
+      "label_suffix": "electric_energy_control",
+      "expected": 1.2,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "learn": [
+        504634
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          804278
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Control of brine_shock_mod: Electric Energy 804278 Effect[0] aura 108 (+20%, EffectSpellClassMask[0] 2048 = Shock): the Shock hit with and without it.",
+      "parts": 5
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "Scales with modifiers to",
+      "observe_spell": 807111,
+      "name": "Tempest Sovereign (Brine takes the Shock damage modifier Shocking 705683)",
+      "variant": "brine_shocking",
+      "label_suffix": "brine_shocking",
+      "expected": 1.1,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "learn": [
+        560020,
+        804020
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705683,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Shocking 705683 Effect[0] aura 108 op 0 (BasePoints 9 + DieSides 1 = +10%) with EffectSpellClassMask[0] 2048 (Shock word 0), not Brine's word 1 128. The spell is not passive (no SPELL_ATTR0_PASSIVE, no DurationIndex), so learning it applies nothing: the treatment sets its aura. Landed non-critical Brine hits, 823764, with and without the aura.",
+      "parts": 3
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "Scales with modifiers to",
+      "observe_spell": 807111,
+      "name": "Tempest Sovereign (Brine takes the Shock damage modifier High Voltage 570192)",
+      "variant": "brine_high_voltage",
+      "label_suffix": "brine_high_voltage",
+      "expected": 1.2,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "learn": [
+        560020,
+        804020
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            570192,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). High Voltage 570192 Effect[0] aura 108 op 0 (BasePoints 19 + DieSides 1 = +20%) with EffectSpellClassMask[0] 2048 (Shock word 0), not Brine's word 1 128. The spell is not passive (no SPELL_ATTR0_PASSIVE, DurationIndex 31: a timed buff), so learning it applies nothing: the treatment sets its aura. Landed non-critical Brine hits, 823764, with and without the aura.",
+      "parts": 3
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "Scales with modifiers to",
+      "observe_spell": 807111,
+      "name": "Brine Nature spell power term with Invoking Storms rank 2 707793",
+      "variant": "sp_slope_invoking_storms",
+      "label_suffix": "sp_slope_invoking_storms",
+      "expected": 1.1323,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        560020,
+        804020,
+        707793
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 1.1323,
+        "source": "$spn*0.871 of Brine 807111 with Invoking Storms rank 2 707793 learned",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Invoking Storms rank 2 707793 aura 108 op 41 +30% on Shock word 0 2048 (the class turns it into SPELLMOD_BONUS_MULTIPLIER): Brine's Nature coefficient 0.871 x 1.3 = 1.1323. Spell power read before every cast; +1000 then +3000 of aura 10030 (all schools raised, Nature coefficient); hit difference = coefficient x read difference x damage-done factor. The plain 0.871 arm is 807111 sp_slope_nature. 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "Scales with modifiers to",
+      "observe_spell": 807111,
+      "name": "Brine Nature spell power term with Master Elementalist 705662",
+      "variant": "sp_slope_master_elementalist",
+      "label_suffix": "sp_slope_master_elementalist",
+      "expected": 0.971,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        560020,
+        804020,
+        705662
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.971,
+        "source": "$spn*0.871 of Brine 807111 with Master Elementalist 705662 learned",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Master Elementalist 705662 Effect[0] aura 107 op 24 (SPELLMOD_BONUS_MULTIPLIER) BasePoints 9 + DieSides 1 = +10 on Shock word 0 2048: Brine's Nature coefficient 0.871 + 0.10 = 0.971. Spell power read before every cast; +1000 then +3000 of aura 10030 (all schools raised, Nature coefficient); hit difference = coefficient x read difference x damage-done factor. The plain 0.871 arm is 807111 sp_slope_nature. 823764, non-critical."
+    },
+    {
+      "spell": 807111,
+      "name": "Brine critical strike chance with Titanic Thunderbolt rank 2 707794 (+8%)",
+      "kind": "metric_delta",
+      "variant": "brine_titanic_thunderbolt",
+      "label_suffix": "brine_titanic_thunderbolt",
+      "quote": "Scales with modifiers to",
+      "trigger_spell": 60235,
+      "gate_spell": 707794,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 807111,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "expected_gain": 8,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Titanic Thunderbolt rank 2 707794 Effect[0] aura 107 op 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 7 + DieSides 1 = +8 on Shock word 0 2048. Reads live SpellDoneCritChance of Brine 807111 before and after a real learn of 707794 (expected gain +8.0 points); 60235 is a neutral trigger cast."
+    },
+    {
+      "spell": 807111,
+      "name": "Brine range with Lightning Cage 560030 (+35 yd)",
+      "kind": "metric_delta",
+      "variant": "brine_lightning_cage",
+      "label_suffix": "brine_lightning_cage",
+      "quote": "Scales with modifiers to",
+      "trigger_spell": 560030,
+      "gate_spell": 560030,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "spell_max_range",
+      "fields": {
+        "spell": 807111
+      },
+      "before_expected": 35,
+      "expected": 70,
+      "expected_gain": 35,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Lightning Cage 560030 Effect[2] aura 107 op 5 (SPELLMOD_RANGE) BasePoints 34 + DieSides 1 = +35 on Shock word 0 2048 ('their range is doubled'). Brine 807111 RangeIndex 35 = 35 yd (SpellRange.dbc RangeMax 35): 35 yd before the cage, 70 yd right after casting 560030 (spell_max_range, use-time read)."
     }
   ],
   "player_observations": [],
