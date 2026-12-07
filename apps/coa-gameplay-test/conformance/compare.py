@@ -62,10 +62,11 @@ from proc_critical import (EXCLUSIONS as CRITICAL_EXCLUSIONS, control_verdict as
 from proc_target_state import missing as target_state_missing
 from proc_stacks import (STACK_EVENTS, baseline_held as stack_baseline_held, capped as stack_capped,
                          part_offset as stack_part_offset)
-from procs import (AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, CHANCE_REDUCTION, DELTA_CHECK, DELTA_SANITY_FACTOR,
-                   PER_STACK_CHANCE, PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK, STRIKER_SPELL_TRIALS,
-                   TAKEN_HIT_BLOCK_GUARDS, UNBLOCKED_DAMAGE, VOLLEY_ICD, VOLLEY_RESIDUAL, chance_of, event_chance,
-                   logged_volley_odds, rate_band, residual_note, wilson_interval)
+from procs import (ADD_FLAT_MODIFIER, AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, CHANCE_REDUCTION, DELTA_CHECK,
+                   DELTA_SANITY_FACTOR, PER_STACK_CHANCE, PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK,
+                   SPELLMOD_CHANCE_OF_SUCCESS, STRIKER_SPELL_TRIALS, TAKEN_HIT_BLOCK_GUARDS, UNBLOCKED_DAMAGE,
+                   VOLLEY_ICD, VOLLEY_RESIDUAL, chance_of, event_chance, logged_volley_odds, rate_band, residual_note,
+                   wilson_interval)
 from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_from, known_aura_label, probe_aura_label,
                      require_server_sha, server_requirement)
 from questions import (DATA_ISSUE, READINGS_QUESTION, SERVER_BEHAVIOUR, TEXT_QUESTION, TOOLTIP_VALUE, asked, cleaned,
@@ -1537,6 +1538,14 @@ def stated_chance(manifest: dict, run: Run, expectation: Expectation, tooltips: 
             return replace(base, measured=measured, explanation=f'the tooltip of {tooltip} no longer shows the '
                                                                 f'chance modifier token {token}')
         chance += points
+    for modifier in expectation.model.get('chance_modifier_points', ()):
+        spell, effect = modifier['points_spell'], modifier['effect']
+        if tooltips.spell_field(spell, f'EffectApplyAuraName[{effect}]') != ADD_FLAT_MODIFIER \
+                or tooltips.spell_field(spell, f'EffectMiscValue[{effect}]') != SPELLMOD_CHANCE_OF_SUCCESS:
+            return replace(base, measured=measured, explanation=f'{spell} Effect[{effect}] is no longer a flat '
+                                                                f'SPELLMOD_CHANCE_OF_SUCCESS modifier')
+        base_points, sides = tooltips.effect_points(spell, effect)
+        chance += (base_points + sides) * modifier['stacks']
     per_stack = expectation.model.get(PER_STACK_CHANCE)
     if per_stack:
         points = chance_of(tooltips.read(per_stack['tooltip'], caster).values, per_stack['token'], PERCENT_KIND)

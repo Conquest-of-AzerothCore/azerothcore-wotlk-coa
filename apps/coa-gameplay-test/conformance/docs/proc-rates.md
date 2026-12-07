@@ -514,6 +514,16 @@ modifier to the aura, so `compare` reads the token again from the aura's tooltip
 while active (not a learned passive) also needs `attempt_auras`. Witch Hunter: Flames of the Sinned 560207 with
 Flames of Sin 803422 (`$803422s3` = 10, judged at 35%, claim 97.0; 803422 set before every Smite Evil cast).
 
+A modifier may instead be a triple `[spell, points_spell, effect]` (ADR 1612, provisional) when no tooltip token
+states its points: the points are Effect[`effect`] of `points_spell` in the server DBC set (BasePoints + DieSides,
+refused with per-level points or dice), which must be a flat `SPELLMOD_CHANCE_OF_SUCCESS` modifier. `spell` is held
+when a caster `attempt_auras` fixture sets it (no learn step; the points count once per held stack, 1 to the spell's
+StackAmount) and learned with the aura otherwise. The model lists the triples under `chance_modifier_points` (spell,
+points spell, effect, stacks, held, points); `compare` reads the effect's points again from the DBC and alerts when
+the effect is no longer a chance modifier. Pairs and triples may be mixed; an entry with pairs only is unchanged.
+Runemaster: Fire Engraving 653211 with Burned Etching 500476 learned and 500475 Effect[1] (+5): 30 -> 35; Earth
+Engraving 653219 with Earthen Fists 806982 held at one stack and its Effect[1] (+10): 15 -> 25.
+
 ### A chance modifier cast for real (ADR 1486, provisional)
 
 `modifier_casts` (`{"spell", "power", "source"}`, a `cast` trigger without `critical_trials`) names one of the

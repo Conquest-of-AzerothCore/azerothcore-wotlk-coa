@@ -15558,7 +15558,8 @@ def load_tests(loader, tests, pattern):
     from importlib import import_module
     for name in ('test_script_hit_target_entry', 'test_hit_ratio_caster_health', 'test_hit_ratio_restore_charges',
                  'test_cast_condition_engage_after_cast', 'test_threat_redirect_direction',
-                 'test_dispel_count_enemy_target', 'test_icd_gate_forced_percent', 'test_phase_aura_area_dummy'):
+                 'test_dispel_count_enemy_target', 'test_icd_gate_forced_percent', 'test_phase_aura_area_dummy',
+                 'test_metric_delta_strike_crit'):
         tests.addTests(loader.loadTestsFromModule(import_module(name)))
     return tests
 
