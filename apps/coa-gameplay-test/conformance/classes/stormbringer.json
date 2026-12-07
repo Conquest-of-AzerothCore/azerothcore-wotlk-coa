@@ -386,6 +386,51 @@
           "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist (monster linear magic resistance, standing fact of the plan)"
         }
       ]
+    },
+    {
+      "aura": 300612,
+      "name": "Storm Chaser",
+      "tooltip": "Dealing direct spell damage now has a $h% chance to reduce the cast time of your next $?s707615|s560020[][|cFFFFFFFFCall Lightning|r]$?s707615[|cFFFFFFFFAeroblast|r][]$?s560020[|cFFFFFFFFTorrential Wrath|r][] by $300915s1% for $300915d, stacking $300915u times.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 504634
+      },
+      "trigger_text": "Dealing direct spell damage",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 300915,
+      "events_per_proc": 1,
+      "proc_spell_source": "EffectTriggerSpell[0] of 300612 (aura 42 PROC_TRIGGER_SPELL): Storm Chaser 300915 (aura 108 ADD_PCT_MODIFIER cast time, StackAmount 2, applied to the caster)",
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 300612 (ProcFlags 65536, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, HitMask 3, Chance 0 so the DBC ProcChance 33 applies). Trigger: a landed Shock 504634, one direct damage event and one roll per cast; M-1-5 W4 chance, W5 once per cast.",
+      "dbc": {
+        "300612": {
+          "ProcChance": 33,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "300612": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist (monster linear magic resistance, standing fact of the plan)"
+        }
+      ]
     }
   ],
   "triggers": [],
@@ -7643,6 +7688,59 @@
           17000
         ]
       }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300612,
+      "name": "Storm Chaser (two stacks of 300915 let Call Lightning land before its 2000 ms cast ends)",
+      "variant": "cast_two_stacks",
+      "label_suffix": "cast_two_stacks",
+      "quote": "stacking $300915u times.",
+      "trigger_spell": 501395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          300915,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501395,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 1650,
+      "expire_ms": 3000,
+      "observe_source": "Call Lightning 501395 CastingTimeIndex 5 (2000 ms); Storm Chaser 300915 aura 108 pct cast time, base points -16 (-15% per stack), StackAmount 2: 2 stacks -30% = 1400 ms. Cumulative read: the first (unmodified) cast lands in the 3000 ms gap (1), the second with two stacks lands before 1650 ms (2)."
     }
   ],
   "player_observations": [],
