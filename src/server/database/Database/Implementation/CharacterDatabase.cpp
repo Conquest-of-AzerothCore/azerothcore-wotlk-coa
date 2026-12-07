@@ -1056,6 +1056,9 @@ void CharacterDatabaseConnection::DoPrepareStatements()
         "(claimed.window_start = account_bazaar_token_hourly_cap.window_start AND claimed.earned > account_bazaar_token_hourly_cap.earned), "
         "claimed.earned, account_bazaar_token_hourly_cap.earned), window_start = GREATEST(account_bazaar_token_hourly_cap.window_start, claimed.window_start)", CONNECTION_ASYNC);
     PrepareStatement(CHAR_REP_BAZAAR_TOKEN_HOURLY_CAP, "REPLACE INTO account_bazaar_token_hourly_cap (account, window_start, earned) VALUES (?, ?, ?)", CONNECTION_ASYNC);
+    PrepareStatement(CHAR_UPD_BAZAAR_TOKEN_HOURLY_CAP_WINDOW,
+        "UPDATE account_bazaar_token_hourly_cap SET earned = ? WHERE account = ? AND window_start = ?",
+        CONNECTION_ASYNC);
     PrepareStatement(CHAR_SEL_ACCOUNT_FRIEND_LEGACY,
         "SELECT t.account, t.guid AS original_guid, t.name, s.note, s.guid AS owner_guid, s.flags "
         "FROM character_social s JOIN characters o ON o.guid=s.guid JOIN characters t ON t.guid=s.friend "

@@ -684,6 +684,12 @@ bool ManastormClientBridge::HandleIncoming(WorldSession* session, WorldPacket co
             SendEnterResult(player, result);
             return true;
         }
+        if (HasPendingLoadoutUpdates(player))
+        {
+            player->SendSystemMessage("A Manastorm loadout is still saving. Please try again in a moment.");
+            SendEnterResult(player, ManastormNativeResult::EnterUnknown);
+            return true;
+        }
         std::string error;
         if (ManastormRun* run = mgr.StartRun(player, depth, error, false))
         {
@@ -727,6 +733,20 @@ bool ManastormClientBridge::HandleIncoming(WorldSession* session, WorldPacket co
     uint32 const spell = packet.read<uint32>(4);
     EnqueueLoadoutUpdate(player, slot, spell);
     return true;
+}
+
+bool ManastormClientBridge::HasPendingLoadoutUpdates(Player* player)
+{
+    std::lock_guard<std::mutex> lock(_loadoutMutex);
+    if (_loadoutQueues.contains(player->GetGUID().GetCounter()))
+        return true;
+
+    if (Group* group = player->GetGroup())
+        for (auto const& member : group->GetMemberSlots())
+            if (_loadoutQueues.contains(member.guid.GetCounter()))
+                return true;
+
+    return false;
 }
 
 void ManastormClientBridge::EnqueueLoadoutUpdate(Player* player, uint32 slot, uint32 spell)
@@ -795,7 +815,13 @@ void ManastormClientBridge::StartNextLoadoutUpdate(ObjectGuid::LowType guid)
             ObjectGuid::Create<HighGuid::Player>(guid));
         if (!player || !player->GetSession() || !player->IsInWorld() || !player->FindMap())
         {
-            ClearPendingLoadoutUpdatesIfGeneration(guid, generation);
+            auto dropped = ClearPendingLoadoutUpdatesIfGeneration(guid, generation);
+            if (player && player->GetSession())
+            {
+                SendLoadoutResult(player, request.Slot, "SET_MANASTORM_LOADOUT_UNKNOWN");
+                for (auto const& edit : dropped)
+                    SendLoadoutResult(player, edit.Slot, "SET_MANASTORM_LOADOUT_UNKNOWN");
+            }
             return;
         }
 
@@ -832,6 +858,7 @@ void ManastormClientBridge::OnLoadoutCommitCompleted(
     ObjectGuid::LowType guid, uint64 generation, uint32 slot, uint32 spell, bool committed)
 {
     bool isCurrentGeneration = false;
+    bool hasQueue = true;
     {
         std::lock_guard<std::mutex> lock(_loadoutMutex);
         auto itr = _loadoutQueues.find(guid);
@@ -842,34 +869,32 @@ void ManastormClientBridge::OnLoadoutCommitCompleted(
         if (!isCurrentGeneration && itr->second.Pending.empty())
         {
             _loadoutQueues.erase(itr);
-            return;
+            hasQueue = false;
         }
-    }
-
-    if (!isCurrentGeneration)
-    {
-        StartNextLoadoutUpdate(guid);
-        return;
     }
 
     Player* player = ObjectAccessor::FindConnectedPlayer(
         ObjectGuid::Create<HighGuid::Player>(guid));
-    if (!player || !player->GetSession())
+    if (player && player->GetSession())
+    {
+        if (isCurrentGeneration || committed)
+            SendLoadoutResult(player, slot,
+                committed ? "SET_MANASTORM_LOADOUT_OK" : "SET_MANASTORM_LOADOUT_UNKNOWN");
+        if (committed)
+        {
+            WorldPacket update(ManastormNativeOpcode::LoadoutUpdate, 8);
+            update << slot << spell;
+            player->SendDirectMessage(&update);
+        }
+    }
+    else if (isCurrentGeneration)
     {
         ClearPendingLoadoutUpdatesIfGeneration(guid, generation);
         return;
     }
 
-    SendLoadoutResult(player, slot,
-        committed ? "SET_MANASTORM_LOADOUT_OK" : "SET_MANASTORM_LOADOUT_UNKNOWN");
-    if (committed)
-    {
-        WorldPacket update(ManastormNativeOpcode::LoadoutUpdate, 8);
-        update << slot << spell;
-        player->SendDirectMessage(&update);
-    }
-
-    StartNextLoadoutUpdate(guid);
+    if (hasQueue)
+        StartNextLoadoutUpdate(guid);
 }
 
 void ManastormClientBridge::ClearPendingLoadoutUpdates(ObjectGuid::LowType guid)
@@ -889,13 +914,17 @@ void ManastormClientBridge::ClearPendingLoadoutUpdates(ObjectGuid::LowType guid)
     _loadoutQueues.erase(itr);
 }
 
-void ManastormClientBridge::ClearPendingLoadoutUpdatesIfGeneration(
-    ObjectGuid::LowType guid, uint64 generation)
+auto ManastormClientBridge::ClearPendingLoadoutUpdatesIfGeneration(
+    ObjectGuid::LowType guid, uint64 generation) -> std::deque<PendingLoadoutUpdate>
 {
     std::lock_guard<std::mutex> lock(_loadoutMutex);
     auto itr = _loadoutQueues.find(guid);
-    if (itr != _loadoutQueues.end() && itr->second.Generation == generation)
-        _loadoutQueues.erase(itr);
+    if (itr == _loadoutQueues.end() || itr->second.Generation != generation)
+        return {};
+
+    auto dropped = std::move(itr->second.Pending);
+    _loadoutQueues.erase(itr);
+    return dropped;
 }
 
 namespace

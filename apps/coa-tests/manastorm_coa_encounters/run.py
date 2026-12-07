@@ -85,7 +85,7 @@ class EncounterTests(unittest.TestCase):
         self.assertIn('ManastormCoATokenClaims', greedy)
         self.assertIn('if (!error.empty())', (MODULE / 'ManastormGreedyDemon.cpp').read_text())
         self.assertIn('quantity = claims.Claim(guid, requested);', source)
-        self.assertIn('AscensionBazaarTokenCap::Refund(accountId, count);', source)
+        self.assertIn('AscensionBazaarTokenCap::Refund(accountId, count, windowId);', source)
         self.assertNotIn('CoATokenCap', source)
         progression = (MODULE / 'ManastormProgression.cpp').read_text()
         claims = progression.index('ManastormCoATokenClaims coaTokenClaims;')

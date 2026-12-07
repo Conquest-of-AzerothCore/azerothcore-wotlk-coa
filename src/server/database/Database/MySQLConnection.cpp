@@ -431,9 +431,9 @@ bool MySQLConnection::_Query(std::string_view sql, MySQLResult** pResult, MySQLF
     return true;
 }
 
-void MySQLConnection::BeginTransaction()
+bool MySQLConnection::BeginTransaction()
 {
-    Execute("START TRANSACTION");
+    return Execute("START TRANSACTION");
 }
 
 void MySQLConnection::RollbackTransaction()
@@ -441,9 +441,9 @@ void MySQLConnection::RollbackTransaction()
     Execute("ROLLBACK");
 }
 
-void MySQLConnection::CommitTransaction()
+bool MySQLConnection::CommitTransaction()
 {
-    Execute("COMMIT");
+    return Execute("COMMIT");
 }
 
 int MySQLConnection::ExecuteTransaction(std::shared_ptr<TransactionBase> transaction)
@@ -478,7 +478,11 @@ int MySQLConnection::ExecuteTransactionAttempt(std::shared_ptr<TransactionBase> 
 {
     std::vector<SQLElementData> const& queries = transaction->m_queries;
 
-    BeginTransaction();
+    if (!BeginTransaction())
+    {
+        int const errorCode = GetLastError();
+        return errorCode ? errorCode : -1;
+    }
     m_inTransaction = true;
 
     for (auto const& data : queries)
@@ -533,7 +537,7 @@ int MySQLConnection::ExecuteTransactionAttempt(std::shared_ptr<TransactionBase> 
     // This is done in calling functions DatabaseWorkerPool<T>::DirectCommitTransaction and TransactionTask::Execute,
     // and not while iterating over every element.
 
-    CommitTransaction();
+    bool const committed = CommitTransaction();
     m_inTransaction = false;
 
     if (m_lostTransactionError)
@@ -541,6 +545,13 @@ int MySQLConnection::ExecuteTransactionAttempt(std::shared_ptr<TransactionBase> 
         LOG_ERROR("sql.sql", "Lost the connection during COMMIT. The transaction may or may not have been written, "
             "so it is not run again.");
         return std::exchange(m_lostTransactionError, 0);
+    }
+
+    if (!committed)
+    {
+        int const errorCode = GetLastError();
+        RollbackTransaction();
+        return errorCode ? errorCode : -1;
     }
 
     return 0;
@@ -559,7 +570,7 @@ int MySQLConnection::AbortTransaction(std::size_t queryCount, bool& lostBeforeCo
     int errorCode = GetLastError();
     m_inTransaction = false;
     RollbackTransaction();
-    return errorCode;
+    return errorCode ? errorCode : -1;
 }
 
 std::size_t MySQLConnection::EscapeString(char* to, char const* from, std::size_t length)

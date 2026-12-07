@@ -78,7 +78,14 @@ public:
     void Keep();
 
 private:
-    std::vector<std::pair<uint32, uint32>> _claims;
+    struct Reservation
+    {
+        uint32 AccountId;
+        uint32 Count;
+        uint64 WindowId;
+    };
+
+    std::vector<Reservation> _claims;
 };
 
 class ManastormRewards

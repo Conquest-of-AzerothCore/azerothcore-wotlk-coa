@@ -66,11 +66,13 @@ private:
 
     ManastormClientBridge() = default;
 
+    bool HasPendingLoadoutUpdates(Player* player);
     void EnqueueLoadoutUpdate(Player* player, uint32 slot, uint32 spell);
     void StartNextLoadoutUpdate(ObjectGuid::LowType guid);
     void OnLoadoutCommitCompleted(ObjectGuid::LowType guid, uint64 generation,
         uint32 slot, uint32 spell, bool committed);
-    void ClearPendingLoadoutUpdatesIfGeneration(ObjectGuid::LowType guid, uint64 generation);
+    auto ClearPendingLoadoutUpdatesIfGeneration(ObjectGuid::LowType guid, uint64 generation)
+        -> std::deque<PendingLoadoutUpdate>;
 
     void SendEnterResult(
         Player* player,

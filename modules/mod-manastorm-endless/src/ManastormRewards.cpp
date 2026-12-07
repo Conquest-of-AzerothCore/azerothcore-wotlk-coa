@@ -93,18 +93,19 @@ struct ManastormRewardPublication
 
 ManastormCoATokenClaims::~ManastormCoATokenClaims()
 {
-    for (auto const& [accountId, count] : _claims)
-        AscensionBazaarTokenCap::Refund(accountId, count);
+    for (auto const& [accountId, count, windowId] : _claims)
+        AscensionBazaarTokenCap::Refund(accountId, count, windowId);
 }
 
 uint32 ManastormCoATokenClaims::Claim(ObjectGuid::LowType characterGuid, uint32 requested)
 {
     ObjectGuid const guid = ObjectGuid::Create<HighGuid::Player>(characterGuid);
     uint32 const accountId = sCharacterCache->GetCharacterAccountIdByGuid(guid);
+    uint64 windowId = 0;
     uint32 const granted = AscensionBazaarTokenCap::ClaimForAccount(
-        accountId, ObjectAccessor::FindConnectedPlayer(guid), requested);
-    if (accountId && granted)
-        _claims.emplace_back(accountId, granted);
+        accountId, ObjectAccessor::FindConnectedPlayer(guid), requested, &windowId);
+    if (windowId)
+        _claims.push_back({ accountId, granted, windowId });
     return granted;
 }
 
@@ -2885,6 +2886,7 @@ void ManastormRewards::PublishCommitted(
             ++inventoryStacks;
         }
 
+        uint32 const moneyBeforeDelivery = player->GetMoney();
         uint32 deliveredMoney = 0;
         if (publication->MailData.money &&
             player->ModifyMoney(int32(publication->MailData.money)))
@@ -2976,9 +2978,18 @@ void ManastormRewards::PublishCommitted(
                 SaveInventoryAndGoldToDB(
                     inventoryTransaction);
 
-            CharacterDatabase
-                .CommitTransaction(
-                    inventoryTransaction);
+            if (deliveredMoney)
+            {
+                if (!CharacterDatabase.CommitTransactionAndWait(inventoryTransaction))
+                {
+                    player->SetMoney(moneyBeforeDelivery);
+                    LOG_ERROR(LOG_FILTER, "Could not confirm Manastorm gold delivery for character {} from mail {}.",
+                        publication->CharacterGuid, publication->MailData.messageID);
+                    continue;
+                }
+            }
+            else
+                CharacterDatabase.CommitTransaction(inventoryTransaction);
         }
 
         if (hasRemainingMail)
