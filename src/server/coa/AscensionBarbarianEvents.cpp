@@ -218,7 +218,7 @@ class aura_ascension_barbarian_event : public AuraScript
             case 805821: return !outgoing && Damage(event) && owner->GetHealthPct() <= 35.0f;
             case 704240: return outgoing && Direct(event) && (sid == 800628 || sid == 355597);
             case 500061: return event.GetHealInfo() && event.GetHealInfo()->GetTarget() == owner &&
-                event.GetHealInfo()->GetEffectiveHeal() && Ancestor(player);
+                event.GetHealInfo()->GetHeal() && Ancestor(player);
             case 801759:
             case 803499: return outgoing && (Damage(event) || TrainingDummyHit(event)) && critical &&
                 (event.GetSchoolMask() & SPELL_SCHOOL_MASK_NORMAL);
@@ -322,7 +322,7 @@ class aura_ascension_barbarian_event : public AuraScript
             case 500061:
                 if (Unit* pet = Ancestor(player))
                     owner->CastCustomSpell(500534, SPELLVALUE_BASE_POINT0,
-                        int32(uint64(event.GetHealInfo()->GetEffectiveHeal()) * 30 / 100), pet, TRIGGERED_FULL_MASK);
+                        int32(uint64(event.GetHealInfo()->GetHeal()) * 30 / 100), pet, TRIGGERED_FULL_MASK);
                 break;
             case 801759:
             case 803499: ExtendBudget(OutrageExtension(player), owner->HasAura(300497) ? 20000 : 10000); break;

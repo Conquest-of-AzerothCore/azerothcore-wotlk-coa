@@ -7981,7 +7981,7 @@
         "least": 1,
         "source": "500534 tooltip $500061s2% = 30 (500061 EffectBasePoints[1] 29 + 1)"
       },
-      "observe_source": "804729 @ext 500534 text: $500061s2% = 30 (500061 EffectBasePoints[1] 29 + 1). 500061 Effect[1] aura 354 procs on the heals the Barbarian takes (spell_proc ProcFlags 559104, SpellTypeMask 2); the class code casts 500534 (Effect[0] SPELL_EFFECT_HEAL, TARGET_UNIT_PET) at the Honored Ancestor 51265 with 30% of the heal. Fix F-bb-21 (ADR barbarian 0021): (a) spell_ascension_barbarian_conversion sets the heal at hit instead of launch, where the value was lost, so 500534 lands. Ancestor health set to 2000 of 3052 (pet_health) so the heal is effective."
+      "observe_source": "804729 @ext 500534 text: $500061s2% = 30 (500061 EffectBasePoints[1] 29 + 1). 500061 Effect[1] aura 354 procs on the heals the Barbarian takes (spell_proc ProcFlags 559104, SpellTypeMask 2); the class code casts 500534 (Effect[0] SPELL_EFFECT_HEAL, TARGET_UNIT_PET) at the Honored Ancestor 51265 with 30% of the heal. Fix F-bb-21 (ADR barbarian 0021): (a) spell_ascension_barbarian_conversion sets the heal at hit instead of launch, where the value was lost, so 500534 lands; (b) the share is 30% of the full heal, overhealing included, as live logs show (6818 of 6819 pairs equal floor(0.3 x full amount)). Ancestor health set to 2000 of 3052 (pet_health) so the heal is effective."
     },
     {
       "spell": 500534,
@@ -8024,7 +8024,105 @@
           2000
         ]
       },
-      "observe_source": "804729 @ext 500534 text: $500061s2% = 30 (500061 EffectBasePoints[1] 29 + 1). 500061 Effect[1] aura 354 procs on the heals the Barbarian takes (spell_proc ProcFlags 559104, SpellTypeMask 2); the class code casts 500534 (Effect[0] SPELL_EFFECT_HEAL, TARGET_UNIT_PET) at the Honored Ancestor 51265 with 30% of the heal. Fix F-bb-21 (ADR barbarian 0021): (a) spell_ascension_barbarian_conversion sets the heal at hit instead of launch, where the value was lost, so 500534 lands. Ancestor health set to 2000 of 3052 (pet_health) so the heal is effective.",
+      "observe_source": "804729 @ext 500534 text: $500061s2% = 30 (500061 EffectBasePoints[1] 29 + 1). 500061 Effect[1] aura 354 procs on the heals the Barbarian takes (spell_proc ProcFlags 559104, SpellTypeMask 2); the class code casts 500534 (Effect[0] SPELL_EFFECT_HEAL, TARGET_UNIT_PET) at the Honored Ancestor 51265 with 30% of the heal. Fix F-bb-21 (ADR barbarian 0021): (a) spell_ascension_barbarian_conversion sets the heal at hit instead of launch, where the value was lost, so 500534 lands; (b) the share is 30% of the full heal, overhealing included, as live logs show (6818 of 6819 pairs equal floor(0.3 x full amount)). Ancestor health set to 2000 of 3052 (pet_health) so the heal is effective.",
+      "after_at_least": 2001,
+      "tolerance": 100
+    },
+    {
+      "spell": 500534,
+      "name": "500534 ancestor_share_overheal",
+      "kind": "metric_delta",
+      "variant": "ancestor_share_overheal",
+      "label_suffix": "ancestor_share_overheal",
+      "quote": "Your Honored Ancestor receives $500061s2% of your healing taken.",
+      "trigger_spell": 561013,
+      "gate_spell": 500061,
+      "learn": [
+        560205
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 500534
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "wait_ms": 5200,
+      "expire_ms": 1000,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 100,
+        "pet_health": [
+          2000
+        ]
+      },
+      "same_arm_ratio": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 560521
+        },
+        "ratio": 0.3,
+        "tolerance": 0.02,
+        "least": 1,
+        "source": "500534 tooltip $500061s2% = 30 (500061 EffectBasePoints[1] 29 + 1)"
+      },
+      "observe_source": "804729 @ext 500534 text: $500061s2% = 30 (500061 EffectBasePoints[1] 29 + 1). 500061 Effect[1] aura 354 procs on the heals the Barbarian takes (spell_proc ProcFlags 559104, SpellTypeMask 2); the class code casts 500534 (Effect[0] SPELL_EFFECT_HEAL, TARGET_UNIT_PET) at the Honored Ancestor 51265 with 30% of the heal. Fix F-bb-21 (ADR barbarian 0021): (a) spell_ascension_barbarian_conversion sets the heal at hit instead of launch, where the value was lost, so 500534 lands; (b) the share is 30% of the full heal, overhealing included, as live logs show (6818 of 6819 pairs equal floor(0.3 x full amount)). Ancestor health set to 2000 of 3052 (pet_health) so the heal is effective. Caster at full health: every Born in Blood tick is overhealing, the share reads 30% of the full heal (b)."
+    },
+    {
+      "spell": 500534,
+      "name": "500534 ancestor_share_overheal_pet",
+      "kind": "metric_delta",
+      "variant": "ancestor_share_overheal_pet",
+      "label_suffix": "ancestor_share_overheal_pet",
+      "quote": "Your Honored Ancestor receives $500061s2% of your healing taken.",
+      "trigger_spell": 561013,
+      "gate_spell": 500061,
+      "learn": [
+        560205
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "pet_health",
+      "fields": {},
+      "before_expected": 2000,
+      "expected": 2001,
+      "wait_ms": 5200,
+      "expire_ms": 1000,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 100,
+        "pet_health": [
+          2000
+        ]
+      },
+      "observe_source": "804729 @ext 500534 text: $500061s2% = 30 (500061 EffectBasePoints[1] 29 + 1). 500061 Effect[1] aura 354 procs on the heals the Barbarian takes (spell_proc ProcFlags 559104, SpellTypeMask 2); the class code casts 500534 (Effect[0] SPELL_EFFECT_HEAL, TARGET_UNIT_PET) at the Honored Ancestor 51265 with 30% of the heal. Fix F-bb-21 (ADR barbarian 0021): (a) spell_ascension_barbarian_conversion sets the heal at hit instead of launch, where the value was lost, so 500534 lands; (b) the share is 30% of the full heal, overhealing included, as live logs show (6818 of 6819 pairs equal floor(0.3 x full amount)). Ancestor health set to 2000 of 3052 (pet_health) so the heal is effective. Caster at full health: every Born in Blood tick is overhealing, the share reads 30% of the full heal (b).",
       "after_at_least": 2001,
       "tolerance": 100
     },
