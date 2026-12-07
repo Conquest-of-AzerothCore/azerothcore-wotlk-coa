@@ -59,8 +59,13 @@
       "actor": "sb", "metric": "spell_proc_count", "spell": 705717, "min": 1
     },
     { "action": "set_aura", "actor": "sb", "spell": 803102, "stacks": 1 },
+    { "action": "snapshot", "actor": "sb", "metric": "spell_damage_count", "spell": 567520, "target": "dummy", "save_as": "arm_hits_before" },
     { "action": "cast", "actor": "sb", "spell": 567520, "target": "dummy" },
     { "action": "wait", "ms": 1701 },
+    {
+      "action": "assert", "label": "SETUP: the Arm of Thorim control cast landed, so the unchanged pool below is not a refused cast",
+      "actor": "sb", "metric": "spell_damage_count", "spell": 567520, "target": "dummy", "relative_to": "arm_hits_before", "equals": 1
+    },
     {
       "action": "assert",
       "label": "DISCRIMINATING: Arm of Thorim is family 22 but outside mask1 0x10, so the pool stays at two charges",
