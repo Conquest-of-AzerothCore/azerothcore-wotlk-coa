@@ -12416,6 +12416,6516 @@
           0
         ]
       ]
+    },
+    {
+      "spell": 300751,
+      "name": "Residual Power: Explode cast time -8% at 1 Ember",
+      "kind": "cast_time_cut",
+      "variant": "cast_1",
+      "label_suffix": "cast_1",
+      "quote": "Each active Ember now reduces the cast time of Explode by $s1%.",
+      "cast_spell": 570750,
+      "cast_target": "dummy",
+      "treatment_learn": [
+        300751
+      ],
+      "treatment_casts": [
+        {
+          "spell": 572806,
+          "target": "caster",
+          "wait_ms": 200
+        },
+        {
+          "spell": 807536,
+          "target": "caster",
+          "wait_ms": 200
+        }
+      ],
+      "repeats": 3,
+      "expected_pct": 8,
+      "windows": [
+        [
+          2350,
+          2650
+        ],
+        [
+          2150,
+          2450
+        ]
+      ],
+      "cast_power": 1213,
+      "expected_source": "DBC 300751 e0 BasePoints -9 + 1 = -8 ($s1) per Ember; 1 Ember(s) gained through the class resource helpers, no Fired Up. Explode 2500 ms."
+    },
+    {
+      "spell": 300751,
+      "name": "Residual Power: Explode cast time -40% at 5 Ember",
+      "kind": "cast_time_cut",
+      "variant": "cast_5",
+      "label_suffix": "cast_5",
+      "quote": "Each active Ember now reduces the cast time of Explode by $s1%.",
+      "cast_spell": 570750,
+      "cast_target": "dummy",
+      "treatment_learn": [
+        300751
+      ],
+      "treatment_casts": [
+        {
+          "spell": 572806,
+          "target": "caster",
+          "wait_ms": 200
+        },
+        {
+          "spell": 572806,
+          "target": "caster",
+          "wait_ms": 200
+        },
+        {
+          "spell": 572806,
+          "target": "caster",
+          "wait_ms": 200
+        },
+        {
+          "spell": 572806,
+          "target": "caster",
+          "wait_ms": 200
+        },
+        {
+          "spell": 572806,
+          "target": "caster",
+          "wait_ms": 200
+        }
+      ],
+      "repeats": 3,
+      "expected_pct": 40,
+      "windows": [
+        [
+          2350,
+          2650
+        ],
+        [
+          1350,
+          1650
+        ]
+      ],
+      "cast_power": 1213,
+      "expected_source": "DBC 300751 e0 BasePoints -9 + 1 = -8 ($s1) per Ember; 5 Ember(s) gained through the class resource helpers, no Fired Up. Explode 2500 ms."
+    },
+    {
+      "spell": 300751,
+      "name": "Residual Power: no cut at 0 Embers",
+      "kind": "metric_delta",
+      "variant": "no_ember",
+      "label_suffix": "no_ember",
+      "quote": "Each active Ember now reduces the cast time of Explode by $s1%.",
+      "trigger_spell": 570750,
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 570750
+      },
+      "before_expected": 2500,
+      "expected": 2500,
+      "observe_source": "Talent known, no Ember: the computed Explode cast time stays 2500 ms.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300757,
+      "name": "Melting Point: spell crit chance +3",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "Increases your critical strike chance by $s2%",
+      "trigger_spell": 503237,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 5.8781,
+      "expected": 8.8781,
+      "observe_source": "DBC 300757 e1 aura 290 BasePoints 2 + 1 = 3 ($s2). Fire spell crit of the reference character 5.8781.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300757,
+      "name": "Melting Point: a critical Explode debuffs the target",
+      "kind": "metric_delta",
+      "variant": "direct_crit",
+      "label_suffix": "direct_crit",
+      "quote": "and critical strikes with Fire spells now increases the chance for the enemy to by critically hit with spells by $504843s1% for $504843d.",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 504843
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Forced critical Explode (Fire, direct): 504843 on the target only with the talent.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300757,
+      "name": "Melting Point: a non-critical Explode does not debuff",
+      "kind": "metric_delta",
+      "variant": "noncrit_none",
+      "label_suffix": "noncrit_none",
+      "quote": "and critical strikes with Fire spells now increases the chance for the enemy to by critically hit with spells by $504843s1% for $504843d.",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 504843
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Critical strikes off: no debuff with the talent either.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300757,
+      "name": "Melting Point: a critical Frostbolt does not debuff",
+      "kind": "metric_delta",
+      "variant": "frost_crit_none",
+      "label_suffix": "frost_crit_none",
+      "quote": "and critical strikes with Fire spells now increases the chance for the enemy to by critically hit with spells by $504843s1% for $504843d.",
+      "trigger_spell": 116,
+      "metric": "aura",
+      "fields": {
+        "spell": 504843
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "A forced critical stock Frostbolt 116: not a Fire spell.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "wait_ms": 4000,
+      "learn": [
+        116
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300757,
+      "name": "Melting Point arm gate: the Frostbolt was critical",
+      "kind": "metric_delta",
+      "variant": "frost_crit_gate",
+      "label_suffix": "frost_crit_gate",
+      "quote": "and critical strikes with Fire spells now increases the chance for the enemy to by critically hit with spells by $504843s1% for $504843d.",
+      "trigger_spell": 116,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 116,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The non-Fire arm only counts if its hit is critical.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 4000,
+      "learn": [
+        116
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300757,
+      "name": "Melting Point: the debuff adds 3 to spell crit taken",
+      "kind": "metric_delta",
+      "variant": "crit_taken",
+      "label_suffix": "crit_taken",
+      "quote": "and critical strikes with Fire spells now increases the chance for the enemy to by critically hit with spells by $504843s1% for $504843d.",
+      "trigger_spell": 503237,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 570750,
+        "target": "dummy"
+      },
+      "before_expected": 8.8781,
+      "expected": 11.8781,
+      "observe_source": "DBC 504843 e0 aura 197 BasePoints 2 + 1 = 3 ($504843s1). Talent known in both readings; the debuff is set on the dummy by the caster in the second one.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "gate_timing": "start",
+      "after_auras": [
+        [
+          504843,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300757,
+      "name": "Melting Point: the debuff is still there at 11 s",
+      "kind": "metric_delta",
+      "variant": "duration_on",
+      "label_suffix": "duration_on",
+      "quote": "and critical strikes with Fire spells now increases the chance for the enemy to by critically hit with spells by $504843s1% for $504843d.",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 504843
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "504843 DurationIndex 29 = 12000 ms: present at 11 s, gone at 13 s.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "wait_ms": 13500,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300975,
+      "name": "To Ashes: a critical Explode gives 10 Heat",
+      "kind": "metric_delta",
+      "variant": "crit_heat",
+      "label_suffix": "crit_heat",
+      "quote": "Damaging critical strikes now generate 10 Heat",
+      "trigger_spell": 570750,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "observe_source": "Forced critical Explode (it spends an Ember, no Heat): Heat 0 without the talent, 10 with it.",
+      "target": "dummy",
+      "wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300975,
+      "name": "To Ashes: a non-critical hit gives no Heat",
+      "kind": "metric_delta",
+      "variant": "noncrit_none",
+      "label_suffix": "noncrit_none",
+      "quote": "Damaging critical strikes now generate 10 Heat",
+      "trigger_spell": 570750,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Critical strikes off.",
+      "target": "dummy",
+      "wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300975,
+      "name": "To Ashes: a critical heal gives no Heat",
+      "kind": "metric_delta",
+      "variant": "heal_crit_none",
+      "label_suffix": "heal_crit_none",
+      "quote": "Damaging critical strikes now generate 10 Heat",
+      "trigger_spell": 800818,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Forced critical Ember Touch on the damaged caster: a healing critical is not a damaging one.",
+      "wait_ms": 1000,
+      "caster_health_pct": 30,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300975,
+      "name": "To Ashes: a critical hit restores 3% of base mana",
+      "kind": "metric_delta",
+      "variant": "crit_mana",
+      "label_suffix": "crit_mana",
+      "quote": "and restore $504878s1% of your base mana.",
+      "trigger_spell": 570750,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 504878
+      },
+      "before_expected": 0,
+      "expected": 36,
+      "observe_source": "504878 e0 BasePoints 2 + 1 = 3% of the level 60 base mana 1213 = 36.",
+      "target": "dummy",
+      "wait_ms": 3500,
+      "cast_power": 600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300975,
+      "name": "To Ashes: a non-critical hit restores nothing",
+      "kind": "metric_delta",
+      "variant": "noncrit_mana_none",
+      "label_suffix": "noncrit_mana_none",
+      "quote": "and restore $504878s1% of your base mana.",
+      "trigger_spell": 570750,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 504878
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Critical strikes off.",
+      "target": "dummy",
+      "wait_ms": 3500,
+      "cast_power": 600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300975,
+      "name": "To Ashes: a critical heal restores nothing",
+      "kind": "metric_delta",
+      "variant": "heal_mana_none",
+      "label_suffix": "heal_mana_none",
+      "quote": "and restore $504878s1% of your base mana.",
+      "trigger_spell": 800818,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 504878
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Forced critical Ember Touch on the damaged caster.",
+      "wait_ms": 1000,
+      "caster_health_pct": 30,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 301286,
+      "name": "Arsonist crit_explode",
+      "kind": "hit_ratio",
+      "variant": "crit_explode",
+      "label_suffix": "crit_explode",
+      "quote": "Increases the critical damage of your Ember spenders by $s1%.",
+      "observe_spell": 570750,
+      "expected": 1.03333,
+      "learn": [
+        570750
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            301286,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 301286 e0 aura 108 SPELLMOD_CRIT_DAMAGE_BONUS BasePoints 9 + 1 = 10 ($s1): the 50% spell critical bonus becomes 55%, a critical hit 1.55x instead of 1.5x (+3.33%).",
+      "critical": true,
+      "cast_power": 1213,
+      "force_crit": "spell"
+    },
+    {
+      "spell": 301286,
+      "name": "Arsonist crit_neltharion",
+      "kind": "hit_ratio",
+      "variant": "crit_neltharion",
+      "label_suffix": "crit_neltharion",
+      "quote": "Increases the critical damage of your Ember spenders by $s1%.",
+      "observe_spell": 572622,
+      "expected": 1.03333,
+      "learn": [
+        572622
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            301286,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 301286 e0 aura 108 SPELLMOD_CRIT_DAMAGE_BONUS BasePoints 9 + 1 = 10 ($s1): the 50% spell critical bonus becomes 55%, a critical hit 1.55x instead of 1.5x (+3.33%).",
+      "critical": true,
+      "cast_power": 1213,
+      "force_crit": "spell"
+    },
+    {
+      "spell": 301286,
+      "name": "Arsonist noncrit_explode",
+      "kind": "hit_ratio",
+      "variant": "noncrit_explode",
+      "label_suffix": "noncrit_explode",
+      "quote": "Increases the critical damage of your Ember spenders by $s1%.",
+      "observe_spell": 570750,
+      "expected": 1.0,
+      "learn": [
+        570750
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            301286,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 301286 e0 aura 108 SPELLMOD_CRIT_DAMAGE_BONUS BasePoints 9 + 1 = 10 ($s1): the 50% spell critical bonus becomes 55%, a critical hit 1.55x instead of 1.5x (+3.33%).",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 301286,
+      "name": "Arsonist crit_flare_unchanged",
+      "kind": "hit_ratio",
+      "variant": "crit_flare_unchanged",
+      "label_suffix": "crit_flare_unchanged",
+      "quote": "Increases the critical damage of your Ember spenders by $s1%.",
+      "observe_spell": 502018,
+      "expected": 1.0,
+      "learn": [
+        502018
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            301286,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 301286 e0 aura 108 SPELLMOD_CRIT_DAMAGE_BONUS BasePoints 9 + 1 = 10 ($s1): the 50% spell critical bonus becomes 55%, a critical hit 1.55x instead of 1.5x (+3.33%).",
+      "critical": true,
+      "cast_power": 1213,
+      "force_crit": "spell"
+    },
+    {
+      "spell": 301286,
+      "name": "Arsonist: critical chance unchanged",
+      "kind": "metric_delta",
+      "variant": "crit_chance_unchanged",
+      "label_suffix": "crit_chance_unchanged",
+      "quote": "Increases the critical damage of your Ember spenders by $s1%.",
+      "trigger_spell": 570750,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 570750,
+        "target": "dummy"
+      },
+      "before_expected": 5.8781,
+      "expected": 5.8781,
+      "observe_source": "Critical damage only (#14653).",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 500166,
+      "name": "500166 crit_explode",
+      "kind": "metric_delta",
+      "variant": "crit_explode",
+      "label_suffix": "crit_explode",
+      "quote": "Increases the critical strike chance of Ember spenders by $s1%.",
+      "trigger_spell": 570750,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 570750,
+        "target": "dummy"
+      },
+      "before_expected": 5.8781,
+      "expected": 10.8781,
+      "observe_source": "DBC 500166 e0 SPELLMOD_CRITICAL_CHANCE 5 ($s1).",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "learn": [
+        570750
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 500166,
+      "name": "500166 crit_neltharion",
+      "kind": "metric_delta",
+      "variant": "crit_neltharion",
+      "label_suffix": "crit_neltharion",
+      "quote": "Increases the critical strike chance of Ember spenders by $s1%.",
+      "trigger_spell": 572622,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 572622,
+        "target": "dummy"
+      },
+      "before_expected": 5.8781,
+      "expected": 10.8781,
+      "observe_source": "DBC 500166 e0 SPELLMOD_CRITICAL_CHANCE 5 ($s1).",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "learn": [
+        572622
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 500166,
+      "name": "500166 flare_unchanged",
+      "kind": "metric_delta",
+      "variant": "flare_unchanged",
+      "label_suffix": "flare_unchanged",
+      "quote": "Increases the critical strike chance of Ember spenders by $s1%.",
+      "trigger_spell": 502018,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 502018,
+        "target": "dummy"
+      },
+      "before_expected": 5.8781,
+      "expected": 5.8781,
+      "observe_source": "Flare Bolt spends no Ember.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "learn": [
+        502018
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520485,
+      "name": "520485 crit_flare",
+      "kind": "metric_delta",
+      "variant": "crit_flare",
+      "label_suffix": "crit_flare",
+      "quote": "Increases the critical strike chance of Flare Bolt by $s1%.",
+      "trigger_spell": 502018,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 502018,
+        "target": "dummy"
+      },
+      "before_expected": 5.8781,
+      "expected": 10.8781,
+      "observe_source": "DBC 520485 e0 SPELLMOD_CRITICAL_CHANCE 5 ($s1).",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "learn": [
+        502018
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520485,
+      "name": "520485 explode_unchanged",
+      "kind": "metric_delta",
+      "variant": "explode_unchanged",
+      "label_suffix": "explode_unchanged",
+      "quote": "Increases the critical strike chance of Flare Bolt by $s1%.",
+      "trigger_spell": 570750,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 570750,
+        "target": "dummy"
+      },
+      "before_expected": 5.8781,
+      "expected": 5.8781,
+      "observe_source": "Explode is not Flare Bolt.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "learn": [
+        570750
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520873,
+      "name": "520873 crit_flare",
+      "kind": "metric_delta",
+      "variant": "crit_flare",
+      "label_suffix": "crit_flare",
+      "quote": "Increases the critical strike chance of Flare Bolt by $s1%.",
+      "trigger_spell": 502018,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 502018,
+        "target": "dummy"
+      },
+      "before_expected": 5.8781,
+      "expected": 15.8781,
+      "observe_source": "DBC 520873 e0 SPELLMOD_CRITICAL_CHANCE 10 ($s1).",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "learn": [
+        502018
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520873,
+      "name": "520873 explode_unchanged",
+      "kind": "metric_delta",
+      "variant": "explode_unchanged",
+      "label_suffix": "explode_unchanged",
+      "quote": "Increases the critical strike chance of Flare Bolt by $s1%.",
+      "trigger_spell": 570750,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 570750,
+        "target": "dummy"
+      },
+      "before_expected": 5.8781,
+      "expected": 5.8781,
+      "observe_source": "Explode is not Flare Bolt.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "learn": [
+        570750
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 503804,
+      "name": "Heat Wave explode_5",
+      "kind": "hit_ratio",
+      "variant": "explode_5",
+      "label_suffix": "explode_5",
+      "quote": "Flamecasting stacks now also increase the damage of Explode and Flames of Neltharion by $s1% per stack.",
+      "observe_spell": 570750,
+      "expected": 1.2,
+      "learn": [
+        570750
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            503804,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            503804,
+            1
+          ],
+          [
+            804301,
+            5
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 503804 e0 adds 4 ($s1) to Flamecasting effect 2, a per-stack damage percent on Explode and Neltharion.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 503804,
+      "name": "Heat Wave explode_2",
+      "kind": "hit_ratio",
+      "variant": "explode_2",
+      "label_suffix": "explode_2",
+      "quote": "Flamecasting stacks now also increase the damage of Explode and Flames of Neltharion by $s1% per stack.",
+      "observe_spell": 570750,
+      "expected": 1.08,
+      "learn": [
+        570750
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            503804,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            503804,
+            1
+          ],
+          [
+            804301,
+            2
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 503804 e0 adds 4 ($s1) to Flamecasting effect 2, a per-stack damage percent on Explode and Neltharion.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 503804,
+      "name": "Heat Wave neltharion_5",
+      "kind": "hit_ratio",
+      "variant": "neltharion_5",
+      "label_suffix": "neltharion_5",
+      "quote": "Flamecasting stacks now also increase the damage of Explode and Flames of Neltharion by $s1% per stack.",
+      "observe_spell": 572622,
+      "expected": 1.2,
+      "learn": [
+        572622
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            503804,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            503804,
+            1
+          ],
+          [
+            804301,
+            5
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 503804 e0 adds 4 ($s1) to Flamecasting effect 2, a per-stack damage percent on Explode and Neltharion.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 503804,
+      "name": "Heat Wave flare_unchanged",
+      "kind": "hit_ratio",
+      "variant": "flare_unchanged",
+      "label_suffix": "flare_unchanged",
+      "quote": "Flamecasting stacks now also increase the damage of Explode and Flames of Neltharion by $s1% per stack.",
+      "observe_spell": 502018,
+      "expected": 1.0,
+      "learn": [
+        502018
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            503804,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            503804,
+            1
+          ],
+          [
+            804301,
+            5
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 503804 e0 adds 4 ($s1) to Flamecasting effect 2, a per-stack damage percent on Explode and Neltharion.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 503804,
+      "name": "Heat Wave: Flamecasting alone adds no damage",
+      "kind": "hit_ratio",
+      "variant": "untalented_5",
+      "label_suffix": "untalented_5",
+      "quote": "Flamecasting stacks now also increase the damage of Explode and Flames of Neltharion by $s1% per stack.",
+      "observe_spell": 570750,
+      "expected": 1.0,
+      "learn": [
+        570750
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            804301,
+            5
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 503804 e0 adds 4 ($s1) to Flamecasting effect 2, a per-stack damage percent on Explode and Neltharion.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 504394,
+      "name": "Rapid Incineration lava_fresh",
+      "kind": "metric_delta",
+      "variant": "lava_fresh",
+      "label_suffix": "lava_fresh",
+      "quote": "Consuming Embers now reduces the cooldown of Lava Shard and Pillar of Flame by $572807s1%.",
+      "trigger_spell": 807536,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 503237
+      },
+      "before_expected": 9500,
+      "expected": 8500,
+      "observe_source": "572807 e0 BasePoints 9 + 1 = 10% of the full cooldown (owner ruling O-h Q-py-1 B). One Ember consumed through the class resource helper 807536.",
+      "learn": [
+        503237
+      ],
+      "setup_casts": [
+        503237
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 500,
+      "target": "dummy",
+      "expected_gain": -1000,
+      "tolerance": 300,
+      "wait_ms": 100,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504394,
+      "name": "Rapid Incineration lava_half",
+      "kind": "metric_delta",
+      "variant": "lava_half",
+      "label_suffix": "lava_half",
+      "quote": "Consuming Embers now reduces the cooldown of Lava Shard and Pillar of Flame by $572807s1%.",
+      "trigger_spell": 807536,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 503237
+      },
+      "before_expected": 5000,
+      "expected": 4000,
+      "observe_source": "572807 e0 BasePoints 9 + 1 = 10% of the full cooldown (owner ruling O-h Q-py-1 B). One Ember consumed through the class resource helper 807536.",
+      "learn": [
+        503237
+      ],
+      "setup_casts": [
+        503237
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 5000,
+      "target": "dummy",
+      "expected_gain": -1000,
+      "tolerance": 300,
+      "wait_ms": 100,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504394,
+      "name": "Rapid Incineration pillar_fresh",
+      "kind": "metric_delta",
+      "variant": "pillar_fresh",
+      "label_suffix": "pillar_fresh",
+      "quote": "Consuming Embers now reduces the cooldown of Lava Shard and Pillar of Flame by $572807s1%.",
+      "trigger_spell": 807536,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807410
+      },
+      "before_expected": 19500,
+      "expected": 17500,
+      "observe_source": "572807 e0 BasePoints 9 + 1 = 10% of the full cooldown (owner ruling O-h Q-py-1 B). One Ember consumed through the class resource helper 807536.",
+      "learn": [
+        807410
+      ],
+      "setup_casts": [
+        807410
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 2500,
+      "target": "dummy",
+      "expected_gain": -2000,
+      "tolerance": 600,
+      "wait_ms": 100,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504394,
+      "name": "Rapid Incineration pillar_half",
+      "kind": "metric_delta",
+      "variant": "pillar_half",
+      "label_suffix": "pillar_half",
+      "quote": "Consuming Embers now reduces the cooldown of Lava Shard and Pillar of Flame by $572807s1%.",
+      "trigger_spell": 807536,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807410
+      },
+      "before_expected": 10000,
+      "expected": 8000,
+      "observe_source": "572807 e0 BasePoints 9 + 1 = 10% of the full cooldown (owner ruling O-h Q-py-1 B). One Ember consumed through the class resource helper 807536.",
+      "learn": [
+        807410
+      ],
+      "setup_casts": [
+        807410
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 12000,
+      "target": "dummy",
+      "expected_gain": -2000,
+      "tolerance": 600,
+      "wait_ms": 100,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504394,
+      "name": "Rapid Incineration: five spent Embers make Lava Shard ready at half time",
+      "kind": "metric_delta",
+      "variant": "lava_ready",
+      "label_suffix": "lava_ready",
+      "quote": "Consuming Embers now reduces the cooldown of Lava Shard and Pillar of Flame by $572807s1%.",
+      "trigger_spell": 503237,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503237
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "observe_source": "Five Embers consumed cut 5 s of the 10 s cooldown: a second Lava Shard about 5.7 s after the first is refused without the talent and cast with it.",
+      "target": "dummy",
+      "setup_casts": [
+        503237,
+        807536,
+        807536,
+        807536,
+        807536,
+        807536
+      ],
+      "setup_wait_ms": 950,
+      "wait_ms": 1500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow: a Flare Bolt grants one stack",
+      "kind": "metric_delta",
+      "variant": "flare_grant",
+      "label_suffix": "flare_grant",
+      "quote": "Flare Bolt now increases the damage of subsequent Flare Bolts by $524874s1% for $524874d,",
+      "trigger_spell": 502018,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 524874
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "One real Flare Bolt: no 524874 without the talent, 1 stack with it.",
+      "target": "dummy",
+      "wait_ms": 3500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524874,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow: the second Flare Bolt hits 4% harder, the first does not",
+      "kind": "hit_ratio",
+      "variant": "flare_subsequent",
+      "label_suffix": "flare_subsequent",
+      "quote": "Flare Bolt now increases the damage of subsequent Flare Bolts by $524874s1% for $524874d,",
+      "observe_spell": 502018,
+      "expected": 1.0,
+      "learn": [
+        502018
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            524874,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            524875,
+            1
+          ],
+          [
+            524874,
+            0
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "524874 e0 BasePoints 3 + 1 = 4% ($524874s1) per stack on Flare Bolt.",
+      "critical": false,
+      "cast_power": 1213,
+      "second_hit_expected": 1.04
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow: one stack adds 4% to Flare Bolt",
+      "kind": "hit_ratio",
+      "variant": "flare_buff_damage",
+      "label_suffix": "flare_buff_damage",
+      "quote": "Flare Bolt now increases the damage of subsequent Flare Bolts by $524874s1% for $524874d,",
+      "observe_spell": 502018,
+      "expected": 1.04,
+      "learn": [
+        502018
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            524874,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            524874,
+            0
+          ],
+          [
+            524874,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "524874 e0 BasePoints 3 + 1 = 4% ($524874s1) per stack on Flare Bolt.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow flare_on_9s",
+      "kind": "metric_delta",
+      "variant": "flare_on_9s",
+      "label_suffix": "flare_on_9s",
+      "quote": "Flare Bolt now increases the damage of subsequent Flare Bolts by $524874s1% for $524874d,",
+      "trigger_spell": 502018,
+      "metric": "aura",
+      "fields": {
+        "spell": 524874
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "524874 DurationIndex 1 = 10000 ms after the Flare Bolt cast.",
+      "target": "dummy",
+      "wait_ms": 11500,
+      "cast_power": 1213,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524874,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow flare_off_11s",
+      "kind": "metric_delta",
+      "variant": "flare_off_11s",
+      "label_suffix": "flare_off_11s",
+      "quote": "Flare Bolt now increases the damage of subsequent Flare Bolts by $524874s1% for $524874d,",
+      "trigger_spell": 502018,
+      "metric": "aura",
+      "fields": {
+        "spell": 524874
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "524874 DurationIndex 1 = 10000 ms after the Flare Bolt cast.",
+      "target": "dummy",
+      "wait_ms": 13500,
+      "cast_power": 1213,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524874,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow: seven Flare Bolts stop at 5 stacks",
+      "kind": "metric_delta",
+      "variant": "flare_cap",
+      "label_suffix": "flare_cap",
+      "quote": "stacking $524874u times.",
+      "trigger_spell": 502018,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 524874
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "observe_source": "524874 StackAmount 5 ($524874u): seven real Flare Bolts.",
+      "target": "dummy",
+      "setup_casts": [
+        502018,
+        502018,
+        502018,
+        502018,
+        502018,
+        502018
+      ],
+      "setup_wait_ms": 2700,
+      "wait_ms": 3500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524874,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "disable_regeneration": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow explode_grant",
+      "kind": "metric_delta",
+      "variant": "explode_grant",
+      "label_suffix": "explode_grant",
+      "quote": "Flames of Neltharion and Explode now increase the damage of subsequent Explodes or Flames of Neltharion by $572625s1% for $572625d,",
+      "trigger_spell": 570750,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572625
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "One real cast: no 572625 without the talent, 1 stack with it.",
+      "target": "dummy",
+      "wait_ms": 3500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572625,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow neltharion_grant",
+      "kind": "metric_delta",
+      "variant": "neltharion_grant",
+      "label_suffix": "neltharion_grant",
+      "quote": "Flames of Neltharion and Explode now increase the damage of subsequent Explodes or Flames of Neltharion by $572625s1% for $572625d,",
+      "trigger_spell": 572622,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572625
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "One real cast: no 572625 without the talent, 1 stack with it.",
+      "target": "dummy",
+      "wait_ms": 3000,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572625,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow explode_subsequent",
+      "kind": "hit_ratio",
+      "variant": "explode_subsequent",
+      "label_suffix": "explode_subsequent",
+      "quote": "Flames of Neltharion and Explode now increase the damage of subsequent Explodes or Flames of Neltharion by $572625s1% for $572625d,",
+      "observe_spell": 570750,
+      "expected": 1.0,
+      "learn": [
+        570750
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            572625,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            524875,
+            1
+          ],
+          [
+            572625,
+            0
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "572625 e0 BasePoints 3 + 1 = 4% ($572625s1) per stack on Explode and Flames of Neltharion.",
+      "critical": false,
+      "cast_power": 1213,
+      "second_hit_expected": 1.04
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow neltharion_subsequent",
+      "kind": "hit_ratio",
+      "variant": "neltharion_subsequent",
+      "label_suffix": "neltharion_subsequent",
+      "quote": "Flames of Neltharion and Explode now increase the damage of subsequent Explodes or Flames of Neltharion by $572625s1% for $572625d,",
+      "observe_spell": 572622,
+      "expected": 1.0,
+      "learn": [
+        572622
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            572625,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            524875,
+            1
+          ],
+          [
+            572625,
+            0
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "572625 e0 BasePoints 3 + 1 = 4% ($572625s1) per stack on Explode and Flames of Neltharion.",
+      "critical": false,
+      "cast_power": 1213,
+      "second_hit_expected": 1.04
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow explode_buff_damage",
+      "kind": "hit_ratio",
+      "variant": "explode_buff_damage",
+      "label_suffix": "explode_buff_damage",
+      "quote": "Flames of Neltharion and Explode now increase the damage of subsequent Explodes or Flames of Neltharion by $572625s1% for $572625d,",
+      "observe_spell": 570750,
+      "expected": 1.04,
+      "learn": [
+        570750
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            572625,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            572625,
+            0
+          ],
+          [
+            572625,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "572625 e0 BasePoints 3 + 1 = 4% ($572625s1) per stack on Explode and Flames of Neltharion.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow neltharion_buff_damage",
+      "kind": "hit_ratio",
+      "variant": "neltharion_buff_damage",
+      "label_suffix": "neltharion_buff_damage",
+      "quote": "Flames of Neltharion and Explode now increase the damage of subsequent Explodes or Flames of Neltharion by $572625s1% for $572625d,",
+      "observe_spell": 572622,
+      "expected": 1.04,
+      "learn": [
+        572622
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            572625,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            572625,
+            0
+          ],
+          [
+            572625,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "572625 e0 BasePoints 3 + 1 = 4% ($572625s1) per stack on Explode and Flames of Neltharion.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow spenders_buff_flare",
+      "kind": "hit_ratio",
+      "variant": "spenders_buff_flare",
+      "label_suffix": "spenders_buff_flare",
+      "quote": "Flames of Neltharion and Explode now increase the damage of subsequent Explodes or Flames of Neltharion by $572625s1% for $572625d,",
+      "observe_spell": 502018,
+      "expected": 1.0,
+      "learn": [
+        502018
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            572625,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            572625,
+            0
+          ],
+          [
+            572625,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "572625 e0 BasePoints 3 + 1 = 4% ($572625s1) per stack on Explode and Flames of Neltharion.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow spender_on_4s",
+      "kind": "metric_delta",
+      "variant": "spender_on_4s",
+      "label_suffix": "spender_on_4s",
+      "quote": "Flames of Neltharion and Explode now increase the damage of subsequent Explodes or Flames of Neltharion by $572625s1% for $572625d,",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 572625
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "572625 DurationIndex 28 = 5000 ms after the Explode cast.",
+      "target": "dummy",
+      "wait_ms": 6500,
+      "cast_power": 1213,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572625,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow spender_off_6s",
+      "kind": "metric_delta",
+      "variant": "spender_off_6s",
+      "label_suffix": "spender_off_6s",
+      "quote": "Flames of Neltharion and Explode now increase the damage of subsequent Explodes or Flames of Neltharion by $572625s1% for $572625d,",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 572625
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "572625 DurationIndex 28 = 5000 ms after the Explode cast.",
+      "target": "dummy",
+      "wait_ms": 8500,
+      "cast_power": 1213,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572625,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524875,
+      "name": "Pyroclastic Flow: seven Explodes stop at 5 stacks",
+      "kind": "metric_delta",
+      "variant": "spender_cap",
+      "label_suffix": "spender_cap",
+      "quote": "stacking $572625u times.",
+      "trigger_spell": 570750,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572625
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "observe_source": "572625 StackAmount 5 ($572625u): seven real Explodes.",
+      "target": "dummy",
+      "setup_casts": [
+        570750,
+        570750,
+        570750,
+        570750,
+        570750,
+        570750
+      ],
+      "setup_wait_ms": 2700,
+      "wait_ms": 3500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572625,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560525,
+      "name": "Fiery Passion: caster spell haste +3%",
+      "kind": "metric_delta",
+      "variant": "self_haste",
+      "label_suffix": "self_haste",
+      "quote": "Increases the spell haste of all party and raid members by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.970874,
+      "observe_source": "560525 e0 APPLY_AREA_AURA_RAID aura 216 BasePoints 2 + 1 = 3% ($s1): cast speed multiplier 1/1.03.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560525,
+      "name": "Fiery Passion party_haste",
+      "kind": "metric_delta",
+      "variant": "party_haste",
+      "label_suffix": "party_haste",
+      "quote": "Increases the spell haste of all party and raid members by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.970874,
+      "observe_source": "560525 e0 APPLY_AREA_AURA_RAID aura 216 BasePoints 2 + 1 = 3% ($s1): cast speed multiplier 1/1.03.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.0001,
+      "wait_ms": 2500,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 10,
+        "grouped": true
+      },
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560525,
+      "name": "Fiery Passion stranger_none",
+      "kind": "metric_delta",
+      "variant": "stranger_none",
+      "label_suffix": "stranger_none",
+      "quote": "Increases the spell haste of all party and raid members by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.0,
+      "observe_source": "560525 e0 APPLY_AREA_AURA_RAID aura 216 BasePoints 2 + 1 = 3% ($s1): cast speed multiplier 1/1.03.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.0001,
+      "wait_ms": 2500,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 10,
+        "grouped": false
+      },
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560525,
+      "name": "Fiery Passion after Wrath of Air: still 5%",
+      "kind": "metric_delta",
+      "variant": "wrath_first",
+      "label_suffix": "wrath_first",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 503237,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 0.952381,
+      "expected": 0.952381,
+      "observe_source": "Wrath of Air 2895 (+5%, spell_group 2000182) on the caster, then the talent: the multiplier stays 1/1.05.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.0001,
+      "wait_ms": 2000,
+      "phase_auras": [
+        [
+          2895,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560525,
+      "name": "Wrath of Air after Fiery Passion: 5%, not 8.15%",
+      "kind": "metric_delta",
+      "variant": "fiery_first",
+      "label_suffix": "fiery_first",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 503237,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 0.970874,
+      "expected": 0.952381,
+      "observe_source": "Talent first (1/1.03), then Wrath of Air 2895: the stronger one alone, 1/1.05.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.0001,
+      "wait_ms": 2000,
+      "gate_timing": "start",
+      "after_auras": [
+        [
+          2895,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560525,
+      "name": "Fiery Passion: a critical Explode spreads Blaze",
+      "kind": "metric_delta",
+      "variant": "spread_explode",
+      "label_suffix": "spread_explode",
+      "quote": "Fired Up! now causes your critical hits with Explode or Flames of Neltharion to spread your periodic damaging effects from your target.",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "Blaze on the primary dummy, a second enemy beside it: forced critical Explode under Fired Up.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "area_dummies": [
+        5
+      ],
+      "area_sum": true,
+      "setup_casts": [
+        572160
+      ],
+      "setup_wait_ms": 2000,
+      "learn": [
+        572160
+      ],
+      "wait_ms": 2500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560525,
+      "name": "Fiery Passion: a critical Explode spreads Ignite",
+      "kind": "metric_delta",
+      "variant": "spread_ignite",
+      "label_suffix": "spread_ignite",
+      "quote": "Fired Up! now causes your critical hits with Explode or Flames of Neltharion to spread your periodic damaging effects from your target.",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 502029
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "Ignite on the primary dummy, a second enemy beside it.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "area_dummies": [
+        5
+      ],
+      "area_sum": true,
+      "setup_casts": [
+        502029
+      ],
+      "setup_wait_ms": 2000,
+      "learn": [
+        502029
+      ],
+      "wait_ms": 2500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560525,
+      "name": "Fiery Passion: a critical Flames of Neltharion spreads Blaze",
+      "kind": "metric_delta",
+      "variant": "spread_neltharion",
+      "label_suffix": "spread_neltharion",
+      "quote": "Fired Up! now causes your critical hits with Explode or Flames of Neltharion to spread your periodic damaging effects from your target.",
+      "trigger_spell": 572622,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "Blaze on the primary dummy, forced critical Flames of Neltharion under Fired Up.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "area_dummies": [
+        5
+      ],
+      "area_sum": true,
+      "setup_casts": [
+        572160
+      ],
+      "setup_wait_ms": 2000,
+      "learn": [
+        572160
+      ],
+      "wait_ms": 2500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560525,
+      "name": "Fiery Passion: a non-critical Explode spreads nothing",
+      "kind": "metric_delta",
+      "variant": "no_spread_noncrit",
+      "label_suffix": "no_spread_noncrit",
+      "quote": "Fired Up! now causes your critical hits with Explode or Flames of Neltharion to spread your periodic damaging effects from your target.",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "Critical strikes off.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "area_dummies": [
+        5
+      ],
+      "area_sum": true,
+      "setup_casts": [
+        572160
+      ],
+      "setup_wait_ms": 2000,
+      "learn": [
+        572160
+      ],
+      "wait_ms": 2500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560525,
+      "name": "Fiery Passion: no spread without Fired Up",
+      "kind": "metric_delta",
+      "variant": "no_spread_without_fired_up",
+      "label_suffix": "no_spread_without_fired_up",
+      "quote": "Fired Up! now causes your critical hits with Explode or Flames of Neltharion to spread your periodic damaging effects from your target.",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "No Fired Up, forced critical.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "area_dummies": [
+        5
+      ],
+      "area_sum": true,
+      "setup_casts": [
+        572160
+      ],
+      "setup_wait_ms": 2000,
+      "learn": [
+        572160
+      ],
+      "wait_ms": 5000,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560525,
+      "name": "Fiery Passion: three enemies around, one receives Blaze",
+      "kind": "metric_delta",
+      "variant": "one_target_explode",
+      "label_suffix": "one_target_explode",
+      "quote": "This can only spread to one target per cast.",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "Primary plus three enemies inside 573277 radius 5 yd: one copy.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "area_dummies": [
+        5,
+        6,
+        7
+      ],
+      "area_sum": true,
+      "setup_casts": [
+        572160
+      ],
+      "setup_wait_ms": 2000,
+      "learn": [
+        572160
+      ],
+      "wait_ms": 2500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560525,
+      "name": "Fiery Passion: chained Neltharion still spreads once",
+      "kind": "metric_delta",
+      "variant": "one_target_neltharion",
+      "label_suffix": "one_target_neltharion",
+      "quote": "This can only spread to one target per cast.",
+      "trigger_spell": 572622,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "Flames of Neltharion chains to up to 3 targets; one copy for the cast.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "area_dummies": [
+        5,
+        6,
+        7
+      ],
+      "area_sum": true,
+      "setup_casts": [
+        572160
+      ],
+      "setup_wait_ms": 2000,
+      "learn": [
+        572160
+      ],
+      "wait_ms": 2500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680959,
+      "name": "Searing Power: Flare Bolt spell power part +20%",
+      "kind": "hit_ratio",
+      "variant": "flare_sp",
+      "label_suffix": "flare_sp",
+      "quote": "Increases the spell power scaling of Flare Bolt by $s1%.",
+      "observe_spell": 502018,
+      "expected": 1.19793,
+      "learn": [
+        502018
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            680959,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "680959 e0 SPELLMOD_BONUS_MULTIPLIER BasePoints 19 + 1 = 20% ($s1): the 0.571 coefficient becomes 0.6852. At 100000 spell power over the mean roll 596.5: (68520 + 596.5) / (57100 + 596.5) = 1.19793.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 680959,
+      "name": "Searing Power: no change without spell power",
+      "kind": "hit_ratio",
+      "variant": "flare_flat_unchanged",
+      "label_suffix": "flare_flat_unchanged",
+      "quote": "Increases the spell power scaling of Flare Bolt by $s1%.",
+      "observe_spell": 502018,
+      "expected": 1.0,
+      "learn": [
+        502018
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            680959,
+            1
+          ]
+        ]
+      },
+      "trials": 60,
+      "expected_source": "At 0 spell power the modifier has nothing to scale.",
+      "critical": false,
+      "cast_power": 1213,
+      "parts": 4
+    },
+    {
+      "spell": 680959,
+      "name": "Searing Power: Explode unchanged",
+      "kind": "hit_ratio",
+      "variant": "explode_unchanged",
+      "label_suffix": "explode_unchanged",
+      "quote": "Increases the spell power scaling of Flare Bolt by $s1%.",
+      "observe_spell": 570750,
+      "expected": 1.0,
+      "learn": [
+        570750
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            680959,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "680959 e0 SPELLMOD_BONUS_MULTIPLIER BasePoints 19 + 1 = 20% ($s1): the 0.571 coefficient becomes 0.6852. At 100000 spell power over the mean roll 596.5: (68520 + 596.5) / (57100 + 596.5) = 1.19793.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 680970,
+      "name": "Dark Iron Legacy lava",
+      "kind": "hit_ratio",
+      "variant": "lava",
+      "label_suffix": "lava",
+      "quote": "Targets affected by the disorient from Meteor take an additional $s1% increased damage from the next Explode or Lava Shard.",
+      "observe_spell": 503237,
+      "expected": 1.4,
+      "learn": [
+        503237,
+        502056
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ],
+        "casts": [
+          502056
+        ],
+        "casts_wait_ms": 600
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            680970,
+            1
+          ]
+        ],
+        "casts": [
+          502056
+        ],
+        "casts_wait_ms": 600
+      },
+      "trials": 30,
+      "expected_source": "680970 e0 adds 40 ($s1) to Meteor Slam 300985 effect 1, aura 271 on Explode and Lava Shard. A real Meteor before each hit in both arms.",
+      "critical": false,
+      "cast_power": 1213,
+      "second_hit_expected": 1.0
+    },
+    {
+      "spell": 680970,
+      "name": "Dark Iron Legacy explode",
+      "kind": "hit_ratio",
+      "variant": "explode",
+      "label_suffix": "explode",
+      "quote": "Targets affected by the disorient from Meteor take an additional $s1% increased damage from the next Explode or Lava Shard.",
+      "observe_spell": 570750,
+      "expected": 1.4,
+      "learn": [
+        570750,
+        502056
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704823,
+            1
+          ]
+        ],
+        "casts": [
+          502056
+        ],
+        "casts_wait_ms": 600
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            680970,
+            1
+          ],
+          [
+            704823,
+            1
+          ]
+        ],
+        "casts": [
+          502056
+        ],
+        "casts_wait_ms": 600
+      },
+      "trials": 30,
+      "expected_source": "680970 e0 adds 40 ($s1) to Meteor Slam 300985 effect 1, aura 271 on Explode and Lava Shard. A real Meteor before each hit in both arms.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 680970,
+      "name": "Dark Iron Legacy flare_unchanged",
+      "kind": "hit_ratio",
+      "variant": "flare_unchanged",
+      "label_suffix": "flare_unchanged",
+      "quote": "Targets affected by the disorient from Meteor take an additional $s1% increased damage from the next Explode or Lava Shard.",
+      "observe_spell": 502018,
+      "expected": 1.0,
+      "learn": [
+        502018,
+        502056
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ],
+        "casts": [
+          502056
+        ],
+        "casts_wait_ms": 600
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            680970,
+            1
+          ]
+        ],
+        "casts": [
+          502056
+        ],
+        "casts_wait_ms": 600
+      },
+      "trials": 30,
+      "expected_source": "680970 e0 adds 40 ($s1) to Meteor Slam 300985 effect 1, aura 271 on Explode and Lava Shard. A real Meteor before each hit in both arms.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 680977,
+      "name": "Flames of Focus: Flamecasting caps at 6",
+      "kind": "metric_delta",
+      "variant": "cap",
+      "label_suffix": "cap",
+      "quote": "Adds $s1 additional stack to Flamecasting",
+      "trigger_spell": 680378,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 5,
+      "expected": 6,
+      "observe_source": "Emberheart 680378 grants 5 Flamecasting; a second one reads 5 without the talent and 6 with it (cap 5 + $s1).",
+      "setup_casts": [
+        680378
+      ],
+      "setup_wait_ms": 1600,
+      "learn": [
+        680378
+      ],
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 680378,
+          "delay_ms": 1600,
+          "target": "caster",
+          "reset_cooldown": true,
+          "in_before": true
+        }
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680977,
+      "name": "Flames of Focus: Flamecasting lasts 20 s",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and increases its duration by $/1000;s2 sec.",
+      "trigger_spell": 680378,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 15000,
+      "expected": 20000,
+      "observe_source": "804301 DurationIndex 8 = 15000 ms plus 5000 ($/1000;s2).",
+      "learn": [
+        680378
+      ],
+      "wait_ms": 200,
+      "tolerance": 600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680977,
+      "name": "Flames of Focus on_at_18s",
+      "kind": "metric_delta",
+      "variant": "on_at_18s",
+      "label_suffix": "on_at_18s",
+      "quote": "and increases its duration by $/1000;s2 sec.",
+      "trigger_spell": 680378,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Flamecasting with the talent lasts 20 s.",
+      "learn": [
+        680378
+      ],
+      "wait_ms": 18000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680977,
+      "name": "Flames of Focus off_at_22s",
+      "kind": "metric_delta",
+      "variant": "off_at_22s",
+      "label_suffix": "off_at_22s",
+      "quote": "and increases its duration by $/1000;s2 sec.",
+      "trigger_spell": 680378,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Flamecasting with the talent lasts 20 s.",
+      "learn": [
+        680378
+      ],
+      "wait_ms": 22000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704823,
+      "name": "Fired Up! instant_explode",
+      "kind": "metric_delta",
+      "variant": "instant_explode",
+      "label_suffix": "instant_explode",
+      "quote": "Your Ember spenders are now instant and have a $h% chance to refund their cost",
+      "trigger_spell": 570750,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 570750,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Read 400 ms after the cast request: with Fired Up the hit has landed, without it the spell is still casting.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 400,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704823,
+      "name": "Fired Up! cast_time_explode",
+      "kind": "metric_delta",
+      "variant": "cast_time_explode",
+      "label_suffix": "cast_time_explode",
+      "quote": "Your Ember spenders are now instant and have a $h% chance to refund their cost",
+      "trigger_spell": 570750,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 570750,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Read 400 ms after the cast request: with Fired Up the hit has landed, without it the spell is still casting.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 400,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704823,
+      "name": "Fired Up! instant_neltharion",
+      "kind": "metric_delta",
+      "variant": "instant_neltharion",
+      "label_suffix": "instant_neltharion",
+      "quote": "Your Ember spenders are now instant and have a $h% chance to refund their cost",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572622,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Read 400 ms after the cast request: with Fired Up the hit has landed, without it the spell is still casting.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 400,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704823,
+      "name": "Fired Up! cast_time_neltharion",
+      "kind": "metric_delta",
+      "variant": "cast_time_neltharion",
+      "label_suffix": "cast_time_neltharion",
+      "quote": "Your Ember spenders are now instant and have a $h% chance to refund their cost",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572622,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Read 400 ms after the cast request: with Fired Up the hit has landed, without it the spell is still casting.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 400,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704823,
+      "name": "Fired Up! (forced roll) refund_explode",
+      "kind": "metric_delta",
+      "variant": "refund_explode",
+      "label_suffix": "refund_explode",
+      "quote": "Your Ember spenders are now instant and have a $h% chance to refund their cost",
+      "trigger_spell": 570750,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "observe_source": "Three Embers, one real spender: 2 left without Fired Up, 3 with Fired Up and a forced refund roll.",
+      "target": "dummy",
+      "forced_roll": 704823,
+      "wait_ms": 6000,
+      "cast_power": 1213,
+      "gate_timing": "start",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          704823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704823,
+      "name": "Fired Up! (forced roll) refund_neltharion",
+      "kind": "metric_delta",
+      "variant": "refund_neltharion",
+      "label_suffix": "refund_neltharion",
+      "quote": "Your Ember spenders are now instant and have a $h% chance to refund their cost",
+      "trigger_spell": 572622,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "observe_source": "Three Embers, one real spender: 2 left without Fired Up, 3 with Fired Up and a forced refund roll.",
+      "target": "dummy",
+      "forced_roll": 704823,
+      "wait_ms": 5500,
+      "cast_power": 1213,
+      "gate_timing": "start",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          704823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704823,
+      "name": "No refund without Fired Up: five spent Embers leave none",
+      "kind": "metric_delta",
+      "variant": "no_refund_without_buff",
+      "label_suffix": "no_refund_without_buff",
+      "quote": "Your Ember spenders are now instant and have a $h% chance to refund their cost",
+      "trigger_spell": 807536,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Five consumptions without the buff, in both phases (a 40% refund would survive both with probability 0.6^10 per run).",
+      "setup_casts": [
+        807536,
+        807536,
+        807536,
+        807536
+      ],
+      "wait_ms": 300,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704823,
+      "name": "Fired Up! refund rate refund_rate",
+      "kind": "flat_chance_rate",
+      "variant": "refund_rate",
+      "label_suffix": "refund_rate",
+      "quote": "Your Ember spenders are now instant and have a $h% chance to refund their cost",
+      "chance_pct": 40,
+      "talents": [
+        704849
+      ],
+      "trigger_spell": 807536,
+      "trigger_target": "caster",
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 100
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 807536
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 707480
+      },
+      "cycles": 250,
+      "unlearned_cycles": 8,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "resource helper casts target their own caster only",
+        "wards": []
+      },
+      "attempt_auras": [
+        {
+          "spell": 807533,
+          "stacks": 3,
+          "source": "reset before every attempt"
+        },
+        {
+          "spell": 704823,
+          "stacks": 1,
+          "source": "Fired Up held on the caster"
+        },
+        {
+          "spell": 707480,
+          "stacks": 0,
+          "source": "reset before every attempt"
+        }
+      ],
+      "observe_source": "DBC 704823 ProcChance 40 ($h). One consumption through 807536 is one trial. A refunded Ember is a gained Ember, which with the marker talent Fire and Brimstone 704849 casts 707480 once."
+    },
+    {
+      "spell": 704823,
+      "name": "Fired Up!: spell crit +30",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "and increases your chance to critically strike by 30% for $d.",
+      "trigger_spell": 704823,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 5.8781,
+      "expected": 35.8781,
+      "observe_source": "704823 e2 aura 57 BasePoints 29 + 1 = 30; the ability is cast for real.",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704823,
+      "name": "Fired Up! on_at_14s",
+      "kind": "metric_delta",
+      "variant": "on_at_14s",
+      "label_suffix": "on_at_14s",
+      "quote": "and increases your chance to critically strike by 30% for $d.",
+      "trigger_spell": 704823,
+      "metric": "aura",
+      "fields": {
+        "spell": 704823
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "704823 DurationIndex 8 = 15000 ms ($d).",
+      "wait_ms": 14000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704823,
+      "name": "Fired Up! off_at_16s",
+      "kind": "metric_delta",
+      "variant": "off_at_16s",
+      "label_suffix": "off_at_16s",
+      "quote": "and increases your chance to critically strike by 30% for $d.",
+      "trigger_spell": 704823,
+      "metric": "aura",
+      "fields": {
+        "spell": 704823
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "704823 DurationIndex 8 = 15000 ms ($d).",
+      "wait_ms": 16000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707482,
+      "name": "Fired Up! refund rate refund_rate",
+      "kind": "flat_chance_rate",
+      "variant": "refund_rate",
+      "label_suffix": "refund_rate",
+      "quote": "Increases the chance to trigger Fired Up by $s1%.",
+      "chance_pct": 70,
+      "talents": [
+        707482,
+        704849
+      ],
+      "trigger_spell": 807536,
+      "trigger_target": "caster",
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 100
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 807536
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 707480
+      },
+      "cycles": 250,
+      "unlearned_cycles": 8,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "resource helper casts target their own caster only",
+        "wards": []
+      },
+      "attempt_auras": [
+        {
+          "spell": 807533,
+          "stacks": 3,
+          "source": "reset before every attempt"
+        },
+        {
+          "spell": 704823,
+          "stacks": 1,
+          "source": "Fired Up held on the caster"
+        },
+        {
+          "spell": 707480,
+          "stacks": 0,
+          "source": "reset before every attempt"
+        }
+      ],
+      "observe_source": "707482 e0 SPELLMOD_CHANCE_OF_SUCCESS flat BasePoints 29 + 1 = 30 on the 40% of 704823: 70%."
+    },
+    {
+      "spell": 704824,
+      "name": "Legacy of Ragnaros: Pyroclasm grants the buff",
+      "kind": "metric_delta",
+      "variant": "grant",
+      "label_suffix": "grant",
+      "quote": "Pyroclasm now causes your next 3 Lava Shards within $524707d to trigger no cooldown and be free of cost.",
+      "trigger_spell": 520019,
+      "metric": "aura",
+      "fields": {
+        "spell": 524707
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "One real Pyroclasm: no 524707 without the talent.",
+      "target": "dummy",
+      "wait_ms": 1000,
+      "cast_power": 1213,
+      "learn": [
+        520019
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524707,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704824,
+      "name": "Legacy of Ragnaros: three Lava Shards without cooldown, the fourth starts it",
+      "kind": "metric_delta",
+      "variant": "no_cooldown_three",
+      "label_suffix": "no_cooldown_three",
+      "quote": "Pyroclasm now causes your next 3 Lava Shards within $524707d to trigger no cooldown and be free of cost.",
+      "trigger_spell": 503237,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503237
+      },
+      "before_expected": 1,
+      "expected": 5,
+      "observe_source": "Pyroclasm then five Lava Shards 1.6 s apart: one lands without the talent; with it three have no cooldown, the fourth is cast and starts it, the fifth is refused.",
+      "target": "dummy",
+      "setup_casts": [
+        520019,
+        503237,
+        503237,
+        503237,
+        503237
+      ],
+      "setup_wait_ms": 1600,
+      "wait_ms": 1500,
+      "cast_power": 2800,
+      "learn": [
+        520019,
+        503237
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524707,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704824,
+      "name": "Legacy of Ragnaros: three Lava Shards cost nothing",
+      "kind": "metric_delta",
+      "variant": "free_three",
+      "label_suffix": "free_three",
+      "quote": "Pyroclasm now causes your next 3 Lava Shards within $524707d to trigger no cooldown and be free of cost.",
+      "trigger_spell": 503237,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 727,
+      "expected": 971,
+      "observe_source": "Mana 1213, regeneration off: Pyroclasm costs 242; without the talent one Lava Shard (244) is paid and the next two are on cooldown; with it all three are free.",
+      "target": "dummy",
+      "setup_casts": [
+        520019,
+        503237,
+        503237
+      ],
+      "setup_wait_ms": 1600,
+      "wait_ms": 1500,
+      "cast_power": 1213,
+      "disable_regeneration": true,
+      "learn": [
+        520019,
+        503237
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524707,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704824,
+      "name": "Legacy of Ragnaros: gone after the third Lava Shard",
+      "kind": "metric_delta",
+      "variant": "consumed",
+      "label_suffix": "consumed",
+      "quote": "Pyroclasm now causes your next 3 Lava Shards within $524707d to trigger no cooldown and be free of cost.",
+      "trigger_spell": 503237,
+      "metric": "aura",
+      "fields": {
+        "spell": 524707
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Pyroclasm and three Lava Shards: no buff left.",
+      "target": "dummy",
+      "setup_casts": [
+        520019,
+        503237,
+        503237
+      ],
+      "setup_wait_ms": 1600,
+      "wait_ms": 1500,
+      "cast_power": 2800,
+      "learn": [
+        520019,
+        503237
+      ],
+      "gate_timing": "start",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524707,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704824,
+      "name": "Legacy of Ragnaros: still there after two Lava Shards",
+      "kind": "metric_delta",
+      "variant": "two_left_one",
+      "label_suffix": "two_left_one",
+      "quote": "Pyroclasm now causes your next 3 Lava Shards within $524707d to trigger no cooldown and be free of cost.",
+      "trigger_spell": 503237,
+      "metric": "aura",
+      "fields": {
+        "spell": 524707
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Pyroclasm and two Lava Shards: the buff remains for the third.",
+      "target": "dummy",
+      "setup_casts": [
+        520019,
+        503237
+      ],
+      "setup_wait_ms": 1600,
+      "wait_ms": 1500,
+      "cast_power": 2800,
+      "learn": [
+        520019,
+        503237
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524707,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704824,
+      "name": "Legacy of Ragnaros: a Flare Bolt consumes no charge",
+      "kind": "metric_delta",
+      "variant": "kept_by_flare",
+      "label_suffix": "kept_by_flare",
+      "quote": "Pyroclasm now causes your next 3 Lava Shards within $524707d to trigger no cooldown and be free of cost.",
+      "trigger_spell": 502018,
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 524707
+      },
+      "before_expected": 3,
+      "expected": 3,
+      "observe_source": "Buff from a real Pyroclasm, then a Flare Bolt: three charges remain.",
+      "target": "dummy",
+      "setup_casts": [
+        520019
+      ],
+      "setup_wait_ms": 1600,
+      "wait_ms": 3500,
+      "cast_power": 2800,
+      "learn": [
+        520019,
+        502018
+      ],
+      "gate_timing": "start",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524707,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704824,
+      "name": "Legacy of Ragnaros on_at_11s",
+      "kind": "metric_delta",
+      "variant": "on_at_11s",
+      "label_suffix": "on_at_11s",
+      "quote": "Pyroclasm now causes your next 3 Lava Shards within $524707d to trigger no cooldown and be free of cost.",
+      "trigger_spell": 520019,
+      "metric": "aura",
+      "fields": {
+        "spell": 524707
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "524707 DurationIndex 29 = 12000 ms.",
+      "target": "dummy",
+      "wait_ms": 11000,
+      "cast_power": 1213,
+      "learn": [
+        520019
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524707,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704824,
+      "name": "Legacy of Ragnaros off_at_13s",
+      "kind": "metric_delta",
+      "variant": "off_at_13s",
+      "label_suffix": "off_at_13s",
+      "quote": "Pyroclasm now causes your next 3 Lava Shards within $524707d to trigger no cooldown and be free of cost.",
+      "trigger_spell": 520019,
+      "metric": "aura",
+      "fields": {
+        "spell": 524707
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "524707 DurationIndex 29 = 12000 ms.",
+      "target": "dummy",
+      "wait_ms": 13000,
+      "cast_power": 1213,
+      "learn": [
+        520019
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524707,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 800811,
+      "name": "Sizzle: Flamecasting expiry launches a Flare Bolt",
+      "kind": "metric_delta",
+      "variant": "expiry_one",
+      "label_suffix": "expiry_one",
+      "quote": "When Flamecasting expires you launch a Flare Bolt on up to $680973i enemies affected by your active Pyromancer periodic effects.",
+      "trigger_spell": 502029,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 502018,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Ignite on the dummy, Flamecasting left to expire (15 s): a Flare Bolt only with Sizzle.",
+      "target": "dummy",
+      "wait_ms": 17000,
+      "learn": [
+        502018
+      ],
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 25000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 800811,
+      "name": "Sizzle: removed Flamecasting launches nothing",
+      "kind": "metric_delta",
+      "variant": "removed_none",
+      "label_suffix": "removed_none",
+      "quote": "When Flamecasting expires you launch a Flare Bolt on up to $680973i enemies affected by your active Pyromancer periodic effects.",
+      "trigger_spell": 502029,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 502018,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Flamecasting removed (not expired) right after the Ignite.",
+      "target": "dummy",
+      "wait_ms": 17000,
+      "learn": [
+        502018
+      ],
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_auras": [
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 25000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 800811,
+      "name": "Sizzle: an enemy without a periodic effect is not struck",
+      "kind": "metric_delta",
+      "variant": "no_periodic_none",
+      "label_suffix": "no_periodic_none",
+      "quote": "When Flamecasting expires you launch a Flare Bolt on up to $680973i enemies affected by your active Pyromancer periodic effects.",
+      "trigger_spell": 503237,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 502018,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Flamecasting expires next to a dummy hit by Lava Shard only.",
+      "target": "dummy",
+      "wait_ms": 17000,
+      "learn": [
+        502018
+      ],
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 800811,
+      "name": "Sizzle: one bolt on each burning enemy, none on the clean one",
+      "kind": "metric_delta",
+      "variant": "two_burning",
+      "label_suffix": "two_burning",
+      "quote": "When Flamecasting expires you launch a Flare Bolt on up to $680973i enemies affected by your active Pyromancer periodic effects.",
+      "trigger_spell": 503237,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 502018,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "Blaze on the dummy, copied to one enemy beside it by Lava Shard with Overwhelming Flames 704813; a third enemy 30 yd away stays clean. Sum over the three.",
+      "target": "dummy",
+      "wait_ms": 14000,
+      "learn": [
+        502018,
+        704813
+      ],
+      "cast_power": 2800,
+      "area_dummies": [
+        5,
+        30
+      ],
+      "area_sum": true,
+      "setup_casts": [
+        807392,
+        572160
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 25000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 502018,
+      "name": "Flare Bolt generates 20 Heat",
+      "kind": "metric_delta",
+      "variant": "heat",
+      "label_suffix": "heat",
+      "quote": "Generates 20 Heat",
+      "trigger_spell": 502018,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "observe_source": "One real Flare Bolt from Heat 0.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 3500,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 502018,
+      "name": "Flare Bolt hit in [452, 502]",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "Invoke flames upon an enemy, dealing ${$m1+0+$spfi*.571} Fire damage.",
+      "trigger_spell": 502018,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502018,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 452,
+      "observe_source": "DBC 502018 BasePoints 564, DieSides 64: 565..628; 0.571 Fire spell power; x0.8 class aura.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "after_at_least": 452,
+      "after_at_most": 502,
+      "wait_ms": 3500,
+      "cast_power": 1213,
+      "learn": [
+        502018
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 502018,
+      "name": "Flare Bolt hit in [908, 959]",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "Invoke flames upon an enemy, dealing ${$m1+0+$spfi*.571} Fire damage.",
+      "trigger_spell": 502018,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502018,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 908,
+      "observe_source": "DBC 502018 BasePoints 564, DieSides 64: 565..628; 0.571 Fire spell power; x0.8 class aura.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "after_at_least": 908,
+      "after_at_most": 959,
+      "wait_ms": 3500,
+      "cast_power": 1213,
+      "learn": [
+        502018
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 805468,
+      "name": "Flamespiller: two critical Explodes hold Fired Up past 15.5 s",
+      "kind": "metric_delta",
+      "variant": "explode_extends",
+      "label_suffix": "explode_extends",
+      "quote": "Critical strikes with Explode or Flames of Neltharion now extend the duration of Fired Up by $/1000;807099S1 sec.",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 704823
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "807099 BasePoints 499 + 1 = 500 ms. Fired Up cast for real, two spenders 1.5 s apart, read about 15.5 s after it: the 15 s buff is gone unless extended to 16 s.",
+      "target": "dummy",
+      "setup_casts": [
+        704823,
+        570750
+      ],
+      "setup_wait_ms": 1500,
+      "wait_ms": 12500,
+      "cast_power": 2800,
+      "learn": [
+        704823,
+        570750
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "expire_ms": 20500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 805468,
+      "name": "Flamespiller: two critical Neltharion casts hold Fired Up",
+      "kind": "metric_delta",
+      "variant": "neltharion_extends",
+      "label_suffix": "neltharion_extends",
+      "quote": "Critical strikes with Explode or Flames of Neltharion now extend the duration of Fired Up by $/1000;807099S1 sec.",
+      "trigger_spell": 572622,
+      "metric": "aura",
+      "fields": {
+        "spell": 704823
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "807099 BasePoints 499 + 1 = 500 ms. Fired Up cast for real, two spenders 1.5 s apart, read about 15.5 s after it: the 15 s buff is gone unless extended to 16 s.",
+      "target": "dummy",
+      "setup_casts": [
+        704823,
+        572622
+      ],
+      "setup_wait_ms": 1500,
+      "wait_ms": 12500,
+      "cast_power": 2800,
+      "learn": [
+        704823,
+        572622
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "expire_ms": 20500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 805468,
+      "name": "Flamespiller: non-critical Explodes do not extend",
+      "kind": "metric_delta",
+      "variant": "noncrit_no_extend",
+      "label_suffix": "noncrit_no_extend",
+      "quote": "Critical strikes with Explode or Flames of Neltharion now extend the duration of Fired Up by $/1000;807099S1 sec.",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 704823
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "807099 BasePoints 499 + 1 = 500 ms. Fired Up cast for real, two spenders 1.5 s apart, read about 15.5 s after it: the 15 s buff is gone unless extended to 16 s.",
+      "target": "dummy",
+      "setup_casts": [
+        704823,
+        570750
+      ],
+      "setup_wait_ms": 1500,
+      "wait_ms": 12500,
+      "cast_power": 2800,
+      "learn": [
+        704823,
+        570750
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "expire_ms": 20500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 805468,
+      "name": "Flamespiller: one critical Explode adds 500 ms",
+      "kind": "metric_delta",
+      "variant": "one_crit_500ms",
+      "label_suffix": "one_crit_500ms",
+      "quote": "Critical strikes with Explode or Flames of Neltharion now extend the duration of Fired Up by $/1000;807099S1 sec.",
+      "trigger_spell": 570750,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 704823
+      },
+      "before_expected": 12500,
+      "expected": 13000,
+      "observe_source": "Fired Up cast, 1.5 s, one forced critical Explode, read 1 s later.",
+      "target": "dummy",
+      "setup_casts": [
+        704823
+      ],
+      "setup_wait_ms": 1500,
+      "wait_ms": 1000,
+      "cast_power": 2800,
+      "learn": [
+        704823,
+        570750
+      ],
+      "expected_gain": 500,
+      "tolerance": 150,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 805483,
+      "name": "805483 crit_lava",
+      "kind": "metric_delta",
+      "variant": "crit_lava",
+      "label_suffix": "crit_lava",
+      "quote": "Increases the critical strike chance and damage of Lava Shard by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 503237,
+        "target": "dummy"
+      },
+      "before_expected": 0.0,
+      "expected": 10.0,
+      "observe_source": "DBC 805483 e0 SPELLMOD_CRITICAL_CHANCE 10 ($s1).",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "learn": [
+        503237
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 805483,
+      "name": "805483 explode_unchanged",
+      "kind": "metric_delta",
+      "variant": "explode_unchanged",
+      "label_suffix": "explode_unchanged",
+      "quote": "Increases the critical strike chance and damage of Lava Shard by $s1%.",
+      "trigger_spell": 570750,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 570750,
+        "target": "dummy"
+      },
+      "before_expected": 5.8781,
+      "expected": 5.8781,
+      "observe_source": "Explode is not Lava Shard.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "learn": [
+        570750
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 805483,
+      "name": "Molten Storm: Lava Shard damage +10%",
+      "kind": "hit_ratio",
+      "variant": "damage_lava",
+      "label_suffix": "damage_lava",
+      "quote": "Increases the critical strike chance and damage of Lava Shard by $s1%.",
+      "observe_spell": 503237,
+      "expected": 1.1,
+      "learn": [
+        503237
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            805483,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 805483 e1 SPELLMOD_DAMAGE 10 ($s1).",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 805483,
+      "name": "Molten Storm: Flare Bolt unchanged",
+      "kind": "hit_ratio",
+      "variant": "damage_flare",
+      "label_suffix": "damage_flare",
+      "quote": "Increases the critical strike chance and damage of Lava Shard by $s1%.",
+      "observe_spell": 502018,
+      "expected": 1.0,
+      "learn": [
+        502018
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            805483,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "Flare Bolt is not Lava Shard.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 807510,
+      "name": "Incinerator: 45 spell penetration at level 60",
+      "kind": "metric_delta",
+      "variant": "resist_level60",
+      "label_suffix": "resist_level60",
+      "quote": "Increases your spell penetration by ${-($m1+0)}, scaling with your level.",
+      "trigger_spell": 503237,
+      "metric": "spell_resist_chance",
+      "fields": {
+        "school": 2,
+        "target": "dummy"
+      },
+      "before_expected": 12.0,
+      "expected": 3.0,
+      "observe_source": "807510 e0 BasePoints -31 + DieSides 1 - 0.5 per level over BaseLevel 30 = -45 at 60. Monster resistance is 1 per level (60) and 5 resistance per percent: 12% without, 3% with.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
