@@ -52,8 +52,14 @@
   {
     "spell": 92126,
     "clause": "At the end of the duration, you will be reborn.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92126 behaviour_metric_delta reborn_health",
+      "92126 behaviour_metric_delta reborn_from_aura"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "w3b-a2"
   },
   {
     "spell": 92126,
@@ -4982,9 +4988,14 @@
     "spell": 806736,
     "clause": "Direct healing critical strikes have a $h% chance to create an Inferno around the target.",
     "labels": [
-      "806736 effect_value #0"
+      "806736 behaviour_metric_delta noncrit_none",
+      "806736 behaviour_metric_delta damage_crit_none",
+      "806736 behaviour_metric_delta rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "w3b-a3"
   },
   {
     "spell": 806736,
@@ -5026,11 +5037,15 @@
     "spell": 806736,
     "clause": "and raid members within $a1 yds of them for ${$806743m1+$SP*0.08} every $t2 sec.",
     "labels": [
-      "806736 effect_radius 807944e0 #3",
-      "806736 effect_value 806743e0 #4",
-      "806736 aura_amplitude_ms #5"
+      "807944 behaviour_metric_delta tick_count",
+      "807944 behaviour_metric_delta tick_amount",
+      "807944 behaviour_metric_delta tick_amount_sp",
+      "807944 behaviour_metric_delta cadence_3s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "w3b-a1"
   },
   {
     "spell": 806736,

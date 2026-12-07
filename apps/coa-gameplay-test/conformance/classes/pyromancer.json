@@ -33784,7 +33784,11 @@
         ]
       },
       "expire_ms": 500,
-      "observe_source": "573231 e0 heal 50% of maximum health on top of the 1 health left: 50001 of 100000."
+      "observe_source": "573231 e0 heal 50% of maximum health on top of the 1 health left: 50001 of 100000.",
+      "caster_health": [
+        100000,
+        100000
+      ]
     },
     {
       "spell": 92126,
@@ -63575,6 +63579,63 @@
       ],
       "expire_ms": 500,
       "observe_source": "The clause names Phoenix Egg only (#15121)."
+    },
+    {
+      "spell": 806736,
+      "name": "Inferno: 50% per direct healing critical strike",
+      "kind": "flat_chance_rate",
+      "variant": "rate",
+      "label_suffix": "rate",
+      "quote": "Direct healing critical strikes have a $h% chance to create an Inferno around the target.",
+      "chance_pct": 50,
+      "talents": [
+        806736
+      ],
+      "trigger_spell": 572894,
+      "trigger_target": "caster",
+      "caster_health_pct": 10,
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 5300
+        }
+      ],
+      "trial": {
+        "metric": "spell_heal_count",
+        "spell": 572894,
+        "critical": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 807944
+      },
+      "cycles": 135,
+      "unlearned_cycles": 8,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 12,
+      "player_ratings": {
+        "spell_crit_rating": 100000
+      },
+      "cast_power": 1213,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "each stream heals itself; Inferno 807944 and its heals 806743 reach party or raid members only (AscensionPyromancer.cpp Allies) and the streams are not grouped",
+        "wards": []
+      },
+      "attempt_auras": [
+        {
+          "spell": 807533,
+          "stacks": 3,
+          "source": "Ember reset before every attempt"
+        },
+        {
+          "spell": 807944,
+          "stacks": 0,
+          "source": "Inferno removed before every attempt"
+        }
+      ],
+      "observe_source": "DBC ProcChance 50 ($h); attempts 5.3 s apart, past the 5 s gate."
     }
   ],
   "player_observations": [],
