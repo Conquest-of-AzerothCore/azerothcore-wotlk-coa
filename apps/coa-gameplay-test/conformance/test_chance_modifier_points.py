@@ -18,7 +18,9 @@ def plain_entry(aura: int) -> dict:
 
 def class_file_with(entry: dict) -> dict:
     class_file = load_class_file(RUNEMASTER)
-    return {**class_file, 'procs': [*class_file['procs'], entry]}
+    others = [proc for proc in class_file['procs']
+              if proc['aura'] != entry['aura'] or proc.get('chance_modifiers') != entry.get('chance_modifiers')]
+    return {**class_file, 'procs': [*others, entry]}
 
 
 def learned_entry(**changes) -> dict:
