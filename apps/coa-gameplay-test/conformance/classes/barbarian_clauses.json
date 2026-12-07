@@ -486,9 +486,12 @@
     "spell": 560450,
     "clause": "Scoring a critical strike against an enemy now reduces the cooldown of Carnage by $/1000;705188S1 sec.",
     "labels": [
-      "560450 effect_value 705188e0 #0"
+      "560450 behaviour_metric_delta carnage_cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p1"
   },
   {
     "spell": 560452,
@@ -1193,9 +1196,12 @@
     "spell": 704240,
     "clause": "Dealing damage with Storm of Steel increases the damage of its subsequent strikes by $800645s1%,",
     "labels": [
-      "704240 effect_value 800645e0 #0"
+      "704240 behaviour_metric_delta first_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 704240,
@@ -1209,9 +1215,12 @@
     "spell": 704240,
     "clause": "In addition, the duration of Storm of Steel is increased by $/1000;s2 sec.",
     "labels": [
-      "704240 effect_value e1 #2"
+      "704240 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 704876,
@@ -1329,9 +1338,13 @@
     "spell": 705167,
     "clause": "Increases the critical strike chance of Brutal Swing and Smash by $s1%.",
     "labels": [
-      "705167 effect_value e0 #0"
+      "705167 behaviour_hit_ratio smash_crit",
+      "705167 behaviour_hit_ratio brutal_swing_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p4"
   },
   {
     "spell": 705168,
@@ -1412,9 +1425,14 @@
     "spell": 705186,
     "clause": "Increases the critical damage of Crush, Brutal Swing, and Decapitate by $s1%.",
     "labels": [
-      "705186 effect_value e0 #0"
+      "705186 behaviour_hit_ratio crush_crit_damage",
+      "705186 behaviour_hit_ratio brutal_swing_crit_damage",
+      "705186 behaviour_hit_ratio decapitate_crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p6"
   },
   {
     "spell": 705196,
@@ -1739,9 +1757,12 @@
     "spell": 706481,
     "clause": "Increases your size by $706508s2%",
     "labels": [
-      "706481 effect_value 706508e1 #0"
+      "706481 behaviour_metric_delta object_scale"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p1"
   },
   {
     "spell": 706481,
@@ -1752,7 +1773,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "p1"
   },
   {
     "spell": 706558,
@@ -1935,9 +1956,13 @@
     "spell": 707760,
     "clause": "Increases the critical strike chance of Brutal Swing and Smash by $s1%.",
     "labels": [
-      "707760 effect_value e0 #0"
+      "707760 behaviour_hit_ratio smash_crit",
+      "707760 behaviour_hit_ratio brutal_swing_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p5"
   },
   {
     "spell": 707761,
@@ -2295,11 +2320,12 @@
     "spell": 800637,
     "clause": "Begin striking your target every $t1 sec for $800628s1% Weapon Damage for $d.",
     "labels": [
-      "800637 aura_amplitude_ms #0",
-      "800637 effect_value 800628e0 #1",
-      "800637 aura_duration_ms #2"
+      "800637 behaviour_metric_delta strikes"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 802391,
@@ -2878,21 +2904,34 @@
     "spell": 573228,
     "clause": "After paying its base cost, Decapitate consumes half of your remaining Energy, up to $s3 additional Energy.",
     "labels": [
-      "573228 effect_value #2"
+      "573228 behaviour_metric_delta energy_half"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p6"
   },
   {
     "spell": 573228,
     "clause": "Against monsters, each additional Energy spent increases its damage by 1%.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "573228 behaviour_hit_ratio extra_energy"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p6"
   },
   {
     "spell": 573228,
     "clause": "Only usable on enemies below 35% health.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "573228 behaviour_metric_delta below_35"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p6"
   },
   {
     "spell": 804456,
@@ -3069,21 +3108,25 @@
     "spell": 804745,
     "clause": "Your Crush now applies Wounded to enemies for $570739d and is now guaranteed to critically strike enemies affected by Headbutt.",
     "labels": [
-      "804745 behaviour_cast_applies_aura wounded"
+      "804745 behaviour_cast_applies_aura wounded",
+      "804745 behaviour_hit_ratio crush_headbutt_crit"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "p7"
   },
   {
     "spell": 804745,
     "clause": "Increases Physical Damage taken by $s1% for $d.",
     "labels": [
-      "804745 effect_value 570739e0 #1",
-      "804745 spell_duration 570739 #2"
+      "804745 behaviour_metric_delta wounded_taken",
+      "804745 behaviour_expiry wounded"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p7"
   },
   {
     "spell": 804746,
@@ -3500,9 +3543,14 @@
     "spell": 807183,
     "clause": "Removes the cast time of Crush, but its damage is reduced by $s1% and it no longer stuns the enemy.",
     "labels": [
-      "807183 effect_value e0 #0"
+      "807183 behaviour_hit_ratio crush_damage",
+      "807183 behaviour_metric_delta cast_ended",
+      "807183 behaviour_metric_delta no_stun"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p1"
   },
   {
     "spell": 807861,
