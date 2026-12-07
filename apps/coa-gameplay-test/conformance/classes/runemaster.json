@@ -1206,6 +1206,222 @@
       "internal_cooldown_ms": 0,
       "base_mana_per_attempt": true,
       "sized_attempts": 13455
+    },
+    {
+      "aura": 653219,
+      "name": "Earth Engraving (Nature burst) with Terraglyphs",
+      "tooltip": "Your direct damage has a $653221h% chance to proc: Earth burst 653272 cast at the target.",
+      "chance_token": "$653221h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653272,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653219 (aura 42 PROC_TRIGGER_SPELL): 653272; Earth burst 653272 cast at the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653219 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 15, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653219 (roller 653221): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653219": {
+          "ProcChance": 100,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "653221": {
+          "ProcChance": 15,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653221": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653219,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653219 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ],
+      "chance_modifiers": [
+        [
+          705551,
+          "$s1"
+        ]
+      ],
+      "sized_attempts": 28000
+    },
+    {
+      "aura": 653211,
+      "name": "Fire Engraving (Firebrand) with Volcanic Etching",
+      "tooltip": "Your direct damage has a $h% chance to proc: Firebrand 653210 applied to the target.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "trigger": {
+        "action": "cast",
+        "spell": 801179
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653210,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653211 (aura 42 PROC_TRIGGER_SPELL): 653210; Firebrand 653210 applied to the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653211 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 30, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653211 (roller 653211): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653211": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653211": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653211,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653211 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ],
+      "chance_modifiers": [
+        [
+          705615,
+          "$s1"
+        ]
+      ]
+    },
+    {
+      "aura": 653219,
+      "name": "Earth Engraving (Nature burst) with Volcanic Etching",
+      "tooltip": "Your direct damage has a $653221h% chance to proc: Earth burst 653272 cast at the target.",
+      "chance_token": "$653221h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653272,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653219 (aura 42 PROC_TRIGGER_SPELL): 653272; Earth burst 653272 cast at the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653219 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 15, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653219 (roller 653221): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653219": {
+          "ProcChance": 100,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "653221": {
+          "ProcChance": 15,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653221": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653219,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653219 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ],
+      "chance_modifiers": [
+        [
+          705615,
+          "$s1"
+        ]
+      ]
+    },
+    {
+      "aura": 653214,
+      "name": "Water Engraving (drain) with Flowing Rivers",
+      "tooltip": "Your direct damage has a $653216h% chance to proc: Water payload 653261 cast on the target.",
+      "chance_token": "$653216h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 10,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653261,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653214 (aura 42 PROC_TRIGGER_SPELL): 653261; Water payload 653261 cast on the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653214 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 30, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653214 (roller 653216): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653214": {
+          "ProcChance": 100,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "653216": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653216": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653214,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653214 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ],
+      "chance_modifiers": [
+        [
+          524697,
+          "$s1"
+        ]
+      ]
     }
   ],
   "triggers": [
@@ -8276,31 +8492,6 @@
       "void_on_cast_failure": true,
       "observe_source": "803762 Effect[1] aura 245 MOD_AURA_DURATION_BY_DISPEL MiscValue 1 (magic), BasePoints -21 + DieSides 1 = -20 ($s2; Effect[2] misc 2 curse). The aura amount of effect 1 on the caster is 0 before and -20 after one real self cast.",
       "expected_gain": -20
-    },
-    {
-      "spell": 712325,
-      "name": "Zenith (lasts 6 sec)",
-      "kind": "metric_delta",
-      "variant": "duration",
-      "label_suffix": "duration",
-      "quote": "For $d,",
-      "trigger_spell": 712325,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "aura_duration_ms",
-      "fields": {
-        "spell": 712325
-      },
-      "before_expected": 0,
-      "expected": 5500,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "712325 DurationIndex 32 = 6000 ms ($d). The remaining time of Zenith on the caster read right after one real cast: under 6000 and above 5000; 0 before the cast.",
-      "after_at_least": 5000,
-      "after_at_most": 6000
     },
     {
       "spell": 712325,
@@ -23769,6 +23960,161 @@
       },
       "weapon_set": "Engravement",
       "observe_source": "500464 Effect[0] PERSISTENT_AREA_AURA radius index 45 = 10 yd (aura 87 -42 Magic damage taken) under the caster: a grouped ally 12.5 yd away does not hold the aura."
+    },
+    {
+      "spell": 712325,
+      "name": "Zenith (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "zenith_duration",
+      "label_suffix": "zenith_duration",
+      "quote": "For $d, your runic tattoos flare up",
+      "expected_ms": 6000,
+      "applied_aura": 712325,
+      "target": "caster",
+      "cast_spell": 712325,
+      "cast_target": "caster",
+      "observe_source": "712325 DurationIndex 32 = 6000 ms: the aura applied by a real cast ends at 6000 ms (expiry pair)."
+    },
+    {
+      "spell": 567233,
+      "name": "Uncovered Engravings (the Fist of the Ancients chance buff lasts 5 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "chance_expiry",
+      "label_suffix": "chance_expiry",
+      "quote": "now increases your chance to trigger",
+      "expected_ms": 5000,
+      "applied_aura": 712403,
+      "target": "caster",
+      "cast_spell": 712334,
+      "cast_target": "dummy",
+      "dummy_distance": 5,
+      "observe_source": "567233 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 4999 + 1 = 5000 ms ($/1000;s1 = 5 sec) on 712403 (no DurationIndex of its own): the buff 712403 a real Fist of the Ancients 712334 applies to the caster ends at 5000 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520524,
+      "variant": "explosion_crit",
+      "label_suffix": "explosion_crit",
+      "name": "520524 explosion_crit",
+      "quote": "'s explosion effect by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 520524,
+      "target": "dummy",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 712324,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10.0,
+      "expected_gain": 10.0,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520524 Effect[0] aura 107 SPELLMOD_CRIT_CHANCE (misc 7), BasePoints 9 + 1 = +10 ($s1) on Runic Explosion 712324: the critical chance the spell mods add to the explosion rises by 10 points after the learn.",
+      "dummy_distance": 5
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520015,
+      "variant": "glyph_crit",
+      "label_suffix": "glyph_crit",
+      "name": "520015 glyph_crit",
+      "quote": "for $520077d, stacking $520077u times.",
+      "trigger_spell": 60235,
+      "gate_spell": 520015,
+      "target": "dummy",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 520096,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5.0,
+      "expected_gain": 5.0,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520015 Effect[1] aura 107 SPELLMOD_EFFECT3 BasePoints 4 + 1 = +5 ($s1) on Scroll of Magic 520077 Effect[1] (aura 107 SPELLMOD_CRIT_CHANCE, 0 base): with one stack of 520077 held, the crit chance of the Unleashed Frost Glyph 520096 mod rises by 5 points after the learn.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          520077,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 560995,
+      "name": "Concentrated Magic (spell pushback reduced by 35%, game time)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback_game_time",
+      "quote": "and reduces spell pushback suffered from damaging attacks by $s2%.",
+      "cast_spell": 802202,
+      "cast_power": 1480,
+      "reducer_spell": 560995,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          1940,
+          1980
+        ],
+        [
+          2430,
+          2470
+        ],
+        [
+          1940,
+          1980
+        ],
+        [
+          2255,
+          2295
+        ]
+      ],
+      "expected_pct": 35,
+      "repeats": 4,
+      "observe_source": "560995 Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK BasePoints 34 + 1 = 35 ($s2). Stock pushback (Spell::Delayed) delays a cast by 500 ms per damaging hit less the reduction: Elemental Burst 802202 (2000 ms) hit once by the passive striker 1000 ms into the cast ends at 2500 ms, and at 2325 ms with the passive learned. The Necromancer Lich Essence 802988 game-time design (unhit and hit, then the passive learned, unhit and hit)."
+    },
+    {
+      "spell": 561351,
+      "name": "Concentrated Magic (spell pushback reduced by 70%, game time)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback_game_time",
+      "quote": "and reduces spell pushback suffered from damaging attacks by $s2%.",
+      "cast_spell": 802202,
+      "cast_power": 1480,
+      "reducer_spell": 561351,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          1940,
+          1980
+        ],
+        [
+          2430,
+          2470
+        ],
+        [
+          1940,
+          1980
+        ],
+        [
+          2080,
+          2120
+        ]
+      ],
+      "expected_pct": 70,
+      "repeats": 4,
+      "observe_source": "561351 Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK BasePoints 69 + 1 = 70 ($s2). Stock pushback (Spell::Delayed) delays a cast by 500 ms per damaging hit less the reduction: Elemental Burst 802202 (2000 ms) hit once by the passive striker 1000 ms into the cast ends at 2500 ms, and at 2150 ms with the passive learned. The Necromancer Lich Essence 802988 game-time design (unhit and hit, then the passive learned, unhit and hit)."
     }
   ],
   "player_observations": [],
