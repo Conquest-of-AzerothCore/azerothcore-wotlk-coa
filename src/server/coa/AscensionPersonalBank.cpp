@@ -456,6 +456,15 @@ void StoreInBank(CharacterDatabaseTransaction trans, OpenBank& bank, uint8 tab, 
     StoreSlot(trans, bank, tab, slot, item);
 }
 
+uint32 MergeIntoBankStack(CharacterDatabaseTransaction trans, Item* dest, uint32 count)
+{
+    uint32 const amount = std::min<uint32>(dest->GetMaxStackCount() - dest->GetCount(), count);
+    dest->SetCount(dest->GetCount() + amount);
+    dest->FSetState(ITEM_CHANGED);
+    dest->SaveToDB(trans);
+    return amount;
+}
+
 void RemoveFromInventory(CharacterDatabaseTransaction trans, Player* player, uint8 bag, uint8 slot, Item* item)
 {
     player->MoveItemFromInventory(bag, slot, true);
@@ -510,6 +519,7 @@ void DepositToBank(Player* player, OpenBank& bank, uint8 bag, uint8 slot, uint8 
         split = 0;
 
     Item* dest = bank.Items[tab][bankSlot];
+    uint32 deposited = sourceCount;
     CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
 
     if (split)
@@ -555,18 +565,27 @@ void DepositToBank(Player* player, OpenBank& bank, uint8 bag, uint8 slot, uint8 
     {
         if (CanMergeInto(dest, source))
         {
-            uint32 const room = dest->GetMaxStackCount() - dest->GetCount();
-            uint32 const amount = std::min<uint32>(room, source->GetCount());
+            uint32 remaining = sourceCount - MergeIntoBankStack(trans, dest, sourceCount);
+            for (uint8 other = 0; remaining && other < BANK_SLOTS; ++other)
+                if (other != bankSlot && CanMergeInto(bank.Items[tab][other], source))
+                    remaining -= MergeIntoBankStack(trans, bank.Items[tab][other], remaining);
 
-            dest->SetCount(dest->GetCount() + amount);
-            dest->FSetState(ITEM_CHANGED);
-            dest->SaveToDB(trans);
+            uint8 freeSlot = 0;
+            while (remaining && freeSlot < BANK_SLOTS && bank.Items[tab][freeSlot])
+                ++freeSlot;
 
-            if (amount >= source->GetCount())
+            if (!remaining)
                 RemoveFromInventory(trans, player, bag, slot, source);
+            else if (freeSlot < BANK_SLOTS)
+            {
+                source->SetCount(remaining);
+                RemoveFromInventory(trans, player, bag, slot, source);
+                StoreInBank(trans, bank, tab, freeSlot, source);
+            }
             else
             {
-                source->SetCount(source->GetCount() - amount);
+                deposited = sourceCount - remaining;
+                source->SetCount(remaining);
                 source->SetState(ITEM_CHANGED, player);
                 player->SaveInventoryAndGoldToDB(trans);
             }
@@ -604,7 +623,7 @@ void DepositToBank(Player* player, OpenBank& bank, uint8 bag, uint8 slot, uint8 
     CharacterDatabase.CommitTransaction(trans);
     SendTabChanged(player, bank, tab);
     LogBankEvent(bank, GUILD_BANK_LOG_DEPOSIT_ITEM, tab, player, sourceEntry,
-                 uint16(split ? split : sourceCount));
+                 uint16(split ? split : deposited));
 }
 
 void WithdrawToPlayer(Player* player, OpenBank& bank, uint8 tab, uint8 bankSlot, uint8 bag, uint8 slot,

@@ -972,8 +972,9 @@ def validate(scenario, clock=REAL_CLOCK):
                 number(step[key], f'{where}.{key}', 1, 2**31 - 1, True)
         for key, maximum in (('rank', 4), ('effect', 2), ('slot', 22),('power', 6), ('choice', 5),
                              ('reward', 5), ('option', 2**32 - 1)):
-            if key in step and not (key == 'slot' and (action == 'quest_abandon' or step.get('metric')
-                                                        == 'quest_log_sent_slot_at_extended_state')):
+            if key in step and not (key == 'slot' and (action in {'quest_abandon', 'personal_bank_swap'}
+                                                       or step.get('metric')
+                                                       == 'quest_log_sent_slot_at_extended_state')):
                 number(step[key], f'{where}.{key}', 0, maximum, True)
         if 'stacks' in step:
             number(step['stacks'], f'{where}.stacks', 0, 255, True)
@@ -1245,7 +1246,8 @@ def validate(scenario, clock=REAL_CLOCK):
             require(step.get('store') in {'mail', 'gameobject'}, f'{where}: unsupported mapless loot store')
         if action == 'personal_bank_swap':
             require(step['direction'] in {'deposit', 'withdraw'}, f'{where}: invalid bank direction')
-            number(step.get('slot', 0), f'{where}.slot', 0, 97, True)
+            if step.get('slot') != 255 or step['direction'] != 'deposit':
+                number(step.get('slot', 0), f'{where}.slot', 0, 97, True)
             number(step.get('count', 0), f'{where}.count', 0, 2**31 - 1, True)
             if step['direction'] == 'deposit':
                 number(step.get('item'), f'{where}.item', 1, 2**32 - 1, True)

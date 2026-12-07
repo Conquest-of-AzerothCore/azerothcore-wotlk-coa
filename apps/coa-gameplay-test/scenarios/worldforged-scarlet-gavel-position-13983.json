@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Scarlet Gavel rests on the Tyr's Hand cathedral floor instead of floating (#13983)",
+  "contract": "#13983 (duplicates #13998, #14077, #14156) reported the Scarlet Gavel pickup (gameobject entry 90502, guid 6940739) floating in the Tyr's Hand cathedral. 2026_09_23_06_worldforged_recorded_heights.sql gave the realm-map pin (1573.5, -5599.7) the height 115.455 of the realm dump spot 10.9 yd away, which lies above the nave floor at the pin. rev_20261207_13983 restores first-pass row 6900965 (2026_09_16_00, 1569.189, -5609.766, 115.455), where that height belongs. Expected: the gavel stands at that spot on the floor, is not covered, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 1569.2,
+    "y": -5609.8,
+    "z": 114.3,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90502,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the gavel stands at its first-pass realm spot instead of the pin 10.9 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": 1569.189,
+      "y": -5609.766,
+      "z": 115.455,
+      "max": 0.3,
+      "guid": 6940739,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the gavel rests near the floor instead of 3.8 yd above it",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.5,
+      "max": 0.6,
+      "guid": 6940739,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "no model surface lies right above the gavel",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6940739,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90502
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the gavel is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}
