@@ -6930,6 +6930,242 @@
       "expected": 1,
       "after_at_least": 1,
       "wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Deluge (depletes 50 Static)",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 50 Static",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 50,
+      "wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Deluge (strikes the primary enemy and one more in the area)",
+      "variant": "area_hits",
+      "label_suffix": "area_hits",
+      "quote": "Envelop enemies in the target area in water, dealing",
+      "area_dummies": [
+        7,
+        9
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807716,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Deluge (triggers one Conduction hit)",
+      "variant": "conduction_hit",
+      "label_suffix": "conduction_hit",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Deluge (reduces the attack power of the enemy)",
+      "variant": "ap_debuff",
+      "label_suffix": "ap_debuff",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 806399
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Deluge (the attack power reduction lasts 10 sec), end bracket",
+      "variant": "ap_debuff_ends",
+      "label_suffix": "ap_debuff_ends",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 806399
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          9000,
+          10000
+        ],
+        "expired": [
+          10000,
+          11000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
     }
   ],
   "player_observations": [],
