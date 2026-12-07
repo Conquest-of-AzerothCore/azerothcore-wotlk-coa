@@ -70,6 +70,10 @@ record, relative paths resolved against the map's folder:
 {"templar/all": "records/templar-all", "templar/stack": "records/templar-stack"}
 ```
 
+The shared map for every finished class is `records.json` of
+[coa-conformance-records](https://github.com/Conquest-of-AzerothCore/coa-conformance-records) (ADR 1632); clone it,
+pull it before a rerun and pass `--records <clone>/records.json`.
+
 Every key must name a finished generation and every directory must hold `verdicts.json`; otherwise the command
 refuses before generating anything.
 
