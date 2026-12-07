@@ -245,14 +245,26 @@ bool Consume(Player* player, Unit* target)
         Cast(player, player, 802681);
     if (player->HasAura(802203))
     {
-        uint32 remaining = std::max(1u, sSpellMgr->GetSpellInfo(801401)->MaxAffectedTargets);
-        for (Unit* ally : Nearby(target, 15))
-            if (player->IsValidAssistTarget(ally) && (ally == player || player->IsInRaidWith(ally)))
-            {
-                Cast(player, ally, 801401);
-                if (!--remaining)
-                    break;
-            }
+        SpellInfo const* heal = sSpellMgr->AssertSpellInfo(801401);
+        std::list<Unit*> allies = Nearby(target, heal->Effects[EFFECT_0].CalcRadius(player));
+        allies.remove_if([player](Unit* ally)
+        {
+            return !player->IsValidAssistTarget(ally) || (ally != player && !player->IsInRaidWith(ally));
+        });
+        allies.sort([](Unit* a, Unit* b)
+        {
+            if (a->IsPlayer() != b->IsPlayer())
+                return a->IsPlayer();
+            return a->GetHealthPct() == b->GetHealthPct() ? a->GetGUID() < b->GetGUID()
+                                                         : a->GetHealthPct() < b->GetHealthPct();
+        });
+        uint32 remaining = std::max(1u, heal->MaxAffectedTargets);
+        for (Unit* ally : allies)
+        {
+            Cast(player, ally, 801401);
+            if (!--remaining)
+                break;
+        }
     }
     return true;
 }
