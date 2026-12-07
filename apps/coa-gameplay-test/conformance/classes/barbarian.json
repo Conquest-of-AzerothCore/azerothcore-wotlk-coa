@@ -75,6 +75,11 @@
       "citation": "2026-05-16 11:02:31.099, spell 520523 Headbutt, Ascension combat log, private archive"
     },
     {
+      "spell": 520541,
+      "name": "Spite",
+      "citation": "AscensionBarbarianAbilities.cpp:213 aura_ascension_barbarian_volley casts 520541 three times per 707584 cast (no combat-log event: coa-history spell 520541 reads 0 events in 279 logs)"
+    },
+    {
       "spell": 560543,
       "name": "Berserker Aura",
       "citation": "2026-08-09 17:15:54.773, spell 560543 Berserker Aura, Ascension combat log, private archive"
@@ -13138,5 +13143,11 @@
     {
       "spell": 805810
     }
-  ]
+  ],
+  "untokened_weapon_flats": {
+    "520541": {
+      "effect": 0,
+      "source": "Spell.dbc 520541 Effect[0] NORMALIZED_WEAPON_DMG BasePoints 0 DieSides 1 (1 point), inside Effect[1] WEAPON_PERCENT_DAMAGE 125%; Description shows only $s2 (ADR 1617)"
+    }
+  }
 }
