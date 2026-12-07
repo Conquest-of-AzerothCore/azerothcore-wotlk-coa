@@ -1810,6 +1810,123 @@
       "trials": 200,
       "parts": 64,
       "expected_source": "Undertow 707796 Effect[1] aura 107 SPELLMOD 7 (critical chance), BasePoints 49 + die 1 = +50 points, mask 0x100000 = family flag word 0 of the Drown burst 806408 (M-1-6): Drown 572764 at the dummy, the burst 806408 lands one periodic tick (7900 ms) later; both arms 823764, the control share is the caster's own crit chance on the burst, no forced crit."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705663,
+      "variant": "low_health_crit_30",
+      "label_suffix": "low_health_crit_30",
+      "name": "Lethal Current 705663 (Electrocute critical strike chance +30 points below 20% health)",
+      "quote": "Increases the critical strike chance of Electrocute by $s1% against enemies below 20% health.",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "rate": "critical",
+      "expected_points": 30,
+      "observe_spell": 501428,
+      "cast_power": 1535,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "learn": [
+          705663
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "trials": 125,
+      "parts": 200,
+      "expected_source": "Lethal Current 705663 Effect[0] aura 112 (OVERRIDE_CLASS_SCRIPTS selector 20000 condition 2 = target below 20% health, BasePoints 29 + die 1 = 30%, mask word 1 2097152 = Electrocute 501428), read by Unit::GetAscensionConditionalCombatModifier for the critical chance of a spell: Electrocute at a dummy set to 15% health before every cast, 823764 in both arms, no forced crit; the control share is the caster's own crit chance."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707797,
+      "variant": "low_health_crit_60",
+      "label_suffix": "low_health_crit_60",
+      "name": "Lethal Current 707797 (Electrocute critical strike chance +60 points below 20% health)",
+      "quote": "Increases the critical strike chance of Electrocute by $s1% against enemies below 20% health.",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "rate": "critical",
+      "expected_points": 60,
+      "observe_spell": 501428,
+      "cast_power": 1535,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "learn": [
+          707797
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "trials": 125,
+      "parts": 220,
+      "expected_source": "Lethal Current 707797 Effect[0] aura 112 (OVERRIDE_CLASS_SCRIPTS selector 20000 condition 2 = target below 20% health, BasePoints 59 + die 1 = 60%, mask word 1 2097152 = Electrocute 501428), read by Unit::GetAscensionConditionalCombatModifier for the critical chance of a spell: Electrocute at a dummy set to 15% health before every cast, 823764 in both arms, no forced crit; the control share is the caster's own crit chance."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705663,
+      "variant": "above_20_no_bonus",
+      "label_suffix": "above_20_no_bonus",
+      "name": "Lethal Current 705663 (no critical strike chance bonus at 25% health)",
+      "quote": "Increases the critical strike chance of Electrocute by $s1% against enemies below 20% health.",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "rate": "critical",
+      "expected_points": 0,
+      "observe_spell": 501428,
+      "cast_power": 1535,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 25
+      },
+      "treatment": {
+        "learn": [
+          705663
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 25
+      },
+      "trials": 125,
+      "parts": 80,
+      "expected_source": "Lethal Current 705663 Effect[0] aura 112 (OVERRIDE_CLASS_SCRIPTS selector 20000 condition 2 = target below 20% health, BasePoints 29 + die 1 = 30%, mask word 1 2097152 = Electrocute 501428), read by Unit::GetAscensionConditionalCombatModifier for the critical chance of a spell: Electrocute at a dummy set to 25% health before every cast, 823764 in both arms, no forced crit; the control share is the caster's own crit chance. The dummy stands above the 20% threshold, so no difference is expected."
     }
   ],
   "player_observations": [],
