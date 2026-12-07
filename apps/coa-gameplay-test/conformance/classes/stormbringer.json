@@ -2271,6 +2271,360 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 562227,
+      "name": "Cloud Watcher (tracks Elementals)",
+      "kind": "metric_delta",
+      "variant": "track_elemental",
+      "label_suffix": "track_elemental",
+      "quote": "Shows the location of all nearby Elementals on the minimap and increases your damage against Elementals by $s2%.",
+      "trigger_spell": 562227,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "track_creature_type",
+      "fields": {
+        "id": 4
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Cloud Watcher 562227 (server DBC set): Effect[0] aura 44 TRACK_CREATURES misc 4 (creature type Elemental), Effect[1] aura 168 MOD_DAMAGE_DONE_VERSUS misc 8 (the Elemental type bit), BasePoints 4 + DieSides 1 = 5 ($s2), DurationIndex 21 (until cancelled), self cast. The harness metric track_creature_type reads the PLAYER_TRACK_CREATURES bit of a creature type: clear before a real cast (control), set after it."
+    },
+    {
+      "spell": 562227,
+      "name": "Cloud Watcher (tracks only Elementals)",
+      "kind": "metric_delta",
+      "variant": "track_only_elemental",
+      "label_suffix": "track_only_elemental",
+      "quote": "Shows the location of all nearby Elementals on the minimap and increases your damage against Elementals by $s2%.",
+      "trigger_spell": 562227,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "track_creature_type",
+      "fields": {
+        "id": 7
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Cloud Watcher 562227 (server DBC set): Effect[0] aura 44 TRACK_CREATURES misc 4 (creature type Elemental), Effect[1] aura 168 MOD_DAMAGE_DONE_VERSUS misc 8 (the Elemental type bit), BasePoints 4 + DieSides 1 = 5 ($s2), DurationIndex 21 (until cancelled), self cast. Contrast for track_elemental: the Humanoid (type 7) bit stays clear before and after the same real cast."
+    },
+    {
+      "spell": 562227,
+      "name": "Cloud Watcher (damage dealt to Elementals)",
+      "kind": "hit_ratio",
+      "variant": "elemental_damage",
+      "label_suffix": "elemental_damage",
+      "quote": "Shows the location of all nearby Elementals on the minimap and increases your damage against Elementals by $s2%.",
+      "expected": 1.05,
+      "observe_spell": 504634,
+      "cast_power": 1535,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "target_entry": 5889,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            562227,
+            0
+          ]
+        ],
+        "casts": [
+          562227
+        ]
+      },
+      "trials": 20,
+      "critical": false,
+      "expected_source": "Cloud Watcher 562227 (server DBC set): Effect[0] aura 44 TRACK_CREATURES misc 4 (creature type Elemental), Effect[1] aura 168 MOD_DAMAGE_DONE_VERSUS misc 8 (the Elemental type bit), BasePoints 4 + DieSides 1 = 5 ($s2), DurationIndex 21 (until cancelled), self cast. The target is a Mesa Earth Spirit 5889 (creature_template type 4 Elemental, level 5, faction 7, no AI) at level 60. Each treatment trial removes Cloud Watcher and makes a real cast of it before Shock 504634; the control arm casts no Cloud Watcher. Aura 168 scales the whole hit, so the treatment expects the observed control x 1.05, non-critical hits, 20000 spell power and Reg's Test Aura 823764 in both arms (preconditions). Pattern of Necromancer Sense Undead 562028 undead_damage."
+    },
+    {
+      "spell": 803563,
+      "name": "Barometric Pressure (slows enemy movement speed by 20%)",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "Thicken the air around you, slowing the movement speed of enemies by $803566s1%",
+      "trigger_spell": 803563,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.1428571429,
+      "expected": 0.9142857143,
+      "tolerance": 0.001,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Barometric Pressure 803563 Effect[0] APPLY_AREA_AURA_ENEMY (EffectRadiusIndex 9 = 20 yd) and its helper 803566 Effect[0] aura 33 MOD_DECREASE_SPEED BasePoints -21 + 1 = -20% ($803566s1 = 20). The default dummy (hostile creature, 3 yd away) reads run_speed_rate 8/7 before the cast (control, nothing cast) and 0.8 of it 2500 ms after a real self cast, once the area aura ticked onto it."
+    },
+    {
+      "spell": 803563,
+      "name": "Barometric Pressure (enemy casting speed reduced by 20%)",
+      "kind": "metric_delta",
+      "variant": "cast_speed",
+      "label_suffix": "cast_speed",
+      "quote": "and reducing their casting speed by $s1%.",
+      "trigger_spell": 803563,
+      "target": "caster",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.22,
+      "tolerance": 0.001,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Barometric Pressure 803563 Effect[0] APPLY_AREA_AURA_ENEMY aura 65 MOD_CASTING_SPEED_NOT_STACK BasePoints -21 + 1 = -20% (EffectRadiusIndex 9 = 20 yd). A PvP-flagged Orc enemy player (race 2) reads cast_speed_multiplier 1.0 before the cast (control) and above 1.19 (cast times lengthened by about a fifth: 1.20 or 1.25 by the stock rounding) 2500 ms after a real self cast. Direction and size judged by the band 1.19 to 1.26; the number is recorded as an observation.",
+      "enemy_player_race": 2,
+      "after_at_least": 1.19,
+      "after_at_most": 1.26
+    },
+    {
+      "spell": 803564,
+      "name": "Crushing Pressure (a root on an enemy lasts 20% longer: still up 23700 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "root_held",
+      "label_suffix": "root_held",
+      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
+      "trigger_spell": 47021,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 47021
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 23700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY aura 232 MECHANIC_DURATION_MOD (EffectRadiusIndex 9 = 20 yd) and its helper 803567 Effect[1] aura 232 misc 7 (root) BasePoints 19 + 1 = +20% ($803567s2 = 20). Net 47021 (EffectMechanic 7 root, DurationIndex 18 = 20000 ms, no damage) cast by the caster at the dummy after a real Crushing Pressure and a 1600 ms wait for its area aura to reach the dummy (treatment phase), and the same cast without Crushing Pressure (control phase): the aura on the dummy is still up 11700 ms after the root (1) only under Crushing Pressure; the control reads 0 (a plain 20000 ms root is gone).",
+      "setup_casts": [
+        803564
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600
+    },
+    {
+      "spell": 803564,
+      "name": "Crushing Pressure (the lengthened root is gone 24300 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "root_gone",
+      "label_suffix": "root_gone",
+      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
+      "trigger_spell": 47021,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 47021
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 24300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Upper bound of root_held: the same casts, read 24300 ms after the root: gone (0) under Crushing Pressure as well, so the lengthening is 20% (between 23.7 and 24.3 s), not more.",
+      "setup_casts": [
+        803564
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600
+    },
+    {
+      "spell": 803565,
+      "name": "Atmospheric Pressure (enemies +3% chance to be struck by spells)",
+      "kind": "metric_delta",
+      "variant": "hit_chance",
+      "label_suffix": "hit_chance",
+      "quote": "Destabilize the air around you, increasing the chance for enemies to be struck by spells by $s1%",
+      "trigger_spell": 803565,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_hit_bonus_taken",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0.01,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Atmospheric Pressure 803565 Effect[0] APPLY_AREA_AURA_ENEMY aura 186 MOD_ATTACKER_SPELL_HIT_CHANCE BasePoints 2 + 1 = +3% (EffectRadiusIndex 9 = 20 yd). The default dummy (hostile creature, 3 yd away) reads the incoming spell hit bonus for Shock 504634 (nature school) 0 before the cast (control) and +3 2500 ms after a real self cast."
+    },
+    {
+      "spell": 803565,
+      "name": "Atmospheric Pressure (+1 Static per damage taken event)",
+      "kind": "metric_delta",
+      "variant": "static_per_hit",
+      "label_suffix": "static_per_hit",
+      "quote": "and causing you to generate additional Static on damage taken.",
+      "trigger_spell": 803565,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Atmospheric Pressure 803565 Effect[1] aura 42 PROC_TRIGGER_SPELL 803568 -> 807945 Add 1 Static (MiscValue 1, M-1-4: +1 per damage-taken event). A real self cast, then one real Light of the Naaru 41394 strike of the striker at the caster: Static (caster, from 0) reads 1; 0 in the control phase that casts nothing. Static read right after the hit (it decays after 5 s out of combat).",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500
+      }
+    },
+    {
+      "spell": 705720,
+      "name": "Aviana's Blessing (Gust of Wind range +3 yd)",
+      "kind": "metric_delta",
+      "variant": "gust_range",
+      "label_suffix": "gust_range",
+      "quote": "and increases the range of Gust of Wind by $s1 yds.",
+      "trigger_spell": 500932,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 19.0,
+      "expected": 25.0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aviana's Blessing 705720 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RADIUS (misc 6) BasePoints 2 + 1 = +3 yd on Gust of Wind 500932 (Effects 0 and 1 radius index 32 = 12 yd). The dummy stands 19.0 yd in front of the caster, beyond the base 12 yd plus the target combat reach: it stays at 19.0 yd after a real Gust of Wind without the passive (control) and is knocked well beyond 20 yd with the passive learned (inside 12 + 3 = 15 yd plus the target reach).",
+      "dummy_distance": 19.0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705720,
+      "after_at_least": 22.0,
+      "after_at_most": 90.0
+    },
+    {
+      "spell": 803564,
+      "name": "Crushing Pressure (the Net lands on the dummy in both phases)",
+      "kind": "metric_delta",
+      "variant": "root_landed",
+      "label_suffix": "root_landed",
+      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
+      "trigger_spell": 47021,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 47021
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of root_held: Net 47021 is on the dummy 5000 ms after the cast in the control phase and in the phase after a real Crushing Pressure, so a missing root at 23700 ms is not a refused or resisted cast.",
+      "setup_casts": [
+        803564
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600
+    },
+    {
+      "spell": 803564,
+      "name": "Crushing Pressure (the area aura reaches the enemy)",
+      "kind": "metric_delta",
+      "variant": "area_aura_on_dummy",
+      "label_suffix": "area_aura_on_dummy",
+      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
+      "trigger_spell": 803564,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803567
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY triggers the helper aura 803567 (mechanic duration mods) on enemies within 20 yd: the helper 803567 is on the default dummy (3 yd) 2500 ms after a real self cast; 0 in the control phase."
+    },
+    {
+      "spell": 803564,
+      "name": "Crushing Pressure (the area aura of the spell itself reaches the enemy)",
+      "kind": "metric_delta",
+      "variant": "main_area_aura",
+      "label_suffix": "main_area_aura",
+      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
+      "trigger_spell": 803564,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803564
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY aura 232 MECHANIC_DURATION_MOD misc 5 (fear) BasePoints 14 + 1 = +15%: the aura 803564 itself is on the default dummy (3 yd) 2500 ms after a real self cast (its own area aura works); 0 in the control phase. Contrast with area_aura_on_dummy: the Rank 2 helper 803567 (snare and root +20%, $803567s2) is never applied."
     }
   ],
   "player_observations": [],
