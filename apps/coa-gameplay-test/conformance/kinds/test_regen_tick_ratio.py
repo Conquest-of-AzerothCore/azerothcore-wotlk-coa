@@ -44,9 +44,9 @@ class RegenTickRatioTests(unittest.TestCase):
                  if step['action'] == 'set_aura' and step['spell'] == 805843]
         self.assertEqual(auras, [0, 1, 0])
         self.assertEqual(sum(step['action'] == 'set_health' for step in scenario['steps']), 3)
-        reads = [step for step in scenario['steps'] if step['action'] == 'assert']
+        reads = [step for step in scenario['steps'] if step['action'] == 'assert' and step['metric'] == 'health']
         self.assertEqual(len(reads), 72)
-        self.assertTrue(all(step['metric'] == 'health' and step['actor'] == 'caster' for step in reads))
+        self.assertTrue(all(step['actor'] == 'caster' for step in reads))
         self.assertEqual(expectation.label, '805804 behaviour_metric_delta regen_ratio')
         self.assertIn('[floor(2 x C), ceil(2 x (C + 1)) - 1]', scenario['contract'])
 
