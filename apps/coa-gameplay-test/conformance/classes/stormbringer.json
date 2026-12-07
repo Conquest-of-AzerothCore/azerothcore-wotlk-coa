@@ -6350,6 +6350,365 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "target_entry": 6
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Thunder King (lasts 20 sec), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "For $d,",
+      "trigger_spell": 804591,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804591
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          19000,
+          20000
+        ],
+        "expired": [
+          20000,
+          21000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tolerance": 0.001,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Thunder King (movement speed +25%)",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "your movement speed is increased by $800046s1%,",
+      "trigger_spell": 804591,
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.25,
+      "wait_ms": 500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Thunder King (generates 5 Static every second, 1_tick)",
+      "variant": "static_1_tick",
+      "label_suffix": "static_1_tick",
+      "quote": "and you generate 5 Static every $t2 sec.",
+      "trigger_spell": 804591,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 1500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Thunder King (generates 5 Static every second, 3_ticks)",
+      "variant": "static_3_ticks",
+      "label_suffix": "static_3_ticks",
+      "quote": "and you generate 5 Static every $t2 sec.",
+      "trigger_spell": 804591,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "wait_ms": 3500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "name": "Thunder King (Call Lightning strikes 3 additional nearby enemies)",
+      "variant": "extra_targets",
+      "label_suffix": "extra_targets",
+      "quote": "strikes $s3 additional nearby enemies,",
+      "trigger_spell": 501395,
+      "gate_spell": 804591,
+      "setup_casts": [
+        804591
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "dummy_distance": 8,
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "area_sum": true,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501395,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "wait_ms": 2600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "name": "Thunder King (a critical Call Lightning casts Thunder Fist)",
+      "variant": "thunder_fist",
+      "label_suffix": "thunder_fist",
+      "quote": "damaging critical strikes deal bonus Spellstorm Damage scaling with your spell power, and grant",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800020,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "force_crit": "spell",
+      "setup_casts": [
+        804591
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "gate_spell": 804591,
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_spell": 501395,
+      "wait_ms": 2600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "name": "Thunder King (a critical Call Lightning grants one Raging Storm stack)",
+      "variant": "raging_storm",
+      "label_suffix": "raging_storm",
+      "quote": "damaging critical strikes deal bonus Spellstorm Damage scaling with your spell power, and grant",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800014
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "force_crit": "spell",
+      "setup_casts": [
+        804591
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "gate_spell": 804591,
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_spell": 501395,
+      "wait_ms": 2600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800014,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "name": "Thunder King (Raging Storm stops at 10 stacks)",
+      "variant": "storm_cap",
+      "label_suffix": "storm_cap",
+      "quote": "stacking $u times.",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800014
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "after_auras": [
+        [
+          800014,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "setup_casts": [
+        804591
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "gate_spell": 804591,
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_spell": 501395,
+      "wait_ms": 2600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800014,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tolerance": 0.0005,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Raging Storm (spell haste +3% per stack, 10 stacks)",
+      "variant": "spell_haste",
+      "label_suffix": "spell_haste",
+      "quote": "Increases spell haste by $s1%,",
+      "trigger_spell": 804591,
+      "cast_in_before": true,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.769231,
+      "wait_ms": 500,
+      "after_auras": [
+        [
+          800014,
+          10,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
