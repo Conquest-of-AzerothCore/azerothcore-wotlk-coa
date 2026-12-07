@@ -18587,13 +18587,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 3,
+      "expected": 2,
       "wait_ms": 1500,
       "void_on_cast_failure": true,
+      "area_sum": true,
       "learn": [
         704813,
-        572160,
-        570750
+        503237
       ],
       "gate_spell": 802164,
       "forced_roll": 802164,
@@ -18601,16 +18601,11 @@
         5.0,
         30.0
       ],
-      "area_sum": true,
       "setup_casts": [
-        572160,
-        570750,
-        572806
+        503237
       ],
       "setup_cast_targets": [
-        "dummy",
-        "dummy",
-        "caster"
+        "dummy"
       ],
       "target": "dummy",
       "setup_wait_ms": 3500,
@@ -18638,14 +18633,160 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          572160,
+          1,
+          "dummy",
+          "caster"
         ]
       ],
       "expire_ms": 20000,
-      "observe_source": "Blaze on the primary spread to a second enemy by Overwhelming Flames 704813; a third enemy 30 yd away has none. Roll forced: one Ember consumed gives one 802173 hit on each Blazed enemy (2) after the 1 of the Explode setup spend (control blazed_setup_only): 3."
+      "observe_source": "Blaze held by the primary and spread to the 5 yd enemy by Lava Shard with Overwhelming Flames 704813; the 30 yd enemy has none. No Ember is consumed by the setup. Roll forced. One Ember consumed: one 802173 hit on each of the two Blazed enemies, 2 over the three enemies."
     },
     {
       "spell": 802164,
-      "name": "Draconic Rage: the setup alone gives one Dragon's Wrath",
+      "name": "Draconic Rage: the second Blazed enemy is hit",
+      "kind": "metric_delta",
+      "variant": "blazed_second",
+      "label_suffix": "blazed_second",
+      "quote": "Consuming Embers now has a $h% chance to trigger Dragon's Wrath on all enemies affected by Blaze.",
+      "trigger_spell": 807536,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802173,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        704813,
+        503237
+      ],
+      "gate_spell": 802164,
+      "forced_roll": 802164,
+      "area_dummies": [
+        5.0,
+        30.0
+      ],
+      "setup_casts": [
+        503237
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "target": "dummy",
+      "setup_wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "expire_ms": 20000,
+      "observe_source": "Blaze held by the primary and spread to the 5 yd enemy by Lava Shard with Overwhelming Flames 704813; the 30 yd enemy has none. No Ember is consumed by the setup. Roll forced. One Ember consumed: 1 hit on the 5 yd enemy."
+    },
+    {
+      "spell": 802164,
+      "name": "Draconic Rage: the enemy without Blaze is not hit",
+      "kind": "metric_delta",
+      "variant": "unblazed_spared",
+      "label_suffix": "unblazed_spared",
+      "quote": "Consuming Embers now has a $h% chance to trigger Dragon's Wrath on all enemies affected by Blaze.",
+      "trigger_spell": 807536,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802173,
+        "target": "area2"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        704813,
+        503237
+      ],
+      "gate_spell": 802164,
+      "forced_roll": 802164,
+      "area_dummies": [
+        5.0,
+        30.0
+      ],
+      "setup_casts": [
+        503237
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "target": "dummy",
+      "setup_wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "expire_ms": 20000,
+      "observe_source": "Blaze held by the primary and spread to the 5 yd enemy by Lava Shard with Overwhelming Flames 704813; the 30 yd enemy has none. No Ember is consumed by the setup. Roll forced. One Ember consumed: 0 hit on the 30 yd enemy."
+    },
+    {
+      "spell": 802164,
+      "name": "Draconic Rage: no Ember consumed, no Dragon's Wrath",
       "kind": "metric_delta",
       "variant": "blazed_setup_only",
       "label_suffix": "blazed_setup_only",
@@ -18657,13 +18798,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 1,
+      "expected": 0,
       "wait_ms": 1500,
       "void_on_cast_failure": true,
+      "area_sum": true,
       "learn": [
         704813,
-        572160,
-        570750
+        503237
       ],
       "gate_spell": 802164,
       "forced_roll": 802164,
@@ -18671,16 +18812,11 @@
         5.0,
         30.0
       ],
-      "area_sum": true,
       "setup_casts": [
-        572160,
-        570750,
-        572806
+        503237
       ],
       "setup_cast_targets": [
-        "dummy",
-        "dummy",
-        "caster"
+        "dummy"
       ],
       "target": "dummy",
       "setup_wait_ms": 3500,
@@ -18708,10 +18844,16 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          572160,
+          1,
+          "dummy",
+          "caster"
         ]
       ],
       "expire_ms": 20000,
-      "observe_source": "Same fixture without an Ember consumed by the read cast: only the Explode setup spend, 1 hit."
+      "observe_source": "Blaze held by the primary and spread to the 5 yd enemy by Lava Shard with Overwhelming Flames 704813; the 30 yd enemy has none. No Ember is consumed by the setup. Roll forced. The read cast generates instead of consuming: 0."
     },
     {
       "spell": 802164,
@@ -19853,6 +19995,9 @@
           "stacks": 3,
           "source": "fixture reset before every attempt"
         }
+      ],
+      "learn": [
+        572160
       ],
       "setup": {
         "spell": 572160,
