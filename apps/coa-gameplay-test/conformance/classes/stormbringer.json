@@ -1622,6 +1622,450 @@
       "observe_source": "807887 Effect[0] aura 134 MOD_MANA_REGEN_INTERRUPT BasePoints 59 + 1 = 60%: the caster mana regeneration that continues while casting (mana_regen_interrupted) read before and after a real learn: the share of the caster own mana_regen read with no passive (9.03735, calibration read of p08, same reference character): 30% = 2.7112, 60% = 5.4224.",
       "gate_spell": 807887,
       "expected_gain": 5.4224
+    },
+    {
+      "spell": 806433,
+      "name": "Aerodynamics (SP +165 on the caster)",
+      "kind": "metric_delta",
+      "variant": "sp_caster",
+      "label_suffix": "sp_caster",
+      "quote": "increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 806433,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_power",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 165,
+      "tolerance": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aerodynamics 806433 Effect[1] aura 345 MOD_SPELL_POWER_FLAT BasePoints 164 + 1 = 165, target CASTER_AREA_RAID: the caster spell_power read before (control, no cast) and after a real cast (Static 100 and marker 573249 as fixtures): +165.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected_gain": 165
+    },
+    {
+      "spell": 806433,
+      "name": "Aerodynamics (AP +165 on the caster)",
+      "kind": "metric_delta",
+      "variant": "ap_caster",
+      "label_suffix": "ap_caster",
+      "quote": "increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 806433,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 165,
+      "tolerance": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aerodynamics 806433 Effect[0] aura 344 MOD_ATTACK_POWER_FLAT BasePoints 164 + 1 = 165, target CASTER_AREA_RAID: the caster attack_power read before (control, no cast) and after a real cast (Static 100 and marker 573249 as fixtures): +165.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected_gain": 165
+    },
+    {
+      "spell": 806433,
+      "name": "Aerodynamics (SP +165 on the ally)",
+      "kind": "metric_delta",
+      "variant": "sp_ally",
+      "label_suffix": "sp_ally",
+      "quote": "increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 806433,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "spell_power",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 165,
+      "tolerance": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aerodynamics 806433 Effect[1] aura 345 MOD_SPELL_POWER_FLAT BasePoints 164 + 1 = 165, target CASTER_AREA_RAID: the ally spell_power read before (control, no cast) and after a real cast (Static 100 and marker 573249 as fixtures): +165.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected_gain": 165,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 806433,
+      "name": "Aerodynamics (AP +165 on the ally)",
+      "kind": "metric_delta",
+      "variant": "ap_ally",
+      "label_suffix": "ap_ally",
+      "quote": "increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 806433,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 165,
+      "tolerance": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aerodynamics 806433 Effect[0] aura 344 MOD_ATTACK_POWER_FLAT BasePoints 164 + 1 = 165, target CASTER_AREA_RAID: the ally attack_power read before (control, no cast) and after a real cast (Static 100 and marker 573249 as fixtures): +165.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected_gain": 165,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 806433,
+      "name": "Aerodynamics (still up 14700 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "held",
+      "label_suffix": "held",
+      "quote": "increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 806433,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 806433
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aerodynamics 806433 DurationIndex 8 = 15000 ms ($d): the aura is on the caster 14700 ms after a real cast; 0 in the control phase.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806433,
+      "name": "Aerodynamics (gone 15300 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "gone",
+      "label_suffix": "gone",
+      "quote": "increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 806433,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 806433
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 15300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aerodynamics 806433 DurationIndex 8 = 15000 ms: the aura is gone 15300 ms after the cast.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 706297,
+      "name": "Eye of the Tornado (a damaging critical strike refunds 5 Static)",
+      "kind": "metric_delta",
+      "variant": "refund_crit",
+      "label_suffix": "refund_crit",
+      "quote": "Your damaging critical strikes now refund 5 Static.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 20,
+      "expected": 45,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Eye of the Tornado 706297 Effect[0] aura 42 PROC_TRIGGER_SPELL 804044 (5 Static). Shock 504634 cast at the dummy under a forced spell crit (force_crit spell), Static not reset between the two phases: the control phase (passive not learned) reads 20 (the Shock itself gives 20 here, so a crit alone refunds nothing), the phase after a real learn reads 20 carried + 20 Shock + 5 refund = 45.",
+      "gate_spell": 706297,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell"
+    },
+    {
+      "spell": 706297,
+      "name": "Eye of the Tornado (no refund without a critical strike)",
+      "kind": "metric_delta",
+      "variant": "refund_noncrit",
+      "label_suffix": "refund_noncrit",
+      "quote": "Your damaging critical strikes now refund 5 Static.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 20,
+      "expected": 40,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of refund_crit: the same two phases with spell crits off (984954): 20 in the control phase, 40 after the learn (20 carried + 20 Shock, no refund without a critical strike).",
+      "gate_spell": 706297,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 570141,
+      "name": "Gale (generates 20 Static once with 3 enemies struck)",
+      "kind": "metric_delta",
+      "variant": "generates_static_3",
+      "label_suffix": "generates_static_3",
+      "quote": "Generates 20 Static",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale 570141 chain 3 (EffectChainTarget 3): two more dummies 3.5 and 4.5 yd from the caster beside the primary; Static from 0 read 800 ms after a real cast: 20 once per cast, not 60.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": [
+        3.5,
+        4.5
+      ]
+    },
+    {
+      "spell": 570141,
+      "name": "Gale (strikes up to 2 nearby enemies)",
+      "kind": "metric_delta",
+      "variant": "hits_nearby",
+      "label_suffix": "hits_nearby",
+      "quote": "Blast an enemy and up to 2 nearby enemies with a powerful gust of wind",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 570141,
+        "target": "area2"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale 570141 chain 3: the farthest extra dummy (4.5 yd) takes one hit of Gale after one real cast; 0 in the control phase.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": [
+        3.5,
+        4.5
+      ]
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (still up 9700 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "held",
+      "label_suffix": "held",
+      "quote": "scaling with Intellect, for $500292d.",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500292
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Kiss of the Clouds 500292 DurationIndex 1 = 10000 ms ($500292d); Static 100 and marker 573249 as fixtures: the aura 500292 on the caster 9700 ms after a real self cast (10000 ms duration): present; 0 in the control phase that casts nothing.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (gone 10300 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "gone",
+      "label_suffix": "gone",
+      "quote": "scaling with Intellect, for $500292d.",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500292
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 10300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Kiss of the Clouds 500292 DurationIndex 1 = 10000 ms ($500292d); Static 100 and marker 573249 as fixtures: the aura 500292 on the caster 10300 ms after a real self cast (10000 ms duration): absent; 0 in the control phase that casts nothing.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
