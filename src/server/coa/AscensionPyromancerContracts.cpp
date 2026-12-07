@@ -226,7 +226,7 @@ class pyromancer_scaling : public UnitScript
         : UnitScript("pyromancer_scaling", true,
                      {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
                       UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_MODIFY_HEAL_RECEIVED, UNITHOOK_ON_AURA_APPLY,
-                      UNITHOOK_ON_PERIODIC_DAMAGE_RESULT})
+                      UNITHOOK_ON_AURA_REMOVE, UNITHOOK_ON_PERIODIC_DAMAGE_RESULT})
     {
     }
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
@@ -312,6 +312,13 @@ class pyromancer_scaling : public UnitScript
         Player* player = Owner(target);
         if (player == target && player && aura->GetSpellInfo()->HasAura(SPELL_AURA_MOD_STUN) && player->HasAura(524818))
             Cast(player, player, 524819);
+    }
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode mode) override
+    {
+        if (unit && application && mode == AURA_REMOVE_BY_EXPIRE &&
+            application->GetBase()->GetId() == DeathFromAboveSoar &&
+            application->GetBase()->GetCasterGUID() == unit->GetGUID())
+            unit->RemoveDynObject(DeathFromAboveGround);
     }
     void OnPeriodicDamageResult(Unit*, Unit* caster, uint32 damage, SpellInfo const* info) override
     {

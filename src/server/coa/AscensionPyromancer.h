@@ -20,6 +20,8 @@ constexpr uint32 EmberAura = 807533;
 constexpr uint32 FlamecastingAura = 804301;
 constexpr uint32 BlazeRoot = 805500;
 constexpr uint32 BlazeHealingReduction = 806958;
+constexpr uint32 DeathFromAboveSoar = 520404;
+constexpr uint32 DeathFromAboveGround = 520403;
 struct PyromancerState
 {
     EventMap timers;
