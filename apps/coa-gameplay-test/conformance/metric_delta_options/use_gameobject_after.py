@@ -5,6 +5,7 @@ ORDER = 33
 MAX_USES = 50
 KEYS = frozenset({'entry', 'uses', 'gap_ms', 'destroy_item', 'lead_ms', 'user'})
 USERS = ('caster', 'ally')
+ALLY_OPTIONS = frozenset({'grouped_ally', 'ally_player'})
 METRIC_EVIDENCE = {'owned_gameobject_count': 'event', 'gameobject_remaining_ms': 'state'}
 STATE_PROMISES = {'gameobject_remaining_ms': r'lasts?|duration'}
 
@@ -38,9 +39,9 @@ def check(spec, uses):
     if not spec.trigger_only_after:
         raise ValueError(f'{spec.spell} use_gameobject_after uses the object the treatment cast creates, so the '
                          f'control phase casts nothing (trigger_only_after)')
-    if uses.user != 'caster' and 'grouped_ally' not in dict(spec.options):
+    if uses.user != 'caster' and not ALLY_OPTIONS & set(dict(spec.options)):
         raise ValueError(f'{spec.spell} use_gameobject_after has the ally use an object of the caster, so it needs '
-                         f'grouped_ally')
+                         f'one of {sorted(ALLY_OPTIONS)}')
 
 
 def after_trigger_steps(spec, uses: GameObjectUses, after: bool) -> list[dict]:
