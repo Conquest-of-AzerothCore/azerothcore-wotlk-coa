@@ -421,6 +421,272 @@
       ],
       "window_ms": 12000,
       "poll_ms": 10
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560020,
+      "name": "Tempest Sovereign (Shock becomes Brine)",
+      "variant": "shock_to_brine",
+      "label_suffix": "shock_to_brine",
+      "quote": "transforming your Shock into Brine",
+      "trigger_spell": 60235,
+      "gate_spell": 560020,
+      "target": "caster",
+      "cast_in_before": true,
+      "learn": [
+        504634
+      ],
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 504634,
+      "expected": 807111,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionTalentReplacementData.h:48 {16, 14, 560020, 804020 Shock, ranks 807105..807111 (807111 from level 58)}; Brine 807111 is not known with Shock alone and known once 560020 is learned.",
+      "specialization": 14,
+      "unlearn_after_specialization": [
+        560020,
+        804020
+      ],
+      "measure_actor": "caster"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560020,
+      "name": "Tempest Sovereign (Call Lightning becomes Torrential Wrath)",
+      "variant": "call_to_wrath",
+      "label_suffix": "call_to_wrath",
+      "quote": "Call Lightning into Torrential Wrath",
+      "trigger_spell": 60235,
+      "gate_spell": 560020,
+      "target": "caster",
+      "cast_in_before": true,
+      "learn": [
+        501395
+      ],
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 501395
+      },
+      "before_expected": 501395,
+      "expected": 503359,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionTalentReplacementData.h:52 {16, 14, 560020, 500040 Call Lightning, ranks 804017 .. 503359 (503359 from level 58)}.",
+      "specialization": 14,
+      "unlearn_after_specialization": [
+        560020,
+        500040
+      ],
+      "measure_actor": "caster"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807111,
+      "name": "Tempest Sovereign (Brine generates 25 Static)",
+      "variant": "brine_static",
+      "label_suffix": "brine_static",
+      "quote": "Generates 25 Static",
+      "trigger_spell": 807111,
+      "gate_spell": 560020,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "learn": [
+        804020
+      ],
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "observe_source": "Brine 807111 cast at the dummy from Static 0: gain rule {16, 807105, 807111, 803102, 25, AuraStacks} (AscensionCustomResourceData.h:139), tooltip Generates 25 Static."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503359,
+      "name": "Tempest Sovereign (Torrential Wrath depletes 40 Static)",
+      "variant": "wrath_static",
+      "label_suffix": "wrath_static",
+      "quote": "Depletes 40 Static",
+      "trigger_spell": 503359,
+      "gate_spell": 560020,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "learn": [
+        500040
+      ],
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 60,
+      "observe_source": "Torrential Wrath 503359 (level 58 rank) with Static 100: cost rule {16, 503352, 503360, 803102, 40, Fixed}, marker 573249 set by the scenario, tooltip Depletes 40 Static."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92098,
+      "name": "Conductive (Shock grants one Conductive stack)",
+      "variant": "shock_stack",
+      "label_suffix": "shock_stack",
+      "quote": "now grants Conductive for",
+      "trigger_spell": 504634,
+      "gate_spell": 92098,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 567559
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "92098 learned: one Shock 504634 cast at the dummy leaves one stack of Conductive 567559 (StackAmount 10, DurationIndex 9); without 92098 the cast leaves none."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92098,
+      "name": "Conductive (stacks at most 10 times, 9 stacks plus one cast)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "now grants Conductive for",
+      "trigger_spell": 504634,
+      "gate_spell": 92098,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          567559,
+          9,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 567559
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "observe_source": "Conductive set to its cap 10 on the dummy (precondition fixture), then one real Shock cast with 92098 learned: the stacks stay 10 (cap of $567559u)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92098,
+      "name": "Conductive (Torrential Wrath triggers Conduction on a Conductive enemy)",
+      "variant": "wrath_conduction",
+      "label_suffix": "wrath_conduction",
+      "quote": "Torrential Wrath triggers Conduction while an enemy has Conductive active.",
+      "trigger_spell": 503359,
+      "gate_spell": 92098,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          567559,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Torrential Wrath 503359 at the dummy: no Conduction 567560 hit without 92098 and without Conductive; with 92098 learned and Conductive 567559 held by the dummy, one Conduction hit."
     }
   ],
   "player_observations": [],
