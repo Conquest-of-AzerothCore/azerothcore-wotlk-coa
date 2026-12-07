@@ -5774,6 +5774,42 @@
       "select_ally": "ally"
     },
     {
+      "spell": 804724,
+      "name": "Windride (the ally who accepts arrives at the caster)",
+      "kind": "metric_delta",
+      "variant": "summon_arrival",
+      "label_suffix": "summon_arrival",
+      "quote": "You call upon the wind to bring a friendly party or raid member to your location.",
+      "trigger_spell": 804724,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 30.0,
+      "expected": 0.0,
+      "tolerance": 0.5,
+      "after_at_least": 0.0,
+      "after_at_most": 2.0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Windride 804724 (CastingTimeIndex 6 = 5000 ms, RangeIndex 1) Effect[0] SPELL_EFFECT_SUMMON_PLAYER: the spell sets the summon point at the caster's own position (Spell::EffectSummonPlayer, m_caster->GetPosition). The grouped ally stands 30 yd away along x (ally_offsets) and answers CMSG_SUMMON_RESPONSE accept in both phases: with no cast it stays 30 yd away; 6000 ms after a real cast (the summon read pending first) it arrives at the caster, read 2000 ms after the answer at most 2 yd away. Closes gap G-U-4.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 30
+      },
+      "select_ally": "ally",
+      "ally_accepts_summon": {
+        "ally": "ally",
+        "after_ms": 6000
+      }
+    },
+    {
       "spell": 806433,
       "name": "Aerodynamics (does not stack with Battle Screech 705070: the strongest applies)",
       "kind": "metric_delta",

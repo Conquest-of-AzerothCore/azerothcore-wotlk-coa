@@ -2966,6 +2966,9 @@ Options with a module:
   `Unit::RewardRage` formula from the phase's melee damage and landed hits, 1 without the passive (ADR 1523)
 - [`select_ally`](metric_delta_options/select_ally.md): the caster selects an ally player right before every trigger
   cast, for a spell that reads the caster's selection (ADR 1526, provisional)
+- [`ally_accepts_summon`](metric_delta_options/ally_accepts_summon.md): a grouped ally answers a summon with
+  `CMSG_SUMMON_RESPONSE` accept, in the control phase with none pending and after the trigger cast once a
+  `summon_pending` read is 1, else unmeasured (ADR 1634, provisional)
 - [`stop_shooting_after_ms`](metric_delta_options/stop_shooting_after_ms.md): the caster moved out of range a set
   time after an auto-repeat shot, its hits read so no shot fires after the move (ADR 1005)
 - [`ally_arm`](metric_delta_options/ally_arm.md): grouped ally players to read or target, their health and casts at
