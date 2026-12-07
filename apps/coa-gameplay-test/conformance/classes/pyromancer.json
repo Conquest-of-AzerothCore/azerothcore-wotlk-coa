@@ -5347,6 +5347,715 @@
         "reaction": 0,
         "dx": -7.0
       }
+    },
+    {
+      "spell": 706650,
+      "name": "Lava-Drenched: helpful spells resist dispel 30%",
+      "kind": "offensive_dispel_resist_rate",
+      "variant": "dispel_resist",
+      "label_suffix": "dispel_resist",
+      "quote": "Reduces the chance for your helpful spells to be dispelled by $s1%.",
+      "buff_spell": 802822,
+      "treatment_resist_pct": 30,
+      "control_resist_pct": 0,
+      "parts": 7,
+      "observe_source": "706650 $s1 = 30 (BasePoints -31 + DieSides 1 = -30, displayed unsigned). Seal of Alysrazor 802822 (Dispel 1) held by the caster, dispelled by 527: survives 0 times in 100 without the talent, 30 in 100 with it."
+    },
+    {
+      "spell": 707645,
+      "kind": "peaceful_resurrect",
+      "variant": "peaceful",
+      "label_suffix": "peaceful",
+      "name": "Phoenix Rebirth: 820 health, 1030 mana, refused in combat",
+      "quote": "Brings a dead ally back to life with $s1 health",
+      "combat_cast": 572160,
+      "claims": [
+        {
+          "claim": "health",
+          "quote": "Brings a dead ally back to life with $s1 health"
+        },
+        {
+          "claim": "mana",
+          "quote": "and $q1 mana."
+        },
+        {
+          "claim": "refusal",
+          "quote": "Cannot be cast when in combat."
+        }
+      ],
+      "observe_source": "707645 e0 effect 113 SPELL_EFFECT_RESURRECT_NEW, BasePoints 819+1 = 820 health, MiscValue 1030 mana; Attributes hold NOT_IN_COMBAT_ONLY_PEACEFUL."
+    },
+    {
+      "spell": 807679,
+      "name": "Reborn from Ash: usable on self while dead",
+      "kind": "metric_delta",
+      "variant": "self_alive",
+      "label_suffix": "self_alive",
+      "quote": "and $q mana, can also be used on self while dead.",
+      "trigger_spell": 807679,
+      "metric": "alive",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The caster dies (spell 7), then casts Reborn from Ash on itself while dead: still dead without the cast, alive with it.",
+      "target": "caster",
+      "setup_casts": [
+        7
+      ],
+      "setup_target": "caster",
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "cast_in_before": false,
+      "wait_ms": 4000
+    },
+    {
+      "spell": 807679,
+      "name": "Reborn from Ash: self resurrect restores 1030 mana",
+      "kind": "metric_delta",
+      "variant": "self_mana",
+      "label_suffix": "self_mana",
+      "quote": "and $q mana, can also be used on self while dead.",
+      "trigger_spell": 807679,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 1030,
+      "observe_source": "807679 MiscValue 1030 mana ($q). The caster at 0 mana dies (spell 7), then casts while dead: 0 mana without the cast, 1030 with it.",
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "target": "caster",
+      "setup_casts": [
+        7
+      ],
+      "setup_target": "caster",
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "cast_in_before": false,
+      "wait_ms": 4000
+    },
+    {
+      "spell": 807679,
+      "name": "Reborn from Ash: self resurrect restores 820 health",
+      "kind": "metric_delta",
+      "variant": "self_health",
+      "label_suffix": "self_health",
+      "quote": "and $q mana, can also be used on self while dead.",
+      "trigger_spell": 807679,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 820,
+      "observe_source": "807679 $s1 = 820 (BasePoints 819+1), the same health the tooltip states for the ally path. The caster dies (spell 7), then casts while dead: 0 without the cast.",
+      "target": "caster",
+      "setup_casts": [
+        7
+      ],
+      "setup_target": "caster",
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "cast_in_before": false,
+      "wait_ms": 4000
+    },
+    {
+      "spell": 802120,
+      "name": "Essence of Malygos: an ally gains 24% of maximum mana",
+      "kind": "metric_delta",
+      "variant": "ally_share",
+      "label_suffix": "ally_share",
+      "quote": "Imbue an ally with the essence of Malygos, restoring $s1% of their maximum mana every $t1 sec for $d.",
+      "trigger_spell": 802120,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 0.24,
+      "observe_source": "802120 e0 BasePoints 3+1 = 4% every 1000 ms (Amplitude) for 6000 ms (DurationIndex 32): 6 ticks, 24% of the ally maximum mana. Ally at 0 mana, regeneration off.",
+      "wait_ms": 8000,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.004
+    },
+    {
+      "spell": 802120,
+      "name": "Essence of Malygos: 12% after 3.5 s",
+      "kind": "metric_delta",
+      "variant": "ally_half",
+      "label_suffix": "ally_half",
+      "quote": "Imbue an ally with the essence of Malygos, restoring $s1% of their maximum mana every $t1 sec for $d.",
+      "trigger_spell": 802120,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 0.12,
+      "observe_source": "One tick per second ($t1): 3 ticks of 4% at 3.5 s.",
+      "wait_ms": 3500,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.004
+    },
+    {
+      "spell": 802120,
+      "name": "Essence of Malygos: on yourself the effect is doubled",
+      "kind": "metric_delta",
+      "variant": "self_share",
+      "label_suffix": "self_share",
+      "quote": "If used on yourself this effect is doubled.",
+      "trigger_spell": 802120,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 802120,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0.48,
+      "observe_source": "Doubled: 8% per tick, 6 ticks, 48% of the caster maximum mana (24% on an ally).",
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.002,
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true
+    },
+    {
+      "spell": 807159,
+      "name": "Purifying Flames: Essence of Malygos lasts 3 s longer",
+      "kind": "metric_delta",
+      "variant": "longer",
+      "label_suffix": "longer",
+      "quote": "Increases the duration of Essence of Malygos by $/1000;s1 sec.",
+      "trigger_spell": 802120,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0.24,
+      "expected": 0.36,
+      "observe_source": "807159 e0 aura 107 SPELLMOD_DURATION +3000 ms: 4% ticks, 6 without the talent (24% of the ally maximum mana) and 9 with it (36%). Ally mana set to 0 before each cast.",
+      "target": "ally",
+      "measure_actor": "ally",
+      "learn": [
+        802120
+      ],
+      "wait_ms": 11000,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.004
+    },
+    {
+      "spell": 807159,
+      "name": "Purifying Flames: the Essence is still on at 8 s and gone at 10 s",
+      "kind": "metric_delta",
+      "variant": "aura_lasts",
+      "label_suffix": "aura_lasts",
+      "quote": "Increases the duration of Essence of Malygos by $/1000;s1 sec.",
+      "trigger_spell": 802120,
+      "metric": "aura",
+      "fields": {
+        "spell": 802120
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Essence of Malygos lasts 6000 ms; with +3000 ms it lasts 9000 ms. 7.5 s after the cast the ally has no Essence without the talent and has it with it.",
+      "target": "ally",
+      "measure_actor": "ally",
+      "learn": [
+        802120
+      ],
+      "wait_ms": 7500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 807686,
+      "name": "Binding Flames: on an ally, 25% of missing mana at once",
+      "kind": "metric_delta",
+      "variant": "ally_mana",
+      "label_suffix": "ally_mana",
+      "quote": "When you use Essence of Malygos on an ally other than yourself, you now instantly regenerate $807768s1% of your missing mana.",
+      "trigger_spell": 802120,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 807768,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0.25,
+      "observe_source": "$807768s1 = 25 (BasePoints 24+1). Caster at 0 mana (all missing) casts Essence of Malygos at an ally: nothing without the talent, 25% of maximum mana with it.",
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "learn": [
+        802120
+      ],
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.004
+    },
+    {
+      "spell": 807686,
+      "name": "Binding Flames: nothing on yourself",
+      "kind": "metric_delta",
+      "variant": "self_none",
+      "label_suffix": "self_none",
+      "quote": "When you use Essence of Malygos on an ally other than yourself, you now instantly regenerate $807768s1% of your missing mana.",
+      "trigger_spell": 802120,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 807768,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Same with the caster as target: the clause says an ally other than yourself.",
+      "target": "caster",
+      "learn": [
+        802120
+      ],
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.004
+    },
+    {
+      "spell": 804868,
+      "name": "Flame Seeker: tracks dragonkin",
+      "kind": "metric_delta",
+      "variant": "dragonkin",
+      "label_suffix": "dragonkin",
+      "quote": "Allows you to track elementals and dragonkin on the minimap.",
+      "trigger_spell": 804868,
+      "metric": "track_creature_type",
+      "fields": {
+        "id": 2
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804868 e0 aura 44 MOD_TRACK_CREATURES MiscValue 2 (dragonkin).",
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804868,
+      "name": "Flame Seeker: tracks elementals",
+      "kind": "metric_delta",
+      "variant": "elementals",
+      "label_suffix": "elementals",
+      "quote": "Allows you to track elementals and dragonkin on the minimap.",
+      "trigger_spell": 804868,
+      "metric": "track_creature_type",
+      "fields": {
+        "id": 4
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804868 e1 aura 44 MiscValue 4 (elemental).",
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807622,
+      "name": "Volcanic Shell: +50 Heat",
+      "kind": "metric_delta",
+      "variant": "heat",
+      "label_suffix": "heat",
+      "quote": "Generates 50 Heat",
+      "trigger_spell": 807622,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "observe_source": "Tooltip: 50 Heat (aura 807389 stacks). Heat set to 0 before.",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807622,
+      "name": "Volcanic Shell lasts 10 s",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 807622,
+      "metric": "aura",
+      "fields": {
+        "spell": 807622
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DurationIndex 1 = 10000 ms. One real cast: on at 9 s, gone at 11 s of game time.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          8000,
+          9999
+        ],
+        "expired": [
+          10001,
+          12000
+        ]
+      },
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807622,
+      "name": "Volcanic Shell: absorbs 2443 + 3 x spell power",
+      "kind": "taken_hit",
+      "variant": "absorb",
+      "label_suffix": "absorb",
+      "judge": "absorb",
+      "quote": "Conjure a shield of magma and fire around you, absorbing ${$m1+$SP*3} damage.",
+      "strike_spell": 101350,
+      "strikes": 3,
+      "trials": 3,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "absorb_constant": 2443,
+      "absorb_terms": [
+        {
+          "coefficient": 3.0,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              807622,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        },
+        {
+          "name": "spell_power",
+          "auras": [
+            [
+              10030,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              807622,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "observe_source": "807622 e0 aura 69 BasePoints 2282+1 = 2283 plus RealPointsPerLevel 40 x (60 - 56) = 2443 ($m1 at level 60), plus 3 x spell power ($SP*3); spell power from the 10030 helper."
+    },
+    {
+      "spell": 560749,
+      "name": "Cauterize removes 1 bleed from an ally",
+      "kind": "metric_delta",
+      "variant": "one_bleed",
+      "label_suffix": "one_bleed",
+      "quote": "Cauterize an ally's wound, removing 1 bleed effect from them.",
+      "trigger_spell": 560749,
+      "metric": "aura",
+      "fields": {
+        "spell": 772,
+        "target": "ally"
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "observe_source": "Two bleeds (Rend 772, Rupture 1943, Mechanic 15) on a grouped ally: both present without the cast, exactly one left after one Cauterize.",
+      "target": "ally",
+      "measure_actor": "ally",
+      "fields_sum": {
+        "spell": 1943,
+        "target": "ally"
+      },
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            772,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            1943,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 570121,
+      "name": "Conjure Campfire: cooking 2 s after the cast",
+      "kind": "metric_delta",
+      "variant": "cooking_fire",
+      "label_suffix": "cooking_fire",
+      "quote": "Light a special campfire that allows cooking for $d.",
+      "trigger_spell": 2538,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 2538
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Charred Wolf Meat 2538 requires spell focus 4 (cooking fire). Without a fire the recipe never goes off; 2 s after one Conjure Campfire (DurationIndex 9 = 30000 ms) it goes off 1 time(s).",
+      "setup_wait_ms": 2000,
+      "target": "caster",
+      "learn": [
+        2538
+      ],
+      "setup_casts": [
+        570121
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "wait_ms": 3000,
+      "skill_line": {
+        "skill": 185,
+        "value": 75,
+        "maximum": 75
+      }
+    },
+    {
+      "spell": 570121,
+      "name": "Conjure Campfire: cooking 27 s after the cast",
+      "kind": "metric_delta",
+      "variant": "cooking_late",
+      "label_suffix": "cooking_late",
+      "quote": "Light a special campfire that allows cooking for $d.",
+      "trigger_spell": 2538,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 2538
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Charred Wolf Meat 2538 requires spell focus 4 (cooking fire). Without a fire the recipe never goes off; 27 s after one Conjure Campfire (DurationIndex 9 = 30000 ms) it goes off 1 time(s).",
+      "setup_wait_ms": 27000,
+      "target": "caster",
+      "learn": [
+        2538
+      ],
+      "setup_casts": [
+        570121
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "wait_ms": 3000,
+      "skill_line": {
+        "skill": 185,
+        "value": 75,
+        "maximum": 75
+      }
+    },
+    {
+      "spell": 570121,
+      "name": "Conjure Campfire: cooking 31 s after the cast",
+      "kind": "metric_delta",
+      "variant": "cooking_expired",
+      "label_suffix": "cooking_expired",
+      "quote": "Light a special campfire that allows cooking for $d.",
+      "trigger_spell": 2538,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 2538
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Charred Wolf Meat 2538 requires spell focus 4 (cooking fire). Without a fire the recipe never goes off; 31 s after one Conjure Campfire (DurationIndex 9 = 30000 ms) it goes off 0 time(s).",
+      "setup_wait_ms": 31000,
+      "target": "caster",
+      "learn": [
+        2538
+      ],
+      "setup_casts": [
+        570121
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "wait_ms": 3000,
+      "skill_line": {
+        "skill": 185,
+        "value": 75,
+        "maximum": 75
+      }
+    },
+    {
+      "spell": 804662,
+      "name": "Melt Lock opens a locked lockbox",
+      "kind": "metric_delta",
+      "variant": "lockbox",
+      "label_suffix": "lockbox",
+      "quote": "Magically unlocks treasure chests and other locked items.",
+      "trigger_spell": 804662,
+      "metric": "loot_count",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804662 e0 effect 33 OPEN_LOCK picklock, BasePoints 14+1 + 5 x (60 - 11) = 260. Eternium Lockbox 5760: still locked uncast, loot after one cast, no lockpicking skill.",
+      "after_at_least": 1,
+      "locked_item": {
+        "item": 5760
+      },
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500
+    },
+    {
+      "spell": 804662,
+      "name": "Melt Lock opens a locked chest",
+      "kind": "metric_delta",
+      "variant": "chest",
+      "label_suffix": "chest",
+      "quote": "Magically unlocks treasure chests and other locked items.",
+      "trigger_spell": 804662,
+      "metric": "loot_count",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Large Iron Bound Chest 75297: no loot uncast, loot after one cast.",
+      "after_at_least": 1,
+      "locked_gameobject": {
+        "entry": 75297,
+        "distance": 3
+      },
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500
     }
   ],
   "player_observations": [],
