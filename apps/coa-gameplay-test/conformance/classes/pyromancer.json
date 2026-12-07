@@ -64618,8 +64618,25 @@
       "expire_ms": 12000,
       "target": "dummy",
       "destination_unit": "dummy",
-      "void_on_cast_failure": true,
-      "observe_source": "DBC 680842 DurationIndex 32 = 6000 ms; 503806 Effect[1] aura 107 SPELLMOD_DURATION BasePoints 999 + 1 = +1000 ms ($/1000;s2): 7000 ms with the talent. One disorient per circle (680842 ExcludeTargetAuraSpell 681265, AscensionPyromancerContracts.cpp:120-121; 681265 DurationIndex 1 = 10000 ms). Read 6500 ms after the cast: gone without the talent, held with it."
+      "observe_source": "DBC 680842 DurationIndex 32 = 6000 ms; 503806 Effect[1] aura 107 SPELLMOD_DURATION BasePoints 999 + 1 = +1000 ms ($/1000;s2): 7000 ms with the talent. One disorient per circle (680842 ExcludeTargetAuraSpell 681265, AscensionPyromancerContracts.cpp:120-121; 681265 DurationIndex 1 = 10000 ms). Read 6500 ms after the cast: gone without the talent, held with it. A later pulse of the same circle is refused on the held 681265 (a refused 680842 cast by design), so the trial is guarded by the apply count, not by refused casts.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura_apply_count",
+            "fields": {
+              "spell": 680842
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "one disorient per circle and one circle per phase: the cast landed in both phases"
+          }
+        ]
+      }
     },
     {
       "spell": 503806,
@@ -64688,8 +64705,25 @@
       "expire_ms": 12000,
       "target": "dummy",
       "destination_unit": "dummy",
-      "void_on_cast_failure": true,
-      "observe_source": "As disorient_held, read 7500 ms after the cast: over in both phases, so the duration with the talent lies in (6500, 7500] ms against the stated 6000 + 1000."
+      "observe_source": "As disorient_held, read 7500 ms after the cast: over in both phases, so the duration with the talent lies in (6500, 7500] ms against the stated 6000 + 1000. A later pulse of the same circle is refused on the held 681265 (a refused 680842 cast by design), so the trial is guarded by the apply count, not by refused casts.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura_apply_count",
+            "fields": {
+              "spell": 680842
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "one disorient per circle and one circle per phase: the cast landed in both phases"
+          }
+        ]
+      }
     },
     {
       "spell": 520218,
