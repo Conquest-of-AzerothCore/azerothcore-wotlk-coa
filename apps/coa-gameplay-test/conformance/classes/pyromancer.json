@@ -49,8 +49,39 @@
   "log_queries": {},
   "alternate_weapons": [],
   "off_hand_weapons": [],
-  "known_auras": [],
-  "probe_auras": [],
+  "known_auras": [
+    887012
+  ],
+  "probe_auras": [
+    887059,
+    887060,
+    887061
+  ],
+  "removed_own_effects": [
+    {
+      "spell": 802804,
+      "effect": 0,
+      "reason": "AscensionPyromancerContracts.cpp:144-145 sets Effects[0..2].Effect = 0; the cut is done in AscensionPyromancerAbilities.cpp:195-207 (M-1-2a)"
+    },
+    {
+      "spell": 807402,
+      "effect": 1,
+      "reason": "AscensionPyromancerContracts.cpp:107-108 sets Effects[1].Effect = 0; the mana is given in AscensionPyromancerContracts.cpp:304-312 (M-1-2a)"
+    }
+  ],
+  "base_mana": {
+    "power": 0,
+    "value": 1213,
+    "source": "player_class_stats class 24 level 60 BaseMana 1213, read in acore_world of the in-RAM test MySQL (port 3706) on 2026-12-07; set before every cast of a rank whose cost is a percentage of base mana (hits.base_mana_steps)"
+  },
+  "base_mana_power_cost": true,
+  "tooltip_readers": [
+    {
+      "token": "BH",
+      "school": 2,
+      "reason": "$BH/$bh read the Fire healing power (school 2): the class coefficient rows add row.healing * HealingPower(SPELL_SCHOOL_MASK_FIRE) (AscensionPyromancerContracts.cpp:238-240, M-1-3)"
+    }
+  ],
   "extra_spells": [
     {
       "spell": 504707,
@@ -200,7 +231,32 @@
   ],
   "disabled_foreign_effects": [],
   "foreign_aura_grants": [],
-  "effect_overrides": [],
+  "effect_overrides": [
+    {
+      "spell": 802173,
+      "effect": 0,
+      "base_points": 108,
+      "citation": "G-44 (the server follows the DBC value; the tooltip token omits the per-level points) and 802173 Dragon's Wrath Effect[0] BasePoints 8 + (level 60, MaxLevel 0, minus max(BaseLevel 10, SpellLevel 10) = 50 levels) x RealPointsPerLevel 2.0 = +100 -> 108; DieSides 1, value 109 (M-1-2c); SpellInfo.cpp:480-498"
+    },
+    {
+      "spell": 803455,
+      "effect": 1,
+      "base_points": 1050,
+      "citation": "G-44 (the server follows the DBC value; the tooltip token omits the per-level points) and 803455 Ignited Effect[1] BasePoints 110 + (level 60, MaxLevel 0, minus max(13, 13) = 47 levels) x RealPointsPerLevel 20.0 = +940 -> 1050; DieSides 1, value 1051 (M-1-2c); SpellInfo.cpp:480-498"
+    },
+    {
+      "spell": 520219,
+      "effect": 1,
+      "base_points": 114,
+      "citation": "G-44 (the server follows the DBC value; the tooltip token omits the per-level points) and 520219 Cataclysm Effect[1] BasePoints 10 + (level 60, MaxLevel 0, minus max(8, 8) = 52 levels) x RealPointsPerLevel 2.0 = +104 -> 114; DieSides 1, value 115 (M-1-2c); SpellInfo.cpp:480-498"
+    },
+    {
+      "spell": 520220,
+      "effect": 2,
+      "base_points": 130,
+      "citation": "G-44 (the server follows the DBC value; the tooltip token omits the per-level points) and 520220 Cataclysm Effect[2] BasePoints 10 + (level 60, MaxLevel 0, minus max(0, 0) = 60 levels) x RealPointsPerLevel 2.0 = +120 -> 130; DieSides 1, value 131 (M-1-2c); SpellInfo.cpp:480-498"
+    }
+  ],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],
   "literal_tokens": [],
