@@ -761,7 +761,7 @@ def base_health_for_power_cost(class_file: dict | None) -> int | None:
 
 
 def base_energy_for_power_cost(class_file: dict | None) -> int | None:
-    if base_mana_for_power_cost(class_file) is None or BASE_ENERGY_KEY not in class_file:
+    if class_file is None or BASE_ENERGY_KEY not in class_file:
         return None
     base = class_file[BASE_ENERGY_KEY]
     if (not isinstance(base, dict) or base.get('power') != ENERGY

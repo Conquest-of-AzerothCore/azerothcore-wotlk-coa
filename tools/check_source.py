@@ -128,7 +128,8 @@ SUITES = {
                      [CONFORMANCE + 'test_diff.py'], [CONFORMANCE + 'test_passives.py'],
                      [CONFORMANCE + 'test_behaviours.py'], [CONFORMANCE + 'test_observations.py'],
                      [CONFORMANCE + 'test_tooltip_readings.py'],
-                     [CONFORMANCE + 'test_triggers.py'], [CONFORMANCE + 'test_questions.py'],
+                     [CONFORMANCE + 'test_triggers.py'], [CONFORMANCE + 'test_trigger_dummy_distance.py'],
+                     [CONFORMANCE + 'test_questions.py'],
                      [CONFORMANCE + 'test_coverage.py'], [CONFORMANCE + 'test_scaffold.py'],
                      [CONFORMANCE + 'test_sheets.py'], [CONFORMANCE + 'test_records.py'],
                      [CONFORMANCE + 'test_score.py'], [CONFORMANCE + 'test_prove.py'],
@@ -144,6 +145,7 @@ SUITES = {
                      [CONFORMANCE + 'test_tally.py'], [CONFORMANCE + 'test_cycle.py'],
                      [CONFORMANCE + 'test_hit_ratio_avoided.py'], [CONFORMANCE + 'test_rerun.py'],
                      [CONFORMANCE + 'test_hit_cast_auras.py'], [CONFORMANCE + 'test_hit_target_entry.py'],
+                     [CONFORMANCE + 'test_hit_ratio_swing_cast.py'],
                      [CONFORMANCE + 'test_short.py'], [CONFORMANCE + 'test_screen.py']],
     },
     'world-content': {
