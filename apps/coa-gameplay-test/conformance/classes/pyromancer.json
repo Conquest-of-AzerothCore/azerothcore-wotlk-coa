@@ -285,7 +285,3239 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 503237,
+      "name": "Lava Shard generates 1 Ember",
+      "kind": "metric_delta",
+      "variant": "ember_gain",
+      "label_suffix": "ember_gain",
+      "quote": "Generates 1 Ember",
+      "trigger_spell": 503237,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Tooltip \"Generates 1 Ember\"; DBC 503237 Effect[1] 64 TriggerSpell 572806. Ember 807533 cleared, uncast read 0; after one real cast at the dummy the stacks read 1.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802119,
+      "name": "Draconic Invocation generates 5 Embers",
+      "kind": "metric_delta",
+      "variant": "ember_from0",
+      "label_suffix": "ember_from0",
+      "quote": "Invoke all of the Dragon Aspects, instantly generating 5 Embers.",
+      "trigger_spell": 802119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "observe_source": "Tooltip \"instantly generating 5 Embers\" (M-1-6). Uncast read 0 Embers, after one cast 5.",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802119,
+      "name": "Draconic Invocation from 3 Embers ends at the cap of 5",
+      "kind": "metric_delta",
+      "variant": "ember_from3",
+      "label_suffix": "ember_from3",
+      "quote": "Invoke all of the Dragon Aspects, instantly generating 5 Embers.",
+      "trigger_spell": 802119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 3,
+      "expected": 5,
+      "observe_source": "Ember 807533 StackAmount 5. From 3 Embers one cast ends at 5.",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 502056,
+      "name": "Meteor generates 50 Heat",
+      "kind": "metric_delta",
+      "variant": "heat_gain",
+      "label_suffix": "heat_gain",
+      "quote": "Generates 50 Heat",
+      "trigger_spell": 502056,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "observe_source": "Tooltip \"Generates 50 Heat\" (M-1-6): per cast, not per target. Heat 807389 cleared, uncast read 0, after one real cast at the dummy 50.",
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 502056,
+      "name": "Meteor generates 50 Heat (2 enemies hit: still 50)",
+      "kind": "metric_delta",
+      "variant": "heat_gain_two_targets",
+      "label_suffix": "heat_gain_two_targets",
+      "quote": "Generates 50 Heat",
+      "trigger_spell": 502056,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "observe_source": "Tooltip \"Generates 50 Heat\" (M-1-6): per cast, not per target. Heat 807389 cleared, uncast read 0, after one real cast at the dummy 50.",
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "area_dummies": [
+        5.0
+      ]
+    },
+    {
+      "spell": 502056,
+      "name": "Meteor hits at most 8 of 12 enemies",
+      "kind": "metric_delta",
+      "variant": "target_cap",
+      "label_suffix": "target_cap",
+      "quote": "dealing ${$m1+0+$spfi*1.25} Fire damage to $i enemies",
+      "trigger_spell": 502056,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804076,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "observe_source": "DBC 502056 MaxAffectedTargets 8 ($i). 12 dummies inside the radius, one cast: the damage events of 804076 over all of them are 8.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "area_dummies": [
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        3.2,
+        3.7,
+        4.2,
+        4.7,
+        5.2
+      ],
+      "area_sum": true,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "destination_unit": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 807619,
+      "name": "Dragon Leap hits at most 10 of 12 enemies",
+      "kind": "metric_delta",
+      "variant": "target_cap",
+      "label_suffix": "target_cap",
+      "quote": "dealing ${$m1+0+$spfi*.3} Fire damage to up to $i nearby enemies.",
+      "trigger_spell": 807619,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807619,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "observe_source": "DBC 807619 MaxAffectedTargets 10 ($i). 12 dummies inside the radius, one leap onto them: the damage events of 807619 over all of them are 10.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "area_dummies": [
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        3.2,
+        3.7,
+        4.2,
+        4.7,
+        5.2
+      ],
+      "area_sum": true,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "destination_unit": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 572622,
+      "name": "Flames of Neltharion hits the target and 2 more",
+      "kind": "metric_delta",
+      "variant": "chain_cap",
+      "label_suffix": "chain_cap",
+      "quote": "and up to ${$x1-1} additional nearby enemies.",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572622,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "observe_source": "DBC 572622 EffectChainTarget[0] 3 ($x1 - 1 = 2 additional). 5 dummies together, one cast: the damage events of 572622 over all of them are 3.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "area_dummies": [
+        3.5,
+        4.0,
+        4.5,
+        5.0
+      ],
+      "area_sum": true,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 800103,
+      "name": "Eruption Heat per tick: heat_cadence",
+      "kind": "metric_delta",
+      "variant": "heat_cadence",
+      "label_suffix": "heat_cadence",
+      "quote": "and generates $807392q1 Heat every $t3 sec for $d.",
+      "trigger_spell": 800103,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "observe_source": "DBC 800103 Effect[2] aura 23 EffectAmplitude 500 ms ($t3) triggers 807392 MiscValue 5 ($807392q1); DurationIndex 8 = 15000 ms ($d): 30 gains of 5 = 150 Heat = 1 Ember and 50 Heat.",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2250,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 800103,
+      "name": "Eruption Heat per tick: heat_total",
+      "kind": "metric_delta",
+      "variant": "heat_total",
+      "label_suffix": "heat_total",
+      "quote": "and generates $807392q1 Heat every $t3 sec for $d.",
+      "trigger_spell": 800103,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "observe_source": "DBC 800103 Effect[2] aura 23 EffectAmplitude 500 ms ($t3) triggers 807392 MiscValue 5 ($807392q1); DurationIndex 8 = 15000 ms ($d): 30 gains of 5 = 150 Heat = 1 Ember and 50 Heat.",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 17000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 800103,
+      "name": "Eruption Heat per tick: ember_total",
+      "kind": "metric_delta",
+      "variant": "ember_total",
+      "label_suffix": "ember_total",
+      "quote": "and generates $807392q1 Heat every $t3 sec for $d.",
+      "trigger_spell": 800103,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DBC 800103 Effect[2] aura 23 EffectAmplitude 500 ms ($t3) triggers 807392 MiscValue 5 ($807392q1); DurationIndex 8 = 15000 ms ($d): 30 gains of 5 = 150 Heat = 1 Ember and 50 Heat.",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 17000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504754,
+      "name": "Heated: Dragon Leap damage generates 10 Heat (1 enemy: 10 Heat)",
+      "kind": "metric_delta",
+      "variant": "leap_heat",
+      "label_suffix": "leap_heat",
+      "quote": "Damage dealt by Dragon Leap now generates 10 Heat.",
+      "trigger_spell": 807619,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "observe_source": "Tooltip \"Damage dealt by Dragon Leap now generates 10 Heat\" (M-1-6). Without 504754 a leap onto the dummy leaves Heat at 0; with it 1 enemy: 10 Heat.",
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504754,
+      "name": "Heated: Dragon Leap damage generates 10 Heat (2 enemies hit: 2 damage events, 20 Heat)",
+      "kind": "metric_delta",
+      "variant": "leap_heat_two_targets",
+      "label_suffix": "leap_heat_two_targets",
+      "quote": "Damage dealt by Dragon Leap now generates 10 Heat.",
+      "trigger_spell": 807619,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "observe_source": "Tooltip \"Damage dealt by Dragon Leap now generates 10 Heat\" (M-1-6). Without 504754 a leap onto the dummy leaves Heat at 0; with it 2 enemies hit: 2 damage events, 20 Heat.",
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "area_dummies": [
+        4.0
+      ]
+    },
+    {
+      "spell": 570750,
+      "name": "Explode consumes 1 Ember",
+      "kind": "metric_delta",
+      "variant": "ember_spend",
+      "label_suffix": "ember_spend",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "trigger_spell": 570750,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "observe_source": "Tooltip \"Consumes 1 Ember\" (M-1-6). 3 Embers set, uncast read 3; one real cast at the dummy leaves 2.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572622,
+      "name": "Flames of Neltharion consumes 1 Ember",
+      "kind": "metric_delta",
+      "variant": "ember_spend",
+      "label_suffix": "ember_spend",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "trigger_spell": 572622,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "observe_source": "Tooltip \"Consumes 1 Ember\" (M-1-6). 3 Embers set, uncast read 3; one real cast at the dummy leaves 2.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572160,
+      "name": "Blaze consumes 1 Ember",
+      "kind": "metric_delta",
+      "variant": "ember_spend",
+      "label_suffix": "ember_spend",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "trigger_spell": 572160,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "observe_source": "Tooltip \"Consumes 1 Ember\" (M-1-6). 3 Embers set, uncast read 3; one real cast at the dummy leaves 2.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807126,
+      "name": "Shazzrah's Boon: consuming an Ember regenerates 2% of maximum mana",
+      "kind": "metric_delta",
+      "variant": "mana_share",
+      "label_suffix": "mana_share",
+      "quote": "Consuming an Ember now regenerates $807220s1% of your maximum mana.",
+      "trigger_spell": 570750,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 807220,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0.02,
+      "observe_source": "DBC 807220 BasePoints 1 + 1 = 2% ($807220s1). Without 807126 an Explode gives no 807220 energize; with it one Ember spent energizes 2% of max_power.",
+      "target": "dummy",
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.001,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706886,
+      "name": "Hellscape: Blaze still on at 17 s",
+      "kind": "metric_delta",
+      "variant": "blaze_still_on",
+      "label_suffix": "blaze_still_on",
+      "quote": "Increases the duration of Blaze by $/1000;s1 sec.",
+      "trigger_spell": 572160,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DBC 706886 aura 107 SPELLMOD_DURATION +4000 ms on Blaze; 572160 DurationIndex 8 = 15000 ms. At 17000 ms after the cast the dummy has no Blaze without the talent and has it with it.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "wait_ms": 17000,
+      "expire_ms": 4000,
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706886,
+      "name": "Hellscape: Blaze ends at 19 s",
+      "kind": "metric_delta",
+      "variant": "blaze_ends",
+      "label_suffix": "blaze_ends",
+      "quote": "Increases the duration of Blaze by $/1000;s1 sec.",
+      "trigger_spell": 572160,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DBC 706886 aura 107 SPELLMOD_DURATION +4000 ms on Blaze; 572160 DurationIndex 8 = 15000 ms. With the talent Blaze is on at 18500 ms and gone at 19500 ms.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 18400,
+      "expiry_wait_ms": 1200,
+      "after_expiry_expected": 0,
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706894,
+      "name": "Obliteration: Eruption raises run speed by 20%",
+      "kind": "metric_delta",
+      "variant": "run_speed",
+      "label_suffix": "run_speed",
+      "quote": "Eruption now also increases spell haste and movement speed by $706895s1% for $706895d.",
+      "trigger_spell": 800103,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.2,
+      "observe_source": "706895 aura 216 and 31, BasePoints 19 + 1 = 20% ($706895s1), DurationIndex 1 = 10000 ms ($706895d). Eruption without the talent leaves run speed 1.0; with it 1.2.",
+      "wait_ms": 1000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706894,
+      "name": "Obliteration: Eruption raises spell haste by 20%",
+      "kind": "metric_delta",
+      "variant": "spell_haste",
+      "label_suffix": "spell_haste",
+      "quote": "Eruption now also increases spell haste and movement speed by $706895s1% for $706895d.",
+      "trigger_spell": 800103,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.833333,
+      "observe_source": "706895 aura 216 and 31, BasePoints 19 + 1 = 20% ($706895s1), DurationIndex 1 = 10000 ms ($706895d). cast_speed_multiplier 1.0 without, 1/1.2 with.",
+      "wait_ms": 1000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706894,
+      "name": "Obliteration lasts 10 s",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Eruption now also increases spell haste and movement speed by $706895s1% for $706895d.",
+      "trigger_spell": 800103,
+      "metric": "aura",
+      "fields": {
+        "spell": 706895
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "706895 aura 216 and 31, BasePoints 19 + 1 = 20% ($706895s1), DurationIndex 1 = 10000 ms ($706895d). On at 9000 ms after Eruption, gone at 11000 ms.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520546,
+      "name": "Flamer 520546: spell haste +8%",
+      "kind": "metric_delta",
+      "variant": "spell_haste",
+      "label_suffix": "spell_haste",
+      "quote": "Increases your spell haste by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.925926,
+      "observe_source": "DBC 520546 aura 216 BasePoints + 1 = 8 ($s1). cast_speed_multiplier 1.0 without the passive, 1/(1+8/100) with it.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 1500
+    },
+    {
+      "spell": 680836,
+      "name": "Flamer 680836: spell haste +4%",
+      "kind": "metric_delta",
+      "variant": "spell_haste",
+      "label_suffix": "spell_haste",
+      "quote": "Increases your spell haste by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.961538,
+      "observe_source": "DBC 680836 aura 216 BasePoints + 1 = 4 ($s1). cast_speed_multiplier 1.0 without the passive, 1/(1+4/100) with it.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 1500
+    },
+    {
+      "spell": 300970,
+      "name": "Fire Safety 300970: threat -10%",
+      "kind": "metric_delta",
+      "variant": "threat",
+      "label_suffix": "threat",
+      "quote": "and reduces your threat generated by $s2%.",
+      "trigger_spell": 503237,
+      "metric": "threat_multiplier",
+      "fields": {
+        "school_mask": 4
+      },
+      "before_expected": 1.0,
+      "expected": 0.9,
+      "observe_source": "DBC 300970 Effect[1] aura 10 MOD_THREAT -10 on schools 126 ($s2). threat_multiplier 1.0 without the passive, 0.9 with it.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 1500
+    },
+    {
+      "spell": 301350,
+      "name": "Fire Safety 301350: threat -20%",
+      "kind": "metric_delta",
+      "variant": "threat",
+      "label_suffix": "threat",
+      "quote": "and reduces your threat generated by $s2%.",
+      "trigger_spell": 503237,
+      "metric": "threat_multiplier",
+      "fields": {
+        "school_mask": 4
+      },
+      "before_expected": 1.0,
+      "expected": 0.8,
+      "observe_source": "DBC 301350 Effect[1] aura 10 MOD_THREAT -20 on schools 126 ($s2). threat_multiplier 1.0 without the passive, 0.8 with it.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 1500
+    },
+    {
+      "spell": 804301,
+      "name": "Flamecasting: one stack raises spell haste by 5%",
+      "kind": "metric_delta",
+      "variant": "spell_haste",
+      "label_suffix": "spell_haste",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 503237,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.952381,
+      "observe_source": "804301 Effect[1] aura 216 BasePoints 4 + 1 = 5% per stack, DurationIndex 8 = 15000 ms ($d); the 706859 branch is another talent and stays unlearned. 1.0 with no stack, 1/1.05 with one stack of 804301.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "after_auras": [
+        [
+          804301,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500
+    },
+    {
+      "spell": 804301,
+      "name": "Flamecasting lasts 15 s",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 503237,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804301 Effect[1] aura 216 BasePoints 4 + 1 = 5% per stack, DurationIndex 8 = 15000 ms ($d); the 706859 branch is another talent and stays unlearned. Granted before the cast: on at 14000 ms, gone at 16000 ms.",
+      "target": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_auras": [
+        [
+          804301,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 14000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0
+    },
+    {
+      "spell": 300970,
+      "name": "Fire Safety 300970: Fire damage +2%",
+      "kind": "hit_ratio",
+      "variant": "fire_damage",
+      "label_suffix": "fire_damage",
+      "quote": "Increases your Fire damage and healing by $s1%",
+      "observe_spell": 502019,
+      "expected": 1.02,
+      "learn": [
+        502019
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            300970,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 300970 Effect[0] aura 79 school 4 and Effect[2] aura 136 school 4, BasePoints + 1 = 2 ($s1). Flare Bolt 502019 hits without and with the aura.",
+      "critical": false,
+      "control_excluded": {
+        "residual": 0.0001
+      },
+      "cast_power": 1213
+    },
+    {
+      "spell": 300970,
+      "name": "Fire Safety 300970: healing +2%",
+      "kind": "hit_ratio",
+      "variant": "healing",
+      "label_suffix": "healing",
+      "quote": "Increases your Fire damage and healing by $s1%",
+      "observe_spell": 803825,
+      "expected": 1.02,
+      "learn": [
+        803825
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            300970,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 300970 Effect[0] aura 79 school 4 and Effect[2] aura 136 school 4, BasePoints + 1 = 2 ($s1). Kindle 803825 heals without and with the aura.",
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "control_excluded": {
+        "residual": 0.0001
+      },
+      "cast_power": 1213
+    },
+    {
+      "spell": 301350,
+      "name": "Fire Safety 301350: Fire damage +4%",
+      "kind": "hit_ratio",
+      "variant": "fire_damage",
+      "label_suffix": "fire_damage",
+      "quote": "Increases your Fire damage and healing by $s1%",
+      "observe_spell": 502019,
+      "expected": 1.04,
+      "learn": [
+        502019
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            301350,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 301350 Effect[0] aura 79 school 4 and Effect[2] aura 136 school 4, BasePoints + 1 = 4 ($s1). Flare Bolt 502019 hits without and with the aura.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 301350,
+      "name": "Fire Safety 301350: healing +4%",
+      "kind": "hit_ratio",
+      "variant": "healing",
+      "label_suffix": "healing",
+      "quote": "Increases your Fire damage and healing by $s1%",
+      "observe_spell": 803825,
+      "expected": 1.04,
+      "learn": [
+        803825
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            301350,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 301350 Effect[0] aura 79 school 4 and Effect[2] aura 136 school 4, BasePoints + 1 = 4 ($s1). Kindle 803825 heals without and with the aura.",
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "cast_power": 1213
+    },
+    {
+      "spell": 681196,
+      "name": "Superheated buff: damage +10%",
+      "kind": "hit_ratio",
+      "variant": "buff_damage",
+      "label_suffix": "buff_damage",
+      "quote": "and healing done by 10% for 6 sec.",
+      "observe_spell": 502019,
+      "expected": 1.1,
+      "learn": [
+        502019
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            681366,
+            0
+          ],
+          [
+            681366,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "Tooltip \"all damage and healing done by 10% for 6 sec\"; 681366 aura 79 and 118... BasePoints 9 + 1 = 10, DurationIndex 32. Flare Bolt without and with 681366.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 681196,
+      "name": "Superheated buff: healing +10%",
+      "kind": "hit_ratio",
+      "variant": "buff_healing",
+      "label_suffix": "buff_healing",
+      "quote": "and healing done by 10% for 6 sec.",
+      "observe_spell": 803825,
+      "expected": 1.1,
+      "learn": [
+        803825
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            681366,
+            0
+          ],
+          [
+            681366,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "Tooltip \"all damage and healing done by 10% for 6 sec\"; 681366 aura 79 and 118... BasePoints 9 + 1 = 10, DurationIndex 32. Kindle without and with 681366.",
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "cast_power": 1213
+    },
+    {
+      "spell": 681196,
+      "name": "Superheated buff lasts 6 s",
+      "kind": "metric_delta",
+      "variant": "buff_duration",
+      "label_suffix": "buff_duration",
+      "quote": "and healing done by 10% for 6 sec.",
+      "trigger_spell": 503237,
+      "metric": "aura",
+      "fields": {
+        "spell": 681366
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "681366 DurationIndex 32; granted before the cast: on at 5000 ms, gone at 7000 ms.",
+      "target": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_auras": [
+        [
+          681366,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 5000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0
+    },
+    {
+      "spell": 800103,
+      "name": "Eruption: damage +20%",
+      "kind": "hit_ratio",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "Increases your damage and healing by $s1%",
+      "observe_spell": 502019,
+      "expected": 1.2,
+      "learn": [
+        502019
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            800103,
+            0
+          ],
+          [
+            800103,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 800103 Effect[0] aura 79 and Effect[1] aura 136, BasePoints 19 + 1 = 20 ($s1). Flare Bolt without and with Eruption.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 800103,
+      "name": "Eruption: healing +20%",
+      "kind": "hit_ratio",
+      "variant": "healing",
+      "label_suffix": "healing",
+      "quote": "Increases your damage and healing by $s1%",
+      "observe_spell": 803825,
+      "expected": 1.2,
+      "learn": [
+        803825
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            800103,
+            0
+          ],
+          [
+            800103,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 800103 Effect[0] aura 79 and Effect[1] aura 136, BasePoints 19 + 1 = 20 ($s1). Kindle without and with Eruption.",
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "cast_power": 1213
+    },
+    {
+      "spell": 704831,
+      "name": "Pyromancy: critical Flare Bolt hits 2.0x instead of 1.5x",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "Increases your critical damage by $s1%.",
+      "observe_spell": 502019,
+      "expected": 1.33333,
+      "learn": [
+        502019
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704831,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 704831 aura 163 MOD_CRIT_DAMAGE_BONUS +100 ($s1) on schools 126: the 50% spell crit bonus doubles, a critical hit goes from 1.5x to 2.0x (+33.33%).",
+      "critical": true,
+      "force_crit": "spell",
+      "cast_power": 1213
+    },
+    {
+      "spell": 704831,
+      "name": "Pyromancy: non-critical hits unchanged",
+      "kind": "hit_ratio",
+      "variant": "noncrit_damage",
+      "label_suffix": "noncrit_damage",
+      "quote": "Increases your critical damage by $s1%.",
+      "observe_spell": 502019,
+      "expected": 1.0,
+      "learn": [
+        502019
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704831,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 704831 aura 163 MOD_CRIT_DAMAGE_BONUS +100 ($s1) on schools 126: the 50% spell crit bonus doubles, a critical hit goes from 1.5x to 2.0x (+33.33%). Non-critical hits do not change.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 570750,
+      "name": "570750 amount_sp0: hit in [670, 705] at 0 Fire spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "Blast an enemy, dealing ${$m1+0+$spfi*1.13} Fire damage",
+      "trigger_spell": 570750,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570750,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 670,
+      "observe_source": "Tooltip $m1+0+$spfi*1.13; DBC BP 838, DieSides 43. Roll 839..881 at level 60, coefficient 1.13 Fire spell power, x0.8 class aura 887012.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 670,
+      "after_at_most": 705,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 570750,
+      "name": "570750 amount_sp1000: hit in [1574, 1609] at 1000 Fire spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "Blast an enemy, dealing ${$m1+0+$spfi*1.13} Fire damage",
+      "trigger_spell": 570750,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570750,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1574,
+      "observe_source": "Tooltip $m1+0+$spfi*1.13; DBC BP 838, DieSides 43. Roll 839..881 at level 60, coefficient 1.13 Fire spell power, x0.8 class aura 887012.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 1574,
+      "after_at_most": 1609,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "player_spell_power": {
+        "amount": 1000,
+        "hit_arm": true
+      }
+    },
+    {
+      "spell": 572622,
+      "name": "572622 amount_sp0: hit in [495, 517] at 0 Fire spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "Unleash draconic flames, dealing ${$m1+0+$spfi*0.48} Fire damage to an enemy",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572622,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 495,
+      "observe_source": "Tooltip $m1+0+$spfi*0.48; DBC BP 620, DieSides 25. Roll 621..645 at level 60, coefficient 0.48 Fire spell power, x0.8 class aura 887012.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 495,
+      "after_at_most": 517,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572622,
+      "name": "572622 amount_sp1000: hit in [879, 901] at 1000 Fire spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "Unleash draconic flames, dealing ${$m1+0+$spfi*0.48} Fire damage to an enemy",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572622,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 879,
+      "observe_source": "Tooltip $m1+0+$spfi*0.48; DBC BP 620, DieSides 25. Roll 621..645 at level 60, coefficient 0.48 Fire spell power, x0.8 class aura 887012.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 879,
+      "after_at_most": 901,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "player_spell_power": {
+        "amount": 1000,
+        "hit_arm": true
+      }
+    },
+    {
+      "spell": 807619,
+      "name": "807619 amount_sp0: hit in [182, 205] at 0 Fire spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "dealing ${$m1+0+$spfi*.3} Fire damage to up to $i nearby enemies.",
+      "trigger_spell": 807619,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807619,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 182,
+      "observe_source": "Tooltip $m1+0+$spfi*.3; DBC BP 228, DieSides 27. Roll 229..255 at level 60, coefficient 0.3 Fire spell power, x0.8 class aura 887012.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 182,
+      "after_at_most": 205,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 807619,
+      "name": "807619 amount_sp1000: hit in [422, 445] at 1000 Fire spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "dealing ${$m1+0+$spfi*.3} Fire damage to up to $i nearby enemies.",
+      "trigger_spell": 807619,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807619,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 422,
+      "observe_source": "Tooltip $m1+0+$spfi*.3; DBC BP 228, DieSides 27. Roll 229..255 at level 60, coefficient 0.3 Fire spell power, x0.8 class aura 887012.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 422,
+      "after_at_most": 445,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "destination_unit": "dummy",
+      "player_spell_power": {
+        "amount": 1000,
+        "hit_arm": true
+      }
+    },
+    {
+      "spell": 502056,
+      "name": "502056 amount_sp0: hit in [620, 661] at 0 Fire spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "dealing ${$m1+0+$spfi*1.25} Fire damage to $i enemies",
+      "trigger_spell": 502056,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804076,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 620,
+      "observe_source": "Tooltip $m1+0+$spfi*1.25; DBC BP 748 + 28 per level, DieSides 49. Roll 777..825 at level 60, coefficient 1.25 Fire spell power, x0.8 class aura 887012.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 620,
+      "after_at_most": 661,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 502056,
+      "name": "502056 amount_sp1000: hit in [1620, 1661] at 1000 Fire spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "dealing ${$m1+0+$spfi*1.25} Fire damage to $i enemies",
+      "trigger_spell": 502056,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804076,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1620,
+      "observe_source": "Tooltip $m1+0+$spfi*1.25; DBC BP 748 + 28 per level, DieSides 49. Roll 777..825 at level 60, coefficient 1.25 Fire spell power, x0.8 class aura 887012.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 1620,
+      "after_at_most": 1661,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "destination_unit": "dummy",
+      "player_spell_power": {
+        "amount": 1000,
+        "hit_arm": true
+      }
+    },
+    {
+      "spell": 572160,
+      "name": "572160 tick_sp0: hit in [274, 279] at 0 Fire spell power",
+      "kind": "metric_delta",
+      "variant": "tick_sp0",
+      "label_suffix": "tick_sp0",
+      "quote": "Burn an enemy for ${$m1+$SP*0.29375} Fire Damage every $t1 sec",
+      "trigger_spell": 572160,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572160,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 274,
+      "observe_source": "Tooltip $m1+$SP*0.29375; DBC BP 345 + 1 = 346, amplitude 3000 ($t1); AttributesEx5 0x200 EXTRA_INITIAL_PERIOD ticks at the apply, read at 1500 ms: that one tick, x0.8 class aura 887012.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 274,
+      "after_at_most": 279,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572160,
+      "name": "572160 tick_sp1000: hit in [509, 514] at 1000 Fire spell power",
+      "kind": "metric_delta",
+      "variant": "tick_sp1000",
+      "label_suffix": "tick_sp1000",
+      "quote": "Burn an enemy for ${$m1+$SP*0.29375} Fire Damage every $t1 sec",
+      "trigger_spell": 572160,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572160,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 509,
+      "observe_source": "Tooltip $m1+$SP*0.29375; DBC BP 345 + 1 = 346, amplitude 3000 ($t1); AttributesEx5 0x200 EXTRA_INITIAL_PERIOD ticks at the apply, read at 1500 ms: that one tick, x0.8 class aura 887012.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 509,
+      "after_at_most": 514,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "player_spell_power": {
+        "amount": 1000,
+        "hit_arm": true
+      }
+    },
+    {
+      "spell": 572160,
+      "name": "Blaze ticks every 3 s",
+      "kind": "metric_delta",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "Burn an enemy for ${$m1+$SP*0.29375} Fire Damage every $t1 sec",
+      "trigger_spell": 572160,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572160,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "observe_source": "DBC amplitude 3000 ms and AttributesEx5 0x200 EXTRA_INITIAL_PERIOD (tick at the apply), DurationIndex 8 = 15000 ms: ticks at 0, 3, 6, 9 and 12 s, 5 at 13500 ms.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 13500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572160,
+      "name": "Blaze: healing received -40% (a Flash Heal on the dummy)",
+      "kind": "metric_delta",
+      "variant": "healing_reduction",
+      "label_suffix": "healing_reduction",
+      "quote": "and reduce their healing received by $806958s2% for $d.",
+      "trigger_spell": 572160,
+      "metric": "aura",
+      "fields": {
+        "spell": 806958
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DBC 806958 aura 118 BasePoints -41 + 1 = -40%.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 502056,
+      "name": "Meteor disorients for 4 s",
+      "kind": "metric_delta",
+      "variant": "disorient_duration",
+      "label_suffix": "disorient_duration",
+      "quote": "and disorienting them for $300985d.",
+      "trigger_spell": 502056,
+      "metric": "aura",
+      "fields": {
+        "spell": 300985
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "300985 DurationIndex 35 = 4000 ms ($300985d): on at 3800 ms after the cast, gone at 6000 ms (travel included).",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "destination_unit": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 3600,
+      "expiry_wait_ms": 2200,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 502056,
+      "name": "Meteor disorient: a direct Lava Shard hit removes it",
+      "kind": "metric_delta",
+      "variant": "break_direct",
+      "label_suffix": "break_direct",
+      "quote": "Direct damage dealt will break the effect.",
+      "trigger_spell": 502056,
+      "metric": "aura",
+      "fields": {
+        "spell": 300985
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Tooltip \"Direct damage dealt will break the effect\": 300985 on the dummy after Meteor, a direct Lava Shard hit 1500 ms later removes it.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "destination_unit": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1500,
+      "after_trigger_casts": [
+        {
+          "spell": 503237,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "void_on_cast_failure": true,
+      "learn": [
+        503237
+      ]
+    },
+    {
+      "spell": 502056,
+      "name": "Meteor area: 8 yd around the point",
+      "kind": "metric_delta",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "Call down a meteor in an $a1 yd area,",
+      "trigger_spell": 502056,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804076,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "DBC EffectRadiusIndex 14 = 8 yd ($a1). Enemies at 0, 6 and 14 yd from the point: two are hit.",
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "cast_in_before": false,
+      "area_dummies": [
+        9.0,
+        17.0
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804301,
+      "name": "Flamecasting stacks to 5",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Stacks $u times.",
+      "trigger_spell": 807392,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "observe_source": "804301 StackAmount 5 ($u). Seven Heat gains (Generate 5 Heat 807392) with 804300 forced to roll: 5 stacks; none without the talent.",
+      "target": "caster",
+      "gate_spell": 804300,
+      "forced_roll": 804300,
+      "setup_casts": [
+        807392,
+        807392,
+        807392,
+        807392,
+        807392,
+        807392
+      ],
+      "setup_wait_ms": 200,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 681196,
+      "name": "Superheated: 10% on consuming an Ember",
+      "kind": "flat_chance_rate",
+      "variant": "rate_consume",
+      "label_suffix": "rate_consume",
+      "quote": "Consuming or generating an Ember now has a $h% chance to superheat you, increasing all damage",
+      "chance_pct": 10,
+      "talents": [
+        681196
+      ],
+      "trigger_spell": 807536,
+      "trigger_target": "caster",
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 100
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 807536
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 681366
+      },
+      "cycles": 280,
+      "unlearned_cycles": 8,
+      "trials_per_cycle": 1,
+      "parts": 4,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "resource helper casts target their own caster only",
+        "wards": []
+      },
+      "attempt_auras": [
+        {
+          "spell": 807533,
+          "stacks": 3,
+          "source": "resource fixture reset before every attempt"
+        },
+        {
+          "spell": 681366,
+          "stacks": 0,
+          "source": "resource fixture reset before every attempt"
+        }
+      ],
+      "observe_source": "DBC 681196 ProcChance 10 ($h). The class resource helper 807536 consuming one Ember through Resource() (AscensionPyromancerAbilities.cpp Effect 175), the same path as Lava Shard and the Ember spenders; one cast is one trial, a cast of 681366 the event."
+    },
+    {
+      "spell": 681196,
+      "name": "Superheated: 10% on generating an Ember",
+      "kind": "flat_chance_rate",
+      "variant": "rate_generate",
+      "label_suffix": "rate_generate",
+      "quote": "Consuming or generating an Ember now has a $h% chance to superheat you, increasing all damage",
+      "chance_pct": 10,
+      "talents": [
+        681196
+      ],
+      "trigger_spell": 572806,
+      "trigger_target": "caster",
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 100
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 572806
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 681366
+      },
+      "cycles": 280,
+      "unlearned_cycles": 8,
+      "trials_per_cycle": 1,
+      "parts": 4,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "resource helper casts target their own caster only",
+        "wards": []
+      },
+      "attempt_auras": [
+        {
+          "spell": 807533,
+          "stacks": 0,
+          "source": "resource fixture reset before every attempt"
+        },
+        {
+          "spell": 681366,
+          "stacks": 0,
+          "source": "resource fixture reset before every attempt"
+        }
+      ],
+      "observe_source": "DBC 681196 ProcChance 10 ($h). The class resource helper 572806 generating one Ember through Resource() (AscensionPyromancerAbilities.cpp Effect 175), the same path as Lava Shard and the Ember spenders; one cast is one trial, a cast of 681366 the event."
+    },
+    {
+      "spell": 804300,
+      "name": "Flamecasting: 25% per Heat gain",
+      "kind": "flat_chance_rate",
+      "variant": "rate",
+      "label_suffix": "rate",
+      "quote": "Generating Heat now has a $h% chance to grant Flamecasting.",
+      "chance_pct": 25,
+      "talents": [
+        804300
+      ],
+      "trigger_spell": 807392,
+      "trigger_target": "caster",
+      "layout": [
+        {
+          "do": "start"
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 100
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 807392
+      },
+      "event": {
+        "metric": "aura_stacks",
+        "spell": 804301,
+        "reset": 0
+      },
+      "cycles": 129,
+      "unlearned_cycles": 8,
+      "trials_per_cycle": 1,
+      "parts": 20,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "resource helper casts target their own caster only",
+        "wards": []
+      },
+      "attempt_auras": [
+        {
+          "spell": 807389,
+          "stacks": 0,
+          "source": "resource fixture reset before every attempt"
+        }
+      ],
+      "observe_source": "DBC 804300 ProcChance 25 ($h). Generate 5 Heat 807392 (the spell Eruption ticks cast) adds Heat through Resource(); one cast is one trial and one Flamecasting stack the event."
+    },
+    {
+      "spell": 572160,
+      "name": "Blaze healing reduction: heals received -40%",
+      "kind": "hit_ratio",
+      "variant": "healing_received",
+      "label_suffix": "healing_received",
+      "quote": "and reduce their healing received by $806958s2% for $d.",
+      "observe_spell": 803825,
+      "expected": 0.6,
+      "learn": [
+        803825
+      ],
+      "control": {
+        "auras": [
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            806958,
+            0
+          ],
+          [
+            806958,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "caster",
+      "target_health_pct": 20,
+      "expected_source": "806958 Effect[1] aura 118 MOD_HEALING_PCT BasePoints -41 + 1 = -40% ($806958s2), applied by Blaze: Kindle 803825 self heals without and with it.",
+      "cast_power": 1213
+    },
+    {
+      "spell": 502056,
+      "name": "Meteor disorient survives a periodic Blaze tick",
+      "kind": "metric_delta",
+      "variant": "keep_periodic",
+      "label_suffix": "keep_periodic",
+      "quote": "Direct damage dealt will break the effect.",
+      "trigger_spell": 502056,
+      "metric": "aura",
+      "fields": {
+        "spell": 300985
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "destination_unit": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1500,
+      "after_trigger_casts": [
+        {
+          "spell": 572160,
+          "delay_ms": 1600,
+          "target": "dummy"
+        }
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Only direct damage breaks the disorient: Blaze 572160 cast 1600 ms after Meteor ticks at its apply (AttributesEx5 0x200), a large periodic tick (100000 spell power) inside the 4000 ms disorient; 300985 stays.",
+      "player_spell_power": 100000,
+      "learn": [
+        572160
+      ]
+    },
+    {
+      "spell": 504397,
+      "name": "Blessing of the Firelands: 10 Heat raises Dragon Leap by 60%",
+      "kind": "metric_delta",
+      "variant": "heat_scaling",
+      "label_suffix": "heat_scaling",
+      "quote": "Each stack of Heat now increases the damage dealt by Dragon Leap by $s1%.",
+      "trigger_spell": 807619,
+      "learn": [
+        504397
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807619,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 2.6,
+      "expected_ratio": 2.6,
+      "tolerance": 0.03,
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          807389,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": 100000,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "504397 BasePoints 5 + 1 = 6% per Heat stack ($s1). One leap at 0 Heat, then one at 10 Heat: the second adds 1.6 times the first, total 2.6 times. 100000 spell power swamps the die."
+    },
+    {
+      "spell": 706877,
+      "name": "Dragon's Bane: Lava Shard crit +6% on a Burning target",
+      "kind": "hit_ratio",
+      "variant": "burning_crit",
+      "label_suffix": "burning_crit",
+      "quote": "Increases the critical strike chance of Lava Shard and Cinderheart by $s1% against Burning targets.",
+      "observe_spell": 503237,
+      "rate": "critical",
+      "expected": 0.06,
+      "expected_points": 6,
+      "learn": [
+        503237,
+        706877,
+        572160
+      ],
+      "trials": 111,
+      "parts": 72,
+      "cast_power": 1213,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705109,
+            1
+          ],
+          [
+            807533,
+            0
+          ]
+        ],
+        "aura_amounts": [
+          [
+            705109,
+            0,
+            -100
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705109,
+            1
+          ],
+          [
+            807533,
+            5
+          ]
+        ],
+        "aura_amounts": [
+          [
+            705109,
+            0,
+            -100
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 572160,
+            "target": "dummy",
+            "power": 1213
+          }
+        ]
+      },
+      "expected_source": "706877 BasePoints 5 + 1 = 6 ($s1), scripted in AscensionPyromancerAbilities.cpp OnSpellCritChance. Both arms learn the talent, natural crit is forced to 0 (705109 at -100), only the treatment arm puts Blaze on the dummy before each Lava Shard."
+    },
+    {
+      "spell": 503237,
+      "name": "Lava Shard: 1000 spell power adds 950 to the hit",
+      "kind": "metric_delta",
+      "variant": "sp_scaling",
+      "label_suffix": "sp_scaling",
+      "quote": "Hurl a molten rock, smashing into an enemy dealing ${$m1+0+$SP*0.95} Physical damage.",
+      "trigger_spell": 503237,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 503237,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 4.083,
+      "expected_ratio": 4.083,
+      "tolerance": 0.15,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Roll 441..471 at level 60 (BP 431 + 9, DieSides 31), $SP*0.95: one hit at 0 spell power, then one with aura 10030 (+1000). The second adds about 3.08 first hits, total 4.08 times the first; armor and the 0.8 class aura cancel."
+    },
+    {
+      "spell": 502056,
+      "name": "Meteor disorient: a large direct Lava Shard hit removes it",
+      "kind": "metric_delta",
+      "variant": "break_direct_large",
+      "label_suffix": "break_direct_large",
+      "quote": "Direct damage dealt will break the effect.",
+      "trigger_spell": 502056,
+      "metric": "aura",
+      "fields": {
+        "spell": 300985
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "A direct Lava Shard hit at 100000 spell power, above the crowd-control damage cap (SpellAuraEffects.cpp HandleBreakableCCAuraProc), removes 300985; the periodic arm at the same spell power does not.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "destination_unit": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1500,
+      "after_trigger_casts": [
+        {
+          "spell": 503237,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "void_on_cast_failure": true,
+      "player_spell_power": 100000,
+      "learn": [
+        503237
+      ]
+    },
+    {
+      "spell": 804301,
+      "kind": "metric_delta",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 807392,
+      "gate_spell": 804300,
+      "forced_roll": 804300,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        807392
+      ],
+      "setup_wait_ms": 8000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip \"Additional applications do not refresh duration\"; 804301 DurationIndex 8 = 15000 ms. A first Heat gain (807392, 804300 forced to roll) grants Flamecasting, a second one 8000 ms later adds a stack: the aura is on 14000 ms after the first gain and gone 16000 ms after it (a refresh would keep it until 23000 ms).",
+      "name": "Flamecasting: gone 16 s after the first application",
+      "variant": "no_refresh_end",
+      "label_suffix": "no_refresh_end",
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 6000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0
+    },
+    {
+      "spell": 804301,
+      "kind": "metric_delta",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 807392,
+      "gate_spell": 804300,
+      "forced_roll": 804300,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        807392
+      ],
+      "setup_wait_ms": 8000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip \"Additional applications do not refresh duration\"; 804301 DurationIndex 8 = 15000 ms. A first Heat gain (807392, 804300 forced to roll) grants Flamecasting, a second one 8000 ms later adds a stack: the aura is on 14000 ms after the first gain and gone 16000 ms after it (a refresh would keep it until 23000 ms).",
+      "name": "Flamecasting: the second application adds a stack",
+      "variant": "no_refresh_stacks",
+      "label_suffix": "no_refresh_stacks",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 1000
+    },
+    {
+      "spell": 704831,
+      "name": "Pyromancy: spell crit chance unchanged",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "Increases your critical damage by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0.1,
+      "expected": 0.1,
+      "expected_ratio": 1.0,
+      "tolerance": 0.001,
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 1500,
+      "observe_source": "Critical damage only (#14653): the Fire spell critical chance with the passive is the one without it."
+    },
+    {
+      "spell": 502056,
+      "name": "Meteor with no enemy hit still generates 50 Heat",
+      "kind": "metric_delta",
+      "variant": "heat_gain_no_target",
+      "label_suffix": "heat_gain_no_target",
+      "quote": "Generates 50 Heat",
+      "trigger_spell": 502056,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "target": "dummy",
+      "destination_unit": "caster",
+      "dummy_distance": 30,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "Meteor called down on the caster with the only enemy 30 yd away: 50 Heat per cast, not per target."
+    },
+    {
+      "spell": 570750,
+      "name": "Explode is refused at 0 Embers",
+      "kind": "caster_aura_gate",
+      "variant": "ember_gate",
+      "label_suffix": "ember_gate",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "observe_source": "CasterAuraSpell 807533 and the class Ember cost rule: refused without an Ember with SPELL_FAILED_NO_POWER (85, the Ember is the missing resource), accepted with one.",
+      "blocked_reason": 85
+    },
+    {
+      "spell": 572622,
+      "name": "Flames of Neltharion is refused at 0 Embers",
+      "kind": "caster_aura_gate",
+      "variant": "ember_gate",
+      "label_suffix": "ember_gate",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "observe_source": "CasterAuraSpell 807533 and the class Ember cost rule: refused without an Ember with SPELL_FAILED_NO_POWER (85, the Ember is the missing resource), accepted with one.",
+      "blocked_reason": 85
+    },
+    {
+      "spell": 572160,
+      "name": "Blaze is refused at 0 Embers",
+      "kind": "caster_aura_gate",
+      "variant": "ember_gate",
+      "label_suffix": "ember_gate",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "observe_source": "CasterAuraSpell 807533 and the class Ember cost rule: refused without an Ember with SPELL_FAILED_NO_POWER (85, the Ember is the missing resource), accepted with one.",
+      "blocked_reason": 85
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
