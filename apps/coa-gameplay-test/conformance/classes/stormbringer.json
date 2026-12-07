@@ -6256,6 +6256,184 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 301260,
+      "name": "Ascension 301260 (Storm Ascendance still up 24700 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "held_24700",
+      "label_suffix": "held_24700",
+      "quote": "Increases the duration of your",
+      "trigger_spell": 681110,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 681110
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 24700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Storm Ascendance 681110 DurationIndex 8 = 15000 ms; Ascension 301260 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 9999 + 1 = +10000 ms ($/1000;s1 = 10 sec) on family flags word 2 = 1 (Storm Ascendance): the aura of a real cast lasts 25000 ms with the passive learned.",
+      "gate_spell": 301260
+    },
+    {
+      "spell": 301260,
+      "name": "Ascension 301260 (Storm Ascendance gone 25300 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "gone_25300",
+      "label_suffix": "gone_25300",
+      "quote": "Increases the duration of your",
+      "trigger_spell": 681110,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 681110
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 25300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Storm Ascendance 681110 DurationIndex 8 = 15000 ms; Ascension 301260 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 9999 + 1 = +10000 ms ($/1000;s1 = 10 sec) on family flags word 2 = 1 (Storm Ascendance): the aura of a real cast lasts 25000 ms with the passive learned.",
+      "gate_spell": 301260
+    },
+    {
+      "spell": 570191,
+      "name": "High Voltage 570191 (the Arm of Thorim stun is still up 2500 ms after the cast start)",
+      "kind": "metric_delta",
+      "variant": "stun_held_2500",
+      "label_suffix": "stun_held_2500",
+      "quote": "Increases the duration of",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570339
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Arm of Thorim 567520 stun aura 570339 (DurationIndex 36 = 1000 ms, Effect[0] aura 12 MOD_STUN); High Voltage 570191 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 999 + 1 = +1000 ms ($/1000;s1 = 1 sec) on the stun spell's family flags word 2 = 16777216: with the passive the stun lasts 2000 ms. The cast takes 1000 ms (lot C observation), so the stun is held 2500 ms and gone 3800 ms after the cast start; without the passive a 1000 ms stun is already gone at 2500 ms.",
+      "gate_spell": 570191,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 570191,
+      "name": "High Voltage 570191 (the Arm of Thorim stun is gone 3800 ms after the cast start)",
+      "kind": "metric_delta",
+      "variant": "stun_gone_3800",
+      "label_suffix": "stun_gone_3800",
+      "quote": "Increases the duration of",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570339
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Arm of Thorim 567520 stun aura 570339 (DurationIndex 36 = 1000 ms, Effect[0] aura 12 MOD_STUN); High Voltage 570191 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 999 + 1 = +1000 ms ($/1000;s1 = 1 sec) on the stun spell's family flags word 2 = 16777216: with the passive the stun lasts 2000 ms. The cast takes 1000 ms (lot C observation), so the stun is held 2500 ms and gone 3800 ms after the cast start; without the passive a 1000 ms stun is already gone at 2500 ms.",
+      "gate_spell": 570191,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705639,
+      "name": "Voltaic Bursts 705639 (Shock periodic damage +50 percent: the damage over time is 30% of the initial damage)",
+      "kind": "metric_delta",
+      "variant": "dot_share",
+      "label_suffix": "dot_share",
+      "quote": "Increases the periodic damage of",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560336,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "wait_ms": 3800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705639 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 49 + 1 = +50% ($s1) on the Shock family: the periodic share of Shock (two ticks of 10% of the initial hit, 20% in total, Shock 504634 dot_share) becomes 2 x 15% = 30% of the initial hit with the passive learned in the after phase. Same fixture as dot_share of 504634 (823764, -100% crit), read 3800 ms after the cast start. A hit_ratio of the 560336 ticks was tried first: 52.4% with a 99% half-width of 6.4 points at 120 trials per arm (small integer ticks), too wide for the +-2.5 band.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 504634,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "tolerance": 0.015,
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "gate_spell": 705639
     }
   ],
   "player_observations": [],
