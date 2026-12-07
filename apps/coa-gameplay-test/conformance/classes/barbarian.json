@@ -7434,16 +7434,15 @@
       "observe_source": "804729 Ancestor's Call (CharacterAdvancement 31153, spec 3 ANCESTRY): AscensionTaughtAbilityData.h { 12, 3, 0, 804729, 804834 } teaches Ancestor's Call 804834 through SynchronizeTaughtAbilities while the Ancestry specialization 3 is active; 804834 Effect[0] SPELL_EFFECT_SUMMON_PET (56) MiscValue 51265 (Honored Ancestor); AscensionBarbarian::Ancestor accepts exactly that entry in the guardian pet slot. AscensionBarbarianAbilities.cpp:150-152: when a non-triggered Barbaric Whirl (500002, 500450-500453) finishes, the Honored Ancestor casts 804756 at itself. The Honored Ancestor is summoned in the before phase only (setup_only_before); Barbaric Whirl 500453 is cast only in the after phase, so the Ancestor's casts of 804756 read 0 without the Whirl and 1 after it."
     },
     {
-      "spell": 705221,
-      "name": "Rage of the North (ally_ale)",
+      "spell": 804834,
+      "name": "Ancestor's Call (Whirling Advance makes the Honored Ancestor cast Ancestral Whirl 804756)",
       "kind": "metric_delta",
-      "variant": "ally_ale",
-      "label_suffix": "ally_ale",
-      "quote": "In addition, casting Ale of the God-King now casts it on an additional nearby allied player within $573077a1 yds.",
-      "trigger_spell": 573064,
-      "gate_spell": 705221,
+      "variant": "advance_mimic",
+      "label_suffix": "advance_mimic",
+      "quote": "Whenever you use Barbaric Whirl or Whirling Advance, your Honored Ancestor mimics it.",
+      "trigger_spell": 504916,
+      "gate_spell": 804729,
       "learn": [
-        573064,
         804834
       ],
       "cast_in_before": false,
@@ -7454,6 +7453,34 @@
       ],
       "setup_target": "caster",
       "setup_wait_ms": 1600,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "entry": 51265,
+        "spell": 804756
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "observe_source": "804729 Ancestor's Call (CharacterAdvancement 31153, spec 3 ANCESTRY): AscensionTaughtAbilityData.h { 12, 3, 0, 804729, 804834 } teaches Ancestor's Call 804834 through SynchronizeTaughtAbilities while the Ancestry specialization 3 is active; 804834 Effect[0] SPELL_EFFECT_SUMMON_PET (56) MiscValue 51265 (Honored Ancestor); AscensionBarbarian::Ancestor accepts exactly that entry in the guardian pet slot. AscensionBarbarianAbilities.cpp:150-152: when a non-triggered Barbaric Whirl (500002, 500450-500453) or a Whirling Advance finishes, the Honored Ancestor casts 804756 at itself. The Honored Ancestor is summoned in the before phase only (setup_only_before); Whirling Advance 504916 (Effect[1] 149 CHARGE, family 18 word 1 bit 16, AscensionBarbarianAbilities.cpp:150-152) is cast only in the after phase, at a dummy 15 yd ahead, so the Ancestor's casts of 804756 read 0 without the Whirl and 1 after it.",
+      "dummy_distance": 15
+    },
+    {
+      "spell": 705221,
+      "name": "Rage of the North (ally_ale)",
+      "kind": "metric_delta",
+      "variant": "ally_ale",
+      "label_suffix": "ally_ale",
+      "quote": "In addition, casting Ale of the God-King now casts it on an additional nearby allied player within $573077a1 yds.",
+      "trigger_spell": 573064,
+      "gate_spell": 705221,
+      "learn": [
+        573064
+      ],
       "target": "caster",
       "measure_actor": "ally",
       "grouped_ally": {
@@ -7471,7 +7498,14 @@
       "wait_ms": 1600,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "705221 Rage of the North Effect[0] aura 107 ADD_FLAT_MODIFIER misc 4 SPELLMOD_CHARGES BasePoints 9 + 1 = 10 on class mask word 2 2097152 (Ale of The God-King family); Effect[1] aura 42 trigger 573077 (Spell.dbc). AscensionBarbarianAbilities.cpp:153-173: after a non-triggered Ale cast with 705221 known the nearest living grouped friendly player within 30 yd in line of sight receives 573077 (Ale helper, ProcCharges 10). An Honored Ancestor is called first (Ale targets the caster's pet); a grouped ally 3 yd away reads the helper aura 573077 after a real cast of Ale 573064."
+      "observe_source": "705221 Rage of the North Effect[0] aura 107 ADD_FLAT_MODIFIER misc 4 SPELLMOD_CHARGES BasePoints 9 + 1 = 10 on class mask word 2 2097152 (Ale of The God-King family); Effect[1] aura 42 trigger 573077 (Spell.dbc). AscensionBarbarianAbilities.cpp:153-173: after a non-triggered Ale cast with 705221 known the nearest living grouped friendly player within 30 yd in line of sight receives 573077 (Ale helper, ProcCharges 10). The Honored Ancestor is summoned once by a real cast of Ancestor's Call 804834 before both phases (Ale targets the caster's pet) and Ale 573064 is cast in both phases: only the talent differs, so the grouped ally 3 yd away reads the helper aura 573077 only after the talent is learned.",
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 100
+      },
+      "select_dummy": true
     },
     {
       "spell": 705221,
@@ -7483,17 +7517,8 @@
       "trigger_spell": 573064,
       "gate_spell": 705221,
       "learn": [
-        573064,
-        804834
+        573064
       ],
-      "cast_in_before": false,
-      "setup_in_before": true,
-      "setup_only_before": true,
-      "setup_casts": [
-        804834
-      ],
-      "setup_target": "caster",
-      "setup_wait_ms": 1600,
       "target": "caster",
       "measure_actor": "ally",
       "grouped_ally": {
@@ -7511,7 +7536,14 @@
       "wait_ms": 1600,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "705221 Rage of the North Effect[0] aura 107 ADD_FLAT_MODIFIER misc 4 SPELLMOD_CHARGES BasePoints 9 + 1 = 10 on class mask word 2 2097152 (Ale of The God-King family); Effect[1] aura 42 trigger 573077 (Spell.dbc). AscensionBarbarianAbilities.cpp:153-173: after a non-triggered Ale cast with 705221 known the nearest living grouped friendly player within 30 yd in line of sight receives 573077 (Ale helper, ProcCharges 10). An Honored Ancestor is called first (Ale targets the caster's pet); a grouped ally 3 yd away reads the helper aura 573077 after a real cast of Ale 573064."
+      "observe_source": "705221 Rage of the North Effect[0] aura 107 ADD_FLAT_MODIFIER misc 4 SPELLMOD_CHARGES BasePoints 9 + 1 = 10 on class mask word 2 2097152 (Ale of The God-King family); Effect[1] aura 42 trigger 573077 (Spell.dbc). AscensionBarbarianAbilities.cpp:153-173: after a non-triggered Ale cast with 705221 known the nearest living grouped friendly player within 30 yd in line of sight receives 573077 (Ale helper, ProcCharges 10). The Honored Ancestor is summoned once by a real cast of Ancestor's Call 804834 before both phases (Ale targets the caster's pet) and Ale 573064 is cast in both phases: only the talent differs, so the grouped ally 3 yd away reads the helper aura 573077 only after the talent is learned.",
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 100
+      },
+      "select_dummy": true
     },
     {
       "kind": "hit_ratio",
@@ -7806,6 +7838,28 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "AscensionBarbarianCompletion.cpp:511-515: with 712429 known, the first Warband 560883 clears its cooldown and starts a 90000 ms cooldown on 712429 (Warband RecoveryTime 90000 ms). 712429 stays known in both phases; the before phase attempts Warband as the first use (accepted, 0), the after phase makes one setup cast (the free use) and attempts again within the window: refused with SPELL_FAILED_NOT_READY 67."
+    },
+    {
+      "spell": 712429,
+      "name": "Rally Behind Me! (the window after the free Warband lasts 90 s)",
+      "kind": "metric_delta",
+      "variant": "window_length",
+      "label_suffix": "window_length",
+      "quote": "Can only occur once every 1.5 min.",
+      "trigger_spell": 560883,
+      "gate_spell": 712429,
+      "target": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 712429
+      },
+      "before_expected": 0,
+      "expected": 87000,
+      "tolerance": 100,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionBarbarianCompletion.cpp:571-575: casting Warband 560883 with 712429 known and no cooldown on 712429 puts a 90000 ms cooldown on 712429 itself. Warband cast without the talent leaves 0 on 712429 (before); with it cooldown_ms of 712429 read after the 3000 ms wait is 90000 less that wait (87000, tolerance 100). Data evidence of the 90 s window; the refusal of a second use is the second_use_refused entry."
     },
     {
       "spell": 801759,
@@ -11395,6 +11449,93 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "712468 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 1000 ms of 712681 on enemies within SpellRadius 45, 712681 Effect[0] BasePoints 9 + 1 = 10 ($712681s1) aura 271 loaded as MOD_DAMAGE_PERCENT_TAKEN Physical with TargetAuraState cleared (AscensionBarbarianCompletion.cpp:208-213). The tooltip limits it to enemies below 35% health. Barbaric Whirl 500453 at attack power 379 + 20000 (damage_ap model, 6441.8..6489.4 before mitigation bands) is the probe: x 1.10 when the debuff applies. Contrast arm: the dummy stays at full health, so the Spirit must leave the second hit unchanged (cumulative 2 x 6465). Class file weapon item 2531 (2H melee 90.86-127.3, normalized speed 3.3 s) with the reference attack power 379 (reference_stats): normalized weapon roll = 90.86..127.3 + AP / 14 x 3.3. Class tuning 887000 (+6%) and the dummy's armor 528 at level 60 (kept 5500 / (5500 + 528) = 0.9124, Unit::CalcArmorReducedDamage); 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. Bounds are the model's min and max, widened by 1. "
+    },
+    {
+      "spell": 804768,
+      "kind": "metric_delta",
+      "quote": "Attacks from your Ancestral Combat now heal your Honored Ancestor for $804769s2% maximum health and cause it to perform an Ancestral Whirl attack.",
+      "gate_spell": 804768,
+      "target": "dummy",
+      "attack_swings": 30,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0
+      },
+      "learn": [
+        801782
+      ],
+      "specialization": 3,
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Might of Utgarde (the Honored Ancestor casts Ancestral Whirl after an Ancestral Combat proc)",
+      "variant": "whirl",
+      "label_suffix": "whirl",
+      "trigger_spell": 804756,
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "entry": 51265,
+        "spell": 804756
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "observe_source": "Ancestral Combat 801782 (ProcChance 25) with Might of Utgarde 804768 known and a living Honored Ancestor casts 804769 (AscensionBarbarianEvents.cpp:298-303): 804769 Effect[0] 140 force-casts Ancestral Whirl 804756 on the pet, Effect[1] 136 heals the pet for 4 + 1 = 5% of its maximum health (Spell.dbc). The Ancestor is summoned once by a real cast of Ancestor's Call 804834 before both phases (passive stance, no attack); the caster auto attacks the dummy for 30 reference swing intervals in each phase; 804768 is learned between the phases and the Ancestral Combat passive 801782 is known in both. Chance that no Ancestral Combat proc happens in 30 swings: 0.75^30 = 0.018%. Read: casts of 804756 by the Ancestor 51265: 0 before the learn, at least 1 after."
+    },
+    {
+      "spell": 804768,
+      "kind": "metric_delta",
+      "quote": "Attacks from your Ancestral Combat now heal your Honored Ancestor for $804769s2% maximum health and cause it to perform an Ancestral Whirl attack.",
+      "gate_spell": 804768,
+      "target": "dummy",
+      "attack_swings": 30,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0
+      },
+      "learn": [
+        801782
+      ],
+      "specialization": 3,
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Might of Utgarde (the Honored Ancestor is healed by Ancestral Combat attacks)",
+      "variant": "heal",
+      "label_suffix": "heal",
+      "trigger_spell": 804769,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 804769,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "observe_source": "Ancestral Combat 801782 (ProcChance 25) with Might of Utgarde 804768 known and a living Honored Ancestor casts 804769 (AscensionBarbarianEvents.cpp:298-303): 804769 Effect[0] 140 force-casts Ancestral Whirl 804756 on the pet, Effect[1] 136 heals the pet for 4 + 1 = 5% of its maximum health (Spell.dbc). The Ancestor is summoned once by a real cast of Ancestor's Call 804834 before both phases (passive stance, no attack); the caster auto attacks the dummy for 30 reference swing intervals in each phase; 804768 is learned between the phases and the Ancestral Combat passive 801782 is known in both. Chance that no Ancestral Combat proc happens in 30 swings: 0.75^30 = 0.018%. Read: heal events of 804769 on the pet: 0 before the learn, at least 1 after."
     }
   ],
   "player_observations": [],
