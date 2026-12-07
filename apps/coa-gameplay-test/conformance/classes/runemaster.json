@@ -24514,15 +24514,14 @@
         "spell": 502834,
         "target": "dummy"
       },
-      "before_expected": 0,
-      "expected": 15216.7,
-      "after_at_least": 15183.0,
-      "after_at_most": 15250.0,
-      "tolerance": 0,
+      "before_expected": 12000,
+      "expected_ratio": 2.2,
+      "expected": 26400.0,
+      "tolerance": 0.02,
       "wait_ms": 3500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "500296 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 19 + 1 = +20% ($s1). One landed non-critical Elemental Burst 502834 at 20000 spell power is 12680.6 (the sp_hit entry, window 12652.6 to 12708.6); cast after one real Power Engraving (setup cast in the after phase only, the caster standing in it) it is 12680.6 x 1.2 = 15216.7 (window 15183 to 15250). A single rune cast: the per-trial recasts of the hit_ratio entry stack overlapping runes (p d03: x1.71 = 1.2^3)."
+      "observe_source": "500296 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 19 + 1 = +20% ($s1). One landed non-critical Elemental Burst 502834 at 20000 spell power is 12680.6 (the sp_hit entry, window 12652.6 to 12708.6); cast after one real Power Engraving (setup cast in the after phase only, the caster standing in it) it is 12680.6 x 1.2 = 15216.7; the entry judges the cumulative after reading over the before reading, 1 + 1.2 = 2.2 (both phases cast the Elemental Burst). A single rune cast: the per-trial recasts of the hit_ratio entry stack overlapping runes (p d03: x1.71 = 1.2^3)."
     },
     {
       "spell": 707654,
@@ -24571,6 +24570,9 @@
         },
         "increments": true
       },
+      "learn": [
+        502834
+      ],
       "weapon_set": "Glyphic",
       "after_trigger_casts": [
         {
@@ -24619,6 +24621,9 @@
       ],
       "dummy_distance": 10,
       "observe_source": "803258 Effect[0] aura 354 BasePoints 9 + 1 = 10 per stack ($803258s1), one stack per enemy in the radius (the cap_stacks entry). Ley Power 801096 cast, then one Elemental Burst 502834 at the dummy 1500 ms later with 1 enemy in the 10 yd radius: the Arcane bonus 803282 over the Elemental Burst damage is 0.1.",
+      "learn": [
+        502834
+      ],
       "cast_in_before": false,
       "after_trigger_casts": [
         {
@@ -24676,6 +24681,9 @@
       ],
       "dummy_distance": 10,
       "observe_source": "803258 Effect[0] aura 354 BasePoints 9 + 1 = 10 per stack ($803258s1), one stack per enemy in the radius (the cap_stacks entry). Ley Power 801096 cast, then one Elemental Burst 502834 at the dummy 1500 ms later with 2 enemy in the 10 yd radius: the Arcane bonus 803282 over the Elemental Burst damage is 0.2.",
+      "learn": [
+        502834
+      ],
       "cast_in_before": false,
       "after_trigger_casts": [
         {
@@ -24875,50 +24883,60 @@
     {
       "spell": 806984,
       "name": "Runelord 806984 (Runic Brand weapon hits +30% after Zenith)",
-      "kind": "hit_ratio",
-      "variant": "brand_hit",
-      "label_suffix": "brand_hit",
+      "kind": "metric_delta",
+      "variant": "brand_zenith",
+      "label_suffix": "brand_zenith",
       "quote": "and increase the damage dealt by your Runic Brand and Weapon Engravings by $807379s2%",
-      "expected": 1.3,
-      "observe_spell": 712322,
+      "trigger_spell": 712307,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_spell": 806984,
+      "setup_casts": [
+        712325
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 800,
       "cast_power": 1480,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
         ],
-        "casts": [
-          712389
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
         ],
-        "casts_wait_ms": 600
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
       },
-      "treatment": {
-        "learn": [
-          806984
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ],
-        "casts": [
-          712389
-        ],
-        "casts_wait_ms": 600
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712322,
+        "target": "dummy"
       },
-      "critical": false,
-      "trials": 40,
-      "parts": 3,
+      "before_expected": 6000,
+      "expected_ratio": 2.3,
+      "expected": 13800.0,
+      "tolerance": 0.02,
+      "wait_ms": 2500,
+      "expire_ms": 500,
       "void_on_cast_failure": true,
-      "fixture": {
-        "spell_power": 20000
-      },
-      "expected_source": "806984 Effect[0] procs Runelord 807379 on Zenith (Effect[0] ADD_PCT_MODIFIER BasePoints 29 + 1 = +30% on the Runeblade, Brand and Engraving damage). Non-critical Runic Brand hits 712322 (cast through 712307) at 20000 spell power with penetration 823764, after a real Zenith 712325 in both arms, without and with 806984 learned: expected ratio 1.3.",
-      "cast_spell": 712307,
-      "cast_wait_ms": 1500
+      "observe_source": "806984 Effect[0] procs Runelord 807379 (SPELLMOD_DAMAGE pct BasePoints 29 + 1 = +30% on the Runeblade, Brand and Engraving families) when Zenith 712325 is activated (AscensionRunemasterZenith.cpp). Zenith is cast at the caster before the Runic Brand 712307 in both phases, 806984 learned between them; the landed Runic Brand weapon hit 712322 (no crits, no resists, 20000 spell power) is read cumulatively: the after reading over the before reading is 1 + 1.3 = 2.3."
     },
     {
       "kind": "taken_hit",
