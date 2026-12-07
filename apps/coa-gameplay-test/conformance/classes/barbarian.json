@@ -5402,6 +5402,134 @@
       "dummy_distance": 15
     },
     {
+      "spell": 805864,
+      "kind": "metric_delta",
+      "label_suffix": "barbed_survivor_lasts",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "trigger_spell": 560558,
+      "gate_spell": 805864,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        560558
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 560879
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expiry_wait_ms": 14000,
+      "after_expiry_expected": 1,
+      "void_on_cast_failure": true,
+      "variant": "barbed_survivor_lasts",
+      "quote": "Increases the duration of Maiming Spear and Barbed Spear by $/1000;s1 sec.",
+      "name": "805864 barbed_survivor_lasts",
+      "observe_source": "805864 e0 aura SPELLMOD_DURATION (Misc 1) BasePoints 4999+1=5000 ms, mask word0 5120 (Spell.dbc, /srv/coa/server-data/dbc). Maiming Spear 806892 carries the masked family flag (word 0 4096), so its slow takes the modifier natively (control). The healing debuff 560879 of Barbed Spear (DurationIndex 1 = 10000 ms) carries no SpellFamilyFlags; fix F-bb-19 (ADR barbarian 0019): the class code adds the amount of 805864 Effect[0] to the maximum duration of 560879 cast by a Barbarian holding it, so it lasts 15000 ms (held at 14 s, gone at 15.5 s). The no-talent arm is 560558 healing_reduced (10000 ms)."
+    },
+    {
+      "spell": 805864,
+      "kind": "metric_delta",
+      "label_suffix": "barbed_survivor_ends",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "trigger_spell": 560558,
+      "gate_spell": 805864,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        560558
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 560879
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expiry_wait_ms": 15000,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "variant": "barbed_survivor_ends",
+      "quote": "Increases the duration of Maiming Spear and Barbed Spear by $/1000;s1 sec.",
+      "name": "805864 barbed_survivor_ends",
+      "observe_source": "805864 e0 aura SPELLMOD_DURATION (Misc 1) BasePoints 4999+1=5000 ms, mask word0 5120 (Spell.dbc, /srv/coa/server-data/dbc). Maiming Spear 806892 carries the masked family flag (word 0 4096), so its slow takes the modifier natively (control). The healing debuff 560879 of Barbed Spear (DurationIndex 1 = 10000 ms) carries no SpellFamilyFlags; fix F-bb-19 (ADR barbarian 0019): the class code adds the amount of 805864 Effect[0] to the maximum duration of 560879 cast by a Barbarian holding it, so it lasts 15000 ms (held at 14 s, gone at 15.5 s). The no-talent arm is 560558 healing_reduced (10000 ms)."
+    },
+    {
+      "spell": 805864,
+      "kind": "metric_delta",
+      "label_suffix": "maiming_survivor_lasts",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "trigger_spell": 806892,
+      "gate_spell": 805864,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        806892
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 806892
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expiry_wait_ms": 14000,
+      "after_expiry_expected": 1,
+      "void_on_cast_failure": true,
+      "variant": "maiming_survivor_lasts",
+      "quote": "Increases the duration of Maiming Spear and Barbed Spear by $/1000;s1 sec.",
+      "name": "805864 maiming_survivor_lasts",
+      "observe_source": "805864 e0 aura SPELLMOD_DURATION (Misc 1) BasePoints 4999+1=5000 ms, mask word0 5120 (Spell.dbc, /srv/coa/server-data/dbc). Maiming Spear 806892 carries the masked family flag (word 0 4096), so its slow takes the modifier natively (control). The healing debuff 560879 of Barbed Spear (DurationIndex 1 = 10000 ms) carries no SpellFamilyFlags; fix F-bb-19 (ADR barbarian 0019): the class code adds the amount of 805864 Effect[0] to the maximum duration of 560879 cast by a Barbarian holding it, so it lasts 15000 ms (held at 14 s, gone at 15.5 s). The no-talent arm is 560558 healing_reduced (10000 ms)."
+    },
+    {
+      "spell": 805864,
+      "kind": "metric_delta",
+      "label_suffix": "maiming_survivor_ends",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "trigger_spell": 806892,
+      "gate_spell": 805864,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        806892
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 806892
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expiry_wait_ms": 15000,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "variant": "maiming_survivor_ends",
+      "quote": "Increases the duration of Maiming Spear and Barbed Spear by $/1000;s1 sec.",
+      "name": "805864 maiming_survivor_ends",
+      "observe_source": "805864 e0 aura SPELLMOD_DURATION (Misc 1) BasePoints 4999+1=5000 ms, mask word0 5120 (Spell.dbc, /srv/coa/server-data/dbc). Maiming Spear 806892 carries the masked family flag (word 0 4096), so its slow takes the modifier natively (control). The healing debuff 560879 of Barbed Spear (DurationIndex 1 = 10000 ms) carries no SpellFamilyFlags; fix F-bb-19 (ADR barbarian 0019): the class code adds the amount of 805864 Effect[0] to the maximum duration of 560879 cast by a Barbarian holding it, so it lasts 15000 ms (held at 14 s, gone at 15.5 s). The no-talent arm is 560558 healing_reduced (10000 ms)."
+    },
+    {
       "spell": 560564,
       "name": "You Want Axe? (lasts 12000 ms after an enraged Spear)",
       "kind": "cast_applies_aura",

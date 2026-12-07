@@ -271,6 +271,8 @@ constexpr uint32 SPELL_SKULL_SMASH = 560532;
 constexpr uint32 SPELL_PLUGGING_THE_HOLE = 561314;
 constexpr uint32 SPELL_ANCESTRAL_KEG_DRINK = 570762;
 constexpr uint32 SPELL_FROZEN_TANKARD_STUN = 800280;
+constexpr uint32 SPELL_BARBED_SPEAR_HEALING_DEBUFF = 560879;
+constexpr uint32 SPELL_NO_SURVIVORS = 805864;
 
 bool EnrageSource(SpellInfo const* info)
 {
@@ -578,6 +580,10 @@ public:
     {
         if (aura && aura->GetId() == 705170)
             duration = -1;
+        if (aura && aura->GetId() == SPELL_BARBED_SPEAR_HEALING_DEBUFF && duration > 0)
+            if (Player* player = Owner(aura->GetCaster()))
+                if (AuraEffect const* noSurvivors = player->GetAuraEffect(SPELL_NO_SURVIVORS, EFFECT_0))
+                    duration += noSurvivors->GetAmount();
     }
 
     void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
