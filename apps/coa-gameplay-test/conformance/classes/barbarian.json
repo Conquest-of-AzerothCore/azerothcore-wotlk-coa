@@ -1,0 +1,633 @@
+{
+  "class_id": 12,
+  "name": "Barbarian",
+  "race": 1,
+  "level": 60,
+  "weapon": {
+    "item": 2531,
+    "slot": 15,
+    "subclass": 1,
+    "min_damage": 90.86,
+    "max_damage": 127.3,
+    "speed_ms": 3600,
+    "inventory_type": 17,
+    "normalized_speed": 3.3,
+    "skill_line": 172
+  },
+  "skill_lines": [
+    41,
+    42,
+    47,
+    172
+  ],
+  "ratings": {
+    "spell_hit_rating": 10000,
+    "melee_hit_rating": 10000,
+    "expertise_rating": 10000,
+    "ranged_hit_rating": 10000
+  },
+  "reference_stats": {
+    "attack_power": 379.0,
+    "ranged_attack_power": 183.0,
+    "spell_power 1": 0.0,
+    "spell_power 2": 0.0,
+    "spell_power 3": 0.0,
+    "spell_power 4": 0.0,
+    "spell_power 5": 0.0,
+    "spell_power 6": 0.0,
+    "stat 0": 86.0,
+    "stat 1": 133.0,
+    "stat 2": 78.0,
+    "stat 3": 29.0,
+    "stat 4": 49.0,
+    "skill 41": 300.0,
+    "skill 42": 300.0,
+    "skill 47": 300.0,
+    "skill 172": 300.0
+  },
+  "log_queries": {},
+  "alternate_weapons": [],
+  "off_hand_weapons": [],
+  "known_auras": [],
+  "probe_auras": [],
+  "extra_spells": [
+    {
+      "spell": 300857,
+      "name": "Brutal Shout",
+      "citation": "ascensionsidekick data.js coaKits Barbarian Brutality kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 500002,
+      "name": "Barbaric Whirl",
+      "citation": "2026-05-16 10:56:27.544, spell 500002 Barbaric Whirl, Ascension combat log, private archive"
+    },
+    {
+      "spell": 500919,
+      "name": "Whirling Advance",
+      "citation": "2026-05-16 10:56:54.394, spell 504912 Whirling Advance, Ascension combat log, private archive"
+    },
+    {
+      "spell": 520523,
+      "name": "Headbutt",
+      "citation": "2026-05-16 11:02:31.099, spell 520523 Headbutt, Ascension combat log, private archive"
+    },
+    {
+      "spell": 560543,
+      "name": "Berserker Aura",
+      "citation": "2026-08-09 17:15:54.773, spell 560543 Berserker Aura, Ascension combat log, private archive"
+    },
+    {
+      "spell": 570122,
+      "name": "Smash Lock",
+      "citation": "2026-05-16 20:06:09.786, spell 570122 Smash Lock, Ascension combat log, private archive"
+    },
+    {
+      "spell": 680302,
+      "name": "Enduring Shout",
+      "citation": "ascensionsidekick data.js coaKits Barbarian Ancestry kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 707763,
+      "name": "Spirit of the Hunt",
+      "citation": "2026-05-24 23:50:49.466, spell 707763 Spirit of the Hunt, Ascension combat log, private archive"
+    },
+    {
+      "spell": 707764,
+      "name": "Spirit of Conflict",
+      "citation": "2026-08-30 21:14:05.067, spell 707764 Spirit of Conflict, Ascension combat log, private archive"
+    },
+    {
+      "spell": 707775,
+      "name": "Spirit of Savagery",
+      "citation": "2026-05-16 10:56:23.976, spell 707775 Spirit of Savagery, Ascension combat log, private archive"
+    },
+    {
+      "spell": 712467,
+      "name": "Spirit of War",
+      "citation": "2026-08-17 20:18:17.252, spell 712467 Spirit of War, Ascension combat log, private archive"
+    },
+    {
+      "spell": 712468,
+      "name": "Spirit of Bloodshed",
+      "citation": "2026-05-25 00:46:55.598, spell 712468 Spirit of Bloodshed, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801576,
+      "name": "Ancestral Strike",
+      "citation": "2026-05-16 10:57:00.121, spell 802445 Ancestral Strike, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801755,
+      "name": "Smash",
+      "citation": "2026-05-16 10:56:26.488, spell 501027 Smash, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801758,
+      "name": "Onslaught",
+      "citation": "2026-05-16 19:56:13.385, spell 801758 Onslaught, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801761,
+      "name": "Unbridled Rage",
+      "citation": "2026-05-16 10:56:25.433, spell 801761 Unbridled Rage, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801768,
+      "name": "Battle Vigor",
+      "citation": "2026-05-16 20:16:13.559, spell 801768 Battle Vigor, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803814,
+      "name": "Carnage",
+      "citation": "2026-05-24 23:47:16.367, spell 803814 Carnage, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804136,
+      "name": "Throw Weapon",
+      "citation": "2026-05-16 20:24:08.427, spell 806877 Throw Weapon, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804748,
+      "name": "Ancestral Keg",
+      "citation": "2026-05-25 00:46:00.827, spell 804748 Ancestral Keg, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804765,
+      "name": "Grisly Meal",
+      "citation": "2026-05-25 01:04:21.145, spell 807946 Grisly Meal, Ascension combat log, private archive"
+    }
+  ],
+  "excluded_extra_spells": [
+    {
+      "spell": 560034,
+      "name": "Resilient Constitution",
+      "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); the 2026-12-05 successor of 552011 (rev_20261205_02_coa_resilient_constitution_560034.sql, which removes 552011 from every class); no SkillLineAbility row, class-neutral tooltip, no Barbarian kit listing and no Barbarian code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Reaper (mentor ruling M-r1-14), Knight of Xoroth (M-1-A2), Tinker, Starcaller and the other classes did"
+    },
+    {
+      "spell": 561174,
+      "name": "Axe Throw CD Fixer",
+      "reason": "Hidden helper passive, no tooltip claim to conform: Spell.dbc Attributes 0x1C0 (PASSIVE, DO_NOT_DISPLAY, DO_NOT_LOG), empty Description[enUS], no SkillLineAbility row, no Barbarian kit entry; granted only by AscensionLiveBaselineData.h:26 {12, 0, 561174} (no ClassSpells or trainer row). Its single effect (APPLY_AURA 108 ADD_PCT_MODIFIER, MiscValue 11 SPELLMOD_COOLDOWN, base -100%, family 18 class mask word 1 0x40000) selects Throw Weapon (804136 and its 7 ranks), Javelin Toss 504217, Bonzo Axe 572114 and Rapid Throw 807236, so its behaviour is measured through those spells' own claims; as Primalist 574306 Animal Spirit Visual Aura"
+    }
+  ],
+  "disabled_foreign_effects": [],
+  "foreign_aura_grants": [],
+  "effect_overrides": [],
+  "item_armor_subclass_effects": [],
+  "unmodelled_effects": [],
+  "literal_tokens": [],
+  "effect_notes": [],
+  "passive_targets": [],
+  "procs": [],
+  "triggers": [],
+  "talent_modifiers": [],
+  "rotation": [],
+  "stack": [],
+  "behaviours": [],
+  "player_observations": [],
+  "player_tooltip_readings": [],
+  "hit_notes": [],
+  "conditional_spells": [],
+  "weapon_percent_before_flat": [],
+  "self_stack_bonus": [],
+  "dual_target_effects": [],
+  "target_aura_gates": [],
+  "learned_hits": [],
+  "cast_auras": [],
+  "hit_casts": [],
+  "default_weapon_set": "Brutality",
+  "weapon_sets": {
+    "Brutality": {
+      "main_hand": {
+        "item": 2531,
+        "slot": 15,
+        "subclass": 1,
+        "min_damage": 90.86,
+        "max_damage": 127.3,
+        "speed_ms": 3600,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 172
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 29010,
+        "slot": 17,
+        "subclass": 16,
+        "min_damage": 33.0,
+        "max_damage": 63.0,
+        "speed_ms": 1800,
+        "inventory_type": 25,
+        "normalized_speed": 2.8,
+        "skill_line": 176
+      }
+    },
+    "Headhunting": {
+      "main_hand": {
+        "item": 2531,
+        "slot": 15,
+        "subclass": 1,
+        "min_damage": 90.86,
+        "max_damage": 127.3,
+        "speed_ms": 3600,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 172
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 29010,
+        "slot": 17,
+        "subclass": 16,
+        "min_damage": 33.0,
+        "max_damage": 63.0,
+        "speed_ms": 1800,
+        "inventory_type": 25,
+        "normalized_speed": 2.8,
+        "skill_line": 176
+      }
+    },
+    "Ancestry": {
+      "main_hand": {
+        "item": 2531,
+        "slot": 15,
+        "subclass": 1,
+        "min_damage": 90.86,
+        "max_damage": 127.3,
+        "speed_ms": 3600,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 172
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 29010,
+        "slot": 17,
+        "subclass": 16,
+        "min_damage": 33.0,
+        "max_damage": 63.0,
+        "speed_ms": 1800,
+        "inventory_type": 25,
+        "normalized_speed": 2.8,
+        "skill_line": 176
+      }
+    },
+    "Dual Wield": {
+      "main_hand": {
+        "item": 2029,
+        "slot": 15,
+        "subclass": 0,
+        "min_damage": 17.325,
+        "max_damage": 28.875,
+        "speed_ms": 2200,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 44
+      },
+      "off_hand": {
+        "item": 2029,
+        "slot": 16,
+        "subclass": 0,
+        "min_damage": 17.325,
+        "max_damage": 28.875,
+        "speed_ms": 2200,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 44
+      },
+      "ranged": {
+        "item": 29010,
+        "slot": 17,
+        "subclass": 16,
+        "min_damage": 33.0,
+        "max_damage": 63.0,
+        "speed_ms": 1800,
+        "inventory_type": 25,
+        "normalized_speed": 2.8,
+        "skill_line": 176
+      }
+    },
+    "Ancestry Thane's Guard": {
+      "main_hand": {
+        "item": 2029,
+        "slot": 15,
+        "subclass": 0,
+        "min_damage": 17.325,
+        "max_damage": 28.875,
+        "speed_ms": 2200,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 44
+      },
+      "off_hand": {
+        "item": 17190,
+        "slot": 16,
+        "subclass": 6,
+        "min_damage": 0.0,
+        "max_damage": 0.0,
+        "speed_ms": 0,
+        "inventory_type": 14,
+        "normalized_speed": null,
+        "skill_line": 433
+      },
+      "ranged": {
+        "item": 29010,
+        "slot": 17,
+        "subclass": 16,
+        "min_damage": 33.0,
+        "max_damage": 63.0,
+        "speed_ms": 1800,
+        "inventory_type": 25,
+        "normalized_speed": 2.8,
+        "skill_line": 176
+      }
+    },
+    "Ancestry Thane's Grip": {
+      "main_hand": {
+        "item": 2531,
+        "slot": 15,
+        "subclass": 1,
+        "min_damage": 90.86,
+        "max_damage": 127.3,
+        "speed_ms": 3600,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 172
+      },
+      "off_hand": {
+        "item": 2531,
+        "slot": 16,
+        "subclass": 1,
+        "min_damage": 90.86,
+        "max_damage": 127.3,
+        "speed_ms": 3600,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 172
+      },
+      "ranged": {
+        "item": 29010,
+        "slot": 17,
+        "subclass": 16,
+        "min_damage": 33.0,
+        "max_damage": 63.0,
+        "speed_ms": 1800,
+        "inventory_type": 25,
+        "normalized_speed": 2.8,
+        "skill_line": 176
+      }
+    }
+  },
+  "weapon_set_spells": {
+    "Ancestry Thane's Guard": [
+      800132
+    ],
+    "Ancestry Thane's Grip": [
+      803798
+    ]
+  },
+  "server_inventory_masks": {
+    "806876": {
+      "mask": 33587200,
+      "source": "src/server/coa/AscensionClassMechanics.cpp:1031-1045 RepairedRangedInventoryMask adds INVTYPE_THROWN (1<<25) for subclass 16 (Thrown); :1275 applies it to SpellFamilyName 18..38 (Throw Weapon is 18). DBC 32768 (1<<15) | 33554432 (1<<25) = 33587200."
+    },
+    "806877": {
+      "mask": 33587200,
+      "source": "src/server/coa/AscensionClassMechanics.cpp:1031-1045 RepairedRangedInventoryMask adds INVTYPE_THROWN (1<<25) for subclass 16 (Thrown); :1275 applies it to SpellFamilyName 18..38 (Throw Weapon is 18). DBC 32768 (1<<15) | 33554432 (1<<25) = 33587200."
+    },
+    "806878": {
+      "mask": 33587200,
+      "source": "src/server/coa/AscensionClassMechanics.cpp:1031-1045 RepairedRangedInventoryMask adds INVTYPE_THROWN (1<<25) for subclass 16 (Thrown); :1275 applies it to SpellFamilyName 18..38 (Throw Weapon is 18). DBC 32768 (1<<15) | 33554432 (1<<25) = 33587200."
+    },
+    "806879": {
+      "mask": 33587200,
+      "source": "src/server/coa/AscensionClassMechanics.cpp:1031-1045 RepairedRangedInventoryMask adds INVTYPE_THROWN (1<<25) for subclass 16 (Thrown); :1275 applies it to SpellFamilyName 18..38 (Throw Weapon is 18). DBC 32768 (1<<15) | 33554432 (1<<25) = 33587200."
+    },
+    "806880": {
+      "mask": 33587200,
+      "source": "src/server/coa/AscensionClassMechanics.cpp:1031-1045 RepairedRangedInventoryMask adds INVTYPE_THROWN (1<<25) for subclass 16 (Thrown); :1275 applies it to SpellFamilyName 18..38 (Throw Weapon is 18). DBC 32768 (1<<15) | 33554432 (1<<25) = 33587200."
+    },
+    "806881": {
+      "mask": 33587200,
+      "source": "src/server/coa/AscensionClassMechanics.cpp:1031-1045 RepairedRangedInventoryMask adds INVTYPE_THROWN (1<<25) for subclass 16 (Thrown); :1275 applies it to SpellFamilyName 18..38 (Throw Weapon is 18). DBC 32768 (1<<15) | 33554432 (1<<25) = 33587200."
+    }
+  },
+  "spell_weapon_sets": {
+    "92081": "Brutality",
+    "92082": "Headhunting",
+    "92083": "Ancestry",
+    "300499": "Brutality",
+    "300505": "Brutality",
+    "300879": "Headhunting",
+    "500060": "Headhunting",
+    "500913": "Brutality",
+    "500996": "Brutality",
+    "500997": "Brutality",
+    "500998": "Brutality",
+    "500999": "Brutality",
+    "501000": "Brutality",
+    "501001": "Brutality",
+    "501002": "Brutality",
+    "500915": "Brutality",
+    "501003": "Brutality",
+    "501004": "Brutality",
+    "501005": "Brutality",
+    "501006": "Brutality",
+    "501007": "Brutality",
+    "501008": "Brutality",
+    "501009": "Brutality",
+    "501010": "Brutality",
+    "501011": "Brutality",
+    "500984": "Headhunting",
+    "503088": "Headhunting",
+    "503089": "Headhunting",
+    "503090": "Headhunting",
+    "503091": "Headhunting",
+    "503092": "Headhunting",
+    "503093": "Headhunting",
+    "500995": "Ancestry",
+    "520539": "Brutality",
+    "560205": "Headhunting",
+    "560441": "Brutality",
+    "560444": "Brutality",
+    "560446": "Brutality",
+    "560450": "Brutality",
+    "560517": "Headhunting",
+    "560518": "Headhunting",
+    "561010": "Headhunting",
+    "561011": "Headhunting",
+    "561012": "Headhunting",
+    "561013": "Headhunting",
+    "560563": "Brutality",
+    "560564": "Headhunting",
+    "560586": "Headhunting",
+    "560880": "Headhunting",
+    "560881": "Headhunting",
+    "560555": "Headhunting",
+    "560556": "Headhunting",
+    "560557": "Headhunting",
+    "560558": "Headhunting",
+    "560559": "Headhunting",
+    "560910": "Brutality",
+    "560938": "Ancestry",
+    "561160": "Brutality",
+    "561326": "Brutality",
+    "561331": "Brutality",
+    "561332": "Headhunting",
+    "561359": "Brutality",
+    "561397": "Headhunting",
+    "570235": "Headhunting",
+    "570236": "Brutality",
+    "570242": "Headhunting",
+    "572799": "Ancestry",
+    "573256": "Ancestry",
+    "574321": "Headhunting",
+    "681060": "Ancestry",
+    "681063": "Brutality",
+    "681466": "Brutality",
+    "681473": "Ancestry",
+    "704240": "Brutality",
+    "704876": "Brutality",
+    "705152": "Ancestry",
+    "705153": "Ancestry",
+    "705154": "Ancestry",
+    "705156": "Ancestry",
+    "706401": "Ancestry",
+    "706402": "Ancestry",
+    "706403": "Ancestry",
+    "706404": "Ancestry",
+    "706405": "Ancestry",
+    "706406": "Ancestry",
+    "706407": "Ancestry",
+    "705158": "Ancestry",
+    "705161": "Ancestry",
+    "705162": "Ancestry",
+    "705167": "Brutality",
+    "705168": "Ancestry",
+    "705173": "Brutality",
+    "705176": "Headhunting",
+    "705186": "Brutality",
+    "705198": "Headhunting",
+    "705204": "Brutality",
+    "705208": "Ancestry",
+    "705211": "Ancestry",
+    "705212": "Ancestry",
+    "705214": "Ancestry",
+    "705216": "Ancestry",
+    "705218": "Ancestry",
+    "705221": "Ancestry",
+    "705222": "Brutality",
+    "705227": "Headhunting",
+    "705232": "Headhunting",
+    "705234": "Headhunting",
+    "705235": "Headhunting",
+    "705238": "Headhunting",
+    "705240": "Headhunting",
+    "705242": "Headhunting",
+    "706481": "Brutality",
+    "706558": "Headhunting",
+    "706653": "Brutality",
+    "706804": "Headhunting",
+    "706821": "Ancestry",
+    "707389": "Headhunting",
+    "707410": "Headhunting",
+    "707541": "Ancestry",
+    "707584": "Headhunting",
+    "707661": "Headhunting",
+    "707760": "Brutality",
+    "707761": "Brutality",
+    "707762": "Brutality",
+    "707765": "Headhunting",
+    "707766": "Ancestry",
+    "707778": "Ancestry",
+    "707779": "Headhunting",
+    "712429": "Ancestry",
+    "712673": "Ancestry",
+    "800132": "Ancestry",
+    "800401": "Headhunting",
+    "800637": "Brutality",
+    "800838": "Ancestry",
+    "802386": "Ancestry",
+    "802387": "Ancestry",
+    "802388": "Ancestry",
+    "802389": "Ancestry",
+    "802390": "Ancestry",
+    "802391": "Ancestry",
+    "802392": "Ancestry",
+    "801782": "Ancestry",
+    "803085": "Brutality",
+    "803511": "Ancestry",
+    "803798": "Ancestry",
+    "803817": "Brutality",
+    "804138": "Headhunting",
+    "503408": "Headhunting",
+    "503409": "Headhunting",
+    "503410": "Headhunting",
+    "503411": "Headhunting",
+    "503412": "Headhunting",
+    "503413": "Headhunting",
+    "503414": "Headhunting",
+    "804414": "Brutality",
+    "806905": "Brutality",
+    "806906": "Brutality",
+    "806907": "Brutality",
+    "806908": "Brutality",
+    "573228": "Brutality",
+    "804456": "Ancestry",
+    "804729": "Ancestry",
+    "804730": "Brutality",
+    "804731": "Ancestry",
+    "804737": "Ancestry",
+    "804745": "Brutality",
+    "804749": "Brutality",
+    "804750": "Brutality",
+    "804768": "Ancestry",
+    "805780": "Ancestry",
+    "573224": "Ancestry",
+    "573225": "Ancestry",
+    "573064": "Ancestry",
+    "805804": "Ancestry",
+    "805808": "Ancestry",
+    "806801": "Ancestry",
+    "806802": "Ancestry",
+    "806803": "Ancestry",
+    "806804": "Ancestry",
+    "806805": "Ancestry",
+    "572330": "Ancestry",
+    "572331": "Ancestry",
+    "805810": "Ancestry",
+    "805811": "Ancestry",
+    "805812": "Ancestry",
+    "805815": "Ancestry",
+    "807806": "Ancestry",
+    "807807": "Ancestry",
+    "807808": "Ancestry",
+    "807809": "Ancestry",
+    "807810": "Ancestry",
+    "805832": "Headhunting",
+    "806882": "Headhunting",
+    "806883": "Headhunting",
+    "806884": "Headhunting",
+    "806885": "Headhunting",
+    "806886": "Headhunting",
+    "806887": "Headhunting",
+    "805835": "Headhunting",
+    "805864": "Headhunting",
+    "805893": "Headhunting",
+    "805927": "Brutality",
+    "805997": "Headhunting",
+    "806229": "Ancestry",
+    "807047": "Brutality",
+    "807183": "Brutality",
+    "807863": "Brutality",
+    "807864": "Headhunting",
+    "807875": "Brutality",
+    "850021": "Brutality",
+    "850038": "Brutality",
+    "850039": "Brutality",
+    "850040": "Brutality",
+    "850041": "Brutality",
+    "850042": "Brutality",
+    "850043": "Brutality",
+    "926591": "Headhunting"
+  }
+}
