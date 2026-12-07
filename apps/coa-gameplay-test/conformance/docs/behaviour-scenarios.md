@@ -2780,6 +2780,8 @@ player ratings, before the striker creature is added). An option that needs anot
 `metric_delta_options/test_<field>.py` (run by `test_kinds.py`), its page `docs/metric_delta_options/<field>.md`.
 Options with a module:
 
+- [`cancel_aura_after_ms`](metric_delta_options/cancel_aura_after_ms.md): the client cancel of a caster aura
+  `ms` after the treatment's trigger cast, the reading kept at `wait_ms` (ADR 1664, provisional)
 - [`after_start_reads`](metric_delta_options/after_start_reads.md): a caster aura read at the start of the after phase,
   a mismatch is `unmeasured` (ADR 1208)
 - [`after_setup_reads`](metric_delta_options/after_setup_reads.md): a caster aura read after the last setup cast of
