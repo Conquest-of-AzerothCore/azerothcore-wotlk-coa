@@ -256,7 +256,7 @@ class pyromancer_spells : public AllSpellScript
             }
             if (Any(info, {803950, 801905}) && player->HasAura(802170))
             {
-                ExtendOwned(player, target, 805500, 3000, INT32_MAX);
+                ExtendOwned(player, target, 805500, uint32(std::max(0, Amount(301212, EFFECT_1))), INT32_MAX);
                 Cast(player, target, 301212);
             }
             if (Any(info, {802174, 801915}))

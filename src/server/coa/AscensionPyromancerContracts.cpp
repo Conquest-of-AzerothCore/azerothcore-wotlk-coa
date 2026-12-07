@@ -106,6 +106,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 807402)
         info->Effects[1].Effect = 0;
+    if (id == 301212 && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION)
+        info->Effects[EFFECT_1].Effect = 0;
     if (id == 680842)
         info->ExcludeTargetAuraSpell = 681265;
     if (id == 807768)
