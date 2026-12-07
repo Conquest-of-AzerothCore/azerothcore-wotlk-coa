@@ -11536,6 +11536,685 @@
       "expected": 1,
       "after_at_least": 1,
       "observe_source": "Ancestral Combat 801782 (ProcChance 25) with Might of Utgarde 804768 known and a living Honored Ancestor casts 804769 (AscensionBarbarianEvents.cpp:298-303): 804769 Effect[0] 140 force-casts Ancestral Whirl 804756 on the pet, Effect[1] 136 heals the pet for 4 + 1 = 5% of its maximum health (Spell.dbc). The Ancestor is summoned once by a real cast of Ancestor's Call 804834 before both phases (passive stance, no attack); the caster auto attacks the dummy for 30 reference swing intervals in each phase; 804768 is learned between the phases and the Ancestral Combat passive 801782 is known in both. Chance that no Ancestral Combat proc happens in 30 swings: 0.75^30 = 0.018%. Read: heal events of 804769 on the pet: 0 before the learn, at least 1 after."
+    },
+    {
+      "spell": 805810,
+      "name": "Cheers! (only one ally designated at a time)",
+      "kind": "single_target",
+      "label_suffix": "single_target",
+      "quote": "You can only have 1 ally designated at a time.",
+      "observe_source": "805810 Effect[0] aura 81 SPELL_AURA_SPLIT_DAMAGE_PCT BasePoints 9 + DieSides 1 = 10% (MiscValue 127), Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN BasePoints -6 + 1 = -5% (MiscValue 127), AttributesEx5 32 SPELL_ATTR5_LIMIT_N, duration 1800000 ms (Spell.dbc). Cast on a first grouped ally then on a second: the first ally's aura 805810 must be gone and the second's present (the engine's single-target aura list, Unit::AddAura; no CoA script names 805810). Each cast pays 20 Energy and resets the 3000 ms cooldown first.",
+      "variant": "single_target"
+    },
+    {
+      "spell": 805810,
+      "name": "Cheers! (10% of the ally's damage goes to the Barbarian)",
+      "kind": "taken_hit",
+      "label_suffix": "cheers_split",
+      "judge": "absorb",
+      "struck": "ally",
+      "strike_spell": 41394,
+      "transfer_spell": 805810,
+      "trials": 8,
+      "cast_power": 100,
+      "quote": "and causing $s1% of all damage they take to be redirected to you.",
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none",
+          "transfer_pct": 0
+        },
+        {
+          "name": "cheers",
+          "opening_casts": [
+            [
+              805810,
+              "ally"
+            ]
+          ],
+          "absorb": "share",
+          "share_pct": 10,
+          "transfer_pct": 10
+        }
+      ],
+      "observe_source": "$s1 = 10 (805810 EffectBasePoints[0] 9 + EffectDieSides[0] 1, Effect[0] aura 81 SPELL_AURA_SPLIT_DAMAGE_PCT, MiscValue 127; Spell.dbc). Engine: Unit::CalcAbsorbResist takes floor 10% of the ally's remaining damage as absorbed and deals it to the aura caster under 805810 (Unit.cpp:3018-3046, :3064-3086; code read to find the spell only). Light of the Naaru 41394 (1100 Holy) strikes the grouped ally: control arm without Cheers! (nothing absorbed, no 805810 log on the caster), Cheers! arm with 805810 really cast once at the ally: the ally absorbs, and the caster takes under 805810, floor(10% of the strike's damage plus absorbed amount). Live check (M-5-3): 853 of 871 paired hits exactly that value.",
+      "variant": "cheers_split"
+    },
+    {
+      "spell": 805810,
+      "name": "Cheers! (the ally takes 5% less)",
+      "kind": "taken_hit",
+      "label_suffix": "cheers_reduction",
+      "judge": "damage_ratio",
+      "struck": "ally",
+      "strike_spell": 92559,
+      "trials": 6,
+      "cast_power": 100,
+      "expected": 0.855,
+      "quote": "reducing all damage they take by $s2%,",
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "opening_casts": [
+            [
+              805810,
+              "ally"
+            ]
+          ]
+        }
+      ],
+      "expected_source": "0.95 (Effect[1] aura 87 BasePoints -6 + 1 = -5%, MiscValue 127) x 0.90 (the 10% split of Effect[0] is taken off the reduced hit: MeleeDamageBonusTaken Unit.cpp:2054 before CalcAbsorbResist :2285 and the split :3036; M-5-3). The ally's logged damage of Void Zone 92559 (1000 Physical, no miss, no crit) with Cheers! cast on it against none: 0.855; the band 0.835 to 0.875 excludes 0.90 (no reduction) and 0.95 (no redirect). The 10% is proved by the cheers_split entry.",
+      "variant": "cheers_reduction"
+    },
+    {
+      "spell": 712468,
+      "name": "Spirit of Bloodshed (Physical damage taken +10% below 35% health)",
+      "kind": "hit_ratio",
+      "label_suffix": "bloodshed_low",
+      "observe_spell": 501034,
+      "expected": 1.1,
+      "critical": false,
+      "quote": "increasing their Physical damage taken while below 35% health by $712681s1%",
+      "cast_power": 100,
+      "trials": 88,
+      "parts": 2,
+      "target_health_pct": 30,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 712468,
+            "target": "caster",
+            "power": 100
+          }
+        ],
+        "casts_wait_ms": 1200
+      },
+      "expected_source": "712468 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 1000 ms of 712681 (SPELL_ATTR5_EXTRA_INITIAL_PERIOD); 712681 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER MiscValue 1 (Physical) BasePoints 9 + 1 = +10% ($712681s1), TargetAuraState 13 (target below 35% health), duration 1500 ms, on enemies within SpellRadius 45 (Spell.dbc). Smash 501034 (Physical) hits the dummy held at 30% health, with the Spirit really cast on the caster before every treatment cast (1200 ms lets its 1000 ms periodic trigger put 712681 on the dummy) against no Spirit; spell penetration 823764 and the neutral enrage carrier 705213 (Smash is enrage-gated, reason 22 otherwise) on the caster in both arms.",
+      "variant": "bloodshed_low"
+    },
+    {
+      "spell": 712468,
+      "name": "Spirit of Bloodshed (Physical damage taken unchanged above 35% health)",
+      "kind": "hit_ratio",
+      "label_suffix": "bloodshed_high",
+      "observe_spell": 501034,
+      "expected": 1.0,
+      "critical": false,
+      "quote": "increasing their Physical damage taken while below 35% health by $712681s1%",
+      "cast_power": 100,
+      "trials": 88,
+      "parts": 2,
+      "target_health_pct": 50,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 712468,
+            "target": "caster",
+            "power": 100
+          }
+        ],
+        "casts_wait_ms": 1200
+      },
+      "expected_source": "712468 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 1000 ms of 712681 (SPELL_ATTR5_EXTRA_INITIAL_PERIOD); 712681 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER MiscValue 1 (Physical) BasePoints 9 + 1 = +10% ($712681s1), TargetAuraState 13 (target below 35% health), duration 1500 ms, on enemies within SpellRadius 45 (Spell.dbc). Smash 501034 (Physical) hits the dummy held at 50% health, with the Spirit really cast on the caster before every treatment cast (1200 ms lets its 1000 ms periodic trigger put 712681 on the dummy) against no Spirit; spell penetration 823764 and the neutral enrage carrier 705213 (Smash is enrage-gated, reason 22 otherwise) on the caster in both arms.",
+      "variant": "bloodshed_high"
+    },
+    {
+      "spell": 804748,
+      "kind": "metric_delta",
+      "trigger_spell": 570762,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570762
+      },
+      "before_expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Entering combat or moving while drinking from the keg will end the effect.",
+      "name": "Ancestral Keg (the drink aura ends when the drinker moves)",
+      "label_suffix": "drink_moves",
+      "relocate_during_wait": {
+        "every_ms": 1000,
+        "count": 2,
+        "dy": 3
+      },
+      "expected": 0,
+      "observe_source": "804748 Ancestral Keg places gameobject 9000118 (type 22 spellcaster, Data0 570762); the drink aura 570762 (Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 2000 ms of 572066) has AuraInterruptFlags 8 (AURA_INTERRUPT_FLAG_MOVE) (Spell.dbc). The caster casts the drink aura 570762 on itself, the spell the keg casts on its user (fixture: the aura cast directly, not through the keg), then moves 3 yd and back (two harness relocations 1000 ms apart, which run the native movement interrupts); the aura is read 500 ms later: gone.",
+      "variant": "drink_moves"
+    },
+    {
+      "spell": 804748,
+      "kind": "metric_delta",
+      "trigger_spell": 570762,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570762
+      },
+      "before_expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Entering combat or moving while drinking from the keg will end the effect.",
+      "name": "Ancestral Keg (the drink aura stays while the drinker stands still)",
+      "label_suffix": "drink_holds",
+      "expected": 1,
+      "observe_source": "804748 Ancestral Keg places gameobject 9000118 (type 22 spellcaster, Data0 570762); the drink aura 570762 (Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 2000 ms of 572066) has AuraInterruptFlags 8 (AURA_INTERRUPT_FLAG_MOVE) (Spell.dbc). Control of drink_moves: the same cast of 570762 on the caster without the moves, read 500 ms later: present, so the moves are what end it.",
+      "variant": "drink_holds"
+    },
+    {
+      "spell": 804337,
+      "name": "Barbaric Rage (global cooldown reduced while enraged: a second ability 800 ms after the first is accepted with it, refused without)",
+      "kind": "metric_delta",
+      "label_suffix": "gcd_enraged",
+      "quote": "While enraged, the global cooldown of Barbarian abilities is reduced by 30%.",
+      "trigger_spell": 520716,
+      "gate_spell": 804337,
+      "target": "dummy",
+      "setup_casts": [
+        802450
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 800,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520716
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "expected_gain": -67,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "observe_source": "804337 Barbaric Rage Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 21 (SPELLMOD_GLOBAL_COOLDOWN) BasePoints -501 + 1 = -500 ms flat on the Barbarian class mask, CasterAuraState 17 (Spell.dbc). Ancestral Strike 802450 and Disembowel 520716 are instant, StartRecoveryTime 1500 ms, no cooldown. Setup cast of 802450 at the dummy, then 520716 attempted 800 ms later; the refusal code is the one the first read gives for a global cooldown not yet over. Enraged in both phases by the neutral enrage carrier 705213 (fixture), 804337 learned between the phases. The harness wait to the second cast is not the elapsed game time against the 1500 ms global cooldown: the controls gcd_base_holds and gcd_base_ends measure that an unenraged global cooldown of 1500 ms is still held at a 1050 ms wait and over at 1150 ms (offset between 350 and 450 ms, cause not investigated). At 800 ms the attempt is refused without the passive (global cooldown above 800 ms plus that offset) and accepted with it, so the enraged global cooldown is shorter than 1500 ms: at most 800 + 450 = 1250 ms, a reduction of at least 17%.",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "variant": "gcd_enraged"
+    },
+    {
+      "spell": 804337,
+      "name": "Barbaric Rage (global cooldown not below about 850 ms while enraged)",
+      "kind": "metric_delta",
+      "label_suffix": "gcd_floor",
+      "quote": "While enraged, the global cooldown of Barbarian abilities is reduced by 30%.",
+      "trigger_spell": 520716,
+      "gate_spell": 804337,
+      "target": "dummy",
+      "setup_casts": [
+        802450
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 500,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520716
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "observe_source": "804337 Barbaric Rage Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 21 (SPELLMOD_GLOBAL_COOLDOWN) BasePoints -501 + 1 = -500 ms flat on the Barbarian class mask, CasterAuraState 17 (Spell.dbc). Ancestral Strike 802450 and Disembowel 520716 are instant, StartRecoveryTime 1500 ms, no cooldown. Setup cast of 802450 at the dummy, then 520716 attempted 500 ms later; the refusal code is the one the first read gives for a global cooldown not yet over. Same fixture at a 500 ms wait: refused in both phases, so the enraged global cooldown is above 500 + 350 = 850 ms (a reduction of at most 43%). With gcd_enraged the bracket is 850 to 1250 ms, 17% to 43%, which holds the DBC's 1000 ms (-500 ms flat, 33.3%) and the tooltip's 30% (1050 ms); the exact value is the DBC and the live step (M-5-2).",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "variant": "gcd_floor"
+    },
+    {
+      "spell": 804337,
+      "name": "Barbaric Rage (global cooldown not reduced when not enraged)",
+      "kind": "metric_delta",
+      "label_suffix": "gcd_unenraged",
+      "quote": "While enraged, the global cooldown of Barbarian abilities is reduced by 30%.",
+      "trigger_spell": 520716,
+      "gate_spell": 804337,
+      "target": "dummy",
+      "setup_casts": [
+        802450
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 800,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520716
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "observe_source": "804337 Barbaric Rage Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 21 (SPELLMOD_GLOBAL_COOLDOWN) BasePoints -501 + 1 = -500 ms flat on the Barbarian class mask, CasterAuraState 17 (Spell.dbc). Ancestral Strike 802450 and Disembowel 520716 are instant, StartRecoveryTime 1500 ms, no cooldown. Setup cast of 802450 at the dummy, then 520716 attempted 800 ms later; the refusal code is the one the first read gives for a global cooldown not yet over. Control: no enrage aura in either phase, 804337 learned between the phases, 800 ms wait: refused in both, so the reduction applies only while enraged (the same 800 ms attempt is accepted when enraged, gcd_enraged).",
+      "variant": "gcd_unenraged"
+    },
+    {
+      "spell": 804337,
+      "name": "Barbaric Rage (global cooldown calibration: 1500 ms still held at a 1050 ms wait)",
+      "kind": "metric_delta",
+      "label_suffix": "gcd_base_holds",
+      "quote": "While enraged, the global cooldown of Barbarian abilities is reduced by 30%.",
+      "trigger_spell": 520716,
+      "gate_spell": 804337,
+      "target": "dummy",
+      "setup_casts": [
+        802450
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1050,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520716
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "observe_source": "804337 Barbaric Rage Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 21 (SPELLMOD_GLOBAL_COOLDOWN) BasePoints -501 + 1 = -500 ms flat on the Barbarian class mask, CasterAuraState 17 (Spell.dbc). Ancestral Strike 802450 and Disembowel 520716 are instant, StartRecoveryTime 1500 ms, no cooldown. Setup cast of 802450 at the dummy, then 520716 attempted 1050 ms later; the refusal code is the one the first read gives for a global cooldown not yet over. Calibration: no enrage aura, 804337 learned between the phases, 1050 ms wait: refused in both phases (the 1500 ms global cooldown is still held).",
+      "variant": "gcd_base_holds"
+    },
+    {
+      "spell": 804337,
+      "name": "Barbaric Rage (global cooldown calibration: 1500 ms over at a 1150 ms wait)",
+      "kind": "metric_delta",
+      "label_suffix": "gcd_base_ends",
+      "quote": "While enraged, the global cooldown of Barbarian abilities is reduced by 30%.",
+      "trigger_spell": 520716,
+      "gate_spell": 804337,
+      "target": "dummy",
+      "setup_casts": [
+        802450
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1150,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520716
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "observe_source": "804337 Barbaric Rage Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 21 (SPELLMOD_GLOBAL_COOLDOWN) BasePoints -501 + 1 = -500 ms flat on the Barbarian class mask, CasterAuraState 17 (Spell.dbc). Ancestral Strike 802450 and Disembowel 520716 are instant, StartRecoveryTime 1500 ms, no cooldown. Setup cast of 802450 at the dummy, then 520716 attempted 1150 ms later; the refusal code is the one the first read gives for a global cooldown not yet over. Calibration: no enrage aura, 804337 learned between the phases, 1150 ms wait: accepted in both phases (the 1500 ms global cooldown is over); with gcd_base_holds it brackets the offset between the harness wait and the global cooldown.",
+      "variant": "gcd_base_ends"
+    },
+    {
+      "spell": 707764,
+      "kind": "metric_delta",
+      "trigger_spell": 707764,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 40,
+      "disable_regeneration": true,
+      "select_dummy": true,
+      "caster_health": [
+        20000,
+        20000
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "quote": "and giving direct damage taken a chance to restore 10 Energy.",
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 20,
+        "gap_ms": 1000,
+        "lead_ms": 500,
+        "hit": true
+      },
+      "name": "Spirit of Conflict (direct damage taken can restore Energy)",
+      "label_suffix": "conflict_gain",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 525010
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "observe_source": "707764 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 525010 (Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 3 Energy, BasePoints 9 + 1 = 10), DBC ProcChance 30 (Spell.dbc); no rate is stated in the tooltip. Fixture: Damage 100 (TEST) 2653 (Fire, direct, 100) cast 20 times, 1000 ms apart, by the dummy at the caster as an ordinary cast whose hit cannot miss (dummy_casts_at_caster, hit); Spirit of Conflict really cast on the caster in the after phase only. Energy of the caster is 10 after the Spirit's 30 Energy cost (set to 40 before the cast, regeneration off), so a gain of 10 is never capped. At the server's 30% a correct server reads 0 energizes of 525010 in 20 hits with probability 0.7^20 = 0.08%; without the Spirit (before phase) 0.",
+      "variant": "conflict_gain"
+    },
+    {
+      "spell": 707764,
+      "kind": "metric_delta",
+      "trigger_spell": 707764,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 40,
+      "disable_regeneration": true,
+      "select_dummy": true,
+      "caster_health": [
+        20000,
+        20000
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "quote": "and giving direct damage taken a chance to restore 10 Energy.",
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 20,
+        "gap_ms": 1000,
+        "lead_ms": 500,
+        "hit": true
+      },
+      "name": "Spirit of Conflict (each Energy gain is 10)",
+      "label_suffix": "conflict_amount",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 525010
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "after_at_least": 10,
+      "same_arm_ratio": {
+        "metric": "spell_energize_count",
+        "fields": {
+          "spell": 525010
+        },
+        "ratio": 10,
+        "tolerance": 0,
+        "least": 1,
+        "source": "restore 10 Energy (707764 tooltip; 525010 Effect[0] BasePoints 9 + 1 = 10)"
+      },
+      "observe_source": "707764 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 525010 (Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 3 Energy, BasePoints 9 + 1 = 10), DBC ProcChance 30 (Spell.dbc); no rate is stated in the tooltip. Fixture: Damage 100 (TEST) 2653 (Fire, direct, 100) cast 20 times, 1000 ms apart, by the dummy at the caster as an ordinary cast whose hit cannot miss (dummy_casts_at_caster, hit); Spirit of Conflict really cast on the caster in the after phase only. The total Energy of 525010 energizes over their count in the after phase is exactly 10 per gain; fewer than one gain in 20 hits is unmeasured (0.08% at 30%).",
+      "variant": "conflict_amount"
+    },
+    {
+      "spell": 560446,
+      "name": "Ancestral Trauma (Ancestral Strike effect value at the reference Strength)",
+      "kind": "metric_delta",
+      "label_suffix": "strike_str",
+      "variant": "strike_str",
+      "quote": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 560446,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 802450,
+        "effect": 0
+      },
+      "before_expected": 291,
+      "expected": 316,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The server's own Strength term (owner ruling Q-bb-6 = B): 0.3 x Strength added to the effect value, a documented local choice (AscensionBarbarianCompletion.cpp:279-281; docs/coa/barbarian-completion.md, Ancestral Trauma row), not a tooltip number. 802450 Ancestral Strike Effect[0] BasePoints 290 + 1; 501009 Crush Effect[2] BasePoints 533 + 1; reference Strength 86 (reference_stats); 339000 QA Test +100 Strength (aura 29, BasePoints 99 + 1); CalcValue truncates: int(291 + 25.8) = 316, int(291 + 55.8) = 346, int(534 + 25.8) = 559, int(534 + 55.8) = 589 (Spell.dbc). Read through the harness metric spell_effect_value, a readback of the server's computed effect value. "
+    },
+    {
+      "spell": 560446,
+      "name": "Ancestral Trauma (Ancestral Strike effect value with +100 Strength)",
+      "kind": "metric_delta",
+      "label_suffix": "strike_str_100",
+      "variant": "strike_str_100",
+      "quote": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 560446,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 802450,
+        "effect": 0
+      },
+      "before_expected": 291,
+      "expected": 346,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The server's own Strength term (owner ruling Q-bb-6 = B): 0.3 x Strength added to the effect value, a documented local choice (AscensionBarbarianCompletion.cpp:279-281; docs/coa/barbarian-completion.md, Ancestral Trauma row), not a tooltip number. 802450 Ancestral Strike Effect[0] BasePoints 290 + 1; 501009 Crush Effect[2] BasePoints 533 + 1; reference Strength 86 (reference_stats); 339000 QA Test +100 Strength (aura 29, BasePoints 99 + 1); CalcValue truncates: int(291 + 25.8) = 316, int(291 + 55.8) = 346, int(534 + 25.8) = 559, int(534 + 55.8) = 589 (Spell.dbc). Read through the harness metric spell_effect_value, a readback of the server's computed effect value. ",
+      "phase_auras": [
+        [
+          339000,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 560446,
+      "name": "Ancestral Trauma (Crush effect value at the reference Strength)",
+      "kind": "metric_delta",
+      "label_suffix": "crush_str",
+      "variant": "crush_str",
+      "quote": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 560446,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 501009,
+        "effect": 2
+      },
+      "before_expected": 534,
+      "expected": 559,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The server's own Strength term (owner ruling Q-bb-6 = B): 0.3 x Strength added to the effect value, a documented local choice (AscensionBarbarianCompletion.cpp:279-281; docs/coa/barbarian-completion.md, Ancestral Trauma row), not a tooltip number. 802450 Ancestral Strike Effect[0] BasePoints 290 + 1; 501009 Crush Effect[2] BasePoints 533 + 1; reference Strength 86 (reference_stats); 339000 QA Test +100 Strength (aura 29, BasePoints 99 + 1); CalcValue truncates: int(291 + 25.8) = 316, int(291 + 55.8) = 346, int(534 + 25.8) = 559, int(534 + 55.8) = 589 (Spell.dbc). Read through the harness metric spell_effect_value, a readback of the server's computed effect value. "
+    },
+    {
+      "spell": 560446,
+      "name": "Ancestral Trauma (Crush effect value with +100 Strength)",
+      "kind": "metric_delta",
+      "label_suffix": "crush_str_100",
+      "variant": "crush_str_100",
+      "quote": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 560446,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 501009,
+        "effect": 2
+      },
+      "before_expected": 534,
+      "expected": 589,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The server's own Strength term (owner ruling Q-bb-6 = B): 0.3 x Strength added to the effect value, a documented local choice (AscensionBarbarianCompletion.cpp:279-281; docs/coa/barbarian-completion.md, Ancestral Trauma row), not a tooltip number. 802450 Ancestral Strike Effect[0] BasePoints 290 + 1; 501009 Crush Effect[2] BasePoints 533 + 1; reference Strength 86 (reference_stats); 339000 QA Test +100 Strength (aura 29, BasePoints 99 + 1); CalcValue truncates: int(291 + 25.8) = 316, int(291 + 55.8) = 346, int(534 + 25.8) = 559, int(534 + 55.8) = 589 (Spell.dbc). Read through the harness metric spell_effect_value, a readback of the server's computed effect value. ",
+      "phase_auras": [
+        [
+          339000,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707721,
+      "name": "Iron Gut (poison duration -30 percent, vehicle Poisonous Stab)",
+      "kind": "duration_ratio",
+      "label_suffix": "poison_7357",
+      "variant": "poison_7357",
+      "quote": "Increases your chance to resist poison effects and reduces the duration of poison effects on you by $s1%.",
+      "expected_ratio": 0.7,
+      "vehicle_spell": 7357,
+      "striker_entry": 36,
+      "striker_melee_hit_bonus": true,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "707721 Effect[0] aura 245 SPELL_AURA_MOD_AURA_DURATION_BY_DISPEL MiscValue 4 (poison) BasePoints -31 + 1 = -30% ($s1), Effect[1] aura 178 SPELL_AURA_MOD_DEBUFF_RESISTANCE MiscValue 4 BasePoints 29 + 1 = +30 (Spell.dbc). The vehicle Poisonous Stab 7357 (Dispel 4 poison, DmgClass 2 melee: it goes to MeleeSpellHitResult, which never reads aura 178 (Unit.cpp:4257-4261), so the talent cannot resist its own test) is cast at the caster by the striker once before and once after the learn; the striker has a melee hit bonus of 100 and the caster's dodge and parry are zeroed. "
+    },
+    {
+      "spell": 707721,
+      "name": "Iron Gut (poison duration -30 percent, vehicle Mutated Blood)",
+      "kind": "duration_ratio",
+      "label_suffix": "poison_37950",
+      "variant": "poison_37950",
+      "quote": "Increases your chance to resist poison effects and reduces the duration of poison effects on you by $s1%.",
+      "expected_ratio": 0.7,
+      "vehicle_spell": 37950,
+      "striker_entry": 36,
+      "striker_melee_hit_bonus": true,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "707721 Effect[0] aura 245 SPELL_AURA_MOD_AURA_DURATION_BY_DISPEL MiscValue 4 (poison) BasePoints -31 + 1 = -30% ($s1), Effect[1] aura 178 SPELL_AURA_MOD_DEBUFF_RESISTANCE MiscValue 4 BasePoints 29 + 1 = +30 (Spell.dbc). The vehicle Mutated Blood 37950 (Dispel 4 poison, DmgClass 2 melee: it goes to MeleeSpellHitResult, which never reads aura 178 (Unit.cpp:4257-4261), so the talent cannot resist its own test) is cast at the caster by the striker once before and once after the learn; the striker has a melee hit bonus of 100 and the caster's dodge and parry are zeroed. "
+    },
+    {
+      "spell": 560446,
+      "name": "Ancestral Trauma (Ancestral Strike hits +38.67% with +1000 Strength)",
+      "kind": "hit_ratio",
+      "label_suffix": "strike_hits",
+      "variant": "strike_hits",
+      "quote": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
+      "observe_spell": 802450,
+      "expected": 1.3867,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "trials": 100,
+      "min_trials": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ],
+          [
+            339000,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            339000,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ],
+          [
+            339000,
+            1
+          ],
+          [
+            560446,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            339000,
+            0,
+            1000
+          ]
+        ]
+      },
+      "expected_source": "The server's own Strength term (owner ruling Q-bb-6 = B): 0.3 x Strength added to the effect value, a documented local choice (AscensionBarbarianCompletion.cpp:279-281; docs/coa/barbarian-completion.md, Ancestral Trauma row), not a tooltip number. 802450 Ancestral Strike Effect[0] BasePoints 290 + 1; 501009 Crush Effect[2] BasePoints 533 + 1; reference Strength 86 (reference_stats); 339000 QA Test +100 Strength (aura 29, BasePoints 99 + 1); CalcValue truncates: int(291 + 25.8) = 316, int(291 + 55.8) = 346, int(534 + 25.8) = 559, int(534 + 55.8) = 589 (Spell.dbc). Read through the harness metric spell_effect_value, a readback of the server's computed effect value. Real Ancestral Strike 802450 hits (tooltip ${$m1+0+$AP*0.4}), non-critical, on the dummy: control holds QA Test 339000 set to +1000 (Strength and attack power, one attack power per Strength, StatSystem.cpp:523-526), treatment adds 560446 as an aura. Expected mean ratio (291 + 0.4 x 1379 + 0.3 x 1086) / (291 + 0.4 x 1379) = 1.3867 from Strength 86 + 1000 and attack power 379 + 1000; without the term the ratio is 1.0, with 0.2 it would be 1.2578. The weapon-speed factor (AscensionBarbarianCompletion.cpp:539-541), the done modifiers and armor multiply both arms alike. Spell penetration 823764 and the neutral enrage carrier 705213 as in the other Ancestral Strike hit_ratio entries."
+    },
+    {
+      "spell": 707721,
+      "name": "Iron Gut (poison resist +30 points)",
+      "kind": "taken_hit",
+      "variant": "poison_resist",
+      "label_suffix": "poison_resist",
+      "judge": "resist_rate",
+      "expected_points": 30,
+      "quote": "Increases your chance to resist poison effects and reduces the duration of poison effects on you by $s1%.",
+      "strike_spell": 25809,
+      "trials": 800,
+      "parts": 28,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              707721,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "707721 Effect[1] aura 178 SPELL_AURA_MOD_DEBUFF_RESISTANCE MiscValue 4 (poison), BasePoints 29 + 1 = +30 ($s1; Spell.dbc). Unit::MagicSpellHitResult adds the amount x 100 to the resist roll of a negative magic-class spell of that Dispel type (Unit.cpp:4156-4157). A level 60 striker (entry 36) casts Crippling Poison 25809 (Dispel 4 poison, DmgClass 1 magic, one aura effect on the target) at the caster; each trial reads whether 25809 is on the caster 300 ms later and removes it. The control arm (707721 absent) resists at the same-level creature miss chance; the treatment arm (the passive set on the caster with the harness set_aura, as the Blightcap Ingestion 560282 entry: a resist_rate arm takes no real learn) must resist 30 points more often. 800 trials per arm in each of 28 pooled parts."
     }
   ],
   "player_observations": [],
