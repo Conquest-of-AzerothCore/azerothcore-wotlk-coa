@@ -21,6 +21,9 @@
 - `ally_setup_casts` may carry `target`, the entry's `bind_owned` id: the ally casts at the caster's creature of that
   entry. Without the key the generated scenario and model are unchanged.
 
+- `ally_setup_casts` may carry `auras` (`[spell, stacks]`), set on the ally before its casts. Ember Touch needs an Ember
+  on its caster, and `phase_auras` on the ally stay reserved to `ally_arm` entries.
+
 ## Consequences
 
 - The change is test-only: the harness runs in the gameplay test server, with no in-game effect.

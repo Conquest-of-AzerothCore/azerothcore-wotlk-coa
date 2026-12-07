@@ -61,6 +61,18 @@ class AllySetupCastsTests(unittest.TestCase):
         self.assertLess(bind, cast)
         self.assertIn('target_owner', scenario['contract'])
 
+    def test_the_ally_is_given_its_auras_before_its_casts(self):
+        scenario = scenario_of(gravesite_entry(ally_setup_casts={'spells': [ENDBRINGER], 'auras': [[807533, 3]]}))
+        run.validate(scenario)
+        steps = scenario['steps']
+        given = steps.index({'action': 'set_aura', 'actor': 'caster', 'spell': 807533, 'stacks': 3, 'target': 'ally'})
+        cast, = [index for index, step in enumerate(steps)
+                 if step['action'] == 'cast' and step['actor'] == 'ally']
+        self.assertLess(given, cast)
+        for auras in ([807533], [[807533]], [[807533, 0]], 807533):
+            with self.subTest(auras=auras), self.assertRaises(ValueError):
+                scenario_of(gravesite_entry(ally_setup_casts={'spells': [ENDBRINGER], 'auras': auras}))
+
     def test_a_target_without_its_bound_creature_is_refused(self):
         casts = {'spells': [ENDBRINGER], 'target': 'owned_phoenix'}
         for bound in (None, {'entry': 50258, 'as': 'owned_other'}):
