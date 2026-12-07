@@ -822,7 +822,11 @@ public:
     {
         ManastormClientUIFixes::ResetObjectiveHighlight(player);
         if (player)
-            ManastormRewards::Instance().InvalidateCharacterCache(player->GetGUID().GetCounter());
+        {
+            ObjectGuid::LowType const guid = player->GetGUID().GetCounter();
+            ManastormRewards::Instance().InvalidateCharacterCache(guid);
+            ManastormClientBridge::Instance().ClearPendingLoadoutUpdates(guid);
+        }
     }
 
     void OnPlayerDeleteFromDB(CharacterDatabaseTransaction transaction, uint32 guid) override
