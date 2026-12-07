@@ -56,9 +56,11 @@ def check(spec, bound: BoundOwned | None):
     if holders - {bound.unit}:
         raise ValueError(f'{spec.spell} sets phase auras on {sorted(holders - {bound.unit})}, not on the {NAME} '
                          f'creature {bound.unit}')
-    if bound.unit not in (spec.measure_actor, spec.fields.get('target')) and not holders:
-        raise ValueError(f'{spec.spell} {NAME} {bound.unit} is read by the entry (measure_actor or fields target) '
-                         f'or holds its phase auras')
+    casts = dict(spec.options).get('ally_setup_casts')
+    aimed = casts is not None and casts.target == bound.unit
+    if bound.unit not in (spec.measure_actor, spec.fields.get('target')) and not holders and not aimed:
+        raise ValueError(f'{spec.spell} {NAME} {bound.unit} is read by the entry (measure_actor or fields target), '
+                         f'holds its phase auras or is the ally_setup_casts target')
 
 
 def references(step: dict, unit: str) -> bool:

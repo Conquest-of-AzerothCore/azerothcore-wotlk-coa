@@ -47,6 +47,26 @@ class AllySetupCastsTests(unittest.TestCase):
         self.assertEqual(steps[go]['equals'], 1)
         self.assertIn('in the after phase only', scenario['contract'])
 
+    def test_the_ally_casts_at_the_casters_bound_creature(self):
+        entry = gravesite_entry(ally_setup_casts={'spells': [ENDBRINGER], 'target': 'owned_phoenix'},
+                                bind_owned={'entry': 50258, 'as': 'owned_phoenix', 'summon': 800796})
+        scenario = scenario_of(entry)
+        run.validate(scenario)
+        steps = scenario['steps']
+        cast, = [index for index, step in enumerate(steps)
+                 if step['action'] == 'cast' and step['actor'] == 'ally']
+        self.assertEqual(steps[cast], {'action': 'cast', 'actor': 'ally', 'spell': ENDBRINGER,
+                                       'target_owner': 'caster', 'target_owned_entry': 50258})
+        bind, = [index for index, step in enumerate(steps) if step['action'] == 'bind_nearby']
+        self.assertLess(bind, cast)
+        self.assertIn('target_owner', scenario['contract'])
+
+    def test_a_target_without_its_bound_creature_is_refused(self):
+        casts = {'spells': [ENDBRINGER], 'target': 'owned_phoenix'}
+        for bound in (None, {'entry': 50258, 'as': 'owned_other'}):
+            with self.subTest(bound=bound), self.assertRaises(ValueError):
+                scenario_of(gravesite_entry(ally_setup_casts=casts, bind_owned=bound))
+
     def test_without_the_option_there_is_no_ally(self):
         scenario = scenario_of(gravesite_entry(ally_setup_casts=None))
         self.assertEqual([player['id'] for player in scenario['players']], ['caster'])
