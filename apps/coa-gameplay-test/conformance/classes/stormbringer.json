@@ -6697,6 +6697,171 @@
       "void_on_cast_failure": true,
       "observe_source": "Improved Forked Lightning 300597 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS) BasePoints 0 + 1 = 1 ($s1) on Forked Lightning 582304: without the passive one cast strikes exactly 4 of the dummies (chain_cap of 582304, ok x2 in lot C); with it, six dummies in a line (the primary and five more) take exactly 5 hits.",
       "gate_spell": 300597
+    },
+    {
+      "spell": 300606,
+      "name": "Tome of Lightning 300606 (critical strike chance +2%)",
+      "kind": "metric_delta",
+      "variant": "spell_crit",
+      "label_suffix": "spell_crit",
+      "quote": "Increases your critical strike chance by",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tome of Lightning 300606 Effect[1] aura 290 MOD_CRIT_PCT BasePoints 1 + 1 = +2% ($s2): the caster Nature spell critical chance read around a real timed self cast of Greatness 60229 before and after a real learn of the passive (the Aether Mastery 807462 spell_crit design).",
+      "gate_spell": 300606,
+      "expected_gain": 2
+    },
+    {
+      "spell": 560568,
+      "name": "Electrifying Aura 560568 (the ally gains +3% critical strike chance)",
+      "kind": "metric_delta",
+      "variant": "ally_crit",
+      "label_suffix": "ally_crit",
+      "quote": "Increases critical strike chance of all party and raid members by",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": true,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0.01,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Electrifying Aura 560568 Effect[0] APPLY_AREA_AURA_RAID aura 290 MOD_CRIT_PCT BasePoints 2 + 1 = +3% ($s1): the grouped ally Nature spell critical chance read around a real timed cast of Greatness 60229 before and after a real learn of the passive.",
+      "gate_spell": 560568,
+      "expected_gain": 3,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 560030,
+      "name": "Lightning Cage 560030 (generates 50 Static)",
+      "kind": "metric_delta",
+      "variant": "cage_static",
+      "label_suffix": "cage_static",
+      "quote": "Generates 50",
+      "trigger_spell": 560030,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lightning Cage 560030 tooltip 'Generates 50 Static': Static 803102 read before (no cast) and 800 ms after a real self cast."
+    },
+    {
+      "spell": 560030,
+      "name": "Lightning Cage 560030 (still up 29700 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "cage_held",
+      "label_suffix": "cage_held",
+      "quote": "Ascend into the air",
+      "trigger_spell": 560030,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 560030
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 29700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lightning Cage 560030 DurationIndex 9 = 30000 ms ($d): the aura is on the caster 29700 ms after a real cast and gone 30300 ms after it."
+    },
+    {
+      "spell": 560030,
+      "name": "Lightning Cage 560030 (gone 30300 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "cage_gone",
+      "label_suffix": "cage_gone",
+      "quote": "Ascend into the air",
+      "trigger_spell": 560030,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 560030
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 30300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lightning Cage 560030 DurationIndex 9 = 30000 ms ($d): the aura is on the caster 29700 ms after a real cast and gone 30300 ms after it."
+    },
+    {
+      "spell": 560030,
+      "name": "Lightning Cage 560030 (a damaging spell inside the cage generates 20 more Static: Shock 20 -> 90 with the cast 50)",
+      "kind": "metric_delta",
+      "variant": "cage_hit",
+      "label_suffix": "cage_hit",
+      "quote": "damaging spells generate 20",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 20,
+      "expected": 90,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lightning Cage 560030: generates 50 Static at the cast, then damaging spells generate 20 Static more. Static cleared in each phase. The before phase casts Shock 504634 alone (+20 with Call Lightning known): 20. The after phase casts Cage on the caster first (setup, +50), then Shock (+20 and +20): 90.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        560030
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1600
     }
   ],
   "player_observations": [],
