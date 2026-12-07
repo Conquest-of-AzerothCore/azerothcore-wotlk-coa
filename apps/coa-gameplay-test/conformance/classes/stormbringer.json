@@ -570,6 +570,430 @@
       "before_expected": 50,
       "expected": 60,
       "wait_ms": 500
+    },
+    {
+      "spell": 567520,
+      "name": "Arm of Thorim (depletes all Static)",
+      "kind": "metric_delta",
+      "variant": "static_all",
+      "label_suffix": "static_all",
+      "quote": "Depletes All Static",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Arm of Thorim 567520 tooltip 'Depletes All Static' (CasterAuraSpell 803102 itself). Static 100 set in each phase; the before phase casts nothing and reads 100, the after phase casts 567520 at the dummy and reads 4000 ms later (cast time grows with Static, claim 318 under measurement)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 567520,
+      "quote": "Damage and cast time increased based on",
+      "observe_spell": 567520,
+      "name": "Arm of Thorim diag landed hit Static 1 then 100",
+      "variant": "hit_1_100",
+      "label_suffix": "hit_1_100",
+      "expected": 20,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 30,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "expected_source": "diagnostic"
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 567520,
+      "quote": "Damage and cast time increased based on",
+      "observe_spell": 567520,
+      "name": "Arm of Thorim diag landed hit Static 1 then 50",
+      "variant": "hit_1_50",
+      "label_suffix": "hit_1_50",
+      "expected": 20,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 30,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            50
+          ]
+        ]
+      },
+      "expected_source": "diagnostic"
+    },
+    {
+      "spell": 582304,
+      "name": "Forked Lightning (generates 5 Static per enemy struck, 1 enemies)",
+      "kind": "metric_delta",
+      "variant": "static_per_enemy_1",
+      "label_suffix": "static_per_enemy_1",
+      "quote": "Generates 5",
+      "trigger_spell": 582304,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Forked Lightning 582304 tooltip 'Generates 5 Static for each enemy struck' (EffectChainTarget[0] 4, M-1-4: +5 per enemy struck, N dummies give +5N). Static 803102 cleared in the phase; the before phase is uncast and reads 0; the after phase casts 582304 (cast time 2000 ms) at the primary dummy alone and reads 2600 ms later.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 2600
+    },
+    {
+      "spell": 582304,
+      "name": "Forked Lightning (generates 5 Static per enemy struck, 2 enemies)",
+      "kind": "metric_delta",
+      "variant": "static_per_enemy_2",
+      "label_suffix": "static_per_enemy_2",
+      "quote": "Generates 5",
+      "trigger_spell": 582304,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Forked Lightning 582304 tooltip 'Generates 5 Static for each enemy struck' (EffectChainTarget[0] 4, M-1-4: +5 per enemy struck, N dummies give +5N). Static 803102 cleared in the phase; the before phase is uncast and reads 0; the after phase casts 582304 (cast time 2000 ms) at the primary dummy and 1 more dummies within the chain and reads 2600 ms later.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 2600,
+      "area_dummies": [
+        4
+      ]
+    },
+    {
+      "spell": 582304,
+      "name": "Forked Lightning (generates 5 Static per enemy struck, 4 enemies)",
+      "kind": "metric_delta",
+      "variant": "static_per_enemy_4",
+      "label_suffix": "static_per_enemy_4",
+      "quote": "Generates 5",
+      "trigger_spell": 582304,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Forked Lightning 582304 tooltip 'Generates 5 Static for each enemy struck' (EffectChainTarget[0] 4, M-1-4: +5 per enemy struck, N dummies give +5N). Static 803102 cleared in the phase; the before phase is uncast and reads 0; the after phase casts 582304 (cast time 2000 ms) at the primary dummy and 3 more dummies within the chain and reads 2600 ms later.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 20,
+      "wait_ms": 2600,
+      "area_dummies": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "spell": 582304,
+      "name": "Forked Lightning (bounces to up to 4 enemies)",
+      "kind": "metric_delta",
+      "variant": "chain_cap",
+      "label_suffix": "chain_cap",
+      "quote": "bouncing to up to",
+      "trigger_spell": 582304,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582304,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Forked Lightning 582304 tooltip 'bouncing to up to ${$x1} enemies' ($x1 = EffectChainTarget[0] = 4). Five dummies in a line (the primary and four more within the chain): one cast strikes exactly 4 of them, counted as the sum of spell_damage_count of 582304 over the five (area_sum)."
+    },
+    {
+      "spell": 501409,
+      "name": "Volt (generates 2 Static per tick, first tick)",
+      "kind": "metric_delta",
+      "variant": "static_tick",
+      "label_suffix": "static_tick",
+      "quote": "Generates 2",
+      "trigger_spell": 501409,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Volt 501409 tooltip 'Generates 2 Static per tick' (Q-sb-2: lots prove the tooltip value 2; DBC periodic Amplitude 3000 ms, DurationIndex 85 = 18 s). Static 803102 cleared in the phase; before phase uncast reads 0; after phase casts 501409 at the dummy (instant) and reads 3600 ms later: one tick, +2.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 3600
+    },
+    {
+      "spell": 501409,
+      "name": "Volt (generates 2 Static per tick, six ticks over 18 s)",
+      "kind": "metric_delta",
+      "variant": "static_total",
+      "label_suffix": "static_total",
+      "quote": "Generates 2",
+      "trigger_spell": 501409,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Volt 501409 tooltip 'Generates 2 Static per tick', 6 ticks over the 18 s duration (Amplitude 3000 ms). Static cleared in the phase; after phase casts 501409 and reads 18600 ms later (the aura has just ended): exactly 12, no gain on the cast itself and none after the last tick.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 12,
+      "wait_ms": 18600
+    },
+    {
+      "spell": 681110,
+      "name": "Storm Ascendance (damaging spells generate 10 more Static)",
+      "kind": "metric_delta",
+      "variant": "static_gain",
+      "label_suffix": "static_gain",
+      "quote": "generate an additional 10",
+      "trigger_spell": 504634,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Storm Ascendance 681110 tooltip 'In addition, your damaging spells now generate an additional 10 Static. Can only occur once every sec.' (DBC effect 0 PROC_TRIGGER_SPELL 804084 ProcChance 100; spell_proc Cooldown 1000, M-1-4/W3). Static cleared in each phase. The before phase (control) casts Shock 504634 (+20 Static, Call Lightning known) and reads 20; the after phase casts 681110 on the caster first (setup_only_after, 1600 ms later the trigger). The trigger Shock then reads 30.",
+      "target": "dummy",
+      "setup_casts": [
+        681110
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 20,
+      "expected": 30,
+      "wait_ms": 2600
+    },
+    {
+      "spell": 681110,
+      "name": "Storm Ascendance (once every second: four simultaneous hits give one gain)",
+      "kind": "metric_delta",
+      "variant": "static_ics",
+      "label_suffix": "static_ics",
+      "quote": "once every",
+      "trigger_spell": 582304,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Storm Ascendance 681110 tooltip 'In addition, your damaging spells now generate an additional 10 Static. Can only occur once every sec.' (DBC effect 0 PROC_TRIGGER_SPELL 804084 ProcChance 100; spell_proc Cooldown 1000, M-1-4/W3). Static cleared in each phase. The before phase (control) casts Forked Lightning 582304 at four dummies (+5 each = 20) and reads 20; the after phase sets the Storm Ascendance aura 681110 (harness set_aura, a precondition: its proc is effect 0). The after phase reads 30: 20 from the four enemies struck plus one 10 for the four damage events inside the same second (W3; without the cooldown 60).",
+      "target": "dummy",
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 20,
+      "expected": 30,
+      "wait_ms": 2600,
+      "after_auras": [
+        [
+          681110,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
