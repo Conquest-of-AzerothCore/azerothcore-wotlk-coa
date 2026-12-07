@@ -1206,6 +1206,118 @@
       "internal_cooldown_ms": 0,
       "base_mana_per_attempt": true,
       "sized_attempts": 13455
+    },
+    {
+      "aura": 653211,
+      "name": "Fire Engraving (Firebrand) with Burned Etching",
+      "tooltip": "Your direct damage has a $h% chance to proc: Firebrand 653210 applied to the target.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 801179
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653210,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653211 (aura 42 PROC_TRIGGER_SPELL): 653210; Firebrand 653210 applied to the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653211 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 30, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653211 (roller 653211): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653211": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653211": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653211,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653211 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ],
+      "chance_modifiers": [
+        [
+          500476,
+          500475,
+          1
+        ]
+      ]
+    },
+    {
+      "aura": 653219,
+      "name": "Earth Engraving (Nature burst) with Earthen Fists held",
+      "tooltip": "Your direct damage has a $653221h% chance to proc: Earth burst 653272 cast at the target.",
+      "chance_token": "$653221h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653272,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653219 (aura 42 PROC_TRIGGER_SPELL): 653272; Earth burst 653272 cast at the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653219 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 15, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653219 (roller 653221): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653219": {
+          "ProcChance": 100,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "653221": {
+          "ProcChance": 15,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653221": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653219,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653219 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        },
+        {
+          "spell": 806982,
+          "stacks": 1,
+          "source": "precondition fixture: Earthen Fists 806982 (Effect[1] SPELLMOD_CHANCE_OF_SUCCESS +10 per stack on the Earth Engraving), held by the harness before every Elemental Burst; the claim is that the held aura raises the Earth roll"
+        }
+      ],
+      "chance_modifiers": [
+        [
+          806982,
+          806982,
+          1
+        ]
+      ]
     }
   ],
   "triggers": [
@@ -25049,6 +25161,77 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 712308,
+      "name": "Leyfrost (the next spell window lasts 15 sec after the last critical Hoarfrost tick)",
+      "kind": "metric_delta",
+      "variant": "window_last_tick",
+      "label_suffix": "window_last_tick",
+      "quote": "Critical strikes with Hoarfrost now cause your next spell within $712464d to cast as if the target were Frozen.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 712464,
+        "caster": "caster"
+      },
+      "wait_ms": 35700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712464 DurationIndex 8 = 15000 ms ($712464d), applied by every critical Hoarfrost tick with Leyfrost 712308 learned (forced melee crit, Runic Invocation 807204 lets ticks crit) and refreshed by each one. Hoarfrost 572737 lasts 21000 ms (DurationIndex 86) with a 3000 ms periodic damage effect and SPELL_ATTR5_EXTRA_INITIAL_PERIOD: ticks at 0, 3000, ... 21000 ms, the last at the end of the aura. The window therefore ends 21000 + 15000 = 36000 ms after the cast: the aura 712464 on the caster is read present at 35700 ms and gone 600 ms later (0 in the phase without the talent, no cast).",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        572737,
+        807204
+      ],
+      "force_crit": "melee",
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          35450,
+          35900
+        ],
+        "expired": [
+          36100,
+          36550
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 802669,
+      "name": "Mind Over Matter 802669 (Ley Lock lockout lasts 0.5 sec longer)",
+      "kind": "school_lockout",
+      "variant": "lockout_talent",
+      "label_suffix": "lockout_talent",
+      "quote": "Increases the duration of Ley Lock by $/1000;S1 sec.",
+      "interrupt_spell": 800995,
+      "cast_spell": 800995,
+      "channel_spell": 12051,
+      "lockout_from_cast_end": true,
+      "ten_percent_shift": true,
+      "observe_source": "Ley Lock 800995 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST, DurationIndex 66 = 2500 ms ($d). The dummy channels Evocation 12051 (Arcane, PreventionType 1): the Arcane lock from the first cast is polled from the cast end and judged at 2500 ms; Mind Over Matter 802669 is then learned and a second real cast locks for 2500 + 500 = 3000 ms (ADR 1614 talent arm, lockout_from_cast_end, judged at 10%).",
+      "talent_arm": {
+        "effect": 0,
+        "source": "802669 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION), BasePoints 499 + 1 = +500 ms on the Ley Lock class mask"
+      }
     }
   ],
   "player_observations": [],
