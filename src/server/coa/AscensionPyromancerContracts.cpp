@@ -92,6 +92,8 @@ void ApplyContracts(SpellInfo* info)
         info->MaxAffectedTargets = info->Effects[EFFECT_0].ChainTarget;
         info->Effects[EFFECT_0].ChainTarget = 0;
     }
+    if (id == 805378)
+        info->Effects[EFFECT_0].SpellClassMask = flag96();
     if (id == 680962 || id == 807403 || id == 520826)
         for (uint8 slot = 1; slot < MAX_SPELL_EFFECTS; ++slot)
         {
