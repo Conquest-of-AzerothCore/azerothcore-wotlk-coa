@@ -386,6 +386,100 @@
           "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist (monster linear magic resistance, standing fact of the plan)"
         }
       ]
+    },
+    {
+      "aura": 707542,
+      "name": "Binder of Storms",
+      "tooltip": "Damage dealt by |cff4fd1c5Conduction|r now has a $h% chance to summon a |cffffffffThunder Orb|r.@s:801802:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 807716
+      },
+      "trigger_text": "Damage dealt by Conduction",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 801802,
+      "events_per_proc": 1,
+      "proc_spell_source": "EffectTriggerSpell[0] of 707542 (aura 42 PROC_TRIGGER_SPELL): Summon: Thunder Orb 801802 (Effect[0] SUMMON of creature 50074, Effect[1] trigger 804084)",
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 707542 selects Conduction 567560 (SpellFamilyName 22, SpellFamilyMask0 32768, ProcFlags 65536, Chance 60, AttributesMask 2 so a triggered cast can proc, #12920). Trigger: a landed Deluge 807716, which casts one Conduction per struck enemy (AscensionStormbringerTalents.cpp:301-302, DELUGE_FAMILY_FLAG_ONE); one Conduction hit and one roll per cast on one dummy; M-1-5 W4 chance and W6.",
+      "dbc": {
+        "707542": {
+          "ProcChance": 60,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "707542": {
+          "ProcFlags": 65536,
+          "Chance": 60,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "dummy_distance": 8,
+      "attempt_auras": [
+        {
+          "spell": 803102,
+          "stacks": 100,
+          "source": "precondition fixture, not the subject: Deluge 807716 depletes 50 Static (803102), the cost rule needs 50 stacks (AscensionCustomResourceData.h:499-530); the C0 cast failed SPELL_FAILED_NO_POWER (85)"
+        },
+        {
+          "spell": 707050,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: CasterAuraSpell 707050 of Deluge 807716 (the server strips it when Static is below its threshold; cast_auras of the class file)"
+        },
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist (monster linear magic resistance, standing fact of the plan)"
+        }
+      ]
+    },
+    {
+      "aura": 706434,
+      "name": "Spheres of Power",
+      "tooltip": "Your direct damage dealt now has a $h% chance to summon a |cffffffffPower Sphere|r that will move towards your target. Can only have 1 |cffffffffPower Sphere|r up at a time.\n\n|cffffffffPower Sphere|r will redirect its movement towards enemies you cast |cffffffffStormflow|r on.\n\nUpon reaching the target, it deals ${$cond($gt($spa, $spn), $706433m1+$706433ppl1+$spa*.485, $706433m1+$706433ppl1+$spn*.485)} Spellstorm Damage to them and enemies within $706433a1 yds. ",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 504634
+      },
+      "trigger_text": "Your direct damage dealt",
+      "event_metric": "owned_creature_summon_count",
+      "event_entry": 503201,
+      "events_per_proc": 1,
+      "proc_spell_source": "AscensionStormbringerSphere.cpp stormbringer_sphere_hits: Map::SummonCreature(503201, SummonProperties 61, summoner = the caster, spell 706434); creature 503201 is EffectMiscValue[0] of 706434 (SPELL_AURA_DUMMY)",
+      "handler": "AscensionStormbringerSphere.cpp stormbringer_sphere_hits::OnSpellHitResult: one roll per landed Shock 504634 hit with damage > 0 when the caster holds 706434 and no sphere of its own is alive; the sphere flies to the dummy (3 yd) and explodes (706433) before the next cast 1500 ms later. M-1-5 W4 chance, W6 attribution.",
+      "dbc": {
+        "706434": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "dummy_distance": 3,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist"
+        }
+      ],
+      "proc_spell": 706434
     }
   ],
   "triggers": [],
@@ -7258,6 +7352,500 @@
         ]
       ],
       "observe_source": "Body of Lightning 500041 with Shock 504634 as the damaging cast: before (no Body of Lightning) the extra spell 800406 deals nothing (0); after the self cast of 500041 the Shock hit adds 800406 (Effect[0] BasePoints 74 + 1 = 75, chain 4). Per proc 75 x 1.36 = 102 (measured 101); the read at 2300 ms counts one proc (101: p22, p23, one run of p24) or two (202: p24 run 1, p25 both runs; the second event is not traced), so the band takes one or two procs, 92..215, against 0 without the cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578300,
+      "quote": "Your Electrocute can now be used while channeling Stormflow and causes it to apply Conductive.",
+      "trigger_spell": 501428,
+      "gate_spell": 578300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "expire_ms": 1700,
+      "setup_casts": [
+        572866
+      ],
+      "setup_wait_ms": 2000,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Storm Synergy (Electrocute 2 s into Stormflow leaves Conductive on the caster)",
+      "variant": "electrocute_conductive",
+      "label_suffix": "electrocute_conductive",
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 567559
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "578300 Effect[0] aura 42 proc trigger of Conductive 567559: an Electrocute cast 2000 ms into a Stormflow channel leaves one Conductive stack on the caster, none without the talent.",
+      "phase_target_health_pct": [
+        25,
+        24
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801802,
+      "name": "Thunder Orb (Summon generates 10 Static)",
+      "variant": "orb_static",
+      "label_suffix": "orb_static",
+      "quote": "generates 10 Static.",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "observe_source": "Summon: Thunder Orb 801802 Effect[1] TRIGGER_SPELL 804084 (Add 10 Static, ASCENSION_MODIFY_AURA_STACKS misc 10 on Static 803102): one cast at the dummy leaves exactly 10 Static on the caster, 0 without the cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801868,
+      "name": "Thunder Orb (Orb Shock strikes up to 3 enemies)",
+      "variant": "orb_shock_targets",
+      "label_suffix": "orb_shock_targets",
+      "quote": "Nature Damage to up to $i enemies",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "area_sum": true,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801868,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "observe_source": "Orb Shock 801868 MaxAffectedTargets 3: the orb summoned by 801802 at the dummy strikes its first pulse (SPELL_ATTR5_EXTRA_INITIAL_PERIOD of 801863) against 5 dummies standing 8 to 12 yd from the caster; the damage events of 801868 summed over the 5 dummies are exactly 3."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806411,
+      "name": "Amped Flow (Shock during Stormflow strikes one additional target)",
+      "variant": "shock_chain",
+      "label_suffix": "shock_chain",
+      "quote": "now strikes ${$567556m1-1} additional target",
+      "trigger_spell": 504634,
+      "gate_spell": 806411,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        9
+      ],
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        572866
+      ],
+      "setup_wait_ms": 1500,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504634,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Amped Flow 806411 proc trigger of 567556 (flat modifier 17 targets, 1 + die 1 = 2 chain targets on Shock mask 2048): a Shock 504634 cast 1500 ms into a Stormflow 572866 channel also lands on a second enemy 1 yd behind the primary, none without the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806411,
+      "name": "Amped Flow (the additional Shock hit lands at 75% value)",
+      "variant": "shock_chain_value",
+      "label_suffix": "shock_chain_value",
+      "quote": "now strikes ${$567556m1-1} additional target",
+      "trigger_spell": 504634,
+      "gate_spell": 806411,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        9
+      ],
+      "cast_in_before": true,
+      "tolerance": 0.075,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        572866
+      ],
+      "setup_wait_ms": 1500,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504634,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 0.75,
+      "observe_source": "Shock 504634 EffectDamageMultiplier[0] 0.75 and the 804020f1 token of the tooltip (75%): the chained hit on the second enemy over the primary hit of the same cast (increments of the damage totals, crits off by 16255 effect 0 -100). Tolerance 0.075: Shock 504634 rolls EffectBasePoints 481 + die 1..50 per target (DBC), so one chained hit over one primary hit spreads over about 0.68 to 0.83 around 0.75.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 504634,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 578299,
+      "quote": "is now increased by $s1% while channeling Stormflow.",
+      "observe_spell": 504634,
+      "name": "Unbridled Flow (raises the Shock hit by 15 percent during a Stormflow channel)",
+      "variant": "channel_hit",
+      "label_suffix": "channel_hit",
+      "expected": 1.15,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 30,
+      "parts": 6,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            803102,
+            100
+          ],
+          [
+            681016,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          572866
+        ],
+        "casts_wait_ms": 1700
+      },
+      "treatment": {
+        "learn": [
+          578299
+        ],
+        "auras": [
+          [
+            803102,
+            100
+          ],
+          [
+            681016,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          572866
+        ],
+        "casts_wait_ms": 1700
+      },
+      "expected_source": "Unbridled Flow 578299 Effect[0] aura 107 +14+1 on Stormflow's hidden effect 3 (mask 0x20, M-1-6): a Shock 504634 cast 1700 ms into a Stormflow 572866 channel lands 1.15 times the damage with the talent than without (Static 100 + marker 681016 + 823764, non-critical, six parts of 30 trials)."
+    },
+    {
+      "kind": "crit_rate",
+      "spell": 705666,
+      "variant": "burst_crit_25",
+      "label_suffix": "burst_crit_25",
+      "name": "Undertow 705666 (Drown burst critical strike chance +25 points)",
+      "quote": "Increases the critical strike chance of Drown by $s2%.",
+      "expected": 25,
+      "observe_spell": 806408,
+      "cast_spell": 572764,
+      "cast_power": 1535,
+      "dummy_distance": 8,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "wait_ms": 8300
+      },
+      "treatment": {
+        "learn": [
+          705666
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "wait_ms": 8300
+      },
+      "trials": 200,
+      "parts": 64,
+      "expected_source": "Undertow 705666 Effect[1] aura 107 SPELLMOD 7 (critical chance), BasePoints 24 + die 1 = +25 points, mask 0x100000 = family flag word 0 of the Drown burst 806408 (M-1-6): Drown 572764 at the dummy, the burst 806408 lands one periodic tick (7900 ms) later; both arms 823764, the control share is the caster's own crit chance on the burst, no forced crit."
+    },
+    {
+      "kind": "crit_rate",
+      "spell": 707796,
+      "variant": "burst_crit_50",
+      "label_suffix": "burst_crit_50",
+      "name": "Undertow 707796 (Drown burst critical strike chance +50 points)",
+      "quote": "Increases the critical strike chance of Drown by $s2%.",
+      "expected": 50,
+      "observe_spell": 806408,
+      "cast_spell": 572764,
+      "cast_power": 1535,
+      "dummy_distance": 8,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "wait_ms": 8300
+      },
+      "treatment": {
+        "learn": [
+          707796
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "wait_ms": 8300
+      },
+      "trials": 200,
+      "parts": 64,
+      "expected_source": "Undertow 707796 Effect[1] aura 107 SPELLMOD 7 (critical chance), BasePoints 49 + die 1 = +50 points, mask 0x100000 = family flag word 0 of the Drown burst 806408 (M-1-6): Drown 572764 at the dummy, the burst 806408 lands one periodic tick (7900 ms) later; both arms 823764, the control share is the caster's own crit chance on the burst, no forced crit."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705663,
+      "variant": "low_health_crit_30",
+      "label_suffix": "low_health_crit_30",
+      "name": "Lethal Current 705663 (Electrocute critical strike chance +30 points below 20% health)",
+      "quote": "Increases the critical strike chance of Electrocute by $s1% against enemies below 20% health.",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "rate": "critical",
+      "expected_points": 30,
+      "observe_spell": 501428,
+      "cast_power": 1535,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "learn": [
+          705663
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "trials": 125,
+      "parts": 200,
+      "expected_source": "Lethal Current 705663 Effect[0] aura 112 (OVERRIDE_CLASS_SCRIPTS selector 20000 condition 2 = target below 20% health, BasePoints 29 + die 1 = 30%, mask word 1 2097152 = Electrocute 501428), read by Unit::GetAscensionConditionalCombatModifier for the critical chance of a spell: Electrocute at a dummy set to 15% health before every cast, 823764 in both arms, no forced crit; the control share is the caster's own crit chance."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707797,
+      "variant": "low_health_crit_60",
+      "label_suffix": "low_health_crit_60",
+      "name": "Lethal Current 707797 (Electrocute critical strike chance +60 points below 20% health)",
+      "quote": "Increases the critical strike chance of Electrocute by $s1% against enemies below 20% health.",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "rate": "critical",
+      "expected_points": 60,
+      "observe_spell": 501428,
+      "cast_power": 1535,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "learn": [
+          707797
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "trials": 125,
+      "parts": 220,
+      "expected_source": "Lethal Current 707797 Effect[0] aura 112 (OVERRIDE_CLASS_SCRIPTS selector 20000 condition 2 = target below 20% health, BasePoints 59 + die 1 = 60%, mask word 1 2097152 = Electrocute 501428), read by Unit::GetAscensionConditionalCombatModifier for the critical chance of a spell: Electrocute at a dummy set to 15% health before every cast, 823764 in both arms, no forced crit; the control share is the caster's own crit chance."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705663,
+      "variant": "above_20_no_bonus",
+      "label_suffix": "above_20_no_bonus",
+      "name": "Lethal Current 705663 (no critical strike chance bonus at 25% health)",
+      "quote": "Increases the critical strike chance of Electrocute by $s1% against enemies below 20% health.",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "rate": "critical",
+      "expected_points": 0,
+      "observe_spell": 501428,
+      "cast_power": 1535,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 25
+      },
+      "treatment": {
+        "learn": [
+          705663
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 25
+      },
+      "trials": 125,
+      "parts": 80,
+      "expected_source": "Lethal Current 705663 Effect[0] aura 112 (OVERRIDE_CLASS_SCRIPTS selector 20000 condition 2 = target below 20% health, BasePoints 29 + die 1 = 30%, mask word 1 2097152 = Electrocute 501428), read by Unit::GetAscensionConditionalCombatModifier for the critical chance of a spell: Electrocute at a dummy set to 25% health before every cast, 823764 in both arms, no forced crit; the control share is the caster's own crit chance. The dummy stands above the 20% threshold, so no difference is expected."
     }
   ],
   "player_observations": [],
