@@ -6291,8 +6291,10 @@ void Player::CheckAreaExploreAndOutdoor()
 
     if (offset >= PLAYER_EXPLORED_ZONES_SIZE)
     {
-        LOG_DEBUG("entities.player", "Area {} explore bit {} at (X: {} Y: {}) points to field PLAYER_EXPLORED_ZONES_1 + {} ({} must be < {}).",
-            areaEntry->ID, areaEntry->exploreFlag, GetPositionX(), GetPositionY(), offset, offset, PLAYER_EXPLORED_ZONES_SIZE);
+        LOG_DEBUG("entities.player",
+            "Area {} explore bit {} at (X: {} Y: {}) points to field PLAYER_EXPLORED_ZONES_1 + {} ({} must be < {}).",
+            areaEntry->ID, areaEntry->exploreFlag, GetPositionX(), GetPositionY(),
+            offset, offset, PLAYER_EXPLORED_ZONES_SIZE);
         return;
     }
 
