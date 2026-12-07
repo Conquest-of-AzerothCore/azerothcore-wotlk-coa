@@ -11,7 +11,7 @@ MIN_ATTACK_MS = 100
 MAX_ATTACK_MS = 30000
 PASSIVE = 0
 KEYS = frozenset({'spell', 'entry', 'summon_wait_ms', 'settle_ms', 'pet_stance', 'pet_autocast', 'pet_attack_ms',
-                  'pet_attack_in_before', 'pet_auras'})
+                  'pet_attack_in_before', 'pet_auras', 'pet_health'})
 PHASES = ('before', 'after')
 
 
@@ -26,6 +26,7 @@ class SummonedPet:
     pet_attack_ms: int | None = None
     pet_attack_in_before: bool = True
     pet_auras: tuple[tuple[int, int], ...] = ()
+    pet_health: tuple[int, int | None] | None = None
 
 
 def int_in(value, low: int, high: int, field_name: str) -> int:
@@ -58,6 +59,7 @@ def parse_pet_auras(raw) -> tuple[tuple[int, int], ...]:
 
 
 def parse(raw) -> SummonedPet:
+    from metric_delta_options.tamed_pet import parse_pet_health
     if not isinstance(raw, dict) or not {'spell', 'entry', 'pet_stance'} <= set(raw) <= KEYS:
         raise ValueError(f'{NAME} must be an object with spell, entry and pet_stance and keys in {sorted(KEYS)}, not '
                          f'{raw!r}')
@@ -73,7 +75,7 @@ def parse(raw) -> SummonedPet:
                               MAX_SUMMON_WAIT_MS, 'summon_wait_ms'),
                        int_in(raw.get('settle_ms', DEFAULT_SETTLE_MS), 0, MAX_SETTLE_MS, 'settle_ms'),
                        parse_autocast(raw.get('pet_autocast')), attack_ms, in_before,
-                       parse_pet_auras(raw.get('pet_auras')))
+                       parse_pet_auras(raw.get('pet_auras')), parse_pet_health(raw.get('pet_health')))
 
 
 def check(spec, pet: SummonedPet | None):
@@ -105,6 +107,19 @@ def engaged_label(spec, after: bool) -> str:
     return f'{spec.spell} {NAME} engaged {PHASES[after]}'
 
 
+def health_steps(pet: SummonedPet) -> list[dict]:
+    from profile import CASTER
+    if pet.pet_health is None:
+        return []
+    value, maximum = pet.pet_health
+    return [{'action': 'set_health', 'actor': CASTER, 'value': value, 'pet': True,
+             **({'maximum': maximum} if maximum is not None else {})}]
+
+
+def phase_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
+    return health_steps(pet)
+
+
 def engage_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
     from behaviours import TARGET
     from profile import CASTER, measurement
@@ -129,7 +144,7 @@ def after_trigger_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
 
 
 def attack_phase_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
-    return engage_steps(spec, pet, after)
+    return health_steps(pet) + engage_steps(spec, pet, after)
 
 
 def summon_steps(class_file: dict, spec, pet: SummonedPet) -> list[dict]:
@@ -177,17 +192,25 @@ def fixtures(class_file: dict, spec, pet: SummonedPet, scenario: dict):
     autocast = (f', its autocast set to {[list(item) for item in pet.pet_autocast]}' if pet.pet_autocast else '')
     autocast += (f', the auras {[list(item) for item in pet.pet_auras]} (spell, stacks) set on it'
                  if pet.pet_auras else '')
+    health = ''
+    if pet.pet_health is not None:
+        maximum = f' of a maximum set to {pet.pet_health[1]}' if pet.pet_health[1] is not None else ''
+        health = (f' At the start of each phase, before the trigger, the pet\'s health is set to {pet.pet_health[0]}'
+                  f'{maximum} (set_health with pet).')
     scenario['contract'] += (f' The pet {pet.entry} is summoned once by a real cast of {pet.spell} after the learns '
                              f'and verified (pet_entry == {pet.entry}) before the phases, then set passive'
                              f'{autocast}; in {phases} the same pet takes stance {pet.pet_stance} and is sent at the '
-                             f'dummy (pet attack) {window}, its presence read there, and set passive again after.')
+                             f'dummy (pet attack) {window}, its presence read there, and set passive again after.'
+                             f'{health}')
 
 
 def model(spec, pet: SummonedPet) -> dict:
     return {NAME: {'entry': pet.entry, 'ready_label': ready_label(spec),
                    'engaged_labels': [engaged_label(spec, after) for after in (False, True)
                                       if engages(spec, pet, after)],
-                   **({'pet_auras': [list(item) for item in pet.pet_auras]} if pet.pet_auras else {})}}
+                   **({'pet_auras': [list(item) for item in pet.pet_auras]} if pet.pet_auras else {}),
+                   **({'pet_health': list(item for item in pet.pet_health if item is not None)}
+                      if pet.pet_health is not None else {})}}
 
 
 def verdict(verdict, run, pet: dict):
