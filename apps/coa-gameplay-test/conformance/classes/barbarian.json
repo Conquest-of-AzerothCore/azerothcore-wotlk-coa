@@ -15037,6 +15037,31 @@
       ]
     },
     {
+      "spell": 707661,
+      "name": "707661 javelin_crit",
+      "kind": "metric_delta",
+      "variant": "javelin_crit",
+      "label_suffix": "javelin_crit",
+      "quote": "increases the critical strike chance of Javelin Toss by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707661,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 504217,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Row 194: AscensionTalentReplacementData.h:67; 707661 s1 5 (c0). Expected: 804136 -> 504217; crit +5. 707661 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE on mask (0, 4, 0); 504217 flags (1024, 262144, 0). Fix F-bb-20 (ADR barbarian 0020): the class code makes the modifier of 707661 reach 504217 by id."
+    },
+    {
       "spell": 300879,
       "name": "Manhunter (party critical strike chance +3%)",
       "kind": "party_stat_ratio",
