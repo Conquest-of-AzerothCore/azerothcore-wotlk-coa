@@ -2541,6 +2541,9 @@ sets 64481 in both arms instead of only selecting non-critical ticks.
 - `cast_combat` `resurrect: true` (with `cast_spell` and `label_suffix`): the dead ally answers the resurrection
   (`client_packet` 348) before the cast, and must stay dead, and after it, and must be alive (Spiritual Ascension
   500688, rank 500758).
+- `cast_combat` gives the caster the cast spell's `Reagent[0..7]` and `Totem[0..1]` items (`reagent_steps`, as the
+  other kinds) right before the cast (ADR 1662): Reborn from Ash 807679 needs item 7068. No finished class's
+  `cast_combat` spell has a reagent, so their scenarios are unchanged.
 
 ### Fall damage and removed-cooldown limits (ADR 0237, ADR 0238)
 

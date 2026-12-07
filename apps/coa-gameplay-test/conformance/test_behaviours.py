@@ -14104,6 +14104,29 @@ class ResurrectAmountTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'requires a resurrection effect'):
             cast_combat_scenario(bloodmage, non_res)
 
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_cast_combat_adds_the_reagent_before_the_cast(self):
+        spec = cast_combat_spec({'spell': 807679, 'name': 'Reborn from Ash', 'quote': 'Can be used in combat.',
+                                 'resurrect': True, 'resurrect_amounts': True})
+        scenario, _ = cast_combat_scenario(load_class_file(24), spec)
+        run.validate(scenario)
+        steps = scenario['steps']
+        learn = next(index for index, step in enumerate(steps)
+                     if step.get('action') == 'learn' and step.get('spell') == 807679)
+        cast = next(index for index, step in enumerate(steps)
+                    if step.get('action') == 'cast' and step.get('spell') == 807679)
+        added = [step for step in steps[learn:] if step.get('action') == 'add_item']
+        self.assertEqual(added, [{'action': 'add_item', 'actor': 'caster', 'item': 7068, 'count': 1}])
+        self.assertLess(steps.index(added[0], learn), cast)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_cast_combat_adds_no_item_for_a_spell_without_reagent(self):
+        scenario, _ = cast_combat_scenario(CLASS_FILE, cast_combat_spec(spiritual_ascension_cast_combat_entry()))
+        steps = scenario['steps']
+        learn = next(index for index, step in enumerate(steps)
+                     if step.get('action') == 'learn' and step.get('spell') == SPIRITUAL_ASCENSION)
+        self.assertFalse(any(step.get('action') == 'add_item' for step in steps[learn:]))
+
 
 class MetricDeltaDummyDistanceTests(unittest.TestCase):
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
