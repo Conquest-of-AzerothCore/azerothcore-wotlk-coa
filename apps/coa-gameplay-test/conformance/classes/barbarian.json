@@ -1525,6 +1525,759 @@
       "cast_in_before": false,
       "measure_actor": "dummy",
       "target_entry": 6
+    },
+    {
+      "spell": 802792,
+      "name": "Jawbreaker (interrupts the channelling dummy)",
+      "kind": "metric_delta",
+      "variant": "interrupt",
+      "label_suffix": "interrupt",
+      "quote": "Attempt to break an enemy's jaw, interrupting them and preventing any spell from that school from being cast for $d.",
+      "trigger_spell": 802792,
+      "target": "dummy",
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "802792 Jawbreaker Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST at the target (Spell.dbc), DurationIndex 35 = 4000 ms ($d), 30 Energy, RecoveryTime 14000. The dummy channels Evocation 12051 (Arcane, SchoolMask 64, interruptible) on itself right before the cast (target_casts_before). The control (uncast phase) leaves the channel running (1); after the cast it is interrupted (0).",
+      "expected_gain": -1,
+      "cast_in_before": false,
+      "target_casts_before": [
+        12051
+      ],
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802792,
+      "name": "Jawbreaker (Arcane locked 3500 ms after the interrupt)",
+      "kind": "metric_delta",
+      "variant": "lockout_held",
+      "label_suffix": "lockout_held",
+      "quote": "Attempt to break an enemy's jaw, interrupting them and preventing any spell from that school from being cast for $d.",
+      "trigger_spell": 802792,
+      "target": "dummy",
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "802792 Jawbreaker Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST at the target (Spell.dbc), DurationIndex 35 = 4000 ms ($d), 30 Energy, RecoveryTime 14000. The dummy channels Evocation 12051 (Arcane, SchoolMask 64, interruptible) on itself right before the cast (target_casts_before). Arcane lockout read 3500 ms after the cast, inside the 4000 ms duration.",
+      "expected_gain": 1,
+      "cast_in_before": false,
+      "target_casts_before": [
+        12051
+      ],
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802792,
+      "name": "Jawbreaker (Arcane free 4500 ms after the interrupt)",
+      "kind": "metric_delta",
+      "variant": "lockout_free",
+      "label_suffix": "lockout_free",
+      "quote": "Attempt to break an enemy's jaw, interrupting them and preventing any spell from that school from being cast for $d.",
+      "trigger_spell": 802792,
+      "target": "dummy",
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "observe_source": "802792 Jawbreaker Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST at the target (Spell.dbc), DurationIndex 35 = 4000 ms ($d), 30 Energy, RecoveryTime 14000. The dummy channels Evocation 12051 (Arcane, SchoolMask 64, interruptible) on itself right before the cast (target_casts_before). Arcane lockout read 4500 ms after the cast, past the 4000 ms duration.",
+      "cast_in_before": false,
+      "target_casts_before": [
+        12051
+      ],
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705196,
+      "name": "Knockout Artist (haste aura after a successful interrupt)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "Successfully interrupting a target with Jawbreaker now increases your haste by $804862m1% for $804862d and refunds half its Energy cost.",
+      "trigger_spell": 802792,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804862
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "705196 Effect[0] aura 42 PROC_TRIGGER_SPELL of 804862 (Spell.dbc); AscensionBarbarianCompletion.cpp:555-558 casts 804862 on a successful untriggered Jawbreaker 802792. 804862 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + 1 = +30% ($804862m1), DurationIndex 35 = 4000 ms ($804862d). Jawbreaker 802792 costs 30 Energy (Spell.dbc). The dummy channels Evocation 12051 right before each cast (target_casts_before); 705196 is learned between the phases. Haste aura 804862 on the caster 300 ms after the cast.",
+      "expected_gain": 1,
+      "gate_spell": 705196,
+      "target_casts_before": [
+        12051
+      ],
+      "cast_power": 100,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705196,
+      "name": "Knockout Artist (haste aura over 4500 ms after the interrupt)",
+      "kind": "metric_delta",
+      "variant": "haste_ends",
+      "label_suffix": "haste_ends",
+      "quote": "Successfully interrupting a target with Jawbreaker now increases your haste by $804862m1% for $804862d and refunds half its Energy cost.",
+      "trigger_spell": 802792,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804862
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "observe_source": "705196 Effect[0] aura 42 PROC_TRIGGER_SPELL of 804862 (Spell.dbc); AscensionBarbarianCompletion.cpp:555-558 casts 804862 on a successful untriggered Jawbreaker 802792. 804862 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + 1 = +30% ($804862m1), DurationIndex 35 = 4000 ms ($804862d). Jawbreaker 802792 costs 30 Energy (Spell.dbc). The dummy channels Evocation 12051 right before each cast (target_casts_before); 705196 is learned between the phases. Read 4500 ms after the cast: past the 4000 ms duration.",
+      "gate_spell": 705196,
+      "target_casts_before": [
+        12051
+      ],
+      "cast_power": 100,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705196,
+      "name": "Knockout Artist (half the 30 Energy cost refunded: 70 -> 85)",
+      "kind": "metric_delta",
+      "variant": "refund",
+      "label_suffix": "refund",
+      "quote": "Successfully interrupting a target with Jawbreaker now increases your haste by $804862m1% for $804862d and refunds half its Energy cost.",
+      "trigger_spell": 802792,
+      "target": "dummy",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 70,
+      "expected": 85,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "705196 Effect[0] aura 42 PROC_TRIGGER_SPELL of 804862 (Spell.dbc); AscensionBarbarianCompletion.cpp:555-558 casts 804862 on a successful untriggered Jawbreaker 802792. 804862 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + 1 = +30% ($804862m1), DurationIndex 35 = 4000 ms ($804862d). Jawbreaker 802792 costs 30 Energy (Spell.dbc). The dummy channels Evocation 12051 right before each cast (target_casts_before); 705196 is learned between the phases. Energy set to 100 before every cast, regeneration off: 100 - 30 = 70 without the passive; 70 + 15 = 85 with it.",
+      "expected_gain": 15,
+      "gate_spell": 705196,
+      "target_casts_before": [
+        12051
+      ],
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705196,
+      "name": "Knockout Artist (no haste without an interrupt)",
+      "kind": "metric_delta",
+      "variant": "no_interrupt_haste",
+      "label_suffix": "no_interrupt_haste",
+      "quote": "Successfully interrupting a target with Jawbreaker now increases your haste by $804862m1% for $804862d and refunds half its Energy cost.",
+      "trigger_spell": 802792,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804862
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "The success gate: Jawbreaker at a dummy that casts nothing interrupts nothing, so 804862 is not applied even with 705196 learned.",
+      "gate_spell": 705196,
+      "cast_power": 100,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705196,
+      "name": "Knockout Artist (no refund without an interrupt: 70 -> 70)",
+      "kind": "metric_delta",
+      "variant": "no_interrupt_refund",
+      "label_suffix": "no_interrupt_refund",
+      "quote": "Successfully interrupting a target with Jawbreaker now increases your haste by $804862m1% for $804862d and refunds half its Energy cost.",
+      "trigger_spell": 802792,
+      "target": "dummy",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 70,
+      "expected": 70,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "The success gate: Jawbreaker at a dummy that casts nothing refunds nothing: 100 - 30 = 70 with 705196 learned.",
+      "gate_spell": 705196,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520711,
+      "name": "Headbutt (the dummy is stunned 3500 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "stun_held",
+      "label_suffix": "stun_held",
+      "quote": "Savagely headbutt an enemy, dealing ${$m2+0+$AP*0.375} Physical damage, knocking them down briefly and then stunning them for $d.",
+      "trigger_spell": 520711,
+      "target": "dummy",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "520711 Headbutt Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 35 = 4000 ms ($d), 20% of base Energy (ManaCostPercentage 20, base 100); cast with Energy set to 100. Dummy stunned 3500 ms after the cast.",
+      "expected_gain": 1,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520711,
+      "name": "Headbutt (the dummy is no longer stunned 4500 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "stun_gone",
+      "label_suffix": "stun_gone",
+      "quote": "Savagely headbutt an enemy, dealing ${$m2+0+$AP*0.375} Physical damage, knocking them down briefly and then stunning them for $d.",
+      "trigger_spell": 520711,
+      "target": "dummy",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "observe_source": "520711 Headbutt Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 35 = 4000 ms ($d), 20% of base Energy (ManaCostPercentage 20, base 100); cast with Energy set to 100. Dummy no longer stunned 4500 ms after the cast.",
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804746,
+      "name": "Dauntless (Whirling Advance refunds 2 Energy)",
+      "kind": "metric_delta",
+      "variant": "refund",
+      "label_suffix": "refund",
+      "quote": "Dealing damage with Whirling Advance now dispels 1 movement slowing effect from you and refunds $560916s1 Energy.",
+      "trigger_spell": 504916,
+      "target": "dummy",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 560916
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "804746 Effect[0] aura 42 PROC_TRIGGER_SPELL (Spell.dbc), 560916 Effect energize BasePoints 1 + 1 = 2 ($560916s1). Whirling Advance 504916 costs 50 Energy and charges 12 yd through the dummy 3 yd ahead; Energy set to 100 before each cast, regeneration off. The dummy stands 15 yd ahead (the layout of the regression scenario barbarian-dauntless-whirling-advance); at 3 yd no refund was observed (see progress.md).",
+      "expected_gain": 2,
+      "gate_spell": 804746,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15
+    },
+    {
+      "spell": 804746,
+      "name": "Dauntless (one refund per Whirling Advance cast)",
+      "kind": "metric_delta",
+      "variant": "refund_count",
+      "label_suffix": "refund_count",
+      "quote": "Dealing damage with Whirling Advance now dispels 1 movement slowing effect from you and refunds $560916s1 Energy.",
+      "trigger_spell": 504916,
+      "target": "dummy",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 560916
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "804746 Effect[0] aura 42 PROC_TRIGGER_SPELL (Spell.dbc), 560916 Effect energize BasePoints 1 + 1 = 2 ($560916s1). Whirling Advance 504916 costs 50 Energy and charges 12 yd through the dummy 3 yd ahead; Energy set to 100 before each cast, regeneration off. The dummy stands 15 yd ahead (the layout of the regression scenario barbarian-dauntless-whirling-advance); at 3 yd no refund was observed (see progress.md).",
+      "expected_gain": 1,
+      "gate_spell": 804746,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15
+    },
+    {
+      "spell": 804746,
+      "name": "Dauntless (a movement slowing effect is dispelled: Infection 800983 gone)",
+      "kind": "metric_delta",
+      "variant": "slow_dispelled",
+      "label_suffix": "slow_dispelled",
+      "quote": "Dealing damage with Whirling Advance now dispels 1 movement slowing effect from you and refunds $560916s1 Energy.",
+      "trigger_spell": 504916,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 800983
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "804746 Effect[0] aura 42 PROC_TRIGGER_SPELL (Spell.dbc), 560916 Effect energize BasePoints 1 + 1 = 2 ($560916s1). Whirling Advance 504916 costs 50 Energy and charges 12 yd through the dummy 3 yd ahead; Energy set to 100 before each cast, regeneration off. The dummy stands 15 yd ahead (the layout of the regression scenario barbarian-dauntless-whirling-advance); at 3 yd no refund was observed (see progress.md). Infection 800983 (aura 33 SPELL_AURA_MOD_DECREASE_SPEED, Mechanic 11 snare) is set on the caster at the start of each phase (a precondition fixture): present after the cast without Dauntless, gone with it.",
+      "expected_gain": -1,
+      "gate_spell": 804746,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "phase_auras": [
+        [
+          800983,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707207,
+      "name": "Forward Advance (Whirling Advance travels 12 -> 15 yd)",
+      "kind": "metric_delta",
+      "variant": "charge_range",
+      "label_suffix": "charge_range",
+      "quote": "Increases the range of your Whirling Advance by $s1 yds.",
+      "trigger_spell": 504916,
+      "target": "dummy",
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": 12,
+      "expected": 15,
+      "tolerance": 0.75,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "707207 Effect[0] aura 107 SPELLMOD_RADIUS (MiscValue 6) BasePoints 2 + 1 = +3 yd ($s1; Spell.dbc), class mask word 1 16 = SpellFamilyFlags[1] of Whirling Advance 504916, whose Effect[1] 149 SPELL_EFFECT_CHARGE_DEST has RadiusIndex 32 = 12 yd (SpellRadius.dbc). The caster's displacement for one Whirling Advance cast at a dummy 30 yd ahead, before and after a real learn of 707207.",
+      "expected_gain": 3,
+      "gate_spell": 707207,
+      "displacement": {},
+      "dummy_distance": 30,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504916,
+      "name": "Whirling Advance (refused while rooted)",
+      "kind": "metric_delta",
+      "variant": "rooted",
+      "label_suffix": "rooted",
+      "quote": "Not usable while rooted.",
+      "trigger_spell": 504916,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504916
+      },
+      "before_expected": 0,
+      "expected": 103,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "504916 Whirling Advance Effect[1] 149 SPELL_EFFECT_CHARGE_DEST (Spell.dbc); the tooltip states 'Not usable while rooted.' The cast_failure reason of a cast at the dummy 15 yd ahead is 0 in the uncast-root control phase and SPELL_FAILED_ROOTED 103 (SharedDefines.h, as asserted by the regression scenario barbarian-whirling-advance-root-check) in the phase where Frostbite 12494 (aura 12 SPELL_AURA_MOD_ROOT, a precondition fixture) roots the caster.",
+      "expected_gain": 103,
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "after_auras": [
+        [
+          12494,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 560364,
+      "name": "Drunken Brawler (3 direct hits give 3 stacks of 561312)",
+      "kind": "taken_hit",
+      "variant": "stacks_three",
+      "label_suffix": "stacks_three",
+      "judge": "counts",
+      "quote": "Taking direct damage now increases your chance to dodge by $561312s1% for $561312d, stacking $561312u times.",
+      "strike_spell": 41394,
+      "trials": 1,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "striker_spell_hit": true,
+      "count_reads": {
+        "landed": {
+          "metric": "spell_damage_count",
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "stacks": {
+          "metric": "aura_stacks",
+          "spell": 561312,
+          "state": true
+        },
+        "dodge": {
+          "metric": "dodge_chance",
+          "state": true
+        }
+      },
+      "count_total": [
+        "landed"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            560364
+          ],
+          "strikes": 3,
+          "counts": {
+            "landed": 3,
+            "stacks": 0
+          },
+          "bands": {
+            "dodge": [
+              10.7,
+              10.74
+            ]
+          }
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            560364
+          ],
+          "strikes": 3,
+          "counts": {
+            "landed": 3,
+            "stacks": 3
+          },
+          "bands": {
+            "dodge": [
+              16.7,
+              16.74
+            ]
+          }
+        }
+      ],
+      "observe_source": "560364 Effect[0] aura 42 PROC_TRIGGER_SPELL of 561312 (Spell.dbc, ProcChance 100); 561312 Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT BasePoints 1 + 1... see the value read; StackAmount 10, DurationIndex 28 = 5000 ms. A passive creature striker casts Light of the Naaru 41394 (direct holy damage) at the caster; the control arm unlearns 560364, the treatment arm learns it. Control baseline Dodge 10.72 (reference Agility 133), +2 per stack (561312 effect value 2, c0 verdict ok)."
+    },
+    {
+      "spell": 560364,
+      "name": "Drunken Brawler (1 direct hits give 1 stacks of 561312)",
+      "kind": "taken_hit",
+      "variant": "stacks_one",
+      "label_suffix": "stacks_one",
+      "judge": "counts",
+      "quote": "Taking direct damage now increases your chance to dodge by $561312s1% for $561312d, stacking $561312u times.",
+      "strike_spell": 41394,
+      "trials": 1,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "striker_spell_hit": true,
+      "count_reads": {
+        "landed": {
+          "metric": "spell_damage_count",
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "stacks": {
+          "metric": "aura_stacks",
+          "spell": 561312,
+          "state": true
+        },
+        "dodge": {
+          "metric": "dodge_chance",
+          "state": true
+        }
+      },
+      "count_total": [
+        "landed"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            560364
+          ],
+          "strikes": 1,
+          "counts": {
+            "landed": 1,
+            "stacks": 0
+          },
+          "bands": {
+            "dodge": [
+              10.7,
+              10.74
+            ]
+          }
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            560364
+          ],
+          "strikes": 1,
+          "counts": {
+            "landed": 1,
+            "stacks": 1
+          },
+          "bands": {
+            "dodge": [
+              12.7,
+              12.74
+            ]
+          }
+        }
+      ],
+      "observe_source": "560364 Effect[0] aura 42 PROC_TRIGGER_SPELL of 561312 (Spell.dbc, ProcChance 100); 561312 Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT BasePoints 1 + 1... see the value read; StackAmount 10, DurationIndex 28 = 5000 ms. A passive creature striker casts Light of the Naaru 41394 (direct holy damage) at the caster; the control arm unlearns 560364, the treatment arm learns it. Control baseline Dodge 10.72 (reference Agility 133), +2 per stack (561312 effect value 2, c0 verdict ok)."
+    },
+    {
+      "spell": 560364,
+      "name": "Drunken Brawler (3 direct hits give 3 stacks of 561312)",
+      "kind": "taken_hit",
+      "variant": "held_4500",
+      "label_suffix": "held_4500",
+      "judge": "counts",
+      "quote": "Taking direct damage now increases your chance to dodge by $561312s1% for $561312d, stacking $561312u times.",
+      "strike_spell": 41394,
+      "trials": 1,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "striker_spell_hit": true,
+      "count_reads": {
+        "landed": {
+          "metric": "spell_damage_count",
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "stacks": {
+          "metric": "aura_stacks",
+          "spell": 561312,
+          "state": true
+        },
+        "dodge": {
+          "metric": "dodge_chance",
+          "state": true
+        }
+      },
+      "count_total": [
+        "landed"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            560364
+          ],
+          "strikes": 3,
+          "counts": {
+            "landed": 3,
+            "stacks": 0
+          },
+          "bands": {
+            "dodge": [
+              10.7,
+              10.74
+            ]
+          }
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            560364
+          ],
+          "strikes": 3,
+          "counts": {
+            "landed": 3,
+            "stacks": 3
+          },
+          "bands": {
+            "dodge": [
+              16.7,
+              16.74
+            ]
+          }
+        }
+      ],
+      "observe_source": "560364 Effect[0] aura 42 PROC_TRIGGER_SPELL of 561312 (Spell.dbc, ProcChance 100); 561312 Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT BasePoints 1 + 1... see the value read; StackAmount 10, DurationIndex 28 = 5000 ms. A passive creature striker casts Light of the Naaru 41394 (direct holy damage) at the caster; the control arm unlearns 560364, the treatment arm learns it. Control baseline Dodge 10.72 (reference Agility 133), +2 per stack (561312 effect value 2, c0 verdict ok).",
+      "settle_ms": 4500
+    },
+    {
+      "spell": 560364,
+      "name": "Drunken Brawler (3 direct hits give 0 stacks of 561312)",
+      "kind": "taken_hit",
+      "variant": "gone_5500",
+      "label_suffix": "gone_5500",
+      "judge": "counts",
+      "quote": "Taking direct damage now increases your chance to dodge by $561312s1% for $561312d, stacking $561312u times.",
+      "strike_spell": 41394,
+      "trials": 1,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "striker_spell_hit": true,
+      "count_reads": {
+        "landed": {
+          "metric": "spell_damage_count",
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "stacks": {
+          "metric": "aura_stacks",
+          "spell": 561312,
+          "state": true
+        },
+        "dodge": {
+          "metric": "dodge_chance",
+          "state": true
+        }
+      },
+      "count_total": [
+        "landed"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            560364
+          ],
+          "strikes": 3,
+          "counts": {
+            "landed": 3,
+            "stacks": 0
+          },
+          "bands": {
+            "dodge": [
+              10.7,
+              10.74
+            ]
+          }
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            560364
+          ],
+          "strikes": 3,
+          "counts": {
+            "landed": 3,
+            "stacks": 0
+          },
+          "bands": {
+            "dodge": [
+              10.7,
+              10.74
+            ]
+          }
+        }
+      ],
+      "observe_source": "560364 Effect[0] aura 42 PROC_TRIGGER_SPELL of 561312 (Spell.dbc, ProcChance 100); 561312 Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT BasePoints 1 + 1... see the value read; StackAmount 10, DurationIndex 28 = 5000 ms. A passive creature striker casts Light of the Naaru 41394 (direct holy damage) at the caster; the control arm unlearns 560364, the treatment arm learns it. Control baseline Dodge 10.72 (reference Agility 133), +2 per stack (561312 effect value 2, c0 verdict ok).",
+      "settle_ms": 5500
+    },
+    {
+      "spell": 560364,
+      "name": "Drunken Brawler (12 direct hits give 10 stacks of 561312)",
+      "kind": "taken_hit",
+      "variant": "stacks_cap",
+      "label_suffix": "stacks_cap",
+      "judge": "counts",
+      "quote": "Taking direct damage now increases your chance to dodge by $561312s1% for $561312d, stacking $561312u times.",
+      "strike_spell": 41394,
+      "trials": 1,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "striker_spell_hit": true,
+      "count_reads": {
+        "landed": {
+          "metric": "spell_damage_count",
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "stacks": {
+          "metric": "aura_stacks",
+          "spell": 561312,
+          "state": true
+        },
+        "dodge": {
+          "metric": "dodge_chance",
+          "state": true
+        }
+      },
+      "count_total": [
+        "landed"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            560364
+          ],
+          "strikes": 12,
+          "counts": {
+            "landed": 12,
+            "stacks": 0
+          },
+          "bands": {
+            "dodge": [
+              10.7,
+              10.74
+            ]
+          }
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            560364
+          ],
+          "strikes": 12,
+          "counts": {
+            "landed": 12,
+            "stacks": 10
+          },
+          "bands": {
+            "dodge": [
+              30.7,
+              30.74
+            ]
+          }
+        }
+      ],
+      "observe_source": "560364 Effect[0] aura 42 PROC_TRIGGER_SPELL of 561312 (Spell.dbc, ProcChance 100); 561312 Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT BasePoints 1 + 1... see the value read; StackAmount 10, DurationIndex 28 = 5000 ms. A passive creature striker casts Light of the Naaru 41394 (direct holy damage) at the caster; the control arm unlearns 560364, the treatment arm learns it. Control baseline Dodge 10.72 (reference Agility 133), +2 per stack (561312 effect value 2, c0 verdict ok)."
     }
   ],
   "player_observations": [],
