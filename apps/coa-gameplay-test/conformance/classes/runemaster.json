@@ -24680,6 +24680,375 @@
         "spell_power": 20000
       },
       "expected_source": "504844 Ley Mark Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 126, BasePoints 9 + 1 = +10%, applied by 807504 Effect[1] on an Elemental Burst hit. Non-critical Primordial Blast 502827 hits at 20000 spell power with penetration 823764 after a real Elemental Burst 502834 in both arms, without and with 807504 learned: expected ratio 1.1."
+    },
+    {
+      "spell": 803785,
+      "name": "Runic Tattoos: Water 803785 (regeneration amount 185) amount read",
+      "kind": "metric_delta",
+      "variant": "regen_amount",
+      "label_suffix": "regen_amount",
+      "quote": "Attune yourself with water, restoring ${$m1} mana every 5 seconds",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803785,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 185,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "observe_source": "Diagnostic read of the tattoo's own aura amount: Runic Tattoos: Water 803785 Effect[0] (185 at level 60) after one real cast (the aura absent before it). "
+    },
+    {
+      "spell": 524697,
+      "name": "Flowing Rivers 524697 (Runic Tattoos: Water regenerates 231 per 5 s instead of 185) read as regeneration gain",
+      "kind": "metric_delta",
+      "variant": "regen_gain",
+      "label_suffix": "regen_gain",
+      "quote": "and the mana restored by Runic Tattoos: Water by $s2%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1400,
+      "expected": 1492,
+      "expected_gain": 92,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          803785,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_start_reads": [
+        {
+          "spell": 803785,
+          "expected": 0
+        }
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN, 185 per 5 seconds at level 60; Player::UpdateManaRegen adds amount / 5 per second, applied on every 2000 ms tick, 5 ticks in a 10000 ms window. Both phases cast the tattoo for real at mana 1480 (cost 444, the same 5 second rule for the caster's own regeneration in both reads); the tattoo aura left by the first phase is removed at the start of the after phase (so that the cast meets no aura, as in the first phase), the passive is learned between the phases, so the gain after - before is 10 s of the modified regeneration minus 10 s of the plain one: 2 x (231 - 185) = 92. 524697 Effect[1] aura 108 SPELLMOD_EFFECT1 +25% on 803785 Effect[0]: 185 x 1.25 = 231 (the modifier truncates 231.25).",
+      "gate_spell": 524697
+    },
+    {
+      "spell": 524697,
+      "name": "Flowing Rivers 524697 (Runic Tattoos: Water regenerates 231 per 5 s instead of 185) amount read",
+      "kind": "metric_delta",
+      "variant": "regen_amount",
+      "label_suffix": "regen_amount",
+      "quote": "and the mana restored by Runic Tattoos: Water by $s2%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803785,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 231,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "observe_source": "Diagnostic read of the tattoo's own aura amount: Runic Tattoos: Water 803785 Effect[0] (185 at level 60) after one real cast (the aura absent before it). 524697 Effect[1] aura 108 SPELLMOD_EFFECT1 +25% on 803785 Effect[0]: 185 x 1.25 = 231 (the modifier truncates 231.25).",
+      "gate_spell": 524697
+    },
+    {
+      "spell": 705619,
+      "name": "Alteration 705619 (Runic Tattoos: Water regenerates 231 per 5 s instead of 185) read as regeneration gain",
+      "kind": "metric_delta",
+      "variant": "regen_gain",
+      "label_suffix": "regen_gain",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1400,
+      "expected": 1492,
+      "expected_gain": 92,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          803785,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_start_reads": [
+        {
+          "spell": 803785,
+          "expected": 0
+        }
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN, 185 per 5 seconds at level 60; Player::UpdateManaRegen adds amount / 5 per second, applied on every 2000 ms tick, 5 ticks in a 10000 ms window. Both phases cast the tattoo for real at mana 1480 (cost 444, the same 5 second rule for the caster's own regeneration in both reads); the tattoo aura left by the first phase is removed at the start of the after phase (so that the cast meets no aura, as in the first phase), the passive is learned between the phases, so the gain after - before is 10 s of the modified regeneration minus 10 s of the plain one: 2 x (231 - 185) = 92. 705619 SPELLMOD_ALL_EFFECTS +25%: 231.",
+      "gate_spell": 705619
+    },
+    {
+      "spell": 705619,
+      "name": "Alteration 705619 (Runic Tattoos: Water regenerates 231 per 5 s instead of 185) amount read",
+      "kind": "metric_delta",
+      "variant": "regen_amount",
+      "label_suffix": "regen_amount",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803785,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 231,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "observe_source": "Diagnostic read of the tattoo's own aura amount: Runic Tattoos: Water 803785 Effect[0] (185 at level 60) after one real cast (the aura absent before it). 705619 SPELLMOD_ALL_EFFECTS +25%: 231.",
+      "gate_spell": 705619
+    },
+    {
+      "spell": 707875,
+      "name": "Alteration 707875 (Runic Tattoos: Water regenerates 277 per 5 s instead of 185) read as regeneration gain",
+      "kind": "metric_delta",
+      "variant": "regen_gain",
+      "label_suffix": "regen_gain",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1400,
+      "expected": 1584,
+      "expected_gain": 184,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          803785,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_start_reads": [
+        {
+          "spell": 803785,
+          "expected": 0
+        }
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN, 185 per 5 seconds at level 60; Player::UpdateManaRegen adds amount / 5 per second, applied on every 2000 ms tick, 5 ticks in a 10000 ms window. Both phases cast the tattoo for real at mana 1480 (cost 444, the same 5 second rule for the caster's own regeneration in both reads); the tattoo aura left by the first phase is removed at the start of the after phase (so that the cast meets no aura, as in the first phase), the passive is learned between the phases, so the gain after - before is 10 s of the modified regeneration minus 10 s of the plain one: 2 x (277 - 185) = 184. 707875 SPELLMOD_ALL_EFFECTS +50%: 185 x 1.5 = 277.5, truncated to 277.",
+      "gate_spell": 707875
+    },
+    {
+      "spell": 707875,
+      "name": "Alteration 707875 (Runic Tattoos: Water regenerates 277 per 5 s instead of 185) amount read",
+      "kind": "metric_delta",
+      "variant": "regen_amount",
+      "label_suffix": "regen_amount",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803785,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 277,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "observe_source": "Diagnostic read of the tattoo's own aura amount: Runic Tattoos: Water 803785 Effect[0] (185 at level 60) after one real cast (the aura absent before it). 707875 SPELLMOD_ALL_EFFECTS +50%: 185 x 1.5 = 277.5, truncated to 277.",
+      "gate_spell": 707875
+    },
+    {
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (Runic Tattoos: Water regenerates 370 per 5 s instead of 185) read as regeneration gain",
+      "kind": "metric_delta",
+      "variant": "regen_gain",
+      "label_suffix": "regen_gain",
+      "quote": "For the duration, your Runic Tattoos have $s1% increased effectiveness.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1400,
+      "expected": 1770,
+      "expected_gain": 370,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          803785,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          806543,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_start_reads": [
+        {
+          "spell": 803785,
+          "expected": 0
+        }
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN, 185 per 5 seconds at level 60; Player::UpdateManaRegen adds amount / 5 per second, applied on every 2000 ms tick, 5 ticks in a 10000 ms window. Both phases cast the tattoo for real at mana 1480 (cost 444, the same 5 second rule for the caster's own regeneration in both reads); the tattoo aura left by the first phase is removed at the start of the after phase (so that the cast meets no aura, as in the first phase), the passive is learned between the phases, so the gain after - before is 10 s of the modified regeneration minus 10 s of the plain one: 2 x (370 - 185) = 370. 806543 SPELLMOD_ALL_EFFECTS +100% while its aura is held: 370."
+    },
+    {
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (Runic Tattoos: Water regenerates 370 per 5 s instead of 185) amount read",
+      "kind": "metric_delta",
+      "variant": "regen_amount",
+      "label_suffix": "regen_amount",
+      "quote": "For the duration, your Runic Tattoos have $s1% increased effectiveness.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803785,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 370,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "observe_source": "Diagnostic read of the tattoo's own aura amount: Runic Tattoos: Water 803785 Effect[0] (185 at level 60) after one real cast (the aura absent before it). 806543 SPELLMOD_ALL_EFFECTS +100% while its aura is held: 370.",
+      "after_auras": [
+        [
+          806543,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
