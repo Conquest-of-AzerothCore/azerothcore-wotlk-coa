@@ -141,14 +141,17 @@ outside this change): add `[823764, 1, "caster", "caster"]` to the `phase_auras`
 - Claim 197, design D1: the Fire `hit_ratio` read of the penetration against a dummy holding a Fire resistance aura
   shows +3.9 and +4.4% against +6.36% expected; the server resist chance moves 12 to 6.4 at 14 stacks. The claim is
   carried by `titan_resist`, the gap is unexplained.
-- Five value links in the class file resolve to no label and no ledger label uses them: `560787 effect_value #0`,
-  `705846 effect_value #0`, `705846 effect_value #2`, `705846 effect_radius 705847e0 #1`, `803802 effect_value
-  801256e0 #1`.
 - `707277` and `707259 synergy_damage` are flip candidates (the turret is stunned before the casts, so reads fall
   between shots; +4.37 to +4.51% against 5%, band 3 to 7); neither flipped in the pair.
 - Main-side, not this branch: Primalist `704099` expected 0.4 was overwritten to 0.375 by #14940 (the tooltip says 40%,
   the read is 0.399); Sun Cleric `804057` `shooter_ranged` is voided since #14940 changed the shooter's attack time
   (fixture `attack_time_ms` 2434.78, run reads 2105.26).
+
+## Fixed after the class end
+
+- The five value links that resolved to no label and no ledger label (`560787 effect_value #0`,
+  `705846 effect_value #0`, `705846 effect_value #2`, `705846 effect_radius 705847e0 #1`, `803802 effect_value
+  801256e0 #1`) are removed from the class file; the class snapshot is rewritten.
 
 ## Cost
 
