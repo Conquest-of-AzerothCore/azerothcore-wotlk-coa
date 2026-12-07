@@ -200,6 +200,14 @@ void ApplyContracts(SpellInfo* info)
         info->AttributesEx4 |= SPELL_ATTR4_NO_CAST_LOG;
     if (id == 680370 || id == 680371)
         info->Attributes |= SPELL_ATTR0_NO_IMMUNITIES;
+    if (id == 803459)
+        if (SpellInfo const* step = sSpellMgr->GetSpellInfo(801929))
+        {
+            auto& hit = info->Effects[EFFECT_0];
+            hit.BasePoints = step->Effects[EFFECT_1].BasePoints;
+            hit.DieSides = step->Effects[EFFECT_1].DieSides;
+            hit.RealPointsPerLevel = step->Effects[EFFECT_1].RealPointsPerLevel;
+        }
     for (uint32 heal : {707110, 706856, 806742, 806743, 806749, 712482})
         if (id == heal)
         {
