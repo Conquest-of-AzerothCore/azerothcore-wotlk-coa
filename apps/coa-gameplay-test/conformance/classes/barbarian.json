@@ -7600,6 +7600,124 @@
       "wait_ms": 800,
       "expire_ms": 500,
       "observe_source": "806229 Ancestral Evolution Effect[0] APPLY_AREA_AURA_RAID (65) aura 4 DUMMY BasePoints 19 + 1 = 20 ($m1) DurationIndex 18 (Spell.dbc); aura_ascension_ancestral_evolution (AscensionBarbarianEvents.cpp:73-112, spell_proc 806229 ProcFlags 1048576 Chance 100): the aura's owner deals amount percent of each hit it takes to the attacker as a damage with the aura's school mask. The dummy casts Damage 100 (TEST) 2653 (Fire, 99 + 1 = 100) at the caster 4 times; the damage log of 806229 on the dummy is read (0 in the before phase, which does not cast the trigger)."
+    },
+    {
+      "spell": 500995,
+      "name": "War Cry (a grouped ally holds Exhaustion after the cast)",
+      "kind": "metric_delta",
+      "variant": "exh_applied",
+      "label_suffix": "exh_applied",
+      "quote": "Allies cannot benefit from this spell again for $572126d.",
+      "trigger_spell": 500995,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 572126
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500995 War Cry (Spell.dbc): ExcludeTargetAuraSpell 572126, Effect[0..2] TargetA 56 UNIT_RAID_AREA within EffectRadiusIndex 20; 572126 Exhaustion DurationIndex 5 ($572126d), ToolTip 'Cannot benefit from War Cry.'. No script, spell_linked_spell or SQL row in this tree applies 572126 (grep of src and data/sql/updates). A grouped ally 3 yd from the caster reads the aura 572126 after a real cast of 500995."
+    },
+    {
+      "spell": 500995,
+      "name": "War Cry (a grouped ally 23 yd away holds the aura)",
+      "kind": "metric_delta",
+      "variant": "radius_in",
+      "label_suffix": "radius_in",
+      "quote": "and attack power by ${$m2+0} of party and raid members within $a1 yds for $d.",
+      "trigger_spell": 500995,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500995
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500995 War Cry Effect[0..2] TargetA 56 UNIT_RAID_AREA, EffectRadiusIndex 20 = 25 yd (SpellRadius.dbc RadiusMax 25.0, the $a1 of the tooltip), MaxAffectedTargets 25. A real cast, then the grouped ally's aura 500995 read after 800 ms (absent before: the before phase does not cast). The area search adds the units' reach to the radius (Inspiring Presence 705352 on the Guardian took 98 yd in and 106 out for 100). The ally stands 23 yd away. ",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 23,
+            "expected": 23,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 23 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 23
+      }
+    },
+    {
+      "spell": 500995,
+      "name": "War Cry (a grouped ally 30 yd away does not hold the aura)",
+      "kind": "metric_delta",
+      "variant": "radius_out",
+      "label_suffix": "radius_out",
+      "quote": "and attack power by ${$m2+0} of party and raid members within $a1 yds for $d.",
+      "trigger_spell": 500995,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500995
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500995 War Cry Effect[0..2] TargetA 56 UNIT_RAID_AREA, EffectRadiusIndex 20 = 25 yd (SpellRadius.dbc RadiusMax 25.0, the $a1 of the tooltip), MaxAffectedTargets 25. A real cast, then the grouped ally's aura 500995 read after 800 ms (absent before: the before phase does not cast). The area search adds the units' reach to the radius (Inspiring Presence 705352 on the Guardian took 98 yd in and 106 out for 100). The ally stands 30 yd away. ",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 30,
+            "expected": 30,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 30 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 30
+      }
     }
   ],
   "player_observations": [],
