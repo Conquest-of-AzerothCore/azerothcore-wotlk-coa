@@ -194,6 +194,13 @@ void ApplyContracts(SpellInfo* info)
         critDamage.MiscValue = SPELL_SCHOOL_MASK_ALL;
         critDamage.SpellClassMask = flag96(0, 0, 0);
     }
+    if (id == 706558)
+    {
+        SpellEffectInfo& armorPenetration = info->Effects[EFFECT_0];
+        armorPenetration.ApplyAuraName = SPELL_AURA_MOD_ARMOR_PENETRATION_PCT;
+        armorPenetration.MiscValue = 0;
+        armorPenetration.SpellClassMask = flag96(0, 0, 0);
+    }
     if (id == 800401)
         info->AttributesCu &= ~SPELL_ATTR0_CU_NEGATIVE;
     if (id == 712681)
@@ -231,6 +238,7 @@ using namespace AscensionBarbarian;
 
 constexpr uint32 SPELL_BARBARIC_RAGE = 804337;
 constexpr uint32 SPELL_SAVAGE = 560441;
+constexpr uint32 SPELL_HUNTING_FOR_SPORT = 706558;
 constexpr uint32 SPELL_UNBRIDLED_RAGE = 801761;
 
 bool EnrageSource(SpellInfo const* info)
@@ -280,7 +288,8 @@ public:
 
     void OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit*, int32& amount) override
     {
-        if (effect->GetId() == SPELL_SAVAGE && effect->GetEffIndex() == EFFECT_0 &&
+        if ((effect->GetId() == SPELL_SAVAGE || effect->GetId() == SPELL_HUNTING_FOR_SPORT) &&
+            effect->GetEffIndex() == EFFECT_0 &&
             effect->GetBase()->GetType() == UNIT_AURA_TYPE &&
             !effect->GetBase()->GetUnitOwner()->HasAura(SPELL_UNBRIDLED_RAGE))
             amount = 0;
@@ -384,8 +393,9 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
         {
             if (AuraEffect* cost = player->GetAuraEffect(707410, EFFECT_0))
                 cost->RecalculateAmount();
-            if (AuraEffect* critDamage = player->GetAuraEffect(SPELL_SAVAGE, EFFECT_0))
-                critDamage->RecalculateAmount();
+            for (uint32 talent : { SPELL_SAVAGE, SPELL_HUNTING_FOR_SPORT })
+                if (AuraEffect* gated = player->GetAuraEffect(talent, EFFECT_0))
+                    gated->RecalculateAmount();
         }
         if (id == 560521)
             ReadyToKill(player);
@@ -436,8 +446,9 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
         {
             if (AuraEffect* cost = player->GetAuraEffect(707410, EFFECT_0))
                 cost->RecalculateAmount();
-            if (AuraEffect* critDamage = player->GetAuraEffect(SPELL_SAVAGE, EFFECT_0))
-                critDamage->RecalculateAmount();
+            for (uint32 talent : { SPELL_SAVAGE, SPELL_HUNTING_FOR_SPORT })
+                if (AuraEffect* gated = player->GetAuraEffect(talent, EFFECT_0))
+                    gated->RecalculateAmount();
         }
         if (id == 800637 || id == 355562)
             player->RemoveAurasDueToSpell(800645);
