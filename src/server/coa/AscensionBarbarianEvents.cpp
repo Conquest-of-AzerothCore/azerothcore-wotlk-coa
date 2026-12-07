@@ -49,9 +49,7 @@ bool Ranged(ProcEventInfo const& event)
 
 int32 OutrageExtension(Player* player)
 {
-    int32 step = sSpellMgr->AssertSpellInfo(560016)->Effects[EFFECT_0].CalcValue(player);
-    player->ApplySpellMod(560016, SPELLMOD_EFFECT1, step);
-    return step;
+    return sSpellMgr->AssertSpellInfo(560016)->Effects[EFFECT_0].CalcValue(player);
 }
 
 void Bleed(Unit* owner, Unit* target, uint32 id, uint32 damage, uint32 percent)
@@ -127,6 +125,20 @@ class aura_ascension_barbarian_event : public AuraScript
         if (_startingDuration < 0)
             _startingDuration = aura->GetMaxDuration();
         int32 granted = std::min(amount, std::max(0, cap - _startingDuration - _extensionUsed));
+        _extensionUsed += granted;
+        int32 duration = aura->GetDuration() + granted;
+        aura->SetMaxDuration(std::max(aura->GetMaxDuration(), duration));
+        aura->SetDuration(duration);
+    }
+
+    void ExtendBudget(int32 amount, int32 budget)
+    {
+        Aura* aura = GetAura();
+        if (!aura || aura->GetDuration() <= 0)
+            return;
+        int32 granted = std::min(amount, std::max(0, budget - _extensionUsed));
+        if (granted <= 0)
+            return;
         _extensionUsed += granted;
         int32 duration = aura->GetDuration() + granted;
         aura->SetMaxDuration(std::max(aura->GetMaxDuration(), duration));
@@ -313,7 +325,7 @@ class aura_ascension_barbarian_event : public AuraScript
                         int32(uint64(event.GetHealInfo()->GetEffectiveHeal()) * 30 / 100), pet, TRIGGERED_FULL_MASK);
                 break;
             case 801759:
-            case 803499: ExtendLimited(OutrageExtension(player), owner->HasAura(300497) ? 20000 : 10000); break;
+            case 803499: ExtendBudget(OutrageExtension(player), owner->HasAura(300497) ? 20000 : 10000); break;
             case 804141:
             {
                 float chance = 20.0f;
