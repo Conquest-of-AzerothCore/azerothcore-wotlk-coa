@@ -7568,6 +7568,38 @@
       "cast_spell": 804737,
       "cast_target": "ally",
       "observe_source": "804737 Clanlord's Totem (Spell.dbc): Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA (27) aura 281 MOD_HONOR_GAIN_PCT BasePoints 49 + 1 = 50 ($s2) in a dynamic object of EffectRadiusIndex 10, DurationIndex 8 ($d); Effect[2] TRIGGER_SPELL_WITH_VALUE 560530 (DurationIndex 8 = 15000 ms) on the raid area around the caster, which triggers Exhaustion 573255 (DurationIndex 3 = 60000 ms, ExcludeCasterAuraSpell of 804737). A real cast of 804737 with a grouped ally reads the aura 573255 absent before the cast, present after, and an expiry pair around 60000 ms."
+    },
+    {
+      "spell": 806229,
+      "name": "Ancestral Evolution (the caster reflects 20% of the damage the dummy deals)",
+      "kind": "metric_delta",
+      "variant": "reflect",
+      "label_suffix": "reflect",
+      "quote": "Honor your ancestor's and gain their blessing, allowing all party and raid members to reflect ${$m1}% of all damage taken for $d.",
+      "trigger_spell": 806229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 4,
+        "gap_ms": 1500,
+        "lead_ms": 1000,
+        "hit": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806229,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 80,
+      "after_at_least": 79,
+      "after_at_most": 81,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "806229 Ancestral Evolution Effect[0] APPLY_AREA_AURA_RAID (65) aura 4 DUMMY BasePoints 19 + 1 = 20 ($m1) DurationIndex 18 (Spell.dbc); aura_ascension_ancestral_evolution (AscensionBarbarianEvents.cpp:73-112, spell_proc 806229 ProcFlags 1048576 Chance 100): the aura's owner deals amount percent of each hit it takes to the attacker as a damage with the aura's school mask. The dummy casts Damage 100 (TEST) 2653 (Fire, 99 + 1 = 100) at the caster 4 times; the damage log of 806229 on the dummy is read (0 in the before phase, which does not cast the trigger)."
     }
   ],
   "player_observations": [],
