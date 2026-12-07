@@ -11,6 +11,9 @@
 namespace
 {
 constexpr uint32 GroveGuardianAllies = 505208;
+constexpr uint32 HandOfAGod = 561208;
+constexpr uint32 HandOfTheEarthmotherFamilyFlags1 = 0x8;
+constexpr uint32 SeismicWaveFamilyFlags1 = 0x100;
 constexpr uint32 NaturesCall = 800146;
 constexpr uint32 NaturesCallTaunt = 680430;
 constexpr std::size_t NaturesCallMaxEnemies = 3;
@@ -67,13 +70,25 @@ public:
 
     void OnLoadSpellCustomAttr(SpellInfo* info) override
     {
-        if (info->Id != GroveGuardianAllies || info->SpellFamilyName != 37)
+        if (info->SpellFamilyName != 37)
+            return;
+        if (info->Id == HandOfAGod)
+            LimitHandOfAGodToHandOfTheEarthmother(info->Effects[EFFECT_0]);
+        if (info->Id != GroveGuardianAllies)
             return;
         for (SpellEffectInfo& effect : info->Effects)
             if (effect.Effect == SPELL_EFFECT_PERSISTENT_AREA_AURA &&
                 effect.TargetA.GetTarget() == TARGET_UNIT_DEST_AREA_ALLY && effect.TargetB.GetTarget() == 0)
                 effect.TargetB = SpellImplicitTargetInfo(TARGET_UNIT_DEST_AREA_ALLY);
         info->_InitializeExplicitTargetMask();
+    }
+
+private:
+    static void LimitHandOfAGodToHandOfTheEarthmother(SpellEffectInfo& effect)
+    {
+        if (effect.IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) && effect.MiscValue == SPELLMOD_COST &&
+            effect.SpellClassMask == flag96(0, HandOfTheEarthmotherFamilyFlags1 | SeismicWaveFamilyFlags1, 0))
+            effect.SpellClassMask = flag96(0, HandOfTheEarthmotherFamilyFlags1, 0);
     }
 };
 }
