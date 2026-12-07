@@ -253,7 +253,187 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 501475,
+      "name": "Invigorating Surge (depletes 25 Static)",
+      "kind": "metric_delta",
+      "variant": "consumes_static",
+      "label_suffix": "consumes_static",
+      "quote": "Depletes 25 Static",
+      "trigger_spell": 501475,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 75,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Invigorating Surge 501475 (rank 8, instant, ally target, CasterAuraSpell 681126): the ledger tooltip reads Depletes 25 Static; the Static stacks (803102, never in a combat log) are set to 100 with the threshold marker 681126 as precondition fixtures right before the cast and read 500 ms after a real self cast: 75; 100 in the control phase that casts nothing. Cost rule rows AscensionCustomResourceData.h:499-530 for the diagnosis only.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (depletes 40 Static)",
+      "kind": "metric_delta",
+      "variant": "consumes_static",
+      "label_suffix": "consumes_static",
+      "quote": "Depletes 40 Static",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Kiss of the Clouds 501446 (rank 6, CasterAuraSpell 573249): Static 100 and the marker set as precondition fixtures, a real self cast, Static read 500 ms after: 60; 100 in the control phase that casts nothing.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705672,
+      "name": "Exhale (depletes 20 Static)",
+      "kind": "metric_delta",
+      "variant": "consumes_static",
+      "label_suffix": "consumes_static",
+      "quote": "Depletes 20 Static",
+      "trigger_spell": 705672,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 80,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Exhale 705672 (CasterAuraSpell 681016, Effect[2] 175 ASCENSION_MODIFY_AURA_STACKS misc -20 on 803102): Static 100 and the marker set as precondition fixtures, a real cast, Static read 500 ms after: 80; 100 in the control phase.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806433,
+      "name": "Aerodynamics (depletes 40 Static)",
+      "kind": "metric_delta",
+      "variant": "consumes_static",
+      "label_suffix": "consumes_static",
+      "quote": "Depletes 40 Static",
+      "trigger_spell": 806433,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aerodynamics 806433 (rank 5, CasterAuraSpell 573249): Static 100 and the marker set as precondition fixtures, a real cast, Static read 500 ms after: 60; 100 in the control phase.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 570141,
+      "name": "Gale (generates 20 Static)",
+      "kind": "metric_delta",
+      "variant": "generates_static",
+      "label_suffix": "generates_static",
+      "quote": "Generates 20 Static",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale 570141 (rank 5): Static 0 before a real cast at the dummy (spell penetration 823764 held), Static read 500 ms after: 20.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
