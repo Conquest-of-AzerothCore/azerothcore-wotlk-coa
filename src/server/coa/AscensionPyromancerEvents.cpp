@@ -30,6 +30,8 @@ class aura_ascension_pyromancer_event : public AuraScript
         Player* player = GetOwner();
         if (!player || !e.GetActor() || !e.GetActionTarget() || State(player).event)
             return false;
+        if (e.GetActor() == e.GetActionTarget() && (e.GetTypeMask() & TAKEN_HIT_PROC_FLAG_MASK))
+            return false;
         uint32 id = GetId();
         SpellInfo const* info = e.GetSpellInfo();
         bool periodic = e.GetTypeMask() & (PROC_FLAG_DONE_PERIODIC | PROC_FLAG_TAKEN_PERIODIC);

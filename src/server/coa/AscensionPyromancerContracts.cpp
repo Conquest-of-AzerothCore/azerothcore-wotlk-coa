@@ -169,7 +169,6 @@ void ApplyContracts(SpellInfo* info)
         {
             info->Effects[i].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
             info->Effects[i].TriggerSpell = 0;
-            info->Effects[i].Amplitude = i ? 1000 : 5000;
         }
     if (id == 807540)
         info->Effects[1].Effect = 0;
