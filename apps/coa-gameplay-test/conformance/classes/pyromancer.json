@@ -33246,6 +33246,7512 @@
         ]
       },
       "observe_source": "DBC 802164 ProcChance 25 ($h): one Ember consumed (807536 through Resource()) is a trial; the Blaze on the dummy makes a proc one cast of 802173."
+    },
+    {
+      "spell": 503806,
+      "name": "Hot Headed: Circle of Fire cooldown 90 s",
+      "kind": "metric_delta",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "Reduces the cooldown of Circle of Fire by $/1000;s1 sec",
+      "trigger_spell": 800807,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800807
+      },
+      "before_expected": 119500,
+      "expected": 89500,
+      "observe_source": "DBC 800807 RecoveryTime 120000; 503806 e0 SPELLMOD_COOLDOWN -30000 ($s1).",
+      "learn": [
+        800807
+      ],
+      "tolerance": 800,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 12000,
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 503806,
+      "name": "Hot Headed: Circle of Fire disorient 1 s longer",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and increases its disorient duration by $/1000;s2 sec.",
+      "trigger_spell": 800807,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 680842
+      },
+      "before_expected": 5200,
+      "expected": 6200,
+      "observe_source": "DBC 680842 duration 6000; 503806 e1 SPELLMOD_DURATION +1000 ($s2). Read about 800 ms after the cast.",
+      "measure_actor": "dummy",
+      "learn": [
+        800807
+      ],
+      "tolerance": 450,
+      "wait_ms": 800,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681265,
+          0,
+          "dummy",
+          "dummy"
+        ],
+        [
+          680842,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "expire_ms": 12000,
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 503806,
+      "name": "Hot Headed: a disoriented enemy gains nothing from its Renew",
+      "kind": "metric_delta",
+      "variant": "no_heal",
+      "label_suffix": "no_heal",
+      "quote": "Enemies disoriented by Circle of Fire cannot receive any healing.",
+      "trigger_spell": 800807,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 139,
+        "target": "dummy",
+        "caster_entry": 36
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "The dummy puts Renew 139 on itself right before the circle; the ticks during the disorient heal it without Hot Headed and not at all with it.",
+      "expected_gain": 0,
+      "learn": [
+        800807
+      ],
+      "wait_ms": 3800,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681265,
+          0,
+          "dummy",
+          "dummy"
+        ],
+        [
+          680842,
+          0,
+          "dummy",
+          "dummy"
+        ],
+        [
+          139,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "target_casts_before": [
+        139
+      ],
+      "expire_ms": 200,
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 503806,
+      "name": "Hot Headed: the disoriented enemy carries the healing block",
+      "kind": "metric_delta",
+      "variant": "heal_debuff",
+      "label_suffix": "heal_debuff",
+      "quote": "Enemies disoriented by Circle of Fire cannot receive any healing.",
+      "trigger_spell": 800807,
+      "metric": "aura",
+      "fields": {
+        "spell": 503807
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "503807 (healing taken -100%) is on the enemy disoriented by Circle of Fire only with Hot Headed.",
+      "measure_actor": "dummy",
+      "learn": [
+        800807
+      ],
+      "wait_ms": 800,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681265,
+          0,
+          "dummy",
+          "dummy"
+        ],
+        [
+          680842,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "expire_ms": 12000,
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 525018,
+      "name": "Fiery Intent: Cataclysm cooldown 60 s",
+      "kind": "metric_delta",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "Reduces the cooldown of Cataclysm by $/1000;s1 sec.",
+      "trigger_spell": 520218,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 520218
+      },
+      "before_expected": 89500,
+      "expected": 59500,
+      "observe_source": "DBC 520218 RecoveryTime 90000; 525018 e0 -30000 ($s1).",
+      "void_on_cast_failure": true,
+      "learn": [
+        520218
+      ],
+      "tolerance": 800,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 6000
+    },
+    {
+      "spell": 707126,
+      "name": "Constant Burning: Spellburn cooldown 21 s",
+      "kind": "metric_delta",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "Reduces the cooldown of Spellburn by $/1000;s1 sec",
+      "trigger_spell": 800808,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800808
+      },
+      "before_expected": 24500,
+      "expected": 20500,
+      "observe_source": "DBC 800808 RecoveryTime 25000; 707126 e0 -4000 ($s1).",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "tolerance": 800,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 800808,
+      "name": "Spellburn locks the interrupted school at 4.4 s",
+      "kind": "metric_delta",
+      "variant": "lock_held",
+      "label_suffix": "lock_held",
+      "quote": "Counters the enemy's spellcast, preventing any spell from that school of magic from being cast for $d.",
+      "trigger_spell": 800808,
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The dummy channels Evocation 12051 (Arcane). 800808 duration 5000 ($d): Arcane prohibited 4400 ms after the interrupt; before, no Spellburn is cast.",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "target_casts_before": [
+        12051
+      ],
+      "wait_ms": 4400,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 30000,
+      "cast_in_before": false
+    },
+    {
+      "spell": 800808,
+      "name": "Spellburn lockout is over at 5.5 s",
+      "kind": "metric_delta",
+      "variant": "lock_ends",
+      "label_suffix": "lock_ends",
+      "quote": "Counters the enemy's spellcast, preventing any spell from that school of magic from being cast for $d.",
+      "trigger_spell": 800808,
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Same channel, read 5500 ms after the interrupt: the 5000 ms lockout is over.",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "target_casts_before": [
+        12051
+      ],
+      "wait_ms": 5500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 30000,
+      "cast_in_before": false
+    },
+    {
+      "spell": 800808,
+      "name": "Spellburn leaves other schools free",
+      "kind": "metric_delta",
+      "variant": "other_school",
+      "label_suffix": "other_school",
+      "quote": "Counters the enemy's spellcast, preventing any spell from that school of magic from being cast for $d.",
+      "trigger_spell": 800808,
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 4
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "The interrupted spell is Arcane: Fire is not prohibited.",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "target_casts_before": [
+        12051
+      ],
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 30000,
+      "cast_in_before": false
+    },
+    {
+      "spell": 800808,
+      "name": "Spellburn stops the channel",
+      "kind": "metric_delta",
+      "variant": "interrupts",
+      "label_suffix": "interrupts",
+      "quote": "Counters the enemy's spellcast, preventing any spell from that school of magic from being cast for $d.",
+      "trigger_spell": 800808,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "The dummy channels Evocation 12051: still casting without Spellburn, interrupted by it.",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "target_casts_before": [
+        12051
+      ],
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 707126,
+      "name": "Constant Burning: lockout still on at 5.5 s",
+      "kind": "metric_delta",
+      "variant": "longer",
+      "label_suffix": "longer",
+      "quote": "and increases its duration by $/1000;s2 sec.",
+      "trigger_spell": 800808,
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "707126 e1 +1000 ms ($s2) on the 5000 ms lockout: free at 5500 ms without the talent, locked with it.",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "target_casts_before": [
+        12051
+      ],
+      "wait_ms": 5500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 30000
+    },
+    {
+      "spell": 707126,
+      "name": "Constant Burning: lockout over at 6.5 s",
+      "kind": "metric_delta",
+      "variant": "longer_ends",
+      "label_suffix": "longer_ends",
+      "quote": "and increases its duration by $/1000;s2 sec.",
+      "trigger_spell": 800808,
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "The longer lockout is 6000 ms: over at 6500 ms with and without the talent.",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "target_casts_before": [
+        12051
+      ],
+      "wait_ms": 6500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 30000
+    },
+    {
+      "spell": 801911,
+      "name": "Flame Step dashes 20 yd forward",
+      "kind": "metric_delta",
+      "variant": "dash",
+      "label_suffix": "dash",
+      "quote": "Dash $801929a1 yds in the direction you're moving,",
+      "trigger_spell": 801911,
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 20,
+      "observe_source": "DBC 801929 e0 radius 20 ($801929a1); 2D displacement of the standing caster.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 1.5,
+      "wait_ms": 2000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        801911
+      ],
+      "displacement": {}
+    },
+    {
+      "spell": 802169,
+      "name": "Hasty Incantation: Flame Step dashes 30 yd",
+      "kind": "metric_delta",
+      "variant": "dash_range",
+      "label_suffix": "dash_range",
+      "quote": "Increases the range of Flame Step by $s1 yds.",
+      "trigger_spell": 801911,
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": 20,
+      "expected": 30,
+      "observe_source": "802169 e0 SPELLMOD_RADIUS +10 ($s1) on 801929: 20 yd without, 30 yd with.",
+      "void_on_cast_failure": true,
+      "tolerance": 1.5,
+      "wait_ms": 2000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        801911
+      ],
+      "displacement": {},
+      "expire_ms": 3000,
+      "relocate_before_trigger": {
+        "dx": -20
+      }
+    },
+    {
+      "spell": 801911,
+      "name": "Flame Step frees the caster from a stun",
+      "kind": "metric_delta",
+      "variant": "free_stun",
+      "label_suffix": "free_stun",
+      "quote": "dealing ${$801929m2+$801929ppl2+$spfi*.4} Fire Damage to enemies in your path, freeing the caster from stuns and bonds.",
+      "trigger_spell": 801911,
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Hammer of Justice 853 on the caster; Flame Step (usable while stunned) removes it.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          853,
+          0,
+          "caster",
+          "dummy"
+        ],
+        [
+          853,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        801911
+      ]
+    },
+    {
+      "spell": 801911,
+      "name": "Flame Step frees the caster from a root",
+      "kind": "metric_delta",
+      "variant": "free_root",
+      "label_suffix": "free_root",
+      "quote": "dealing ${$801929m2+$801929ppl2+$spfi*.4} Fire Damage to enemies in your path, freeing the caster from stuns and bonds.",
+      "trigger_spell": 801911,
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Entangling Roots 339 on the caster; Flame Step removes it.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          339,
+          0,
+          "caster",
+          "dummy"
+        ],
+        [
+          339,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        801911
+      ]
+    },
+    {
+      "spell": 801911,
+      "name": "Flame Step path hit at 0 spell power",
+      "kind": "metric_delta",
+      "variant": "path_damage",
+      "label_suffix": "path_damage",
+      "quote": "dealing ${$801929m2+$801929ppl2+$spfi*.4} Fire Damage to enemies in your path, freeing the caster from stuns and bonds.",
+      "trigger_spell": 801911,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803459,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 127,
+      "observe_source": "Tooltip ${$801929m2+$801929ppl2+$spfi*.4} = 159.68 + 0.4 SP, x0.8 class aura; live logs record the dash hit as 801929. The dash hit of any Flame Step id on the dummy 10 yd ahead.",
+      "void_on_cast_failure": true,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "wait_ms": 2000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "learn": [
+        801911
+      ],
+      "tolerance": 1
+    },
+    {
+      "spell": 801911,
+      "name": "Flame Step path hit at 1000 spell power",
+      "kind": "metric_delta",
+      "variant": "path_damage_sp",
+      "label_suffix": "path_damage_sp",
+      "quote": "dealing ${$801929m2+$801929ppl2+$spfi*.4} Fire Damage to enemies in your path, freeing the caster from stuns and bonds.",
+      "trigger_spell": 801911,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803459,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 447,
+      "observe_source": "Tooltip ${$801929m2+$801929ppl2+$spfi*.4} = 159.68 + 0.4 SP, x0.8 class aura; live logs record the dash hit as 801929. The dash hit of any Flame Step id on the dummy 10 yd ahead.",
+      "void_on_cast_failure": true,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "wait_ms": 2000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "learn": [
+        801911
+      ],
+      "tolerance": 1,
+      "player_spell_power": 1000
+    },
+    {
+      "spell": 802167,
+      "name": "Grace burns off 339 from the caster",
+      "kind": "metric_delta",
+      "variant": "self_root_burned",
+      "label_suffix": "self_root_burned",
+      "quote": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants them stun,",
+      "trigger_spell": 802167,
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "A movement impairing aura on the caster is gone after Grace of Alexstrasza.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          339,
+          0,
+          "caster",
+          "dummy"
+        ],
+        [
+          339,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        802167
+      ],
+      "select_dummy": true
+    },
+    {
+      "spell": 802167,
+      "name": "Grace burns off 3409 from the caster",
+      "kind": "metric_delta",
+      "variant": "self_slow_burned",
+      "label_suffix": "self_slow_burned",
+      "quote": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants them stun,",
+      "trigger_spell": 802167,
+      "metric": "aura",
+      "fields": {
+        "spell": 3409
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "A movement impairing aura on the caster is gone after Grace of Alexstrasza.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          3409,
+          0,
+          "caster",
+          "dummy"
+        ],
+        [
+          3409,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        802167
+      ],
+      "select_dummy": true
+    },
+    {
+      "spell": 802167,
+      "name": "Grace of Alexstrasza ally_in",
+      "kind": "metric_delta",
+      "variant": "ally_in",
+      "label_suffix": "ally_in",
+      "quote": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants them stun,",
+      "trigger_spell": 802167,
+      "metric": "aura",
+      "fields": {
+        "spell": 339
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "A rooted party member 15 yd away is freed.",
+      "void_on_cast_failure": true,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 15
+      },
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          339,
+          0,
+          "ally",
+          "ally"
+        ],
+        [
+          339,
+          1,
+          "ally",
+          "ally"
+        ]
+      ],
+      "learn": [
+        802167
+      ]
+    },
+    {
+      "spell": 802167,
+      "name": "Grace of Alexstrasza ally_out",
+      "kind": "metric_delta",
+      "variant": "ally_out",
+      "label_suffix": "ally_out",
+      "quote": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants them stun,",
+      "trigger_spell": 802167,
+      "metric": "aura",
+      "fields": {
+        "spell": 339
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "A rooted party member 25 yd away (radius 20) keeps its root.",
+      "void_on_cast_failure": true,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 25
+      },
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          339,
+          0,
+          "ally",
+          "ally"
+        ],
+        [
+          339,
+          1,
+          "ally",
+          "ally"
+        ]
+      ],
+      "learn": [
+        802167
+      ]
+    },
+    {
+      "spell": 802167,
+      "name": "Grace of Alexstrasza ally_immune",
+      "kind": "metric_delta",
+      "variant": "ally_immune",
+      "label_suffix": "ally_immune",
+      "quote": "slow and root immunity for $803411d.",
+      "trigger_spell": 802167,
+      "metric": "aura",
+      "fields": {
+        "spell": 803411
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "A party member 10 yd away gets the immunity 803411.",
+      "void_on_cast_failure": true,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 10,
+        "grouped": true
+      },
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        802167
+      ]
+    },
+    {
+      "spell": 802167,
+      "name": "Grace of Alexstrasza stranger_not_immune",
+      "kind": "metric_delta",
+      "variant": "stranger_not_immune",
+      "label_suffix": "stranger_not_immune",
+      "quote": "slow and root immunity for $803411d.",
+      "trigger_spell": 802167,
+      "metric": "aura",
+      "fields": {
+        "spell": 803411
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "A player outside the party does not get it.",
+      "void_on_cast_failure": true,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 10,
+        "grouped": false
+      },
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        802167
+      ]
+    },
+    {
+      "spell": 802167,
+      "name": "Grace: a root 1 s later fails",
+      "kind": "metric_delta",
+      "variant": "root_immune",
+      "label_suffix": "root_immune",
+      "quote": "slow and root immunity for $803411d.",
+      "trigger_spell": 802167,
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Entangling Roots 339 roots the caster without Grace, not 1000 ms after it.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "wait_ms": 200,
+      "strike": {
+        "spell": 339,
+        "health": 5000,
+        "max_health": 10000,
+        "after_trigger_ms": 1000
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          339,
+          0,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        802167
+      ],
+      "expire_ms": 15000
+    },
+    {
+      "spell": 802167,
+      "name": "Grace: a root 4.5 s later lands",
+      "kind": "metric_delta",
+      "variant": "root_after",
+      "label_suffix": "root_after",
+      "quote": "slow and root immunity for $803411d.",
+      "trigger_spell": 802167,
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "803411 lasts 4000 ms ($803411d): the same root lands 4500 ms after Grace.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "wait_ms": 200,
+      "strike": {
+        "spell": 339,
+        "health": 5000,
+        "max_health": 10000,
+        "after_trigger_ms": 4500
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          339,
+          0,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        802167
+      ],
+      "expire_ms": 15000
+    },
+    {
+      "spell": 802167,
+      "name": "Grace: a stun 1 s later fails",
+      "kind": "metric_delta",
+      "variant": "stun_immune",
+      "label_suffix": "stun_immune",
+      "quote": "slow and root immunity for $803411d.",
+      "trigger_spell": 802167,
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Hammer of Justice 853 stuns the caster without Grace, not 1000 ms after it.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "wait_ms": 200,
+      "strike": {
+        "spell": 853,
+        "health": 5000,
+        "max_health": 10000,
+        "after_trigger_ms": 1000
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          853,
+          0,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        802167
+      ],
+      "expire_ms": 15000
+    },
+    {
+      "spell": 802167,
+      "name": "Grace: a snare 1 s later fails",
+      "kind": "metric_delta",
+      "variant": "slow_immune",
+      "label_suffix": "slow_immune",
+      "quote": "slow and root immunity for $803411d.",
+      "trigger_spell": 802167,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.3,
+      "expected": 1.0,
+      "observe_source": "Crippling Poison 3409 (snare mechanic) slows the caster without Grace, not 1000 ms after it.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "wait_ms": 200,
+      "strike": {
+        "spell": 3409,
+        "health": 5000,
+        "max_health": 10000,
+        "after_trigger_ms": 1000
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          3409,
+          0,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        802167
+      ],
+      "expire_ms": 15000
+    },
+    {
+      "spell": 524818,
+      "name": "Dragonscales: a stun grants the buff",
+      "kind": "metric_delta",
+      "variant": "stun_buff",
+      "label_suffix": "stun_buff",
+      "quote": "When you are stunned, damage taken is reduced by $524819s1% for $524819d.",
+      "trigger_spell": 807392,
+      "metric": "aura",
+      "fields": {
+        "spell": 524819
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The dummy stuns the caster with Hammer of Justice 853: 524819 only with the talent.",
+      "void_on_cast_failure": true,
+      "dummy_casts_at_caster": {
+        "spell": 853,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200,
+        "hit": true
+      },
+      "select_dummy": true,
+      "cast_in_before": false,
+      "wait_ms": 300,
+      "expire_ms": 8000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 524818,
+      "name": "Dragonscales: a root grants nothing",
+      "kind": "metric_delta",
+      "variant": "root_none",
+      "label_suffix": "root_none",
+      "quote": "When you are stunned, damage taken is reduced by $524819s1% for $524819d.",
+      "trigger_spell": 807392,
+      "metric": "aura",
+      "fields": {
+        "spell": 524819
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "A root is not a stun: no 524819.",
+      "void_on_cast_failure": true,
+      "dummy_casts_at_caster": {
+        "spell": 339,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200,
+        "hit": true
+      },
+      "select_dummy": true,
+      "cast_in_before": false,
+      "wait_ms": 300,
+      "expire_ms": 8000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 524818,
+      "name": "Dragonscales buff on 2.4 s after the stun",
+      "kind": "metric_delta",
+      "variant": "buff_held",
+      "label_suffix": "buff_held",
+      "quote": "When you are stunned, damage taken is reduced by $524819s1% for $524819d.",
+      "trigger_spell": 807392,
+      "metric": "aura",
+      "fields": {
+        "spell": 524819
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "524819 lasts 3000 ms ($524819d): on 2.4 s after the stun.",
+      "void_on_cast_failure": true,
+      "dummy_casts_at_caster": {
+        "spell": 853,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200,
+        "hit": true
+      },
+      "select_dummy": true,
+      "cast_in_before": false,
+      "wait_ms": 1400,
+      "expire_ms": 8000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 524818,
+      "name": "Dragonscales buff gone 3.4 s after",
+      "kind": "metric_delta",
+      "variant": "buff_gone",
+      "label_suffix": "buff_gone",
+      "quote": "When you are stunned, damage taken is reduced by $524819s1% for $524819d.",
+      "trigger_spell": 807392,
+      "metric": "aura",
+      "fields": {
+        "spell": 524819
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "524819 lasts 3000 ms ($524819d): gone 3.4 s after.",
+      "void_on_cast_failure": true,
+      "dummy_casts_at_caster": {
+        "spell": 853,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200,
+        "hit": true
+      },
+      "select_dummy": true,
+      "cast_in_before": false,
+      "wait_ms": 2400,
+      "expire_ms": 8000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 524818,
+      "name": "Dragonscales: 20% less damage while stunned",
+      "kind": "metric_delta",
+      "variant": "damage_cut",
+      "label_suffix": "damage_cut",
+      "quote": "When you are stunned, damage taken is reduced by $524819s1% for $524819d.",
+      "trigger_spell": 807392,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 2653,
+        "target": "caster",
+        "caster_entry": 36
+      },
+      "before_expected": 100,
+      "expected": 180,
+      "observe_source": "A fixed 100 damage hit (2653) on the stunned caster: 100 without the talent, 80 with it ($524819s1 = -20%).",
+      "void_on_cast_failure": true,
+      "expected_gain": 80,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          853,
+          0,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "wait_ms": 300,
+      "expire_ms": 8000,
+      "strike": {
+        "spell": 853,
+        "health": 5000,
+        "max_health": 10000,
+        "after_trigger_ms": 200
+      },
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200,
+        "hit": true
+      },
+      "select_dummy": true
+    },
+    {
+      "spell": 704800,
+      "name": "Searing Speed periodic_damage",
+      "kind": "metric_delta",
+      "variant": "periodic_damage",
+      "label_suffix": "periodic_damage",
+      "quote": "Dealing periodic damage or healing now has a $h% chance to grant you Searing Speed.",
+      "trigger_spell": 572160,
+      "metric": "aura",
+      "fields": {
+        "spell": 503803
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "a Blaze tick (periodic damage) grants it with the roll forced",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "wait_ms": 300,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        572160
+      ],
+      "expire_ms": 4000,
+      "forced_roll": 704800,
+      "gate_spell": 704800
+    },
+    {
+      "spell": 704800,
+      "name": "Searing Speed direct_damage",
+      "kind": "metric_delta",
+      "variant": "direct_damage",
+      "label_suffix": "direct_damage",
+      "quote": "Dealing periodic damage or healing now has a $h% chance to grant you Searing Speed.",
+      "trigger_spell": 502019,
+      "metric": "aura",
+      "fields": {
+        "spell": 503803
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "a Flare Bolt hit (direct damage) never grants it, roll forced",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "wait_ms": 1200,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        502019
+      ],
+      "expire_ms": 4000,
+      "forced_roll": 704800,
+      "gate_spell": 704800
+    },
+    {
+      "spell": 503803,
+      "name": "Searing Speed: run speed 1.5",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "Increases your movement speed by $s1% for $d.",
+      "trigger_spell": 572160,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.5,
+      "observe_source": "503803 aura 31 +50% ($s1).",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "wait_ms": 300,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        572160
+      ],
+      "expire_ms": 4000,
+      "forced_roll": 704800,
+      "gate_spell": 704800
+    },
+    {
+      "spell": 503803,
+      "name": "Searing Speed held",
+      "kind": "metric_delta",
+      "variant": "speed_held",
+      "label_suffix": "speed_held",
+      "quote": "Increases your movement speed by $s1% for $d.",
+      "trigger_spell": 572160,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.5,
+      "observe_source": "503803 lasts 2000 ms ($d).",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "wait_ms": 1700,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        572160
+      ],
+      "expire_ms": 4000,
+      "forced_roll": 704800,
+      "gate_spell": 704800
+    },
+    {
+      "spell": 503803,
+      "name": "Searing Speed gone",
+      "kind": "metric_delta",
+      "variant": "speed_gone",
+      "label_suffix": "speed_gone",
+      "quote": "Increases your movement speed by $s1% for $d.",
+      "trigger_spell": 572160,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.0,
+      "observe_source": "503803 lasts 2000 ms ($d).",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "learn": [
+        572160
+      ],
+      "expire_ms": 4000,
+      "forced_roll": 704800,
+      "gate_spell": 704800
+    },
+    {
+      "spell": 520218,
+      "name": "Cataclysm launch hit",
+      "kind": "metric_delta",
+      "variant": "launch",
+      "label_suffix": "launch",
+      "quote": "Launch into the air, dealing $520220s3 Fire damage,",
+      "trigger_spell": 520218,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520220,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 104,
+      "observe_source": "131 at level 60 (BasePoints 10+1 plus 2 per level, Q-py-2 A) x0.8",
+      "void_on_cast_failure": true,
+      "wait_ms": 600,
+      "tolerance": 1,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "learn": [
+        520218
+      ],
+      "target": "dummy",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520218,
+      "name": "Cataclysm landing hit",
+      "kind": "metric_delta",
+      "variant": "landing",
+      "label_suffix": "landing",
+      "quote": "Upon landing, deal $520219s2 Fire damage,",
+      "trigger_spell": 520218,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520219,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 92,
+      "observe_source": "115 at level 60 (BasePoints 10+1 plus 2 per level above 8) x0.8. The enemy knocked away by the launch is brought back with Death Grip before the landing.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2000,
+      "tolerance": 1,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "learn": [
+        520218,
+        49576
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 49576,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "target": "dummy",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520218,
+      "name": "Cataclysm launch reaches 5.0 yd: 1",
+      "kind": "metric_delta",
+      "variant": "launch_radius_in",
+      "label_suffix": "launch_radius_in",
+      "quote": "knocking back enemies within $520220a1 yds",
+      "trigger_spell": 520218,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520220,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "520220 radius 6 yd ($a1): dummy at 5.0 yd.",
+      "void_on_cast_failure": true,
+      "dummy_distance": 5.0,
+      "wait_ms": 600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        520218
+      ],
+      "target": "dummy",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520218,
+      "name": "Cataclysm launch reaches 12.0 yd: 0",
+      "kind": "metric_delta",
+      "variant": "launch_radius_out",
+      "label_suffix": "launch_radius_out",
+      "quote": "knocking back enemies within $520220a1 yds",
+      "trigger_spell": 520218,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520220,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "520220 radius 6 yd ($a1): dummy at 12.0 yd.",
+      "void_on_cast_failure": true,
+      "dummy_distance": 12.0,
+      "wait_ms": 600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        520218
+      ],
+      "target": "dummy",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520218,
+      "name": "Cataclysm landing reaches an enemy brought back",
+      "kind": "metric_delta",
+      "variant": "landing_radius_in",
+      "label_suffix": "landing_radius_in",
+      "quote": "knock back enemies within $520219a1 yds",
+      "trigger_spell": 520218,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520219,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "520219 radius 6 yd ($a1): the enemy under the caster is hit.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        520218,
+        49576
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 49576,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "target": "dummy",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520218,
+      "name": "Cataclysm landing spares an enemy at 12 yd",
+      "kind": "metric_delta",
+      "variant": "landing_radius_out",
+      "label_suffix": "landing_radius_out",
+      "quote": "knock back enemies within $520219a1 yds",
+      "trigger_spell": 520218,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520219,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "520219 radius 6 yd ($a1).",
+      "void_on_cast_failure": true,
+      "dummy_distance": 12.0,
+      "wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        520218
+      ],
+      "target": "dummy",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520218,
+      "name": "Cataclysm landing knocks the enemy back",
+      "kind": "metric_delta",
+      "variant": "landing_knockback",
+      "label_suffix": "landing_knockback",
+      "quote": "knock back enemies within $520219a1 yds",
+      "trigger_spell": 520218,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 3,
+      "expected": 8,
+      "observe_source": "The enemy brought back under the caster is pushed away again by the landing.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "tolerance": 0.5,
+      "after_at_least": 5,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        520218,
+        49576
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 49576,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "target": "dummy",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520218,
+      "name": "Cataclysm launch knocks the enemy back",
+      "kind": "metric_delta",
+      "variant": "knockback",
+      "label_suffix": "knockback",
+      "quote": "knocking back enemies within $520220a1 yds",
+      "trigger_spell": 520218,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 3,
+      "expected": 8,
+      "observe_source": "The dummy 3 yd away is pushed away by the launch knockback.",
+      "void_on_cast_failure": true,
+      "wait_ms": 1200,
+      "tolerance": 0.5,
+      "after_at_least": 5,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        520218
+      ],
+      "target": "dummy",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520218,
+      "name": "Cataclysm launch daze duration",
+      "kind": "metric_delta",
+      "variant": "daze_launch",
+      "label_suffix": "daze_launch",
+      "quote": "and dazing them for $/1000;520868s1 sec.",
+      "trigger_spell": 520218,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 1604
+      },
+      "before_expected": 0,
+      "expected": 5300,
+      "observe_source": "520868 amount 6000 ms ($/1000;520868s1): Dazed 1604 carries that duration, read 800 ms after the launch.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "wait_ms": 800,
+      "tolerance": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        520218
+      ],
+      "target": "dummy",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520218,
+      "name": "Cataclysm landing daze duration",
+      "kind": "metric_delta",
+      "variant": "daze_landing",
+      "label_suffix": "daze_landing",
+      "quote": "and daze them for $/1000;520868s1 sec.",
+      "trigger_spell": 520218,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 1604
+      },
+      "before_expected": 0,
+      "expected": 5200,
+      "observe_source": "Read 3200 ms after the cast: the launch daze alone would have 2800 ms left; the landing (2300 ms) renews it to 6000 ms.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "wait_ms": 1700,
+      "tolerance": 700,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        520218,
+        49576
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 49576,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "target": "dummy",
+      "cast_in_before": false
+    },
+    {
+      "spell": 800807,
+      "name": "Circle of Fire area_held",
+      "kind": "metric_delta",
+      "variant": "area_held",
+      "label_suffix": "area_held",
+      "quote": "Creates a circle of fire at the target location for $d,",
+      "trigger_spell": 800807,
+      "metric": "aura",
+      "fields": {
+        "spell": 680842
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "An enemy pulled in 9 s after the cast is still disoriented. 800807 duration 10000 ($d).",
+      "measure_actor": "dummy",
+      "target": "dummy",
+      "destination_unit": "caster",
+      "dummy_distance": 25,
+      "cast_in_before": false,
+      "learn": [
+        800807,
+        49576
+      ],
+      "wait_ms": 1500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 49576,
+          "delay_ms": 9000,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 800807,
+      "name": "Circle of Fire area_gone",
+      "kind": "metric_delta",
+      "variant": "area_gone",
+      "label_suffix": "area_gone",
+      "quote": "Creates a circle of fire at the target location for $d,",
+      "trigger_spell": 800807,
+      "metric": "aura",
+      "fields": {
+        "spell": 680842
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "An enemy pulled in 10.6 s after the cast is not. 800807 duration 10000 ($d).",
+      "measure_actor": "dummy",
+      "target": "dummy",
+      "destination_unit": "caster",
+      "dummy_distance": 25,
+      "cast_in_before": false,
+      "learn": [
+        800807,
+        49576
+      ],
+      "wait_ms": 1500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 49576,
+          "delay_ms": 10600,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 800807,
+      "name": "Circle of Fire hit at 0 spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "dealing ${$680842m1+$680842ppl1+$spfi*.31} Fire damage",
+      "trigger_spell": 800807,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680842,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 178,
+      "observe_source": "680842 BasePoints 171+1 plus 0.85 per level (BaseLevel 0: 223 at 60), +0.31 spell power, x0.8.",
+      "wait_ms": 2500,
+      "tolerance": 2,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        800807
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 800807,
+      "name": "Circle of Fire hit at 1000 spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "dealing ${$680842m1+$680842ppl1+$spfi*.31} Fire damage",
+      "trigger_spell": 800807,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680842,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 426,
+      "observe_source": "680842 BasePoints 171+1 plus 0.85 per level (BaseLevel 0: 223 at 60), +0.31 spell power, x0.8.",
+      "wait_ms": 2500,
+      "tolerance": 2,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        800807
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "player_spell_power": 1000
+    },
+    {
+      "spell": 800807,
+      "name": "Circle of Fire disorients inside",
+      "kind": "metric_delta",
+      "variant": "disoriented",
+      "label_suffix": "disoriented",
+      "quote": "and disorienting all enemies inside for $680842d.",
+      "trigger_spell": 800807,
+      "metric": "aura",
+      "fields": {
+        "spell": 680842
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "680842 aura 5 (confuse).",
+      "measure_actor": "dummy",
+      "wait_ms": 800,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        800807
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 800807,
+      "name": "Circle of Fire disorient lasts 6 s",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and disorienting all enemies inside for $680842d.",
+      "trigger_spell": 800807,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 680842
+      },
+      "before_expected": 0,
+      "expected": 5200,
+      "observe_source": "680842 duration 6000 ($680842d), read 800 ms after the cast.",
+      "measure_actor": "dummy",
+      "wait_ms": 800,
+      "tolerance": 450,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        800807
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 800807,
+      "name": "Circle of Fire spares an enemy outside",
+      "kind": "metric_delta",
+      "variant": "outside",
+      "label_suffix": "outside",
+      "quote": "and disorienting all enemies inside for $680842d.",
+      "trigger_spell": 800807,
+      "metric": "aura",
+      "fields": {
+        "spell": 680842,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "An enemy 15 yd from the centre of the 10 yd circle is not disoriented.",
+      "measure_actor": "area1",
+      "wait_ms": 800,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": [
+        18.0
+      ],
+      "cast_in_before": false,
+      "learn": [
+        800807
+      ],
+      "target": "dummy",
+      "destination_unit": "caster"
+    },
+    {
+      "spell": 800807,
+      "name": "Circle of Fire enter_damage",
+      "kind": "metric_delta",
+      "variant": "enter_damage",
+      "label_suffix": "enter_damage",
+      "quote": "@ext:Entering the circle also damages and disorients enemies.:ext@",
+      "trigger_spell": 800807,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 680842,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "An enemy pulled into the circle 1.5 s after the cast takes one hit. It starts 25 yd from the centre (radius 10); Death Grip 49576 brings it in.",
+      "measure_actor": "caster",
+      "target": "dummy",
+      "destination_unit": "caster",
+      "dummy_distance": 25,
+      "cast_in_before": false,
+      "learn": [
+        800807,
+        49576
+      ],
+      "wait_ms": 3000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 49576,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 800807,
+      "name": "Circle of Fire enter_disorient",
+      "kind": "metric_delta",
+      "variant": "enter_disorient",
+      "label_suffix": "enter_disorient",
+      "quote": "@ext:Entering the circle also damages and disorients enemies.:ext@",
+      "trigger_spell": 800807,
+      "metric": "aura",
+      "fields": {
+        "spell": 680842
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "An enemy pulled into the circle 1.5 s after the cast is disoriented. It starts 25 yd from the centre (radius 10); Death Grip 49576 brings it in.",
+      "measure_actor": "dummy",
+      "target": "dummy",
+      "destination_unit": "caster",
+      "dummy_distance": 25,
+      "cast_in_before": false,
+      "learn": [
+        800807,
+        49576
+      ],
+      "wait_ms": 3000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 49576,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova mark mark_held",
+      "kind": "metric_delta",
+      "variant": "mark_held",
+      "label_suffix": "mark_held",
+      "quote": "Scorch the ground around you, marking the area for $d, and pulling all enemies near you.",
+      "trigger_spell": 803546,
+      "metric": "dynamic_object_count",
+      "fields": {
+        "spell": 803546
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "803546 duration 5000 ($d).",
+      "void_on_cast_failure": true,
+      "wait_ms": 4400,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ],
+      "select_dummy": true,
+      "target": "caster"
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova mark mark_gone",
+      "kind": "metric_delta",
+      "variant": "mark_gone",
+      "label_suffix": "mark_gone",
+      "quote": "Scorch the ground around you, marking the area for $d, and pulling all enemies near you.",
+      "trigger_spell": 803546,
+      "metric": "dynamic_object_count",
+      "fields": {
+        "spell": 803546
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "803546 duration 5000 ($d).",
+      "void_on_cast_failure": true,
+      "wait_ms": 5700,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ],
+      "select_dummy": true,
+      "target": "caster"
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova pulls an enemy 12 yd away",
+      "kind": "metric_delta",
+      "variant": "pull",
+      "label_suffix": "pull",
+      "quote": "Scorch the ground around you, marking the area for $d, and pulling all enemies near you.",
+      "trigger_spell": 803546,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 12,
+      "expected": 1,
+      "observe_source": "The enemy 12 yd away is pulled toward the caster.",
+      "void_on_cast_failure": true,
+      "wait_ms": 3000,
+      "tolerance": 0.5,
+      "after_at_most": 8,
+      "after_at_least": 0,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 12,
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ],
+      "select_dummy": true,
+      "target": "caster"
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova slows enemies inside",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "Enemies inside have their movement speed slowed by $803553s2%",
+      "trigger_spell": 803546,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 0.228572,
+      "observe_source": "803546 e1 aura 33 BasePoints -81+1 = -80 ($803553s2).",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "wait_ms": 1500,
+      "tolerance": 0.005,
+      "expected_ratio": 0.2,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ],
+      "select_dummy": true,
+      "target": "caster"
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova: stun 50% longer on enemies inside",
+      "kind": "metric_delta",
+      "variant": "stun_longer",
+      "label_suffix": "stun_longer",
+      "quote": "and the duration of stun and root effects on them increased by $803553s1%.",
+      "trigger_spell": 853,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 853
+      },
+      "before_expected": 2700,
+      "expected": 4200,
+      "observe_source": "803546 e0 aura 232 mechanic 12 +50 ($803553s1). The control applies the effect without a mark; the treatment applies it 1 s into the mark of a second Pyromancer standing with the caster.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "target": "dummy",
+      "wait_ms": 300,
+      "tolerance": 450,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        853
+      ],
+      "ally_setup_casts": {
+        "spells": [
+          803546
+        ],
+        "learn": [
+          803546
+        ],
+        "settle_ms": 1000
+      },
+      "expire_ms": 21000
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova: root 50% longer on enemies inside",
+      "kind": "metric_delta",
+      "variant": "root_longer",
+      "label_suffix": "root_longer",
+      "quote": "and the duration of stun and root effects on them increased by $803553s1%.",
+      "trigger_spell": 339,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 339
+      },
+      "before_expected": 11700,
+      "expected": 17700,
+      "observe_source": "803546 e0 aura 232 mechanic 12 +50 ($803553s1). The control applies the effect without a mark; the treatment applies it 1 s into the mark of a second Pyromancer standing with the caster.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "target": "dummy",
+      "wait_ms": 1800,
+      "tolerance": 450,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        339
+      ],
+      "ally_setup_casts": {
+        "spells": [
+          803546
+        ],
+        "learn": [
+          803546
+        ],
+        "settle_ms": 1000
+      },
+      "expire_ms": 21000
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova explosion not_yet",
+      "kind": "metric_delta",
+      "variant": "not_yet",
+      "label_suffix": "not_yet",
+      "quote": "After $t3 sec,",
+      "trigger_spell": 803546,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803547,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "803546 e2 periodic 4999 ms ($t3) triggers 803547.",
+      "void_on_cast_failure": true,
+      "wait_ms": 4200,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ],
+      "select_dummy": true,
+      "target": "caster"
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova explosion exploded",
+      "kind": "metric_delta",
+      "variant": "exploded",
+      "label_suffix": "exploded",
+      "quote": "After $t3 sec,",
+      "trigger_spell": 803546,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803547,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "803546 e2 periodic 4999 ms ($t3) triggers 803547.",
+      "void_on_cast_failure": true,
+      "wait_ms": 5600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ],
+      "select_dummy": true,
+      "target": "caster"
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova explosion at 0 spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "you deal ${$803547m1+$803547ppl1+$spfi*3} Fire damage to nearby enemies, ignoring absorption effects, resistances, and immunities.",
+      "trigger_spell": 803546,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803547,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1771,
+      "observe_source": "803547 BasePoints 2213+1 = 2214, +3 spell power, x0.8.",
+      "void_on_cast_failure": true,
+      "wait_ms": 5600,
+      "tolerance": 2,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ],
+      "select_dummy": true,
+      "target": "caster"
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova explosion at 1000 spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "you deal ${$803547m1+$803547ppl1+$spfi*3} Fire damage to nearby enemies, ignoring absorption effects, resistances, and immunities.",
+      "trigger_spell": 803546,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803547,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4171,
+      "observe_source": "803547 BasePoints 2213+1 = 2214, +3 spell power, x0.8.",
+      "void_on_cast_failure": true,
+      "wait_ms": 5600,
+      "tolerance": 2,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ],
+      "select_dummy": true,
+      "target": "caster",
+      "player_spell_power": 1000
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova ignores resistance",
+      "kind": "metric_delta",
+      "variant": "no_resist",
+      "label_suffix": "no_resist",
+      "quote": "you deal ${$803547m1+$803547ppl1+$spfi*3} Fire damage to nearby enemies, ignoring absorption effects, resistances, and immunities.",
+      "trigger_spell": 803546,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803547,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1771,
+      "observe_source": "No spell penetration against 20000 Fire resistance (aura on the dummy): the full hit lands.",
+      "void_on_cast_failure": true,
+      "wait_ms": 5600,
+      "tolerance": 2,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681314,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          681314,
+          1,
+          20000
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ],
+      "select_dummy": true,
+      "target": "caster"
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova: a stun fails on the channeling caster",
+      "kind": "metric_delta",
+      "variant": "cc_immune",
+      "label_suffix": "cc_immune",
+      "quote": "While channeling, you are immune to crowd control but cannot move or cancel the effect once begun.",
+      "trigger_spell": 803546,
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Hammer of Justice 853 stuns the caster without the channel, not during it.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ],
+      "select_dummy": true,
+      "wait_ms": 300,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 853,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 1000,
+        "hit": true
+      }
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova roots the caster while channeling",
+      "kind": "metric_delta",
+      "variant": "cannot_move",
+      "label_suffix": "cannot_move",
+      "quote": "While channeling, you are immune to crowd control but cannot move or cancel the effect once begun.",
+      "trigger_spell": 803546,
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The caster cannot move while channeling.",
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ],
+      "select_dummy": true,
+      "target": "caster"
+    },
+    {
+      "spell": 803546,
+      "name": "803547 lands through_absorb",
+      "kind": "metric_delta",
+      "variant": "through_absorb",
+      "label_suffix": "through_absorb",
+      "quote": "you deal ${$803547m1+$803547ppl1+$spfi*3} Fire damage to nearby enemies, ignoring absorption effects, resistances, and immunities.",
+      "trigger_spell": 803546,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803547,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1771,
+      "observe_source": "Aura 48066 on the enemy (through_absorb): the hit still lands in full.",
+      "void_on_cast_failure": true,
+      "wait_ms": 5600,
+      "after_at_least": 1771,
+      "after_at_most": 1773,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          48066,
+          0,
+          "dummy",
+          "dummy"
+        ],
+        [
+          48066,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ]
+    },
+    {
+      "spell": 803546,
+      "name": "803547 lands through_immunity",
+      "kind": "metric_delta",
+      "variant": "through_immunity",
+      "label_suffix": "through_immunity",
+      "quote": "you deal ${$803547m1+$803547ppl1+$spfi*3} Fire damage to nearby enemies, ignoring absorption effects, resistances, and immunities.",
+      "trigger_spell": 803546,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803547,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1771,
+      "observe_source": "Aura 642 on the enemy (through_immunity): the hit still lands in full.",
+      "void_on_cast_failure": true,
+      "wait_ms": 5600,
+      "after_at_least": 1771,
+      "after_at_most": 1773,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          642,
+          0,
+          "dummy",
+          "dummy"
+        ],
+        [
+          642,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "cast_in_before": false,
+      "learn": [
+        803546
+      ]
+    },
+    {
+      "spell": 680369,
+      "name": "680371 lands through_absorb",
+      "kind": "metric_delta",
+      "variant": "through_absorb",
+      "label_suffix": "through_absorb",
+      "quote": "Ignores invulnerabilities, immunities, and resistances.",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 875,
+      "observe_source": "Aura 48066 on the enemy (through_absorb): the hit still lands in full.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "after_at_least": 875,
+      "after_at_most": 890,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          48066,
+          0,
+          "dummy",
+          "dummy"
+        ],
+        [
+          48066,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "cast_in_before": false,
+      "learn": [
+        680369
+      ]
+    },
+    {
+      "spell": 680369,
+      "name": "680371 lands through_immunity",
+      "kind": "metric_delta",
+      "variant": "through_immunity",
+      "label_suffix": "through_immunity",
+      "quote": "Ignores invulnerabilities, immunities, and resistances.",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 875,
+      "observe_source": "Aura 642 on the enemy (through_immunity): the hit still lands in full.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "after_at_least": 875,
+      "after_at_most": 890,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          642,
+          0,
+          "dummy",
+          "dummy"
+        ],
+        [
+          642,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "cast_in_before": false,
+      "learn": [
+        680369
+      ]
+    },
+    {
+      "spell": 535508,
+      "name": "Cindergrip roots",
+      "kind": "metric_delta",
+      "variant": "rooted",
+      "label_suffix": "rooted",
+      "quote": "Raise a lava crag from beneath an enemy, rooting them in place, dealing ${$m2+0} Fire damage every $T2 sec for $d (8 sec vs players).",
+      "trigger_spell": 535508,
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "535508 e2 aura 26.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "wait_ms": 2200,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "learn": [
+        535508
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 535508,
+      "name": "Cindergrip first tick",
+      "kind": "metric_delta",
+      "variant": "tick",
+      "label_suffix": "tick",
+      "quote": "Raise a lava crag from beneath an enemy, rooting them in place, dealing ${$m2+0} Fire damage every $T2 sec for $d (8 sec vs players).",
+      "trigger_spell": 535508,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 535508,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "observe_source": "535508 e1 BasePoints 29, DieSides 6, +0.3 per level above 54 (31..36 at 60), x0.8 = 24..28; first tick 3 s after the 1500 ms cast.",
+      "void_on_cast_failure": true,
+      "wait_ms": 5000,
+      "after_at_least": 24,
+      "after_at_most": 28,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "dummy",
+      "learn": [
+        535508
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 535508,
+      "name": "Cindergrip: 4 ticks in 12 s",
+      "kind": "metric_delta",
+      "variant": "four_ticks",
+      "label_suffix": "four_ticks",
+      "quote": "Raise a lava crag from beneath an enemy, rooting them in place, dealing ${$m2+0} Fire damage every $T2 sec for $d (8 sec vs players).",
+      "trigger_spell": 535508,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 535508,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "observe_source": "$T2 = 3000 ms over $d = 12000 ms.",
+      "void_on_cast_failure": true,
+      "wait_ms": 15500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "learn": [
+        535508
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 535508,
+      "name": "Cindergrip still on 11.4 s after the cast ends",
+      "kind": "metric_delta",
+      "variant": "held",
+      "label_suffix": "held",
+      "quote": "Raise a lava crag from beneath an enemy, rooting them in place, dealing ${$m2+0} Fire damage every $T2 sec for $d (8 sec vs players).",
+      "trigger_spell": 535508,
+      "metric": "aura",
+      "fields": {
+        "spell": 535508
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "$d = 12000 ms.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "wait_ms": 12900,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "learn": [
+        535508
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 535508,
+      "name": "Cindergrip gone 12.6 s after the cast ends",
+      "kind": "metric_delta",
+      "variant": "ended",
+      "label_suffix": "ended",
+      "quote": "Raise a lava crag from beneath an enemy, rooting them in place, dealing ${$m2+0} Fire damage every $T2 sec for $d (8 sec vs players).",
+      "trigger_spell": 535508,
+      "metric": "aura",
+      "fields": {
+        "spell": 535508
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "$d = 12000 ms.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "wait_ms": 14200,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "learn": [
+        535508
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 806148,
+      "name": "Gaze of Ysera puts the enemy to sleep",
+      "kind": "metric_delta",
+      "variant": "asleep",
+      "label_suffix": "asleep",
+      "quote": "Set Ysera's gaze upon an enemy, putting them to sleep for $503229d (8 sec vs players).",
+      "trigger_spell": 806148,
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "806148 e0 aura 12 mechanic 10.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "wait_ms": 2000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "learn": [
+        806148
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 806148,
+      "name": "Gaze of Ysera lasts 40 s on a creature",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Set Ysera's gaze upon an enemy, putting them to sleep for $503229d (8 sec vs players).",
+      "trigger_spell": 806148,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 806148
+      },
+      "before_expected": 0,
+      "expected": 39500,
+      "observe_source": "503229 duration 40000 ($503229d), read 500 ms after the 1500 ms cast.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "wait_ms": 2000,
+      "tolerance": 400,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "learn": [
+        806148
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 802791,
+      "name": "Firestorm consumes 1 Ember",
+      "kind": "metric_delta",
+      "variant": "ember_spend",
+      "label_suffix": "ember_spend",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "trigger_spell": 802791,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "observe_source": "Three Embers, one cast.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        802791
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 802791,
+      "name": "Firestorm tornado held",
+      "kind": "metric_delta",
+      "variant": "tornado_held",
+      "label_suffix": "tornado_held",
+      "quote": "Create a fiery tornado at a location for $d.",
+      "trigger_spell": 802791,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 52258
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Summon 52258 for $d = 10000 ms after the 1500 ms cast.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "wait_ms": 11000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        802791
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 802791,
+      "name": "Firestorm tornado gone",
+      "kind": "metric_delta",
+      "variant": "tornado_gone",
+      "label_suffix": "tornado_gone",
+      "quote": "Create a fiery tornado at a location for $d.",
+      "trigger_spell": 802791,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 52258
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Summon 52258 for $d = 10000 ms after the 1500 ms cast.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "wait_ms": 12200,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        802791
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 802791,
+      "name": "Firestorm enter_hit",
+      "kind": "metric_delta",
+      "variant": "enter_hit",
+      "label_suffix": "enter_hit",
+      "quote": "Enemies who enter its radius suffer ${$803704m1+$803704ppl1+$spfi*.4} Fire damage and are knocked back slightly.",
+      "trigger_spell": 802791,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The enemy starts 25 yd from the tornado (radius 6); Death Grip 49576 brings it in after the summon.",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "destination_unit": "caster",
+      "dummy_distance": 25,
+      "wait_ms": 4000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        802791,
+        49576
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 49576,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 802791,
+      "name": "Firestorm outside",
+      "kind": "metric_delta",
+      "variant": "outside",
+      "label_suffix": "outside",
+      "quote": "Enemies who enter its radius suffer ${$803704m1+$803704ppl1+$spfi*.4} Fire damage and are knocked back slightly.",
+      "trigger_spell": 802791,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "The enemy stays 25 yd from the tornado: no hit.",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "destination_unit": "caster",
+      "dummy_distance": 25,
+      "wait_ms": 4000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        802791,
+        49576
+      ]
+    },
+    {
+      "spell": 802791,
+      "name": "Firestorm hit at 0 spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "Enemies who enter its radius suffer ${$803704m1+$803704ppl1+$spfi*.4} Fire damage and are knocked back slightly.",
+      "trigger_spell": 802791,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 250,
+      "observe_source": "${$803704m1+$803704ppl1+$spfi*.4}: 313, +0.4 spell power, x0.8 class aura.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2600,
+      "tolerance": 2,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "learn": [
+        802791
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 802791,
+      "name": "Firestorm hit at 1000 spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "Enemies who enter its radius suffer ${$803704m1+$803704ppl1+$spfi*.4} Fire damage and are knocked back slightly.",
+      "trigger_spell": 802791,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 570,
+      "observe_source": "${$803704m1+$803704ppl1+$spfi*.4}: 313, +0.4 spell power, x0.8 class aura.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2600,
+      "tolerance": 2,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "learn": [
+        802791
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "player_spell_power": 1000
+    },
+    {
+      "spell": 802791,
+      "name": "Firestorm knocks the enemy back",
+      "kind": "metric_delta",
+      "variant": "knockback",
+      "label_suffix": "knockback",
+      "quote": "Enemies who enter its radius suffer ${$803704m1+$803704ppl1+$spfi*.4} Fire damage and are knocked back slightly.",
+      "trigger_spell": 802791,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 3,
+      "expected": 8,
+      "observe_source": "803704 e1 Effect 98: the enemy 3 yd from the tornado ends farther away, and only slightly.",
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "destination_unit": "caster",
+      "dummy_distance": 3,
+      "wait_ms": 4000,
+      "tolerance": 0.5,
+      "after_at_least": 4,
+      "after_at_most": 15,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "learn": [
+        802791
+      ]
+    },
+    {
+      "spell": 802791,
+      "name": "Firestorm is refused at 0 Embers",
+      "kind": "caster_aura_gate",
+      "variant": "ember_gate",
+      "label_suffix": "ember_gate",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "blocked_reason": 85,
+      "observe_source": "CasterAuraSpell 807533 and the class Ember cost rule."
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis Ultimatus is refused at 0 Embers",
+      "kind": "caster_aura_gate",
+      "variant": "ember_gate",
+      "label_suffix": "ember_gate",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "blocked_reason": 85,
+      "observe_source": "CasterAuraSpell 807533 and the class Ember cost rule."
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis Ultimatus consumes 1 Ember",
+      "kind": "metric_delta",
+      "variant": "ember_spend",
+      "label_suffix": "ember_spend",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "trigger_spell": 680369,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "observe_source": "Three Embers, one cast.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis Ultimatus channel_held",
+      "kind": "metric_delta",
+      "variant": "channel_held",
+      "label_suffix": "channel_held",
+      "quote": "Channel for $d,",
+      "trigger_spell": 680369,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "680369 duration 2000 ($d).",
+      "void_on_cast_failure": true,
+      "wait_ms": 1700,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis Ultimatus channel_over",
+      "kind": "metric_delta",
+      "variant": "channel_over",
+      "label_suffix": "channel_over",
+      "quote": "Channel for $d,",
+      "trigger_spell": 680369,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "680369 duration 2000 ($d).",
+      "void_on_cast_failure": true,
+      "wait_ms": 2400,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis Ultimatus no_early",
+      "kind": "metric_delta",
+      "variant": "no_early",
+      "label_suffix": "no_early",
+      "quote": "gathering a surge of fiery power before unleashing it in a $680370a1 yd line,",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "The line hit 680371 is released at the end of the channel.",
+      "void_on_cast_failure": true,
+      "wait_ms": 1700,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 20,
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis Ultimatus released",
+      "kind": "metric_delta",
+      "variant": "released",
+      "label_suffix": "released",
+      "quote": "gathering a surge of fiery power before unleashing it in a $680370a1 yd line,",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The line hit 680371 is released at the end of the channel.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 20,
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis line at 40 yd: 1",
+      "kind": "metric_delta",
+      "variant": "line_in",
+      "label_suffix": "line_in",
+      "quote": "gathering a surge of fiery power before unleashing it in a $680370a1 yd line,",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "680370 radius 50 yd ($680370a1).",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 40,
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis line at 56 yd: 0",
+      "kind": "metric_delta",
+      "variant": "line_out",
+      "label_suffix": "line_out",
+      "quote": "gathering a surge of fiery power before unleashing it in a $680370a1 yd line,",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "680370 radius 50 yd ($680370a1).",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 56,
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis damage at 0 spell power",
+      "kind": "metric_delta",
+      "variant": "damage_sp0",
+      "label_suffix": "damage_sp0",
+      "quote": "dealing ${$680371m1+$680371ppl1+$spfi*1.0} Fire damage to enemies while also healing allies for ${$680370m1+$680370ppl1+$bh*2.0}.",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 875,
+      "observe_source": "680371 BasePoints 1083, DieSides 15, +5 per level 58..60 (1094..1108), +1.0 Fire spell power, x0.8.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "after_at_least": 875,
+      "after_at_most": 890,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis damage at 1000 spell power",
+      "kind": "metric_delta",
+      "variant": "damage_sp1000",
+      "label_suffix": "damage_sp1000",
+      "quote": "dealing ${$680371m1+$680371ppl1+$spfi*1.0} Fire damage to enemies while also healing allies for ${$680370m1+$680370ppl1+$bh*2.0}.",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1675,
+      "observe_source": "680371 BasePoints 1083, DieSides 15, +5 per level 58..60 (1094..1108), +1.0 Fire spell power, x0.8.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "after_at_least": 1675,
+      "after_at_most": 1690,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false,
+      "player_spell_power": 1000
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis heal of an ally in the line at 0 spell power",
+      "kind": "metric_delta",
+      "variant": "heal_sp0",
+      "label_suffix": "heal_sp0",
+      "quote": "dealing ${$680371m1+$680371ppl1+$spfi*1.0} Fire damage to enemies while also healing allies for ${$680370m1+$680370ppl1+$bh*2.0}.",
+      "trigger_spell": 680369,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 680370,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 814,
+      "observe_source": "680370 BasePoints 803, DieSides 15, +5 per level 58..60 (814..828), +2.0 Fire healing power.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "after_at_least": 814,
+      "after_at_most": 828,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          3000,
+          10000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 20
+      },
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis heal of an ally in the line at 1000 spell power",
+      "kind": "metric_delta",
+      "variant": "heal_sp1000",
+      "label_suffix": "heal_sp1000",
+      "quote": "dealing ${$680371m1+$680371ppl1+$spfi*1.0} Fire damage to enemies while also healing allies for ${$680370m1+$680370ppl1+$bh*2.0}.",
+      "trigger_spell": 680369,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 680370,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 2814,
+      "observe_source": "680370 BasePoints 803, DieSides 15, +5 per level 58..60 (814..828), +2.0 Fire healing power.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "after_at_least": 2814,
+      "after_at_most": 2828,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          3000,
+          10000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 20
+      },
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false,
+      "player_spell_power": 1000
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis damage with 0 Flamecasting",
+      "kind": "metric_delta",
+      "variant": "damage_stacks0",
+      "label_suffix": "damage_stacks0",
+      "quote": "Consumes Flamecasting stacks to increase this spell's damage and healing by $680382s1% per stack.",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 875,
+      "observe_source": "+15% per stack ($680382s1) on the 875..886 hit: x1.00.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "after_at_least": 875,
+      "after_at_most": 890,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis damage with 3 Flamecasting",
+      "kind": "metric_delta",
+      "variant": "damage_stacks3",
+      "label_suffix": "damage_stacks3",
+      "quote": "Consumes Flamecasting stacks to increase this spell's damage and healing by $680382s1% per stack.",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1268,
+      "observe_source": "+15% per stack ($680382s1) on the 875..886 hit: x1.45.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "after_at_least": 1268,
+      "after_at_most": 1286,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis damage with 5 Flamecasting",
+      "kind": "metric_delta",
+      "variant": "damage_stacks5",
+      "label_suffix": "damage_stacks5",
+      "quote": "Consumes Flamecasting stacks to increase this spell's damage and healing by $680382s1% per stack.",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1531,
+      "observe_source": "+15% per stack ($680382s1) on the 875..886 hit: x1.75.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "after_at_least": 1531,
+      "after_at_most": 1551,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis heal with 5 Flamecasting",
+      "kind": "metric_delta",
+      "variant": "heal_stacks5",
+      "label_suffix": "heal_stacks5",
+      "quote": "Consumes Flamecasting stacks to increase this spell's damage and healing by $680382s1% per stack.",
+      "trigger_spell": 680369,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 680370,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1424,
+      "observe_source": "814..828 x 1.75.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "after_at_least": 1424,
+      "after_at_most": 1450,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          3000,
+          10000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 20
+      },
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis consumes every Flamecasting stack",
+      "kind": "metric_delta",
+      "variant": "consumed",
+      "label_suffix": "consumed",
+      "quote": "Consumes Flamecasting stacks to increase this spell's damage and healing by $680382s1% per stack.",
+      "trigger_spell": 680369,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "observe_source": "All stacks are used.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 680369,
+      "name": "Ignis ignores resistance",
+      "kind": "metric_delta",
+      "variant": "no_resist",
+      "label_suffix": "no_resist",
+      "quote": "Ignores invulnerabilities, immunities, and resistances.",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 875,
+      "observe_source": "No spell penetration against 20000 Fire resistance: the full hit lands.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "after_at_least": 875,
+      "after_at_most": 890,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681314,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          681314,
+          1,
+          20000
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 706893,
+      "name": "Ignis Fatalis channel_held",
+      "kind": "metric_delta",
+      "variant": "channel_held",
+      "label_suffix": "channel_held",
+      "quote": "and channels 0.5 sec faster.",
+      "trigger_spell": 680369,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "706893 channels 0.5 sec faster: 1500 ms instead of 2000.",
+      "void_on_cast_failure": true,
+      "wait_ms": 1200,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "expire_ms": 3000
+    },
+    {
+      "spell": 706893,
+      "name": "Ignis Fatalis channel_over",
+      "kind": "metric_delta",
+      "variant": "channel_over",
+      "label_suffix": "channel_over",
+      "quote": "and channels 0.5 sec faster.",
+      "trigger_spell": 680369,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "706893 channels 0.5 sec faster: 1500 ms instead of 2000.",
+      "void_on_cast_failure": true,
+      "wait_ms": 1800,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "expire_ms": 3000
+    },
+    {
+      "spell": 706893,
+      "name": "Ignis Fatalis: Ignis crits with crit chance removed",
+      "kind": "metric_delta",
+      "variant": "always_crit",
+      "label_suffix": "always_crit",
+      "quote": "Ignis Ultimatus is now guaranteed to critically strike, has $s3% more critical damage,",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "With -100% spell crit the Ignis hit is still critical.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 3000,
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "spell": 300921,
+      "name": "Al Dente fire_taken",
+      "kind": "hit_ratio",
+      "variant": "fire_taken",
+      "label_suffix": "fire_taken",
+      "quote": "Targets affected by Gaze of Ysera now take $s1% increased Fire damage.",
+      "observe_spell": 502019,
+      "expected": 1.15,
+      "learn": [
+        502019
+      ],
+      "control": {
+        "auras": [
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            823764,
+            1
+          ],
+          [
+            300921,
+            1
+          ]
+        ]
+      },
+      "target_auras": [
+        [
+          806148,
+          1
+        ]
+      ],
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "critical": false,
+      "cast_power": 1213,
+      "expected_source": "DBC 300921 e0 +15 ($s1) on Gaze of Ysera e2 (Fire damage taken). Flare Bolt on the sleeping enemy with and without the talent."
+    },
+    {
+      "spell": 706862,
+      "name": "Chains of Fire: Cindergrip reaches an enemy at 38 yd",
+      "kind": "metric_delta",
+      "variant": "range",
+      "label_suffix": "range",
+      "quote": "and increases its range by $s2 yds.",
+      "trigger_spell": 535508,
+      "metric": "aura",
+      "fields": {
+        "spell": 535508
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Cindergrip range 30 yd; 706862 e1 +10 ($s2): refused at 38 yd without it, lands with it.",
+      "measure_actor": "dummy",
+      "target": "dummy",
+      "dummy_distance": 38,
+      "wait_ms": 2200,
+      "learn": [
+        535508
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 14000
+    },
+    {
+      "spell": 706862,
+      "name": "706862 cast time",
+      "kind": "cast_time_cut",
+      "variant": "cast_time",
+      "label_suffix": "cast_time",
+      "quote": "Reduces the cast time of Cindergrip by 0.25 sec",
+      "cast_spell": 535508,
+      "cast_target": "dummy",
+      "treatment_learn": [
+        706862
+      ],
+      "repeats": 4,
+      "expected_pct": 16.67,
+      "windows": [
+        [
+          1400,
+          1600
+        ],
+        [
+          1150,
+          1350
+        ]
+      ],
+      "cast_power": 1213,
+      "expected_source": "Cindergrip 1500 ms; the stated 0.25 sec"
+    },
+    {
+      "spell": 704820,
+      "name": "704820 cast time",
+      "kind": "cast_time_cut",
+      "variant": "cast_time",
+      "label_suffix": "cast_time",
+      "quote": "Reduces the cast time of Gaze of Ysera by $/1000;S1 sec",
+      "cast_spell": 806148,
+      "cast_target": "dummy",
+      "treatment_learn": [
+        704820
+      ],
+      "repeats": 4,
+      "expected_pct": 33.33,
+      "windows": [
+        [
+          1400,
+          1600
+        ],
+        [
+          900,
+          1100
+        ]
+      ],
+      "cast_power": 1213,
+      "expected_source": "Gaze of Ysera 1500 ms; 704820 e0 -500"
+    },
+    {
+      "spell": 525059,
+      "name": "Fiery Demeanor: 50% less pushback",
+      "kind": "pushback_reduction",
+      "variant": "pushback",
+      "label_suffix": "pushback",
+      "quote": "Reduces spell pushback suffered from damaging attacks by $s1%",
+      "cast_spell": 502019,
+      "strike_spell": 41394,
+      "strike_at_ms": 800,
+      "reducer_spell": 525059,
+      "reducer_learn": true,
+      "expected_pct": 50,
+      "repeats": 7,
+      "cast_power": 1213,
+      "dummy_distance": 20,
+      "windows": [
+        [
+          2465,
+          2535
+        ],
+        [
+          2940,
+          3040
+        ],
+        [
+          2465,
+          2535
+        ],
+        [
+          2700,
+          2800
+        ]
+      ]
+    },
+    {
+      "spell": 525059,
+      "name": "Fiery Demeanor: Descension of Thaurissan takes the rest away",
+      "kind": "pushback_reduction",
+      "variant": "descension",
+      "label_suffix": "descension",
+      "quote": "and increases the pushback resistance provided by Descension of Thaurissan by $s2%.",
+      "cast_spell": 502019,
+      "strike_spell": 41394,
+      "strike_at_ms": 800,
+      "reducer_spell": 1119751,
+      "reducer_wait_ms": 1600,
+      "co_learn": [
+        525059
+      ],
+      "expected_pct": 100,
+      "repeats": 8,
+      "cast_power": 1213,
+      "dummy_distance": 20,
+      "windows": [
+        [
+          2465,
+          2535
+        ],
+        [
+          2715,
+          2815
+        ],
+        [
+          2465,
+          2565
+        ]
+      ]
+    },
+    {
+      "spell": 706893,
+      "name": "Ignis Fatalis crit_damage",
+      "kind": "metric_delta",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "Ignis Ultimatus is now guaranteed to critically strike, has $s3% more critical damage,",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1399,
+      "observe_source": "Critical Ignis hit: 875..886 x1.5 without the talent, x1.6 with its +20% critical damage ($s3).",
+      "void_on_cast_failure": true,
+      "gate_spell": 706893,
+      "wait_ms": 2800,
+      "after_at_least": 1399,
+      "after_at_most": 1418,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 706893,
+      "name": "Ignis Fatalis crit_damage_control",
+      "kind": "metric_delta",
+      "variant": "crit_damage_control",
+      "label_suffix": "crit_damage_control",
+      "quote": "Ignis Ultimatus is now guaranteed to critically strike, has $s3% more critical damage,",
+      "trigger_spell": 680369,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680371,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1312,
+      "observe_source": "Critical Ignis hit: 875..886 x1.5 without the talent, x1.6 with its +20% critical damage ($s3).",
+      "void_on_cast_failure": true,
+      "gate_spell": 807392,
+      "wait_ms": 2800,
+      "after_at_least": 1312,
+      "after_at_most": 1329,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        680369
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 535508,
+      "name": "Cindergrip on a second enemy frees the first",
+      "kind": "metric_delta",
+      "variant": "second_frees_first",
+      "label_suffix": "second_frees_first",
+      "quote": "Only 1 enemy may be affected at a time.",
+      "trigger_spell": 535508,
+      "metric": "aura",
+      "fields": {
+        "spell": 535508
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Cindergrip on an enemy player, then on the dummy: the second cast removes the first root.",
+      "void_on_cast_failure": true,
+      "measure_actor": "enemy",
+      "target": "dummy",
+      "learn": [
+        535508
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "setup_casts": [
+        535508
+      ],
+      "setup_target": "enemy",
+      "setup_wait_ms": 2200,
+      "setup_in_before": true,
+      "enemy_player_race": 2,
+      "wait_ms": 2200,
+      "expire_ms": 14000
+    },
+    {
+      "spell": 535508,
+      "name": "Cindergrip on a second enemy roots it",
+      "kind": "metric_delta",
+      "variant": "second_holds",
+      "label_suffix": "second_holds",
+      "quote": "Only 1 enemy may be affected at a time.",
+      "trigger_spell": 535508,
+      "metric": "aura",
+      "fields": {
+        "spell": 535508
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Cindergrip on the dummy, then on an enemy player: the second enemy holds the root.",
+      "void_on_cast_failure": true,
+      "measure_actor": "enemy",
+      "select_dummy": true,
+      "target": "enemy",
+      "learn": [
+        535508
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "setup_casts": [
+        535508
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 2200,
+      "setup_in_before": true,
+      "enemy_player_race": 2,
+      "wait_ms": 2200,
+      "expire_ms": 14000
+    },
+    {
+      "spell": 535508,
+      "name": "535508 keep_direct_small",
+      "kind": "metric_delta",
+      "variant": "keep_direct_small",
+      "label_suffix": "keep_direct_small",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 535508,
+      "metric": "aura",
+      "fields": {
+        "spell": 535508
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "A direct hit under 200 leaves it on (M-2a-1).",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2200,
+      "learn": [
+        535508,
+        503231
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 503231,
+          "delay_ms": 2000,
+          "target": "dummy"
+        }
+      ],
+      "expire_ms": 45000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "fields": {
+              "spell": 503231,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 100,
+            "tolerance": 99,
+            "source": "the direct hit landed and is under 200 (M-2a-1)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 535508,
+      "name": "535508 break_direct_large",
+      "kind": "metric_delta",
+      "variant": "break_direct_large",
+      "label_suffix": "break_direct_large",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 535508,
+      "metric": "aura",
+      "fields": {
+        "spell": 535508
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "A very large direct hit removes it.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2200,
+      "learn": [
+        535508,
+        503237
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 503237,
+          "delay_ms": 2000,
+          "target": "dummy"
+        }
+      ],
+      "expire_ms": 45000,
+      "player_spell_power": 100000
+    },
+    {
+      "spell": 806148,
+      "name": "806148 keep_direct_small",
+      "kind": "metric_delta",
+      "variant": "keep_direct_small",
+      "label_suffix": "keep_direct_small",
+      "quote": "Direct damage dealt may interrupt this effect.",
+      "trigger_spell": 806148,
+      "metric": "aura",
+      "fields": {
+        "spell": 806148
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "A direct hit under 200 leaves it on (M-2a-1).",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2200,
+      "learn": [
+        806148,
+        503231
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 503231,
+          "delay_ms": 2000,
+          "target": "dummy"
+        }
+      ],
+      "expire_ms": 45000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "fields": {
+              "spell": 503231,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 100,
+            "tolerance": 99,
+            "source": "the direct hit landed and is under 200 (M-2a-1)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 806148,
+      "name": "806148 break_direct_large",
+      "kind": "metric_delta",
+      "variant": "break_direct_large",
+      "label_suffix": "break_direct_large",
+      "quote": "Direct damage dealt may interrupt this effect.",
+      "trigger_spell": 806148,
+      "metric": "aura",
+      "fields": {
+        "spell": 806148
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "A very large direct hit removes it.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2200,
+      "learn": [
+        806148,
+        503237
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 503237,
+          "delay_ms": 2000,
+          "target": "dummy"
+        }
+      ],
+      "expire_ms": 45000,
+      "player_spell_power": 100000
+    },
+    {
+      "spell": 704820,
+      "name": "Ysera's Blessing: 10% of large hits leave Gaze of Ysera on",
+      "kind": "flat_chance_rate",
+      "variant": "keep_rate",
+      "label_suffix": "keep_rate",
+      "quote": "and causes it to have a $s2% reduced chance to break from damage.",
+      "talents": [
+        704820
+      ],
+      "learn": [
+        806148
+      ],
+      "chance_pct": 10,
+      "trigger_spell": 503237,
+      "attempt_auras": [
+        {
+          "spell": 10030,
+          "stacks": 50,
+          "source": "aura 10030 x50 = +50000 spell power: the hit is far above the damage allowance"
+        }
+      ],
+      "trigger_target": "dummy",
+      "layout": [
+        {
+          "do": "start"
+        },
+        {
+          "do": "setup",
+          "wait_ms": 1700
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 1700
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "setup": {
+        "spell": 806148,
+        "target": "dummy",
+        "every": 1,
+        "stop_aura": true,
+        "verify_aura": true,
+        "power": 1213
+      },
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 503237,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "aura",
+        "spell": 806148,
+        "target": "dummy"
+      },
+      "cycles": 40,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 32,
+      "streams": 8,
+      "cast_power": 1213,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "single target casts",
+        "wards": []
+      },
+      "observe_source": "704820 e1 -10 ($s2) lowers the chance that damage breaks the sleep. One cycle: Gaze of Ysera, one Lava Shard far above the damage allowance, sleep read; the event is the sleep still on."
+    },
+    {
+      "spell": 704800,
+      "name": "Searing Speed: 15% per periodic damage tick",
+      "kind": "flat_chance_rate",
+      "variant": "rate",
+      "label_suffix": "rate",
+      "quote": "Dealing periodic damage or healing now has a $h% chance to grant you Searing Speed.",
+      "talents": [
+        704800
+      ],
+      "chance_pct": 15,
+      "trigger_spell": 572160,
+      "trigger_target": "dummy",
+      "cast_power": 1213,
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 1600
+        }
+      ],
+      "attempt_auras": [
+        {
+          "spell": 807533,
+          "stacks": 3,
+          "source": "Blaze CasterAuraSpell 807533: Embers refilled before every cast"
+        }
+      ],
+      "stop_trigger_aura": true,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 572160,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 503803
+      },
+      "cycles": 90,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 20,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "single target aura",
+        "wards": []
+      },
+      "observe_source": "DBC 704800 ProcChance 15 ($h). Blaze 572160 ticks once when applied (AttributesEx5 0x200): one periodic tick per trial."
+    },
+    {
+      "spell": 704800,
+      "name": "Searing Speed periodic_heal",
+      "kind": "metric_delta",
+      "variant": "periodic_heal",
+      "label_suffix": "periodic_heal",
+      "quote": "Dealing periodic damage or healing now has a $h% chance to grant you Searing Speed.",
+      "trigger_spell": 139,
+      "metric": "aura",
+      "fields": {
+        "spell": 503803
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "a Renew tick (periodic healing) grants it with the roll forced",
+      "void_on_cast_failure": true,
+      "target": "caster",
+      "wait_ms": 3400,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          139,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        139
+      ],
+      "expire_ms": 16000,
+      "caster_health_pct": 50,
+      "forced_roll": 704800,
+      "gate_spell": 704800
+    },
+    {
+      "spell": 704800,
+      "name": "Searing Speed direct_heal",
+      "kind": "metric_delta",
+      "variant": "direct_heal",
+      "label_suffix": "direct_heal",
+      "quote": "Dealing periodic damage or healing now has a $h% chance to grant you Searing Speed.",
+      "trigger_spell": 803825,
+      "metric": "aura",
+      "fields": {
+        "spell": 503803
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "a Kindle heal (direct healing) never grants it, roll forced",
+      "void_on_cast_failure": true,
+      "target": "caster",
+      "wait_ms": 2000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          139,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        803825
+      ],
+      "expire_ms": 16000,
+      "caster_health_pct": 50,
+      "forced_roll": 704800,
+      "gate_spell": 704800
     }
   ],
   "player_observations": [],
