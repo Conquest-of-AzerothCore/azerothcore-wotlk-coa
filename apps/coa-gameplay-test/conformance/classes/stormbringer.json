@@ -5888,6 +5888,374 @@
         "ally": 39,
         "ally2": 45
       }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 804278,
+      "quote": "Increases the damage of your",
+      "observe_spell": 504634,
+      "name": "Electric Energy 804278 (Shock damage +20 percent)",
+      "variant": "shock_dmg",
+      "label_suffix": "shock_dmg",
+      "expected": 1.2,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          804278
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "804278 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 19 + 1 = +20% ($s1); class mask 2048 is Shock's family flags word 0 (the same mask raised Shock +21.6% in lot M try t11). Shock hits with and without the passive, 823764, non-critical.",
+      "parts": 5,
+      "learn": [
+        504634
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705650,
+      "quote": "Increases your Nature damage dealt by",
+      "observe_spell": 504634,
+      "name": "Wicked Storms 705650 (Nature damage +5 percent)",
+      "variant": "nature_dmg",
+      "label_suffix": "nature_dmg",
+      "expected": 1.05,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705650
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "705650 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 8 (Nature school), BasePoints 4 + 1 = +5% ($s1): Shock 504634 (Nature) hits with and without the passive, 823764, non-critical.",
+      "parts": 5,
+      "learn": [
+        504634
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707054,
+      "quote": "Increases the damage and critical strike chance of",
+      "observe_spell": 501428,
+      "name": "Jolt 707054 (Rank 1: Electrocute damage +15 percent)",
+      "variant": "electrocute_dmg",
+      "label_suffix": "electrocute_dmg",
+      "expected": 1.15,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707054
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "expected_source": "707054 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 14 + 1 = +15% ($s2 reads effect 2 in the client; the server effects 0 and 1 carry it), class mask 33554432 = Electrocute's family flags word 0. Electrocute hits with Electrocutioner 804592 held, 823764, non-critical.",
+      "parts": 3,
+      "learn": [
+        501428
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707859,
+      "quote": "Increases the damage and critical strike chance of",
+      "observe_spell": 501428,
+      "name": "Jolt 707859 (Rank 2: Electrocute damage +30 percent)",
+      "variant": "electrocute_dmg",
+      "label_suffix": "electrocute_dmg",
+      "expected": 1.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707859
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "expected_source": "707859 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = +30% ($s2 reads effect 2 in the client; the server effects 0 and 1 carry it), class mask 33554432 = Electrocute's family flags word 0. Electrocute hits with Electrocutioner 804592 held, 823764, non-critical.",
+      "parts": 3,
+      "learn": [
+        501428
+      ]
+    },
+    {
+      "spell": 707054,
+      "name": "Jolt 707054 (Rank 1: Electrocute critical chance +15 points)",
+      "kind": "metric_delta",
+      "variant": "electrocute_crit",
+      "label_suffix": "electrocute_crit",
+      "quote": "Increases the damage and critical strike chance of",
+      "trigger_spell": 501428,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 501428,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "707054 Effect[1] aura 107 ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 14 + 1 = +15 on the family mask of Electrocute 501428: the engine critical chance of the caster for Electrocute (Unit::SpellDoneCritChance, spell modifiers included) read before and after a real learn of the passive around a real Electrocute cast at the dummy (Electrocutioner 804592 as fixture lifts the health gate)",
+      "gate_spell": 707054,
+      "expected_gain": 15,
+      "phase_auras": [
+        [
+          804592,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707859,
+      "name": "Jolt 707859 (Rank 2: Electrocute critical chance +30 points)",
+      "kind": "metric_delta",
+      "variant": "electrocute_crit",
+      "label_suffix": "electrocute_crit",
+      "quote": "Increases the damage and critical strike chance of",
+      "trigger_spell": 501428,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 501428,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "707859 Effect[1] aura 107 ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 29 + 1 = +30 on the family mask of Electrocute 501428: the engine critical chance of the caster for Electrocute (Unit::SpellDoneCritChance, spell modifiers included) read before and after a real learn of the passive around a real Electrocute cast at the dummy (Electrocutioner 804592 as fixture lifts the health gate)",
+      "gate_spell": 707859,
+      "expected_gain": 30,
+      "phase_auras": [
+        [
+          804592,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705653,
+      "name": "Titanic Thunderbolt 705653 (Rank 1: Shock critical chance +4 points)",
+      "kind": "metric_delta",
+      "variant": "crit_shock",
+      "label_suffix": "crit_shock",
+      "quote": "Increases the critical strike chance of",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 504634,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "705653 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 3 + 1 = +4 on the family masks of Shock, Conjure Storm and Eye of the Storm: engine critical chance of the caster for Shock 504634 before and after a real learn of the passive around a real cast at the dummy.",
+      "gate_spell": 705653,
+      "expected_gain": 4
+    },
+    {
+      "spell": 705653,
+      "name": "Titanic Thunderbolt 705653 (Rank 1: Conjure Storm critical chance +4 points)",
+      "kind": "metric_delta",
+      "variant": "crit_conjure",
+      "label_suffix": "crit_conjure",
+      "quote": "Increases the critical strike chance of",
+      "trigger_spell": 501420,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 501420,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "705653 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 3 + 1 = +4 on the family masks of Shock, Conjure Storm and Eye of the Storm: engine critical chance of the caster for Conjure Storm 501420 before and after a real learn of the passive around a real cast at the dummy.",
+      "gate_spell": 705653,
+      "expected_gain": 4,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707794,
+      "name": "Titanic Thunderbolt 707794 (Rank 2: Shock critical chance +8 points)",
+      "kind": "metric_delta",
+      "variant": "crit_shock",
+      "label_suffix": "crit_shock",
+      "quote": "Increases the critical strike chance of",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 504634,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "707794 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 7 + 1 = +8 on the family masks of Shock, Conjure Storm and Eye of the Storm: engine critical chance of the caster for Shock 504634 before and after a real learn of the passive around a real cast at the dummy.",
+      "gate_spell": 707794,
+      "expected_gain": 8
+    },
+    {
+      "spell": 707794,
+      "name": "Titanic Thunderbolt 707794 (Rank 2: Conjure Storm critical chance +8 points)",
+      "kind": "metric_delta",
+      "variant": "crit_conjure",
+      "label_suffix": "crit_conjure",
+      "quote": "Increases the critical strike chance of",
+      "trigger_spell": 501420,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 501420,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "707794 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 7 + 1 = +8 on the family masks of Shock, Conjure Storm and Eye of the Storm: engine critical chance of the caster for Conjure Storm 501420 before and after a real learn of the passive around a real cast at the dummy.",
+      "gate_spell": 707794,
+      "expected_gain": 8,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
