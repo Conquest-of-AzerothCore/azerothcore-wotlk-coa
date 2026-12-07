@@ -438,6 +438,9 @@ void QuestRewardStored(Player* player, Item* item, Quest const* quest)
         return;
 
     LocalLevelScaling::QuestCurve const* curve = LocalLevelScaling::QuestCurveFor(quest->GetQuestId());
+    if (curve && int32(player->GetLevel()) < std::max<int32>(1, curve->MinLevel))
+        curve = nullptr;
+
     uint32 const key = curve ? uint32(std::max<int32>(1, LocalLevelScaling::CurveLevel(*curve, player->GetLevel())))
                              : ItemLadder::ClientKey(player->GetLevel());
     AssignLevel(player, item, key);
