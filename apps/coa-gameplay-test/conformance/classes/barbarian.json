@@ -48,7 +48,9 @@
   "log_queries": {},
   "alternate_weapons": [],
   "off_hand_weapons": [],
-  "known_auras": [],
+  "known_auras": [
+    887000
+  ],
   "probe_auras": [],
   "extra_spells": [
     {
@@ -169,7 +171,13 @@
       "reason": "Hidden helper passive, no tooltip claim to conform: Spell.dbc Attributes 0x1C0 (PASSIVE, DO_NOT_DISPLAY, DO_NOT_LOG), empty Description[enUS], no SkillLineAbility row, no Barbarian kit entry; granted only by AscensionLiveBaselineData.h:26 {12, 0, 561174} (no ClassSpells or trainer row). Its single effect (APPLY_AURA 108 ADD_PCT_MODIFIER, MiscValue 11 SPELLMOD_COOLDOWN, base -100%, family 18 class mask word 1 0x40000) selects Throw Weapon (804136 and its 7 ranks), Javelin Toss 504217, Bonzo Axe 572114 and Rapid Throw 807236, so its behaviour is measured through those spells' own claims; as Primalist 574306 Animal Spirit Visual Aura"
     }
   ],
-  "disabled_foreign_effects": [],
+  "disabled_foreign_effects": [
+    {
+      "spell": 801783,
+      "effect": 1,
+      "reason": "AscensionBarbarianCompletion.cpp:164-168 sets 801783 Effects[1].Effect = 0 (DBC effect 64, trigger 804769); the value scenario of passive 705212 Unified Rage reads it as a target named by the tooltip"
+    }
+  ],
   "foreign_aura_grants": [],
   "effect_overrides": [],
   "item_armor_subclass_effects": [],
@@ -192,7 +200,155 @@
   "dual_target_effects": [],
   "target_aura_gates": [],
   "learned_hits": [],
-  "cast_auras": [],
+  "cast_auras": [
+    {
+      "spell": 500918,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501027,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501028,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501029,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501030,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501031,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501032,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501033,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501034,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501035,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501057,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501058,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501059,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501060,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501061,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501062,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501063,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501064,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 501065,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 801755,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    },
+    {
+      "spell": 801759,
+      "auras": [
+        705213
+      ],
+      "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+    }
+  ],
   "hit_casts": [],
   "default_weapon_set": "Brutality",
   "weapon_sets": {
@@ -629,5 +785,19 @@
     "850042": "Brutality",
     "850043": "Brutality",
     "926591": "Headhunting"
-  }
+  },
+  "base_energy": {
+    "power": 3,
+    "value": 100,
+    "source": "Unit.cpp:14158-14159 GetCreatePowers(POWER_ENERGY); SpellInfo.cpp:3215-3216"
+  },
+  "honour_min_range": true,
+  "charge_restored_hits": [
+    504916
+  ],
+  "value_ally_casts": [
+    {
+      "spell": 805810
+    }
+  ]
 }
