@@ -1078,6 +1078,60 @@
         ]
       },
       "expected_source": "Cloudsurfer 806414 text without Tempest Sovereign 560020: 'Increases the damage of Shock by $s1%' ($s1 = 15). EffectSpellClassMask[1] 128 is Brine's family flags word 1 (Shock is word 0 2048): the Shock hit with and without it."
+    },
+    {
+      "spell": 300961,
+      "name": "Conductor In Charge (group stack cap with Runic Power 300944)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300944,
+      "partner_effect": 0,
+      "metric": "spell_damage_done",
+      "fields": {
+        "target": "dummy",
+        "spell": 133
+      },
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260922_27_raid_damage_percent_group.sql: spell_group 2000184 (stack_rule 3 EXCLUSIVE_SAME_EFFECT) holds the nine raid damage auras, among them Conductor In Charge 300961 (Effect[0] APPLY_AREA_AURA_RAID, aura 79 MiscValue 127, 2 + 1 = 3%) and Runic Power 300944 (same effect, 3%). spell_damage_done of Fireball 133 on the dummy (a Fire spell: the +5% Frost personal effect Effect[1] does not apply) is read with neither aura, after learning 300961 alone (+3%) and after also learning 300944: it must stay at +3%, not +6.09%. Matches the KoX 300963 / Runemaster 300944 precedents."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.571, $m1+0+$spn*0.871)} Frost damage",
+      "observe_spell": 807111,
+      "name": "Conductor In Charge (a Frost Brine hit takes both effects: +3% all damage and +5% Frost)",
+      "variant": "frost_both",
+      "label_suffix": "frost_both",
+      "expected": 1.0815,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 2,
+      "learn": [
+        560020,
+        804020
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300961
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Conductor In Charge 300961 Effect[0] raid area aura 79 MiscValue 127 (2+1 = 3%) and Effect[1] aura 79 MiscValue 16 (4+1 = 5%): a Frost hit rises by 1.03 x 1.05 = 1.0815 (M-1-6, two effects, mentor 'incorrect test')."
     }
   ],
   "player_observations": [],
