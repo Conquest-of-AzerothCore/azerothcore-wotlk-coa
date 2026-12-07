@@ -16376,7 +16376,7 @@
           ]
         ]
       },
-      "trials": 60,
+      "trials": 65,
       "expected_source": "At 0 spell power the modifier has nothing to scale.",
       "critical": false,
       "cast_power": 1213,
@@ -16511,7 +16511,7 @@
         ],
         "casts_wait_ms": 600
       },
-      "trials": 40,
+      "trials": 70,
       "expected_source": "680970 e0 adds 40 ($s1) to Meteor Slam 300985 effect 1, aura 271 on Explode and Lava Shard. A real Meteor before each hit in both arms.",
       "critical": false,
       "cast_power": 1213,
@@ -16590,7 +16590,7 @@
         ],
         "casts_wait_ms": 600
       },
-      "trials": 40,
+      "trials": 42,
       "expected_source": "680970 e0 adds 40 ($s1) to Meteor Slam 300985 effect 1, aura 271 on Explode and Lava Shard. A real Meteor before each hit in both arms.",
       "critical": false,
       "cast_power": 1213,
@@ -16661,7 +16661,7 @@
         ],
         "casts_wait_ms": 600
       },
-      "trials": 40,
+      "trials": 42,
       "expected_source": "680970 e0 adds 40 ($s1) to Meteor Slam 300985 effect 1, aura 271 on Explode and Lava Shard. A real Meteor before each hit in both arms.",
       "critical": false,
       "cast_power": 1213,
@@ -16732,7 +16732,7 @@
         ],
         "casts_wait_ms": 600
       },
-      "trials": 40,
+      "trials": 49,
       "expected_source": "680970 e0 adds 40 ($s1) to Meteor Slam 300985 effect 1, aura 271 on Explode and Lava Shard. A real Meteor before each hit in both arms.",
       "critical": false,
       "cast_power": 1213,
