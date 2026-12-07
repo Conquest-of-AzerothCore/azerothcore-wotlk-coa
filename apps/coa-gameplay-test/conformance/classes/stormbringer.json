@@ -1587,6 +1587,675 @@
       "caster_health_pct": 50,
       "after_at_least": 726,
       "after_at_most": 742
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.571, $m1+0+$spn*0.871)} Frost damage",
+      "observe_spell": 807111,
+      "name": "Brine (Nature spell power term, all schools raised)",
+      "variant": "sp_slope_nature",
+      "label_suffix": "sp_slope_nature",
+      "expected": 0.871,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        560020,
+        804020
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.871,
+        "source": "$spn*0.871 of Brine 807111 (all schools raised, equal Frost and Nature)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Brine (Nature spell power term, all schools raised): tooltip term of 807111 ($spn*0.871 of Brine 807111 (all schools raised, equal Frost and Nature)). Spell power read before every cast; +1000 then +3000 of aura 10030; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.571, $m1+0+$spn*0.871)} Frost damage",
+      "observe_spell": 807111,
+      "name": "Brine (Frost spell power term, Frost only raised)",
+      "variant": "sp_slope_frost",
+      "label_suffix": "sp_slope_frost",
+      "expected": 0.571,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        560020,
+        804020
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            7697,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7697,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            7697,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7697,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 4,
+        "coefficient": 0.571,
+        "source": "$spfr*0.571 of Brine 807111 (Frost spell power only)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Brine (Frost spell power term, Frost only raised): tooltip term of 807111 ($spfr*0.571 of Brine 807111 (Frost spell power only)). Spell power read before every cast; +1000 then +3000 of aura 7697; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.571, $m1+0+$spn*0.871)} Frost damage",
+      "observe_spell": 807111,
+      "name": "Brine (Nature spell power term, Nature only raised)",
+      "variant": "sp_slope_nature_only",
+      "label_suffix": "sp_slope_nature_only",
+      "expected": 0.871,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        560020,
+        804020
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            7690,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7690,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            7690,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7690,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.871,
+        "source": "$spn*0.871 of Brine 807111 (Nature spell power only)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Brine (Nature spell power term, Nature only raised): tooltip term of 807111 ($spn*0.871, Frost spell power not strictly higher than Nature). Owner answer Q-sb-5 A (M-3-3): the Frost coefficient applies only when Frost spell power is strictly higher, else the Nature one. Spell power read before every cast; +1000 then +3000 of aura 7690 (Nature only, M-2-13); hit difference = coefficient x read difference x damage-done factor. 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 503359,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*1, $m1+0+$spn*1.5)} Frost damage",
+      "observe_spell": 503359,
+      "name": "Torrential Wrath (Nature spell power term, all schools raised)",
+      "variant": "sp_slope_nature",
+      "label_suffix": "sp_slope_nature",
+      "expected": 1.5,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        560020,
+        500040
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            573249,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            573249,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 1.5,
+        "source": "$spn*1.5 of Torrential Wrath 503359 (all schools raised)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Torrential Wrath (Nature spell power term, all schools raised): tooltip term of 503359 ($spn*1.5 of Torrential Wrath 503359 (all schools raised)). Spell power read before every cast; +1000 then +3000 of aura 10030; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 503359,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*1, $m1+0+$spn*1.5)} Frost damage",
+      "observe_spell": 503359,
+      "name": "Torrential Wrath (Frost spell power term, Frost only raised)",
+      "variant": "sp_slope_frost",
+      "label_suffix": "sp_slope_frost",
+      "expected": 1.0,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        560020,
+        500040
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            573249,
+            1
+          ],
+          [
+            7697,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7697,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            573249,
+            1
+          ],
+          [
+            7697,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7697,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 4,
+        "coefficient": 1.0,
+        "source": "$spfr*1 of Torrential Wrath 503359 (Frost spell power only)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Torrential Wrath (Frost spell power term, Frost only raised): tooltip term of 503359 ($spfr*1 of Torrential Wrath 503359 (Frost spell power only)). Spell power read before every cast; +1000 then +3000 of aura 7697; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 503359,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*1, $m1+0+$spn*1.5)} Frost damage",
+      "observe_spell": 503359,
+      "name": "Torrential Wrath (Nature spell power term, Nature only raised)",
+      "variant": "sp_slope_nature_only",
+      "label_suffix": "sp_slope_nature_only",
+      "expected": 1.5,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        560020,
+        500040
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            573249,
+            1
+          ],
+          [
+            7690,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7690,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            573249,
+            1
+          ],
+          [
+            7690,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7690,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 1.5,
+        "source": "$spn*1.5 of Torrential Wrath 503359 (Nature spell power only)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Torrential Wrath (Nature spell power term, Nature only raised): tooltip term of 503359 ($spn*1.5, Frost spell power not strictly higher than Nature). Owner answer Q-sb-5 A (M-3-3): the Frost coefficient applies only when Frost spell power is strictly higher, else the Nature one. Spell power read before every cast; +1000 then +3000 of aura 7690 (Nature only, M-2-13); hit difference = coefficient x read difference x damage-done factor. 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807716,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.3, $m1+0+$spn*0.3)} Frost damage",
+      "observe_spell": 807716,
+      "name": "Deluge (spell power term, all schools raised)",
+      "variant": "sp_slope_all",
+      "label_suffix": "sp_slope_all",
+      "expected": 0.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        806400
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.3,
+        "source": "$spn*0.3 of Deluge 807716 (all schools raised)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Deluge (spell power term, all schools raised): tooltip term of 807716 ($spn*0.3 of Deluge 807716 (all schools raised)). Spell power read before every cast; +1000 then +3000 of aura 10030; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807716,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.3, $m1+0+$spn*0.3)} Frost damage",
+      "observe_spell": 807716,
+      "name": "Deluge (Frost spell power term, Frost only raised)",
+      "variant": "sp_slope_frost",
+      "label_suffix": "sp_slope_frost",
+      "expected": 0.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        806400
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            7697,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7697,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            7697,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7697,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 4,
+        "coefficient": 0.3,
+        "source": "$spfr*0.3 of Deluge 807716 (Frost spell power only)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Deluge (Frost spell power term, Frost only raised): tooltip term of 807716 ($spfr*0.3 of Deluge 807716 (Frost spell power only)). Spell power read before every cast; +1000 then +3000 of aura 7697; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807716,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.3, $m1+0+$spn*0.3)} Frost damage",
+      "observe_spell": 807716,
+      "name": "Deluge (Nature spell power term, Nature only raised)",
+      "variant": "sp_slope_nature_only",
+      "label_suffix": "sp_slope_nature_only",
+      "expected": 0.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        806400
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            7690,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7690,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            7690,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7690,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.3,
+        "source": "$spn*0.3 of Deluge 807716 (Nature spell power only)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Deluge (Nature spell power term, Nature only raised): tooltip term of 807716 ($spn*0.3, Frost spell power not strictly higher than Nature). Owner answer Q-sb-5 A (M-3-3): the Frost coefficient applies only when Frost spell power is strictly higher, else the Nature one. Spell power read before every cast; +1000 then +3000 of aura 7690 (Nature only, M-2-13); hit difference = coefficient x read difference x damage-done factor. 823764, non-critical."
     }
   ],
   "player_observations": [],
