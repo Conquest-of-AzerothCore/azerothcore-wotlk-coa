@@ -281,7 +281,47 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 704816,
+      "name": "Soul of the Dragon",
+      "tooltip": "Casting |cffffffffFlare Bolt|R now has a $h% chance to cast it again free of cost.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 502019
+      },
+      "trigger_text": "Casting Flare Bolt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 502019,
+      "events_per_proc": 1,
+      "events_exclude_trigger_casts": true,
+      "base_mana_per_attempt": true,
+      "trial_readings": [
+        {
+          "name": "player Flare Bolt casts",
+          "meaning": "each completed player Flare Bolt rolls once; the repeat is a triggered cast of the same rank and never rolls again (OnSpellCast returns for triggered spells), so the trials are the casts less the repeats",
+          "trials_metric": "spell_cast_count",
+          "minus_events": true
+        }
+      ],
+      "proc_spell_source": "AscensionPyromancerAbilities.cpp recasts the triggering Flare Bolt rank 300 ms after a successful roll; spell_cast_count counts triggered casts too.",
+      "handler": "pyromancer_spells OnSpellCast: Chance(player, 704816) (AscensionPyromancerAbilities.cpp)",
+      "dbc": {
+        "704816": {
+          "ProcChance": 15,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "704816": {}
+      },
+      "internal_cooldown_ms": 0
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
@@ -6224,6 +6264,2619 @@
       ],
       "wait_ms": 2500,
       "tolerance": 0.001,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704809,
+      "name": "Invocation of Flames: Draconic Invocation grants 5 Flamecasting",
+      "kind": "metric_delta",
+      "variant": "grant",
+      "label_suffix": "grant",
+      "quote": "Your Draconic Invocation now grants $s1 stacks of Flamecasting.",
+      "trigger_spell": 802119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "observe_source": "DBC 704809 e0 BasePoints 4+1 = 5 ($s1). Draconic Invocation 802119 without the talent grants none; with it 5 (M-1-6).",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704809,
+      "name": "Invocation of Flames: Flamecasting stacks to 10",
+      "kind": "metric_delta",
+      "variant": "cap",
+      "label_suffix": "cap",
+      "quote": "In addition, allows Flamecasting to stack $s1 additional times",
+      "trigger_spell": 802119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 5,
+      "expected": 10,
+      "observe_source": "Emberheart 680378 grants 5 Flamecasting; Draconic Invocation then adds 5 (talent) and a second Emberheart adds 5 more: 5 without the talent (cap 5), 10 with it (cap 5 + $s1).",
+      "setup_casts": [
+        680378
+      ],
+      "setup_wait_ms": 1600,
+      "learn": [
+        680378
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 680378,
+          "delay_ms": 1600,
+          "target": "caster",
+          "reset_cooldown": true,
+          "in_before": true
+        }
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704809,
+      "name": "Invocation of Flames: Flamecasting lasts 20 s",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and increases its duration by $/1000;s3 sec.",
+      "trigger_spell": 680378,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 15000,
+      "expected": 20000,
+      "observe_source": "Flamecasting 804301 DurationIndex 8 = 15000 ms; 704809 e2 +5000 ($/1000;s3).",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 200,
+      "tolerance": 600,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704813,
+      "name": "Overwhelming Flames: Blaze spreads to one more enemy of two in reach",
+      "kind": "metric_delta",
+      "variant": "spread_one",
+      "label_suffix": "spread_one",
+      "quote": "Your Lava Shard now spreads Blaze to up to $800834i additional enemy within $800834a1 yds of the primary target.",
+      "trigger_spell": 503237,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "DBC 800834 MaxAffectedTargets 1 ($800834i), RadiusIndex 14 = 8 yd. Blaze on the primary, two enemies within 8 yd: after Lava Shard 2 enemies carry Blaze with the talent, 1 without.",
+      "area_dummies": [
+        4.0,
+        5.0
+      ],
+      "wait_ms": 1500,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "setup_casts": [
+        572160
+      ],
+      "setup_wait_ms": 1600,
+      "learn": [
+        572160
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "area_sum": true,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704813,
+      "name": "Overwhelming Flames: no spread past 8 yd",
+      "kind": "metric_delta",
+      "variant": "spread_far",
+      "label_suffix": "spread_far",
+      "quote": "Your Lava Shard now spreads Blaze to up to $800834i additional enemy within $800834a1 yds of the primary target.",
+      "trigger_spell": 503237,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "The only other enemy stands 20 yd away, outside $800834a1 = 8 yd.",
+      "area_dummies": [
+        20.0
+      ],
+      "wait_ms": 1500,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "setup_casts": [
+        572160
+      ],
+      "setup_wait_ms": 1600,
+      "learn": [
+        572160
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "area_sum": true,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704849,
+      "name": "Fire and Brimstone: a Lava Shard Ember gives 1 stack",
+      "kind": "metric_delta",
+      "variant": "lava_gain",
+      "label_suffix": "lava_gain",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "trigger_spell": 503237,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707480
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "M-1-6: one Ember generated (Lava Shard) is one stack of 707480.",
+      "target": "dummy",
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707480,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704849,
+      "name": "Fire and Brimstone: a Heat roll-over Ember gives 1 stack",
+      "kind": "metric_delta",
+      "variant": "rollover_gain",
+      "label_suffix": "rollover_gain",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "trigger_spell": 807392,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707480
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Heat set to 95, Generate 5 Heat 807392 rolls over into 1 Ember: one stack.",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          707480,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807389,
+          95,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704849,
+      "name": "Fire and Brimstone: the stack lasts 10 s",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "trigger_spell": 807392,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 707480
+      },
+      "before_expected": 0,
+      "expected": 10000,
+      "observe_source": "DBC 707480 DurationIndex 1 = 10000 ms.",
+      "cast_in_before": false,
+      "tolerance": 600,
+      "wait_ms": 200,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          707480,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807389,
+          95,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704849,
+      "name": "Fire and Brimstone: at most 5 stacks",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $707480u times.",
+      "trigger_spell": 802119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707480
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "observe_source": "DBC 707480 StackAmount 5 ($707480u). Draconic Invocation fills 5 Embers; with 4 stacks already on, 5 more gains leave 5.",
+      "after_auras": [
+        [
+          707480,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          707480,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 1000
+    },
+    {
+      "spell": 704816,
+      "name": "Soul of the Dragon (forced roll): one additional Flare Bolt",
+      "kind": "metric_delta",
+      "variant": "extra_cast",
+      "label_suffix": "extra_cast",
+      "quote": "Casting Flare Bolt now has a $h% chance to cast it again free of cost.",
+      "trigger_spell": 502019,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 502019,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "observe_source": "Forced roll of 704816: one Flare Bolt gives 1 hit without the talent and 2 with it (cumulative 1 then 3); the repeat is triggered and does not repeat again.",
+      "forced_roll": 704816,
+      "target": "dummy",
+      "wait_ms": 4000,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704816,
+      "name": "Soul of the Dragon (forced roll): the additional Flare Bolt costs nothing",
+      "kind": "metric_delta",
+      "variant": "free_cost",
+      "label_suffix": "free_cost",
+      "quote": "Casting Flare Bolt now has a $h% chance to cast it again free of cost.",
+      "trigger_spell": 502019,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1080,
+      "expected": 1080,
+      "observe_source": "Mana set to 1213 before the cast, regeneration off: Flare Bolt costs 11% of base mana (133). With the forced additional cast the mana is the same as without it.",
+      "forced_roll": 704816,
+      "target": "dummy",
+      "cast_power": 1213,
+      "disable_regeneration": true,
+      "wait_ms": 4000,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707217,
+      "name": "Legacy of Deathwing (forced roll): spending an Ember resets Destroyer's Maw",
+      "kind": "metric_delta",
+      "variant": "reset_maw",
+      "label_suffix": "reset_maw",
+      "quote": "Consuming Embers now has a $h% chance to reset the cooldown of Destroyer's Maw and Firefall and grant you Legacy of Deathwing.",
+      "trigger_spell": 807536,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 502112
+      },
+      "before_expected": 12000,
+      "expected": 0,
+      "observe_source": "Maw cast for real, then one Ember consumed (807536 through Resource()): about 12 s of cooldown left without the talent, 0 with it and a forced roll.",
+      "forced_roll": 707217,
+      "setup_casts": [
+        502112
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3000,
+      "learn": [
+        502112
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "tolerance": 1500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707217,
+      "name": "Legacy of Deathwing (forced roll): spending an Ember resets Firefall",
+      "kind": "metric_delta",
+      "variant": "reset_firefall",
+      "label_suffix": "reset_firefall",
+      "quote": "Consuming Embers now has a $h% chance to reset the cooldown of Destroyer's Maw and Firefall and grant you Legacy of Deathwing.",
+      "trigger_spell": 807536,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572890
+      },
+      "before_expected": 5000,
+      "expected": 0,
+      "observe_source": "Same with Firefall (8 s cooldown, 2 s cast).",
+      "forced_roll": 707217,
+      "setup_casts": [
+        572890
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3000,
+      "learn": [
+        572890
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "tolerance": 1500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707217,
+      "name": "Legacy of Deathwing (forced roll): the buff is granted",
+      "kind": "metric_delta",
+      "variant": "grant",
+      "label_suffix": "grant",
+      "quote": "Consuming Embers now has a $h% chance to reset the cooldown of Destroyer's Maw and Firefall and grant you Legacy of Deathwing.",
+      "trigger_spell": 807536,
+      "metric": "aura",
+      "fields": {
+        "spell": 520823
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "One Ember consumed: Legacy 520823 on the caster with the talent (forced roll), not without it.",
+      "forced_roll": 707217,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          520823,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707217,
+      "name": "Legacy of Deathwing: 30% per Ember consumed",
+      "kind": "flat_chance_rate",
+      "variant": "rate",
+      "label_suffix": "rate",
+      "quote": "Consuming Embers now has a $h% chance to reset the cooldown of Destroyer's Maw and Firefall and grant you Legacy of Deathwing.",
+      "chance_pct": 30,
+      "talents": [
+        707217
+      ],
+      "trigger_spell": 807536,
+      "trigger_target": "caster",
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 100
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 807536
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 520823
+      },
+      "cycles": 330,
+      "unlearned_cycles": 8,
+      "trials_per_cycle": 1,
+      "parts": 8,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "resource helper casts target their own caster only",
+        "wards": []
+      },
+      "attempt_auras": [
+        {
+          "spell": 807533,
+          "stacks": 3,
+          "source": "resource fixture reset before every attempt"
+        }
+      ],
+      "observe_source": "DBC 707217 ProcChance 30 ($h). 807536 consumes one Ember through Resource(), the path of every spender; one cast is one trial, a cast of 520823 the event."
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy: maw is instant",
+      "kind": "metric_delta",
+      "variant": "instant_maw",
+      "label_suffix": "instant_maw",
+      "quote": "Your next Destroyer's Maw or Firefall within $d is instant cast",
+      "trigger_spell": 502112,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 502112,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Read 300 ms after the cast request: with Legacy 520823 the hit has landed, without it the spell is still casting.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 300,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy: maw has its cast time",
+      "kind": "metric_delta",
+      "variant": "cast_time_maw",
+      "label_suffix": "cast_time_maw",
+      "quote": "Your next Destroyer's Maw or Firefall within $d is instant cast",
+      "trigger_spell": 502112,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 502112,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Read 300 ms after the cast request: with Legacy 520823 the hit has landed, without it the spell is still casting.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 300,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520823,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy: maw costs nothing",
+      "kind": "metric_delta",
+      "variant": "free_maw",
+      "label_suffix": "free_maw",
+      "quote": "and free of cost$?s805587[ and deals $805587s1% increased damage][].",
+      "trigger_spell": 502112,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1104,
+      "expected": 1213,
+      "observe_source": "Mana set to 1213, regeneration off: maw without Legacy costs its percent of base mana, under Legacy nothing.",
+      "target": "dummy",
+      "cast_power": 1213,
+      "disable_regeneration": true,
+      "after_auras": [
+        [
+          520823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 4000,
+      "tolerance": 0,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy: firefall is instant",
+      "kind": "metric_delta",
+      "variant": "instant_firefall",
+      "label_suffix": "instant_firefall",
+      "quote": "Your next Destroyer's Maw or Firefall within $d is instant cast",
+      "trigger_spell": 572890,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572890,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Read 300 ms after the cast request: with Legacy 520823 the hit has landed, without it the spell is still casting.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 300,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy: firefall has its cast time",
+      "kind": "metric_delta",
+      "variant": "cast_time_firefall",
+      "label_suffix": "cast_time_firefall",
+      "quote": "Your next Destroyer's Maw or Firefall within $d is instant cast",
+      "trigger_spell": 572890,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572890,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Read 300 ms after the cast request: with Legacy 520823 the hit has landed, without it the spell is still casting.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 300,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520823,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy: firefall costs nothing",
+      "kind": "metric_delta",
+      "variant": "free_firefall",
+      "label_suffix": "free_firefall",
+      "quote": "and free of cost$?s805587[ and deals $805587s1% increased damage][].",
+      "trigger_spell": 572890,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1068,
+      "expected": 1213,
+      "observe_source": "Mana set to 1213, regeneration off: firefall without Legacy costs its percent of base mana, under Legacy nothing.",
+      "target": "dummy",
+      "cast_power": 1213,
+      "disable_regeneration": true,
+      "after_auras": [
+        [
+          520823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 4000,
+      "tolerance": 0,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy is consumed by the next Maw",
+      "kind": "metric_delta",
+      "variant": "consumed",
+      "label_suffix": "consumed",
+      "quote": "Your next Destroyer's Maw or Firefall within $d is instant cast",
+      "trigger_spell": 502112,
+      "metric": "aura",
+      "fields": {
+        "spell": 520823
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Legacy on the caster, one Maw: the buff is gone.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 4000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy is not consumed by Flare Bolt",
+      "kind": "metric_delta",
+      "variant": "kept_by_flare",
+      "label_suffix": "kept_by_flare",
+      "quote": "Your next Destroyer's Maw or Firefall within $d is instant cast",
+      "trigger_spell": 502019,
+      "metric": "aura",
+      "fields": {
+        "spell": 520823
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "An unrelated cast keeps the buff.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy lasts 10 s",
+      "kind": "metric_delta",
+      "variant": "window",
+      "label_suffix": "window",
+      "quote": "Your next Destroyer's Maw or Firefall within $d is instant cast",
+      "trigger_spell": 807536,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 520823
+      },
+      "before_expected": 0,
+      "expected": 10000,
+      "observe_source": "DBC 520823 DurationIndex 1 = 10000 ms; granted by a real forced Ember consumption.",
+      "forced_roll": 707217,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          520823,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        707217
+      ],
+      "wait_ms": 200,
+      "tolerance": 600,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707493,
+      "name": "Flames of the Aspects: Destroyer's Maw grants 2 Flamecasting",
+      "kind": "metric_delta",
+      "variant": "grant",
+      "label_suffix": "grant",
+      "quote": "Casting Destroyer's Maw now grants 2 stacks of Flamecasting.",
+      "trigger_spell": 502112,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "M-1-6: +2 stacks per Maw cast; none without the talent.",
+      "target": "dummy",
+      "wait_ms": 4000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804301,
+      "name": "Flames of the Aspects: 2 stacks give 10% spell haste",
+      "kind": "metric_delta",
+      "variant": "aspects_haste",
+      "label_suffix": "aspects_haste",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 502112,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.909091,
+      "observe_source": "Flamecasting 804301 e1 aura 216 5% per stack ($804301s2): 2 stacks = +10%.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "learn": [
+        707493,
+        502112
+      ],
+      "wait_ms": 4000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804301,
+      "name": "Flames of the Aspects with Veins of Fire: 2 stacks give 6% Spirit",
+      "kind": "metric_delta",
+      "variant": "aspects_spirit",
+      "label_suffix": "aspects_spirit",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 502112,
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 130,
+      "expected": 137,
+      "observe_source": "DBC 706859 e0 3% ($706859s1) per stack: 130 x 1.06 = 137.8.",
+      "target": "dummy",
+      "wait_ms": 4000,
+      "cast_in_before": false,
+      "learn": [
+        707493,
+        502112,
+        706859
+      ],
+      "tolerance": 1,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804301,
+      "name": "Flames of the Aspects: the stacks last 15 s",
+      "kind": "metric_delta",
+      "variant": "aspects_duration",
+      "label_suffix": "aspects_duration",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 502112,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 15000,
+      "observe_source": "Flamecasting DurationIndex 8 = 15000 ms ($d); read about 1.5 s after the cast lands.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "learn": [
+        707493,
+        502112
+      ],
+      "wait_ms": 3000,
+      "tolerance": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804301,
+      "name": "Flames of the Aspects: at most 5 stacks",
+      "kind": "metric_delta",
+      "variant": "aspects_stack_cap",
+      "label_suffix": "aspects_stack_cap",
+      "quote": "Stacks $u times.",
+      "trigger_spell": 502112,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 4,
+      "expected": 5,
+      "observe_source": "Four stacks already on; Maw adds 2 with the talent: 5 ($u), not 6.",
+      "target": "dummy",
+      "wait_ms": 4000,
+      "cast_in_before": false,
+      "learn": [
+        707493,
+        502112
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804301,
+      "name": "Flames of the Aspects: a new stack keeps the remaining time",
+      "kind": "metric_delta",
+      "variant": "aspects_no_refresh",
+      "label_suffix": "aspects_no_refresh",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 502112,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 15000,
+      "expected": 4200,
+      "observe_source": "2 stacks set, 8 s later a Maw (2.5 s cast) grants 2 more: about 4 s remain, not 15.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 100,
+      "learn": [
+        707493,
+        502112
+      ],
+      "setup_casts": [
+        807392
+      ],
+      "setup_in_before": false,
+      "setup_wait_ms": 8000,
+      "wait_ms": 2800,
+      "after_at_least": 3000,
+      "after_at_most": 5000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 804301
+            },
+            "before_expected": 2,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "2 fixture stacks plus the 2 of one Maw cast"
+          }
+        ]
+      },
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707494,
+      "name": "Blackrock Mountaineer: Eruption cooldown 90 s instead of 120",
+      "kind": "metric_delta",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "Reduces the cooldown of Eruption by $/1000;s1 sec.",
+      "trigger_spell": 800103,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800103
+      },
+      "before_expected": 119000,
+      "expected": 89000,
+      "observe_source": "Eruption RecoveryTime 120000; 707494 -30000 ($/1000;s1). Read 1 s after the cast.",
+      "wait_ms": 1000,
+      "tolerance": 600,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707503,
+      "name": "Perpetual Burning: Blaze at 1 Ember(s) lasts 16000 ms",
+      "kind": "metric_delta",
+      "variant": "duration_1",
+      "label_suffix": "duration_1",
+      "quote": "The duration of Blaze is now increased by $/1000;s1 sec for each Ember you have when you cast it.",
+      "trigger_spell": 572160,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 15000,
+      "expected": 16000,
+      "observe_source": "Blaze 15000 ms; +1000 ($/1000;s1) per Ember held at the cast.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "wait_ms": 200,
+      "tolerance": 600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707503,
+      "name": "Perpetual Burning: Blaze at 3 Ember(s) lasts 18000 ms",
+      "kind": "metric_delta",
+      "variant": "duration_3",
+      "label_suffix": "duration_3",
+      "quote": "The duration of Blaze is now increased by $/1000;s1 sec for each Ember you have when you cast it.",
+      "trigger_spell": 572160,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 15000,
+      "expected": 18000,
+      "observe_source": "Blaze 15000 ms; +1000 ($/1000;s1) per Ember held at the cast.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "wait_ms": 200,
+      "tolerance": 600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802170,
+      "name": "Draconic Tempest: lava extends Blaze by 3 s",
+      "kind": "metric_delta",
+      "variant": "extend_lava",
+      "label_suffix": "extend_lava",
+      "quote": "Your Firefall and Lava Shard now extend the duration of your Blaze on enemies by $/1000;301212s2 sec",
+      "trigger_spell": 503237,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 12900,
+      "expected": 15900,
+      "observe_source": "Blaze applied, then lava: +3000 ($/1000;301212s2) with the talent.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "setup_casts": [
+        572160
+      ],
+      "setup_wait_ms": 1600,
+      "learn": [
+        572160,
+        503237
+      ],
+      "wait_ms": 500,
+      "tolerance": 600,
+      "expected_gain": 3000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802170,
+      "name": "Draconic Tempest: lava raises spell hit taken by 3%",
+      "kind": "metric_delta",
+      "variant": "hit_lava",
+      "label_suffix": "hit_lava",
+      "quote": "and increase their chance to be hit by spells by $301212s1% for $301212d.",
+      "trigger_spell": 503237,
+      "metric": "spell_hit_bonus_taken",
+      "fields": {
+        "spell": 502019
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "observe_source": "DBC 301212 e0 aura 186 BasePoints 2+1 = 3 ($301212s1), read on the enemy after the hit.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "wait_ms": 500,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          301212,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802170,
+      "name": "Draconic Tempest: firefall extends Blaze by 3 s",
+      "kind": "metric_delta",
+      "variant": "extend_firefall",
+      "label_suffix": "extend_firefall",
+      "quote": "Your Firefall and Lava Shard now extend the duration of your Blaze on enemies by $/1000;301212s2 sec",
+      "trigger_spell": 572890,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 10600,
+      "expected": 13600,
+      "observe_source": "Blaze applied, then firefall: +3000 ($/1000;301212s2) with the talent.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "setup_casts": [
+        572160
+      ],
+      "setup_wait_ms": 1600,
+      "learn": [
+        572160,
+        572890
+      ],
+      "wait_ms": 2800,
+      "tolerance": 600,
+      "expected_gain": 3000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802170,
+      "name": "Draconic Tempest: firefall raises spell hit taken by 3%",
+      "kind": "metric_delta",
+      "variant": "hit_firefall",
+      "label_suffix": "hit_firefall",
+      "quote": "and increase their chance to be hit by spells by $301212s1% for $301212d.",
+      "trigger_spell": 572890,
+      "metric": "spell_hit_bonus_taken",
+      "fields": {
+        "spell": 502019
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "observe_source": "DBC 301212 e0 aura 186 BasePoints 2+1 = 3 ($301212s1), read on the enemy after the hit.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "wait_ms": 2800,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          301212,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802170,
+      "name": "Draconic Tempest: the hit debuff lasts 10 s",
+      "kind": "metric_delta",
+      "variant": "hit_duration",
+      "label_suffix": "hit_duration",
+      "quote": "and increase their chance to be hit by spells by $301212s1% for $301212d.",
+      "trigger_spell": 503237,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 301212
+      },
+      "before_expected": 0,
+      "expected": 10000,
+      "observe_source": "DBC 301212 DurationIndex 1 = 10000 ms.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "learn": [
+        802170,
+        503237
+      ],
+      "wait_ms": 300,
+      "tolerance": 600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 803452,
+      "name": "Agonizing Burns: Blaze lasts 18 s",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Increases the duration of Blaze by $s1% and allows it to benefit from your spell haste.",
+      "trigger_spell": 572160,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 15000,
+      "expected": 18000,
+      "observe_source": "Blaze 15000 ms; +20% ($s1).",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "wait_ms": 200,
+      "tolerance": 600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 803452,
+      "name": "Agonizing Burns: Blaze ticks every 2.5 s at 20% spell haste",
+      "kind": "metric_delta",
+      "variant": "haste_period",
+      "label_suffix": "haste_period",
+      "quote": "Increases the duration of Blaze by $s1% and allows it to benefit from your spell haste.",
+      "trigger_spell": 572160,
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 3000,
+      "expected": 2500,
+      "observe_source": "Four Flamecasting stacks = 20% spell haste. The Blaze period is 3000 ms without the talent and 3000 / 1.2 with it.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "wait_ms": 200,
+      "tolerance": 2,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807319,
+      "name": "Ascender: a Dragon Leap that hits cuts its cooldown by 1 s",
+      "kind": "metric_delta",
+      "variant": "cooldown_cut",
+      "label_suffix": "cooldown_cut",
+      "quote": "and causes its damage dealt to reduce its cooldown by $/1000;807349s1 sec.",
+      "trigger_spell": 807619,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807619
+      },
+      "before_expected": 27000,
+      "expected": 26000,
+      "observe_source": "Category cooldown 30000 ms, read 3 s after the cast: 1000 ms less ($/1000;807349s1) with the talent.",
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "wait_ms": 3000,
+      "tolerance": 300,
+      "expected_gain": -1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807319,
+      "name": "Ascender: a Leap that hits two enemies cuts once",
+      "kind": "metric_delta",
+      "variant": "cooldown_cut_two",
+      "label_suffix": "cooldown_cut_two",
+      "quote": "and causes its damage dealt to reduce its cooldown by $/1000;807349s1 sec.",
+      "trigger_spell": 807619,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807619
+      },
+      "before_expected": 27000,
+      "expected": 26000,
+      "observe_source": "Two enemies in the landing area: the cooldown is reduced by one flat cut (M-1-6).",
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "area_dummies": [
+        4.0
+      ],
+      "wait_ms": 3000,
+      "tolerance": 300,
+      "expected_gain": -1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 511109,
+      "name": "Breath of Neltharion disarms melee weapons",
+      "kind": "metric_delta",
+      "variant": "disarm_melee",
+      "label_suffix": "disarm_melee",
+      "quote": "Breath superheated flames in a cone in front of you that melts the weapons of affected enemies, disarming their melee and ranged weapons for $301235d.",
+      "trigger_spell": 511109,
+      "metric": "unit_flag_set",
+      "fields": {
+        "field": 1,
+        "mask": 2097152,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "UNIT_FLAG_DISARMED on the enemy in the cone. The enemy is Murloc Forager 46, which holds a weapon (a disarm is refused on an unarmed target).",
+      "wait_ms": 500,
+      "target": "dummy",
+      "target_entry": 46,
+      "cast_in_before": false,
+      "learn": [
+        511109
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          301235,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 511109,
+      "name": "Breath of Neltharion disarms ranged weapons",
+      "kind": "metric_delta",
+      "variant": "disarm_ranged",
+      "label_suffix": "disarm_ranged",
+      "quote": "Breath superheated flames in a cone in front of you that melts the weapons of affected enemies, disarming their melee and ranged weapons for $301235d.",
+      "trigger_spell": 511109,
+      "metric": "unit_flag_set",
+      "fields": {
+        "field": 2,
+        "mask": 1024,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "UNIT_FLAG2_DISARM_RANGED on the enemy in the cone. The enemy is Murloc Forager 46, which holds a weapon (a disarm is refused on an unarmed target).",
+      "wait_ms": 500,
+      "target": "dummy",
+      "target_entry": 46,
+      "cast_in_before": false,
+      "learn": [
+        511109
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          301235,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 511109,
+      "name": "Breath of Neltharion: the disarm lasts 6 s",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Breath superheated flames in a cone in front of you that melts the weapons of affected enemies, disarming their melee and ranged weapons for $301235d.",
+      "trigger_spell": 511109,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 301235
+      },
+      "before_expected": 0,
+      "expected": 6000,
+      "observe_source": "DBC 301235 DurationIndex 32 = 6000 ms ($301235d). The enemy is Murloc Forager 46, which holds a weapon (a disarm is refused on an unarmed target).",
+      "measure_actor": "dummy",
+      "wait_ms": 300,
+      "tolerance": 500,
+      "target": "dummy",
+      "target_entry": 46,
+      "cast_in_before": false,
+      "learn": [
+        511109
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          301235,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520402,
+      "name": "Death From Above roots the enemy in its line",
+      "kind": "metric_delta",
+      "variant": "root",
+      "label_suffix": "root",
+      "quote": "Root enemies in a line for $520385d",
+      "trigger_spell": 520402,
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DBC 520385 aura 26 MOD_ROOT.",
+      "measure_actor": "dummy",
+      "wait_ms": 300,
+      "target": "dummy",
+      "cast_in_before": false,
+      "learn": [
+        520402
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520402,
+      "name": "Death From Above: the root lasts 3.5 s",
+      "kind": "metric_delta",
+      "variant": "root_duration",
+      "label_suffix": "root_duration",
+      "quote": "Root enemies in a line for $520385d",
+      "trigger_spell": 520402,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 520385
+      },
+      "before_expected": 0,
+      "expected": 3500,
+      "observe_source": "DBC 520385 DurationIndex 551 = 3500 ms ($520385d).",
+      "measure_actor": "dummy",
+      "wait_ms": 200,
+      "tolerance": 400,
+      "target": "dummy",
+      "cast_in_before": false,
+      "learn": [
+        520402
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520402,
+      "name": "Death From Above: 8 to 12 ticks on the enemy beneath",
+      "kind": "metric_delta",
+      "variant": "ticks",
+      "label_suffix": "ticks",
+      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
+      "trigger_spell": 520402,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520403,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "observe_source": "Live (coa-history raw logs, 10 casts): 520403 ticks each target every 1.0 s, 7 to 11 times per cast, the last within 12 s; the tooltip period $520404T2 (0.5) is not what live did. Read 22 s after the cast.",
+      "wait_ms": 22000,
+      "after_at_least": 8,
+      "after_at_most": 12,
+      "target": "dummy",
+      "cast_in_before": false,
+      "learn": [
+        520402
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520402,
+      "name": "Death From Above: a tick deals 572 at 0 spell power",
+      "kind": "metric_delta",
+      "variant": "tick_sp0",
+      "label_suffix": "tick_sp0",
+      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
+      "trigger_spell": 520402,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 520403,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 572,
+      "observe_source": "DBC 520403 m1 526 + 15 per level over 50 = 676, plus 1.0 Fire spell power, x0.8 class aura 887012. Draconic Aspect 802117 itself gives spell power from Intellect (aura 174, 30% of 131 = 39): (676 + 39) x 0.8 = 572.",
+      "wait_ms": 5000,
+      "after_at_least": 572,
+      "after_at_most": 573,
+      "player_spell_power": 0,
+      "target": "dummy",
+      "cast_in_before": false,
+      "learn": [
+        520402
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520402,
+      "name": "Death From Above: a tick deals 1372 at 1000 spell power",
+      "kind": "metric_delta",
+      "variant": "tick_sp1000",
+      "label_suffix": "tick_sp1000",
+      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
+      "trigger_spell": 520402,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 520403,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1372,
+      "observe_source": "DBC 520403 m1 526 + 15 per level over 50 = 676, plus 1.0 Fire spell power, x0.8 class aura 887012. Draconic Aspect 802117 itself gives spell power from Intellect (aura 174, 30% of 131 = 39): (676 + 39) x 0.8 = 572.",
+      "wait_ms": 5000,
+      "after_at_least": 1372,
+      "after_at_most": 1373,
+      "player_spell_power": 1000,
+      "target": "dummy",
+      "cast_in_before": false,
+      "learn": [
+        520402
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
       "void_on_cast_failure": true
     }
   ],
