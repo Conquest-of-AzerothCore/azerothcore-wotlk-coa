@@ -6659,6 +6659,93 @@
       "closed_gap_ms": 1600,
       "reopen_margin_ms": 1400,
       "observe_source": "spell_proc 800943 Cooldown 2000 (tooltip 'once every 2 sec'). Three Ancestral Strikes 802450 at the dummy with the caster set to 30% health before each: 1600 ms then 1800 ms apart (both past the 1500 ms global cooldown of 802450, StartRecoveryTime 1500, so no cast is refused by it). Born in Blood 560521 casts by the caster: +1 after the first, +0 for the second (1600 ms, inside the 2000 ms internal cooldown), +1 for the third (3400 ms after the first)."
+    },
+    {
+      "spell": 560441,
+      "name": "Unbridled Rage crit damage (critical hits +5% of the hit)",
+      "kind": "hit_ratio",
+      "variant": "crit_hits",
+      "label_suffix": "crit_hits",
+      "quote": "Unbridled Rage now also increases your critical damage by $s1%.",
+      "expected": 1.05,
+      "observe_spell": 501034,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "learn": [
+          560441
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "fixture": {
+        "attack_power": 20000
+      },
+      "trials": 20,
+      "expected_source": "560441 Effect[0] BasePoints 9 + 1 = 10 ($s1, Spell.dbc); the server carries it as SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (all schools) while Unbridled Rage 801761 is active (ADR conformance/barbarian/0008). The engine applies a crit damage aura to the crit bonus, not the whole hit (Unit::CalculateSpellDamageTaken, GetTotalCritDamageBonusAuraModifier): a melee-class crit deals hit + 100% bonus, +10% of the bonus makes it 2.1 / 2.0 = 1.05 (M-4-5; owner ruling 2026-11-12 on the same wording, Templar precedent only). Forced melee crits of Smash 501034, attack power fixture 20000. Both arms carry Unbridled Rage 801761 (it enrages the caster for Smash); the treatment adds the learn of 560441. Only critical hits compared."
+    },
+    {
+      "spell": 560441,
+      "name": "Unbridled Rage crit damage (non-critical hits unchanged)",
+      "kind": "hit_ratio",
+      "variant": "noncrit_hits",
+      "label_suffix": "noncrit_hits",
+      "quote": "Unbridled Rage now also increases your critical damage by $s1%.",
+      "expected": 1.0,
+      "observe_spell": 501034,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "learn": [
+          560441
+        ]
+      },
+      "critical": false,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "trials": 20,
+      "expected_source": "560441 Effect[0] BasePoints 9 + 1 = 10 ($s1, Spell.dbc); the server carries it as SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (all schools) while Unbridled Rage 801761 is active (ADR conformance/barbarian/0008). The engine applies a crit damage aura to the crit bonus, not the whole hit (Unit::CalculateSpellDamageTaken, GetTotalCritDamageBonusAuraModifier): a melee-class crit deals hit + 100% bonus, +10% of the bonus makes it 2.1 / 2.0 = 1.05 (M-4-5; owner ruling 2026-11-12 on the same wording, Templar precedent only). Forced melee crits of Smash 501034, attack power fixture 20000. Both arms carry Unbridled Rage 801761 (it enrages the caster for Smash); the treatment adds the learn of 560441. Only non-critical hits compared: unchanged, 1.00."
     }
   ],
   "player_observations": [],
