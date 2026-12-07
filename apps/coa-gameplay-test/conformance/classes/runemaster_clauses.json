@@ -1096,9 +1096,13 @@
     "spell": 521211,
     "clause": "your runic tattoos flare up, increasing your chance to trigger your Weapon Engravings by $s1%$?s705546[ and reduces all Magic damage you take by $705546s1%][].",
     "labels": [
-      "521211 effect_value 712389e0 #1"
+      "521211 effect_value 712389e0 #1",
+      "653211 proc_rate with 712389"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "z04"
   },
   {
     "spell": 521219,
@@ -1685,9 +1689,13 @@
     "clause": "and healing spells by up to $s2.",
     "labels": [
       "561263 effect_value e1 #1",
-      "561263 aura_amount e1 #1"
+      "561263 aura_amount e1 #1",
+      "561263 behaviour_hit_ratio ally_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "y03"
   },
   {
     "spell": 561263,
@@ -2897,9 +2905,13 @@
     "clause": "Fire Carving: Increases your Armor penetration by $706520s1% for $706520d.",
     "labels": [
       "705618 effect_value 706520e0 #0",
-      "705618 spell_duration 706520 #1"
+      "705618 spell_duration 706520 #1",
+      "705618 behaviour_hit_ratio armor_pen_armored_swing"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "z05"
   },
   {
     "spell": 705618,
@@ -3768,9 +3780,16 @@
     "spell": 800756,
     "clause": "Critical damage taken reduces the cooldown of Rune of Guarding by $800753s1%.",
     "labels": [
-      "800756 effect_value 800753e0 #0"
+      "800756 effect_value 800753e0 #0",
+      "800756 cost_gate 500464 crit_taken without",
+      "800756 cost_gate 500464 crit_taken with",
+      "800756 cost_gate 500464 crit_taken beyond",
+      "800756 behaviour_metric_delta crit_cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "y02"
   },
   {
     "spell": 800757,
@@ -5429,17 +5448,25 @@
     "spell": 807496,
     "clause": "Ice: Ice Engraving and Icebound Momentum gain $s3 percentage points of critical strike chance against targets affected by your Firebrand.",
     "labels": [
-      "807496 effect_value e2 #0"
+      "807496 effect_value e2 #0",
+      "807496 behaviour_crit_rate ice_firebrand_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r12"
   },
   {
     "spell": 807496,
     "clause": "Fire: While Air Engraving is active, Fire Engraving's trigger chance is increased by $s1 percentage points.",
     "labels": [
-      "807496 effect_value e0 #1"
+      "807496 effect_value e0 #1",
+      "653211 proc_rate with 807496"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "z04"
   },
   {
     "spell": 807496,
