@@ -7166,6 +7166,387 @@
       },
       "gate_timing": "start",
       "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Eye of the Storm (marks the enemy for 4 sec), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "Mark an enemy for $d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 807585
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 3500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          3000,
+          4000
+        ],
+        "expired": [
+          4000,
+          5000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Eye of the Storm (one nearby enemy takes one hit after the first second)",
+      "variant": "tick_one",
+      "label_suffix": "tick_one",
+      "quote": "Every $t2 sec,",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806308,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Eye of the Storm (a nearby enemy takes three hits in 3.5 seconds)",
+      "variant": "tick_three",
+      "label_suffix": "tick_three",
+      "quote": "enemies near them take ${$cond($gt($spfr, $spn), $m2+0+$spfr*0.42, $m2+0+$spn*0.42)} Nature damage.",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806308,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 3500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Eye of the Storm (at the end a nearby enemy takes the final hit)",
+      "variant": "end_hit",
+      "label_suffix": "end_hit",
+      "quote": "At the end of the duration, enemies near them also take ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.64, $m1+0+$spn*0.64)} Nature damage",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806455,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "target": "dummy",
+      "measure_actor": "area1",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Eye of the Storm (a nearby enemy is rooted at the end)",
+      "variant": "root_landed",
+      "label_suffix": "root_landed",
+      "quote": "and are rooted for $d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 807712
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "target": "dummy",
+      "measure_actor": "area1",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Eye of the Storm (the root lasts 4 sec), end bracket",
+      "variant": "root_ends",
+      "label_suffix": "root_ends",
+      "quote": "and are rooted for $d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 807712
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          7000,
+          8000
+        ],
+        "expired": [
+          8000,
+          9000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680334,
+      "trigger_spell": 680334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Tempest Aegis (spell power +10% of Intellect)",
+      "variant": "sp_gain",
+      "label_suffix": "sp_gain",
+      "quote": "Increases your spell power by $s1% of your Intellect",
+      "metric": "spell_power",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680334,
+      "trigger_spell": 680334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Tempest Aegis (Nature resistance up)",
+      "variant": "nature_resist",
+      "label_suffix": "nature_resist",
+      "quote": "and increases your Nature and Frost Resistance by ${$m2+0}.",
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 31,
+      "expected_gain": 31
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680334,
+      "trigger_spell": 680334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Tempest Aegis (Frost resistance up)",
+      "variant": "frost_resist",
+      "label_suffix": "frost_resist",
+      "quote": "and increases your Nature and Frost Resistance by ${$m2+0}.",
+      "metric": "resistance",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 31,
+      "expected_gain": 31
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680334,
+      "trigger_spell": 680334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Tempest Aegis (only 1 Aegis: Whirlwind Aegis replaced)",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Can only have 1 Aegis up at a time.",
+      "metric": "aura",
+      "fields": {
+        "spell": 680594
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "setup_casts": [
+        680594
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578315,
+      "trigger_spell": 578315,
+      "cast_in_before": false,
+      "tolerance": 0.5,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "name": "Call of the Storm (Intellect +31 on an ally)",
+      "variant": "int_ally",
+      "label_suffix": "int_ally",
+      "quote": "increasing their Intellect by $s1 for $d.",
+      "target": "ally",
+      "measure_actor": "ally",
+      "before_expected": 101,
+      "expected": 132,
+      "expected_gain": 31,
+      "ally_player": {
+        "class": 16,
+        "power": 0
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578316,
+      "trigger_spell": 578316,
+      "cast_in_before": false,
+      "tolerance": 0.5,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "name": "Greater Call of the Storm (Intellect +31 on the caster)",
+      "variant": "int_caster",
+      "label_suffix": "int_caster",
+      "quote": "increasing their Intellect by $s1 for $d.",
+      "target": "caster",
+      "measure_actor": "caster",
+      "before_expected": 101,
+      "expected": 132,
+      "expected_gain": 31
     }
   ],
   "player_observations": [],
