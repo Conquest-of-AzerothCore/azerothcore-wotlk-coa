@@ -191,7 +191,7 @@ class aura_ascension_pyromancer_event : public AuraScript
             break;
         case 680387:
             Copy(player, target, 524623,
-                 uint32(std::clamp(Amount(id, 1, player) +
+                 uint32(std::clamp(Amount(id, 1, player) - LevelPoints(player, 524623) +
                                        .05f * std::max(0, player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_FIRE)),
                                    0.0f, float(INT32_MAX / 2))));
             Resource(player, HeatAura, urand(1, 3));

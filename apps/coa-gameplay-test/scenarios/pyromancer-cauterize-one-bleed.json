@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Cauterize removes one bleed per cast",
+  "contract": "Cauterize 560749 (claim 110): \"Cauterize an ally's wound, removing 1 bleed effect from them.\" Spell.dbc effect 0: SPELL_EFFECT_DISPEL_MECHANIC (108), MiscValue 15 (bleed), BasePoints 0, DieSides 1. Spell::EffectDispelMechanic stops after the first matching aura only when the effect's raw BasePoints is 1; the class contract sets it for 560749. A grouped ally carries Rend 772 from one creature and Rupture 1943 from another (both Mechanic 15) plus Curse of Weakness 702 (no mechanic). carried_aura_count over the two bleeds reads 1 after one cast and 0 after a second; which bleed goes first is the engine's order and is not asserted. The defect read 0 after the first cast. Control: Curse of Weakness is still on the ally after both casts.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "bleeder_a",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 8.0,
+      "reaction": 0
+    },
+    {
+      "id": "bleeder_b",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 9.0,
+      "reaction": 0
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 560749
+    },
+    {
+      "action": "set_aura",
+      "label": "Rend from the first bleeder",
+      "actor": "caster",
+      "target": "ally",
+      "caster": "bleeder_a",
+      "spell": 772,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Rupture from the second bleeder",
+      "actor": "caster",
+      "target": "ally",
+      "caster": "bleeder_b",
+      "spell": 1943,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "non-bleed debuff: Curse of Weakness",
+      "actor": "caster",
+      "target": "ally",
+      "caster": "bleeder_a",
+      "spell": 702,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: two bleeds on the ally",
+      "actor": "ally",
+      "metric": "carried_aura_count",
+      "spells": [
+        772,
+        1943
+      ],
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Curse of Weakness on the ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 702,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 560749,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Cauterize was cast on the ally",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 560749,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one cast removes exactly one bleed, one is left",
+      "actor": "ally",
+      "metric": "carried_aura_count",
+      "spells": [
+        772,
+        1943
+      ],
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 560749
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 560749,
+      "target": "ally",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: second Cauterize cast",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 560749,
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second cast removes the other bleed",
+      "actor": "ally",
+      "metric": "carried_aura_count",
+      "spells": [
+        772,
+        1943
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the non-bleed debuff stays after both casts",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 702,
+      "equals": 1
+    }
+  ]
+}

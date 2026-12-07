@@ -150,6 +150,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 680387)
         dummy(1);
+    if (id == 560749)
+        info->Effects[EFFECT_0].BasePoints = 1;
     if (id == 807944)
         for (uint8 i = 0; i < 2; ++i)
         {

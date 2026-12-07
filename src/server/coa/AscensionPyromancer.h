@@ -42,6 +42,7 @@ bool Spender(SpellInfo const* info);
 bool Derived(SpellInfo const* info);
 uint32 Count(Unit const* unit, uint32 id);
 int32 Amount(uint32 id, uint8 slot = 0, Unit* caster = nullptr);
+int32 LevelPoints(Unit const* caster, uint32 id, uint8 slot = 0);
 void Cast(Unit* caster, Unit* target, uint32 id);
 void Copy(Unit* caster, Unit* target, uint32 id, uint32 amount);
 void Mana(Player* player, uint32 amount, uint32 spell = 807768);

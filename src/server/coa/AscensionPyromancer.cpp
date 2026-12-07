@@ -69,6 +69,19 @@ int32 Amount(uint32 id, uint8 slot, Unit* caster)
     SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
     return info ? info->Effects[slot].CalcValue(caster) : 0;
 }
+int32 LevelPoints(Unit const* caster, uint32 id, uint8 slot)
+{
+    SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
+    if (!caster || !info || info->Effects[slot].RealPointsPerLevel == 0.0f)
+        return 0;
+    int32 level = int32(caster->GetLevel());
+    if (info->MaxLevel > 0 && level > int32(info->MaxLevel))
+        level = int32(info->MaxLevel);
+    else if (level < int32(info->BaseLevel))
+        level = int32(info->BaseLevel);
+    level -= int32(std::max(info->BaseLevel, info->SpellLevel));
+    return int32(level * info->Effects[slot].RealPointsPerLevel);
+}
 void Cast(Unit* caster, Unit* target, uint32 id)
 {
     if (caster && target && target->IsAlive() && caster->IsInWorld())
