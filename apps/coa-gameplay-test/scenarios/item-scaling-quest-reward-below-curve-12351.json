@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "A quest reward taken below the quest's scaling curve keeps its authored level (#12351)",
+  "contract": "#12351: NativeItemScaling::QuestRewardStored keyed a reward by its quest's QuestTemplateScaling.dbc curve even when the character was below the row's MinLevel, where the curve clamps up to MinLevel. Quest 747 (The Hunt Begins, quest_template MinLevel 1) has curve MinLevel 2, MaxLevel 60, thresholds 6/5/4/3 with offsets -4/-3/-2/-1. Its reward Nomadic Belt 4954 (ItemLevel 3, RequiredLevel 1) was stored at key 2 for a level 1 character, whose ItemStat.dbc row requires level 2, so the belt could not be equipped. Expected: a level 1 character below the curve gets the key of its own level (level + 2 = 3 = ItemLevel, the authored item, RequiredLevel 1) and can equip the belt; a level 3 character on the curve still gets curve level 3 - 1 = 2 (row 2 requires level 2) and can equip it.",
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "low", "race": 6, "class": 1, "level": 1 },
+    { "id": "curve", "race": 6, "class": 1, "level": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 2000 },
+    { "action": "level_scaling_packet", "actor": "low", "value": 1 },
+    { "action": "level_scaling_packet", "actor": "curve", "value": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "prepare_quest", "actor": "low", "quest": 747 },
+    { "action": "reward_quest", "actor": "low", "quest": 747, "choice": 0 },
+    { "action": "assert", "actor": "low", "metric": "quest_rewarded", "quest": 747, "equals": 1 },
+    { "action": "assert", "label": "The level 1 player receives Nomadic Belt 4954", "actor": "low", "metric": "item_count", "item": 4954, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: below the curve the belt is stored at the key of level 1, its authored ItemLevel 3", "actor": "low", "metric": "carried_item_scaling_level", "item": 4954, "equals": 3 },
+    { "action": "equip", "actor": "low", "item": 4954, "slot": 5 },
+    { "action": "assert", "label": "DISCRIMINATING: the level 1 player can wear the belt", "actor": "low", "metric": "equipped_item", "slot": 5, "equals": 4954, "within_ms": 2000 },
+
+    { "action": "prepare_quest", "actor": "curve", "quest": 747 },
+    { "action": "reward_quest", "actor": "curve", "quest": 747, "choice": 0 },
+    { "action": "assert", "actor": "curve", "metric": "quest_rewarded", "quest": 747, "equals": 1 },
+    { "action": "assert", "label": "The level 3 player receives Nomadic Belt 4954", "actor": "curve", "metric": "item_count", "item": 4954, "equals": 1 },
+    { "action": "assert", "label": "On the curve the belt still takes curve level 2", "actor": "curve", "metric": "carried_item_scaling_level", "item": 4954, "equals": 2 },
+    { "action": "equip", "actor": "curve", "item": 4954, "slot": 5 },
+    { "action": "assert", "label": "The level 3 player can wear the level 2 belt", "actor": "curve", "metric": "equipped_item", "slot": 5, "equals": 4954, "within_ms": 2000 }
+  ]
+}

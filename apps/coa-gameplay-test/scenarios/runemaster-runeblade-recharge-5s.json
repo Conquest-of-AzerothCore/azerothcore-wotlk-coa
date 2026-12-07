@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "Runemaster Runeblade recharges one charge in 5 sec",
+  "contract": "Runeblade 573447: SpellCharges.dbc points it at SpellChargesCategory 110 (MaxCharges 3, RecoveryTime 5000 ms); the old text said '3 Charges, 6 sec recharge' and the server forced 6000 ms. Owner card Q-rm-5 A (rule DBC before tooltip text): the recharge follows the DBC 5000 ms and the text reads '5 sec recharge'. Three casts at 0, 1600 and 3200 ms (GCD 1000 ms) spend the three charges; a 4th cast at 4800 ms is refused NOT_READY (67); a cast at 5400 ms is accepted and lands (refused at 5400 and 5600 ms with the 6000 ms override, lot E measurements). Misses prevented (803393), penetration 823764; mana set before every cast.",
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "caster", "race": 1, "class": 32, "level": 60, "spell_hit_rating": 10000, "melee_hit_rating": 10000, "expertise_rating": 10000}
+  ],
+  "creatures": [
+    {"id": "dummy", "owner": "caster", "entry": 36, "level": 60, "health": 50000000, "distance": 5, "stationary": true, "min_level_armor": true}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000},
+    {"action": "add_item", "actor": "caster", "item": 2529},
+    {"action": "equip", "actor": "caster", "item": 2529, "slot": 15},
+    {"action": "set_skill", "actor": "caster", "skill": 55, "value": 300, "maximum": 300},
+    {"action": "set_skill", "actor": "caster", "skill": 116, "value": 300, "maximum": 300},
+    {"action": "set_skill", "actor": "caster", "skill": 117, "value": 300, "maximum": 300},
+    {"action": "set_skill", "actor": "caster", "skill": 119, "value": 300, "maximum": 300},
+    {"action": "learn", "actor": "caster", "spell": 573447},
+    {"action": "set_aura", "actor": "caster", "spell": 803393, "stacks": 1},
+    {"action": "set_aura", "actor": "caster", "spell": 823764, "stacks": 1},
+    {"action": "assert", "label": "SETUP: three charges before the first cast", "actor": "caster", "metric": "spell_charges", "spell": 573447, "equals": 3},
+    {"action": "set_power", "actor": "caster", "power": 0, "value": 2000},
+    {"action": "cast", "label": "Runeblade 1 at 0 ms", "actor": "caster", "spell": 573447, "target": "dummy"},
+    {"action": "wait", "ms": 1600},
+    {"action": "set_power", "actor": "caster", "power": 0, "value": 2000},
+    {"action": "cast", "label": "Runeblade 2 at 1600 ms", "actor": "caster", "spell": 573447, "target": "dummy"},
+    {"action": "wait", "ms": 1600},
+    {"action": "set_power", "actor": "caster", "power": 0, "value": 2000},
+    {"action": "cast", "label": "Runeblade 3 at 3200 ms", "actor": "caster", "spell": 573447, "target": "dummy"},
+    {"action": "wait", "ms": 200},
+    {"action": "assert", "label": "SETUP: three Runeblade hits land", "actor": "caster", "metric": "spell_damage_count", "spell": 573447, "target": "dummy", "equals": 3},
+    {"action": "assert", "label": "SETUP: no charge left after three casts", "actor": "caster", "metric": "spell_charges", "spell": 573447, "equals": 0},
+    {"action": "wait", "ms": 1400},
+    {"action": "set_power", "actor": "caster", "power": 0, "value": 2000},
+    {"action": "cast", "label": "Runeblade 4 at 4800 ms, before the 5000 ms recharge", "actor": "caster", "spell": 573447, "target": "dummy"},
+    {"action": "wait", "ms": 100},
+    {"action": "assert", "label": "DISCRIMINATING: the 4th cast at 4800 ms is refused SPELL_FAILED_NOT_READY (67)", "actor": "caster", "metric": "cast_failure", "spell": 573447, "equals": 67},
+    {"action": "assert", "label": "SETUP: still three hits", "actor": "caster", "metric": "spell_damage_count", "spell": 573447, "target": "dummy", "equals": 3},
+    {"action": "wait", "ms": 500},
+    {"action": "set_power", "actor": "caster", "power": 0, "value": 2000},
+    {"action": "cast", "label": "Runeblade 5 at 5400 ms, after the 5000 ms recharge", "actor": "caster", "spell": 573447, "target": "dummy"},
+    {"action": "wait", "ms": 300},
+    {"action": "assert", "label": "DISCRIMINATING: the cast at 5400 ms is accepted (the 6000 ms override refused it)", "actor": "caster", "metric": "cast_failure", "spell": 573447, "equals": 0},
+    {"action": "assert", "label": "DISCRIMINATING: a 4th Runeblade hit lands at 5400 ms", "actor": "caster", "metric": "spell_damage_count", "spell": 573447, "target": "dummy", "equals": 4}
+  ]
+}

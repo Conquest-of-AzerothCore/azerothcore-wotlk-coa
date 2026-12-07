@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Rune of Ascension Pouch payout and cache reward delivery (#4506, #4509)",
-  "contract": "A Rune of Ascension Pouch is consumed once and pays the amount its own name states into the Currency tab (Rune of Ascension, item 375250). A Prestigious Cache is consumed once at max level and replaces itself in the bags with exactly one reward its content pool offers the opener; below max level it is refused and stays in the bags. A Callboard Cache carries ITEM_FLAG_HAS_LOOT, so it is right-clicked into CMSG_OPEN_ITEM rather than used: the open has to spend it once and replace it with exactly one reward, and no loot window may be left behind. A cache only ever pays from its own content: a Heroic Dungeon Cache pays heroic dungeon gear and no mythic or raid gear, a Zul'Gurub Cache pays Zul'Gurub gear, and a Burning Crusade raid cache pays that raid's own loot. A generic Callboard Cache names no content of its own and has to resolve to a released tier from the opener's own average item level, and a generic Prestigious Cache grants the most recent released one. No pool may hold a Heroic, Mythic or Ascended copy of an item, and no reward a cache pays may be one: a raid cache pays the normal row of its own raid's loot, so a Zul'Gurub Cache never pays a Naxxramas item and no cache pays a difficulty copy of the gear it names. No pool may hold an item Ascension retired either, because a cache that pays one hands over an item whose own text says it is no longer a reward. A raid cache carries the raid's own loot table, so the bracers Blackwing Lair drops, the Zul'Gurub weapons, the Eye of Divinity and the Arcanite Ripper are all in the pools the raid caches own.",
+  "contract": "A Rune of Ascension Pouch is consumed once and pays the amount its own name states into the Currency tab (Rune of Ascension, item 375250). A Prestigious Cache is consumed once at max level and replaces itself in the bags with four to six different rewards its content pool offers the opener, as the Prestigious Cache tooltip promises (#12497); below max level it is refused and stays in the bags. A Callboard Cache carries ITEM_FLAG_HAS_LOOT, so it is right-clicked into CMSG_OPEN_ITEM rather than used: the open has to spend it once and replace it with exactly one reward, and no loot window may be left behind. A cache only ever pays from its own content: a Heroic Dungeon Cache pays heroic dungeon gear and no mythic or raid gear, a Zul'Gurub Cache pays Zul'Gurub gear, and a Burning Crusade raid cache pays that raid's own loot. A generic Callboard Cache names no content of its own and has to resolve to a released tier from the opener's own average item level, and a generic Prestigious Cache grants the most recent released one. No pool may hold a Heroic, Mythic or Ascended copy of an item, and no reward a cache pays may be one: a raid cache pays the normal row of its own raid's loot, so a Zul'Gurub Cache never pays a Naxxramas item and no cache pays a difficulty copy of the gear it names. No pool may hold an item Ascension retired either, because a cache that pays one hands over an item whose own text says it is no longer a reward. A raid cache carries the raid's own loot table, so the bracers Blackwing Lair drops, the Zul'Gurub weapons, the Eye of Divinity and the Arcanite Ripper are all in the pools the raid caches own.",
   "players": [
     {
       "id": "opener",
@@ -30,8 +30,103 @@
   ],
   "steps": [
     {
+      "action": "console",
+      "label": "SETUP: raids released up to Naxxramas, the newest Prestigious Cache",
+      "command": "raidphase set 8",
+      "restore": "raidphase clear"
+    },
+    {
       "action": "wait",
       "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "opener",
+      "item": 4500,
+      "label": "Room for four to six Prestigious Cache rewards per open: four bags each"
+    },
+    {
+      "action": "equip",
+      "actor": "opener",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "add_item",
+      "actor": "opener",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "opener",
+      "item": 14156,
+      "slot": 20
+    },
+    {
+      "action": "add_item",
+      "actor": "opener",
+      "item": 41599
+    },
+    {
+      "action": "equip",
+      "actor": "opener",
+      "item": 41599,
+      "slot": 21
+    },
+    {
+      "action": "add_item",
+      "actor": "opener",
+      "item": 38082
+    },
+    {
+      "action": "equip",
+      "actor": "opener",
+      "item": 38082,
+      "slot": 22
+    },
+    {
+      "action": "add_item",
+      "actor": "tester",
+      "item": 4500
+    },
+    {
+      "action": "equip",
+      "actor": "tester",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "add_item",
+      "actor": "tester",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "tester",
+      "item": 14156,
+      "slot": 20
+    },
+    {
+      "action": "add_item",
+      "actor": "tester",
+      "item": 41599
+    },
+    {
+      "action": "equip",
+      "actor": "tester",
+      "item": 41599,
+      "slot": 21
+    },
+    {
+      "action": "add_item",
+      "actor": "tester",
+      "item": 38082
+    },
+    {
+      "action": "equip",
+      "actor": "tester",
+      "item": 38082,
+      "slot": 22
     },
     {
       "action": "add_item",
@@ -738,24 +833,24 @@
     },
     {
       "action": "assert",
-      "label": "one reward arrives and no tier token, because no heroic dungeon token exists",
+      "label": "four to six rewards arrive for the one cache and no tier token, because no heroic dungeon token exists",
       "actor": "opener",
       "metric": "carried_item_count",
       "relative_to": "prest_heroic_held",
-      "min": 0,
-      "max": 0,
+      "min": 3,
+      "max": 5,
       "within_ms": 2000
     },
     {
       "action": "assert",
-      "label": "the reward is heroic dungeon gear",
+      "label": "DISCRIMINATING: four to six pieces of heroic dungeon gear arrive (#12497)",
       "actor": "opener",
       "metric": "carried_pool_item_count",
       "table": "prestigious",
       "cache": 1287304,
       "relative_to": "prest_heroic_pool",
-      "min": 1,
-      "max": 1,
+      "min": 4,
+      "max": 6,
       "within_ms": 2000
     },
     {
@@ -814,14 +909,14 @@
     },
     {
       "action": "assert",
-      "label": "the reward is Zul'Gurub gear",
+      "label": "DISCRIMINATING: four to six pieces of Zul'Gurub gear arrive (#12497)",
       "actor": "opener",
       "metric": "carried_pool_item_count",
       "table": "prestigious",
       "cache": 1287305,
       "relative_to": "prest_zg_pool",
-      "min": 1,
-      "max": 1,
+      "min": 4,
+      "max": 6,
       "within_ms": 2000
     },
     {
@@ -842,8 +937,8 @@
       "actor": "opener",
       "metric": "carried_item_count",
       "relative_to": "prest_zg_held",
-      "min": 0,
-      "max": 0,
+      "min": 3,
+      "max": 5,
       "within_ms": 2000
     },
     {
@@ -948,14 +1043,14 @@
     },
     {
       "action": "assert",
-      "label": "the reward is Naxxramas gear",
+      "label": "four to six pieces of Naxxramas gear arrive",
       "actor": "tester",
       "metric": "carried_pool_item_count",
       "table": "prestigious",
       "cache": 1287311,
       "relative_to": "prest_naxx_pool",
-      "min": 1,
-      "max": 1,
+      "min": 4,
+      "max": 6,
       "within_ms": 2000
     },
     {
@@ -1002,14 +1097,14 @@
     },
     {
       "action": "assert",
-      "label": "the reward is Karazhan's own loot, plus at most the two tier tokens that drop there",
+      "label": "four to six pieces of Karazhan's own loot, plus at most the two tier tokens that drop there",
       "actor": "tester",
       "metric": "carried_pool_item_count",
       "table": "prestigious",
       "cache": 1297310,
       "relative_to": "kara_pool",
-      "min": 1,
-      "max": 3,
+      "min": 4,
+      "max": 8,
       "within_ms": 2000
     },
     {
@@ -1060,14 +1155,14 @@
     },
     {
       "action": "assert",
-      "label": "the reward is Magtheridon's Lair loot, plus at most the tier token that drops there",
+      "label": "four to six pieces of Magtheridon's Lair loot, plus at most two tier tokens that drop there",
       "actor": "tester",
       "metric": "carried_pool_item_count",
       "table": "prestigious",
       "cache": 1297312,
       "relative_to": "mag_pool",
-      "min": 1,
-      "max": 3,
+      "min": 4,
+      "max": 8,
       "within_ms": 2000
     },
     {
@@ -1114,14 +1209,14 @@
     },
     {
       "action": "assert",
-      "label": "the reward is Sunwell loot, plus at most the tier tokens its own tier pays",
+      "label": "four to six pieces of Sunwell loot, plus at most two tier tokens its own tier pays",
       "actor": "tester",
       "metric": "carried_pool_item_count",
       "table": "prestigious",
       "cache": 1297318,
       "relative_to": "sunwell_pool",
-      "min": 1,
-      "max": 3,
+      "min": 4,
+      "max": 8,
       "within_ms": 2000
     },
     {
@@ -1966,21 +2061,23 @@
     },
     {
       "action": "assert",
-      "label": "the reward was posted instead of being lost",
+      "label": "the rewards were posted instead of being lost, one mail each",
       "actor": "stuffed",
       "metric": "mail_count",
       "relative_to": "stuffed_mail",
-      "equals": 1,
-      "within_ms": 2000
+      "within_ms": 2000,
+      "min": 4,
+      "max": 6
     },
     {
       "action": "assert",
-      "label": "and the mail carries exactly the one reward",
+      "label": "and the mail carries the four to six rewards",
       "actor": "stuffed",
       "metric": "mail_item_count",
       "relative_to": "stuffed_mail_items",
-      "equals": 1,
-      "within_ms": 2000
+      "within_ms": 2000,
+      "min": 4,
+      "max": 6
     },
     {
       "action": "assert",
@@ -1990,12 +2087,13 @@
       "table": "prestigious",
       "cache": 1287304,
       "relative_to": "stuffed_mail_pool",
-      "equals": 1,
-      "within_ms": 2000
+      "within_ms": 2000,
+      "min": 4,
+      "max": 6
     },
     {
       "action": "assert",
-      "label": "the player is told in chat where the reward went",
+      "label": "the player is told in chat where the rewards went",
       "actor": "stuffed",
       "metric": "system_message_contains",
       "text": "sent to your mailbox",
@@ -2064,12 +2162,12 @@
     },
     {
       "action": "assert",
-      "label": "its reward and any Molten token it rolled were all posted",
+      "label": "its four to six rewards and any Molten token it rolled were all posted",
       "actor": "stuffed",
       "metric": "mail_item_count",
       "relative_to": "stuffed_second_items",
-      "min": 1,
-      "max": 3,
+      "min": 4,
+      "max": 8,
       "within_ms": 2000
     },
     {

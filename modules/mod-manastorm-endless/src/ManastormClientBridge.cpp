@@ -28,11 +28,13 @@
 
 #include <algorithm>
 #include <array>
+#include <cstddef>
 #include <string>
 
 namespace
 {
     constexpr char const* LOG_FILTER = "module.manastorm.endless.native";
+    constexpr std::size_t MAX_PENDING_LOADOUT_UPDATES = 8;
     using Slots = std::array<uint32, 4>;
 
     bool NativeEnabled()
@@ -682,6 +684,12 @@ bool ManastormClientBridge::HandleIncoming(WorldSession* session, WorldPacket co
             SendEnterResult(player, result);
             return true;
         }
+        if (HasPendingLoadoutUpdates(player))
+        {
+            player->SendSystemMessage("A Manastorm loadout is still saving. Please try again in a moment.");
+            SendEnterResult(player, ManastormNativeResult::EnterUnknown);
+            return true;
+        }
         std::string error;
         if (ManastormRun* run = mgr.StartRun(player, depth, error, false))
         {
@@ -723,33 +731,203 @@ bool ManastormClientBridge::HandleIncoming(WorldSession* session, WorldPacket co
     }
     uint32 const slot = packet.read<uint32>(0);
     uint32 const spell = packet.read<uint32>(4);
-    Slots slots{};
-    char const* result = "SET_MANASTORM_LOADOUT_UNKNOWN";
-    if (LoadSlots(player, slots))
+    EnqueueLoadoutUpdate(player, slot, spell);
+    return true;
+}
+
+bool ManastormClientBridge::HasPendingLoadoutUpdates(Player* player)
+{
+    if (!player)
+        return false;
+
+    std::lock_guard<std::mutex> lock(_loadoutMutex);
+    if (_loadoutQueues.contains(player->GetGUID().GetCounter()))
+        return true;
+
+    if (Group* group = player->GetGroup())
+        for (auto const& member : group->GetMemberSlots())
+            if (_loadoutQueues.contains(member.guid.GetCounter()))
+                return true;
+
+    return false;
+}
+
+void ManastormClientBridge::EnqueueLoadoutUpdate(Player* player, uint32 slot, uint32 spell)
+{
+    if (!player || !player->GetSession())
+        return;
+
+    ObjectGuid::LowType const guid = player->GetGUID().GetCounter();
+    bool queueFull = false;
+    bool startNow = false;
     {
-        result = ValidateSlot(player, slots, slot, spell);
-        if (!result)
+        std::lock_guard<std::mutex> lock(_loadoutMutex);
+        CharacterLoadoutQueue& queue = _loadoutQueues[guid];
+        if (queue.InFlight)
         {
-            auto* statement = CharacterDatabase.GetPreparedStatement(CHAR_REP_MANASTORM_LOADOUT);
-            statement->SetData(0, player->GetGUID().GetCounter());
-            statement->SetData(1, uint8(slot));
-            statement->SetData(2, spell);
-            auto transaction = CharacterDatabase.BeginTransaction();
-            transaction->Append(statement);
-            // Acknowledge only a durable write; requests are handled serially
-            // on the world thread, with no raw Player captured by DB callbacks.
-            result = CharacterDatabase.AsyncCommitTransaction(transaction).m_future.get()
-                ? "SET_MANASTORM_LOADOUT_OK" : "SET_MANASTORM_LOADOUT_UNKNOWN";
+            if (queue.Pending.size() >= MAX_PENDING_LOADOUT_UPDATES)
+                queueFull = true;
+            else
+                queue.Pending.push_back(PendingLoadoutUpdate{ slot, spell });
+        }
+        else
+        {
+            queue.InFlight = true;
+            queue.Generation = ++_nextLoadoutGeneration;
+            queue.Pending.push_back(PendingLoadoutUpdate{ slot, spell });
+            startNow = true;
         }
     }
-    SendLoadoutResult(player, slot, result);
-    if (std::string_view(result) == "SET_MANASTORM_LOADOUT_OK")
+
+    if (queueFull)
     {
-        WorldPacket update(ManastormNativeOpcode::LoadoutUpdate, 8);
-        update << slot << spell;
-        player->SendDirectMessage(&update);
+        SendLoadoutResult(player, slot, "SET_MANASTORM_LOADOUT_UNKNOWN");
+        return;
     }
-    return true;
+
+    if (startNow)
+        StartNextLoadoutUpdate(guid);
+}
+
+void ManastormClientBridge::StartNextLoadoutUpdate(ObjectGuid::LowType guid)
+{
+    while (true)
+    {
+        PendingLoadoutUpdate request;
+        uint64 generation = 0;
+        {
+            std::lock_guard<std::mutex> lock(_loadoutMutex);
+            auto itr = _loadoutQueues.find(guid);
+            if (itr == _loadoutQueues.end())
+                return;
+
+            if (itr->second.Pending.empty())
+            {
+                _loadoutQueues.erase(itr);
+                return;
+            }
+
+            request = itr->second.Pending.front();
+            itr->second.Pending.pop_front();
+            itr->second.InFlight = true;
+            itr->second.InFlightGeneration = itr->second.Generation;
+            generation = itr->second.Generation;
+        }
+
+        Player* player = ObjectAccessor::FindConnectedPlayer(
+            ObjectGuid::Create<HighGuid::Player>(guid));
+        if (!player || !player->GetSession() || !player->IsInWorld() || !player->FindMap())
+        {
+            auto dropped = ClearPendingLoadoutUpdatesIfGeneration(guid, generation);
+            if (player && player->GetSession())
+            {
+                SendLoadoutResult(player, request.Slot, "SET_MANASTORM_LOADOUT_UNKNOWN");
+                for (auto const& edit : dropped)
+                    SendLoadoutResult(player, edit.Slot, "SET_MANASTORM_LOADOUT_UNKNOWN");
+            }
+            return;
+        }
+
+        Slots slots{};
+        char const* result = "SET_MANASTORM_LOADOUT_UNKNOWN";
+        if (LoadSlots(player, slots))
+            result = ValidateSlot(player, slots, request.Slot, request.Spell);
+
+        if (result)
+        {
+            SendLoadoutResult(player, request.Slot, result);
+            continue;
+        }
+
+        auto* statement = CharacterDatabase.GetPreparedStatement(CHAR_REP_MANASTORM_LOADOUT);
+        statement->SetData(0, guid);
+        statement->SetData(1, uint8(request.Slot));
+        statement->SetData(2, request.Spell);
+        auto transaction = CharacterDatabase.BeginTransaction();
+        transaction->Append(statement);
+
+        TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(transaction);
+        callback.AfterComplete(
+            [this, guid, generation, slot = request.Slot, spell = request.Spell](bool committed)
+            {
+                OnLoadoutCommitCompleted(guid, generation, slot, spell, committed);
+            });
+        ManastormMgr::Instance().QueueTransactionCallback(std::move(callback));
+        return;
+    }
+}
+
+void ManastormClientBridge::OnLoadoutCommitCompleted(
+    ObjectGuid::LowType guid, uint64 generation, uint32 slot, uint32 spell, bool committed)
+{
+    bool isCurrentGeneration = false;
+    bool hasQueue = true;
+    {
+        std::lock_guard<std::mutex> lock(_loadoutMutex);
+        auto itr = _loadoutQueues.find(guid);
+        if (itr == _loadoutQueues.end() || itr->second.InFlightGeneration != generation)
+            return;
+
+        isCurrentGeneration = (itr->second.Generation == generation);
+        if (!isCurrentGeneration && itr->second.Pending.empty())
+        {
+            _loadoutQueues.erase(itr);
+            hasQueue = false;
+        }
+    }
+
+    Player* player = ObjectAccessor::FindConnectedPlayer(
+        ObjectGuid::Create<HighGuid::Player>(guid));
+    if (player && player->GetSession())
+    {
+        if (isCurrentGeneration || committed)
+            SendLoadoutResult(player, slot,
+                committed ? "SET_MANASTORM_LOADOUT_OK" : "SET_MANASTORM_LOADOUT_UNKNOWN");
+        if (committed)
+        {
+            WorldPacket update(ManastormNativeOpcode::LoadoutUpdate, 8);
+            update << slot << spell;
+            player->SendDirectMessage(&update);
+        }
+    }
+    else if (isCurrentGeneration)
+    {
+        ClearPendingLoadoutUpdatesIfGeneration(guid, generation);
+        return;
+    }
+
+    if (hasQueue)
+        StartNextLoadoutUpdate(guid);
+}
+
+void ManastormClientBridge::ClearPendingLoadoutUpdates(ObjectGuid::LowType guid)
+{
+    std::lock_guard<std::mutex> lock(_loadoutMutex);
+    auto itr = _loadoutQueues.find(guid);
+    if (itr == _loadoutQueues.end())
+        return;
+
+    itr->second.Pending.clear();
+    if (itr->second.InFlight)
+    {
+        itr->second.Generation = ++_nextLoadoutGeneration;
+        return;
+    }
+
+    _loadoutQueues.erase(itr);
+}
+
+auto ManastormClientBridge::ClearPendingLoadoutUpdatesIfGeneration(
+    ObjectGuid::LowType guid, uint64 generation) -> std::deque<PendingLoadoutUpdate>
+{
+    std::lock_guard<std::mutex> lock(_loadoutMutex);
+    auto itr = _loadoutQueues.find(guid);
+    if (itr == _loadoutQueues.end() || itr->second.Generation != generation)
+        return {};
+
+    auto dropped = std::move(itr->second.Pending);
+    _loadoutQueues.erase(itr);
+    return dropped;
 }
 
 namespace

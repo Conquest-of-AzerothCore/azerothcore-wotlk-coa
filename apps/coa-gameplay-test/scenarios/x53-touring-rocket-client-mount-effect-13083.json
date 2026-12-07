@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "name": "X-53 Touring Rocket: the client spell row marks effect 0 as an aura mount (#13083)",
+  "contract": "#13083: clicking the X-53 Touring Rocket button (spell 75973) or its keybind while riding did not dismount; only right-clicking the buff did. Spell.dbc row 75973 has Effect[0] 0 with EffectApplyAuraName[0] 78 (SPELL_AURA_MOUNTED), unlike ordinary mount spells whose mounted aura sits on SPELL_EFFECT_APPLY_AURA (6), so the client does not treat the button as the mount it is riding: it cancels the mount and casts 75973 again, and the summon wrapper mounts the rider on 75957 once more. The login spell patch stream (SMSG 2346) now sends row 75973 with Effect[0] 6, keeping aura 78 on effect 0 and the #11300 AttributesEx4 0. The server SpellInfo is unchanged, so casting from the ground still runs the summon wrapper (raf-blazing-hippogryph-mount-speed-10460). The client's own decision to dismount instead of recasting is not observable here and needs an in-game check.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60,
+      "ascension_client": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The client receives a patched X-53 Touring Rocket row",
+      "actor": "p",
+      "metric": "server_packets",
+      "opcode": 2346,
+      "row": 75973,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Effect[0] is SPELL_EFFECT_APPLY_AURA (client DBC 0)",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "opcode": 2346,
+      "row": 75973,
+      "index": 71,
+      "equals": 6
+    },
+    {
+      "action": "assert",
+      "label": "Effect 0 keeps aura 78 SPELL_AURA_MOUNTED",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "opcode": 2346,
+      "row": 75973,
+      "index": 95,
+      "equals": 78
+    },
+    {
+      "action": "assert",
+      "label": "The #11300 AttributesEx4 patch is kept",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "opcode": 2346,
+      "row": 75973,
+      "index": 8,
+      "equals": 0
+    }
+  ]
+}

@@ -7,12 +7,14 @@
 #include "CoAEconomyLog.h"
 #include "Creature.h"
 #include "Field.h"
+#include "GameObject.h"
 #include "GameTime.h"
 #include "Item.h"
 #include "Log.h"
 #include "Mail.h"
 #include "MailMgr.h"
 #include "Map.h"
+#include "MapMgr.h"
 #include "ManastormRun.h"
 #include "ManastormMgr.h"
 #include "ManastormModuleConfig.h"
@@ -1211,46 +1213,141 @@ uint32 ManastormRewards::CoAEncounterTokens(uint8 source, uint8 quality) const
     return rule == _coaEncounterTokens.end() ? 0 : rule->second;
 }
 
-bool ManastormRewards::AwardCoAGreedyReward(Player* player, ManastormRun const& run, uint64 objectGuid,
+bool ManastormRewards::AwardCoAGreedyReward(Player* player, ManastormRun const& run, ObjectGuid chestGuid,
     uint8 quality, uint32 gold, std::string& error) const
 {
-    ObjectGuid::LowType const guid = player->GetGUID().GetCounter();
+    if (!player || !player->GetSession() || !player->FindMap())
+        return false;
+
+    ObjectGuid const playerGuid = player->GetGUID();
+    ObjectGuid::LowType const guid = playerGuid.GetCounter();
     if (!IsCoALootMode(guid))
         return false;
+
+    {
+        std::lock_guard<std::mutex> lock(_greedyRewardMutex);
+        if (!_inFlightGreedyRewards.insert(guid).second)
+        {
+            error = "Your previous Greedy Demon reward is still saving. Please try again in a moment.";
+            return false;
+        }
+    }
+
+    struct InFlightRelease
+    {
+        std::mutex& Mutex;
+        std::unordered_set<ObjectGuid::LowType>& Set;
+        ObjectGuid::LowType Guid;
+        bool Armed = true;
+
+        ~InFlightRelease()
+        {
+            if (Armed)
+            {
+                std::lock_guard<std::mutex> lock(Mutex);
+                Set.erase(Guid);
+            }
+        }
+    } inFlightGuard{ _greedyRewardMutex, _inFlightGreedyRewards, guid };
+
     ManastormCoATokenState state;
     if (!LoadCoATokenState(guid, state))
     {
         error = "Unable to read your Manastorm token allowance.";
         return false;
     }
+
+    Map const* chestMap = player->FindMap();
+    uint32 const mapId = chestMap->GetId();
+    uint32 const instanceId = chestMap->GetInstanceId();
+    uint64 const runId = run.GetRunId();
+
     auto transaction = CharacterDatabase.BeginTransaction();
     auto* receipt = CharacterDatabase.GetPreparedStatement(CHAR_INS_MANASTORM_COA_ENCOUNTER);
-    receipt->SetData(0, Acore::StringFormat("{}_{}_{}", run.GetSeed(), player->GetInstanceId(), objectGuid));
+    receipt->SetData(0, Acore::StringFormat("{}_{}_{}", run.GetSeed(), instanceId, chestGuid.GetRawValue()));
     receipt->SetData(1, guid);
     transaction->Append(receipt);
+
     uint32 quantity = 0;
-    ManastormCoATokenClaims claims;
-    AppendCoAAllowance(guid, CoAEncounterTokens(1, quality), transaction, claims, state, quantity);
+    auto claims = std::make_shared<ManastormCoATokenClaims>();
+    AppendCoAAllowance(guid, CoAEncounterTokens(1, quality), transaction, *claims, state, quantity);
+
+    std::vector<std::pair<uint32, uint32>> stacks;
+    if (quantity)
+        stacks.emplace_back(ManastormCoALoot::TokenItem, quantity);
+
     std::vector<std::shared_ptr<ManastormRewardPublication>> publications;
-    if (quantity && !PrepareItemDelivery(guid, {{ManastormCoALoot::TokenItem, quantity}}, transaction,
-        publications, error, "Manastorm: Greedy Demon rewards"))
-        return false;
-    uint32 const previousGold = player->GetMoney();
-    if (!player->ModifyMoney(int32(gold)))
-        return false;
-    player->SaveGoldToDB(transaction);
-    CoAEconomyLog::GainedInto(transaction, guid,
-        CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::Manastorm, 0, 0, int64(gold)), nullptr, 0);
-    if (!CharacterDatabase.AsyncCommitTransaction(transaction).m_future.get())
+    if ((quantity || gold) &&
+        !PrepareItemDelivery(guid, stacks, transaction, publications, error,
+            "Manastorm: Greedy Demon rewards", gold))
     {
-        player->SetMoney(previousGold);
-        error = "Greedy Demon reward claim failed or was already claimed.";
         return false;
     }
-    claims.Keep();
-    InvalidateCharacterCache(guid);
-    PublishCommitted(publications);
-    player->SendSystemMessage(Acore::StringFormat("Greedy Demon: +{} Bazaar Tokens.", quantity));
+
+    TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(transaction);
+    callback.AfterComplete(
+        [this, playerGuid, guid, runId, mapId, instanceId, chestGuid, quality, gold, quantity,
+         claims = std::move(claims), publications = std::move(publications)](bool committed) mutable
+        {
+            {
+                std::lock_guard<std::mutex> lock(_greedyRewardMutex);
+                _inFlightGreedyRewards.erase(guid);
+            }
+
+            Player* onlinePlayer = ObjectAccessor::FindConnectedPlayer(playerGuid);
+            if (committed)
+            {
+                claims->Keep();
+                InvalidateCharacterCache(guid);
+                PublishCommitted(publications);
+
+                if (Map* stageMap = sMapMgr->FindMap(mapId, instanceId))
+                {
+                    if (stageMap->IsScriptedPrivateInstance())
+                    {
+                        if (GameObject* chest = stageMap->GetGameObject(chestGuid))
+                        {
+                            Player* chestPlayer =
+                                (onlinePlayer && onlinePlayer->IsInWorld() &&
+                                 onlinePlayer->FindMap() == stageMap)
+                                    ? onlinePlayer
+                                    : nullptr;
+                            chest->SetLootState(GO_JUST_DEACTIVATED, chestPlayer);
+                        }
+                    }
+                }
+
+                LOG_INFO(
+                    LOG_FILTER,
+                    "Player {} claimed Greedy Demon loot: run={} quality={} item=0 goldCopper={}.",
+                    guid,
+                    runId,
+                    uint32(quality),
+                    gold);
+
+                if (onlinePlayer)
+                {
+                    onlinePlayer->SendSystemMessage(
+                        Acore::StringFormat("Greedy Demon: +{} Bazaar Tokens.", quantity));
+                    onlinePlayer->SendSystemMessage("Greedy Demon loot secured.");
+                }
+                return;
+            }
+
+            if (onlinePlayer)
+                onlinePlayer->SendSystemMessage("Greedy Demon reward claim failed or was already claimed.");
+
+            if (Map* stageMap = sMapMgr->FindMap(mapId, instanceId))
+            {
+                if (stageMap->IsScriptedPrivateInstance())
+                {
+                    if (GameObject* chest = stageMap->GetGameObject(chestGuid))
+                        chest->RemoveGameObjectFlag(GO_FLAG_NOT_SELECTABLE);
+                }
+            }
+        });
+    inFlightGuard.Armed = false;
+    ManastormMgr::Instance().QueueTransactionCallback(std::move(callback));
     return true;
 }
 
@@ -2238,7 +2335,8 @@ bool ManastormRewards::PrepareItemDelivery(
     CharacterDatabaseTransaction const& transaction,
     std::vector<std::shared_ptr<ManastormRewardPublication>>& publications,
     std::string& error,
-    std::string const& subject) const
+    std::string const& subject,
+    uint32 money) const
 {
     Player* itemOwner = ObjectAccessor::FindConnectedPlayer(
         ObjectGuid::Create<HighGuid::Player>(characterGuid));
@@ -2246,7 +2344,9 @@ bool ManastormRewards::PrepareItemDelivery(
     uint32 mailPart = 0;
 
     while (stackIndex <
-        stacks.size())
+            stacks.size() ||
+        (mailPart == 0 &&
+            money > 0))
     {
         ++mailPart;
 
@@ -2297,7 +2397,15 @@ bool ManastormRewards::PrepareItemDelivery(
             mail.deliver_time +
             30 * DAY;
 
-        mail.money = 0;
+        mail.money =
+            (mailPart == 1) ? money : 0;
+        if (mail.money > 0)
+        {
+            CoAEconomyLog::GainedInto(transaction, characterGuid,
+                CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::Manastorm,
+                    0, 0, int64(mail.money)),
+                nullptr, 0);
+        }
         mail.COD = 0;
         mail.checked =
             MAIL_CHECK_MASK_HAS_BODY;
@@ -2411,7 +2519,7 @@ bool ManastormRewards::PrepareItemDelivery(
             mail.body);
         statement->SetData(
             8,
-            true);
+            mail.HasItems());
         statement->SetData(
             9,
             uint32(
@@ -2567,6 +2675,23 @@ void ManastormRewards::OnPendingCurrencySettled(ObjectGuid::LowType characterGui
 void ManastormRewards::PublishCommitted(
     std::vector<std::shared_ptr<ManastormRewardPublication>>& publications) const
 {
+    auto attachRemainingMail = [](Player* target, ManastormRewardPublication& pub)
+    {
+        if (!target || target->GetMail(pub.MailData.messageID))
+            return;
+
+        target->AddNewMailDeliverTime(pub.MailData.deliver_time);
+        target->AddMail(new Mail(pub.MailData));
+
+        for (std::unique_ptr<Item>& item : pub.Items)
+        {
+            if (item)
+                target->AddMItem(item.release());
+        }
+
+        target->SendNewMail();
+    };
+
     for (std::shared_ptr<ManastormRewardPublication>& publication :
         publications)
     {
@@ -2777,11 +2902,21 @@ void ManastormRewards::PublishCommitted(
             ++inventoryStacks;
         }
 
-        if (inventoryStacks)
+        uint32 deliveredMoney = 0;
+        if (publication->MailData.money &&
+            player->ModifyMoney(int32(publication->MailData.money)))
         {
-            if (!publication->
-                    MailData
-                        .HasItems())
+            deliveredMoney = publication->MailData.money;
+            publication->MailData.money = 0;
+        }
+
+        bool const hasRemainingMail =
+            publication->MailData.HasItems() ||
+            publication->MailData.money != 0;
+
+        if (inventoryStacks || deliveredMoney)
+        {
+            if (!hasRemainingMail)
             {
                 //
                 // Everything fitted. Remove the temporary durable escrow mail
@@ -2820,52 +2955,103 @@ void ManastormRewards::PublishCommitted(
                     Append(
                         deleteMailItems);
             }
+            else
+            {
+                auto* updateMail =
+                    CharacterDatabase
+                        .GetPreparedStatement(
+                            CHAR_UPD_MAIL);
+
+                updateMail->SetData(
+                    0,
+                    uint8(publication->MailData.HasItems() ? 1 : 0));
+                updateMail->SetData(
+                    1,
+                    uint32(publication->MailData.expire_time));
+                updateMail->SetData(
+                    2,
+                    uint32(publication->MailData.deliver_time));
+                updateMail->SetData(
+                    3,
+                    publication->MailData.money);
+                updateMail->SetData(
+                    4,
+                    publication->MailData.COD);
+                updateMail->SetData(
+                    5,
+                    uint8(publication->MailData.checked));
+                updateMail->SetData(
+                    6,
+                    publication->MailData.messageID);
+
+                inventoryTransaction->
+                    Append(
+                        updateMail);
+            }
 
             player->
                 SaveInventoryAndGoldToDB(
                     inventoryTransaction);
 
-            CharacterDatabase
-                .CommitTransaction(
-                    inventoryTransaction);
+            if (deliveredMoney)
+            {
+                TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(inventoryTransaction);
+                callback.AfterComplete(
+                    [publication, hasRemainingMail, inventoryStacks, deliveredMoney, attachRemainingMail](
+                        bool committed)
+                    {
+                        if (committed)
+                        {
+                            if (!hasRemainingMail)
+                                return;
+
+                            sMailMgr->OnMailSent(publication->CharacterGuid);
+                            Player* onlinePlayer = ObjectAccessor::FindConnectedPlayer(
+                                ObjectGuid::Create<HighGuid::Player>(publication->CharacterGuid));
+                            attachRemainingMail(onlinePlayer, *publication);
+                            return;
+                        }
+
+                        LOG_ERROR(
+                            LOG_FILTER,
+                            "Could not confirm Manastorm gold delivery for character {} from mail {}.",
+                            publication->CharacterGuid,
+                            publication->MailData.messageID);
+
+                        Player* onlinePlayer = ObjectAccessor::FindConnectedPlayer(
+                            ObjectGuid::Create<HighGuid::Player>(publication->CharacterGuid));
+                        if (onlinePlayer)
+                        {
+                            uint32 const rollbackAmount =
+                                std::min<uint32>(deliveredMoney, onlinePlayer->GetMoney());
+                            if (rollbackAmount > 0 && onlinePlayer->ModifyMoney(-int32(rollbackAmount)))
+                            {
+                                CharacterDatabaseTransaction rollbackTransaction =
+                                    CharacterDatabase.BeginTransaction();
+                                onlinePlayer->SaveGoldToDB(rollbackTransaction);
+                                CharacterDatabase.CommitTransaction(rollbackTransaction);
+                            }
+                        }
+
+                        publication->MailData.money = deliveredMoney;
+                        sMailMgr->OnMailSent(publication->CharacterGuid);
+                        if (inventoryStacks == 0)
+                            attachRemainingMail(onlinePlayer, *publication);
+                    });
+                ManastormMgr::Instance().QueueTransactionCallback(std::move(callback));
+            }
+            else
+                CharacterDatabase.CommitTransaction(inventoryTransaction);
         }
 
-        if (publication->
-                MailData
-                    .HasItems())
+        if (!deliveredMoney && hasRemainingMail)
         {
             //
             // At least one reward attachment did not fit. Keep only those
             // remaining attachments in the already-committed reward mail.
             //
-            sMailMgr->OnMailSent(
-                publication->
-                    CharacterGuid);
-
-            player->
-                AddNewMailDeliverTime(
-                    publication->
-                        MailData
-                            .deliver_time);
-
-            player->
-                AddMail(
-                    new Mail(
-                        publication->
-                            MailData));
-
-            for (std::unique_ptr<Item>& item :
-                publication->Items)
-            {
-                if (item)
-                {
-                    player->
-                        AddMItem(
-                            item.release());
-                }
-            }
-
-            player->SendNewMail();
+            sMailMgr->OnMailSent(publication->CharacterGuid);
+            attachRemainingMail(player, *publication);
         }
 
         LOG_INFO(

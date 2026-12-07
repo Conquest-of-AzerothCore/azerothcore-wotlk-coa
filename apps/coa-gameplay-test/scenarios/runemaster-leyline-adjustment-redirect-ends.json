@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "name": "Runemaster Leyline Adjustment threat redirect ends with its 30 s aura",
+  "contract": "Leyline Adjustment 561265 tooltip: 'redirect the threat you generate for $d to the targeted party member', $d = DurationIndex 9 = 30000 ms; effect 0 SPELL_EFFECT_REDIRECT_THREAT 100% registers the redirect on the caster's threat manager and effect 1 is the 30 s dummy aura on the caster. The caster, grouped with ally, melee-attacks a defensive dummy for 3 swing intervals three times: before the cast its threat is its own and ally gains none; from 3.5 s after the cast the caster gains none and ally gains it all; from 31.5 s, after the aura has expired, the caster's threat is its own again and ally gains none. Before the fix the redirect outlived the aura (lot T diag p16: caster 0, ally +522..573 from 31.5 s).",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "reaction": 1,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 55,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 116,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 117,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 119,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 561265
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "relocate",
+      "actor": "caster",
+      "dx": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "control start: ally",
+      "actor": "dummy",
+      "metric": "threat",
+      "target": "ally",
+      "save_as": "control_ally"
+    },
+    {
+      "action": "snapshot",
+      "label": "control start: caster",
+      "actor": "dummy",
+      "metric": "threat",
+      "target": "caster",
+      "save_as": "control_caster"
+    },
+    {
+      "action": "attack",
+      "actor": "caster",
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "CONTROL: 3 swing intervals without Leyline Adjustment",
+      "ms": 8700
+    },
+    {
+      "action": "stop_attack",
+      "actor": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster's own melee threat is its own",
+      "actor": "dummy",
+      "metric": "threat",
+      "target": "caster",
+      "relative_to": "control_caster",
+      "min": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the ally gains no threat",
+      "actor": "dummy",
+      "metric": "threat",
+      "target": "ally",
+      "relative_to": "control_ally",
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 561265
+    },
+    {
+      "action": "cast",
+      "label": "Leyline Adjustment at the grouped ally",
+      "actor": "caster",
+      "spell": 561265,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "label": "3.5 s after the cast",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Leyline Adjustment is on the caster",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 561265,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "redirect start: ally",
+      "actor": "dummy",
+      "metric": "threat",
+      "target": "ally",
+      "save_as": "redirect_ally"
+    },
+    {
+      "action": "snapshot",
+      "label": "redirect start: caster",
+      "actor": "dummy",
+      "metric": "threat",
+      "target": "caster",
+      "save_as": "redirect_caster"
+    },
+    {
+      "action": "attack",
+      "actor": "caster",
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "REDIRECT: 3 swing intervals from 3.5 s after the cast",
+      "ms": 8700
+    },
+    {
+      "action": "stop_attack",
+      "actor": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "REDIRECT: the caster keeps none of its threat while the aura lasts",
+      "actor": "dummy",
+      "metric": "threat",
+      "target": "caster",
+      "relative_to": "redirect_caster",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "REDIRECT: the whole threat goes to the targeted ally",
+      "actor": "dummy",
+      "metric": "threat",
+      "target": "ally",
+      "relative_to": "redirect_ally",
+      "min": 300
+    },
+    {
+      "action": "wait",
+      "label": "until 31.5 s after the cast (aura $d 30 s)",
+      "ms": 19000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Leyline Adjustment has expired",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 561265,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "expiry start: ally",
+      "actor": "dummy",
+      "metric": "threat",
+      "target": "ally",
+      "save_as": "expiry_ally"
+    },
+    {
+      "action": "snapshot",
+      "label": "expiry start: caster",
+      "actor": "dummy",
+      "metric": "threat",
+      "target": "caster",
+      "save_as": "expiry_caster"
+    },
+    {
+      "action": "attack",
+      "actor": "caster",
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "EXPIRED: 3 swing intervals from 31.5 s after the cast",
+      "ms": 8700
+    },
+    {
+      "action": "stop_attack",
+      "actor": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after the 30 s aura the caster's threat is its own again (0 before the fix)",
+      "actor": "dummy",
+      "metric": "threat",
+      "target": "caster",
+      "relative_to": "expiry_caster",
+      "min": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after the 30 s aura the ally gains no threat (+522..573 before the fix)",
+      "actor": "dummy",
+      "metric": "threat",
+      "target": "ally",
+      "relative_to": "expiry_ally",
+      "equals": 0
+    }
+  ]
+}

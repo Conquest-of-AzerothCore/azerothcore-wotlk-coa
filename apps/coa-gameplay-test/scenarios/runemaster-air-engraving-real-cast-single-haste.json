@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "name": "Air Engraving from the real level 60 enchant gives one 10% haste; a separately learned passive 653223 doubles it (F-19)",
+  "contract": [
+    "Weapon Engraving: Air 653222 on the worn Riftblade 2529 puts one Air Engraving 653223 on the caster (aura apply count 1): melee and cast speed 1/1.10 (DBC e2 BasePoints 9 + 1 = 10%, tooltip $s3%).",
+    "No spell book path teaches the passive 653223 itself (class spell data lists 653222 only). Player l learns it first as a fixture: its own aura plus the enchant's give apply count 2 and 1/1.21, the 1.10 x 1.10 the conformance cast_speed entry read."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "e",
+      "race": 1,
+      "class": 32,
+      "level": 60
+    },
+    {
+      "id": "l",
+      "race": 1,
+      "class": 32,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "add_item",
+      "actor": "e",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "e",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "e",
+      "spell": 653222
+    },
+    {
+      "action": "add_item",
+      "actor": "l",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "l",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "l",
+      "spell": 653222
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "snapshot",
+      "actor": "e",
+      "metric": "attack_time_ms",
+      "save_as": "e_melee_before",
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "e",
+      "metric": "cast_speed_multiplier",
+      "save_as": "e_cast_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "l",
+      "metric": "attack_time_ms",
+      "save_as": "l_melee_before",
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "l",
+      "metric": "cast_speed_multiplier",
+      "save_as": "l_cast_before"
+    },
+    {
+      "action": "learn",
+      "actor": "l",
+      "spell": 653223
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "e",
+      "spell": 653222,
+      "target_item": 2529
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "e",
+      "metric": "aura",
+      "spell": 653223,
+      "min": 1,
+      "max": 1,
+      "label": "e aura 653223"
+    },
+    {
+      "action": "assert",
+      "actor": "e",
+      "metric": "aura_apply_count",
+      "spell": 653223,
+      "min": 1,
+      "max": 1,
+      "label": "e apply count 653223"
+    },
+    {
+      "action": "assert",
+      "actor": "e",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "ratio_to": "e_melee_before",
+      "min": 0.9089,
+      "max": 0.9093,
+      "label": "DISCRIMINATING: one real engraving gives exactly 10%: e melee ratio"
+    },
+    {
+      "action": "assert",
+      "actor": "e",
+      "metric": "cast_speed_multiplier",
+      "ratio_to": "e_cast_before",
+      "min": 0.9089,
+      "max": 0.9093,
+      "label": "DISCRIMINATING: one real engraving gives exactly 10%: e cast ratio"
+    },
+    {
+      "action": "cast",
+      "actor": "l",
+      "spell": 653222,
+      "target_item": 2529
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "l",
+      "metric": "aura",
+      "spell": 653223,
+      "min": 1,
+      "max": 1,
+      "label": "l aura 653223"
+    },
+    {
+      "action": "assert",
+      "actor": "l",
+      "metric": "aura_apply_count",
+      "spell": 653223,
+      "min": 2,
+      "max": 2,
+      "label": "l apply count 653223"
+    },
+    {
+      "action": "assert",
+      "actor": "l",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "ratio_to": "l_melee_before",
+      "min": 0.8263,
+      "max": 0.8266,
+      "label": "FIXTURE: with the passive also learned the haste stacks to 21%: l melee ratio"
+    },
+    {
+      "action": "assert",
+      "actor": "l",
+      "metric": "cast_speed_multiplier",
+      "ratio_to": "l_cast_before",
+      "min": 0.8263,
+      "max": 0.8266,
+      "label": "FIXTURE: with the passive also learned the haste stacks to 21%: l cast ratio"
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "SpellAuraEffects.h"
 #include "SpellAuras.h"
 #include "SpellInfo.h"
 
@@ -59,20 +60,29 @@ void SyncRuneshroudOrWaveforged(Player* player)
 
 constexpr uint32 SPELL_PERMAFROST_RUNE = 804060;
 constexpr uint32 SPELL_PERMAFROST_MARKER = 807114;
+constexpr uint32 SPELL_CRYOBRAND = 807822;
+constexpr uint32 SPELL_GLACIAL_RUNE_FREEZE = 805730;
 constexpr uint32 SPELL_RUNESHROUD = 500288;
-constexpr int32 PERMAFROST_PLAYER_DURATION = 8000;
+constexpr int32 FREEZE_PLAYER_DURATION = 8000;
 
-void ApplyPermafrostAura(Unit* unit, Aura* aura)
+bool IsPlayerCappedFreeze(uint32 id)
 {
-    uint32 id = aura->GetId();
-    if (id != SPELL_PERMAFROST_RUNE && id != SPELL_PERMAFROST_MARKER)
+    return id == SPELL_PERMAFROST_RUNE || id == SPELL_PERMAFROST_MARKER || id == SPELL_CRYOBRAND ||
+        id == SPELL_GLACIAL_RUNE_FREEZE;
+}
+
+void CapFreezeOnPlayer(Unit* unit, Aura* aura)
+{
+    if (!unit->IsPlayer() || !IsPlayerCappedFreeze(aura->GetId()) ||
+        aura->GetMaxDuration() <= FREEZE_PLAYER_DURATION)
         return;
-    if (unit->IsPlayer() && aura->GetMaxDuration() > PERMAFROST_PLAYER_DURATION)
-    {
-        aura->SetMaxDuration(PERMAFROST_PLAYER_DURATION);
-        aura->SetDuration(PERMAFROST_PLAYER_DURATION);
-    }
-    if (id != SPELL_PERMAFROST_RUNE)
+    aura->SetMaxDuration(FREEZE_PLAYER_DURATION);
+    aura->SetDuration(FREEZE_PLAYER_DURATION);
+}
+
+void ApplyPermafrostAura(Aura* aura)
+{
+    if (aura->GetId() != SPELL_PERMAFROST_RUNE)
         return;
     Player* caster = ObjectAccessor::FindPlayer(aura->GetCasterGUID());
     if (!caster || caster->getClass() != CLASS_SPIRIT_MAGE || !caster->HasAura(SPELL_RUNESHROUD, caster->GetGUID()))
@@ -118,6 +128,50 @@ public:
     }
 };
 
+constexpr uint32 SPELL_FORBIDDEN_ENGRAVING = 705543;
+
+flag96 WeaponEngravingFamilyFlags()
+{
+    return flag96(131072, 0, 0);
+}
+
+SpellModifier* FindForbiddenEngravingPeriodicAttackPower(Player const* player, Aura const* aura)
+{
+    for (SpellModifier* mod : player->GetSpellModList(SPELLMOD_AP_DOT_COEFFICIENT))
+        if (mod->ownerAura == aura && mod->spellId == SPELL_FORBIDDEN_ENGRAVING)
+            return mod;
+    return nullptr;
+}
+
+void GrantForbiddenEngravingPeriodicAttackPower(Player* player, Aura* aura)
+{
+    if (aura->GetId() != SPELL_FORBIDDEN_ENGRAVING || aura->GetSpellInfo()->SpellFamilyName != 38 ||
+        FindForbiddenEngravingPeriodicAttackPower(player, aura))
+        return;
+    AuraEffect const* effectiveness = aura->GetEffect(EFFECT_0);
+    if (!effectiveness || effectiveness->GetAuraType() != SPELL_AURA_ADD_PCT_MODIFIER ||
+        effectiveness->GetMiscValue() != SPELLMOD_ALL_EFFECTS)
+        return;
+    SpellModifier* periodicAttackPower = new SpellModifier(aura);
+    periodicAttackPower->op = SPELLMOD_AP_DOT_COEFFICIENT;
+    periodicAttackPower->type = SPELLMOD_PCT;
+    periodicAttackPower->value = effectiveness->GetAmount();
+    periodicAttackPower->mask = WeaponEngravingFamilyFlags();
+    periodicAttackPower->spellId = SPELL_FORBIDDEN_ENGRAVING;
+    player->AddSpellMod(periodicAttackPower, true);
+}
+
+void RevokeForbiddenEngravingPeriodicAttackPower(Player* player, Aura const* aura)
+{
+    if (aura->GetId() != SPELL_FORBIDDEN_ENGRAVING)
+        return;
+    if (SpellModifier* periodicAttackPower = FindForbiddenEngravingPeriodicAttackPower(player, aura))
+    {
+        player->AddSpellMod(periodicAttackPower, false);
+        delete periodicAttackPower;
+    }
+}
+
 class runemaster_talent_events : public UnitScript
 {
 public:
@@ -127,8 +181,13 @@ public:
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
         if (unit && aura)
-            ApplyPermafrostAura(unit, aura);
+        {
+            CapFreezeOnPlayer(unit, aura);
+            ApplyPermafrostAura(aura);
+        }
         Player* player = unit ? unit->ToPlayer() : nullptr;
+        if (player && aura)
+            GrantForbiddenEngravingPeriodicAttackPower(player, aura);
         if (!player || player->getClass() != CLASS_SPIRIT_MAGE || !aura)
             return;
         uint32 id = aura->GetId();
@@ -143,6 +202,8 @@ public:
         if (unit && application && application->GetBase()->GetId() == SPELL_PERMAFROST_RUNE)
             unit->RemoveAurasDueToSpell(SPELL_PERMAFROST_MARKER, application->GetBase()->GetCasterGUID());
         Player* player = unit ? unit->ToPlayer() : nullptr;
+        if (player && application)
+            RevokeForbiddenEngravingPeriodicAttackPower(player, application->GetBase());
         if (!player || player->getClass() != CLASS_SPIRIT_MAGE || !application)
             return;
         Aura* aura = application->GetBase();
@@ -197,6 +258,37 @@ void ApplyAlterationWaterTattooScope(SpellInfo* info)
         effectiveness.SpellClassMask |= waterTattooFamilyFlags;
 }
 
+void ScaleForbiddenEngravingPowerTerms(SpellInfo* info)
+{
+    flag96 const weaponEngravingFamilyFlags = WeaponEngravingFamilyFlags();
+    SpellEffectInfo const& effectiveness = info->Effects[EFFECT_0];
+    if (!effectiveness.IsAura(SPELL_AURA_ADD_PCT_MODIFIER) || effectiveness.MiscValue != SPELLMOD_ALL_EFFECTS ||
+        !(effectiveness.SpellClassMask & weaponEngravingFamilyFlags) || info->Effects[EFFECT_1].Effect ||
+        info->Effects[EFFECT_2].Effect)
+    {
+        LOG_ERROR("coa", "Skipped unexpected Forbidden Engraving record {}", info->Id);
+        return;
+    }
+
+    SpellModOp const powerTerms[] = { SPELLMOD_SP_COEFFICIENT, SPELLMOD_AP_COEFFICIENT };
+    for (uint8 i = 0; i < std::size(powerTerms); ++i)
+    {
+        SpellEffectInfo& term = info->Effects[EFFECT_1 + i];
+        term.Effect = SPELL_EFFECT_APPLY_AURA;
+        term.ApplyAuraName = SPELL_AURA_ADD_PCT_MODIFIER;
+        term.BasePoints = effectiveness.BasePoints;
+        term.DieSides = effectiveness.DieSides;
+        term.RealPointsPerLevel = 0.0f;
+        term.MiscValue = powerTerms[i];
+        term.MiscValueB = 0;
+        term.Amplitude = 0;
+        term.TriggerSpell = 0;
+        term.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+        term.TargetB = SpellImplicitTargetInfo(0);
+        term.SpellClassMask = weaponEngravingFamilyFlags;
+    }
+}
+
 void ExposeRuneshroudOrWaveforgedMarker(SpellInfo* info)
 {
     if (info->Id != SPELL_RUNESHROUD_OR_WAVEFORGED)
@@ -221,6 +313,11 @@ void ApplyAscensionRunemasterTalentContracts(SpellInfo* info)
     if (info->Id == SPELL_ALTERATION_RANK_1 && info->SpellFamilyName == 38)
     {
         ApplyAlterationWaterTattooScope(info);
+        return;
+    }
+    if (info->Id == SPELL_FORBIDDEN_ENGRAVING && info->SpellFamilyName == 38)
+    {
+        ScaleForbiddenEngravingPowerTerms(info);
         return;
     }
     if (info->Id == SPELL_PERMAFROST_RUNE)

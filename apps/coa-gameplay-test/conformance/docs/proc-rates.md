@@ -46,7 +46,8 @@ A `procs` entry of the class file describes one proc aura:
 | | hit: the trials count the critical landed hits only (`critical: true`), the rating fixture forces crits, and a |
 | | control arm in part 1, with the passive learned, casts the trigger under 34640 (crit chance effects 0 and 1 set |
 | | to -100000) until a crit-blind roll would show with under 0.05% probability: no critical hit and enough |
-| | non-critical hits (else `unmeasured`), no event (else `alert`). `source` cites the crit condition (ADR 1250) |
+| | non-critical hits (else `unmeasured`), no event (else `alert`). `source` cites the crit condition (ADR 1250); |
+| | an optional `exclude_spells` list removes the echo casts of the trigger from the trials (ADR 1616, below) |
 | `readings_question` | the log evidence that tells the readings apart without counting, for `questions.md` |
 | `handler` | the code that rolls a proc without a `spell_proc` or `spell_script_names` row |
 | `dbc` | `ProcChance`, `ProcFlags`, `ProcCharges` of the aura and of the spell of the chance token |
@@ -64,6 +65,8 @@ A `procs` entry of the class file describes one proc aura:
 | | (ADR 1532, provisional) judges each volley on the trials it logged instead of requiring k: a count outside 0..k |
 | | is `unmeasured`, and both odds are recomputed as prod_v [(1-p)^n_v + n_v p (1-p)^(n_v-1)] and |
 | | prod_v (1-p)^n_v over every volley, each under 0.001 or `unmeasured` with both figures |
+| `restore_charges` | `true` restores the native charges of a `cast` trigger before every cast of it (baseline, critical control and trials), so a charged trigger is not refused `SPELL_FAILED_NOT_READY` once its charges are spent; refused unless a boolean, off a `cast` trigger, or on a `spell_charges` entry, which restores them already (ADR 1615, provisional) |
+| `suppressed_rolls` | a non-empty list of spell ids, once each, other than the proc aura, for a `cast` trigger without `volley_icd` in one stream: each gets a `spell_mod_mutant` SPELLMOD_CHANCE_OF_SUCCESS -100% (`Aura::CalcProcChance` applies it to the aura's own id) right after the settle steps, so its own native roll never succeeds, and the mutants are removed (`set_aura` of the owner aura 100523 to 0) and read gone by a `SETUP: suppressed rolls released` assert at the end; for a proc that casts what a held engraving's own roll casts too (Decoder 706523 and the Fire engraving 653211); the baseline arm then holds the engraving without the proc and must read 0 events; refused unless a list of other positive ids, or off a `cast` trigger, or with `volley_icd` or streams (ADR 1625, provisional) |
 | `base_mana_per_attempt` | `true` sets the caster's mana to the class file's `base_mana` before every attempt of a `cast` trigger that costs a percentage of base mana (`hits.base_mana_steps`), the baseline casts included; refused for a trigger without such a cost (ADR 0700) |
 | `trial` | `"effective_heal"` for a `cast` trigger at the ally whose handler rolls on an effective heal: the trials are the trigger's heals on the ally (`spell_heal_count`, target ally), the ally set to 1 health of a 2000000000 maximum before every cast and the caster left at full health; an overheal on the ally or an effective heal of the caster by the trigger, read at the end of each part, makes the rate unmeasured; a chain heal trigger is accepted only with it (ADR 1192) |
 | `control_weapon` | the name of a class-file weapon set with a one-handed main hand, for an `attack` trigger whose own |
@@ -535,6 +538,28 @@ modifier to the aura, so `compare` reads the token again from the aura's tooltip
 while active (not a learned passive) also needs `attempt_auras`. Witch Hunter: Flames of the Sinned 560207 with
 Flames of Sin 803422 (`$803422s3` = 10, judged at 35%, claim 97.0; 803422 set before every Smite Evil cast).
 
+A modifier may instead be a triple `[spell, points_spell, effect]` (ADR 1612, provisional) when no tooltip token
+states its points: the points are Effect[`effect`] of `points_spell` in the server DBC set (BasePoints + DieSides,
+refused with per-level points or dice), which must be a flat `SPELLMOD_CHANCE_OF_SUCCESS` modifier. `spell` is held
+when a caster `attempt_auras` fixture sets it (no learn step; the points count once per held stack, 1 to the spell's
+StackAmount) and learned with the aura otherwise. The model lists the triples under `chance_modifier_points` (spell,
+points spell, effect, stacks, held, points); `compare` reads the effect's points again from the DBC and alerts when
+the effect is no longer a chance modifier. Pairs and triples may be mixed; an entry with pairs only is unchanged.
+Runemaster: Fire Engraving 653211 with Burned Etching 500476 learned and 500475 Effect[1] (+5): 30 -> 35; Earth
+Engraving 653219 with Earthen Fists 806982 held at one stack and its Effect[1] (+10): 15 -> 25.
+
+A dummy effect read while another aura is held is the object `{"spell", "points_spell", "effect", "while_held"}`
+(ADR 1630, provisional): the points are Effect[`effect`] of `points_spell` as for a triple, but that effect must be
+aura 4 (SPELL_AURA_DUMMY, a script reads it), and `while_held` must be held by a caster `attempt_auras` fixture. The
+model item gains `while_held`; `compare` alerts when the effect is no longer aura 4. Runemaster: Fire Engraving
+653211 with Air Engraving 653223 held and Expansive Engraver 807496 Effect[0] (+30): 30 -> 60 (claim 403).
+
+The aura chance plus the modifiers is capped at 100 (ADR 1629, provisional), in `proc_chance` and in `compare`, as
+the per-stack form already did. A 100% chance is sized so that an all-fired run's Wilson interval clears the band edge
+(`certain_trials`: 127 trials at the 99% z, 231 at the residual z of target 0.001); the band then judges it as any
+banded rate (an interval inside 95-105% is `ok`).
+Runemaster: Fire Engraving 653211 with Zenith 712389 held (Effect[0] +100): 30 -> 100 (claim 81).
+
 ### A chance modifier cast for real (ADR 1486, provisional)
 
 `modifier_casts` (`{"spell", "power", "source"}`, a `cast` trigger without `critical_trials`) names one of the
@@ -623,3 +648,17 @@ and baseline `attempts` count all streams. The judge is unchanged: it first read
 damage read alerts, a placement breach is `unmeasured`), then sums every listed read over the streams per part
 (`summed_labels`, `compare.stream_summed`). An entry with charges, extra dummies, minion events, excluded trial spells
 or another trigger is refused with streams.
+
+### Echo casts left out of the critical trials (ADR 1616, provisional)
+
+`critical_trials` may add `exclude_spells`, a non-empty list of spells other than the trigger, each named once, whose
+casts cast the trigger again (Primordial Echoes 705572: each proc casts 547525, whose delayed trigger effect casts
+Primordial Blast 502827 500 ms later as a triggered cast). Such an echo is a critical landed hit of the trigger that
+the harness cannot tell from a direct one, and it is not a trial. Every part then reads `spell_cast_count` of each
+listed spell (`<aura> proc critical excluded casts <spell>`), and the model's `critical_exclusions` holds the casts
+label of the trigger (the attempts read), the number of direct cast steps of the trigger in the part (baseline and
+control casts included) and the excluded labels. The judge takes the echoes as the trigger casts less the completed
+direct casts (the direct cast steps less the refused casts the run reports, as `exclude_trigger_casts` does) and
+subtracts them from the part's trials; a part whose echoes are negative or exceed the casts of the listed spells is
+not counted (`the extra casts are not the excluded echoes`). The explanation states the echo casts removed. Refused
+with streams; without the list nothing changes.

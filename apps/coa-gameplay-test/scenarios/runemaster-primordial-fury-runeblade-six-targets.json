@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "name": "Runemaster Primordial Fury makes Runeblade strike the primary target and five additional enemies",
+  "contract": [
+    "Primordial Fury 806543 reads 'causing Runeblade to strike up to $s3 additional enemies.' with $s3 = 5. Owner card Q-rm-10 B (2026-12-06) rules six enemies in all (the primary target plus five additional), against the DBC reading of five in all: Effect[2] is SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_JUMP_TARGETS BasePoints 4 on Runeblade, which Spell::SelectImplicitChainTargets counts as the total including the primary target. runemaster_primordial_fury_metadata raises the BasePoints to 5, so the modifier reads +6 and the chain search takes five more enemies.",
+    "Eight enemies stand within reach; without the aura a cast lands once, with the aura set it lands six times (the cap, not the crowd, limits it). Misses prevented (803393), penetration 823764; mana set before every cast."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d2",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3.5,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d3",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 4.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d4",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 4.5,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d5",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 5.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d6",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 5.5,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d7",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 6.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d8",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 6.5,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 55,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 116,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 117,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 119,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 573447
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 803393,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Runeblade has no jump target modifier without Primordial Fury",
+      "actor": "caster",
+      "metric": "spell_modifier",
+      "spell": 573447,
+      "op": 17,
+      "base": 0,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 573447,
+      "save_as": "plain_start"
+    },
+    {
+      "action": "cast",
+      "label": "Runeblade without Primordial Fury at the nearest of eight enemies",
+      "actor": "caster",
+      "spell": 573447,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Primordial Fury Runeblade strikes only the primary target",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 573447,
+      "relative_to": "plain_start",
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Primordial Fury on the caster",
+      "actor": "caster",
+      "spell": 806543,
+      "stacks": 1,
+      "caster": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Primordial Fury is active",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 806543,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Primordial Fury adds six to the Runeblade jump target count (five additional enemies besides the primary)",
+      "actor": "caster",
+      "metric": "spell_modifier",
+      "spell": 573447,
+      "op": 17,
+      "base": 0,
+      "equals": 6
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 573447,
+      "save_as": "fury_start"
+    },
+    {
+      "action": "cast",
+      "label": "Runeblade with Primordial Fury at the nearest of eight enemies",
+      "actor": "caster",
+      "spell": 573447,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Runeblade strikes the primary target and five additional enemies, six in all, though eight are in range",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 573447,
+      "relative_to": "fury_start",
+      "equals": 6
+    }
+  ]
+}

@@ -292,8 +292,9 @@ receives the authored item, and their corpse and roll frame preview none.
 The stored level is the client's own item key for that level
 (level + 2 up to 20, + 3 up to 30, + 4 up to 50, + 5 up to 60, the client's table above 60), and a quest
 reward takes the level the quest's `QuestTemplateScaling.dbc` row puts it at, or the key of the
-character's level for a quest without one. Items stored before keys were used keep their plain level, which
-the client reads as a key three to five levels low; only items acquired afterwards store keys.
+character's level for a quest without one or for a character below the row's minimum level. Items stored before
+keys were used keep their plain level, which the client reads as a key three to five levels low; only items acquired
+afterwards store keys.
 The preview lets each character see the version they would receive before it is theirs:
 
 | Where | What the server sends |

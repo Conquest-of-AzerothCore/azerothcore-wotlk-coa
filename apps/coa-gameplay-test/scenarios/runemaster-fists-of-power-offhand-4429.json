@@ -8,7 +8,8 @@
     "its authored RequiredEntry (29521, the signature Zenith) is cleared by the loader, so Runic grants it at level 10.",
     "500462 effect 0 is 49+1 = 50 with EffectTriggerSpell 712298 Runeblade (Off-Hand), a family 38 school-damage",
     "spell that requires an off-hand weapon. Expected: in Runic the passive is owned and every",
-    "Runeblade hit adds one 712298 strike worth 50% of that hit."
+    "Runeblade hit adds one 712298 strike worth 50% of that hit.",
+    "Spell penetration 823764 removes the monster resistance roll."
   ],
   "timeout_ms": 90000,
   "location": {
@@ -45,6 +46,8 @@
       "label": "Let login hooks and class synchronisation settle",
       "ms": 5000
     },
+    {"action": "set_aura", "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "rm", "spell": 823764, "stacks": 1},
     {
       "action": "learn",
       "actor": "rm",

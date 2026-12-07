@@ -12,7 +12,8 @@
     "damage-done multiplier of 1.11 at this fixture (runemaster-primordial-salvos), per stack; two stacks deal twice",
     "one stack. Devastating Flames 806993 (SPELLMOD_DOT +20% on 653210) then raises the whole detonation. Attack",
     "Power 980002 (+400) and Drink Fel Infusion 44505 (+2000 spell damage) vary the stats for the native periodic",
-    "damage query."
+    "damage query.",
+    "Spell penetration 823764 removes the monster resistance roll."
   ],
   "timeout_ms": 120000,
   "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
@@ -24,6 +25,8 @@
   ],
   "steps": [
     {"action": "wait", "label": "Let spawn AI settle", "ms": 3000},
+    {"action": "set_aura", "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "rm", "spell": 823764, "stacks": 1},
     {"action": "learn", "actor": "rm", "spell": 197},
     {"action": "add_item", "actor": "rm", "item": 12784},
     {"action": "equip", "actor": "rm", "item": 12784, "slot": 15},

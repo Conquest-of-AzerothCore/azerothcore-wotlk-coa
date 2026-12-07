@@ -50,6 +50,7 @@ class DebuffResistRateSpec:
     expiry_trials: int = 0
     expiry_margin_ms: int = 0
     added_chance_pct: float = 0.0
+    treatment_auras: tuple[tuple[int, int], ...] = ()
 
 
 def boosted(chance: float) -> float:
@@ -119,6 +120,20 @@ def exclusion_failure(residual: float) -> float:
     return NormalDist().cdf(-(Z_99 + residual_z(residual)))
 
 
+def treatment_auras(entry: dict) -> tuple[tuple[int, int], ...]:
+    raw = entry.get('treatment_auras', [])
+    pairs = raw if isinstance(raw, list) else [None]
+    if any(not isinstance(pair, list) or len(pair) != 2 or any(type(value) is not int or value < 1 for value in pair)
+           for pair in pairs) or len({pair[0] for pair in pairs}) != len(pairs):
+        raise ValueError(f'{entry["spell"]} {KIND} treatment_auras is a list of [spell, stacks] pairs of distinct '
+                         f'spells with at least one stack, not {raw!r}')
+    auras = tuple((spell, stacks) for spell, stacks in pairs)
+    held = {spell for spell, _ in auras}
+    if held & {int(entry['strike_spell']), *(int(aura) for aura in entry.get('clear_auras', ()))}:
+        raise ValueError(f'{entry["spell"]} {KIND} treatment_auras cannot hold the strike spell or a cleared aura')
+    return auras
+
+
 def debuff_resist_rate_spec(entry: dict) -> DebuffResistRateSpec:
     mode = entry.get('mode', RATE)
     spec = DebuffResistRateSpec(
@@ -129,7 +144,7 @@ def debuff_resist_rate_spec(entry: dict) -> DebuffResistRateSpec:
         float(entry.get('residual', DEFAULT_RESIDUAL)), int(entry.get('low_health_pct', 0)),
         int(entry.get('lockout_aura', 0)), int(entry.get('lockout_ms', 0)), int(entry.get('locked_gap_ms', 0)),
         int(entry.get('locked_trials', 0)), int(entry.get('expiry_trials', 0)),
-        int(entry.get('expiry_margin_ms', 0)), float(entry.get('added_chance_pct', 0)))
+        int(entry.get('expiry_margin_ms', 0)), float(entry.get('added_chance_pct', 0)), treatment_auras(entry))
     if mode not in (RATE, LOCKOUT, ADDED):
         raise ValueError(f'{spec.spell} {KIND} mode is {RATE!r}, {LOCKOUT!r} or {ADDED!r}, not {mode!r}')
     if not 0 < spec.base_chance_pct < 50 or spec.parts < 1 or not 0 < spec.residual < 1:
@@ -173,11 +188,17 @@ def strike_steps(spec: DebuffResistRateSpec, label: str) -> list[dict]:
             measurement(label, CASTER, 'aura', spell=spec.strike_spell)]
 
 
+def held_steps(spec: DebuffResistRateSpec) -> list[dict]:
+    return [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks}
+            for aura, stacks in spec.treatment_auras]
+
+
 def rate_arm_steps(spec: DebuffResistRateSpec, arm: str, trials: int) -> list[dict]:
     prefix = check_label(spec)
     steps = []
     for trial in range(1, trials + 1):
         steps += clear_steps(spec) + [health_step(spec.low_health_pct if arm == LOW_HEALTH else 100)]
+        steps += held_steps(spec) if arm != CONTROL else []
         steps += strike_steps(spec, read_label(prefix, arm, trial, 'applied'))
     return steps + clear_steps(spec)
 
@@ -205,7 +226,7 @@ def rate_risk(spec: DebuffResistRateSpec) -> dict:
 
 def lockout_trial_steps(spec: DebuffResistRateSpec, arm: str, trial: int) -> list[dict]:
     prefix = check_label(spec)
-    steps = clear_steps(spec) + [health_step(100)]
+    steps = clear_steps(spec) + [health_step(100)] + held_steps(spec)
     steps += strike_steps(spec, read_label(prefix, arm, trial, 'prime applied'))
     steps.append(measurement(read_label(prefix, arm, trial, 'primed'), CASTER, 'aura', spell=spec.lockout_aura))
     steps.append({'action': 'set_aura', 'actor': CASTER, 'spell': spec.strike_spell, 'stacks': 0})
@@ -235,6 +256,14 @@ def scenario_steps(class_file: dict, spec: DebuffResistRateSpec) -> list[dict]:
         for trial in range(1, count + 1):
             steps += lockout_trial_steps(spec, arm, trial)
     return steps + clear_steps(spec)
+
+
+def held_contract(spec: DebuffResistRateSpec) -> str:
+    if not spec.treatment_auras:
+        return ''
+    return (f'. After the learn, {[list(aura) for aura in spec.treatment_auras]} (spell, stacks) are set on the '
+            f'caster before every strike, after the cleared auras: the auras a real cast of {spec.spell} leaves on '
+            f'the caster, held through every trial after the learn; the control strikes without them')
 
 
 def residual_text(residual: float) -> str:
@@ -332,7 +361,8 @@ def debuff_resist_rate_scenario(class_file: dict, spec: DebuffResistRateSpec) ->
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour debuff resist rate',
-        'contract': {RATE: rate_contract, ADDED: added_contract, LOCKOUT: lockout_contract}[spec.mode](spec),
+        'contract': {RATE: rate_contract, ADDED: added_contract, LOCKOUT: lockout_contract}[spec.mode](spec)
+                    + held_contract(spec),
         'players': [{**player_fixture(class_file), 'allow_regeneration': False}],
         'creatures': [{'id': STRIKER, 'owner': CASTER, 'entry': STRIKER_ENTRY, 'level': level,
                        'health': STRIKER_HEALTH, 'distance': STRIKER_DISTANCE, 'stationary': True}],
