@@ -6746,6 +6746,46 @@
       },
       "trials": 20,
       "expected_source": "560441 Effect[0] BasePoints 9 + 1 = 10 ($s1, Spell.dbc); the server carries it as SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (all schools) while Unbridled Rage 801761 is active (ADR conformance/barbarian/0008). The engine applies a crit damage aura to the crit bonus, not the whole hit (Unit::CalculateSpellDamageTaken, GetTotalCritDamageBonusAuraModifier): a melee-class crit deals hit + 100% bonus, +10% of the bonus makes it 2.1 / 2.0 = 1.05 (M-4-5; owner ruling 2026-11-12 on the same wording, Templar precedent only). Forced melee crits of Smash 501034, attack power fixture 20000. Both arms carry Unbridled Rage 801761 (it enrages the caster for Smash); the treatment adds the learn of 560441. Only non-critical hits compared: unchanged, 1.00."
+    },
+    {
+      "spell": 561314,
+      "name": "Plugging the Hole (Skull Smash removes bleeds: Rend 772 gone)",
+      "kind": "metric_delta",
+      "variant": "bleed_removed",
+      "label_suffix": "bleed_removed",
+      "quote": "Your Skull Smash now removes all bleed effects on the enemy.",
+      "trigger_spell": 560532,
+      "gate_spell": 561314,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          772,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 772,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Skull Smash 560532 Effect[2] 140 SPELL_EFFECT_FORCE_CAST triggers 560554 (Effect[0] 108 SPELL_EFFECT_DISPEL_MECHANIC, MiscValue 15 bleed; Spell.dbc); the server runs that effect only when the caster has 561314 (ADR conformance/barbarian/0009). 561314's own effects (Effect[0] aura 107 cooldown modifier, Effect[1] 3 SPELL_EFFECT_DUMMY with trigger 560460) remove nothing. Rend 772 (Mechanic 15 bleed, periodic 3000 ms) is set on Kobold Vermin 6 from the caster at the start of each phase (a precondition fixture, not the subject); Skull Smash is cast at it with Energy 100 before the learn (Rend stays: 1) and after a real learn of 561314 (Rend gone: 0), read 800 ms after the cast."
     }
   ],
   "player_observations": [],

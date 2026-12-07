@@ -240,6 +240,8 @@ constexpr uint32 SPELL_BARBARIC_RAGE = 804337;
 constexpr uint32 SPELL_SAVAGE = 560441;
 constexpr uint32 SPELL_HUNTING_FOR_SPORT = 706558;
 constexpr uint32 SPELL_UNBRIDLED_RAGE = 801761;
+constexpr uint32 SPELL_SKULL_SMASH = 560532;
+constexpr uint32 SPELL_PLUGGING_THE_HOLE = 561314;
 
 bool EnrageSource(SpellInfo const* info)
 {
@@ -566,6 +568,8 @@ public:
 
     void OnSpellCalculatedTarget(Spell* spell, Unit* target, TargetInfo& hit) override
     {
+        if (spell->GetSpellInfo()->Id == SPELL_SKULL_SMASH && !spell->GetCaster()->HasAura(SPELL_PLUGGING_THE_HOLE))
+            hit.effectMask &= ~(1 << EFFECT_2);
         Player* player = Owner(spell->GetCaster());
         if (!player || !target || target == player)
             return;
