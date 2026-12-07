@@ -84,7 +84,9 @@ ARMOR_LABEL = 'target armor'
 VIEW_LEVEL_LABEL = 'target view_level'
 FLOAT32 = struct.Struct('<f')
 BASE_MANA_FIELD = 'base_mana'
+BASE_ENERGY_FIELD = 'base_energy'
 POWER_MANA = 0
+POWER_ENERGY = 3
 SCRIPTED_HIT_FACTORS = 'scripted_hit_factors'
 SCRIPTED_HIT_FACTOR_KEYS = frozenset({'root', 'factor_per_consumed', 'consumed', 'source'})
 SCRIPTED_FACTOR = 'scripted_factor'
@@ -1517,6 +1519,19 @@ def base_mana_steps(class_file: dict, facts: RankFacts) -> list[dict]:
     return [{'action': 'set_power', 'actor': CASTER, 'power': POWER_MANA, 'value': base['value']}]
 
 
+def base_energy_steps(class_file: dict, facts: RankFacts) -> list[dict]:
+    base = class_file.get(BASE_ENERGY_FIELD)
+    if base is None or not facts.mana_cost_percentage or facts.power_type != POWER_ENERGY:
+        return []
+    if base.get('power') != POWER_ENERGY or type(base.get('value')) is not int or base['value'] <= 0:
+        raise ValueError(f'{BASE_ENERGY_FIELD} requires power {POWER_ENERGY} and a positive integer value')
+    cost = facts.mana_cost + base['value'] * facts.mana_cost_percentage // 100
+    if cost > base['value']:
+        raise ValueError(f'{BASE_ENERGY_FIELD} {base["value"]} is below the cost {cost} of ManaCost '
+                         f'{facts.mana_cost} + {facts.mana_cost_percentage}% of base energy')
+    return [{'action': 'set_power', 'actor': CASTER, 'power': POWER_ENERGY, 'value': base['value']}]
+
+
 def scripted_hit_factor_entry(class_file: dict, root: int) -> dict | None:
     entries = [entry for entry in class_file.get(SCRIPTED_HIT_FACTORS, []) if entry.get('root') == root]
     if not entries:
@@ -1684,7 +1699,7 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
     if gate is not None:
         cast_fixtures = cast_fixtures + gate_fixture_steps(gate[0], stacks, label)
     cast_fixtures = (cast_fixtures + cast_aura_steps(class_file, rank_id) + base_mana_steps(class_file, hit.facts)
-                     + charge_steps)
+                     + base_energy_steps(class_file, hit.facts) + charge_steps)
     dual = dual_target_entry(class_file, rank_id) if not hostile else None
     if dual and model.kind != 'heal':
         raise ValueError(f'{rank_id} dual_target_effects needs a heal-kind model, got {model.kind!r}')

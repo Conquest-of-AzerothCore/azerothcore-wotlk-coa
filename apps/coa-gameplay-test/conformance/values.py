@@ -313,6 +313,7 @@ def aura_carrier(facts: RankFacts, effect: int, ally_cast: bool = False,
 
 
 SUMMON_AURA_EFFECT = 190
+AURA_APPLYING_EFFECTS = frozenset({6, PERSISTENT_AREA_AURA, 35, 65, 119, 128, 129, 143, SUMMON_AURA_EFFECT})
 SUMMON_AURA_METRICS = {'aura': 'owned_creature_count', 'aura_duration_ms': 'owned_creature_aura_max_duration_ms'}
 SUMMON_AURA_SETTLE_MS = 8000
 SUMMON_AURA_ONLY = ("the aura is applied to the caster's summons only (SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS "
@@ -958,7 +959,7 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             measured.extend(effect_measurements(label, rank_id, effect))
             expect(label, 'effect_value', effect, shown.text, note_rule(f'read {shown.kind}', note))
             sample_rolled(label, ordinal, shown.text, rank_id, effect)
-            if facts.aura_names[effect] and not facts.passive:
+            if facts.aura_names[effect] and facts.effects[effect] in AURA_APPLYING_EFFECTS and not facts.passive:
                 aura_label = f'{rank_id} aura_amount e{effect} #{ordinal}'
                 gap = summon_gap(effect, 'aura_amount')
                 if gap:
