@@ -9529,6 +9529,38 @@
       "observe_source": "$h = 30 (574321 ProcChance 30, Spell.dbc /srv/coa/server-data/dbc). AscensionBarbarian.cpp HandleAscensionBarbarianCast: a non-triggered cast of a SpellFamilyName 18 spell with SpellFamilyFlags[1] 0x00040000 (Throw Weapon 572614: 262144) while the caster has 574321 rolls 30% (SPELLMOD_CHANCE_OF_SUCCESS of 574321 applied) and calls Player::RemoveSpellCooldown(id, true) (one SMSG_CLEAR_COOLDOWN 0x1DE each) for every spell in the cooldown map whose rank chain starts at 804137 (Headhunter's Spear; 503406 is its rank 6, spell_ranks), 500984, 560881 or 804139; a Spear not in the cooldown map is not reset, so each trial primes Headhunter's Spear 503406 (instant, 0 Energy, RecoveryTime 6000 ms, SpellFamilyFlags[1] 4, so it does not roll itself): the harness resets its cooldown (one fixture SMSG_CLEAR_COOLDOWN of 503406, subtracted, exactly one per trial in the control) and the caster casts it at the dummy 1600 ms (GCD 1500, category 133) before Throw Weapon (45 Energy, refilled to 100; 2500 ms cast, so it finishes about 4100 ms after the prime, inside the Spear's 6000 ms cooldown). Trials are completed Throw Weapon casts (trial_casts: the roll is on the cast). Control: 36 casts per part before 574321 is learned; treatment 9 pooled parts x 1550 casts = 13950 >= 13936 trials of the G-20 band at 30%. Dummy at 10 yd (Throw Weapon RangeIndex 54: 5-30 yd)."
     },
     {
+      "spell": 706352,
+      "name": "706352 fear resist (+25% to resist a fear)",
+      "kind": "debuff_resist_rate",
+      "variant": "fear_resist",
+      "label_suffix": "fear_resist",
+      "quote": "Increases your chance to resist fear and horrify effects by $s1%.",
+      "mode": "added",
+      "strike_spell": 6215,
+      "base_chance_pct": 3.99,
+      "added_chance_pct": 25,
+      "parts": 20,
+      "clear_diminishing": true,
+      "return_to_striker": true,
+      "observe_source": "Strike: Fear 6215 (SpellFamilyName 5, DmgClass 1 magic, SchoolMask 32, Mechanic 5 fear, Dispel 1, Effect[0] aura 7 MOD_FEAR and Effect[1] aura 31, no damage, cast as a triggered creature cast). 706352 Effect[0] and Effect[1] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE, MiscValue 5 (MECHANIC_FEAR) and 24 (MECHANIC_HORROR), BasePoints 24 + 1 = 25 ($s1); Spell.dbc /srv/coa/server-data/dbc. Unit::MagicSpellHitResult (Unit.cpp): a level 60 striker (creature 36, no spell hit bonus) against the level 60 caster has modHitChance 96 (levelDiff 0), tmp = 10000 - 9600 = 400 and rand = irand(1, 10000): a miss when rand < 400, so p = 399/10000 = 0.0399; then tmp += GetMechanicResistChance * 100 (the largest SPELL_AURA_MOD_MECHANIC_RESISTANCE over the spell's mechanics) and a resist when rand < tmp, so with 706352 the stock miss and the mechanic resist share one roll: 2899/10000 = 0.0399 + 0.25 (the Dirty Fighter 705044 precedent, ADR 1382). The caster (Human) has no shadow resistance and no debuff resistance, so the binary and debuff resist terms add nothing. Every landing of a fear or horror on a player raises its diminishing returns (GetDiminishingReturnsGroupForSpell: DIMINISHING_FEAR or DIMINISHING_HORROR, DRTYPE_PLAYER), which makes the player immune after three landings in 15 s; the caster's diminishing returns are cleared before every strike (clear_diminishing, ADR 1634), and a strike that makes the caster flee is followed by a return onto the striker (return_to_striker). The control arm runs before 706352 is learned (a real learn); the treatment after it."
+    },
+    {
+      "spell": 706352,
+      "name": "706352 horror resist (+25% to resist a horror)",
+      "kind": "debuff_resist_rate",
+      "variant": "horror_resist",
+      "label_suffix": "horror_resist",
+      "quote": "Increases your chance to resist fear and horrify effects by $s1%.",
+      "mode": "added",
+      "strike_spell": 47860,
+      "base_chance_pct": 3.99,
+      "added_chance_pct": 25,
+      "parts": 20,
+      "clear_diminishing": true,
+      "return_to_striker": true,
+      "observe_source": "Strike: Death Coil 47860 (SpellFamilyName 5, DmgClass 1 magic, SchoolMask 32, Dispel 1, Effect[0] 9 HEALTH_LEECH and Effect[1] aura 7 MOD_FEAR with EffectMechanic 24 horror, instant; its aura is read on the caster and removed after each trial, the caster's health is reset before each strike). 706352 Effect[0] and Effect[1] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE, MiscValue 5 (MECHANIC_FEAR) and 24 (MECHANIC_HORROR), BasePoints 24 + 1 = 25 ($s1); Spell.dbc /srv/coa/server-data/dbc. Unit::MagicSpellHitResult (Unit.cpp): a level 60 striker (creature 36, no spell hit bonus) against the level 60 caster has modHitChance 96 (levelDiff 0), tmp = 10000 - 9600 = 400 and rand = irand(1, 10000): a miss when rand < 400, so p = 399/10000 = 0.0399; then tmp += GetMechanicResistChance * 100 (the largest SPELL_AURA_MOD_MECHANIC_RESISTANCE over the spell's mechanics) and a resist when rand < tmp, so with 706352 the stock miss and the mechanic resist share one roll: 2899/10000 = 0.0399 + 0.25 (the Dirty Fighter 705044 precedent, ADR 1382). The caster (Human) has no shadow resistance and no debuff resistance, so the binary and debuff resist terms add nothing. Every landing of a fear or horror on a player raises its diminishing returns (GetDiminishingReturnsGroupForSpell: DIMINISHING_FEAR or DIMINISHING_HORROR, DRTYPE_PLAYER), which makes the player immune after three landings in 15 s; the caster's diminishing returns are cleared before every strike (clear_diminishing, ADR 1634), and a strike that makes the caster flee is followed by a return onto the striker (return_to_striker). The control arm runs before 706352 is learned (a real learn); the treatment after it."
+    },
+    {
       "spell": 712467,
       "name": "Spirit of War (the enemy mage's Fire spell critical strike chance -10)",
       "kind": "metric_delta",
