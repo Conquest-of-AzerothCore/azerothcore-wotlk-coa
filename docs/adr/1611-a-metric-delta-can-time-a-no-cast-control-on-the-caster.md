@@ -31,3 +31,11 @@
 - Lot pass 2 can read claim 308 (and the corrected claim 85 design) with a measured baseline.
 - Finished classes: byte-identical; without the key nothing changes (`snapshots` check).
 - Test: `metric_delta_options/test_control_wait.py`.
+
+## Known limits (mentor M-17-3e, 2026-12-07)
+
+- On a caster power metric, `control_wait` cannot cancel the caster's own regeneration when only the after phase
+  casts: the uncast control regenerated more than the cast arm (lot D-1 pass 2: +80 mana over 10 s uncast against
+  +41 in the cast arm); the five second rule is the likely cause (hypothesis, not checked). A treatment-only cast
+  needs an equal mana-spending cast in the control, or the entry compares two arms that both cast (what claims 85
+  and 308 do). No code was changed for this limit.

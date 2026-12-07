@@ -2689,6 +2689,13 @@ with that effect amount before every trial of that arm only, and removes it afte
 an `armor` read of the target at the end of each arm (`<label> <arm> target armor`, the model's
 `target_armor_reads`). Stake 681350 uses it for its armored contrast: Lesser Armor 673 (aura 22, armor) at 5000 on the
 dummy, with Darkslayer as the non-ignoring physical control.
+A swing arm takes `target_aura_amounts` too (ADR 1631, provisional): the auras are set on the dummy before every
+swing of that arm and removed after it (refused with `versus`). `armor_probe_spell` (a physical spell) adds a read
+`<label> <arm> target armor armor_reduced_damage`: `armor_reduced_damage` of that spell from the caster at the target
+(per 1000, through `Unit::CalcArmorReducedDamage`, so the viewer's armor and the caster's penetration count), after
+the `armor` read of each arm while the arm's auras are held, listed in the model's `target_armor_probe_reads`. It is a
+diagnostic and needs a `target_aura_amounts` fixture. Runemaster claim 216: Lesser Armor 673 at about 5500, 706520 in
+the treatment arm.
 The `item_cooldown_gate` part of ADR 0534 is on [its kind page](kinds/item_cooldown_gate.md).
 
 ## Behaviour kind modules

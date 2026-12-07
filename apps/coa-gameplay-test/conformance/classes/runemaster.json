@@ -1534,6 +1534,120 @@
           1
         ]
       ]
+    },
+    {
+      "aura": 653211,
+      "name": "Fire Engraving (Firebrand) with Zenith 712389 held",
+      "tooltip": "Your direct damage has a $h% chance to proc: Firebrand 653210 applied to the target.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 801179
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653210,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653211 (aura 42 PROC_TRIGGER_SPELL): 653210; Firebrand 653210 applied to the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653211 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 30, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653211 (roller 653211): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653211": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653211": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653211,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653211 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        },
+        {
+          "spell": 712389,
+          "stacks": 1,
+          "source": "precondition fixture, the subject of claim 81 is its +100 points: Zenith 712389 (the Echoes of Eternity charge variant, Effect[0] SPELLMOD_CHANCE_OF_SUCCESS +100 on the Weapon Engraving mask), held by the harness before every Elemental Burst; the real Zenith cast that leaves it is the lot E zenith_held entry (claim 80)"
+        }
+      ],
+      "chance_modifiers": [
+        [
+          712389,
+          712389,
+          0
+        ]
+      ]
+    },
+    {
+      "aura": 653211,
+      "name": "Fire Engraving (Firebrand) with Expansive Engraver while Air Engraving is held",
+      "tooltip": "Your direct damage has a $h% chance to proc: Firebrand 653210 applied to the target.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 801179
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653210,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653211 (aura 42 PROC_TRIGGER_SPELL): 653210; Firebrand 653210 applied to the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653211 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 30, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653211 (roller 653211): the engraving enchant cast waits for ADR 1541. Expansive Engraver 807496 Effect[0] aura 4 (DUMMY), BasePoints 29 + 1 = 30 points ($s1): the Fire Engraving script (aura_ascension_runemaster_fire_engraving DoCheckProc, AscensionRunemasterSecondary.cpp) adds the amount of that effect to the roll while the caster holds its own Air Engraving 653223, so the roll of 30 reads 60. The plain entry (30%) of the same prove is the arm without 807496.",
+      "dbc": {
+        "653211": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653211": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653211,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653211 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        },
+        {
+          "spell": 653223,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653223 the Air weapon engraving would grant (the enchant cast needs ADR 1541), the \"While Air Engraving is active\" condition of the 807496 Fire clause, set by the harness before every Elemental Burst"
+        }
+      ],
+      "sized_attempts": 19386,
+      "chance_modifiers": [
+        {
+          "spell": 807496,
+          "points_spell": 807496,
+          "effect": 0,
+          "while_held": 653223
+        }
+      ]
     }
   ],
   "triggers": [
@@ -28642,6 +28756,201 @@
         "effect": 0,
         "source": "802669 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION), BasePoints 499 + 1 = +500 ms on the Ley Lock class mask"
       }
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 800756,
+      "name": "Protective Warding 800756 (an untriggered critical strike taken cuts the Rune of Guarding cooldown by 10% of what remains)",
+      "variant": "crit_taken",
+      "label_suffix": "crit_taken",
+      "quote": "Critical damage taken reduces the cooldown of Rune of Guarding by $800753s1%.",
+      "gated_spell": 500464,
+      "resource": "cooldown",
+      "reduction": 11800,
+      "margin_ms": 600,
+      "target": "caster",
+      "after_wait_ms": 2000,
+      "strike": {
+        "spell": 41394,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300,
+        "triggered": false
+      },
+      "strike_victim_auras": [
+        [
+          213,
+          1
+        ]
+      ],
+      "observe_source": "800756 Effect[0] aura 42 PROC_TRIGGER_SPELL 800753 (Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN_PCT 192, BasePoints 9 + 1 = 10, MiscValue 500464; spell_proc row ProcFlags 664232, SpellTypeMask 1, HitMask 2 critical, Chance 100): the 800753 script cuts the REMAINING cooldown of Guarding Rune 500464 (RecoveryTime 120000) by 10%. Rune of Guarding is cast, the strike lands 2000 ms later with 118000 ms remaining, so the cut is 11800 ms and the cooldown ends 108200 ms after the cast: the cast is accepted at 108800 ms (120000 - 11800 + 600) with 800756 and refused there without it, and refused at 107600 ms with it. The strike is Light of the Naaru 41394 (Effect[0] SCHOOL_DAMAGE 1100 Holy, DmgClass 1 magic, instant, no power cost, no cooldown), cast untriggered by the striker (ADR 1536): a triggered creature cast is refused by Aura::GetProcEffectMask for the 800756 spell_proc row (AttributesMask 0, no PROC_ATTR_TRIGGERED_CAN_PROC), which is what the pass 2 entries with the default triggered Arcane Blast 16067 measured; 16067 itself costs 80 mana, which the striker (Harvest Golem 36, unit_class 1, no mana pool) cannot pay untriggered. Vulnerable 213 (Effect[1] aura 197 +10000% attacker crit chance) on the caster makes the strike a critical hit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800756,
+      "name": "Protective Warding 800756 (Rune of Guarding cooldown read after an untriggered critical strike taken, 10% of the remaining time cut)",
+      "variant": "crit_cooldown",
+      "label_suffix": "crit_cooldown",
+      "quote": "Critical damage taken reduces the cooldown of Rune of Guarding by $800753s1%.",
+      "trigger_spell": 500464,
+      "gate_spell": 800756,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500464
+      },
+      "before_expected": 118000,
+      "expected": 106120.468,
+      "expected_ratio": 0.899326,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300,
+        "triggered": false,
+        "after_trigger_ms": 500
+      },
+      "observe_source": "800756 Effect[0] aura 42 PROC_TRIGGER_SPELL 800753 (Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN_PCT, BasePoints 9 + 1 = 10, MiscValue 500464): the 800753 script cuts the remaining cooldown by 10% (CalculatePct of the remaining milliseconds). Rune of Guarding 500464 (RecoveryTime 120000) is cast, the strike lands 500 ms later (119500 ms remaining) and the cooldown is read 800 ms after the strike (300 ms strike wait + 500 ms): without 800756 the read is 119500 - 800 = 118700, with it 119500 - 11950 - 800 = 106750, ratio 106750 / 118700 = 0.899326; the same timing in both phases, so the harness step latency (about 6 ms in pass 2) moves the ratio by less than 0.0001. before_expected 118000 is the least accepted read without 800756 and expected is 118000 x 0.899326. The tolerance 0.002 on the ratio is 237 ms of cooldown, 2% of the 11950 ms cut (inside the G-19 5% of the stated 10%); a missing cut reads 1.0. The strike is Light of the Naaru 41394 (Effect[0] SCHOOL_DAMAGE 1100 Holy, DmgClass 1 magic, instant, no power cost, no cooldown), cast untriggered by the striker (ADR 1536): a triggered creature cast is refused by Aura::GetProcEffectMask for the 800756 spell_proc row (AttributesMask 0, no PROC_ATTR_TRIGGERED_CAN_PROC), which is what the pass 2 entries with the default triggered Arcane Blast 16067 measured; 16067 itself costs 80 mana, which the striker (Harvest Golem 36, unit_class 1, no mana pool) cannot pay untriggered. Vulnerable 213 (Effect[1] aura 197 +10000% attacker crit chance) on the caster makes the strike a critical hit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800756,
+      "name": "Protective Warding 800756 (diagnostic: the untriggered Light of the Naaru strike lands as a critical hit in both phases)",
+      "variant": "crit_landed",
+      "label_suffix": "crit_landed",
+      "quote": "Critical damage taken reduces the cooldown of Rune of Guarding by $800753s1%.",
+      "trigger_spell": 500464,
+      "gate_spell": 800756,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster",
+        "critical": true
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300,
+        "triggered": false,
+        "after_trigger_ms": 500
+      },
+      "observe_source": "Diagnostic of the crit_cooldown entry: the cumulative count of critical landed hits of Light of the Naaru 41394 by the striker on the caster reads 1 after the first phase and 2 after the second, so the untriggered strike is cast and is a critical hit in both phases."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 561263,
+      "name": "Inscription: Leyline 561263 (healing received +80 through the Healing Touch coefficient 1.61)",
+      "variant": "ally_heal",
+      "label_suffix": "ally_heal",
+      "quote": "and healing spells by up to $s2.",
+      "expected": 1.153846,
+      "band_points": 0.72,
+      "metric": "spell_heal_total",
+      "observe_spell": 25297,
+      "caster": "ally",
+      "target": "caster",
+      "target_health_pct": 30,
+      "cast_power": 2000,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            561263,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 70,
+      "parts": 80,
+      "void_on_cast_failure": true,
+      "expected_source": "561263 Effect[1] aura 115 SPELL_AURA_MOD_HEALING MiscValue 126, BasePoints 79 + 1 = +80 ($s2, \"by up to\"): a flat healing-taken benefit that Unit::SpellHealingBonusTaken (Unit.cpp 11163-11195) multiplies by the heal's coefficient and the healed player's level penalty before adding it: TakenTotal = int32(80 x coeff x CalculateLevelPenalty). Healing Touch rank 11 25297 (Effect[0] SPELL_EFFECT_HEAL BasePoints 756, DieSides 151: 757 to 907, mean 832; SpellLevel 60, MaxLevel 65, DmgClass 1): the effective world database of the prove server has spell_bonus_data entry 25297 direct_bonus 1.61 (read on the slot, 2026-12-07; the rank-1 row 5185 = 0.231 is not used because 25297 has its own row), and CalculateLevelPenalty for a level 60 healed player is min((60 + 6) / 60, 1) = 1 with no low-level term (SpellLevel >= 20). Integer steps: 80 x 1.61 = 128.8, truncated to 128 healing per hit; the level 60 ally has no healing power, so the control mean is 832 and the expected ratio is (832 + 128) / 832 = 1.153846 (+15.38%). Band: G-19 on the stated 80 (5%: 76 to 84) mapped through the same steps, int(76 x 1.61) = 122 and int(84 x 1.61) = 135, +14.66% to +16.23%; band_points 0.72 is the narrower side. Non-critical heals of the caster held at 30% health, without and with the Leyline aura 561263 held on it."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705618,
+      "name": "Elemental Carvings 705618 (Fire Carving armor penetration 15% on main hand swings against a dummy armored by 5500)",
+      "variant": "armor_pen_armored_swing",
+      "label_suffix": "armor_pen_armored_swing",
+      "quote": "Fire Carving: Increases your Armor penetration by $706520s1% for $706520d.",
+      "expected": 1.052632,
+      "band_points": 0.73,
+      "metric": "melee_damage_total",
+      "swing_hand": 0,
+      "observe_spell": 0,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5500
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706520
+        ],
+        "casts": [
+          {
+            "spell": 706520,
+            "target": "caster"
+          }
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5500
+          ]
+        ]
+      },
+      "armor_probe_spell": 78,
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "706520 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 14 + 1 = 15% ($706520s1), EquippedItemClass -1, no MiscValue, no class mask: the player branch of Unit::CalcArmorReducedDamage counts it for every physical hit, white swings included (spellInfo null). Formula (Unit.cpp 2517-2650), with C = ClassicPlusCombat::ArmorConstant(60) = 85 x 60 + 400 = 5500 for the level 60 caster and the level 60 dummy and A the armor the caster meets: maxArmorPen = min((A + C) / 3, A), the ignored armor is 15% of maxArmorPen, and the hit is multiplied by 1 / (1 + armor / C), rounded up to an integer. The stock dummy armor (reference 528; pass 2 measured +0.04% on it where 528 would give +1.33%, its armor as the caster meets it unread) is too low to show the effect, so Lesser Armor 673 (Effect[0] aura 22 MOD_RESISTANCE on armor, a flat total modifier that the per-viewer armor of LocalLevelScaling::ViewArmorFor keeps) is set on the dummy at 5500 in BOTH arms: A lies between 5500 and 5500 + 528 = 6028, above C / 2 = 2750, so maxArmorPen = (A + C) / 3 and the ignored armor is 15% x (A + C) / 3 = 0.05 x (A + C). Steps: control factor C / (C + A); treatment armor A - 0.05 x (A + C), factor C / (0.95 x (C + A)); ratio 1 / 0.95 = 1.052632 (+5.2632%), the same for every A from 2750 to 16500 (below the 75% reduction cap), so the exact armor read does not move it. Integer steps: each hit is rounded up (ceil), under 0.06% of an about 1700 damage hit at the 20000 attack power fixture, and it cancels in the mean of the two arms. Band: G-19 on the stated 15% (the larger of 5% and 2 points: 13% to 17%) through the same steps, 1 / (1 - 0.13 / 3) = 1.045296 to 1 / (1 - 0.17 / 3) = 1.060071; band_points 0.73 is the narrower side. A missing effect reads +0%; 15% of the whole armor without the (A + C) / 3 cap would read about +8.1% at A = 5510, outside the band. Diagnostics of each arm in the verdict: the armor read of the dummy (Unit::GetArmor) and armor_reduced_damage of Heroic Strike 78 per 1000 from the caster, expected ceil(1000 x 5500 / (5500 + A)) in the control arm (500 at A = 5510, 478 at A = 6028) and 1 / 0.95 times that in the treatment arm (526 to 503). Fire Carving 706520 lasts 6 s (DurationIndex 32, SpellDuration 6000 ms) and an arm of 60 swing intervals of 2300 ms lasts over 144 s, so the treatment arm learns 706520 and casts it for real on the caster before every swing interval (a cast by the same caster refreshes the aura; cast wait plus one interval is about 3.9 s, under the 6 s). Earlier designs, kept as the record of two test errors: the pass 2 entry and pass 3 run z01 set the aura once by the harness, it expired after the first swings, and they read +0.04% / +0.02% at armor 528 and +0.12% / +0.15% at armor 6028 with the end-of-arm probe at 478 in both arms; run z02 set it again before every swing (refresh), but the harness set_aura keeps a held aura without renewing its duration (CoAGameplayTest.cpp set_aura: GetAura, AddAura only when absent), and it read +4.39% / +4.44% with the probe at 478 and 503, 0.834 of +5.2632%: in the recorded per-interval reads of z02, 66 of the 399 single-hit treatment intervals (16.5%) hit at the control damage level (about 1773 against about 1866), mostly every third interval, after the 6 s expiry. Non-critical, non-glancing main hand swing hits without and with Fire Carving 706520 on the caster."
     }
   ],
   "player_observations": [],

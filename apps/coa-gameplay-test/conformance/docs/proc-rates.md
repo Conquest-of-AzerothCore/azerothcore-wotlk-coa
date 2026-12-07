@@ -548,6 +548,18 @@ the effect is no longer a chance modifier. Pairs and triples may be mixed; an en
 Runemaster: Fire Engraving 653211 with Burned Etching 500476 learned and 500475 Effect[1] (+5): 30 -> 35; Earth
 Engraving 653219 with Earthen Fists 806982 held at one stack and its Effect[1] (+10): 15 -> 25.
 
+A dummy effect read while another aura is held is the object `{"spell", "points_spell", "effect", "while_held"}`
+(ADR 1630, provisional): the points are Effect[`effect`] of `points_spell` as for a triple, but that effect must be
+aura 4 (SPELL_AURA_DUMMY, a script reads it), and `while_held` must be held by a caster `attempt_auras` fixture. The
+model item gains `while_held`; `compare` alerts when the effect is no longer aura 4. Runemaster: Fire Engraving
+653211 with Air Engraving 653223 held and Expansive Engraver 807496 Effect[0] (+30): 30 -> 60 (claim 403).
+
+The aura chance plus the modifiers is capped at 100 (ADR 1629, provisional), in `proc_chance` and in `compare`, as
+the per-stack form already did. A 100% chance is sized so that an all-fired run's Wilson interval clears the band edge
+(`certain_trials`: 127 trials at the 99% z, 231 at the residual z of target 0.001); the band then judges it as any
+banded rate (an interval inside 95-105% is `ok`).
+Runemaster: Fire Engraving 653211 with Zenith 712389 held (Effect[0] +100): 30 -> 100 (claim 81).
+
 ### A chance modifier cast for real (ADR 1486, provisional)
 
 `modifier_casts` (`{"spell", "power", "source"}`, a `cast` trigger without `critical_trials`) names one of the

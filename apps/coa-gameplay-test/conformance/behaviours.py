@@ -7949,6 +7949,7 @@ class HitRatioSpec:
     restore_charges: bool = False
     relocate_before_cast: float | None = None
     stated_additive: bool = False
+    armor_probe_spell: int | None = None
 
 
 ENGINE_AMOUNT_EPSILON = 1e-6
@@ -8086,6 +8087,25 @@ def hit_ratio_target_armor_label(spec: HitRatioSpec, arm: str) -> str:
     return f'{hit_ratio_label(spec.spell, spec.label_suffix)} {arm} target armor'
 
 
+def hit_ratio_armor_probe_label(spec: HitRatioSpec, arm: str) -> str:
+    return f'{hit_ratio_target_armor_label(spec, arm)} armor_reduced_damage'
+
+
+def hit_ratio_armor_reads(spec: HitRatioSpec, arm: str) -> list[dict]:
+    if not hit_ratio_target_amounts(spec):
+        return []
+    probe = ([measurement(hit_ratio_armor_probe_label(spec, arm), CASTER, 'armor_reduced_damage',
+                          spell=spec.armor_probe_spell, target=spec.target)]
+             if spec.armor_probe_spell is not None else [])
+    return [measurement(hit_ratio_target_armor_label(spec, arm), spec.target, 'armor')] + probe
+
+
+def hit_ratio_target_amount_steps(spec: HitRatioSpec, arm: HitArm) -> list[dict]:
+    return [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 1, 'target': spec.target,
+             'caster': CASTER, 'effect': effect, 'amount': amount}
+            for spell, effect, amount in arm.target_aura_amounts]
+
+
 def hit_ratio_target_amounts(spec: HitRatioSpec) -> bool:
     return any(getattr(spec, name).target_aura_amounts for name in HIT_RATIO_ARMS)
 
@@ -8177,6 +8197,7 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
                 if spec.refresh:
                     steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks}
                               for spell, stacks in arm.auras]
+                steps += hit_ratio_target_amount_steps(spec, arm)
                 steps += hit_arm_cast_steps(records, arm)
                 if spec.versus is not None:
                     steps += hit_ratio_versus.trial_steps(spec.versus, versus_prefix, name, trial)
@@ -8185,7 +8206,10 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
                           {'action': 'stop_attack', 'actor': CASTER},
                           {'action': 'wait', 'label': f'{name} swing {trial} settle', 'ms': SWING_SETTLE_MS}]
                 steps += reads(marks[trial])
+            steps += hit_ratio_armor_reads(spec, name)
             steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0} for spell, _ in arm.auras]
+            steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0, 'target': spec.target,
+                       'caster': CASTER} for spell, _, _ in arm.target_aura_amounts]
             steps += [{'action': 'unlearn', 'actor': CASTER, 'spell': spell} for spell in arm.learn]
             if spec.versus is not None and name == HIT_RATIO_ARMS[-1]:
                 steps += hit_ratio_versus.dummy_steps(versus_prefix)
@@ -8213,9 +8237,7 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
             steps += hit_ratio_owned.aura_steps(arm)
             steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks, 'target': spec.target,
                        'caster': CASTER} for spell, stacks in spec.target_auras]
-            steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 1, 'target': spec.target,
-                       'caster': CASTER, 'effect': effect, 'amount': amount}
-                      for spell, effect, amount in arm.target_aura_amounts]
+            steps += hit_ratio_target_amount_steps(spec, arm)
             steps += hit_arm_cast_steps(records, arm)
             if arm.casts_wait_ms:
                 steps.append({'action': 'wait', 'label': f'{name} trial {trial} lead', 'ms': arm.casts_wait_ms})
@@ -8260,8 +8282,7 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
                 if trial == spec.trials and not spec.clear_observed:
                     steps.append({'action': 'wait', 'label': f'{name} drain', 'ms': DRAIN_MS})
                 steps += reads(second_marks[trial - 1])
-        if hit_ratio_target_amounts(spec):
-            steps.append(measurement(hit_ratio_target_armor_label(spec, name), spec.target, 'armor'))
+        steps += hit_ratio_armor_reads(spec, name)
         steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0} for spell, _ in arm.auras]
         steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0, 'target': spec.target,
                    'caster': CASTER} for spell, _, _ in arm.target_aura_amounts]
@@ -8406,9 +8427,12 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         raise ValueError(f'{spec.spell} hit_ratio read_target {spec.read_target!r} reads the heals the caster\'s own '
                          f'casts at another target give the caster, so it is "{CASTER}" with spell_heal_total, the '
                          f'caster as reader and cast unit, no rate and no caster_entry')
-    if hit_ratio_target_amounts(spec) and (swinging or spec.target == CASTER):
-        raise ValueError(f'{spec.spell} hit_ratio target_aura_amounts set an arm fixture on the cast target, not on '
-                         f'the caster or a swing')
+    if hit_ratio_target_amounts(spec) and (spec.target == CASTER or (swinging and spec.versus is not None)):
+        raise ValueError(f'{spec.spell} hit_ratio target_aura_amounts set an arm fixture on the cast or swing target, '
+                         f'not on the caster or a versus pair')
+    if spec.armor_probe_spell is not None and not hit_ratio_target_amounts(spec):
+        raise ValueError(f'{spec.spell} hit_ratio armor_probe_spell reads the armor the caster meets on an arm '
+                         f'target_aura_amounts fixture, which no arm sets')
     if spec.target_auras and (swinging or spec.target == CASTER):
         raise ValueError(f'{spec.spell} hit_ratio target_auras hold a fixture on the cast target, not on the caster '
                          f'or a swing')
@@ -8445,6 +8469,8 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                    for effect in range(3)):
             raise ValueError(f'{spec.spell} hit_ratio relocate_before_cast requires SPELL_EFFECT_CHARGE on '
                              f'{cast_spell} to return the caster to the dummy')
+    if spec.armor_probe_spell is not None and records.field('Spell', spec.armor_probe_spell, 'SchoolMask') != 1:
+        raise ValueError(f'{spec.spell} hit_ratio armor_probe_spell {spec.armor_probe_spell} is not a physical spell')
     entry = behaviour_entry(records, spec.spell, spec.name, 'hit_ratio', spec.quote, spec.expected)
     checked_arm_leads(records, spec, () if swinging else (spec.cast_spell or spec.observe_spell,), swinging)
     if spec.off_hand_item is not None:
@@ -8605,9 +8631,16 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         control, treatment = spec.control.target_aura_amounts, spec.treatment.target_aura_amounts
         scenario['contract'] += (f'; the arm fixture auras [spell, effect, amount] {list(control)} / {list(treatment)} '
                                  f'are set on the {spec.target} by the caster with that effect amount before every '
-                                 f'observed cast and removed after the arm, and the {spec.target}\'s armor is read '
+                                 f'{"swing" if swinging else "observed cast"} and removed after the arm, and the '
+                                 f'{spec.target}\'s armor is read '
                                  f'at the end of each arm')
         model['target_armor_reads'] = {name: hit_ratio_target_armor_label(spec, name) for name in HIT_RATIO_ARMS}
+    if spec.armor_probe_spell is not None:
+        scenario['contract'] += (f'; with the arm auras still held, armor_reduced_damage of '
+                                 f'{spec.armor_probe_spell} from the caster at the {spec.target} (per 1000) is read '
+                                 f'at the end of each arm, the armor as the caster meets it (diagnostic)')
+        model['target_armor_probe_reads'] = {name: hit_ratio_armor_probe_label(spec, name)
+                                             for name in HIT_RATIO_ARMS}
     if spec.clear_observed:
         scenario['contract'] += (f'; the {spec.caster}\'s {spec.observe_spell} aura is removed from the {spec.target} '
                                  f'before every read, so no periodic hit lands between a trial\'s total and count')
@@ -8786,7 +8819,16 @@ def hit_ratio_spec(entry: dict) -> HitRatioSpec:
                         None if entry.get('second_hit_expected') is None else float(entry['second_hit_expected']),
                         entry.get('read_target'), hit_ratio_stat_slope.parse(entry.get(hit_ratio_stat_slope.NAME)),
                         hit_ratio_restore_charges(entry), hit_ratio_relocate_before_cast(entry),
-                        bool((entry.get('stated') or {}).get('additive', False)))
+                        bool((entry.get('stated') or {}).get('additive', False)), hit_ratio_armor_probe(entry))
+
+
+def hit_ratio_armor_probe(entry: dict) -> int | None:
+    spell = entry.get('armor_probe_spell')
+    if spell is None:
+        return None
+    if type(spell) is not int or spell <= 0:
+        raise ValueError(f'{entry["spell"]} hit_ratio armor_probe_spell is a spell id, not {spell!r}')
+    return spell
 
 
 def hit_ratio_relocate_before_cast(entry: dict) -> float | None:
