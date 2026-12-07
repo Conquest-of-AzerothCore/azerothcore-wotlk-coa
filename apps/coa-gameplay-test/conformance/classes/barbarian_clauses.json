@@ -750,7 +750,6 @@
     "spell": 560563,
     "clause": "This can not occur more than once per 6 seconds @ext:This ICD is lowered when Barbaric Whirl gets a lower cooldown:ext@.",
     "labels": [
-      "560563 effect_value #1",
       "560563 behaviour_metric_delta icd_closed",
       "560563 behaviour_metric_delta icd_open"
     ],
@@ -758,7 +757,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "b32-fin1",
-    "reason": "Internal cooldown 6 s: closed gap 1 -> 3 casts, open gap (6500 ms) 2 -> 5: both runs ok."
+    "reason": "Internal cooldown 6 s: closed gap 1 -> 3 casts, open gap (6500 ms) 2 -> 5: both runs ok. The unmodelled readback label 560563 effect_value #1 cannot be read by the tool and is dropped (precedent: rows 181 182 of C2-B1, 363 of TL-A); the behaviour labels carry the claim."
   },
   {
     "spell": 560564,
@@ -1024,7 +1023,6 @@
     "spell": 560939,
     "clause": "Damage dealt by Hodir's Wrath now freezes enemies in place for $/1000;560937d.",
     "labels": [
-      "560939 effect_value #0",
       "560939 behaviour_metric_delta freeze",
       "560939 behaviour_metric_delta freeze_held",
       "560939 behaviour_metric_delta freeze_gone"
@@ -1033,7 +1031,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "b32-fin1",
-    "reason": "Freeze 560937 on the dummy 0 -> 1, held 3600 ms, gone 4400 ms (4000): both runs ok."
+    "reason": "Freeze 560937 on the dummy 0 -> 1, held 3600 ms, gone 4400 ms (4000): both runs ok. The unmodelled readback label 560939 effect_value #0 cannot be read by the tool and is dropped (precedent: rows 181 182 of C2-B1, 363 of TL-A); the behaviour labels carry the claim."
   },
   {
     "spell": 561160,
@@ -1759,7 +1757,6 @@
     "spell": 705198,
     "clause": "Casting Throw Weapon now has a $h% chance to transform your next cast of it within $706487d into Rapid Throw.",
     "labels": [
-      "705198 effect_value #0",
       "705198 spell_duration 706487 #1",
       "705198 behaviour_metric_delta rapid_chance"
     ],
@@ -1767,7 +1764,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "b33-h14",
-    "reason": "Gurubashi Technique: unlearned 0 events in 1920 casts; treatment 5751 / 23040 = 0.2496 (run 1) and 5781 / 23040 = 0.2509 (run 2) against 25%, between-part 99% intervals [0.2425, 0.2567] and [0.2420, 0.2598]: both runs ok."
+    "reason": "Gurubashi Technique: unlearned 0 events in 1920 casts; treatment 5751 / 23040 = 0.2496 (run 1) and 5781 / 23040 = 0.2509 (run 2) against 25%, between-part 99% intervals [0.2425, 0.2567] and [0.2420, 0.2598]: both runs ok. The unmodelled readback label 705198 effect_value #0 cannot be read by the tool and is dropped (precedent: rows 181 182 of C2-B1, 363 of TL-A); the behaviour labels carry the claim."
   },
   {
     "spell": 705198,
@@ -1816,8 +1813,6 @@
     "spell": 705198,
     "clause": "@ext::ext@",
     "labels": [
-      "705198 effect_value 560521e0 #4",
-      "705198 effect_value #5",
       "705198 spell_duration 560521 #6",
       "560521 behaviour_metric_delta heal_807482",
       "560521 behaviour_metric_delta energy_807482"
@@ -1826,7 +1821,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "b33-h5",
-    "reason": "Rapid Throw 807482 now casts 560521 (AscensionBarbarianCompletion.cpp:566-570): after 560521 is learned, the heal reads 0 -> 256 (Attack Power 56412 fixture) and the Energy 0 -> 12, exact (tolerance 0): both runs ok."
+    "reason": "Rapid Throw 807482 now casts 560521 (AscensionBarbarianCompletion.cpp:566-570): after 560521 is learned, the heal reads 0 -> 256 (Attack Power 56412 fixture) and the Energy 0 -> 12, exact (tolerance 0): both runs ok. The unmodelled readback labels 705198 effect_value 560521e0 #4, 705198 effect_value #5 cannot be read by the tool and is dropped (precedent: rows 181 182 of C2-B1, 363 of TL-A); the behaviour labels carry the claim."
   },
   {
     "spell": 705202,
