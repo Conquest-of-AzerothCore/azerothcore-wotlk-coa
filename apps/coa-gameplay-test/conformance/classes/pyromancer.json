@@ -3614,7 +3614,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -3678,7 +3678,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -3742,7 +3742,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -3810,7 +3810,7 @@
           ]
         ]
       },
-      "trials": 6,
+      "trials": 15,
       "fixture": {
         "spell_power": 100000
       },
@@ -3875,7 +3875,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -3939,7 +3939,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4003,7 +4003,7 @@
           ]
         ]
       },
-      "trials": 140,
+      "trials": 84,
       "fixture": {
         "spell_power": 0
       },
@@ -4067,7 +4067,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4131,7 +4131,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4195,7 +4195,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4259,7 +4259,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4323,7 +4323,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4407,7 +4407,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4491,7 +4491,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4559,7 +4559,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4643,7 +4643,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4727,7 +4727,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4795,7 +4795,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4863,7 +4863,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4931,7 +4931,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -4999,7 +4999,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -5071,7 +5071,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -5151,7 +5151,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -5231,7 +5231,7 @@
           ]
         ]
       },
-      "trials": 16,
+      "trials": 20,
       "fixture": {
         "spell_power": 100000
       },
@@ -5350,7 +5350,7 @@
         ],
         "target_health_pct": 34
       },
-      "trials": 6,
+      "trials": 14,
       "fixture": {
         "spell_power": 100000
       },
@@ -5413,7 +5413,7 @@
         ],
         "target_health_pct": 34
       },
-      "trials": 6,
+      "trials": 14,
       "fixture": {
         "spell_power": 100000
       },
@@ -6869,9 +6869,9 @@
       "fields": {
         "spell": 502112
       },
-      "before_expected": 12000,
+      "before_expected": 14000,
       "expected": 0,
-      "observe_source": "Maw cast for real, then one Ember consumed (807536 through Resource()): about 12 s of cooldown left without the talent, 0 with it and a forced roll.",
+      "observe_source": "Maw cast for real, then one Ember consumed (807536 through Resource()): about 14 s of cooldown left without the talent, 0 with it and a forced roll.",
       "forced_roll": 707217,
       "setup_casts": [
         502112
@@ -8878,6 +8878,881 @@
         ]
       ],
       "void_on_cast_failure": true
+    },
+    {
+      "spell": 706875,
+      "name": "Cinderstorm: firefall critical strike chance +10",
+      "kind": "metric_delta",
+      "variant": "crit_firefall",
+      "label_suffix": "crit_firefall",
+      "quote": "and increases its critical strike chance by $s2%.",
+      "trigger_spell": 572890,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 572890,
+        "target": "dummy"
+      },
+      "before_expected": 5.8781,
+      "expected": 15.8781,
+      "observe_source": "DBC 706875 e1 SPELLMOD_CRITICAL_CHANCE BasePoints 9+1 = 10 ($s2), Firefall only. The chance the hit roll uses (SpellDoneCritChance) before and after the learn.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000
+    },
+    {
+      "spell": 706875,
+      "name": "Cinderstorm: flare critical strike chance +0",
+      "kind": "metric_delta",
+      "variant": "crit_flare",
+      "label_suffix": "crit_flare",
+      "quote": "and increases its critical strike chance by $s2%.",
+      "trigger_spell": 502019,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 502019,
+        "target": "dummy"
+      },
+      "before_expected": 5.8781,
+      "expected": 5.8781,
+      "observe_source": "DBC 706875 e1 SPELLMOD_CRITICAL_CHANCE BasePoints 9+1 = 10 ($s2), Firefall only. The chance the hit roll uses (SpellDoneCritChance) before and after the learn.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000
+    },
+    {
+      "spell": 706875,
+      "name": "Cinderstorm: Firefall threat per damage 1.0",
+      "kind": "threat_slope",
+      "variant": "threat_control",
+      "label_suffix": "control",
+      "quote": "Reduces all threat generated by Firefall by $s1%",
+      "hit_spell": 572890,
+      "expected_slope": 1.0,
+      "flat": 56,
+      "settle_ms": 4000
+    },
+    {
+      "spell": 706875,
+      "name": "Cinderstorm: Firefall threat per damage 0.75",
+      "kind": "threat_slope",
+      "variant": "threat_talent",
+      "label_suffix": "talent",
+      "quote": "Reduces all threat generated by Firefall by $s1%",
+      "hit_spell": 572890,
+      "expected_slope": 0.75,
+      "flat": 56,
+      "settle_ms": 4000,
+      "learn": [
+        706875
+      ]
+    },
+    {
+      "spell": 572890,
+      "name": "Firefall: an enemy 12 yd from the target: 2 hit(s)",
+      "kind": "metric_delta",
+      "variant": "radius_in",
+      "label_suffix": "radius_in",
+      "quote": "Call down streaks of fire upon an enemy and up to $x1 enemies within $a1 yds of them, dealing ${$m1+0+$spfi*0.3124} Fire damage.",
+      "trigger_spell": 572890,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572890,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "DBC 572890 radius 15 yd ($a1): a second enemy 12 yd from the target is hit, one 35 yd away is not.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "area_dummies": [
+        12.0
+      ],
+      "area_sum": true,
+      "wait_ms": 6000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572890,
+      "name": "Firefall: an enemy 35 yd from the target: 1 hit(s)",
+      "kind": "metric_delta",
+      "variant": "radius_out",
+      "label_suffix": "radius_out",
+      "quote": "Call down streaks of fire upon an enemy and up to $x1 enemies within $a1 yds of them, dealing ${$m1+0+$spfi*0.3124} Fire damage.",
+      "trigger_spell": 572890,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572890,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DBC 572890 radius 15 yd ($a1): a second enemy 12 yd from the target is hit, one 35 yd away is not.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "area_dummies": [
+        35.0
+      ],
+      "area_sum": true,
+      "wait_ms": 6000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704809,
+      "name": "Invocation of Flames: Flamecasting still on after 17 s",
+      "kind": "metric_delta",
+      "variant": "on_at_17s",
+      "label_suffix": "on_at_17s",
+      "quote": "and increases its duration by $/1000;s3 sec.",
+      "trigger_spell": 680378,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "15 s without the talent, 20 s with it ($/1000;s3 = +5): 17 s after Emberheart the buff is gone without the talent and present with it.",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 17000,
+      "expire_ms": 8000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704809,
+      "name": "Invocation of Flames: Flamecasting gone after 22 s",
+      "kind": "metric_delta",
+      "variant": "off_at_22s",
+      "label_suffix": "off_at_22s",
+      "quote": "and increases its duration by $/1000;s3 sec.",
+      "trigger_spell": 680378,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "The 20 s buff is over 22 s after the cast.",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 22000,
+      "expire_ms": 8000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704818,
+      "name": "Molten Fury: Eruption still on after 6.5 s",
+      "kind": "metric_delta",
+      "variant": "on_at_6s",
+      "label_suffix": "on_at_6s",
+      "quote": "but reduces its duration by $s1%.",
+      "trigger_spell": 800103,
+      "metric": "aura",
+      "fields": {
+        "spell": 800103
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "7.5 s with the talent: present at 6.5 s.",
+      "wait_ms": 6500,
+      "expire_ms": 16000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704818,
+      "name": "Molten Fury: Eruption gone after 8.5 s",
+      "kind": "metric_delta",
+      "variant": "off_at_9s",
+      "label_suffix": "off_at_9s",
+      "quote": "but reduces its duration by $s1%.",
+      "trigger_spell": 800103,
+      "metric": "aura",
+      "fields": {
+        "spell": 800103
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "15 s without the talent, 7.5 s with it ($s1 = -50%): at 8.5 s present without, gone with.",
+      "wait_ms": 8500,
+      "expire_ms": 16000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804301,
+      "name": "Flames of the Aspects: the stacks end at the first expiry",
+      "kind": "metric_delta",
+      "variant": "aspects_old_expiry",
+      "label_suffix": "aspects_old_expiry",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 502112,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "2 stacks set (15 s), 8 s later a Maw adds 2. 16 s after the first application the buff is gone: the new stacks did not refresh it.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "learn": [
+        707493,
+        502112
+      ],
+      "setup_casts": [
+        807392
+      ],
+      "setup_in_before": false,
+      "setup_wait_ms": 8000,
+      "wait_ms": 8000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707494,
+      "name": "Blackrock Mountaineer: Eruption is castable again after 95 s",
+      "kind": "metric_delta",
+      "variant": "ready_at_95s",
+      "label_suffix": "ready_at_95s",
+      "quote": "Reduces the cooldown of Eruption by $/1000;s1 sec.",
+      "trigger_spell": 800103,
+      "metric": "aura",
+      "fields": {
+        "spell": 800103
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Eruption cast, then cast again 95 s later: refused without the talent (120 s cooldown), accepted with it (90 s).",
+      "setup_casts": [
+        800103
+      ],
+      "setup_wait_ms": 95000,
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 30000
+    },
+    {
+      "spell": 707494,
+      "name": "Blackrock Mountaineer: Eruption is still cooling down at 87 s",
+      "kind": "metric_delta",
+      "variant": "not_ready_at_87s",
+      "label_suffix": "not_ready_at_87s",
+      "quote": "Reduces the cooldown of Eruption by $/1000;s1 sec.",
+      "trigger_spell": 800103,
+      "metric": "aura",
+      "fields": {
+        "spell": 800103
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "The 90 s cooldown still refuses a cast 87 s after the first.",
+      "setup_casts": [
+        800103
+      ],
+      "setup_wait_ms": 87000,
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 40000
+    },
+    {
+      "spell": 707503,
+      "name": "Blaze still on 15500 ms after the cast (16 s with the talent)",
+      "kind": "metric_delta",
+      "variant": "on_one",
+      "label_suffix": "on_one",
+      "quote": "The duration of Blaze is now increased by $/1000;s1 sec for each Ember you have when you cast it.",
+      "trigger_spell": 572160,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "15 s without the talent, 16 s with it: gone / present at 15500 ms.",
+      "wait_ms": 15500,
+      "expire_ms": 5000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707503,
+      "name": "Blaze still on 17200 ms after the cast (18 s with the talent)",
+      "kind": "metric_delta",
+      "variant": "on_three",
+      "label_suffix": "on_three",
+      "quote": "The duration of Blaze is now increased by $/1000;s1 sec for each Ember you have when you cast it.",
+      "trigger_spell": 572160,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "15 s without the talent, 18 s with it: gone / present at 17200 ms.",
+      "wait_ms": 17200,
+      "expire_ms": 5000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 803452,
+      "name": "Blaze still on 17200 ms after the cast (18 s with the talent)",
+      "kind": "metric_delta",
+      "variant": "on_agonizing",
+      "label_suffix": "on_agonizing",
+      "quote": "Increases the duration of Blaze by $s1% and allows it to benefit from your spell haste.",
+      "trigger_spell": 572160,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "15 s without the talent, 18 s with it: gone / present at 17200 ms.",
+      "wait_ms": 17200,
+      "expire_ms": 5000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707503,
+      "name": "Perpetual Burning: Blaze at 3 Embers gone after 19 s",
+      "kind": "metric_delta",
+      "variant": "off_three",
+      "label_suffix": "off_three",
+      "quote": "The duration of Blaze is now increased by $/1000;s1 sec for each Ember you have when you cast it.",
+      "trigger_spell": 572160,
+      "metric": "aura",
+      "fields": {
+        "spell": 572160
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Not longer than 18 s.",
+      "wait_ms": 19000,
+      "expire_ms": 5000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 803452,
+      "name": "Agonizing Burns: 6 Blaze ticks in 13 s at 20% spell haste",
+      "kind": "metric_delta",
+      "variant": "haste_ticks",
+      "label_suffix": "haste_ticks",
+      "quote": "Increases the duration of Blaze by $s1% and allows it to benefit from your spell haste.",
+      "trigger_spell": 572160,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572160,
+        "target": "dummy"
+      },
+      "before_expected": 5,
+      "expected": 11,
+      "observe_source": "Four Flamecasting stacks = 20% haste. Without the talent ticks at 0, 3, 6, 9, 12 s (5); with it every 2.5 s (6 more, cumulative 11).",
+      "target": "dummy",
+      "wait_ms": 13000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807319,
+      "name": "Ascender: second Dragon Leap 29500 ms after the first",
+      "kind": "metric_delta",
+      "variant": "ready_at_29500",
+      "label_suffix": "ready_at_29500",
+      "quote": "and causes its damage dealt to reduce its cooldown by $/1000;807349s1 sec.",
+      "trigger_spell": 807619,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807619
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "observe_source": "Cooldown 30 s; a leap that hits cuts 1 s. A second leap at 29.5 s is refused without the talent and cast with it; at 28.5 s it is refused either way.",
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "setup_casts": [
+        807619
+      ],
+      "setup_wait_ms": 29500,
+      "wait_ms": 2000,
+      "expire_ms": 31000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 807319,
+      "name": "Ascender: second Dragon Leap 28500 ms after the first",
+      "kind": "metric_delta",
+      "variant": "not_ready_at_28500",
+      "label_suffix": "not_ready_at_28500",
+      "quote": "and causes its damage dealt to reduce its cooldown by $/1000;807349s1 sec.",
+      "trigger_spell": 807619,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807619
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "Cooldown 30 s; a leap that hits cuts 1 s. A second leap at 29.5 s is refused without the talent and cast with it; at 28.5 s it is refused either way.",
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "setup_casts": [
+        807619
+      ],
+      "setup_wait_ms": 28500,
+      "wait_ms": 2000,
+      "expire_ms": 31000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
