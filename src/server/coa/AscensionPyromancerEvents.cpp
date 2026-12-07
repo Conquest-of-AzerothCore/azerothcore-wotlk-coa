@@ -19,6 +19,12 @@ class aura_ascension_pyromancer_event : public AuraScript
         return (GetId() == 524624 || GetId() == 680378 || Named(GetSpellInfo(), 504380)) ? Owner(GetCaster())
                                                                                          : Owner(GetTarget());
     }
+    static uint32 HealAmount(ProcEventInfo& e, uint32 id)
+    {
+        if (!e.GetHealInfo())
+            return 0;
+        return id == 704275 ? e.GetHealInfo()->GetHeal() : e.GetHealInfo()->GetEffectiveHeal();
+    }
     bool Check(ProcEventInfo& e)
     {
         Player* player = GetOwner();
@@ -29,7 +35,7 @@ class aura_ascension_pyromancer_event : public AuraScript
         bool periodic = e.GetTypeMask() & (PROC_FLAG_DONE_PERIODIC | PROC_FLAG_TAKEN_PERIODIC);
         bool critical = e.GetHitMask() & PROC_HIT_CRITICAL;
         uint32 damage = e.GetDamageInfo() ? e.GetDamageInfo()->GetDamage() : 0;
-        uint32 healing = e.GetHealInfo() ? e.GetHealInfo()->GetEffectiveHeal() : 0;
+        uint32 healing = HealAmount(e, id);
         bool outgoing = e.GetActor() == GetTarget() || (GetTarget() == player && Owner(e.GetActor()) == player);
         if (Derived(info) || (info && Any(info, {524623, 680366, 802173, 801687})))
             return false;
@@ -117,7 +123,7 @@ class aura_ascension_pyromancer_event : public AuraScript
         State(player).event = true;
         uint32 id = GetId();
         uint32 damage = e.GetDamageInfo() ? e.GetDamageInfo()->GetDamage() : 0;
-        uint32 healing = e.GetHealInfo() ? e.GetHealInfo()->GetEffectiveHeal() : 0;
+        uint32 healing = HealAmount(e, id);
         Unit* target =
             e.GetActionTarget() == GetTarget() && e.GetActor() != GetTarget() ? e.GetActor() : e.GetActionTarget();
         if (Named(GetSpellInfo(), 504380))
