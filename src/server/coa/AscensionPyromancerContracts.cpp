@@ -330,6 +330,23 @@ class pyromancer_scaling : public UnitScript
         Player* player = Owner(target);
         if (player == target && player && aura->GetSpellInfo()->HasAura(SPELL_AURA_MOD_STUN) && player->HasAura(524818))
             Cast(player, player, 524819);
+        LengthenUnderSupernova(target, aura);
+    }
+    static void LengthenUnderSupernova(Unit* target, Aura* aura)
+    {
+        SpellInfo const* info = aura->GetSpellInfo();
+        if (!target || info->IsPositive() || aura->GetMaxDuration() <= 0 ||
+            !(info->GetAllEffectsMechanicMask() & ((1ULL << MECHANIC_STUN) | (1ULL << MECHANIC_ROOT))))
+            return;
+        for (AuraEffect const* mark : target->GetAuraEffectsByType(SPELL_AURA_MECHANIC_DURATION_MOD))
+            if (mark->GetId() == PyromancerSupernova && mark->GetEffIndex() == EFFECT_0 && mark->GetAmount() > 0 &&
+                Owner(mark->GetCaster()))
+            {
+                aura->SetMaxDuration(int32(
+                    std::min<int64>(INT32_MAX, int64(aura->GetMaxDuration()) * (100 + mark->GetAmount()) / 100)));
+                aura->SetDuration(aura->GetMaxDuration());
+                return;
+            }
     }
     void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode mode) override
     {
