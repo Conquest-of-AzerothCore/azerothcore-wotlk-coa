@@ -6,8 +6,10 @@
 
 #include <array>
 #include <algorithm>
+#include <cstddef>
 #include <deque>
 #include <limits>
+#include <mutex>
 #include <optional>
 #include <unordered_set>
 #include <vector>
@@ -845,6 +847,91 @@ public:
         return _activeHeartGuids;
     }
 
+    void RegisterActiveAffixHelper(
+        ObjectGuid const& guid,
+        uint32 entry)
+    {
+        if (guid.IsEmpty() || entry == 0)
+        {
+            return;
+        }
+
+        std::lock_guard<std::mutex> guard(_affixHelperLock.Mutex);
+        auto [it, inserted] =
+            _activeAffixHelperEntries.emplace(guid, entry);
+        if (inserted)
+        {
+            ++_activeAffixHelperCounts[entry];
+        }
+        else if (it->second != entry)
+        {
+            auto prevIt = _activeAffixHelperCounts.find(it->second);
+            if (prevIt != _activeAffixHelperCounts.end())
+            {
+                if (prevIt->second <= 1)
+                {
+                    _activeAffixHelperCounts.erase(prevIt);
+                }
+                else
+                {
+                    --prevIt->second;
+                }
+            }
+            it->second = entry;
+            ++_activeAffixHelperCounts[entry];
+        }
+    }
+
+    void UnregisterActiveAffixHelper(
+        ObjectGuid const& guid)
+    {
+        if (guid.IsEmpty())
+        {
+            return;
+        }
+
+        std::lock_guard<std::mutex> guard(_affixHelperLock.Mutex);
+        auto it = _activeAffixHelperEntries.find(guid);
+        if (it == _activeAffixHelperEntries.end())
+        {
+            return;
+        }
+
+        auto countIt = _activeAffixHelperCounts.find(it->second);
+        if (countIt != _activeAffixHelperCounts.end())
+        {
+            if (countIt->second <= 1)
+            {
+                _activeAffixHelperCounts.erase(countIt);
+            }
+            else
+            {
+                --countIt->second;
+            }
+        }
+        _activeAffixHelperEntries.erase(it);
+    }
+
+    std::size_t GetActiveAffixHelperCount() const
+    {
+        std::lock_guard<std::mutex> guard(_affixHelperLock.Mutex);
+        return _activeAffixHelperEntries.size();
+    }
+
+    std::size_t GetActiveAffixHelperCount(uint32 entry) const
+    {
+        std::lock_guard<std::mutex> guard(_affixHelperLock.Mutex);
+        auto it = _activeAffixHelperCounts.find(entry);
+        return it != _activeAffixHelperCounts.end() ? it->second : 0;
+    }
+
+    void ClearActiveAffixHelpers()
+    {
+        std::lock_guard<std::mutex> guard(_affixHelperLock.Mutex);
+        _activeAffixHelperEntries.clear();
+        _activeAffixHelperCounts.clear();
+    }
+
     uint32 IncrementTreasureTrashKills()
     {
         if (_treasureTrashKills !=
@@ -1242,9 +1329,23 @@ private:
         std::unordered_set<uint32>>
         _creatureAffixIds;
 
+    struct AffixHelperLock
+    {
+        mutable std::mutex Mutex;
+
+        AffixHelperLock() = default;
+        AffixHelperLock(AffixHelperLock const&) noexcept {}
+        AffixHelperLock& operator=(AffixHelperLock const&) noexcept { return *this; }
+        AffixHelperLock(AffixHelperLock&&) noexcept {}
+        AffixHelperLock& operator=(AffixHelperLock&&) noexcept { return *this; }
+    };
+
     // Exact runtime Heart GUIDs mapped to remaining pickup arm time in ms.
     // A Heart cannot be consumed until this countdown reaches 0.
     std::unordered_map<ObjectGuid, uint32> _activeHeartGuids;
+    AffixHelperLock _affixHelperLock;
+    std::unordered_map<ObjectGuid, uint32> _activeAffixHelperEntries;
+    std::unordered_map<uint32, std::size_t> _activeAffixHelperCounts;
 
     // Bits 0..8 represent boss thresholds 10%..90%.
     uint16 _bossHeartThresholdMask = 0;
