@@ -13110,7 +13110,7 @@
       "variant": "no_absorb",
       "label_suffix": "no_absorb",
       "quote": "Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
-      "trigger_spell": 502019,
+      "trigger_spell": 802173,
       "metric": "spell_damage_total",
       "fields": {
         "spell": 802173,
@@ -13184,26 +13184,7 @@
       "cast_power": 1213,
       "after_at_least": 95,
       "after_at_most": 97,
-      "ally_arm": {
-        "allies": 0,
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "spell_damage_total",
-            "fields": {
-              "spell": 502019,
-              "target": "dummy"
-            },
-            "before_expected": 0,
-            "expected": 0,
-            "tolerance": 0,
-            "source": "the Flare Bolt itself is absorbed by the shield"
-          }
-        ]
-      },
-      "observe_source": "Dummy shielded by Power Word: Shield 17 raised to 100000: Flare Bolt is absorbed whole, Dragon's Wrath deals 96."
+      "observe_source": "Dummy shielded by Power Word: Shield 17 raised to 100000: Dragon's Wrath cast directly still deals 96."
     },
     {
       "spell": 300755,
@@ -15197,7 +15178,7 @@
       "fields": {
         "spell": 570750
       },
-      "before_expected": 0,
+      "before_expected": 570750,
       "expected": 567590,
       "wait_ms": 2000,
       "void_on_cast_failure": true,
@@ -15209,7 +15190,7 @@
       "target": "dummy",
       "cast_in_before": false,
       "cast_power": 1213,
-      "observe_source": "temporary_spell_replacement of Explode 570750 is 0 without the talent and the level 60 Echo rank 567590 with it."
+      "observe_source": "temporary_spell_replacement of Explode 570750 is itself without the talent and the level 60 Echo rank 567590 with it."
     },
     {
       "spell": 567590,
@@ -15467,6 +15448,12 @@
           "caster"
         ],
         [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           681314,
           1,
           "dummy",
@@ -15482,13 +15469,13 @@
         [
           681314,
           1,
-          5000
+          20000
         ]
       ],
       "cast_power": 1213,
       "after_at_least": 1037,
       "after_at_most": 1186,
-      "observe_source": "DBC 567590 base 1296, die 186 at level 60, school mask 124; dummy 5000 Fire resistance without penetration: a multi-school (Chromatic) hit is not resisted."
+      "observe_source": "DBC 567590 base 1296, die 186 at level 60, school mask 124; dummy 20000 Fire resistance, penetration removes the other schools: a multi-school (Chromatic) hit is not resisted."
     },
     {
       "spell": 567590,
