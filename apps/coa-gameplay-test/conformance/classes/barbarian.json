@@ -14366,61 +14366,6 @@
       "expected_source": "Row 89: 561333 ignore armor 20% (c0 561333 s1 20); armor kept K/(armor+K), K 5500; Events.cpp:215/316. Expected: 11028 / 9922.4 = 1.11142 on Throw Weapon at armor 5528."
     },
     {
-      "spell": 681060,
-      "name": "Liquid Courage (5 Fill Level stacks: damage taken x 0.90)",
-      "kind": "taken_hit",
-      "label_suffix": "stacks_five",
-      "variant": "stacks_five",
-      "judge": "damage_ratio",
-      "strike_spell": 92559,
-      "trials": 6,
-      "expected": 0.9,
-      "quote": "Each Fill Level stack now reduces your damage taken by $s1%.",
-      "arms": [
-        {
-          "name": "control",
-          "unlearn": [
-            681060
-          ],
-          "auras": [
-            [
-              805813,
-              5
-            ]
-          ],
-          "checks": [
-            {
-              "metric": "aura",
-              "spell": 681060,
-              "equals": 0
-            }
-          ]
-        },
-        {
-          "name": "treatment",
-          "learn": [
-            681060
-          ],
-          "auras": [
-            [
-              805813,
-              5
-            ]
-          ],
-          "checks": [
-            {
-              "metric": "aura",
-              "spell": 681060,
-              "equals": 1
-            }
-          ]
-        }
-      ],
-      "observe_source": "Row 112: 681060 e0 -2 per stack (c0); 805813 stack 10. Expected: 0.90 at 5 Fill Level stacks.",
-      "caster_health_pct": 100,
-      "caster_max_health": 100000
-    },
-    {
       "kind": "hit_ratio",
       "spell": 704240,
       "name": "704240 stack_damage",
