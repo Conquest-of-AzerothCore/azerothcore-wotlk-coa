@@ -242,6 +242,7 @@ constexpr uint32 SPELL_HUNTING_FOR_SPORT = 706558;
 constexpr uint32 SPELL_UNBRIDLED_RAGE = 801761;
 constexpr uint32 SPELL_SKULL_SMASH = 560532;
 constexpr uint32 SPELL_PLUGGING_THE_HOLE = 561314;
+constexpr uint32 SPELL_ANCESTRAL_KEG_DRINK = 570762;
 
 bool EnrageSource(SpellInfo const* info)
 {
@@ -606,6 +607,18 @@ public:
     }
 };
 
+class barbarian_ancestral_keg_combat : public PlayerScript
+{
+public:
+    barbarian_ancestral_keg_combat() : PlayerScript("barbarian_ancestral_keg_combat",
+        { PLAYERHOOK_ON_PLAYER_ENTER_COMBAT }) { }
+
+    void OnPlayerEnterCombat(Player* player, Unit*) override
+    {
+        player->RemoveAurasDueToSpell(SPELL_ANCESTRAL_KEG_DRINK);
+    }
+};
+
 class spell_ascension_spirit_of_bloodshed_aura : public SpellScript
 {
     PrepareSpellScript(spell_ascension_spirit_of_bloodshed_aura);
@@ -634,6 +647,7 @@ void AddAscensionBarbarianCompletionScripts()
     new barbarian_barbaric_rage();
     new barbarian_scaling();
     new barbarian_casts();
+    new barbarian_ancestral_keg_combat();
     RegisterSpellScript(aura_ascension_barbarian_tankard);
     RegisterSpellScript(aura_ascension_barbarian_lifecycle);
     RegisterSpellScript(spell_ascension_spirit_of_bloodshed_aura);
