@@ -24577,7 +24577,7 @@
       "after_trigger_casts": [
         {
           "spell": 502834,
-          "delay_ms": 2000,
+          "delay_ms": 4000,
           "target": "dummy",
           "in_before": true
         }
@@ -24887,17 +24887,22 @@
       "variant": "brand_zenith",
       "label_suffix": "brand_zenith",
       "quote": "and increase the damage dealt by your Runic Brand and Weapon Engravings by $807379s2%",
-      "trigger_spell": 712307,
-      "target": "dummy",
+      "trigger_spell": 712325,
+      "target": "caster",
       "measure_actor": "caster",
       "gate_spell": 806984,
-      "setup_casts": [
-        712325
+      "learn": [
+        712307
       ],
-      "setup_cast_targets": [
-        "caster"
+      "restore_charges": true,
+      "after_trigger_casts": [
+        {
+          "spell": 712307,
+          "delay_ms": 800,
+          "target": "dummy",
+          "in_before": true
+        }
       ],
-      "setup_wait_ms": 800,
       "cast_power": 1480,
       "dummy_distance": 5,
       "phase_auras": [
