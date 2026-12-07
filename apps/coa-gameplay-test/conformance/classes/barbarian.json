@@ -7292,6 +7292,85 @@
       "expected_gain": 7500,
       "tolerance": 1000,
       "observe_source": "805812 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 570106 (AscensionBarbarianCompletion.cpp:484-488, talent(805812, 570106) on a cast of Breath of The North 802391, SpellFamilyFlags[1] 16777216); 570106 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 9 + 1 = 10% ($570106s1), DurationIndex 31 = 8000 ms ($570106d); a two-handed weapon also adds 570222 aura 138 BasePoints 19 + 1 = 20% ($570222s1, EquippedItemClass 2) (Completion.cpp:486-487). Each aura 138 divides the attack time by its own factor. Breath needs the caster aura 806055 (harness required_aura_steps).The remaining duration of 570106 on the caster 500 ms after the cast, 8000 ms - the wait."
+    },
+    {
+      "spell": 804729,
+      "name": "Ancestor's Call (teaches Ancestor's Call 804834)",
+      "kind": "metric_delta",
+      "variant": "teaches",
+      "label_suffix": "teaches",
+      "quote": "Teaches you Ancestor's Call.",
+      "trigger_spell": 60235,
+      "gate_spell": 804729,
+      "target": "caster",
+      "specialization": 3,
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 804834
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "804729 Ancestor's Call (CharacterAdvancement 31153, spec 3 ANCESTRY): AscensionTaughtAbilityData.h { 12, 3, 0, 804729, 804834 } teaches Ancestor's Call 804834 through SynchronizeTaughtAbilities while the Ancestry specialization 3 is active; 804834 Effect[0] SPELL_EFFECT_SUMMON_PET (56) MiscValue 51265 (Honored Ancestor); AscensionBarbarian::Ancestor accepts exactly that entry in the guardian pet slot. Specialization 3 is set before the before phase; knows_spell 804834 reads 0 before and 1 after a real learn of 804729."
+    },
+    {
+      "spell": 804834,
+      "name": "Ancestor's Call (casting 804834 calls one Honored Ancestor)",
+      "kind": "metric_delta",
+      "variant": "summons",
+      "label_suffix": "summons",
+      "quote": "Call an Honored Ancestor to aid you in battle until dismissed that scales with your Agility and attack power.",
+      "trigger_spell": 804834,
+      "gate_spell": 804729,
+      "target": "caster",
+      "specialization": 3,
+      "cast_in_before": false,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 51265
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804729 Ancestor's Call (CharacterAdvancement 31153, spec 3 ANCESTRY): AscensionTaughtAbilityData.h { 12, 3, 0, 804729, 804834 } teaches Ancestor's Call 804834 through SynchronizeTaughtAbilities while the Ancestry specialization 3 is active; 804834 Effect[0] SPELL_EFFECT_SUMMON_PET (56) MiscValue 51265 (Honored Ancestor); AscensionBarbarian::Ancestor accepts exactly that entry in the guardian pet slot. The Honored Ancestor 51265 is counted as an owned creature of the caster 1500 ms after a real cast of 804834, taught by the learn (0 before)."
+    },
+    {
+      "spell": 804834,
+      "name": "Ancestor's Call (Barbaric Whirl makes the Honored Ancestor cast Ancestral Whirl 804756)",
+      "kind": "metric_delta",
+      "variant": "whirl_mimic",
+      "label_suffix": "whirl_mimic",
+      "quote": "Whenever you use Barbaric Whirl or Whirling Advance, your Honored Ancestor mimics it.",
+      "trigger_spell": 500453,
+      "gate_spell": 804729,
+      "learn": [
+        804834
+      ],
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_casts": [
+        804834
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "entry": 51265,
+        "spell": 804756
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "observe_source": "804729 Ancestor's Call (CharacterAdvancement 31153, spec 3 ANCESTRY): AscensionTaughtAbilityData.h { 12, 3, 0, 804729, 804834 } teaches Ancestor's Call 804834 through SynchronizeTaughtAbilities while the Ancestry specialization 3 is active; 804834 Effect[0] SPELL_EFFECT_SUMMON_PET (56) MiscValue 51265 (Honored Ancestor); AscensionBarbarian::Ancestor accepts exactly that entry in the guardian pet slot. AscensionBarbarianAbilities.cpp:150-152: when a non-triggered Barbaric Whirl (500002, 500450-500453) finishes, the Honored Ancestor casts 804756 at itself. The Honored Ancestor is summoned in the before phase only (setup_only_before); Barbaric Whirl 500453 is cast only in the after phase, so the Ancestor's casts of 804756 read 0 without the Whirl and 1 after it."
     }
   ],
   "player_observations": [],
