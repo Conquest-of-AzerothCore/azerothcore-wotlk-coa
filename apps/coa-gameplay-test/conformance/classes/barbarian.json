@@ -3905,6 +3905,41 @@
       "trigger_only_after": true
     },
     {
+      "spell": 560909,
+      "name": "Utter Devastation (granted by Maximum Carnage, it removes the snare on the caster)",
+      "kind": "metric_delta",
+      "variant": "ud_snare_removed",
+      "label_suffix": "ud_snare_removed",
+      "quote": "Instantly removes all movement impairing effects",
+      "trigger_spell": 801761,
+      "gate_spell": 560910,
+      "learn": [
+        561359
+      ],
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          802391,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 802391
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "560910 Effect[0] aura 42 triggers 560909 when Maximum Carnage 560933 is applied (cast by Unbridled Rage 801761 with 561359 known). 560909 Effect[1] aura 77 MECHANIC_IMMUNITY MiscValue 11 (snare) has no SPELL_ATTR1_IMMUNITY_PURGES_EFFECT (AttributesEx 1024), so the immunity removes nothing by itself. Fix F-bb-17 (ADR barbarian 0017): the grant of 560909 removes every snare and root on the caster (Unit::RemoveMovementImpairingAuras). Breath of The North 802391 (Effect[1] aura 33 MOD_DECREASE_SPEED, EffectMechanic 11) set on the caster by the dummy: 1 before Unbridled Rage, 0 after."
+    },
+    {
       "spell": 801759,
       "name": "Outrage (lasts 10000 ms)",
       "kind": "metric_delta",

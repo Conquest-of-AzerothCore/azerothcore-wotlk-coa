@@ -485,7 +485,10 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
         if (id == 560521)
             ReadyToKill(player);
         if (id == 560933 && player->HasAura(560910))
+        {
+            player->RemoveMovementImpairingAuras(true);
             player->CastSpell(player, 560909, true);
+        }
         if (id == 705198 && !player->HasSpell(807482))
             player->learnSpell(807482, true);
         if (id == 706487)
