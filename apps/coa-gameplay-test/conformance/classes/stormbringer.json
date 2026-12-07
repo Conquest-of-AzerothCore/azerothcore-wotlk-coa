@@ -7788,6 +7788,63 @@
       },
       "gate_timing": "start",
       "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 808073,
+      "name": "Conjure Thunder Ale (five tankards of Cask-Strength Thunder Ale)",
+      "variant": "tankards",
+      "label_suffix": "tankards",
+      "quote": "Conjures $s1 tankards of Cask-Strength Thunder Ale,",
+      "trigger_spell": 808073,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "metric": "item_count",
+      "fields": {
+        "item": 2000405
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "observe_source": "Conjure Thunder Ale 808073 Effect[0] SPELL_EFFECT_CREATE_ITEM item 2000405, base points 4 die sides 1 (5); CastingTimeIndex 14."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807233,
+      "name": "Predictable Weather (the first Storm Alert is instant cast)",
+      "variant": "first_instant",
+      "label_suffix": "first_instant",
+      "quote": "Every 30 sec, your next Storm Alert or Torrential Wrath is instant cast.",
+      "trigger_spell": 707905,
+      "gate_spell": 807233,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 707905,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 600,
+      "expire_ms": 16500
     }
   ],
   "player_observations": [],
