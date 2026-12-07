@@ -1,0 +1,4678 @@
+{
+  "schema": 1,
+  "name": "Runemaster Expansive Engraver: Fire Engraving's trigger chance gains 30 points while Air Engraving is active (F-23)",
+  "contract": [
+    "Expansive Engraver 807496 Fire: 'While Air Engraving is active, Fire Engraving's trigger chance is increased by $s1",
+    "percentage points' (Effect[0] DUMMY BasePoints 29 + 1 = 30). Fire Engraving 653211 rolls DBC ProcChance 30 on direct damage",
+    "and applies Firebrand 653210. Master Engraver 705605 (flat SPELLMOD_CHANCE_OF_SUCCESS on the engravings) is held with its",
+    "amount set to +40 as a fixture, so the talent and Air together reach 100%: t (Air + 807496) brands on every landed",
+    "Glyphic Ruin 801179 hit, at least 48 of 50; n (807496 without Air) and a (Air without 807496) stay at 70%, where 48 or",
+    "more of 50 has probability 4.4e-6 per arm. Firebrand is removed from each dummy before every cast, so each proc is one cast."
+  ],
+  "timeout_ms": 420000,
+  "players": [
+    {
+      "id": "t",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000
+    },
+    {
+      "id": "n",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000
+    },
+    {
+      "id": "a",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy_t",
+      "owner": "t",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_n",
+      "owner": "n",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_a",
+      "owner": "a",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "t",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "t",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "add_item",
+      "actor": "n",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "n",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "add_item",
+      "actor": "a",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "a",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "learn",
+      "actor": "t",
+      "spell": 807496
+    },
+    {
+      "action": "learn",
+      "actor": "n",
+      "spell": 807496
+    },
+    {
+      "action": "set_aura",
+      "label": "t: Fire Engraving 653211, the equip aura of Weapon Engraving: Fire",
+      "actor": "t",
+      "spell": 653211,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "t: Master Engraver chance modifier raised to +40",
+      "actor": "t",
+      "spell": 705605,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 705605,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 40
+    },
+    {
+      "action": "set_aura",
+      "label": "n: Fire Engraving 653211, the equip aura of Weapon Engraving: Fire",
+      "actor": "n",
+      "spell": 653211,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "n: Master Engraver chance modifier raised to +40",
+      "actor": "n",
+      "spell": 705605,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "spell": 705605,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 40
+    },
+    {
+      "action": "set_aura",
+      "label": "a: Fire Engraving 653211, the equip aura of Weapon Engraving: Fire",
+      "actor": "a",
+      "spell": 653211,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "a: Master Engraver chance modifier raised to +40",
+      "actor": "a",
+      "spell": 705605,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "spell": 705605,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 40
+    },
+    {
+      "action": "set_aura",
+      "label": "t: Air Engraving 653223 active",
+      "actor": "t",
+      "spell": 653223,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "a: Air Engraving 653223 active",
+      "actor": "a",
+      "spell": 653223,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: t Master Engraver adds 40",
+      "actor": "t",
+      "metric": "aura_amount",
+      "spell": 705605,
+      "effect": 0,
+      "equals": 40
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: n Master Engraver adds 40",
+      "actor": "n",
+      "metric": "aura_amount",
+      "spell": 705605,
+      "effect": 0,
+      "equals": 40
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a Master Engraver adds 40",
+      "actor": "a",
+      "metric": "aura_amount",
+      "spell": 705605,
+      "effect": 0,
+      "equals": 40
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: t Air Engraving",
+      "actor": "t",
+      "metric": "aura",
+      "spell": 653223,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: n Air Engraving",
+      "actor": "n",
+      "metric": "aura",
+      "spell": 653223,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a Air Engraving",
+      "actor": "a",
+      "metric": "aura",
+      "spell": 653223,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "t",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 801179,
+      "target": "dummy_t"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "target": "dummy_n",
+      "caster": "n",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "n",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "n",
+      "spell": 801179,
+      "target": "dummy_n"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "target": "dummy_a",
+      "caster": "a",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "a",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 801179,
+      "target": "dummy_a"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: t landed at least 48 of 50 Glyphic Ruins",
+      "actor": "t",
+      "metric": "spell_damage_count",
+      "spell": 801179,
+      "target": "dummy_t",
+      "min": 48,
+      "max": 50
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: n landed at least 48 of 50 Glyphic Ruins",
+      "actor": "n",
+      "metric": "spell_damage_count",
+      "spell": 801179,
+      "target": "dummy_n",
+      "min": 48,
+      "max": 50
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a landed at least 48 of 50 Glyphic Ruins",
+      "actor": "a",
+      "metric": "spell_damage_count",
+      "spell": 801179,
+      "target": "dummy_a",
+      "min": 48,
+      "max": 50
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Air active and Expansive Engraver, 30 + 30 + 40 = 100%: at least 48 of 50 Ruins brand",
+      "actor": "t",
+      "metric": "spell_cast_count",
+      "spell": 653210,
+      "min": 48,
+      "max": 50
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Expansive Engraver without Air Engraving, 30 + 40 = 70%: at most 47 of 50 brand (P(>=48) = 4.4e-6)",
+      "actor": "n",
+      "metric": "spell_cast_count",
+      "spell": 653210,
+      "min": 1,
+      "max": 47
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Air Engraving without the talent, 30 + 40 = 70%: at most 47 of 50 brand",
+      "actor": "a",
+      "metric": "spell_cast_count",
+      "spell": 653210,
+      "min": 1,
+      "max": 47
+    }
+  ]
+}
