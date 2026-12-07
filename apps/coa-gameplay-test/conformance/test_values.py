@@ -1434,6 +1434,25 @@ class BaseManaPowerCostTest(unittest.TestCase):
                            {'power': ENERGY, 'value': -5}, {'power': ENERGY, 'value': True}):
             with self.subTest(bad_energy=bad_energy), self.assertRaises(ValueError):
                 base_energy_for_power_cost({**valid_mana, BASE_ENERGY_KEY: bad_energy})
+            with self.subTest(bad_energy_alone=bad_energy), self.assertRaises(ValueError):
+                base_energy_for_power_cost({BASE_ENERGY_KEY: bad_energy})
+
+    def test_base_energy_alone_gates_a_percentage_energy_cost(self):
+        from values import BASE_ENERGY_KEY, BASE_MANA_POWER_COST_KEY, base_energy_for_power_cost
+        energy = {'power': ENERGY, 'value': 100}
+        self.assertEqual(base_energy_for_power_cost({BASE_ENERGY_KEY: energy}), 100)
+        self.assertEqual(base_energy_for_power_cost({BASE_MANA_POWER_COST_KEY: False, BASE_ENERGY_KEY: energy}), 100)
+        self.assertIsNone(base_energy_for_power_cost({}))
+        self.assertIsNone(base_energy_for_power_cost(None))
+        barbarian = load_class_file(12)
+        self.assertNotIn(BASE_MANA_POWER_COST_KEY, barbarian)
+        berserker_aura = ClassSpell(560543, 'Berserker Aura', (560543,), 560543, 0, False)
+        scenario, expectations, _ = value_scenario(barbarian, berserker_aura, 560543)
+        run.validate(scenario)
+        cost = next(item for item in expectations if item.check == 'power_cost')
+        self.assertEqual(cost.displayed, '50')
+        self.assertEqual(cost.rule, 'ManaCost 0 + 50% of base_energy 100 divisor 1')
+        self.assertIn({'action': 'set_power', 'actor': CASTER, 'power': ENERGY, 'value': 50}, scenario['steps'])
 
 
 class CastAuraStacksTest(unittest.TestCase):
