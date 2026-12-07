@@ -2066,6 +2066,211 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 572399,
+      "name": "Stabilizing Pressure (35% less casting time lost when damaged)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback",
+      "quote": "causing all raid and party members $s3% to lose less casting or channeling time when damaged.",
+      "cast_spell": 582304,
+      "cast_power": 1535,
+      "reducer_spell": 572399,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          1975,
+          2015
+        ],
+        [
+          2475,
+          2515
+        ],
+        [
+          2300,
+          2340
+        ]
+      ],
+      "expected_pct": 35,
+      "repeats": 4,
+      "observe_source": "Stock Spell::Delayed pushes Forked Lightning 582304 (2000 ms) by 500 ms on one damaging hit (striker 41394 at 1000 ms): unhit cast ends at 2000 ms, hit cast at 2500 ms, then after a real Stabilizing Pressure cast the hit cast ends at 2325 ms. 572399 Effect[2] 65 APPLY_AREA_AURA_RAID aura 149 REDUCE_PUSHBACK BasePoints 34 + DieSides 1 = 35%: 500 x (1 - 0.35) = 325 ms of pushback (hit cast ends about 2325 ms)."
+    },
+    {
+      "spell": 567542,
+      "name": "Heavy Winds (Stabilizing Pressure reduces pushback by 50%: +15 points)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback",
+      "quote": "Increases the pushback reduction provided by Stabilizing Pressure by $s2%.",
+      "cast_spell": 582304,
+      "cast_power": 1535,
+      "reducer_spell": 567542,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "caster_auras": [
+        [
+          572399,
+          1
+        ]
+      ],
+      "windows": [
+        [
+          1975,
+          2015
+        ],
+        [
+          2300,
+          2340
+        ],
+        [
+          1975,
+          2015
+        ],
+        [
+          2225,
+          2265
+        ]
+      ],
+      "expected_pct": 23.0769,
+      "repeats": 4,
+      "observe_source": "Stabilizing Pressure 572399 is held on the caster (set_aura before every cast, a fresh application) in all four phases. 567542 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT3 (misc 23) BasePoints 14 + 1 = +15 on mask 0x1000000 (Stabilizing Pressure Effect[2], REDUCE_PUSHBACK 35%): 35 + 15 = 50%. Stock Spell::Delayed pushes Forked Lightning 582304 (2000 ms) by 500 ms per damaging hit: at 35% the hit cast ends about 2325 ms (325 ms of pushback), at 50% about 2250 ms (250 ms), so learning Heavy Winds cuts the remaining pushback by 1 - 250/325 = 23.08%. Phases: unhit, hit (Heavy Winds unlearned), then after a real learn an unhit and a hit cast again."
+    },
+    {
+      "spell": 705661,
+      "name": "Invigorating Winds (no pushback from damaging attacks)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback",
+      "quote": "causes them to take no pushback from damaging attacks for $d.",
+      "cast_spell": 582304,
+      "cast_power": 1535,
+      "reducer_spell": 705661,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          1975,
+          2015
+        ],
+        [
+          2475,
+          2515
+        ],
+        [
+          1975,
+          2015
+        ]
+      ],
+      "expected_pct": 100,
+      "repeats": 4,
+      "observe_source": "Stock Spell::Delayed pushes Forked Lightning 582304 (2000 ms) by 500 ms on one damaging hit (striker 41394 at 1000 ms): unhit cast ends at 2000 ms, hit cast at 2500 ms, then after a real Invigorating Winds cast the hit cast ends at 2000 ms. 705661 Effect[1] aura 149 REDUCE_PUSHBACK BasePoints 99 + 1 = 100%: the hit cast ends at 2000 ms like the unhit one."
+    },
+    {
+      "spell": 705661,
+      "name": "Invigorating Winds (immune to silence)",
+      "kind": "immunity",
+      "variant": "silence",
+      "target": "caster",
+      "quote": "Envelop an ally in invigorating winds, granting them immunity to silence and interrupt effects and causes them to take no pushback from damaging attacks for $d.",
+      "effects": [
+        {
+          "spell": 15487,
+          "words": "silence"
+        }
+      ],
+      "observe_source": "Invigorating Winds 705661 carries no immunity aura in the DBC (Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN 0%, Effect[1] aura 149 REDUCE_PUSHBACK 100%); the script aura_ascension_invigorating_winds (AscensionStormbringerTalents.cpp, spell_script_names row rev_20260922_21) applies IMMUNITY_MECHANIC SILENCE and INTERRUPT for the aura lifetime. Fixture: Silence 15487 (Mechanic 9) set by the dummy before (present), blocked on 3 dummy casts while 705661 is active and landing again after the 20000 ms expiry. The interrupt half of the clause has no aura fixture here (see progress)."
+    },
+    {
+      "spell": 705661,
+      "name": "Invigorating Winds (Counterspell does not interrupt Forked Lightning)",
+      "kind": "metric_delta",
+      "variant": "no_interrupt",
+      "label_suffix": "no_interrupt",
+      "quote": "Envelop an ally in invigorating winds, granting them immunity to silence and interrupt effects and causes them to take no pushback from damaging attacks for $d.",
+      "trigger_spell": 582304,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582304,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 1000,
+      "observe_source": "Spell 705661 script grants IMMUNITY_MECHANIC INTERRUPT: the caster casts Forked Lightning 582304 (2000 ms) while a striker casts Counterspell 2139 (Effect[0] 68 INTERRUPT_CAST) at +800 ms; with 705661 active the cast completes and lands 1 hit; the control without it is interrupted (0 hits). Pattern of Bloodmage 800780 no_interrupt.",
+      "setup_casts": [
+        705661
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "strike": {
+        "spell": 2139,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 800
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705661,
+      "name": "Invigorating Winds (Counterspell does not interrupt Forked Lightning)",
+      "kind": "metric_delta",
+      "variant": "cut_not_refused",
+      "label_suffix": "cut_not_refused",
+      "quote": "Envelop an ally in invigorating winds, granting them immunity to silence and interrupt effects and causes them to take no pushback from damaging attacks for $d.",
+      "trigger_spell": 582304,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 582304
+      },
+      "before_expected": 40,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 1000,
+      "observe_source": "Spell 705661 script grants IMMUNITY_MECHANIC INTERRUPT: the caster casts Forked Lightning 582304 (2000 ms) while a striker casts Counterspell 2139 (Effect[0] 68 INTERRUPT_CAST) at +800 ms; the control reads 40 (SPELL_FAILED_INTERRUPTED, the cast started and was cut, not refused); with 705661 active it reads 0. Pattern of Bloodmage 800780 no_interrupt.",
+      "setup_casts": [
+        705661
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "strike": {
+        "spell": 2139,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 800
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
