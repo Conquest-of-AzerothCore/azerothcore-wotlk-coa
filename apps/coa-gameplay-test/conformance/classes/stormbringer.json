@@ -852,6 +852,523 @@
         ]
       ],
       "observe_source": "Stock Spell::Delayed pushes a 2000 ms cast (Forked Lightning 582304) by 500 ms on one damaging hit; the passive striker casts Light of the Naaru 41394 1000 ms into the cast. Unhit cast ends at 2000 ms, hit cast at 2500 ms, and after a real Kiss of the Clouds cast the hit cast ends at 2000 ms (100% pushback reduction)."
+    },
+    {
+      "spell": 500932,
+      "name": "Gust of Wind (knocks enemies back)",
+      "kind": "metric_delta",
+      "variant": "knockback",
+      "label_suffix": "knockback",
+      "quote": "knocking enemies back and interrupting all enemies current spell cast,",
+      "trigger_spell": 500932,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 3.0,
+      "expected": 10.0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gust of Wind (knocks enemies back): the dummy stands 3.0 yd in front of the caster (dummy_distance 3) before the cast and reads its 2D distance to the caster after a real cast: pushed away to at least 4.0 yd; 3.0 in the control phase that casts nothing. Gust of Wind 500932 Effect[1] 98 KNOCK_BACK BasePoints 79 misc 150, cone enemy.",
+      "dummy_distance": 3.0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 4.0,
+      "after_at_most": 80.0
+    },
+    {
+      "spell": 500932,
+      "name": "Gust of Wind (interrupts the target cast)",
+      "kind": "metric_delta",
+      "variant": "interrupt",
+      "label_suffix": "interrupt",
+      "quote": "interrupting all enemies current spell cast,",
+      "trigger_spell": 500932,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gust of Wind 500932 Effect[0] 68 INTERRUPT_CAST: the dummy casts Evocation 12051 (channel) at itself right before each trigger cast; casting reads 1 in the control phase (no cast) and 0 after a real Gust of Wind.",
+      "target_casts_before": [
+        12051
+      ],
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 500932,
+      "name": "Gust of Wind (Arcane lockout still held 4700 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "lockout_held",
+      "label_suffix": "lockout_held",
+      "quote": "preventing any spell from that school from being cast for $d.",
+      "trigger_spell": 500932,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gust of Wind 500932 DurationIndex 28 = 5000 ms ($d): the interrupted Evocation school (Arcane 64) reads locked 4700 ms after the cast; 0 in the control phase.",
+      "target_casts_before": [
+        12051
+      ],
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 500932,
+      "name": "Gust of Wind (Arcane lockout over 5300 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "lockout_free",
+      "label_suffix": "lockout_free",
+      "quote": "preventing any spell from that school from being cast for $d.",
+      "trigger_spell": 500932,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gust of Wind 500932 DurationIndex 28 = 5000 ms: the Arcane lockout reads free 5300 ms after the cast.",
+      "target_casts_before": [
+        12051
+      ],
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801838,
+      "name": "Cloudburst (knocks away all nearby enemies)",
+      "kind": "metric_delta",
+      "variant": "knockback",
+      "label_suffix": "knockback",
+      "quote": "Create a mighty gust of wind that knocks away all nearby enemies.",
+      "trigger_spell": 801838,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 3.0,
+      "expected": 10.0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Cloudburst (knocks away all nearby enemies): the dummy stands 3.0 yd in front of the caster (dummy_distance 3) before the cast and reads its 2D distance to the caster after a real cast: pushed away to at least 4.0 yd; 3.0 in the control phase that casts nothing. Cloudburst 801838 Effect[0] DUMMY target DEST_CASTER / DEST_AREA_ENEMY, Effect[1] triggers 32991.",
+      "dummy_distance": 3.0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 4.0,
+      "after_at_most": 80.0
+    },
+    {
+      "spell": 806223,
+      "name": "Razorwind (a Staffguard 706583 absorb of 5000 (every school) is destroyed)",
+      "kind": "metric_delta",
+      "variant": "absorb_removed",
+      "label_suffix": "absorb_removed",
+      "quote": "Destroys any damage absorption effects and damage immunity effects on an enemy.",
+      "trigger_spell": 806223,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 706583
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Razorwind 806223 Effects[0..2] 108 DISPEL_MECHANIC misc 29 / 25 / 19: a Staffguard 706583 absorb of 5000 (every school) set on the dummy as a precondition fixture is on the dummy before (aura 1, control phase that casts nothing) and gone after a real Razorwind cast (0).",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          706583,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          706583,
+          0,
+          5000
+        ]
+      ]
+    },
+    {
+      "spell": 806223,
+      "name": "Razorwind (Divine Shield 642 (damage immunity) is destroyed)",
+      "kind": "metric_delta",
+      "variant": "immunity_removed",
+      "label_suffix": "immunity_removed",
+      "quote": "Destroys any damage absorption effects and damage immunity effects on an enemy.",
+      "trigger_spell": 806223,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 642
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Razorwind 806223 Effects[0..2] 108 DISPEL_MECHANIC misc 29 / 25 / 19: Divine Shield 642 (damage immunity) set on the dummy as a precondition fixture is on the dummy before (aura 1, control phase that casts nothing) and gone after a real Razorwind cast (0).",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          642,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 500923,
+      "name": "Gale Guard (still up after 2 attacks)",
+      "kind": "metric_delta",
+      "variant": "held_2",
+      "label_suffix": "held_2",
+      "quote": "Lasts for $d or 3 attacks.",
+      "trigger_spell": 500923,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500923
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale Guard 500923 (spell_proc ProcFlags 0x100000, Charges 3): after a real cast and 2 real strikes of Light of the Naaru 41394 by the striker the aura is still on the caster (1); 0 in the control phase that casts nothing.",
+      "strike": {
+        "spell": 11976,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 2,
+        "wait_ms": 400,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 500923,
+      "name": "Gale Guard (gone after 3 attacks)",
+      "kind": "metric_delta",
+      "variant": "gone_3",
+      "label_suffix": "gone_3",
+      "quote": "Lasts for $d or 3 attacks.",
+      "trigger_spell": 500923,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500923
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale Guard 500923 (Charges 3): after a real cast and 3 strikes the aura is gone (0), whereas it is still up after 2 (held_2).",
+      "strike": {
+        "spell": 11976,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 400,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 500923,
+      "name": "Gale Guard (a knockback gust on each of 3 attacks)",
+      "kind": "metric_delta",
+      "variant": "knocks_each",
+      "label_suffix": "knocks_each",
+      "quote": "Ward yourself with wind causing enemies who damage you to be struck with a gust of wind and knocked back.",
+      "trigger_spell": 500923,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 504872
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale Guard 500923 Effect[0] aura 42 PROC_TRIGGER_SPELL 504872 (Effect[0] KNOCK_BACK, spell 504872 cast by the caster): the casts of 504872 after a real cast and 3 strikes number 3; 0 in the control phase.",
+      "strike": {
+        "spell": 11976,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 400,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705672,
+      "name": "Exhale (still up 8700 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "held",
+      "label_suffix": "held",
+      "quote": "repeating every $t1 sec for $d.",
+      "trigger_spell": 705672,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 705672
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Exhale 705672 DurationIndex 105 = 9000 ms ($d): the aura is on the caster 8700 ms after a real cast (Static 100 and marker 681016 as fixtures); 0 in the control phase.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705672,
+      "name": "Exhale (gone 9300 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "gone",
+      "label_suffix": "gone",
+      "quote": "repeating every $t1 sec for $d.",
+      "trigger_spell": 705672,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 705672
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Exhale 705672 DurationIndex 105 = 9000 ms: the aura is gone 9300 ms after the cast.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705672,
+      "name": "Exhale (pulses at the cast and every 3 sec: 4 dispelling casts in 9300 ms)",
+      "kind": "metric_delta",
+      "variant": "pulses",
+      "label_suffix": "pulses",
+      "quote": "repeating every $t1 sec for $d.",
+      "trigger_spell": 705672,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520496
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 9300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Exhale 705672 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 520496 amplitude 3000 ms, 9000 ms: the casts of 520496 in 9300 ms after one real Exhale number 4 (at the cast, then at 3, 6 and 9 s); 3 by 8700 ms (pulses_8700); 0 in the control phase.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705672,
+      "name": "Exhale (3 dispelling casts by 8700 ms)",
+      "kind": "metric_delta",
+      "variant": "pulses_8700",
+      "label_suffix": "pulses_8700",
+      "quote": "repeating every $t1 sec for $d.",
+      "trigger_spell": 705672,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520496
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 8700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Exhale 705672 amplitude 3000 ms: the casts of 520496 by 8700 ms after one real Exhale number 3 (at the cast, 3 s, 6 s), so the period is 3 s; 0 in the control phase.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
