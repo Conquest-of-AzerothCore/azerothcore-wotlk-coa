@@ -3517,6 +3517,2714 @@
       "quote": "$?a807533[][]Consumes 1 Ember",
       "observe_source": "CasterAuraSpell 807533 and the class Ember cost rule: refused without an Ember with SPELL_FAILED_NO_POWER (85, the Ember is the missing resource), accepted with one.",
       "blocked_reason": 85
+    },
+    {
+      "spell": 300956,
+      "name": "Alexstrasza's Gift: explode +15%",
+      "kind": "hit_ratio",
+      "variant": "explode",
+      "label_suffix": "explode",
+      "quote": "Increases the damage and healing of your Ember spenders by $s1%.",
+      "observe_spell": 570750,
+      "expected": 1.15,
+      "learn": [
+        570750
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            300956,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 300956 aura 108 SPELLMOD_DAMAGE BasePoints 14+1 = 15% ($s1) on the Ember spender mask. 570750 without and with the talent.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 300956,
+      "name": "Alexstrasza's Gift: neltharion +15%",
+      "kind": "hit_ratio",
+      "variant": "neltharion",
+      "label_suffix": "neltharion",
+      "quote": "Increases the damage and healing of your Ember spenders by $s1%.",
+      "observe_spell": 572622,
+      "expected": 1.15,
+      "learn": [
+        572622
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            300956,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 300956 aura 108 SPELLMOD_DAMAGE BasePoints 14+1 = 15% ($s1) on the Ember spender mask. 572622 without and with the talent.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 300956,
+      "name": "Alexstrasza's Gift: ember_touch_heal +15%",
+      "kind": "hit_ratio",
+      "variant": "ember_touch_heal",
+      "label_suffix": "ember_touch_heal",
+      "quote": "Increases the damage and healing of your Ember spenders by $s1%.",
+      "observe_spell": 572894,
+      "expected": 1.15,
+      "learn": [
+        572894
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            300956,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 300956 aura 108 SPELLMOD_DAMAGE BasePoints 14+1 = 15% ($s1) on the Ember spender mask. 572894 without and with the talent.",
+      "critical": false,
+      "cast_power": 1213,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10
+    },
+    {
+      "spell": 300956,
+      "name": "Alexstrasza's Gift: blaze_tick +15%",
+      "kind": "hit_ratio",
+      "variant": "blaze_tick",
+      "label_suffix": "blaze_tick",
+      "quote": "Increases the damage and healing of your Ember spenders by $s1%.",
+      "observe_spell": 572160,
+      "expected": 1.15,
+      "learn": [
+        572160
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            300956,
+            1
+          ]
+        ]
+      },
+      "trials": 6,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 300956 aura 108 SPELLMOD_DAMAGE BasePoints 14+1 = 15% ($s1) on the Ember spender mask. 572160 without and with the talent.",
+      "critical": false,
+      "cast_power": 1213,
+      "cast_wait_ms": 16000
+    },
+    {
+      "spell": 300956,
+      "name": "Alexstrasza's Gift: Lava Shard (no Ember spender) unchanged",
+      "kind": "hit_ratio",
+      "variant": "lava_shard_unchanged",
+      "label_suffix": "lava_shard_unchanged",
+      "quote": "Increases the damage and healing of your Ember spenders by $s1%.",
+      "observe_spell": 503237,
+      "expected": 1.0,
+      "learn": [
+        503237
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            300956,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "Negative control (#15121 mask spill): Lava Shard 503237 spends no Ember.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 503863,
+      "name": "Searing Flames: Lava Shard spell power scaling +30%",
+      "kind": "hit_ratio",
+      "variant": "lava_scaling",
+      "label_suffix": "lava_scaling",
+      "quote": "Increases the spell bonus scaling of Lava Shard by $s1%.",
+      "observe_spell": 503237,
+      "expected": 1.2986,
+      "learn": [
+        503237
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            503863,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 503863 aura 108 SPELLMOD_BONUS_MULTIPLIER +30 ($s1). Lava Shard 503237 mean roll 456 (441..471) plus 0.95 x Fire spell power 100000: (456 + 1.3 x 95000) / (456 + 95000) = 1.2986.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 503863,
+      "name": "Searing Flames: Lava Shard at 0 spell power unchanged",
+      "kind": "hit_ratio",
+      "variant": "lava_no_flat",
+      "label_suffix": "lava_no_flat",
+      "quote": "Increases the spell bonus scaling of Lava Shard by $s1%.",
+      "observe_spell": 503237,
+      "expected": 1.0,
+      "learn": [
+        503237
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            503863,
+            1
+          ]
+        ]
+      },
+      "trials": 140,
+      "fixture": {
+        "spell_power": 0
+      },
+      "expected_source": "At 0 spell power only the scaling term changes: the base roll stays.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 503863,
+      "name": "Searing Flames: Flare Bolt scaling unchanged",
+      "kind": "hit_ratio",
+      "variant": "flare_unchanged",
+      "label_suffix": "flare_unchanged",
+      "quote": "Increases the spell bonus scaling of Lava Shard by $s1%.",
+      "observe_spell": 502019,
+      "expected": 1.0,
+      "learn": [
+        502019
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            503863,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "Negative control: the scaling bonus names Lava Shard only.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 704812,
+      "name": "Timed Attacks 704812: Flare Bolt x1.1",
+      "kind": "hit_ratio",
+      "variant": "flare_damage",
+      "label_suffix": "flare_damage",
+      "quote": "and increases the damage of Flare Bolt by $s2%.",
+      "observe_spell": 502019,
+      "expected": 1.1,
+      "learn": [
+        502019
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704812,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 704812 e1 aura 108 ($s2) on Flare Bolt. 502019 without and with the talent.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 707803,
+      "name": "Timed Attacks 707803: Flare Bolt x1.2",
+      "kind": "hit_ratio",
+      "variant": "flare_damage",
+      "label_suffix": "flare_damage",
+      "quote": "and increases the damage of Flare Bolt by $s2%.",
+      "observe_spell": 502019,
+      "expected": 1.2,
+      "learn": [
+        502019
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            707803,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 707803 e1 aura 108 ($s2) on Flare Bolt. 502019 without and with the talent.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 706896,
+      "name": "Mad Aspect's Scepter 706896: Destroyer's Maw x1.2",
+      "kind": "hit_ratio",
+      "variant": "maw_damage",
+      "label_suffix": "maw_damage",
+      "quote": "Increases the damage of Destroyer's Maw by $s1%.",
+      "observe_spell": 502112,
+      "expected": 1.2,
+      "learn": [
+        502112
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            706896,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 706896 e0 aura 108 ($s1) on Destroyer's Maw. 502112 without and with it.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 707790,
+      "name": "Mad Aspect's Scepter 707790: Destroyer's Maw x1.4",
+      "kind": "hit_ratio",
+      "variant": "maw_damage",
+      "label_suffix": "maw_damage",
+      "quote": "Increases the damage of Destroyer's Maw by $s1%.",
+      "observe_spell": 502112,
+      "expected": 1.4,
+      "learn": [
+        502112
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            707790,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 707790 e0 aura 108 ($s1) on Destroyer's Maw. 502112 without and with it.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 805587,
+      "name": "Blackflight Resurgence: Legacy cast of 502112 +50%",
+      "kind": "hit_ratio",
+      "variant": "resurgence_maw",
+      "label_suffix": "resurgence_maw",
+      "quote": "Legacy of Deathwing now also increases the damage of your next Destroyer's Maw or Firefall by $s1%.",
+      "observe_spell": 502112,
+      "expected": 1.5,
+      "learn": [
+        502112
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            805587,
+            0
+          ],
+          [
+            520823,
+            0
+          ],
+          [
+            520823,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            805587,
+            1
+          ],
+          [
+            520823,
+            0
+          ],
+          [
+            520823,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 805587 e0 BasePoints 49+1 = 50 added to Legacy of Deathwing effect 2 (SPELLMOD_DAMAGE). Both arms cast under Legacy 520823; only the treatment has 805587.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy with Resurgence deals +50% (502112)",
+      "kind": "hit_ratio",
+      "variant": "legacy_bonus_maw",
+      "label_suffix": "legacy_bonus_maw",
+      "quote": "and free of cost$?s805587[ and deals $805587s1% increased damage][].",
+      "observe_spell": 502112,
+      "expected": 1.5,
+      "learn": [
+        502112
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            805587,
+            0
+          ],
+          [
+            520823,
+            0
+          ],
+          [
+            520823,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            805587,
+            1
+          ],
+          [
+            520823,
+            0
+          ],
+          [
+            520823,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "Tooltip $?s805587[ and deals $805587s1% increased damage]: Legacy cast with 805587 over one without it.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy without Resurgence adds no damage (502112)",
+      "kind": "hit_ratio",
+      "variant": "legacy_plain_maw",
+      "label_suffix": "legacy_plain_maw",
+      "quote": "and free of cost$?s805587[ and deals $805587s1% increased damage][].",
+      "observe_spell": 502112,
+      "expected": 1.0,
+      "learn": [
+        502112
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            520823,
+            0
+          ],
+          [
+            520823,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "Without 805587 the Legacy cast deals the same damage as a cast without Legacy.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 805587,
+      "name": "Blackflight Resurgence: Legacy cast of 572890 +50%",
+      "kind": "hit_ratio",
+      "variant": "resurgence_firefall",
+      "label_suffix": "resurgence_firefall",
+      "quote": "Legacy of Deathwing now also increases the damage of your next Destroyer's Maw or Firefall by $s1%.",
+      "observe_spell": 572890,
+      "expected": 1.5,
+      "learn": [
+        572890
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            805587,
+            0
+          ],
+          [
+            520823,
+            0
+          ],
+          [
+            520823,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            805587,
+            1
+          ],
+          [
+            520823,
+            0
+          ],
+          [
+            520823,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 805587 e0 BasePoints 49+1 = 50 added to Legacy of Deathwing effect 2 (SPELLMOD_DAMAGE). Both arms cast under Legacy 520823; only the treatment has 805587.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy with Resurgence deals +50% (572890)",
+      "kind": "hit_ratio",
+      "variant": "legacy_bonus_firefall",
+      "label_suffix": "legacy_bonus_firefall",
+      "quote": "and free of cost$?s805587[ and deals $805587s1% increased damage][].",
+      "observe_spell": 572890,
+      "expected": 1.5,
+      "learn": [
+        572890
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            805587,
+            0
+          ],
+          [
+            520823,
+            0
+          ],
+          [
+            520823,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            805587,
+            1
+          ],
+          [
+            520823,
+            0
+          ],
+          [
+            520823,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "Tooltip $?s805587[ and deals $805587s1% increased damage]: Legacy cast with 805587 over one without it.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 520823,
+      "name": "Legacy without Resurgence adds no damage (572890)",
+      "kind": "hit_ratio",
+      "variant": "legacy_plain_firefall",
+      "label_suffix": "legacy_plain_firefall",
+      "quote": "and free of cost$?s805587[ and deals $805587s1% increased damage][].",
+      "observe_spell": 572890,
+      "expected": 1.0,
+      "learn": [
+        572890
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            520823,
+            0
+          ],
+          [
+            520823,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "Without 805587 the Legacy cast deals the same damage as a cast without Legacy.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 704849,
+      "name": "Fire and Brimstone 1 stack(s): Explode x1.02",
+      "kind": "hit_ratio",
+      "variant": "explode_1",
+      "label_suffix": "explode_1",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "observe_spell": 570750,
+      "expected": 1.02,
+      "learn": [
+        570750
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            707480,
+            0
+          ],
+          [
+            707480,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 707480 aura 108 2% per stack ($707480s1): 1 stack(s) set on the caster, Explode 570750.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 704849,
+      "name": "Fire and Brimstone 5 stack(s): Explode x1.1",
+      "kind": "hit_ratio",
+      "variant": "explode_5",
+      "label_suffix": "explode_5",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "observe_spell": 570750,
+      "expected": 1.1,
+      "learn": [
+        570750
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            707480,
+            0
+          ],
+          [
+            707480,
+            5
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 707480 aura 108 2% per stack ($707480s1): 5 stack(s) set on the caster, Explode 570750.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 704849,
+      "name": "Fire and Brimstone 5 stacks: Ember Touch heal x1.1",
+      "kind": "hit_ratio",
+      "variant": "heal_5",
+      "label_suffix": "heal_5",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "observe_spell": 572894,
+      "expected": 1.1,
+      "learn": [
+        572894
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            707480,
+            0
+          ],
+          [
+            707480,
+            5
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 707480 2% per stack on Ember spender healing: 5 stacks, Ember Touch 572894.",
+      "critical": false,
+      "cast_power": 1213,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10
+    },
+    {
+      "spell": 704849,
+      "name": "Fire and Brimstone: Lava Shard unchanged at 5 stacks",
+      "kind": "hit_ratio",
+      "variant": "lava_unchanged",
+      "label_suffix": "lava_unchanged",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "observe_spell": 503237,
+      "expected": 1.0,
+      "learn": [
+        503237
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            707480,
+            0
+          ],
+          [
+            707480,
+            5
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "Negative control: Lava Shard is no Ember spender.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 704818,
+      "name": "Molten Fury: Eruption damage bonus 20% becomes 35%",
+      "kind": "hit_ratio",
+      "variant": "flare_damage",
+      "label_suffix": "flare_damage",
+      "quote": "Increases the damage and healing provided by Eruption by $s2%,",
+      "observe_spell": 502019,
+      "expected": 1.125,
+      "learn": [
+        502019
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            800103,
+            0
+          ],
+          [
+            800103,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704818,
+            1
+          ],
+          [
+            800103,
+            0
+          ],
+          [
+            800103,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 800103 aura 79 +20%; 704818 e1 SPELLMOD_ALL_EFFECTS +15 ($s2): Flare Bolt under Eruption, 1.35 / 1.20.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 704818,
+      "name": "Molten Fury: Eruption healing bonus 20% becomes 35%",
+      "kind": "hit_ratio",
+      "variant": "kindle_heal",
+      "label_suffix": "kindle_heal",
+      "quote": "Increases the damage and healing provided by Eruption by $s2%,",
+      "observe_spell": 803825,
+      "expected": 1.125,
+      "learn": [
+        803825
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            800103,
+            0
+          ],
+          [
+            800103,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704818,
+            1
+          ],
+          [
+            800103,
+            0
+          ],
+          [
+            800103,
+            1
+          ]
+        ]
+      },
+      "trials": 16,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 800103 aura 136 +20% + 15: Kindle 803825 under Eruption, 1.35 / 1.20.",
+      "critical": false,
+      "cast_power": 1213,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10
+    },
+    {
+      "spell": 704818,
+      "name": "Molten Fury: Eruption lasts 7500 ms instead of 15000",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "but reduces its duration by $s1%.",
+      "trigger_spell": 800103,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 800103
+      },
+      "before_expected": 15000,
+      "expected": 7500,
+      "observe_source": "Eruption 800103 DurationIndex 8 = 15000 ms; 704818 e0 SPELLMOD_DURATION -50% ($s1): 15000 before the learn, 7500 after.",
+      "tolerance": 600,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          800103,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706238,
+      "name": "Flames of Execution: Blaze tick at 34% over 36% = 1.25",
+      "kind": "hit_ratio",
+      "variant": "below35",
+      "label_suffix": "below35",
+      "quote": "Damage dealt by Blaze is increased by $s1% on enemies below 35% of their maximum health.",
+      "observe_spell": 572160,
+      "expected": 1.25,
+      "learn": [
+        572160
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            706238,
+            1
+          ]
+        ],
+        "target_health_pct": 36
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            706238,
+            1
+          ]
+        ],
+        "target_health_pct": 34
+      },
+      "trials": 6,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 706238 e0 BasePoints 24+1 = 25% ($s1) below 35% health. Blaze first tick at 36% and 34% health, with the talent.",
+      "critical": false,
+      "cast_power": 1213,
+      "cast_wait_ms": 16000
+    },
+    {
+      "spell": 706238,
+      "name": "Flames of Execution: Blaze tick at 34% over 36% = 1.0",
+      "kind": "hit_ratio",
+      "variant": "untalented_34",
+      "label_suffix": "untalented_34",
+      "quote": "Damage dealt by Blaze is increased by $s1% on enemies below 35% of their maximum health.",
+      "observe_spell": 572160,
+      "expected": 1.0,
+      "learn": [
+        572160
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ],
+        "target_health_pct": 36
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ],
+        "target_health_pct": 34
+      },
+      "trials": 6,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 706238 e0 BasePoints 24+1 = 25% ($s1) below 35% health. Blaze first tick at 36% and 34% health, without the talent.",
+      "critical": false,
+      "cast_power": 1213,
+      "cast_wait_ms": 16000
+    },
+    {
+      "spell": 807319,
+      "name": "Ascender: Dragon Leap deals x1.5",
+      "kind": "metric_delta",
+      "variant": "leap_damage",
+      "label_suffix": "leap_damage",
+      "quote": "Increases the damage dealt by Dragon Leap by $s1%",
+      "trigger_spell": 807619,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807619,
+        "target": "dummy"
+      },
+      "before_expected": 183,
+      "expected": 457.5,
+      "observe_source": "DBC 807619 229..255 at level 60, x0.8: one leap before the learn (183..204), a second one after it adds x1.5 ($s1): total over first = 1 + 1.5 x roll ratio, 2.35..2.68.",
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "expected_ratio": 2.5,
+      "tolerance": 0.17,
+      "wait_ms": 3000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 502112,
+      "name": "Destroyer's Maw hit in [851, 913] at 0 spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "Unleash a vicious draconic maw on an enemy, dealing ${$m1+0+$spfi*1} Fire damage that cannot be resisted.",
+      "trigger_spell": 502112,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502112,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 851,
+      "observe_source": "DBC 502112 BasePoints 1063, DieSides 77 (1064..1140 at level 60), coefficient 1 Fire spell power ($spfi), x0.8 class aura 887012.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "after_at_least": 851,
+      "after_at_most": 913,
+      "wait_ms": 5000,
+      "player_spell_power": 0,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 502112,
+      "name": "Destroyer's Maw hit in [1651, 1713] at 1000 spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "Unleash a vicious draconic maw on an enemy, dealing ${$m1+0+$spfi*1} Fire damage that cannot be resisted.",
+      "trigger_spell": 502112,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502112,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1651,
+      "observe_source": "DBC 502112 BasePoints 1063, DieSides 77 (1064..1140 at level 60), coefficient 1 Fire spell power ($spfi), x0.8 class aura 887012.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "after_at_least": 1651,
+      "after_at_most": 1713,
+      "wait_ms": 5000,
+      "player_spell_power": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 502112,
+      "name": "Destroyer's Maw is not resisted by 5000 Fire resistance",
+      "kind": "metric_delta",
+      "variant": "no_resist",
+      "label_suffix": "no_resist",
+      "quote": "Unleash a vicious draconic maw on an enemy, dealing ${$m1+0+$spfi*1} Fire damage that cannot be resisted.",
+      "trigger_spell": 502112,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502112,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 851,
+      "observe_source": "Dummy given 5000 Fire resistance (681314 effect 1), caster without spell penetration 823764: the hit stays in the unresisted range 851..912.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "after_at_least": 851,
+      "after_at_most": 913,
+      "wait_ms": 5000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681314,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          681314,
+          1,
+          5000
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 502112,
+      "name": "Destroyer's Maw generates 30 Heat",
+      "kind": "metric_delta",
+      "variant": "heat",
+      "label_suffix": "heat",
+      "quote": "Generates 30 Heat",
+      "trigger_spell": 502112,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "observe_source": "Tooltip \"Generates 30 Heat\" (M-1-6). Heat cleared, one real cast.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 5000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572890,
+      "name": "Firefall: 10 Heat",
+      "kind": "metric_delta",
+      "variant": "heat_one_target",
+      "label_suffix": "heat_one_target",
+      "quote": "Generates 10 Heat Per Target",
+      "trigger_spell": 572890,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "observe_source": "Tooltip \"Generates 10 Heat Per Target\" (M-1-6): one cast, 1 and 2 enemies.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 6000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572890,
+      "name": "Firefall: 20 Heat",
+      "kind": "metric_delta",
+      "variant": "heat_two_targets",
+      "label_suffix": "heat_two_targets",
+      "quote": "Generates 10 Heat Per Target",
+      "trigger_spell": 572890,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "observe_source": "Tooltip \"Generates 10 Heat Per Target\" (M-1-6): one cast, 1 and 2 enemies.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 6000,
+      "area_dummies": [
+        4.0
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572890,
+      "name": "Firefall hits the enemy and up to 7 more of 12",
+      "kind": "metric_delta",
+      "variant": "target_count",
+      "label_suffix": "target_count",
+      "quote": "Call down streaks of fire upon an enemy and up to $x1 enemies within $a1 yds of them, dealing ${$m1+0+$spfi*0.3124} Fire damage.",
+      "trigger_spell": 572890,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572890,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "observe_source": "DBC 572890 ChainTarget 8 ($x1). 12 enemies inside the radius, one cast.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "area_dummies": [
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        3.2,
+        3.7,
+        4.2,
+        4.7,
+        5.2
+      ],
+      "area_sum": true,
+      "wait_ms": 6000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572890,
+      "name": "Firefall hit in [679, 739] at 0 spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "Call down streaks of fire upon an enemy and up to $x1 enemies within $a1 yds of them, dealing ${$m1+0+$spfi*0.3124} Fire damage.",
+      "trigger_spell": 572890,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572890,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 679,
+      "observe_source": "DBC 572890 BasePoints 831, DieSides 73, 4.459 per level over 56: 849..922 at level 60; 0.3124 Fire spell power; x0.8 class aura.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "after_at_least": 679,
+      "after_at_most": 739,
+      "wait_ms": 6000,
+      "player_spell_power": 0,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572890,
+      "name": "Firefall hit in [929, 989] at 1000 spell power",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "Call down streaks of fire upon an enemy and up to $x1 enemies within $a1 yds of them, dealing ${$m1+0+$spfi*0.3124} Fire damage.",
+      "trigger_spell": 572890,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572890,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 929,
+      "observe_source": "DBC 572890 BasePoints 831, DieSides 73, 4.459 per level over 56: 849..922 at level 60; 0.3124 Fire spell power; x0.8 class aura.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "after_at_least": 929,
+      "after_at_most": 989,
+      "wait_ms": 6000,
+      "player_spell_power": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704804,
+      "name": "Critical Pressure 704804: Intellect +3%",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Intellect and critical strike chance by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 131,
+      "expected": 134,
+      "observe_source": "DBC 704804 aura 137 stat 3 +3% ($s1). Reference Intellect 131.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000
+    },
+    {
+      "spell": 704804,
+      "name": "Critical Pressure 704804: crit chance +3",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "Increases your Intellect and critical strike chance by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0.1,
+      "expected": 3.1,
+      "observe_source": "DBC 704804 aura 290 +3% critical strike chance; the extra Intellect adds under 0.15%.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.2,
+      "expected_gain": 3.0,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000
+    },
+    {
+      "spell": 707789,
+      "name": "Critical Pressure 707789: Intellect +6%",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Intellect and critical strike chance by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 131,
+      "expected": 138,
+      "observe_source": "DBC 707789 aura 137 stat 3 +6% ($s1). Reference Intellect 131.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000
+    },
+    {
+      "spell": 707789,
+      "name": "Critical Pressure 707789: crit chance +6",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "Increases your Intellect and critical strike chance by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0.1,
+      "expected": 6.1,
+      "observe_source": "DBC 707789 aura 290 +6% critical strike chance; the extra Intellect adds under 0.15%.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.2,
+      "expected_gain": 6.0,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000
+    },
+    {
+      "spell": 704812,
+      "name": "Timed Attacks 704812: spell haste +4%",
+      "kind": "metric_delta",
+      "variant": "spell_haste",
+      "label_suffix": "spell_haste",
+      "quote": "Increases your spell haste by $s1%",
+      "trigger_spell": 503237,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.961538,
+      "observe_source": "DBC 704812 aura 216 +4% ($s1).",
+      "target": "dummy",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000
+    },
+    {
+      "spell": 707803,
+      "name": "Timed Attacks 707803: spell haste +8%",
+      "kind": "metric_delta",
+      "variant": "spell_haste",
+      "label_suffix": "spell_haste",
+      "quote": "Increases your spell haste by $s1%",
+      "trigger_spell": 503237,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.925926,
+      "observe_source": "DBC 707803 aura 216 +8% ($s1).",
+      "target": "dummy",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000
+    },
+    {
+      "spell": 301974,
+      "name": "Inner Flame: caster crit +3",
+      "kind": "metric_delta",
+      "variant": "self_crit",
+      "label_suffix": "self_crit",
+      "quote": "Increases critical strike chance of all party and raid members by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 5.8781,
+      "expected": 8.8781,
+      "observe_source": "DBC 301974 area aura 290 BasePoints 2+1 = 3 ($s1).",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000
+    },
+    {
+      "spell": 301974,
+      "name": "Inner Flame: party member crit +3",
+      "kind": "metric_delta",
+      "variant": "party_crit",
+      "label_suffix": "party_crit",
+      "quote": "Increases critical strike chance of all party and raid members by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 5.8781,
+      "expected": 8.8781,
+      "observe_source": "DBC 301974 APPLY_AREA_AURA_RAID: a grouped ally 10 yd away reads +3.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 10,
+        "grouped": true
+      },
+      "wait_ms": 2500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 301974,
+      "name": "Inner Flame: a stranger gets nothing",
+      "kind": "metric_delta",
+      "variant": "stranger_none",
+      "label_suffix": "stranger_none",
+      "quote": "Increases critical strike chance of all party and raid members by $s1%.",
+      "trigger_spell": 503237,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 5.8781,
+      "expected": 5.8781,
+      "observe_source": "Ungrouped player 10 yd away: not a party or raid member.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 10,
+        "grouped": false
+      },
+      "wait_ms": 2500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 301974,
+      "name": "Inner Flame does not add to Chilling Presence",
+      "kind": "metric_delta",
+      "variant": "mate_first",
+      "label_suffix": "mate_first",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 503237,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 8.8781,
+      "expected": 8.8781,
+      "observe_source": "Chilling Presence 300958 (+3 crit, spell_group 2113015) is on in both phases; learning Inner Flame leaves the crit chance at base + 3.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          300958,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "tolerance": 0.001,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 301974,
+      "name": "Chilling Presence does not add to Inner Flame",
+      "kind": "metric_delta",
+      "variant": "mate_second",
+      "label_suffix": "mate_second",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 503237,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 8.8781,
+      "expected": 8.8781,
+      "observe_source": "Reverse order: Inner Flame first, then Chilling Presence applied: still base + 3.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          301974,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          300958,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "tolerance": 0.001,
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
