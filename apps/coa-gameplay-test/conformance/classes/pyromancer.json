@@ -15057,12 +15057,13 @@
       "metric": "aura_duration_ms",
       "fields": {
         "spell": 572160,
-        "target": "dummy"
+        "caster": "caster"
       },
       "before_expected": 14000,
       "expected": 17750,
       "wait_ms": 1000,
       "void_on_cast_failure": true,
+      "measure_actor": "dummy",
       "learn": [
         520770
       ],
@@ -18586,7 +18587,7 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 2,
+      "expected": 3,
       "wait_ms": 1500,
       "void_on_cast_failure": true,
       "learn": [
@@ -18640,7 +18641,77 @@
         ]
       ],
       "expire_ms": 20000,
-      "observe_source": "Blaze on the primary spread to a second enemy by Overwhelming Flames 704813; a third enemy 30 yd away has none. Roll forced: one Ember consumed gives one 802173 hit on each Blazed enemy (2)."
+      "observe_source": "Blaze on the primary spread to a second enemy by Overwhelming Flames 704813; a third enemy 30 yd away has none. Roll forced: one Ember consumed gives one 802173 hit on each Blazed enemy (2) after the 1 of the Explode setup spend (control blazed_setup_only): 3."
+    },
+    {
+      "spell": 802164,
+      "name": "Draconic Rage: the setup alone gives one Dragon's Wrath",
+      "kind": "metric_delta",
+      "variant": "blazed_setup_only",
+      "label_suffix": "blazed_setup_only",
+      "quote": "Consuming Embers now has a $h% chance to trigger Dragon's Wrath on all enemies affected by Blaze.",
+      "trigger_spell": 807392,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802173,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        704813,
+        572160,
+        570750
+      ],
+      "gate_spell": 802164,
+      "forced_roll": 802164,
+      "area_dummies": [
+        5.0,
+        30.0
+      ],
+      "area_sum": true,
+      "setup_casts": [
+        572160,
+        570750,
+        572806
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "caster"
+      ],
+      "target": "dummy",
+      "setup_wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 20000,
+      "observe_source": "Same fixture without an Ember consumed by the read cast: only the Explode setup spend, 1 hit."
     },
     {
       "spell": 802164,
@@ -19766,10 +19837,10 @@
         "metric": "spell_cast_count",
         "spell": 802173
       },
-      "cycles": 168,
+      "cycles": 84,
       "unlearned_cycles": 16,
       "trials_per_cycle": 1,
-      "parts": 16,
+      "parts": 32,
       "streams": 8,
       "isolation": {
         "reach_yd": 1,
@@ -19786,8 +19857,9 @@
       "setup": {
         "spell": 572160,
         "target": "dummy",
-        "every": 40,
+        "every": 1,
         "power": 1213,
+        "verify_aura": true,
         "auras": [
           {
             "spell": 807533,
