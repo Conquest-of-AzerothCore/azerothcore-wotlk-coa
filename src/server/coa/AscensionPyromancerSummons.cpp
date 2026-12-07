@@ -53,6 +53,7 @@ Milliseconds PhoenixPeriod(Player* player)
     SpellInfo const* info = sSpellMgr->GetSpellInfo(712290);
     int32 period = info ? info->Effects[EFFECT_0].Amplitude : 5000;
     player->ApplySpellMod(712290, SPELLMOD_ACTIVATION_TIME, period);
+    period = int32(period * player->GetFloatValue(UNIT_MOD_CAST_SPEED));
     return Milliseconds(std::max(period, 1));
 }
 constexpr float PhoenixFollowAngle = 3.0f * std::numbers::pi_v<float> / 2.0f;
@@ -63,7 +64,7 @@ struct npc_ascension_pyromancer_summon : public ScriptedAI
     ObjectGuid owner, command;
     EventMap timers;
     uint32 dormant = 0, dormantHeals = 0, diveTime = 0;
-    Milliseconds dormantPeriod = 0ms;
+    Milliseconds dormantPeriod = 0ms, eggPeriod = 0ms;
     Position previous;
     std::set<ObjectGuid> shielded, occupants;
     bool firstShield = false;
@@ -94,7 +95,9 @@ struct npc_ascension_pyromancer_summon : public ScriptedAI
             static_cast<Minion*>(me)->SetFollowAngle(PhoenixFollowAngle);
         if (me->GetEntry() == 50359)
             me->CastSpell(me, 704279, true);
-        timers.ScheduleEvent(1, me->GetEntry() == 50258 ? PhoenixPeriod(player) : 200ms);
+        if (me->GetEntry() == 50258)
+            eggPeriod = PhoenixPeriod(player);
+        timers.ScheduleEvent(1, me->GetEntry() == 50258 ? eggPeriod : 200ms);
         FollowOwner(player);
     }
     void FollowOwner(Player* player)
@@ -230,7 +233,7 @@ struct npc_ascension_pyromancer_summon : public ScriptedAI
         else if (dormantHeals)
             next = dormantPeriod;
         else if (me->GetEntry() == 50258)
-            next = PhoenixPeriod(player);
+            next = eggPeriod;
         timers.ScheduleEvent(1, next);
     }
 };
