@@ -7659,6 +7659,128 @@
         "increments": true,
         "zero_base_before": true
       }
+    },
+    {
+      "spell": 570173,
+      "name": "Thorim's Gift 570173 (the patch deals 15% of the Arm of Thorim hit each second: one tick (1000 ms) after the hit: 0.15)",
+      "kind": "metric_delta",
+      "variant": "tick_1",
+      "label_suffix": "tick_1",
+      "quote": "Your Arm of Thorim now leaves unstable electricity beneath the target, dealing damage equal to",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570174,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.02,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thorim's Gift 570173 Effect[0] aura 354 BasePoints 14 + 1 = 15% ($s1); aura_ascension_thorims_gift (AscensionStormbringerTalents.cpp) casts the patch 570174 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, Amplitude 1000 ms, DurationIndex 27 = 3000 ms) with the base points of 15% of the Arm of Thorim hit, so each second of the 3000 ms patch the enemy standing in it takes 15% of the hit. The damage of 570174 on the dummy is read over the damage of the Arm of Thorim 567520 hit (increments, zero base before), crits off (16255 -100%) and 823764, Static 100 held (CasterAuraSpell of Arm of Thorim). one tick (1000 ms) after the hit: 0.15",
+      "gate_spell": 570173,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 567520,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
+    },
+    {
+      "spell": 570173,
+      "name": "Thorim's Gift 570173 (the patch deals 15% of the Arm of Thorim hit each second: after the whole 3000 ms patch (3 ticks): 0.45)",
+      "kind": "metric_delta",
+      "variant": "total_3",
+      "label_suffix": "total_3",
+      "quote": "Your Arm of Thorim now leaves unstable electricity beneath the target, dealing damage equal to",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570174,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.45,
+      "tolerance": 0.02,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thorim's Gift 570173 Effect[0] aura 354 BasePoints 14 + 1 = 15% ($s1); aura_ascension_thorims_gift (AscensionStormbringerTalents.cpp) casts the patch 570174 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, Amplitude 1000 ms, DurationIndex 27 = 3000 ms) with the base points of 15% of the Arm of Thorim hit, so each second of the 3000 ms patch the enemy standing in it takes 15% of the hit. The damage of 570174 on the dummy is read over the damage of the Arm of Thorim 567520 hit (increments, zero base before), crits off (16255 -100%) and 823764, Static 100 held (CasterAuraSpell of Arm of Thorim). after the whole 3000 ms patch (3 ticks): 0.45",
+      "gate_spell": 570173,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 567520,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
     }
   ],
   "player_observations": [],
