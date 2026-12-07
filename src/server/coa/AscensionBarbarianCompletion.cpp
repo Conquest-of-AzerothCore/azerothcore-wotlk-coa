@@ -250,6 +250,10 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
     if (id == 803513)
         info->Effects[EFFECT_1].BasePoints = 1;
+    if (id == 805813 && info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_ADD_PCT_MODIFIER &&
+        info->Effects[EFFECT_1].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN &&
+        info->Effects[EFFECT_2].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_DONE)
+        info->AttributesEx3 &= ~SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
     if (FlatAfterWeaponPercent(id))
         info->AscensionFlatAfterWeaponPercent = true;
 }
