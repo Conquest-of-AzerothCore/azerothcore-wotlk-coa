@@ -228,7 +228,7 @@
         ]
       },
       "critical": false,
-      "trials": 165,
+      "trials": 157,
       "parts": 2,
       "expected_source": "705173 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 14 + 1 = 15% ($s1), class mask word 0 268435456 = SpellFamilyFlags[0] of Smash 501034 (Spell.dbc). Control: Smash 501034 without the talent; treatment: after learning 705173; Enrage state from 705213, spell penetration 823764."
     },
@@ -1006,7 +1006,7 @@
         ]
       },
       "critical": false,
-      "trials": 86,
+      "trials": 80,
       "parts": 4,
       "expected_source": "807863 Effect[1] aura 4 (dummy) BasePoints 99 + 1 = +100% ($s2; Spell.dbc), more than 20 yd away: the dummy stands at 28 yd in both arms.",
       "dummy_distance": 28
@@ -1040,7 +1040,7 @@
         ]
       },
       "critical": false,
-      "trials": 109,
+      "trials": 136,
       "parts": 4,
       "expected_source": "807863 Effect[1] BasePoints 99 + 1 = +100% only beyond 20 yd: at 15 yd the learned talent leaves the hit unchanged (control arm of the claim).",
       "dummy_distance": 15
@@ -1058,6 +1058,91 @@
       "cast_spell": 501009,
       "cast_target": "dummy",
       "read_after_ms": 2300
+    },
+    {
+      "spell": 807863,
+      "name": "Giant Tosser (Spear restores 15% max Energy beyond 20 yd)",
+      "kind": "metric_delta",
+      "variant": "far_energy",
+      "label_suffix": "far_energy",
+      "quote": "Your Headhunter's Spear now restores $807909s1% of your maximum Energy",
+      "trigger_spell": 503406,
+      "gate_spell": 807863,
+      "target": "dummy",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 807909
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "807909 Effect[0] 137 SPELL_EFFECT_ENERGIZE_PCT BasePoints 14 + 1 = 15% of maximum Energy 100 = 15 ($807909s1; Spell.dbc), Headhunter's Spear 503406 at 28 yd.",
+      "dummy_distance": 28,
+      "cast_power": 100,
+      "disable_regeneration": true
+    },
+    {
+      "spell": 807863,
+      "name": "Giant Tosser (no extra Energy within 20 yd)",
+      "kind": "metric_delta",
+      "variant": "near_energy",
+      "label_suffix": "near_energy",
+      "quote": "Your Headhunter's Spear now restores $807909s1% of your maximum Energy",
+      "trigger_spell": 503406,
+      "gate_spell": 807863,
+      "target": "dummy",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 807909
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "807863 grants 807909 only beyond 20 yd: at 15 yd the learned talent restores no Energy through 807909 (control arm).",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "disable_regeneration": true
+    },
+    {
+      "spell": 570236,
+      "name": "Thirst for Battle (Smash restores 25% max Energy)",
+      "kind": "metric_delta",
+      "variant": "smash_energy",
+      "label_suffix": "smash_energy",
+      "quote": "Your Smash now regenerate $560463s1% of your maximum Energy.",
+      "trigger_spell": 501034,
+      "gate_spell": 570236,
+      "target": "dummy",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 560463
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "570236 Effect[0] aura 42 proc trigger 560463 (Effect[0] 137 SPELL_EFFECT_ENERGIZE_PCT BasePoints 24 + 1 = 25% of maximum Energy 100 = 25; Spell.dbc). One Smash hit at the creature dummy 36.",
+      "cast_power": 50,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
