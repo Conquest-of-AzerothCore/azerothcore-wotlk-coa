@@ -12687,6 +12687,81 @@
       "void_on_cast_failure": true,
       "expected_source": "805997 tooltip ${($804143d*1000/$804143t1)*($804143m1*$<scalingbp>+$RAP*0.055)} read by the conformance tooltip reader at the Barbarian reference stats: 3 x (211 x 0.9874 + 183 x 0.055) = 655.24 (804143 BasePoints 210 + 1, scalingbp 0.9874 at level 60, amplitude 2000 over 6000 ms, Spell.dbc), times the Barbarian known aura 887000 +6% damage = 694.55; tolerance 3.5 (0.5%) covers the per-tick integer truncation (3 x 231 = 693). 804143 is a bleed (no armor; the slope entry bleed_rap_slope read 289 per tick at 1183 ranged attack power = (208 + 65.07) x 1.06).",
       "observe_source": "A forced ranged crit of Barbed Spear 560558 with 805997 learned casts 804143 on the dummy (AscensionBarbarianEvents.cpp:189, :270); its 3 ticks are summed by spell_damage_total. The read waits 7500 ms after the cast: the spear's flight delays the first tick, and 6400 ms read 2 ticks (462)."
+    },
+    {
+      "spell": 805804,
+      "kind": "metric_delta",
+      "quote": "Melee auto attacks extend the duration of this effect by $/1000;805806S1 sec, up to a maximum of $805807d.",
+      "trigger_spell": 805804,
+      "gate_spell": 805804,
+      "gate_cast": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          6560,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805804
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "learn": [
+        805804
+      ],
+      "name": "Ramhorn Rage (auto attacks extend it: alive 13.6 s after the cast)",
+      "variant": "cap_held",
+      "label_suffix": "cap_held",
+      "attack_swings": 3,
+      "post_swing_wait_ms": 2000,
+      "expected": 1,
+      "expected_gain": 1,
+      "observe_source": "805804 DurationIndex 27 = 3000 ms; 805807 DurationIndex 8 = 15000 ms ($805807d); each melee auto attack extends 805804 by 2000 ms until its start duration plus the extensions reach the 805807 duration (AscensionBarbarianEvents.cpp:120-132 ExtendLimited, :206 auto-attack gate, :296). Attack-speed fixture (row 337, tool item T5, data only): LeCraft Test Spell Haste 6560 Effect[1] aura 192 MOD_MELEE_RANGED_HASTE +200% (Spell.dbc) set on the caster in both phases, so the 3600 ms weapon swings every 1200 ms and each swing adds more than it costs; without it the aura dies near 9 s (3000 + 2000 per 3600 ms swing). Held arm: read about 13600 ms after the cast (500 + 300 + 3 x 3600 swing wait + 2000 after stopping): alive only through the extensions (base 3000 ms)."
+    },
+    {
+      "spell": 805804,
+      "kind": "metric_delta",
+      "quote": "Melee auto attacks extend the duration of this effect by $/1000;805806S1 sec, up to a maximum of $805807d.",
+      "trigger_spell": 805804,
+      "gate_spell": 805804,
+      "gate_cast": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          6560,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805804
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "learn": [
+        805804
+      ],
+      "name": "Ramhorn Rage (extensions capped at 15 s: gone 16 s after the cast while swinging past 15 s)",
+      "variant": "cap_ends",
+      "label_suffix": "cap_ends",
+      "attack_swings": 4,
+      "post_swing_wait_ms": 800,
+      "expected": 0,
+      "observe_source": "805804 DurationIndex 27 = 3000 ms; 805807 DurationIndex 8 = 15000 ms ($805807d); each melee auto attack extends 805804 by 2000 ms until its start duration plus the extensions reach the 805807 duration (AscensionBarbarianEvents.cpp:120-132 ExtendLimited, :206 auto-attack gate, :296). Attack-speed fixture (row 337, tool item T5, data only): LeCraft Test Spell Haste 6560 Effect[1] aura 192 MOD_MELEE_RANGED_HASTE +200% (Spell.dbc) set on the caster in both phases, so the 3600 ms weapon swings every 1200 ms and each swing adds more than it costs; without it the aura dies near 9 s (3000 + 2000 per 3600 ms swing). End arm: swings continue until about 15200 ms after the cast and the read comes at about 16000 ms: an uncapped aura would still hold; the two arms bracket the cap between 13.6 and 16 s."
     }
   ],
   "player_observations": [],
