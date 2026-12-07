@@ -2781,10 +2781,10 @@
     },
     {
       "spell": 502056,
-      "name": "Meteor disorient: a direct Lava Shard hit removes it",
+      "name": "Meteor disorient survives a small direct hit",
       "kind": "metric_delta",
-      "variant": "break_direct",
-      "label_suffix": "break_direct",
+      "variant": "keep_direct_small",
+      "label_suffix": "keep_direct_small",
       "quote": "Direct damage dealt will break the effect.",
       "trigger_spell": 502056,
       "metric": "aura",
@@ -2792,8 +2792,7 @@
         "spell": 300985
       },
       "before_expected": 1,
-      "expected": 0,
-      "observe_source": "Tooltip \"Direct damage dealt will break the effect\": 300985 on the dummy after Meteor, a direct Lava Shard hit 1500 ms later removes it.",
+      "expected": 1,
       "target": "dummy",
       "measure_actor": "dummy",
       "destination_unit": "dummy",
@@ -2808,15 +2807,35 @@
       "wait_ms": 1500,
       "after_trigger_casts": [
         {
-          "spell": 503237,
+          "spell": 503231,
           "delay_ms": 1500,
           "target": "dummy"
         }
       ],
       "void_on_cast_failure": true,
       "learn": [
-        503237
-      ]
+        503231
+      ],
+      "observe_source": "M-2a-1 (text-align): one direct hit under 200 leaves 300985 on the dummy. Lava Shard rank 1 503231 (BasePoints 44, DieSides 8, 0 spell power) hits once 1500 ms after Meteor; its damage is read in the same scenario and must lie in [1, 199].",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "fields": {
+              "spell": 503231,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 100,
+            "tolerance": 99,
+            "source": "the direct hit landed and is under 200, so it is the small arm of M-2a-1"
+          }
+        ]
+      }
     },
     {
       "spell": 502056,
@@ -12292,6 +12311,105 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 807679,
+      "name": "Reborn from Ash",
+      "kind": "cast_combat",
+      "variant": "revive",
+      "label_suffix": "revive",
+      "quote": "Can be used in combat.",
+      "resurrect": true,
+      "resurrect_amounts": true
+    },
+    {
+      "spell": 807622,
+      "name": "Volcanic Shell",
+      "kind": "offensive_dispel_resist_rate",
+      "variant": "dispel_resist",
+      "label_suffix": "dispel_resist",
+      "quote": "While active, you have $s3% increased resistance to Dispel mechanics.",
+      "buff_spell": 807622,
+      "control_buff_spell": 48161,
+      "treatment_resist_pct": 70,
+      "parts": 6
+    },
+    {
+      "spell": 706877,
+      "name": "Dragon's Bane: Cinderheart crit +6% on a Burning ally",
+      "kind": "hit_ratio",
+      "variant": "burning_crit_heal",
+      "label_suffix": "burning_crit_heal",
+      "quote": "Increases the critical strike chance of Lava Shard and Cinderheart by $s1% against Burning targets.",
+      "observe_spell": 502052,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "ally_distance": 5,
+      "target_health_pct": 30,
+      "rate": "critical",
+      "expected": 0.06,
+      "expected_points": 6,
+      "learn": [
+        502052,
+        706877
+      ],
+      "trials": 56,
+      "parts": 143,
+      "cast_power": 1213,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705109,
+            1
+          ],
+          [
+            807533,
+            0
+          ]
+        ],
+        "aura_amounts": [
+          [
+            705109,
+            0,
+            -100
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705109,
+            1
+          ],
+          [
+            807533,
+            0
+          ]
+        ],
+        "aura_amounts": [
+          [
+            705109,
+            0,
+            -100
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            572160,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected_source": "706877 BasePoints 5 + 1 = 6 ($s1). Artificial precondition (M-2a-5): no real cast puts Blaze on a friendly, so the treatment arm sets the caster's Blaze 572160 (tick set to 1) on the grouped ally before each Cinderheart; the control ally has no aura. Both arms learn the talent, natural crit is 0 (705109 at -100), the ally is refilled to 30% health before each cast."
     }
   ],
   "player_observations": [],
