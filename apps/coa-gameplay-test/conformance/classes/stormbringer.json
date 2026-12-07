@@ -1006,7 +1006,7 @@
       "expected": 1.11866,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 90,
+      "trials": 74,
       "control": {
         "auras": [
           [
@@ -1046,7 +1046,7 @@
       "expected": 1.05873,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 90,
+      "trials": 102,
       "control": {
         "auras": [
           [
@@ -2268,7 +2268,7 @@
       "expected": 1.2,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 20,
+      "trials": 65,
       "learn": [
         560020,
         804020
@@ -2307,7 +2307,7 @@
       "expected": 1.2,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 20,
+      "trials": 74,
       "learn": [
         504634
       ],
@@ -2345,7 +2345,7 @@
       "expected": 1.1,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 20,
+      "trials": 65,
       "learn": [
         560020,
         804020
@@ -2385,7 +2385,7 @@
       "expected": 1.2,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 20,
+      "trials": 65,
       "learn": [
         560020,
         804020
