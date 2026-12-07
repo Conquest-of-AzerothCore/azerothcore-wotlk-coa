@@ -248,7 +248,62 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 301219,
+      "name": "Thunder Grip",
+      "tooltip": "Direct damage dealt now has a $h% chance to apply |cffffffffThunder Grip|r to enemies.@s:301220:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 501395
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 301220,
+      "events_per_proc": 1,
+      "proc_spell_source": "EffectTriggerSpell[0] of 301219 (aura 42 PROC_TRIGGER_SPELL, target caster): Thunder Grip 301220 on the enemy (aura 92 PREVENTS_FLEEING, aura 191 USE_NORMAL_MOVEMENT_SPEED)",
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 301219 ProcFlags 65536, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, HitMask 3, Chance 0 so the DBC ProcChance 30, no Cooldown. Trigger: a landed Call Lightning 501395 (Static spender, fixture in cast_auras), one direct damage event and one roll per cast; M-1-5 W4 chance.",
+      "dbc": {
+        "301219": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "301219": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist (monster linear magic resistance, standing fact of the plan)"
+        },
+        {
+          "spell": 803102,
+          "stacks": 100,
+          "source": "precondition fixture, not the subject: Static 803102 at 100: Call Lightning depletes 50 Static and is refused SPELL_FAILED_NO_POWER (85) below it (cast_auras 501395, AscensionCustomResourceData.h:499-530)"
+        },
+        {
+          "spell": 707050,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Call Lightning CasterAuraSpell 707050 (Static threshold marker 50), set with the Static stacks (cast_auras 501395)"
+        }
+      ]
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
