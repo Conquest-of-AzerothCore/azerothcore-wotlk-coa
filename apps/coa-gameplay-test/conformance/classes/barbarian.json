@@ -2581,6 +2581,1742 @@
         }
       ],
       "observe_source": "560364 Effect[0] aura 42 PROC_TRIGGER_SPELL of 561312 (Spell.dbc, ProcChance 100); 561312 Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT BasePoints 1 + 1... see the value read; StackAmount 10, DurationIndex 28 = 5000 ms. A passive creature striker casts Light of the Naaru 41394 (direct holy damage) at the caster; the control arm unlearns 560364, the treatment arm learns it. Control baseline Dodge 10.72 (reference Agility 133), +2 per stack (561312 effect value 2, c0 verdict ok)."
+    },
+    {
+      "spell": 705171,
+      "name": "Rapid Recovery (Onslaught pulse 2000 -> 1000 ms)",
+      "kind": "metric_delta",
+      "variant": "onslaught_period",
+      "label_suffix": "onslaught_period",
+      "quote": "Your Onslaught's effect now occurs $s1% faster.",
+      "trigger_spell": 801758,
+      "target": "caster",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 801758,
+        "effect": 0
+      },
+      "before_expected": 2000,
+      "expected": 1000,
+      "tolerance": 0.01,
+      "wait_ms": 100,
+      "expire_ms": 100,
+      "observe_source": "705171 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME (misc 19) BasePoints -51 + 1 = -50% on Onslaught 801758; Onslaught Effect[0] aura 24 amplitude 2000 ms (Spell.dbc).",
+      "gate_spell": 705171,
+      "expected_gain": -1000
+    },
+    {
+      "spell": 705171,
+      "name": "Rapid Recovery (Onslaught keeps its 10000 ms duration)",
+      "kind": "metric_delta",
+      "variant": "onslaught_duration_same",
+      "label_suffix": "onslaught_duration_same",
+      "quote": "Your Onslaught's effect now occurs $s1% faster.",
+      "trigger_spell": 801758,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801758
+      },
+      "before_expected": 10000,
+      "expected": 10000,
+      "tolerance": 150,
+      "wait_ms": 100,
+      "expire_ms": 100,
+      "observe_source": "705171 Effect[2] (aura 107 duration +5000 ms) is disabled by AscensionBarbarianCompletion.cpp:99-100; Onslaught lasts 10000 ms (DurationIndex 1) with or without the talent.",
+      "gate_spell": 705171
+    },
+    {
+      "spell": 801758,
+      "name": "Onslaught (Smash is castable after the cast, refused before)",
+      "kind": "metric_delta",
+      "variant": "enrage_state",
+      "label_suffix": "enrage_state",
+      "quote": "Enrage Effect",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501034
+      },
+      "before_expected": 22,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801758 description 'Enrage Effect': Smash 501034 has CasterAuraState 17 (AURA_STATE_ENRAGE, SharedDefines.h:1410) and is refused with SPELL_FAILED_CASTER_AURASTATE 22 without it; after a real cast of 801758 the Smash cast reads 0.",
+      "expected_gain": -22,
+      "setup_casts": [
+        801758
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_in_before": true
+    },
+    {
+      "spell": 801761,
+      "name": "Unbridled Rage (Smash is castable after the cast, refused before)",
+      "kind": "metric_delta",
+      "variant": "enrage_state",
+      "label_suffix": "enrage_state",
+      "quote": "Enrage Effect",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501034
+      },
+      "before_expected": 22,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801761 description 'Enrage Effect': Smash 501034 has CasterAuraState 17 (AURA_STATE_ENRAGE, SharedDefines.h:1410) and is refused with SPELL_FAILED_CASTER_AURASTATE 22 without it; after a real cast of 801761 the Smash cast reads 0.",
+      "expected_gain": -22,
+      "setup_casts": [
+        801761
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_in_before": true
+    },
+    {
+      "spell": 801768,
+      "name": "Battle Vigor (Smash is castable after the cast, refused before)",
+      "kind": "metric_delta",
+      "variant": "enrage_state",
+      "label_suffix": "enrage_state",
+      "quote": "Enrage Effect",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501034
+      },
+      "before_expected": 22,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801768 description 'Enrage Effect': Smash 501034 has CasterAuraState 17 (AURA_STATE_ENRAGE, SharedDefines.h:1410) and is refused with SPELL_FAILED_CASTER_AURASTATE 22 without it; after a real cast of 801768 the Smash cast reads 0.",
+      "expected_gain": -22,
+      "setup_casts": [
+        801768
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_in_before": true
+    },
+    {
+      "spell": 501034,
+      "name": "Smash (Requires Enraged: refused 22 unenraged, castable after Unbridled Rage)",
+      "kind": "metric_delta",
+      "variant": "requires_enraged",
+      "label_suffix": "requires_enraged",
+      "quote": "Requires Enraged",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501034
+      },
+      "before_expected": 22,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "501034 CasterAuraState 17 (AURA_STATE_ENRAGE, SharedDefines.h:1410): refused with SPELL_FAILED_CASTER_AURASTATE 22 without an Enrage effect; after a real cast of Unbridled Rage 801761 the cast reads 0.",
+      "expected_gain": -22,
+      "setup_casts": [
+        801761
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_in_before": true
+    },
+    {
+      "spell": 501062,
+      "name": "Ancestral Roar (Requires Enraged: refused 22 unenraged, castable after Unbridled Rage)",
+      "kind": "metric_delta",
+      "variant": "requires_enraged",
+      "label_suffix": "requires_enraged",
+      "quote": "Requires Enraged",
+      "trigger_spell": 501062,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501062
+      },
+      "before_expected": 22,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "501062 CasterAuraState 17 (AURA_STATE_ENRAGE, SharedDefines.h:1410): refused with SPELL_FAILED_CASTER_AURASTATE 22 without an Enrage effect; after a real cast of Unbridled Rage 801761 the cast reads 0.",
+      "expected_gain": -22,
+      "setup_casts": [
+        801761
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_in_before": true
+    },
+    {
+      "spell": 801759,
+      "name": "Outrage (Requires Enraged: refused 22 unenraged, castable after Unbridled Rage)",
+      "kind": "metric_delta",
+      "variant": "requires_enraged",
+      "label_suffix": "requires_enraged",
+      "quote": "Requires Enraged",
+      "trigger_spell": 801759,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801759
+      },
+      "before_expected": 22,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801759 CasterAuraState 17 (AURA_STATE_ENRAGE, SharedDefines.h:1410): refused with SPELL_FAILED_CASTER_AURASTATE 22 without an Enrage effect; after a real cast of Unbridled Rage 801761 the cast reads 0.",
+      "expected_gain": -22,
+      "setup_casts": [
+        801761
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_in_before": true
+    },
+    {
+      "spell": 801758,
+      "name": "Onslaught (25 instant + 5 pulses of 20 = 125 Energy over 10 s)",
+      "kind": "metric_delta",
+      "variant": "energy_total",
+      "label_suffix": "energy_total",
+      "quote": "Become enraged, instantly generating $s2 Energy plus an additional $s1 Energy every $t1 sec for $d.",
+      "trigger_spell": 801758,
+      "target": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 801758
+      },
+      "before_expected": 0,
+      "expected": 125,
+      "tolerance": 0,
+      "wait_ms": 11500,
+      "expire_ms": 500,
+      "observe_source": "801758 Effect[1] SPELL_EFFECT_ENERGIZE BasePoints 24 + 1 = 25 ($s2); Effect[0] aura 24 PERIODIC_ENERGIZE BasePoints 19 + 1 = 20 every 2000 ms ($s1, $t1) for 10000 ms (DurationIndex 1): 25 + 5 x 20 = 125 (Spell.dbc).",
+      "void_on_cast_failure": true,
+      "expected_gain": 125,
+      "cast_power": 0,
+      "disable_regeneration": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 801758,
+      "name": "Onslaught (6 energize events: 1 instant and 5 pulses)",
+      "kind": "metric_delta",
+      "variant": "energy_count",
+      "label_suffix": "energy_count",
+      "quote": "Become enraged, instantly generating $s2 Energy plus an additional $s1 Energy every $t1 sec for $d.",
+      "trigger_spell": 801758,
+      "target": "caster",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 801758
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 11500,
+      "expire_ms": 500,
+      "observe_source": "801758: one SPELL_EFFECT_ENERGIZE at cast and one PERIODIC_ENERGIZE pulse every 2000 ms for 10000 ms = 1 + 5 events.",
+      "void_on_cast_failure": true,
+      "expected_gain": 6,
+      "cast_power": 0,
+      "disable_regeneration": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 705171,
+      "name": "Rapid Recovery (Onslaught: 25 + 10 pulses of 20 = 225 Energy)",
+      "kind": "metric_delta",
+      "variant": "energy_faster",
+      "label_suffix": "energy_faster",
+      "quote": "Your Onslaught's effect now occurs $s1% faster.",
+      "trigger_spell": 801758,
+      "target": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 801758
+      },
+      "before_expected": 125,
+      "expected": 350,
+      "tolerance": 0,
+      "wait_ms": 11500,
+      "expire_ms": 500,
+      "observe_source": "705171 SPELLMOD_ACTIVATION_TIME -50%: pulse every 1000 ms for 10000 ms = 10 pulses of 20 after the instant 25 (Spell.dbc 801758); the control reads the base 125.",
+      "gate_spell": 705171,
+      "cast_power": 0,
+      "disable_regeneration": true,
+      "expected_gain": 225
+    },
+    {
+      "spell": 800152,
+      "name": "Hodir's Wrath (restores 100% of max Energy)",
+      "kind": "metric_delta",
+      "variant": "energy_pct",
+      "label_suffix": "energy_pct",
+      "quote": "and restoring $s1% of your maximum Energy.",
+      "trigger_spell": 800152,
+      "target": "dummy",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 800152
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "800152 Effect[0] SPELL_EFFECT_ENERGIZE_PCT (137) BasePoints 99 + 1 = 100% of max Energy 100 (Spell.dbc).",
+      "void_on_cast_failure": true,
+      "expected_gain": 100,
+      "cast_power": 0,
+      "disable_regeneration": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 800193,
+      "name": "Battle Rhythm (ability crit generates 5 Energy)",
+      "kind": "metric_delta",
+      "variant": "crit_energy",
+      "label_suffix": "crit_energy",
+      "quote": "Critical strikes with abilities now generate $800951s1 Energy.",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 800951
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "800193 Effect[0] aura 42 PROC_TRIGGER_SPELL 800951; 800951 Effect[0] SPELL_EFFECT_ENERGIZE BasePoints 4 + 1 = 5 (Spell.dbc). One forced-crit Smash 501034; the control arm is the same crit before the learn.",
+      "gate_spell": 800193,
+      "expected_gain": 5,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "disable_regeneration": true
+    },
+    {
+      "spell": 801767,
+      "name": "Bloodbound (Warband cooldown 90000 -> 60000)",
+      "kind": "cost_gate",
+      "variant": "warband_cooldown",
+      "label_suffix": "warband_cooldown",
+      "quote": "Reduces the cooldown of your Warband by $/1000;s1 sec",
+      "gated_spell": 560883,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "target": "dummy",
+      "margin_ms": 3000
+    },
+    {
+      "spell": 801767,
+      "name": "Bloodbound (Ancestral Roar cooldown 25000 -> 20000)",
+      "kind": "cost_gate",
+      "variant": "roar_cooldown",
+      "label_suffix": "roar_cooldown",
+      "quote": "and Ancestral Roar by $/1000;s2 sec.",
+      "gated_spell": 501062,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "target": "dummy",
+      "margin_ms": 3000,
+      "cast_auras": [
+        {
+          "spell": 501062,
+          "auras": [
+            705213
+          ],
+          "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+        }
+      ]
+    },
+    {
+      "spell": 561394,
+      "name": "Smasher (Skull Smash cost 30 -> 0)",
+      "kind": "cost_gate",
+      "variant": "skull_smash_cost",
+      "label_suffix": "skull_smash_cost",
+      "quote": "Removes the Energy cost from Skull Smash.",
+      "gated_spell": 560532,
+      "resource": "power",
+      "reduction": 30,
+      "target": "dummy"
+    },
+    {
+      "spell": 801761,
+      "name": "Unbridled Rage (Smash +10% Physical damage)",
+      "kind": "hit_ratio",
+      "variant": "damage_pct",
+      "label_suffix": "damage_pct",
+      "quote": "Become enraged, increasing your Physical damage by $s1% for $d.",
+      "expected": 1.1,
+      "observe_spell": 501034,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 2,
+      "expected_source": "801761 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE (misc 1 Physical) BasePoints 9 + 1 = 10% ($s1, Spell.dbc); Smash 501034 is Physical. The control carries the neutral Enrage 705213, the treatment adds 801761."
+    },
+    {
+      "spell": 801759,
+      "name": "Outrage (haste +20%: attack time 3600 -> 3000 ms)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "Increases your haste and critical strike chance by $s3%,",
+      "trigger_spell": 801759,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3600,
+      "expected": 3000,
+      "tolerance": 20,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "observe_source": "801759 Effect[2] aura 192 MOD_MELEE_RANGED_HASTE BasePoints 19 + 1 = 20% ($s3, Spell.dbc): the reference weapon speed 3600 ms becomes 3600 / 1.2 = 3000 ms.",
+      "void_on_cast_failure": true,
+      "expected_gain": -600,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801759,
+      "name": "Outrage (critical strike chance +20 points)",
+      "kind": "metric_delta",
+      "variant": "crit",
+      "label_suffix": "crit",
+      "quote": "Increases your haste and critical strike chance by $s3%,",
+      "trigger_spell": 801759,
+      "target": "caster",
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 4,
+      "expected": 24,
+      "tolerance": 0.6,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "observe_source": "801759 Effect[0] aura 290 MOD_ALL_CRIT_CHANCE BasePoints 19 + 1 = 20% (Spell.dbc; the tooltip's $s3 is 20 for the pair): the caster's melee crit chance rises by 20 points.",
+      "void_on_cast_failure": true,
+      "expected_gain": 20,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801759,
+      "name": "Outrage (damage taken +30%)",
+      "kind": "metric_delta",
+      "variant": "taken",
+      "label_suffix": "taken",
+      "quote": "but increases your damage taken by $s2% for $d.",
+      "trigger_spell": 801759,
+      "target": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 801759,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "observe_source": "801759 Effect[1] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints 29 + 1 = 30 ($s2, Spell.dbc).",
+      "void_on_cast_failure": true,
+      "expected_gain": 30,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801768,
+      "name": "Battle Vigor (maximum health +40%)",
+      "kind": "metric_delta",
+      "variant": "max_health",
+      "label_suffix": "max_health",
+      "quote": "gaining $s3% increased maximum health.",
+      "trigger_spell": 801768,
+      "target": "caster",
+      "metric": "max_health",
+      "fields": {},
+      "before_expected": 1000,
+      "expected": 1400,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801768 Effect[2] aura 133 BasePoints 39 + 1 = 40% (Spell.dbc); reference max health read before and after a real cast.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "expected_ratio": 1.4
+    },
+    {
+      "spell": 705202,
+      "name": "Strength of Goria (Unbridled Rage grants Born in Blood)",
+      "kind": "metric_delta",
+      "variant": "born_aura",
+      "label_suffix": "born_aura",
+      "quote": "Casting Unbridled Rage now grants you Born in Blood.",
+      "trigger_spell": 801761,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 2000,
+      "observe_source": "705202 Effect[0] and Effect[1] aura 42 PROC_TRIGGER_SPELL 560521 (Spell.dbc); the talent is learned between the control cast and the treatment cast of Unbridled Rage 801761.",
+      "gate_spell": 705202,
+      "expected_gain": 1
+    },
+    {
+      "spell": 705202,
+      "name": "Strength of Goria (Born in Blood energizes 3 x 4 = 12 Energy)",
+      "kind": "metric_delta",
+      "variant": "born_energy",
+      "label_suffix": "born_energy",
+      "quote": "Casting Unbridled Rage now grants you Born in Blood.",
+      "trigger_spell": 801761,
+      "target": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0,
+      "wait_ms": 4800,
+      "expire_ms": 2000,
+      "observe_source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 2 + 1 = 3 every 1000 ms for 4000 ms (DurationIndex 35): 4 x 3 = 12 (Spell.dbc).",
+      "gate_spell": 705202,
+      "expected_gain": 12,
+      "cast_power": 0,
+      "disable_regeneration": true
+    },
+    {
+      "spell": 801549,
+      "name": "Thick Skull (a direct hit while active grants Born in Blood)",
+      "kind": "metric_delta",
+      "variant": "born_on_hit",
+      "label_suffix": "born_on_hit",
+      "quote": "Your thick skull makes you immune to all stun and horrify effects for $d and while active taking direct damage grants you Born in Blood.",
+      "trigger_spell": 801549,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "801549 Effect[2] aura 42 PROC_TRIGGER_SPELL 560521 (Spell.dbc): a direct hit taken while the aura is active grants Born in Blood.",
+      "void_on_cast_failure": true,
+      "expected_gain": 1,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 10000,
+        "max_health": 10000,
+        "after_trigger_ms": 600,
+        "count": 1,
+        "wait_ms": 200
+      }
+    },
+    {
+      "spell": 801549,
+      "name": "Thick Skull (usable while stunned)",
+      "kind": "cast_state",
+      "quote": "Usable while stunned.",
+      "state_aura": 56,
+      "control_spell": 801761,
+      "blocked_result": 108
+    },
+    {
+      "spell": 801549,
+      "name": "Thick Skull (Born in Blood energizes 12 Energy)",
+      "kind": "metric_delta",
+      "variant": "born_energy",
+      "label_suffix": "born_energy",
+      "quote": "while active taking direct damage grants you Born in Blood.",
+      "trigger_spell": 801549,
+      "target": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0,
+      "wait_ms": 5200,
+      "expire_ms": 500,
+      "observe_source": "560521 Effect[1] PERIODIC_ENERGIZE 3 x 4 ticks = 12 (Spell.dbc), after one direct hit while 801549 is active.",
+      "void_on_cast_failure": true,
+      "expected_gain": 12,
+      "cast_in_before": false,
+      "cast_power": 0,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 41394,
+        "health": 10000,
+        "max_health": 10000,
+        "after_trigger_ms": 600,
+        "count": 1,
+        "wait_ms": 200
+      }
+    },
+    {
+      "spell": 705169,
+      "name": "Unrelenting (Smash +5% Physical damage dealt)",
+      "kind": "hit_ratio",
+      "variant": "damage_dealt",
+      "label_suffix": "damage_dealt",
+      "quote": "Increases your Physical damage dealt and taken by $s1%.",
+      "expected": 1.05,
+      "observe_spell": 501034,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          705169
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 2,
+      "expected_source": "705169 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE (misc 1 Physical) BasePoints 4 + 1 = 5% ($s1, Spell.dbc); Smash 501034 is Physical."
+    },
+    {
+      "spell": 705169,
+      "name": "Unrelenting (Physical damage taken +5%)",
+      "kind": "metric_delta",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "quote": "Increases your Physical damage dealt and taken by $s1%.",
+      "trigger_spell": 60235,
+      "target": "dummy",
+      "metric": "melee_damage_taken",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 1000,
+      "expected": 1050,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705169 Effect[1] aura 87 MOD_DAMAGE_PERCENT_TAKEN (misc 1 Physical) BasePoints 4 + 1 = +5% ($s1, Spell.dbc): the damage-taken calculation of a fixed 1000 from the dummy.",
+      "gate_spell": 705169,
+      "expected_gain": 50
+    },
+    {
+      "spell": 706354,
+      "name": "Face Smasher (ability crit cuts Battle Vigor cooldown)",
+      "kind": "metric_delta",
+      "variant": "vigor_cooldown",
+      "label_suffix": "vigor_cooldown",
+      "quote": "Your ability critical strikes now reduce the cooldown of your Battle Vigor and Thick Skull by $/1000;562323s1 sec.",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 801768
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "706354 Effect[0] aura 42 PROC_TRIGGER_SPELL 562323; 562323 Effect[0] effect 165 BasePoints -1001 = -1000 ms on Battle Vigor 801768 (Spell.dbc). Battle Vigor is cast for real before each forced-crit Smash; the cooldown-modify packet count is read.",
+      "gate_spell": 706354,
+      "expected_gain": 1,
+      "setup_casts": [
+        801768
+      ],
+      "setup_wait_ms": 1700,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 706354,
+      "name": "Face Smasher (ability crit cuts Thick Skull cooldown)",
+      "kind": "metric_delta",
+      "variant": "skull_cooldown",
+      "label_suffix": "skull_cooldown",
+      "quote": "Your ability critical strikes now reduce the cooldown of your Battle Vigor and Thick Skull by $/1000;562323s1 sec.",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 801549
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "706354 Effect[0] aura 42 PROC_TRIGGER_SPELL 562323; 562323 Effect[1] effect 165 BasePoints -1001 = -1000 ms on Thick Skull 801549 (Spell.dbc). Thick Skull is cast for real before each forced-crit Smash.",
+      "gate_spell": 706354,
+      "expected_gain": 1,
+      "setup_casts": [
+        801549
+      ],
+      "setup_wait_ms": 1700,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 560456,
+      "name": "Athleticism (Energy regeneration +25%)",
+      "kind": "metric_delta",
+      "variant": "regen",
+      "label_suffix": "regen",
+      "quote": "Increases your Energy regeneration by $s1%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 10,
+      "expected": 12.5,
+      "tolerance": 0.06,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "observe_source": "560456 Effect[0] aura 110 MOD_POWER_REGEN_PERCENT (misc 3 Energy) BasePoints 24 + 1 = +25% (Spell.dbc): Energy regained over a fixed 6000 ms from 0 before and after a real learn.",
+      "gate_spell": 560456,
+      "expected_ratio": 1.25,
+      "phase_power": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "spell": 805821,
+      "name": "Blood and Glory (a hit at or below 35% health grants 805822)",
+      "kind": "metric_delta",
+      "variant": "glory_low",
+      "label_suffix": "glory_low",
+      "quote": "Taking damage while at or below 35% maximum health now grants you $805822s2% increased healing received",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805822
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "805821 Effect[0] aura 42 PROC_TRIGGER_SPELL 805822 (Spell.dbc); 805822 CasterAuraState 13 (health at or below 35%): the caster is struck at 30% health.",
+      "gate_spell": 805821,
+      "expected_gain": 1,
+      "strike": {
+        "spell": 41394,
+        "health": 3000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300,
+        "in_before": true
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 805821,
+      "name": "Blood and Glory (no grant above 35% health)",
+      "kind": "metric_delta",
+      "variant": "glory_high",
+      "label_suffix": "glory_high",
+      "quote": "Taking damage while at or below 35% maximum health now grants you $805822s2% increased healing received",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805822
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "805821 acts only at or below 35% maximum health: the caster struck at 90% health reads 805822 absent after the learn.",
+      "gate_spell": 805821,
+      "strike": {
+        "spell": 41394,
+        "health": 9000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300,
+        "in_before": true
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 706353,
+      "name": "Unstoppable Rage (Unbridled Rage lasts 10000 ms)",
+      "kind": "metric_delta",
+      "variant": "rage_expiry",
+      "label_suffix": "rage_expiry",
+      "quote": "Increases the duration of Unbridled Rage by $/1000;s1 sec.",
+      "trigger_spell": 801761,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 801761
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9600,
+      "expire_ms": 500,
+      "observe_source": "706353 SPELLMOD_DURATION +2000 ms on Unbridled Rage 801761 (DurationIndex 31 = 8000 ms): held at 9600 ms and gone by 10400 ms.",
+      "gate_spell": 706353,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9500,
+          9900
+        ],
+        "expired": [
+          10100,
+          10700
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 707583,
+      "name": "Bloody Onslaught (Onslaught lasts 16000 ms)",
+      "kind": "metric_delta",
+      "variant": "onslaught_expiry",
+      "label_suffix": "onslaught_expiry",
+      "quote": "Increases the duration of Onslaught by $/1000;s2 sec.",
+      "trigger_spell": 801758,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 801758
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 15600,
+      "expire_ms": 500,
+      "observe_source": "707583 SPELLMOD_DURATION +6000 ms on Onslaught 801758 (DurationIndex 1 = 10000 ms): held at 15600 ms and gone by 16400 ms.",
+      "gate_spell": 707583,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          15500,
+          15900
+        ],
+        "expired": [
+          16100,
+          16700
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 800193,
+      "name": "Battle Rhythm (two crits inside 8 s give 2 x 5 Energy)",
+      "kind": "metric_delta",
+      "variant": "crit_energy_twice",
+      "label_suffix": "crit_energy_twice",
+      "quote": "Critical strikes with abilities now generate $800951s1 Energy.",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 800951
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Tooltip: every ability critical strike generates 5 Energy; two forced-crit Smash casts 3200 ms apart (inside the 8000 ms RecoveryTime of 800951, which does not gate a triggered cast) give 2 x 5 = 10.",
+      "gate_spell": 800193,
+      "expected_gain": 10,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "after_trigger_casts": [
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 3200,
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ]
+    },
+    {
+      "spell": 801761,
+      "name": "Unbridled Rage (lasts 8000 ms)",
+      "kind": "metric_delta",
+      "variant": "expiry",
+      "label_suffix": "expiry",
+      "quote": "Become enraged, increasing your Physical damage by $s1% for $d.",
+      "trigger_spell": 801761,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 801761
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7600,
+      "expire_ms": 500,
+      "observe_source": "801761 DurationIndex 31 = 8000 ms (SpellDuration.dbc): held at 7600 ms and gone by 8400 ms.",
+      "gate_spell": 801761,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7500,
+          7900
+        ],
+        "expired": [
+          8100,
+          8700
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 801759,
+      "name": "Outrage (lasts 10000 ms)",
+      "kind": "metric_delta",
+      "variant": "expiry",
+      "label_suffix": "expiry",
+      "quote": "but increases your damage taken by $s2% for $d.",
+      "trigger_spell": 801759,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 801759
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9600,
+      "expire_ms": 500,
+      "observe_source": "801759 DurationIndex 1 = 10000 ms (SpellDuration.dbc): held at 9600 ms and gone by 10400 ms.",
+      "gate_spell": 801759,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9500,
+          9900
+        ],
+        "expired": [
+          10100,
+          10700
+        ]
+      },
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 801768,
+      "name": "Battle Vigor (Enrage lasts 15000 ms)",
+      "kind": "metric_delta",
+      "variant": "expiry",
+      "label_suffix": "expiry",
+      "quote": "Enrage for $d,",
+      "trigger_spell": 801768,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 801768
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14600,
+      "expire_ms": 500,
+      "observe_source": "801768 DurationIndex 8 = 15000 ms (SpellDuration.dbc): held at 14600 ms and gone by 15400 ms.",
+      "gate_spell": 801768,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          14500,
+          14900
+        ],
+        "expired": [
+          15100,
+          15700
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 801549,
+      "name": "Thick Skull (immune to stun and horror for 10000 ms)",
+      "kind": "metric_delta",
+      "variant": "expiry",
+      "label_suffix": "expiry",
+      "quote": "Your thick skull makes you immune to all stun and horrify effects for $d and while active taking direct damage grants you Born in Blood.",
+      "trigger_spell": 801549,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 801549
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9600,
+      "expire_ms": 500,
+      "observe_source": "801549 DurationIndex 1 = 10000 ms (SpellDuration.dbc): held at 9600 ms and gone by 10400 ms.",
+      "gate_spell": 801549,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9500,
+          9900
+        ],
+        "expired": [
+          10100,
+          10700
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 806228,
+      "name": "Defiance (lasts 15000 ms)",
+      "kind": "metric_delta",
+      "variant": "expiry",
+      "label_suffix": "expiry",
+      "quote": "Attempt to defy death, reducing all damage taken by 30% to 80% based on your current missing health for $d.",
+      "trigger_spell": 806228,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 806228
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14600,
+      "expire_ms": 500,
+      "observe_source": "806228 DurationIndex 8 = 15000 ms (SpellDuration.dbc): held at 14600 ms and gone by 15400 ms.",
+      "gate_spell": 806228,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          14500,
+          14900
+        ],
+        "expired": [
+          15100,
+          15700
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 570122,
+      "name": "Smash Lock (opens a locked lockbox)",
+      "kind": "metric_delta",
+      "variant": "smash_lock",
+      "label_suffix": "smash_lock",
+      "quote": "Target a locked chest or item to smash them open!",
+      "trigger_spell": 570122,
+      "target": "caster",
+      "metric": "loot_count",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "570122 Effect[0] SPELL_EFFECT_OPEN_LOCK (33) misc 1 (lockpicking) BasePoints 4 + 5 per level (Spell.dbc): a locked Steel Lockbox 4637 is granted, targeted and opened.",
+      "gate_spell": 570122,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "locked_item": {
+        "item": 4637
+      },
+      "after_at_least": 1,
+      "measure_actor": "caster"
+    },
+    {
+      "spell": 560883,
+      "name": "Warband (lasts 12000 ms)",
+      "kind": "metric_delta",
+      "variant": "expiry",
+      "label_suffix": "expiry",
+      "quote": "Bring all nearby allies into the warband for $d,",
+      "trigger_spell": 560883,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560883
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11600,
+      "expire_ms": 500,
+      "observe_source": "560883 DurationIndex 29 = 12000 ms (SpellDuration.dbc): held at 11600 ms and gone by 12400 ms.",
+      "gate_spell": 560883,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          11500,
+          11900
+        ],
+        "expired": [
+          12100,
+          12700
+        ]
+      },
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 560883,
+      "name": "Warband (Born in Blood applied every 3000 ms: 4 times in the first 9500 ms)",
+      "kind": "metric_delta",
+      "variant": "born_period",
+      "label_suffix": "born_period",
+      "quote": "granting them Born in Blood, repeating every $t1 sec.",
+      "trigger_spell": 560883,
+      "target": "caster",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "observe_source": "560883 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 560521 amplitude 3000 ms, AttributesEx5 512 SPELL_ATTR5_EXTRA_INITIAL_PERIOD (Spell.dbc): applications of Born in Blood on the caster at 0, 3000, 6000 and 9000 ms are 4 within 9500 ms.",
+      "void_on_cast_failure": true,
+      "expected_gain": 4,
+      "cast_in_before": false,
+      "cast_power": 100
+    },
+    {
+      "spell": 803814,
+      "name": "Carnage (Barbaric Whirl cost 30 -> 15)",
+      "kind": "cost_gate",
+      "variant": "whirl_cost",
+      "label_suffix": "whirl_cost",
+      "quote": "You prepare yourself to dominate your foes, reducing your Energy costs by $s1%",
+      "gated_spell": 500453,
+      "resource": "power",
+      "reduction": 15,
+      "target": "dummy",
+      "talent_aura": 803814,
+      "talent_cast": true
+    },
+    {
+      "spell": 801759,
+      "name": "Outrage (one Physical crit extends it by 1000 ms: 11000 ms)",
+      "kind": "metric_delta",
+      "variant": "extend_one",
+      "label_suffix": "extend_one",
+      "quote": "Physical critical strikes extend this effect by $/1000;560016s1 sec,",
+      "trigger_spell": 801759,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801759
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8800,
+      "expire_ms": 500,
+      "observe_source": "560016 Effect[0] SPELL_EFFECT_277 (177) BasePoints 999 + 1 = +1000 ms on Outrage 801759 (Spell.dbc); one forced-crit Smash at 1800 ms: held at 10600 ms, gone by 11400 ms.",
+      "gate_spell": 801759,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          10500,
+          10900
+        ],
+        "expired": [
+          11100,
+          11700
+        ]
+      },
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "melee",
+      "learn": [
+        501034
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1800,
+          "reset_cooldown": true
+        }
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 807861,
+      "name": "Savage Cadence (one direct crit extends Unbridled Rage by 500 ms: 8500 ms)",
+      "kind": "metric_delta",
+      "variant": "crit_extend",
+      "label_suffix": "crit_extend",
+      "quote": "Direct critical strikes now extend the duration of your Unbridled Rage by $/1000;577977S1 sec.",
+      "trigger_spell": 801761,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801761
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 6400,
+      "expire_ms": 500,
+      "observe_source": "807861 Effect[0] aura 42 PROC_TRIGGER_SPELL 577977; 577977 Effect[0] effect 177 BasePoints 499 + 1 = +500 ms on Unbridled Rage 801761 (DurationIndex 31 = 8000 ms, Spell.dbc); one forced-crit Smash at 1800 ms: held at 8100 ms, gone by 8800 ms.",
+      "gate_spell": 807861,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          8100,
+          8450
+        ],
+        "expired": [
+          8800,
+          9400
+        ]
+      },
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "melee",
+      "learn": [
+        501034
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1800,
+          "reset_cooldown": true
+        }
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 801759,
+      "name": "Outrage cap, current server (12 crits: gone at 20000 ms)",
+      "kind": "metric_delta",
+      "variant": "cap_server",
+      "label_suffix": "cap_server",
+      "quote": "Physical critical strikes extend this effect by $/1000;560016s1 sec,",
+      "trigger_spell": 801759,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801759
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1300,
+      "expire_ms": 500,
+      "observe_source": "801759 DurationIndex 1 = 10000 ms; AscensionBarbarianEvents.cpp ExtendBudget(1000, 10000) on 801759 without 300497: 12 forced-crit Smash casts at 1500 ms spacing (first at 1800 ms) end at base 10000 + 10 x 1000 = 20000 ms on the current server.",
+      "gate_spell": 801759,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          19500,
+          19900
+        ],
+        "expired": [
+          20100,
+          20700
+        ]
+      },
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "melee",
+      "learn": [
+        501034
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1800,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        }
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 300497,
+      "name": "Outrage cap with Bloodthirsty, current server (12 crits: gone at 30000 ms)",
+      "kind": "metric_delta",
+      "variant": "cap_bloodthirsty",
+      "label_suffix": "cap_bloodthirsty",
+      "quote": "Increases the effectiveness of your Outrage by $s1%.",
+      "trigger_spell": 801759,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801759
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11300,
+      "expire_ms": 500,
+      "observe_source": "300497 Effect[0] aura 108 SPELLMOD (misc 3, class mask 64 / 65536, +100%); AscensionBarbarianEvents.cpp ExtendBudget(OutrageExtension, 20000) with 300497: 12 forced-crit Smash casts end at the current server value base 10000 + 20000 = 30000 ms when each crit grants 2000 ms.",
+      "gate_spell": 300497,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          29500,
+          29900
+        ],
+        "expired": [
+          30100,
+          30700
+        ]
+      },
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "melee",
+      "learn": [
+        501034
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1800,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "reset_cooldown": true
+        }
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 561360,
+      "name": "Mak'Gora (a crit on an enemy above 80% challenges it)",
+      "kind": "metric_delta",
+      "variant": "challenge_high",
+      "label_suffix": "challenge_high",
+      "quote": "Critical strikes on enemies above 80% or below 20% health now challenges them to a Mak'Gora.",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 803908
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "561360 Effect[1] aura 42 PROC_TRIGGER_SPELL 803908 (Spell.dbc); the dummy is at full health, above 80%.",
+      "gate_spell": 561360,
+      "expected_gain": 1,
+      "measure_actor": "dummy",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 561360,
+      "name": "Mak'Gora (a crit on an enemy below 20% challenges it)",
+      "kind": "metric_delta",
+      "variant": "challenge_low",
+      "label_suffix": "challenge_low",
+      "quote": "Critical strikes on enemies above 80% or below 20% health now challenges them to a Mak'Gora.",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801753
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "561360 Effect[0] aura 42 PROC_TRIGGER_SPELL 801753 (Spell.dbc); the dummy is held at 15% health.",
+      "gate_spell": 561360,
+      "expected_gain": 1,
+      "phase_target_health_pct": [
+        99,
+        15
+      ],
+      "measure_actor": "dummy",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 561360,
+      "name": "Mak'Gora (a crit on an enemy at 50% does not challenge it)",
+      "kind": "metric_delta",
+      "variant": "challenge_mid",
+      "label_suffix": "challenge_mid",
+      "quote": "Critical strikes on enemies above 80% or below 20% health now challenges them to a Mak'Gora.",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801753
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "561360 challenges only above 80% or below 20% health: at 50% the crit leaves 801753 absent (the 803908 variant is read separately).",
+      "gate_spell": 561360,
+      "phase_target_health_pct": [
+        99,
+        50
+      ],
+      "measure_actor": "dummy",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
