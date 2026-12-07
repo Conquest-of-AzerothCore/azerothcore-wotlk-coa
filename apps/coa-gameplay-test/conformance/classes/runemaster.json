@@ -22824,6 +22824,1713 @@
       "setup_wait_ms": 1700,
       "after_at_least": 4355,
       "after_at_most": 4419
+    },
+    {
+      "spell": 500270,
+      "name": "Echo Rune (the marker aura lasts 20 sec)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Mark your current location with an echo rune for $d.",
+      "trigger_spell": 500270,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500270,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500270 DurationIndex 18 = 20000 ms ($d). Effect[1]/[2] aura 4 DUMMY at the caster (TargetA 1) carry the marker aura 500270 on the caster. One real Echo Rune; the aura read on the caster at 19500 ms (present) and 1000 ms later (gone), the stated end 20000 ms inside the game time windows.",
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          19300,
+          19800
+        ],
+        "expired": [
+          20400,
+          20800
+        ]
+      },
+      "cast_power": 1000,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 500296,
+      "name": "Power Engraving (lasts 20 sec)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Create a Power Engraving beneath you for $d,",
+      "trigger_spell": 500296,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500296,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500296 DurationIndex 18 = 20000 ms ($d). Effect[0..2] PERSISTENT_AREA_AURA (aura 79/290/21) on the caster standing in the area (TargetB 31). One real Power Engraving beneath the caster; the aura 500296 read on the caster at 19500 ms (present) and 1000 ms later (gone).",
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          19300,
+          19800
+        ],
+        "expired": [
+          20400,
+          20800
+        ]
+      },
+      "cast_power": 1000,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 500464,
+      "name": "Guarding Rune (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Lasts $d.",
+      "trigger_spell": 500464,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500464,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500464 DurationIndex 8 = 15000 ms ($d). Effect[0] PERSISTENT_AREA_AURA (aura 87, TargetB 31) on the caster standing in the rune. One real Guarding Rune at the caster's feet; the aura 500464 read on the caster at 14500 ms (present) and 1000 ms later (gone).",
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          14300,
+          14800
+        ],
+        "expired": [
+          15400,
+          15800
+        ]
+      },
+      "cast_power": 1000,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 500671,
+      "name": "Phase Out (the improved stealth lasts 6 sec)",
+      "kind": "metric_delta",
+      "variant": "stealth_lasts",
+      "label_suffix": "stealth_lasts",
+      "quote": "Disappear from sight, entering an improved stealth for $560269d and applying Runeshroud.",
+      "trigger_spell": 500671,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 560269,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500671 Effect[0] TRIGGER_SPELL 560269, whose DurationIndex 32 = 6000 ms ($560269d); 560269 carries aura 16 (stealth) and aura 31 and the 500288 Runeshroud link. One real Phase Out; the aura 560269 read on the caster at 5500 ms (present) and 1000 ms later (gone).",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          5500,
+          5900
+        ],
+        "expired": [
+          6200,
+          6600
+        ]
+      },
+      "cast_power": 1000,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 520099,
+      "name": "Glyphic Overload (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Lasts $d.",
+      "trigger_spell": 520099,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 520099,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520099 DurationIndex 8 = 15000 ms ($d). One real Glyphic Overload (the Glyphic weapon set of the other entries of the spell); the aura 520099 read on the caster at 14500 ms (present) and 1000 ms later (gone).",
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          14300,
+          14800
+        ],
+        "expired": [
+          15400,
+          15800
+        ]
+      },
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 560036,
+      "name": "Runic Tempest (lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Harness the power of your runic tattoos, resetting the cooldown of Fist of the Ancients, allowing the use of abilities that require Runeshroud, and allowing you to cast them while moving for $d.",
+      "trigger_spell": 560036,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 560036,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560036 DurationIndex 31 = 8000 ms ($d). One real Runic Tempest; the aura 560036 read on the caster at 7500 ms (present) and 1000 ms later (gone).",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7500,
+          7900
+        ],
+        "expired": [
+          8200,
+          8600
+        ]
+      },
+      "cast_power": 1000,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 801086,
+      "name": "Convergence (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "For $d,",
+      "trigger_spell": 801086,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 801086,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801086 DurationIndex 8 = 15000 ms ($d); no Weapon Engraving fires in the window (none held). One real Convergence; the aura 801086 read on the caster at 14500 ms (present) and 1000 ms later (gone).",
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          14300,
+          14800
+        ],
+        "expired": [
+          15400,
+          15800
+        ]
+      },
+      "cast_power": 1000,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 804232,
+      "name": "Warding Rune (lasts 6 sec)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Engrave anti-magic runes around you, removing all harmful magic effects and causing harmful magic effects to have no duration when cast on you for $d.",
+      "trigger_spell": 804232,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804232,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804232 DurationIndex 32 = 6000 ms ($d). One real Warding Rune; the aura 804232 read on the caster at 5500 ms (present) and 1000 ms later (gone).",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          5500,
+          5900
+        ],
+        "expired": [
+          6200,
+          6600
+        ]
+      },
+      "cast_power": 1000,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 712325,
+      "name": "Zenith (lasts 6 sec without Runic Affinity)",
+      "kind": "cast_applies_aura",
+      "variant": "base_lasts",
+      "label_suffix": "base_lasts",
+      "quote": "For $d,",
+      "expected_ms": 6000,
+      "applied_aura": 712325,
+      "target": "caster",
+      "cast_spell": 712325,
+      "cast_target": "caster",
+      "observe_source": "712325 DurationIndex 32 = 6000 ms ($d) without Runic Affinity 705621 (+6000 ms). One real Zenith; the cast_applies_aura read and its expiry pair (present before 6000 ms, gone after)."
+    },
+    {
+      "spell": 561240,
+      "name": "Etching of the Dextrous (lasts 30 min)",
+      "kind": "cast_applies_aura",
+      "variant": "lasts30",
+      "label_suffix": "lasts30",
+      "quote": "Lasts $d.",
+      "expected_ms": 1800000,
+      "applied_aura": 561240,
+      "target": "caster",
+      "cast_spell": 561240,
+      "cast_target": "caster",
+      "observe_source": "561240 DurationIndex 30 = 1800000 ms ($d). One real cast at the caster; the cast_applies_aura read and its expiry pair run under the accelerated stage (30 min of game time, Custodian precedent): present before 1800000 ms, gone after."
+    },
+    {
+      "spell": 561241,
+      "name": "Greater Etching of the Dextrous (lasts 30 min)",
+      "kind": "cast_applies_aura",
+      "variant": "lasts30",
+      "label_suffix": "lasts30",
+      "quote": "Lasts $d.",
+      "expected_ms": 1800000,
+      "applied_aura": 561241,
+      "target": "caster",
+      "cast_spell": 561241,
+      "cast_target": "caster",
+      "observe_source": "561241 DurationIndex 30 = 1800000 ms ($d). One real cast at the caster; the cast_applies_aura read and its expiry pair run under the accelerated stage (30 min of game time, Custodian precedent): present before 1800000 ms, gone after."
+    },
+    {
+      "spell": 561263,
+      "name": "Inscription: Leyline (lasts 30 min)",
+      "kind": "cast_applies_aura",
+      "variant": "lasts30",
+      "label_suffix": "lasts30",
+      "quote": "Lasts $d.",
+      "expected_ms": 1800000,
+      "applied_aura": 561263,
+      "target": "caster",
+      "cast_spell": 561263,
+      "cast_target": "caster",
+      "observe_source": "561263 DurationIndex 30 = 1800000 ms ($d). One real cast at the caster; the cast_applies_aura read and its expiry pair run under the accelerated stage (30 min of game time, Custodian precedent): present before 1800000 ms, gone after."
+    },
+    {
+      "spell": 572737,
+      "name": "Hoarfrost (the initial strike freezes the enemy for 3 sec)",
+      "kind": "metric_delta",
+      "variant": "freeze_lasts",
+      "label_suffix": "freeze_lasts",
+      "quote": "Enemies hit by the initial strike are frozen in place for $803780d.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803780,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803780 DurationIndex 27 = 3000 ms ($803780d): the freeze Hoarfrost 572737 Effect[0] triggers on the enemies hit by the initial strike. One real Hoarfrost at the dummy 5 yd in front; the aura 803780 on the dummy read present at 2700 ms and gone 600 ms later, the stated end 3000 ms between the two readings. 823764 and 984954 on the caster.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          2500,
+          2900
+        ],
+        "expired": [
+          3200,
+          3600
+        ]
+      }
+    },
+    {
+      "spell": 712307,
+      "name": "Runic Brand (the mark lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "mark_lasts",
+      "label_suffix": "mark_lasts",
+      "quote": "and marking the enemy for $712323d.",
+      "trigger_spell": 712299,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 712323,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712323 DurationIndex 31 = 8000 ms ($712323d); Runic Brand 712307 Effect[2] triggers 712323 on the enemy. One real Runic Brand (rank 712299, dual wield) at the dummy 5 yd away; the aura 712323 on the dummy read present at 7700 ms and gone 600 ms later.",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7500,
+          7900
+        ],
+        "expired": [
+          8200,
+          8600
+        ]
+      },
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 802631,
+      "name": "Silencing Rune (the silence lasts 6 sec from the activation)",
+      "kind": "metric_delta",
+      "variant": "silence_lasts",
+      "label_suffix": "silence_lasts",
+      "quote": "silencing all enemies within for $803745d.",
+      "trigger_spell": 802631,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803745,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803745 DurationIndex 32 = 6000 ms ($803745d). Silencing Rune 802631 casts for 1500 ms and activates 1000 ms later (the delay entries read the silence absent at 2400 ms and present at 2600 ms), so the silence ends 8500 ms after the cast start; the aura 803745 on the dummy is read present at 8200 ms and gone 600 ms later.",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          8000,
+          8450
+        ],
+        "expired": [
+          8700,
+          9100
+        ]
+      },
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 804060,
+      "name": "Permafrost Rune (incapacitates the enemy for 40 sec)",
+      "kind": "metric_delta",
+      "variant": "incapacitate_lasts",
+      "label_suffix": "incapacitate_lasts",
+      "quote": "Inscribe a rune of permafrost and unleash it on an enemy, incapacitating them for $807114d (8 sec vs players).",
+      "trigger_spell": 804060,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804060,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 40500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804060 DurationIndex 64 = 40000 ms ($807114d, the marker 807114 has the same index); Effect[1] aura 12 (incapacitate) on the enemy, cast time 1000 ms. The dummy is made Frozen by Frost Nova 122 (aura set by the caster, as the Ice Rune expiry entry does); the aura 804060 on the dummy is read present at 40500 ms and gone 1000 ms later, the end at about 41050 ms between the two readings.",
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          40300,
+          40750
+        ],
+        "expired": [
+          41400,
+          41800
+        ]
+      },
+      "dummy_distance": 8,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          122,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 807842,
+      "name": "Glacial Rune (the freeze lasts 40 sec)",
+      "kind": "metric_delta",
+      "variant": "freeze_lasts",
+      "label_suffix": "freeze_lasts",
+      "quote": "and freezing them in place for $805730d (8 sec vs players).",
+      "trigger_spell": 807842,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805730,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 41800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805730 DurationIndex 64 = 40000 ms ($805730d). Glacial Rune 807842 casts for 1250 ms and the rune explodes 1000 ms later (Effect[0] amplitude 1000), so the freeze ends about 42250 ms after the cast start; the aura 805730 on the dummy is read present at 41800 ms and gone 1000 ms later.",
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          41600,
+          42050
+        ],
+        "expired": [
+          42700,
+          43100
+        ]
+      },
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 705565,
+      "name": "Waveforged (the window after Hurricane lasts 4 sec)",
+      "kind": "metric_delta",
+      "variant": "window_lasts",
+      "label_suffix": "window_lasts",
+      "quote": "After Hurricane ends, you may now use abilties that require Runeshroud for $500469d.",
+      "trigger_spell": 645435,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500469,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500469 DurationIndex 35 = 4000 ms ($500469d), applied when Hurricane 645435 (2000 ms, DurationIndex 39) ends with Waveforged 705565 learned; the aura 500469 on the caster is read present at 5700 ms after the Hurricane cast and gone 600 ms later.",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          5500,
+          5900
+        ],
+        "expired": [
+          6200,
+          6600
+        ]
+      },
+      "dummy_distance": 5,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 520108,
+      "name": "Glyphic Overload (the Frost root lasts 3 sec)",
+      "kind": "metric_delta",
+      "variant": "root_lasts",
+      "label_suffix": "root_lasts",
+      "quote": "Freeze an enemy in place for $d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura",
+      "fields": {
+        "spell": 520108,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520108 ends 3000 ms after the Frost Glyph unleash under Glyphic Overload (520108 DurationIndex 27 = 3000 ms from the unleash; 520109 DurationIndex 28 = 5000 ms from the end of the root, so 8000 ms in all). Real Glyphic Overload then a real Thaumaturgy 804550 at the dummy (root_holds shape, Frost Glyph from Overload); the aura on the dummy is read present at 2700 ms and gone 600 ms later; 0 in the control phase without a Glyph.",
+      "measure_actor": "dummy",
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1480,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "game_time": {
+        "after": [
+          2500,
+          2850
+        ],
+        "expired": [
+          3200,
+          3600
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 520108,
+      "name": "Glyphic Overload (the Chilled slow after the root lasts 5 sec)",
+      "kind": "metric_delta",
+      "variant": "chilled_lasts",
+      "label_suffix": "chilled_lasts",
+      "quote": "At the end of this duration, their movement speed is reduced by $520109s1% for $520109d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura",
+      "fields": {
+        "spell": 520109,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520109 ends 8000 ms after the Frost Glyph unleash under Glyphic Overload (520108 DurationIndex 27 = 3000 ms from the unleash; 520109 DurationIndex 28 = 5000 ms from the end of the root, so 8000 ms in all). Real Glyphic Overload then a real Thaumaturgy 804550 at the dummy (root_holds shape, Frost Glyph from Overload); the aura on the dummy is read present at 7700 ms and gone 600 ms later; 0 in the control phase without a Glyph.",
+      "measure_actor": "dummy",
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1480,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "game_time": {
+        "after": [
+          7500,
+          7850
+        ],
+        "expired": [
+          8200,
+          8600
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 705556,
+      "name": "Primordial Power (Frigid Fusion lasts 2 sec longer)",
+      "kind": "metric_delta",
+      "variant": "fusion_longer",
+      "label_suffix": "fusion_longer",
+      "quote": "Increases the duration of Frigid Fusion by $/1000;s1 sec.",
+      "trigger_spell": 502858,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803225,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803225 DurationIndex 32 = 6000 ms; Primordial Power 705556 Effect[0] aura 107 SPELLMOD_DURATION +2000 on Frigid Fusion. One real Frigid Blast 502858 (2000 ms cast) at the dummy 10 yd away per phase; the fusion starts at the hit, about 2000 ms after the cast start: the aura 803225 on the dummy is read at 9000 ms (absent without the talent, whose fusion ended at about 8000 ms; present with it, ending at about 10000 ms) and again 1700 ms later (gone).",
+      "expiry_wait_ms": 1700,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          8800,
+          9300
+        ],
+        "expired": [
+          10600,
+          11000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "dummy_distance": 10,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        502858
+      ]
+    },
+    {
+      "spell": 705592,
+      "name": "Frozen Earth (the Ice Rune stun lasts 1 sec longer)",
+      "kind": "metric_delta",
+      "variant": "stun_longer",
+      "label_suffix": "stun_longer",
+      "quote": "Increases the duration of Ice Rune and the stun effect from Palm Sigil: Earth by $/1000;s1 sec.",
+      "trigger_spell": 524930,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 524930,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "524930 DurationIndex 35 = 4000 ms; Frozen Earth 705592 Effect[0] aura 107 SPELLMOD_DURATION +1000 on Ice Rune. One real Ice Rune at the dummy (made Frozen by Frost Nova 122 set by the caster) per phase; the stun aura 524930 on the dummy is read at 4500 ms (gone without the talent, whose stun ended at about 4050 ms; present with it, ending at about 5050 ms) and again 1100 ms later (gone).",
+      "expiry_wait_ms": 1100,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4300,
+          4800
+        ],
+        "expired": [
+          5500,
+          5900
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "dummy_distance": 8,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          122,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 653267,
+      "name": "Weapon Engraving: Arcane (the mark lasts 5 sec)",
+      "kind": "metric_delta",
+      "variant": "mark_lasts",
+      "label_suffix": "mark_lasts",
+      "quote": "and mark the target for $653263d.",
+      "trigger_spell": 653263,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 653263,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653263 DurationIndex 28 = 5000 ms ($653263d). The payload 653263 is cast at the dummy 10 yd away (the payload_hit shape of the engraving entries); the aura 653263 on the dummy is read present at 4700 ms and gone 600 ms later.",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4500,
+          4900
+        ],
+        "expired": [
+          5200,
+          5600
+        ]
+      },
+      "dummy_distance": 10,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        653263
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 520156,
+      "name": "Glyphic Overload (cooldown 45 sec reduced by 15 sec)",
+      "variant": "overload_cd",
+      "label_suffix": "overload_cd",
+      "quote": "Reduces the cooldown of Glyphic Overload by $/1000;s1 sec.",
+      "gated_spell": 520099,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "margin_ms": 500,
+      "target": "caster",
+      "observe_source": "520156 Effect[0] aura 107 SPELLMOD_COOLDOWN -4000... -15000 on Glyphic Overload 520099 (RecoveryTime 45000). cost_gate arms: without the talent the recast 29.5 s after the first cast is refused, with it a recast 30.5 s after goes through, and 29.5 s after it is refused again (beyond).",
+      "weapon_set": "Glyphic",
+      "cast_power": 1480
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 806698,
+      "name": "Eternal Magic (Primordial Blast cooldown reduced by 4 sec)",
+      "variant": "pb_cd",
+      "label_suffix": "pb_cd",
+      "quote": "Reduces the cooldown of Primordial Blast by $/1000;s2 sec",
+      "gated_spell": 502827,
+      "resource": "cooldown",
+      "reduction": 4000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "observe_source": "806698 Effect[1] aura 107 SPELLMOD_COOLDOWN (misc 11) -4000 on Primordial Blast 502827 (RecoveryTime 8000). cost_gate arms: refused 3.5 s after the first cast without the talent, accepted 4.5 s after it with the talent.",
+      "dummy_distance": 10,
+      "cast_power": 1480
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 804060,
+      "name": "Permafrost Rune (cooldown 60 sec reduced by 80% in Runeshroud)",
+      "variant": "runeshroud_cd",
+      "label_suffix": "runeshroud_cd",
+      "quote": "Using this while in Runeshroud causes it to incur an $500510s3% reduced cooldown.",
+      "gated_spell": 804060,
+      "resource": "cooldown",
+      "reduction": 48000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "observe_source": "500510 Effect[2] -80% on Permafrost Rune 804060 (RecoveryTime 60000) in Runeshroud 500288: accepted 12.5 s after the first cast with the Runeshroud aura held, refused without it.",
+      "dummy_distance": 8,
+      "talent_aura": 500288,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "cast_power": 1000,
+      "cooldown_from_cast_end": true
+    },
+    {
+      "spell": 520755,
+      "name": "Runic Brand... Fist of the Ancients cooldown reduced by 2 sec per Runeblade",
+      "kind": "metric_delta",
+      "variant": "fota_cd",
+      "label_suffix": "fota_cd",
+      "quote": "Reduces the cooldown of Fist of the Ancients by $/1000;520757s1 sec whenever you use Runeblade or Primordial Blast.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 712334
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520757 reduces the cooldown of Fist of the Ancients 712334 (RecoveryTime 18000) by 2000 per Runeblade 573447 use. FotA is cast, a Runeblade 1500 ms later, FotA again 15200 ms after the Runeblade (16.7 s after the first cast): refused (67) without the talent, accepted (0) with it.",
+      "expected_gain": -67,
+      "dummy_distance": 5,
+      "weapon_set": "Engravement",
+      "cast_power": 1480,
+      "setup_casts": [
+        712334
+      ],
+      "setup_wait_ms": 1500,
+      "after_trigger_casts": [
+        {
+          "spell": 712334,
+          "delay_ms": 15200,
+          "in_before": true,
+          "reset_cooldown": false,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 706823,
+      "name": "Primordial Blast reduces the cooldown of Primordial Pulse by 5 sec",
+      "kind": "metric_delta",
+      "variant": "pulse_after_pb",
+      "label_suffix": "pulse_after_pb",
+      "quote": "Casting Primordial Blast now reduces the cooldown of Primordial Pulse by $/1000;520146s1 sec.",
+      "trigger_spell": 502827,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 563206
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520146 reduces the cooldown of Primordial Pulse 563206 (CategoryRecoveryTime 20000) by 5000 per Primordial Blast 502827. Pulse is cast, a Blast 1500 ms later, Pulse again 14200 ms after the Blast (15.7 s after the first cast): refused (67) without the talent, accepted (0) with it.",
+      "expected_gain": -67,
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "cast_power": 1480,
+      "setup_casts": [
+        563206
+      ],
+      "setup_wait_ms": 1500,
+      "after_trigger_casts": [
+        {
+          "spell": 563206,
+          "delay_ms": 14200,
+          "in_before": true,
+          "reset_cooldown": false,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 707149,
+      "name": "Speed Rune cooldown increased by 30 sec",
+      "kind": "metric_delta",
+      "variant": "speed_rune_cd",
+      "label_suffix": "speed_rune_cd",
+      "quote": "Increases the cooldown of Speed Rune by $/1000;s1 sec, but it now applies stealth to allies who walk on the pathway for the duration.",
+      "trigger_spell": 801103,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801103
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707149 Effect[0] aura 107 SPELLMOD_COOLDOWN +30000 on Speed Rune 801103 (RecoveryTime 120000): the Rune is cast, and cast again 125 s later: accepted (0) without the talent, refused (67) with it (cooldown 150000).",
+      "expected_gain": 67,
+      "setup_casts": [],
+      "after_trigger_casts": [
+        {
+          "spell": 801103,
+          "delay_ms": 125000,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ]
+    },
+    {
+      "spell": 560527,
+      "name": "Runes of Quickness (Glyphic range +6 yd)",
+      "kind": "metric_delta",
+      "variant": "glyphic_range",
+      "label_suffix": "glyphic_range",
+      "quote": "In addition, the range of your Glyphic spells is increased by $s2 yds.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804550
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560527 Effect[1] aura 107 SPELLMOD_RANGE (misc 5) +6 yd on Glyphic spells; Thaumaturgy 804550 (RangeIndex 35 = 35 yd, class mask in the 560527 mask) is cast at a dummy 38 yd away: out of range (97) without the talent, accepted (0) with it (41 yd).",
+      "expected_gain": -97,
+      "dummy_distance": 38,
+      "weapon_set": "Glyphic",
+      "cast_power": 1480
+    },
+    {
+      "spell": 705577,
+      "name": "Freezing Codex (Ice Rune range -10 yd)",
+      "kind": "metric_delta",
+      "variant": "ice_rune_reach",
+      "label_suffix": "ice_rune_reach",
+      "quote": "but reduces its range by $s2 yds.",
+      "trigger_spell": 524930,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 0,
+      "expected": 97,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705577 Effect[1] aura 107 SPELLMOD_RANGE (misc 5) -10 yd on Ice Rune 524930 (RangeIndex 3 = 20 yd): the frozen dummy 15 yd away is accepted (0) without the talent and out of range (97) with it (10 yd).",
+      "expected_gain": 97,
+      "dummy_distance": 15,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          122,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 805726,
+      "name": "Cryomagi (Cryobrand range +10 yd)",
+      "kind": "metric_delta",
+      "variant": "cryobrand_range",
+      "label_suffix": "cryobrand_range",
+      "quote": "Increases the range of Cryobrand by $s1 yds.",
+      "trigger_spell": 807822,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807822
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "805726 Effect[0] aura 107 SPELLMOD_RANGE (misc 5) +10 yd on Cryobrand 807822 (RangeIndex 3 = 20 yd): the dummy 25 yd away is out of range (97) without the talent and accepted (0) with it (30 yd).",
+      "expected_gain": -97,
+      "dummy_distance": 25,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707654,
+      "name": "Frigid Elements (Frigid Blast cast time +1 sec)",
+      "kind": "metric_delta",
+      "variant": "cast_time_uc",
+      "label_suffix": "cast_time_uc",
+      "quote": "but the cast time is increased by $/1000;S1 sec.",
+      "trigger_spell": 60229,
+      "gate_spell": 707654,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 500118
+      },
+      "before_expected": 1500,
+      "expected": 2500,
+      "expected_gain": 1000,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707654 Effect[0] aura 107 SPELLMOD_CASTING_TIME +1000 on Frigid Blast 500118 (1500 -> 2500 ms); the control arm reads Elemental Burst 802202 (2000 ms) unchanged.",
+      "use_time_contrast": [
+        "cast_time_uc",
+        "eb_control_uc"
+      ]
+    },
+    {
+      "spell": 707654,
+      "name": "Frigid Blast 707654 (Elemental Burst cast time unchanged)",
+      "kind": "metric_delta",
+      "variant": "eb_control_uc",
+      "label_suffix": "eb_control_uc",
+      "quote": "but the cast time is increased by $/1000;S1 sec.",
+      "trigger_spell": 60229,
+      "gate_spell": 707654,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 802202
+      },
+      "before_expected": 2000,
+      "expected": 2000,
+      "expected_gain": 0,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707654 Effect[0] aura 107 SPELLMOD_CASTING_TIME +1000 on Frigid Blast 500118 (1500 -> 2500 ms); the control arm reads Elemental Burst 802202 (2000 ms) unchanged.",
+      "use_time_contrast": [
+        "cast_time_uc",
+        "eb_control_uc"
+      ]
+    },
+    {
+      "spell": 807505,
+      "name": "Expert Elementalist (eb_cast_uc)",
+      "kind": "metric_delta",
+      "variant": "eb_cast_uc",
+      "label_suffix": "eb_cast_uc",
+      "quote": "Reduces the cast time of Elemental Burst and Glyphic Ruin by 0.5 sec",
+      "trigger_spell": 60229,
+      "gate_spell": 807505,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 802202
+      },
+      "before_expected": 2000,
+      "expected": 1500,
+      "expected_gain": -500,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807505 Effect[0] aura 107 SPELLMOD_CASTING_TIME -500 on Elemental Burst and Glyphic Ruin; the zero arm reads Frigid Blast 500118 (1500 ms) unchanged.",
+      "use_time_contrast": [
+        "eb_cast_uc",
+        "gr_cast_uc",
+        "zero_uc"
+      ]
+    },
+    {
+      "spell": 807505,
+      "name": "Expert Elementalist (gr_cast_uc)",
+      "kind": "metric_delta",
+      "variant": "gr_cast_uc",
+      "label_suffix": "gr_cast_uc",
+      "quote": "Reduces the cast time of Elemental Burst and Glyphic Ruin by 0.5 sec",
+      "trigger_spell": 60229,
+      "gate_spell": 807505,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 2500,
+      "expected": 2000,
+      "expected_gain": -500,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807505 Effect[0] aura 107 SPELLMOD_CASTING_TIME -500 on Elemental Burst and Glyphic Ruin; the zero arm reads Frigid Blast 500118 (1500 ms) unchanged.",
+      "use_time_contrast": [
+        "eb_cast_uc",
+        "gr_cast_uc",
+        "zero_uc"
+      ]
+    },
+    {
+      "spell": 807505,
+      "name": "Expert Elementalist (zero_uc)",
+      "kind": "metric_delta",
+      "variant": "zero_uc",
+      "label_suffix": "zero_uc",
+      "quote": "Reduces the cast time of Elemental Burst and Glyphic Ruin by 0.5 sec",
+      "trigger_spell": 60229,
+      "gate_spell": 807505,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 500118
+      },
+      "before_expected": 1500,
+      "expected": 1500,
+      "expected_gain": 0,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807505 Effect[0] aura 107 SPELLMOD_CASTING_TIME -500 on Elemental Burst and Glyphic Ruin; the zero arm reads Frigid Blast 500118 (1500 ms) unchanged.",
+      "use_time_contrast": [
+        "eb_cast_uc",
+        "gr_cast_uc",
+        "zero_uc"
+      ]
+    },
+    {
+      "spell": 520138,
+      "kind": "metric_delta",
+      "gate_spell": 520138,
+      "trigger_spell": 802202,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Glyphic",
+      "forced_roll": 520138,
+      "cast_power": 1480,
+      "wait_ms": 2600,
+      "expire_ms": 600,
+      "void_on_cast_failure": true,
+      "name": "Cold Elements (next Frigid Blast is instant)",
+      "variant": "instant_uc",
+      "label_suffix": "instant_uc",
+      "quote": "and make its next use within $802648d instant cast.",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 500118
+      },
+      "before_expected": 1500,
+      "expected": 0,
+      "tolerance": 1,
+      "observe_source": "Cold Elements 520138 (ProcChance 20, proven by 520138 proc_rate) is forced for the scenario (forced_roll, the 20% roll is the proc_rate claim, here only the effect is read); a landed Elemental Burst 802202 on the dummy then casts Cold Elements 802648 on the caster. 802648 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -101 (-100%) on the Frigid Blast mask: the cast time of Frigid Blast 500118 (CastingTimeIndex 16 = 1500 ms) reads 1500 without and 0 with the aura.",
+      "expected_gain": -1500,
+      "use_time_contrast": [
+        "instant_uc",
+        "consumed_uc"
+      ]
+    },
+    {
+      "spell": 520138,
+      "kind": "metric_delta",
+      "gate_spell": 520138,
+      "trigger_spell": 500118,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Glyphic",
+      "forced_roll": 520138,
+      "cast_power": 1480,
+      "wait_ms": 1700,
+      "expire_ms": 600,
+      "void_on_cast_failure": true,
+      "name": "Cold Elements (the Frigid Blast consumes the instant cast)",
+      "variant": "consumed_uc",
+      "label_suffix": "consumed_uc",
+      "quote": "and make its next use within $802648d instant cast.",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 500118
+      },
+      "before_expected": 1500,
+      "expected": 1500,
+      "tolerance": 1,
+      "observe_source": "Cold Elements 520138 (ProcChance 20, proven by 520138 proc_rate) is forced for the scenario (forced_roll, the 20% roll is the proc_rate claim, here only the effect is read); a landed Elemental Burst 802202 on the dummy then casts Cold Elements 802648 on the caster. 802648 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -101 (-100%) on the Frigid Blast mask: the cast time of Frigid Blast 500118 (CastingTimeIndex 16 = 1500 ms) reads 1500 without and 0 with the aura.",
+      "expected_gain": 0,
+      "use_time_contrast": [
+        "instant_uc",
+        "consumed_uc"
+      ],
+      "setup_casts": [
+        802202
+      ],
+      "setup_wait_ms": 3000
+    },
+    {
+      "kind": "duration_ratio",
+      "spell": 560540,
+      "name": "Leyline Disturbance (stun effects on you last 20% shorter)",
+      "variant": "stun",
+      "label_suffix": "stun",
+      "quote": "Additionally, the duration of stun effects on you is reduced by $s2%.",
+      "expected_ratio": 0.8,
+      "vehicle_spell": 2880,
+      "striker_entry": 36,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "560540 Effect[1] aura 232 MECHANIC_DURATION_MOD (misc 12 stun) -20%; the stun spell 2880 cast by the creature striker at the caster before and after learning the passive: ratio 0.8 (the Unbound 806718 shape)."
+    },
+    {
+      "spell": 801103,
+      "name": "Speed Rune (the path lasts 10 sec, the speed aura lingers 1.5 sec after it)",
+      "kind": "metric_delta",
+      "variant": "path_lasts",
+      "label_suffix": "path_lasts",
+      "quote": "Conjure a path of runes in the direction you are facing for $572136d,",
+      "trigger_spell": 801103,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 802725
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9700,
+      "expiry_wait_ms": 2400,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9500,
+          9950
+        ],
+        "expired": [
+          11900,
+          12500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "572136 DurationIndex 1 = 10000 ms ($572136d): the path (Effect[0] PERSISTENT_AREA_AURA, TargetB 31) applies 802725 (aura 31, DurationIndex 65 = 1500 ms) to the caster standing in it every 250 ms. One real Speed Rune; the aura 802725 on the caster is read present at 9700 ms and gone 2400 ms later, after the path end (10000 ms) plus the 1500 ms linger."
+    },
+    {
+      "spell": 801103,
+      "name": "Speed Rune (the caster in the path moves 70% faster)",
+      "kind": "metric_delta",
+      "variant": "path_speed",
+      "label_suffix": "path_speed",
+      "quote": "increasing the movement speed of allies by $572136s1%.",
+      "trigger_spell": 801103,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.7,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802725 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 69 + 1 = 70 (the $572136s1 of the clause); the caster standing in the 572136 path reads run speed rate 1.7 after the cast, 1.0 before it.",
+      "expected_gain": 0.7,
+      "cast_power": 1000
+    },
+    {
+      "spell": 705583,
+      "name": "Runic Breakout (the window after Runeshroud breaks lasts 3 sec)",
+      "kind": "metric_delta",
+      "variant": "window_lasts",
+      "label_suffix": "window_lasts",
+      "quote": "Abilities requiring Runeshroud can now be used for $/1000;520759s2 sec and have no cast time after Runeshroud breaks.",
+      "trigger_spell": 502827,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 520767,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520767 DurationIndex 27 = 3000 ms ($/1000;520759s2): Runic Breakout 705583 casts it on the caster when the caster's own Runeshroud 500288 is removed (AscensionRunemasterTalents.cpp OpenRunicBreakoutWindow). Runeshroud is set by the harness as a precondition; one real Primordial Blast 502827 at the dummy breaks it; the aura 520767 on the caster is read present at 2700 ms and gone 600 ms later.",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          2500,
+          2900
+        ],
+        "expired": [
+          3200,
+          3600
+        ]
+      },
+      "dummy_distance": 10,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "weapon_set": "Glyphic",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 712389,
+      "name": "Zenith 712389 with Echoes of Eternity (zenith_held)",
+      "kind": "metric_delta",
+      "variant": "zenith_held",
+      "label_suffix": "zenith_held",
+      "quote": "For $d,",
+      "specialization": 61,
+      "learn_after_specialization": [
+        712325
+      ],
+      "gate_spell": 521211,
+      "trigger_spell": 712389,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "observe_source": "712389 Zenith DurationIndex 32 = 6000 ms ($d); with Echoes of Eternity 521211 learned (the charge variant, as the charges_2 entry) one real Zenith 712389: the aura 712389 on the caster is read at 5500 ms (present, before the stated end); 0 in the phase without the talent (no cast).",
+      "metric": "aura",
+      "fields": {
+        "spell": 712389,
+        "caster": "caster"
+      },
+      "cast_power": 1000
+    },
+    {
+      "spell": 712389,
+      "name": "Zenith 712389 with Echoes of Eternity (zenith_gone)",
+      "kind": "metric_delta",
+      "variant": "zenith_gone",
+      "label_suffix": "zenith_gone",
+      "quote": "For $d,",
+      "specialization": 61,
+      "learn_after_specialization": [
+        712325
+      ],
+      "gate_spell": 521211,
+      "trigger_spell": 712389,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "observe_source": "712389 Zenith DurationIndex 32 = 6000 ms ($d); with Echoes of Eternity 521211 learned (the charge variant, as the charges_2 entry) one real Zenith 712389: the aura 712389 on the caster is read at 6600 ms (gone, after the stated end); 0 in the phase without the talent (no cast).",
+      "metric": "aura",
+      "fields": {
+        "spell": 712389,
+        "caster": "caster"
+      },
+      "cast_power": 1000
+    },
+    {
+      "spell": 803762,
+      "name": "Runic Tattoos: Arcane (harmful magic effects on you end earlier)",
+      "kind": "metric_delta",
+      "variant": "magic_ends",
+      "label_suffix": "magic_ends",
+      "quote": "and reducing the duration of harmful magic and curse effects against you by $s2%.",
+      "trigger_spell": 803762,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 29991,
+        "caster": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803762 Effect[1] -20% to the duration of harmful magic and curse effects. The creature dummy casts the vehicle 29991 (DBC 10000 ms; an ordinary cast 500 ms after the start, spell hit 100) at the caster in both phases; in the treatment phase the tattoo 803762 is cast first. The aura 29991 on the caster is read 9300 ms after the start: still present without the tattoo (its end is after 10000 ms), gone with it (its end, 8000 ms after the landing, is before 9300 ms).",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "dummy_casts_at_caster": {
+        "spell": 29991,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 500,
+        "hit": true
+      },
+      "cast_power": 1000,
+      "select_dummy": true
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (the silence lasts 3 sec)",
+      "kind": "metric_delta",
+      "variant": "silence_lasts",
+      "label_suffix": "silence_lasts",
+      "quote": "and silences the target for $808020d.",
+      "trigger_spell": 502827,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 808020,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "808020 DurationIndex 27 = 3000 ms ($808020d). One real Palm Sigil: Arcane 807323 (marker 808089 on the caster), then one real Primordial Blast 502827 at the dummy 10 yd away (instant direct Magic damage): the silence 808020 on the dummy is read present at 2700 ms and gone 600 ms later, counted from the Blast cast.",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          2500,
+          2900
+        ],
+        "expired": [
+          3200,
+          3600
+        ]
+      },
+      "dummy_distance": 10,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        807323
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1700,
+      "gate_timing": "start",
+      "trigger_only_after": true
     }
   ],
   "player_observations": [],
