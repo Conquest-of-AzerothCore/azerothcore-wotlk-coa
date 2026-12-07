@@ -2625,6 +2625,233 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY aura 232 MECHANIC_DURATION_MOD misc 5 (fear) BasePoints 14 + 1 = +15%: the aura 803564 itself is on the default dummy (3 yd) 2500 ms after a real self cast (its own area aura works); 0 in the control phase. Contrast with area_aura_on_dummy: the Rank 2 helper 803567 (snare and root +20%, $803567s2) is never applied."
+    },
+    {
+      "spell": 503323,
+      "name": "Call of the Wind (+33 mana per 5 sec on the ally)",
+      "kind": "metric_delta",
+      "variant": "regen_ally",
+      "label_suffix": "regen_ally",
+      "quote": "Call upon the power of the wind to empower an allied player, restoring $s1 mana every 5 seconds for $d.",
+      "trigger_spell": 503323,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 6.6,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Call of the Wind 503323 Effect[0] aura 85 MOD_POWER_REGEN BasePoints 32 + 1 = 33 mana per 5 sec (tooltip $s1), target ally: the grouped ally mana_regen (mana per second, UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER) read before (control, nothing cast) and after a real cast at the ally: +33 / 5 = +6.6 per second.",
+      "expected_gain": 6.6,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 680291,
+      "name": "Greater Call of the Wind (+33 mana per 5 sec on the caster)",
+      "kind": "metric_delta",
+      "variant": "regen_caster",
+      "label_suffix": "regen_caster",
+      "quote": "Empowers party and raid members with a surge of magical wind, restoring $s1 mana every 5 seconds for $d.",
+      "trigger_spell": 680291,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 6.6,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Greater Call of the Wind 680291 Effect[0] aura 85 MOD_POWER_REGEN BasePoints 32 + 1 = 33 mana per 5 sec, TARGET_UNIT_CASTER_AREA_PARTY radius index 10: the caster mana_regen before (control) and after a real self cast: +6.6 per second.",
+      "expected_gain": 6.6,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 680291,
+      "name": "Greater Call of the Wind (+33 mana per 5 sec on the ally)",
+      "kind": "metric_delta",
+      "variant": "regen_ally",
+      "label_suffix": "regen_ally",
+      "quote": "Empowers party and raid members with a surge of magical wind, restoring $s1 mana every 5 seconds for $d.",
+      "trigger_spell": 680291,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 6.6,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Greater Call of the Wind 680291 Effect[0] aura 85 MOD_POWER_REGEN BasePoints 32 + 1 = 33 mana per 5 sec, TARGET_UNIT_CASTER_AREA_PARTY radius index 10: the ally mana_regen before (control) and after a real self cast: +6.6 per second.",
+      "expected_gain": 6.6,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 574356,
+      "name": "Veering Winds (the threat of the caster goes to the targeted party member)",
+      "kind": "threat_redirect",
+      "variant": "redirect",
+      "direction": "to_target",
+      "swings": 1,
+      "quote": "Target party or raid member will receive the threat caused by your next damaging attack and all actions taken for $574357d afterwards.",
+      "observe_source": "574356 Effect[0] 130 REDIRECT_THREAT (BasePoints 99 = 100%, TARGET_UNIT_TARGET_PARTY 57) and Effect[1] aura 4 on the caster, with the 574357 aura for 4000 ms (Spell.dbc). direction to_target (pattern of Runemaster Leyline Adjustment 561265): the caster melee-attacks the dummy for one swing (the next damaging attack, inside the 4 s window of 574357) before and after casting 574356 at the grouped ally; the own threat of the caster must stay 0 and the ally threat must grow."
+    },
+    {
+      "spell": 705672,
+      "name": "Exhale (dispels a movement slowing effect from allies)",
+      "kind": "metric_delta",
+      "variant": "dispels_snare",
+      "label_suffix": "dispels_snare",
+      "quote": "Release the pressure from nearby allies, dispelling $520496s1 movement slowing effect,",
+      "trigger_spell": 705672,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 58617
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Exhale 705672 Effect[0] PERIODIC_TRIGGER_SPELL 520496 Pressure Release, whose Effect[0] 38 DISPEL_MECHANIC misc 11 (MECHANIC_SNARE) removes 1 slowing effect from allies. Glyph of Heart Strike 58617 (an aura only, Mechanic 11 snare, applied by the dummy) is held on the caster before the cast: present before (1) and gone 800 ms after a real Exhale (Static 100 and marker 681016 as fixtures; 0 in the control phase is replaced by the held fixture so the pre-cast read is 1). ",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          58617,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ]
+    },
+    {
+      "spell": 707652,
+      "name": "Ionic Aura (maximum mana +3% on the caster)",
+      "kind": "metric_delta",
+      "variant": "max_mana_caster",
+      "label_suffix": "max_mana_caster",
+      "quote": "Increases the maximum mana, Rage, Energy, Focus, and Runic Power of allies within $a1 yds by $s1%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "max_power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1,
+      "expected": 1.03,
+      "tolerance": 0.005,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ionic Aura 707652 Effect[0] APPLY_AREA_AURA_RAID aura 132 MOD_INCREASE_ENERGY_PERCENT misc 0 (mana) BasePoints 2 + 1 = +3% (EffectRadiusIndex 23 = 40 yd): the caster max mana before (control, passive not learned) and after a real learn: x1.03.",
+      "gate_spell": 707652,
+      "expected_ratio": 1.03
+    },
+    {
+      "spell": 707652,
+      "name": "Ionic Aura (maximum mana +3% on the ally)",
+      "kind": "metric_delta",
+      "variant": "max_mana_ally",
+      "label_suffix": "max_mana_ally",
+      "quote": "Increases the maximum mana, Rage, Energy, Focus, and Runic Power of allies within $a1 yds by $s1%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": true,
+      "metric": "max_power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1,
+      "expected": 1.03,
+      "tolerance": 0.005,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ionic Aura 707652 Effect[0] APPLY_AREA_AURA_RAID aura 132 MOD_INCREASE_ENERGY_PERCENT misc 0 (mana) BasePoints 2 + 1 = +3% (EffectRadiusIndex 23 = 40 yd): the ally max mana before (control, passive not learned) and after a real learn: x1.03.",
+      "gate_spell": 707652,
+      "expected_ratio": 1.03,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 531512,
+      "name": "Aether Current (still up 119700 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "held",
+      "label_suffix": "held",
+      "quote": "Grant an ally the ability to levitate, allowing them to fall at a reduced speed and travel over water for $d. While controlling the winds, you can control your direction and will slowly descend downwards.",
+      "trigger_spell": 531512,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 531512
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 119700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aether Current 531512 DurationIndex 4 = 120000 ms ($d), TARGET_UNIT_TARGET_PARTY (self cast): the aura 531512 on the caster 119700 ms after a real self cast: present; 0 in the control phase that casts nothing."
+    },
+    {
+      "spell": 531512,
+      "name": "Aether Current (gone 120300 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "gone",
+      "label_suffix": "gone",
+      "quote": "Grant an ally the ability to levitate, allowing them to fall at a reduced speed and travel over water for $d. While controlling the winds, you can control your direction and will slowly descend downwards.",
+      "trigger_spell": 531512,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 531512
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 120300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aether Current 531512 DurationIndex 4 = 120000 ms ($d), TARGET_UNIT_TARGET_PARTY (self cast): the aura 531512 on the caster 120300 ms after a real self cast: absent; 0 in the control phase that casts nothing."
     }
   ],
   "player_observations": [],
