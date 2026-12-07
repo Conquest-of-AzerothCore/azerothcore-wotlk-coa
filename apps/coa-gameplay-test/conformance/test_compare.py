@@ -20,6 +20,7 @@ from compare import (ALERT_COLUMNS, CONFORMANT, DATA_ONLY, EFFECT_VALUE_SCOPE, E
                      observation_lines, owner_fallback, question_detail, read_verdicts, resolve_linked_statuses,
                      apply_value_links, resolve_base_roll_links, SUPERSEDED_BY, judge_expectation, resolve_superseded,
                      write_outputs)
+from compare import ROLLED_DONE_DAMAGE_FOLD_KEY, rolled_done_damage_fold
 from behaviours import BEHAVIOUR_HIT_RATIO, BEHAVIOUR_METRIC_DELTA
 from bonus_data import BonusRow, BonusTable
 from hits import HitModel, Modifier
@@ -927,6 +928,50 @@ class CompareTest(unittest.TestCase):
                 verdict = self.dot_amount('196', **changes)
                 self.assertEqual((verdict.status, verdict.expected), ('ok', 196.0))
                 self.assertNotIn('done_damage_fold', verdict.detail or {})
+
+    ROLLED_DOT_TEXT = '${$m1+0}'
+
+    def rolled_dot_amount(self, measured, opt_in=True, aura=3):
+        label = '1001 aura_amount e0 #0'
+
+        def tokens(caster, forced):
+            return [Displayed(self.ROLLED_DOT_TEXT, float(forced[2] if forced is not None else 10), 0, 'flat')]
+
+        reader = FakeTooltips(tokens, points={(RANK, 0): (9, 2)},
+                              fields={(RANK, 'EffectApplyAuraName[0]'): aura, (RANK, 'SchoolMask'): 1})
+        reader.class_file = {ROLLED_DONE_DAMAGE_FOLD_KEY: opt_in}
+        self.workspace.scenario(VALUE_KEY, 'value',
+                                [expectation(label, 'aura_amount', self.ROLLED_DOT_TEXT, 'read flat', 0)],
+                                [self.ROLLED_DOT_TEXT], [assert_step(label, measured)])
+        verdicts = {verdict.label: verdict for verdict in self.verdicts(reader, **{'known_aura 887007': '1'})}
+        return verdicts[label]
+
+    def test_an_opted_in_rolled_periodic_damage_amount_carries_the_known_damage_modifiers(self):
+        verdict = self.rolled_dot_amount('8')
+        self.assertEqual(verdict.status, 'measured', verdict.explanation)
+        self.assertAlmostEqual(verdict.expected, 10.5 * 0.8)
+        self.assertEqual(verdict.detail['done_damage_fold'],
+                         {'factor': 0.8, 'modifiers': ['known aura 887007 effect 0 aura 341']})
+        self.assertIn('8 to 8.8; times 0.8', verdict.explanation)
+        self.fresh()
+        self.assertEqual(self.rolled_dot_amount('7').status, 'measured')
+        self.fresh()
+        self.assertEqual(self.rolled_dot_amount('6').status, 'alert')
+
+    def test_a_rolled_periodic_damage_amount_without_the_opt_in_or_of_another_aura_keeps_the_plain_roll(self):
+        for changes in ({'opt_in': False}, {'aura': 4}):
+            with self.subTest(changes=changes):
+                self.fresh()
+                verdict = self.rolled_dot_amount('8', **changes)
+                self.assertEqual((verdict.status, verdict.expected), ('alert', 10.5))
+                self.assertNotIn('done_damage_fold', verdict.detail or {})
+
+    def test_the_rolled_fold_opt_in_must_be_a_boolean(self):
+        self.assertFalse(rolled_done_damage_fold(None))
+        self.assertFalse(rolled_done_damage_fold({}))
+        self.assertTrue(rolled_done_damage_fold({ROLLED_DONE_DAMAGE_FOLD_KEY: True}))
+        with self.assertRaises(ValueError):
+            rolled_done_damage_fold({ROLLED_DONE_DAMAGE_FOLD_KEY: 1})
 
     def test_an_aura_227_carrier_without_a_power_term_keeps_its_plain_judgement(self):
         for verdict in self.carrier_verdicts(term=0.0):

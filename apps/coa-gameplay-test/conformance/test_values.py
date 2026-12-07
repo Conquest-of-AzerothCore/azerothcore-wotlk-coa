@@ -8,6 +8,7 @@ import unittest
 from unittest import mock
 
 from classes import ClassSpell, class_spells
+from conformance import selected_spells
 from profile import (CASTER, armed, base_steps, caster_stats_from, class_file_paths, load_class_file, load_fixture_class_file, skill_label,
                     unfit_reason)
 from test_tooltip import FIXTURE_CASTER, FIXTURE_SPELLS, FIXTURE_VARIABLES, write_fixture
@@ -1209,6 +1210,43 @@ class RemovedOwnEffectValueTest(unittest.TestCase):
         reads, rules, _ = self.read(self.kept)
         self.assertEqual(rules[f'{DARKRIDER} effect_value e1 #0'], 'read percent')
         self.assertIn((DARKRIDER, 1), reads)
+
+
+PYROMANCER_CLASS_ID = 24
+REFERENCED_REMOVALS = {520937: (802804, 0, 1), 802780: (807402, 1, 4)}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class RemovedReferencedEffectTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        class_file = load_class_file(PYROMANCER_CLASS_ID)
+        cls.removed = class_file
+        cls.kept = {**class_file, 'removed_own_effects': []}
+        cls.spells = {rank: next(spell for spell in selected_spells(class_file, DBC_DIR, [rank])
+                                 if rank in spell.ranks) for rank in REFERENCED_REMOVALS}
+
+    def read(self, class_file: dict, rank: int) -> tuple[list[tuple], dict, dict]:
+        scenario, expectations, _ = value_scenario(class_file, self.spells[rank], rank)
+        reads = [(step.get('spell'), step.get('effect')) for step in scenario['steps']
+                 if step.get('metric') == 'spell_effect_value']
+        return reads, {expectation.label: expectation.rule for expectation in expectations}, scenario
+
+    def test_a_referenced_removed_value_is_unmeasurable_and_not_read(self):
+        for rank, (spell_id, effect, ordinal) in REFERENCED_REMOVALS.items():
+            with self.subTest(rank=rank):
+                reads, rules, scenario = self.read(self.removed, rank)
+                self.assertEqual(rules[f'{rank} effect_value {spell_id}e{effect} #{ordinal}'],
+                                 UNMEASURABLE + REMOVED_VALUE)
+                self.assertNotIn((spell_id, effect), reads)
+                run.validate(scenario)
+
+    def test_without_the_class_fact_the_referenced_value_is_read(self):
+        for rank, (spell_id, effect, ordinal) in REFERENCED_REMOVALS.items():
+            with self.subTest(rank=rank):
+                reads, rules, _ = self.read(self.kept, rank)
+                self.assertTrue(rules[f'{rank} effect_value {spell_id}e{effect} #{ordinal}'].startswith('read '))
+                self.assertIn((spell_id, effect), reads)
 
 
 DREADFALL = 806175

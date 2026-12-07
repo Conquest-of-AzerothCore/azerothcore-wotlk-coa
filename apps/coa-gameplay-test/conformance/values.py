@@ -991,6 +991,10 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             if radius_foreign:
                 label = (f'{rank_id} effect_radius {radius_foreign["effect_spell"]}'
                          f'e{radius_foreign["effect"]} #{ordinal}')
+                if (radius_foreign['effect_spell'], radius_foreign['effect']) in removed:
+                    expect(label, 'effect_radius', None, shown.text, note_rule(UNMEASURABLE + REMOVED_RADIUS, note),
+                           radius_foreign)
+                    return
                 measured.append(measurement(label, CASTER, 'spell_effect_radius',
                                             spell=radius_foreign['effect_spell'], effect=radius_foreign['effect']))
                 expect(label, 'effect_radius', None, shown.text, note_rule(f'read {shown.kind}', note), radius_foreign)
@@ -1052,6 +1056,9 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
         if foreign:
             label = f'{rank_id} effect_value {foreign["effect_spell"]}e{foreign["effect"]} #{ordinal}'
             token = (foreign['effect_spell'], foreign['effect'])
+            if token in removed:
+                expect(label, 'effect_value', None, shown.text, note_rule(UNMEASURABLE + REMOVED_VALUE, note), foreign)
+                return
             periodic = periodic_reason(records, rank_id, caster, shown, token, ordinal)
             if token in per_tick_totals and not periodic.startswith(OVER_TICKS_REASON):
                 raise ValueError(f'{PER_TICK_FOREIGN_TOTALS} lists spell {token[0]} effect {token[1]}, but '
