@@ -4014,7 +4014,7 @@
       "tolerance": 0,
       "wait_ms": 1300,
       "expire_ms": 500,
-      "observe_source": "801759 DurationIndex 1 = 10000 ms; AscensionBarbarianEvents.cpp ExtendBudget(1000, 10000) on 801759 without 300497: 12 forced-crit Smash casts at 1500 ms spacing (first at 1800 ms) end at base 10000 + 10 x 1000 = 20000 ms on the current server.",
+      "observe_source": "Owner ruling Q-bb-1 A (2026-12-07): the maximum is the added extension, +10 s (+20 s with Bloodthirsty 300497), following live. 801759 DurationIndex 1 = 10000 ms; AscensionBarbarianEvents.cpp ExtendBudget(1000, 10000) on 801759 without 300497: 12 forced-crit Smash casts at 1500 ms spacing (first at 1800 ms) end at base 10000 + 10 x 1000 = 20000 ms on the current server.",
       "gate_spell": 801759,
       "expiry_wait_ms": 800,
       "after_expiry_expected": 0,
@@ -4135,7 +4135,7 @@
       "tolerance": 0,
       "wait_ms": 11300,
       "expire_ms": 500,
-      "observe_source": "300497 Effect[0] aura 108 SPELLMOD (misc 3, class mask 64 / 65536, +100%); AscensionBarbarianEvents.cpp ExtendBudget(OutrageExtension, 20000) with 300497: 12 forced-crit Smash casts end at the current server value base 10000 + 20000 = 30000 ms when each crit grants 2000 ms.",
+      "observe_source": "Owner ruling Q-bb-1 A (2026-12-07): the maximum is the added extension, +10 s (+20 s with Bloodthirsty 300497), following live. 300497 Effect[0] aura 108 SPELLMOD (misc 3, class mask 64 / 65536, +100%); AscensionBarbarianEvents.cpp ExtendBudget(OutrageExtension, 20000) with 300497: 12 forced-crit Smash casts end at the current server value base 10000 + 20000 = 30000 ms when each crit grants 2000 ms.",
       "gate_spell": 300497,
       "expiry_wait_ms": 800,
       "after_expiry_expected": 0,
@@ -6659,6 +6659,1024 @@
       "closed_gap_ms": 1600,
       "reopen_margin_ms": 1400,
       "observe_source": "spell_proc 800943 Cooldown 2000 (tooltip 'once every 2 sec'). Three Ancestral Strikes 802450 at the dummy with the caster set to 30% health before each: 1600 ms then 1800 ms apart (both past the 1500 ms global cooldown of 802450, StartRecoveryTime 1500, so no cast is refused by it). Born in Blood 560521 casts by the caster: +1 after the first, +0 for the second (1600 ms, inside the 2000 ms internal cooldown), +1 for the third (3400 ms after the first)."
+    },
+    {
+      "spell": 560521,
+      "name": "Born in Blood from Vengeance For Zul'jin (heal total 4 x (5 + 0.05 x AP))",
+      "kind": "metric_delta",
+      "variant": "heal_560205",
+      "label_suffix": "heal_560205",
+      "quote": "Battle fuels your vitality, restoring ${($d*1000/$T1)*($m1+$AP*0.05)} health",
+      "trigger_spell": 561013,
+      "target": "dummy",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 256,
+      "tolerance": 0.0,
+      "wait_ms": 5200,
+      "expire_ms": 1000,
+      "observe_source": "560521 Effect[0] aura 8 PERIODIC_HEAL BasePoints 4 + 1 = 5 ($m1, RealPointsPerLevel zeroed by the server contract, owner Q-bb-4 A), every 1000 ms for 4000 ms (DurationIndex 35); tooltip ${($d*1000/$T1)*($m1+$AP*0.05)} = 4 x (5 + 0.05 x AP). AP Test 56412 (aura 99, BasePoints 800 + 1 = +801) in both phases lifts the caster's attack power from the reference 379 to 1180 (lane F2 report, scenario 14478): 4 x (5 + 59.0) = 256. Heal total read as spell_heal_total of 560521 on the caster; one Berserker Rush 561013 with 560205 learned (0 before the learn).",
+      "gate_spell": 560205,
+      "expected_gain": 256,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 15,
+      "cast_power": 100
+    },
+    {
+      "spell": 560521,
+      "name": "Born in Blood from Furious Berserker (heal total 4 x (5 + 0.05 x AP))",
+      "kind": "metric_delta",
+      "variant": "heal_707389",
+      "label_suffix": "heal_707389",
+      "quote": "Battle fuels your vitality, restoring ${($d*1000/$T1)*($m1+$AP*0.05)} health",
+      "trigger_spell": 560558,
+      "target": "dummy",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 256,
+      "tolerance": 0.0,
+      "wait_ms": 5200,
+      "expire_ms": 1000,
+      "observe_source": "560521 Effect[0] aura 8 PERIODIC_HEAL BasePoints 4 + 1 = 5 ($m1, RealPointsPerLevel zeroed by the server contract, owner Q-bb-4 A), every 1000 ms for 4000 ms (DurationIndex 35); tooltip ${($d*1000/$T1)*($m1+$AP*0.05)} = 4 x (5 + 0.05 x AP). AP Test 56412 (aura 99, BasePoints 800 + 1 = +801) in both phases lifts the caster's attack power from the reference 379 to 1180 (lane F2 report, scenario 14478): 4 x (5 + 59.0) = 256. Heal total read as spell_heal_total of 560521 on the caster; one forced ranged critical Barbed Spear 560558 with 707389 learned (0 before the learn).",
+      "gate_spell": 707389,
+      "expected_gain": 256,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "force_crit": "ranged"
+    },
+    {
+      "spell": 560521,
+      "name": "Strength of Goria (Born in Blood heal total 4 x (5 + 0.05 x AP))",
+      "kind": "metric_delta",
+      "variant": "heal_705202",
+      "label_suffix": "heal_705202",
+      "quote": "Battle fuels your vitality, restoring ${($d*1000/$T1)*($m1+$AP*0.05)} health",
+      "trigger_spell": 801761,
+      "target": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 256,
+      "tolerance": 0.0,
+      "wait_ms": 4800,
+      "expire_ms": 2000,
+      "observe_source": "560521 Effect[0] aura 8 PERIODIC_HEAL BasePoints 4 + 1 = 5 ($m1, RealPointsPerLevel zeroed by the server contract, owner Q-bb-4 A), every 1000 ms for 4000 ms (DurationIndex 35); tooltip ${($d*1000/$T1)*($m1+$AP*0.05)} = 4 x (5 + 0.05 x AP). AP Test 56412 (aura 99, BasePoints 800 + 1 = +801) in both phases lifts the caster's attack power from the reference 379 to 1180 (lane F2 report, scenario 14478): 4 x (5 + 59.0) = 256. Heal total read as spell_heal_total of 560521 on the caster; one Unbridled Rage 801761 with 705202 learned (0 before the learn).",
+      "gate_spell": 705202,
+      "expected_gain": 256,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100
+    },
+    {
+      "spell": 560521,
+      "name": "Thick Skull (Born in Blood heal total 4 x (5 + 0.05 x AP))",
+      "kind": "metric_delta",
+      "variant": "heal_801549",
+      "label_suffix": "heal_801549",
+      "quote": "Battle fuels your vitality, restoring ${($d*1000/$T1)*($m1+$AP*0.05)} health",
+      "trigger_spell": 801549,
+      "target": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 256,
+      "tolerance": 0.0,
+      "wait_ms": 5200,
+      "expire_ms": 500,
+      "observe_source": "560521 Effect[0] aura 8 PERIODIC_HEAL BasePoints 4 + 1 = 5 ($m1, RealPointsPerLevel zeroed by the server contract, owner Q-bb-4 A), every 1000 ms for 4000 ms (DurationIndex 35); tooltip ${($d*1000/$T1)*($m1+$AP*0.05)} = 4 x (5 + 0.05 x AP). AP Test 56412 (aura 99, BasePoints 800 + 1 = +801) in both phases lifts the caster's attack power from the reference 379 to 1180 (lane F2 report, scenario 14478): 4 x (5 + 59.0) = 256. Heal total read as spell_heal_total of 560521 on the caster; one direct hit taken while Thick Skull 801549 is active (0 before the cast).",
+      "void_on_cast_failure": true,
+      "expected_gain": 256,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 100,
+      "strike": {
+        "spell": 41394,
+        "health": 10000,
+        "max_health": 10000,
+        "after_trigger_ms": 600,
+        "count": 1,
+        "wait_ms": 200
+      }
+    },
+    {
+      "spell": 560521,
+      "name": "Warband (Born in Blood heal of its first two ticks 2 x (5 + 0.05 x AP))",
+      "kind": "metric_delta",
+      "variant": "heal_560883",
+      "label_suffix": "heal_560883",
+      "quote": "Battle fuels your vitality, restoring ${($d*1000/$T1)*($m1+$AP*0.05)} health",
+      "trigger_spell": 560883,
+      "target": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 128,
+      "tolerance": 0.0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "560521 Effect[0] aura 8 PERIODIC_HEAL BasePoints 4 + 1 = 5 ($m1, RealPointsPerLevel zeroed by the server contract, owner Q-bb-4 A), every 1000 ms for 4000 ms (DurationIndex 35); tooltip ${($d*1000/$T1)*($m1+$AP*0.05)} = 4 x (5 + 0.05 x AP). AP Test 56412 (aura 99, BasePoints 800 + 1 = +801) in both phases lifts the caster's attack power from the reference 379 to 1180 (lane F2 report, scenario 14478): 4 x (5 + 59.0) = 256. Heal total read as spell_heal_total of 560521 on the caster; Warband 560883 applies Born in Blood on the caster at 0 and every 3000 ms; a heal or energize aura reapplied restarts its periodic timer (AuraEffect::CalculatePeriodic, SpellAuraEffects.cpp:757-760), so a read past 3000 ms has no fixed tick count (3 or 4 ticks by 4500 ms in two runs). Read at 2500 ms: the two ticks at 1000 and 2000 ms, 2 x 64 = 128 (0 before the cast). The four-tick total of one application is read by the other grants.",
+      "void_on_cast_failure": true,
+      "expected_gain": 128,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 100
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560521,
+      "name": "Savagery (Born in Blood heal total 4 x (5 + 0.05 x AP))",
+      "variant": "heal_800943",
+      "label_suffix": "heal_800943",
+      "quote": "Battle fuels your vitality, restoring ${($d*1000/$T1)*($m1+$AP*0.05)} health",
+      "trigger_spell": 802450,
+      "gate_spell": 800943,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 256,
+      "tolerance": 0.0,
+      "wait_ms": 4800,
+      "expire_ms": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 802450,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "The Ancestral Strike of each phase landed (cumulative 1 then 2)."
+          }
+        ]
+      },
+      "observe_source": "560521 Effect[0] aura 8 PERIODIC_HEAL BasePoints 4 + 1 = 5 ($m1, RealPointsPerLevel zeroed by the server contract, owner Q-bb-4 A), every 1000 ms for 4000 ms (DurationIndex 35); tooltip ${($d*1000/$T1)*($m1+$AP*0.05)} = 4 x (5 + 0.05 x AP). AP Test 56412 (aura 99, BasePoints 800 + 1 = +801) in both phases lifts the caster's attack power from the reference 379 to 1180 (lane F2 report, scenario 14478): 4 x (5 + 59.0) = 256. Heal total read as spell_heal_total of 560521 on the caster; Ancestral Strike 802450 (Savagery filter SpellFamilyFlags[1] 0x100000, AscensionBarbarianEvents.cpp:196-197) cast at the dummy with the caster at 30% health (caster_health_pct, regeneration off): Born in Blood 560521 absent without Savagery 800943, on the caster with it; read 4800 ms after the cast (duration 4000 ms, DurationIndex 35). Phases 2000 ms apart, past the 1500 ms global cooldown. ",
+      "expected_gain": 256,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560521,
+      "name": "Savagery (Born in Blood energizes 3 x 4 = 12 Energy)",
+      "variant": "energy_800943",
+      "label_suffix": "energy_800943",
+      "quote": "and $o2 Energy over $d.",
+      "trigger_spell": 802450,
+      "gate_spell": 800943,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0.0,
+      "wait_ms": 4800,
+      "expire_ms": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 802450,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "The Ancestral Strike of each phase landed (cumulative 1 then 2)."
+          }
+        ]
+      },
+      "observe_source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 2 + 1 = 3 every 1000 ms for 4000 ms (DurationIndex 35): 4 x 3 = 12 (Spell.dbc). Ancestral Strike 802450 (Savagery filter SpellFamilyFlags[1] 0x100000, AscensionBarbarianEvents.cpp:196-197) cast at the dummy with the caster at 30% health (caster_health_pct, regeneration off): Born in Blood 560521 absent without Savagery 800943, on the caster with it; read 4800 ms after the cast (duration 4000 ms, DurationIndex 35). Phases 2000 ms apart, past the 1500 ms global cooldown. ",
+      "expected_gain": 12
+    },
+    {
+      "spell": 560521,
+      "name": "Warband (Born in Blood energizes its first two ticks: 2 x 3 = 6 Energy)",
+      "kind": "metric_delta",
+      "variant": "energy_560883",
+      "label_suffix": "energy_560883",
+      "quote": "and $o2 Energy over $d.",
+      "trigger_spell": 560883,
+      "target": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0.0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 2 + 1 = 3 every 1000 ms (Spell.dbc). Warband reapplies Born in Blood every 3000 ms and a reapplied energize aura restarts its periodic timer (AuraEffect::CalculatePeriodic, SpellAuraEffects.cpp:757-760), so a read past 3000 ms has no fixed tick count; read at 2500 ms: the ticks at 1000 and 2000 ms, 2 x 3 = 6. The four-tick total (12) of one application is read by the other grants.",
+      "void_on_cast_failure": true,
+      "expected_gain": 6,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true
+    },
+    {
+      "spell": 560521,
+      "name": "Carnage (a killing blow grants Born in Blood: heal total 4 x (5 + 0.05 x AP))",
+      "kind": "metric_delta",
+      "variant": "heal_803814",
+      "label_suffix": "heal_803814",
+      "quote": "Battle fuels your vitality, restoring ${($d*1000/$T1)*($m1+$AP*0.05)} health",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 256,
+      "tolerance": 0.0,
+      "wait_ms": 5200,
+      "expire_ms": 500,
+      "observe_source": "560521 Effect[0] aura 8 PERIODIC_HEAL BasePoints 4 + 1 = 5 ($m1, RealPointsPerLevel zeroed by the server contract, owner Q-bb-4 A), every 1000 ms for 4000 ms (DurationIndex 35); tooltip ${($d*1000/$T1)*($m1+$AP*0.05)} = 4 x (5 + 0.05 x AP). AP Test 56412 (aura 99, BasePoints 800 + 1 = +801) in both phases lifts the caster's attack power from the reference 379 to 1180 (lane F2 report, scenario 14478): 4 x (5 + 59.0) = 256. Heal total read as spell_heal_total of 560521 on the caster; Carnage 803814 spell_proc ProcFlags 2 (kill), Chance 100, Effect[1] aura 42 PROC_TRIGGER_SPELL 560521 (Spell.dbc, rev_1793132190637954450.sql). Carnage 803814 is cast at the caster and the corpse fixture (Kobold Vermin 6, level 60, 100 health, 5 yd) is killed by Void Zone 92559 (1000 Physical) in the treatment phase only; Greatness 60235 is the harmless trigger cast of both phases (Cultist 572064 kill_removes and Reaper 804311 kill_grants shape). Born in Blood 560521 read 5200 ms after the trigger; control phase: no corpse, no kill. ",
+      "void_on_cast_failure": true,
+      "expected_gain": 256,
+      "gate_timing": "start",
+      "setup_casts": [
+        803814,
+        92559
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "corpse"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        3,
+        100,
+        100
+      ]
+    },
+    {
+      "spell": 560521,
+      "name": "Carnage (a killing blow grants Born in Blood: 4 x 3 = 12 Energy)",
+      "kind": "metric_delta",
+      "variant": "energy_803814",
+      "label_suffix": "energy_803814",
+      "quote": "and $o2 Energy over $d.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0.0,
+      "wait_ms": 5200,
+      "expire_ms": 500,
+      "observe_source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 2 + 1 = 3 every 1000 ms for 4000 ms (DurationIndex 35): 4 x 3 = 12 (Spell.dbc). Carnage 803814 spell_proc ProcFlags 2 (kill), Chance 100, Effect[1] aura 42 PROC_TRIGGER_SPELL 560521 (Spell.dbc, rev_1793132190637954450.sql). Carnage 803814 is cast at the caster and the corpse fixture (Kobold Vermin 6, level 60, 100 health, 5 yd) is killed by Void Zone 92559 (1000 Physical) in the treatment phase only; Greatness 60235 is the harmless trigger cast of both phases (Cultist 572064 kill_removes and Reaper 804311 kill_grants shape). Born in Blood 560521 read 5200 ms after the trigger; control phase: no corpse, no kill. ",
+      "void_on_cast_failure": true,
+      "expected_gain": 12,
+      "gate_timing": "start",
+      "setup_casts": [
+        803814,
+        92559
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "corpse"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "cast_power": 0,
+      "disable_regeneration": true
+    },
+    {
+      "spell": 560521,
+      "name": "Spirit of Bloodshed (a killing blow grants Born in Blood: heal total 4 x (5 + 0.05 x AP))",
+      "kind": "metric_delta",
+      "variant": "heal_712468",
+      "label_suffix": "heal_712468",
+      "quote": "Battle fuels your vitality, restoring ${($d*1000/$T1)*($m1+$AP*0.05)} health",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 256,
+      "tolerance": 0.0,
+      "wait_ms": 5200,
+      "expire_ms": 500,
+      "observe_source": "560521 Effect[0] aura 8 PERIODIC_HEAL BasePoints 4 + 1 = 5 ($m1, RealPointsPerLevel zeroed by the server contract, owner Q-bb-4 A), every 1000 ms for 4000 ms (DurationIndex 35); tooltip ${($d*1000/$T1)*($m1+$AP*0.05)} = 4 x (5 + 0.05 x AP). AP Test 56412 (aura 99, BasePoints 800 + 1 = +801) in both phases lifts the caster's attack power from the reference 379 to 1180 (lane F2 report, scenario 14478): 4 x (5 + 59.0) = 256. Heal total read as spell_heal_total of 560521 on the caster; Spirit of Bloodshed 712468 Effect[1] aura 42 PROC_TRIGGER_SPELL 560521, spell_proc ProcFlags 2 (rev_20260908_06_barbarian_completion.sql:43), handler case 712468 on a kill (AscensionBarbarianEvents.cpp:228, 254). Spirit of Bloodshed 712468 is cast at the caster and the corpse fixture (Kobold Vermin 6, level 60, 100 health, 5 yd) is killed by Void Zone 92559 (1000 Physical) in the treatment phase only; Greatness 60235 is the harmless trigger cast of both phases (Cultist 572064 kill_removes and Reaper 804311 kill_grants shape). Born in Blood 560521 read 5200 ms after the trigger; control phase: no corpse, no kill. ",
+      "void_on_cast_failure": true,
+      "expected_gain": 256,
+      "gate_timing": "start",
+      "setup_casts": [
+        712468,
+        92559
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "corpse"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        3,
+        100,
+        100
+      ]
+    },
+    {
+      "spell": 707410,
+      "name": "Raging Spirit (Spirit of Bloodshed costs 30 -> 0 Energy while Unbridled Rage is active)",
+      "kind": "metric_delta",
+      "variant": "spirit_cost",
+      "label_suffix": "spirit_cost",
+      "quote": "it now also removes the Energy cost of your Spirit spells while active.",
+      "trigger_spell": 801761,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 712468
+      },
+      "before_expected": 30,
+      "expected": 0,
+      "tolerance": 0.0,
+      "wait_ms": 800,
+      "expire_ms": 2000,
+      "observe_source": "712468 Spirit of Bloodshed ManaCost 30 Energy (Spell.dbc). The spell_power_cost metric reads SpellInfo::CalcPowerCost with the caster's spell mods while Unbridled Rage 801761 is active in both phases: 30 before learning 707410, 0 after (the contract rewrites 801761 Effect[1] to SPELLMOD_COST -100 only while 707410 is known, AscensionBarbarianCompletion.cpp:208-215, 288-289).",
+      "gate_spell": 707410,
+      "expected_gain": -30
+    },
+    {
+      "spell": 707410,
+      "name": "Raging Spirit (Unbridled Rage grants 30 Energy)",
+      "kind": "metric_delta",
+      "variant": "energy",
+      "label_suffix": "energy",
+      "quote": "Casting Unbridled Rage now grants you $521240s1 Energy",
+      "trigger_spell": 801761,
+      "target": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 521240
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0.0,
+      "wait_ms": 800,
+      "expire_ms": 2000,
+      "observe_source": "707410 Effect[1] aura 42 PROC_TRIGGER_SPELL 521240; 521240 Effect[0] SPELL_EFFECT_ENERGIZE BasePoints 29 + 1 = 30 Energy (Spell.dbc). Energy emptied before each cast, regeneration off: 0 without 707410, 30 with it.",
+      "gate_spell": 707410,
+      "expected_gain": 30,
+      "cast_power": 0,
+      "disable_regeneration": true
+    },
+    {
+      "spell": 707410,
+      "name": "Raging Spirit (one Energy gain per Unbridled Rage cast)",
+      "kind": "metric_delta",
+      "variant": "energy_count",
+      "label_suffix": "energy_count",
+      "quote": "Casting Unbridled Rage now grants you $521240s1 Energy",
+      "trigger_spell": 801761,
+      "target": "caster",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 521240
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0.0,
+      "wait_ms": 800,
+      "expire_ms": 2000,
+      "observe_source": "707410 Effect[1] aura 42 PROC_TRIGGER_SPELL 521240 (Spell.dbc): one energize event of 521240 per cast of Unbridled Rage with 707410 learned, 0 without it.",
+      "gate_spell": 707410,
+      "expected_gain": 1,
+      "cast_power": 0,
+      "disable_regeneration": true
+    },
+    {
+      "trigger_spell": 800637,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "kind": "metric_delta",
+      "spell": 704240,
+      "name": "Steel Fury (stacks reach 10 over the strikes of the lengthened Storm of Steel)",
+      "variant": "stacks",
+      "label_suffix": "stacks",
+      "quote": "stacking $800645u times.",
+      "gate_spell": 704240,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800645
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "wait_ms": 300,
+      "hold_power_during_wait": {
+        "power": 3,
+        "every_ms": 500,
+        "count": 10
+      },
+      "cast_in_before": false,
+      "observe_source": "live 2026-08-30: 12 strikes, 10 stacks, aura 5.4 s (17 full Storms of one player); without the talent 7 strikes, 2.9 s (2026-08-23). 800645 StackAmount 10; 704240 Effect[0] aura 42 PROC_TRIGGER_SPELL 800645 on each damaging strike 800628 of Storm of Steel 800637 (strikes every 500 ms; 800637 costs 25 Energy at the cast and 25 per second, so the caster's Energy is refilled to 100 every 500 ms, ADR 1207 addendum): read at 5300 ms, after the tenth strike (4500 ms) and before 800645 ends (1100 ms after the last strike): 10 stacks, the maximum; 0 without the cast."
+    },
+    {
+      "trigger_spell": 800637,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "kind": "metric_delta",
+      "spell": 704240,
+      "name": "Steel Fury (12 strikes over the lengthened Storm of Steel)",
+      "variant": "strikes_long",
+      "label_suffix": "strikes_long",
+      "quote": "stacking $800645u times.",
+      "gate_spell": 704240,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800628,
+        "target": "dummy"
+      },
+      "before_expected": 7,
+      "expected": 19,
+      "expected_gain": 12,
+      "wait_ms": 100,
+      "hold_power_during_wait": {
+        "power": 3,
+        "every_ms": 500,
+        "count": 11
+      },
+      "observe_source": "live 2026-08-30: 12 strikes, 10 stacks, aura 5.4 s (17 full Storms of one player); without the talent 7 strikes, 2.9 s (2026-08-23). 800637 DurationIndex 27 = 3000 ms, 704240 SPELLMOD_DURATION +2500 ms = 5500 ms; Effect[0] PERIODIC_TRIGGER_SPELL 800628 every 500 ms with an initial tick (SPELL_ATTR5_EXTRA_INITIAL_PERIOD): 1 + 5500 / 500 = 12 strikes read at 5600 ms with the caster's Energy refilled every 500 ms; the control without the talent reads 1 + 3000 / 500 = 7. The metric counts every strike since the scenario started, so the treatment reading is 7 + 12 = 19."
+    },
+    {
+      "trigger_spell": 800637,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "kind": "metric_delta",
+      "spell": 704240,
+      "name": "Steel Fury (Storm of Steel still on the dummy at 4.2 s, gone by 5.9 s)",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "In addition, the duration of Storm of Steel is increased by $/1000;s2 sec.",
+      "gate_spell": 704240,
+      "metric": "aura",
+      "fields": {
+        "spell": 800637
+      },
+      "measure_actor": "dummy",
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 200,
+      "hold_power_during_wait": {
+        "power": 3,
+        "every_ms": 500,
+        "count": 8
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 1700,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4000,
+          4500
+        ],
+        "expired": [
+          5700,
+          6300
+        ]
+      },
+      "observe_source": "live 2026-08-30: 12 strikes, 10 stacks, aura 5.4 s (17 full Storms of one player); without the talent 7 strikes, 2.9 s (2026-08-23). Storm of Steel 800637 DurationIndex 27 = 3000 ms; 704240 SPELLMOD_DURATION +2500 ms: the aura is still on the dummy at about 4.2 s (the plain aura has ended at 3 s) and gone by about 5.9 s (5500 ms); the caster's Energy is refilled every 500 ms for the first 4000 ms and the 25 per second drain leaves enough until 5500 ms."
+    },
+    {
+      "spell": 801768,
+      "name": "Battle Vigor (full health 3040 while active, back to 2172 after the effect expires)",
+      "kind": "metric_delta",
+      "variant": "health_lost",
+      "label_suffix": "health_lost",
+      "quote": "After the effect expires, the health is lost.",
+      "trigger_spell": 801768,
+      "target": "caster",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 2172,
+      "expected": 3040,
+      "tolerance": 2,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "801768 Effect[2] aura 133 MOD_INCREASE_HEALTH_PERCENT BasePoints 39 + 1 = +40% (Spell.dbc); AuraEffect::HandleAuraModIncreaseHealthPercent keeps the health percent when the maximum changes (SpellAuraEffects.cpp:4828-4850): the reference caster at full health (max health 2172, read by the max_health entry) reads 2172 x 1.4 = 3040 while the aura lasts and 2172 again after it ends (DurationIndex 8 = 15000 ms): the 868 added health is lost.",
+      "gate_spell": 801768,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 14500,
+      "after_expiry_expected": 2172,
+      "game_time": {
+        "after": [
+          900,
+          1500
+        ],
+        "expired": [
+          15200,
+          15800
+        ]
+      }
+    },
+    {
+      "spell": 561360,
+      "name": "Mak'Gora (one Whirl that crits two enemies above 80% leaves only one challenged)",
+      "kind": "metric_delta",
+      "variant": "one_at_a_time",
+      "label_suffix": "one_at_a_time",
+      "quote": "Only 1 enemy can be challenged at a time.",
+      "trigger_spell": 500453,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 803908
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "561360 handler (AscensionBarbarianEvents.cpp:275-283): a new challenge removes 801753/803908 from the previous challenged unit (this caster's) before casting the new one. Barbaric Whirl 500453 (Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE, TargetA 22 TargetB 15 area enemy) forced to crit strikes the dummy and area1 (both at full health, above 80%): 803908 is read on both after the cast and the judged sum is 1 (two would be 2); before the learn it is 0.",
+      "gate_spell": 561360,
+      "expected_gain": 1,
+      "measure_actor": "dummy",
+      "area_dummies": [
+        4.0
+      ],
+      "area_sum": true,
+      "cast_power": 100,
+      "force_crit": "melee"
+    },
+    {
+      "spell": 561360,
+      "name": "Mak'Gora (the Whirl struck both enemies: 2 hits, one challenge)",
+      "kind": "metric_delta",
+      "variant": "one_at_a_time_hits",
+      "label_suffix": "one_at_a_time_hits",
+      "quote": "Only 1 enemy can be challenged at a time.",
+      "trigger_spell": 500453,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500453,
+        "target": "dummy"
+      },
+      "before_expected": 2,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "Companion of one_at_a_time: Barbaric Whirl 500453 strikes the dummy and area1 once each per cast, read as one sum over both (area_sum): 2 hits in the control cast and 4 in total after the learn, so both enemies took a critical hit and only one of them holds the challenge.",
+      "gate_spell": 561360,
+      "expected_gain": 2,
+      "area_dummies": [
+        4.0
+      ],
+      "area_sum": true,
+      "cast_power": 100,
+      "force_crit": "melee"
+    },
+    {
+      "spell": 807861,
+      "name": "Savage Cadence (two crits of one Whirl extend Unbridled Rage once: 8500 ms)",
+      "kind": "metric_delta",
+      "variant": "icd_once",
+      "label_suffix": "icd_once",
+      "quote": "This effect can occur only once per sec.",
+      "trigger_spell": 801761,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801761
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 6400,
+      "expire_ms": 500,
+      "observe_source": "807861 handler (AscensionBarbarianEvents.cpp:203-204, 286-292): a direct crit extends Unbridled Rage by 500 ms (577977) and sets a 1000 ms cooldown on 807861, so a second direct crit inside it does not. One forced-crit Barbaric Whirl 500453 at 1800 ms strikes the dummy and area1 at the same instant (two direct crits): Unbridled Rage 801761 (8000 ms, DurationIndex 31) ends at 8500 ms, not 9000 ms. Held at 8100 ms; read again between 8650 and 8950 ms: gone.",
+      "gate_spell": 807861,
+      "expiry_wait_ms": 550,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          8100,
+          8450
+        ],
+        "expired": [
+          8650,
+          8950
+        ]
+      },
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "melee",
+      "learn": [
+        500453
+      ],
+      "cast_power": 100,
+      "area_dummies": [
+        4.0
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 500453,
+          "target": "dummy",
+          "delay_ms": 1800,
+          "reset_cooldown": true
+        }
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 807861,
+      "name": "Savage Cadence (the Whirl struck both enemies: 2 hits)",
+      "kind": "metric_delta",
+      "variant": "icd_once_hits",
+      "label_suffix": "icd_once_hits",
+      "quote": "This effect can occur only once per sec.",
+      "trigger_spell": 801761,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500453,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "observe_source": "Companion of icd_once: Barbaric Whirl 500453 after Unbridled Rage strikes the dummy and area1 once each, read as one sum (area_sum): 2 hits with the talent, 0 before the learn (no Whirl in the control phase).",
+      "gate_spell": 807861,
+      "expected_gain": 2,
+      "area_dummies": [
+        4.0
+      ],
+      "area_sum": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        500453
+      ],
+      "force_crit": "melee",
+      "after_trigger_casts": [
+        {
+          "spell": 500453,
+          "target": "dummy",
+          "delay_ms": 1800,
+          "reset_cooldown": true
+        }
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 705240,
+      "name": "Deep Fury (a Smash hit shortens Unbridled Rage's cooldown by 1000 ms)",
+      "kind": "metric_delta",
+      "variant": "cooldown_cut",
+      "label_suffix": "cooldown_cut",
+      "quote": "Direct Physical damage dealt now reduces the cooldown of Unbridled Rage by $/1000;706393s1 sec.",
+      "trigger_spell": 801761,
+      "target": "dummy",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801761
+      },
+      "before_expected": 27900,
+      "expected": 26900,
+      "tolerance": 150,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "705240 Effect[0] aura 42 PROC_TRIGGER_SPELL 706393; 706393 Effect[0] effect 165 BasePoints -1001 = -1000 ms on Unbridled Rage 801761 (Spell.dbc, AscensionBarbarianEvents.cpp:185 direct Physical damage). Unbridled Rage is cast, one Smash 501034 hits the dummy 1800 ms later, and the remaining cooldown of 801761 is read 300 ms after it: 1000 ms shorter with the talent than without (Unbridled Rage RecoveryTime 30000 ms less the 1800 + 300 ms elapsed: 27900 before the learn, 26900 after; the Smash is cast in both phases).",
+      "gate_spell": 705240,
+      "expected_gain": -1000,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        501034
+      ],
+      "cast_power": 100,
+      "after_trigger_casts": [
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1800,
+          "reset_cooldown": true,
+          "in_before": true
+        }
+      ]
+    },
+    {
+      "spell": 807861,
+      "name": "Savage Cadence (two crits 1800 ms apart extend twice: 9000 ms)",
+      "kind": "metric_delta",
+      "variant": "icd_reopen",
+      "label_suffix": "icd_reopen",
+      "quote": "This effect can occur only once per sec.",
+      "trigger_spell": 801761,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801761
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "observe_source": "807861 sets a 1000 ms cooldown on itself at each proc (AscensionBarbarianEvents.cpp:286-292): two forced-crit Smash casts 1800 ms apart (past the 1500 ms global cooldown, past the cooldown) both extend Unbridled Rage 801761 by 500 ms: 8000 + 2 x 500 = 9000 ms. Held at 8600 ms, gone by 9100-9700 ms.",
+      "gate_spell": 807861,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          8500,
+          8900
+        ],
+        "expired": [
+          9100,
+          9700
+        ]
+      },
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "melee",
+      "learn": [
+        501034
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1800,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1800,
+          "reset_cooldown": true
+        }
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 501062,
+      "name": "Ancestral Roar (attack power term 0.5)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "quote": "healing you for ${$m1+0+$AP*0.5}",
+      "expected": 0.5,
+      "observe_spell": 501062,
+      "metric": "spell_heal_total",
+      "target": "caster",
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 100,
+      "min_trials": 100,
+      "control": {
+        "auras": [
+          [
+            705213,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            705213,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.5,
+        "source": "tooltip ${$m1+0+$AP*0.5} of Ancestral Roar 501062"
+      },
+      "expected_source": "Ancestral Roar (attack power term 0.5): tooltip ${$m1+0+$AP*0.5} of 501062. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of the heal total is 0.5 x the read attack-power difference (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). The neutral Enrage 705213 in both arms satisfies Requires Enraged (CasterAuraState 17)."
+    },
+    {
+      "spell": 705240,
+      "name": "Deep Fury (one Smash hit sends one cooldown modification of Unbridled Rage)",
+      "kind": "metric_delta",
+      "variant": "cooldown_cut_count",
+      "label_suffix": "cooldown_cut_count",
+      "quote": "Direct Physical damage dealt now reduces the cooldown of Unbridled Rage by $/1000;706393s1 sec.",
+      "trigger_spell": 801761,
+      "target": "dummy",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 801761
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "705240 Effect[0] aura 42 PROC_TRIGGER_SPELL 706393; 706393 Effect[0] effect 165 (modify cooldown) on Unbridled Rage 801761 (Spell.dbc): the cooldown-modification packets of 801761 counted after Unbridled Rage and one Smash 501034 1800 ms later: 0 in the control phase (Smash without the talent), 1 with it.",
+      "gate_spell": 705240,
+      "expected_gain": 1,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        501034
+      ],
+      "cast_power": 100,
+      "after_trigger_casts": [
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1800,
+          "reset_cooldown": true,
+          "in_before": true
+        }
+      ]
     }
   ],
   "player_observations": [],
