@@ -200,12 +200,24 @@ namespace
             return true;
         }
 
-        player->DestroyItemCount(recipe.baseItem, 1, true);
+        uint32 enchant = 0;
+        if (Item* base = player->GetItemByEntry(recipe.baseItem))
+        {
+            enchant = base->GetEnchantmentId(PERM_ENCHANTMENT_SLOT);
+            uint32 one = 1;
+            player->DestroyItemCount(base, one, true);
+        }
+        else
+            player->DestroyItemCount(recipe.baseItem, 1, true);
         player->DestroyItemCount(Worldforged::CURRENCY_ITEM, cost, true);
 
         if (Item* given = player->StoreNewItem(destination, recipe.targetItem, true,
                                                Item::GenerateItemRandomPropertyId(recipe.targetItem)))
+        {
+            if (enchant)
+                given->SetEnchantment(PERM_ENCHANTMENT_SLOT, enchant, 0, 0);
             player->SendNewItem(given, 1, true, false);
+        }
 
         SendPurchaseResult(session, Worldforged::RESULT_PURCHASE_OK);
 
