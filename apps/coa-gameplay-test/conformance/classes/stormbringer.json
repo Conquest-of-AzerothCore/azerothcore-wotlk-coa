@@ -7452,6 +7452,213 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 705643,
+      "name": "Flux Arc 705643 (Forked Lightning marks the enemy it hits)",
+      "kind": "metric_delta",
+      "variant": "mark_forked",
+      "label_suffix": "mark_forked",
+      "quote": "now marks enemies for",
+      "trigger_spell": 582304,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804832
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Flux Arc 705643 (aura_stormbringer lightning procs, AscensionStormbringerLightning.cpp MarkFluxArc): a damaging hit of Forked Lightning or Arm of Thorim by a player holding 705643 casts the mark 804832 (DurationIndex 1 = 10000 ms, Effect[0] DUMMY) on the target; Effect[1] ADD_FLAT_MODIFIER SPELLMOD_DURATION BasePoints 9999 + 1 = 10000 ms is the $s2 of the tooltip (10 sec). The aura 804832 on the dummy 2600 ms after a Forked Lightning cast (2000 ms cast): absent without the passive (before phase), present with it.",
+      "gate_spell": 705643,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705643,
+      "name": "Flux Arc 705643 (Arm of Thorim marks the enemy it hits)",
+      "kind": "metric_delta",
+      "variant": "mark_arm",
+      "label_suffix": "mark_arm",
+      "quote": "now marks enemies for",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804832
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Flux Arc 705643 (aura_stormbringer lightning procs, AscensionStormbringerLightning.cpp MarkFluxArc): a damaging hit of Forked Lightning or Arm of Thorim by a player holding 705643 casts the mark 804832 (DurationIndex 1 = 10000 ms, Effect[0] DUMMY) on the target; Effect[1] ADD_FLAT_MODIFIER SPELLMOD_DURATION BasePoints 9999 + 1 = 10000 ms is the $s2 of the tooltip (10 sec). Arm of Thorim 567520 (Static 803102 held as its CasterAuraSpell) hits the dummy: the mark is on it 1500 ms after the cast, absent without the passive.",
+      "gate_spell": 705643,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705643,
+      "name": "Flux Arc 705643 (the mark lasts 10 seconds: still up 11300 ms after the Forked Lightning cast start)",
+      "kind": "metric_delta",
+      "variant": "mark_held",
+      "label_suffix": "mark_held",
+      "quote": "now marks enemies for",
+      "trigger_spell": 582304,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804832
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Flux Arc 705643 (aura_stormbringer lightning procs, AscensionStormbringerLightning.cpp MarkFluxArc): a damaging hit of Forked Lightning or Arm of Thorim by a player holding 705643 casts the mark 804832 (DurationIndex 1 = 10000 ms, Effect[0] DUMMY) on the target; Effect[1] ADD_FLAT_MODIFIER SPELLMOD_DURATION BasePoints 9999 + 1 = 10000 ms is the $s2 of the tooltip (10 sec). Forked Lightning hits at about 2000 ms; the 10000 ms mark is still up 11300 ms after the cast start.",
+      "gate_spell": 705643,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705643,
+      "name": "Flux Arc 705643 (the mark lasts 10 seconds: gone 13000 ms after the Forked Lightning cast start)",
+      "kind": "metric_delta",
+      "variant": "mark_gone",
+      "label_suffix": "mark_gone",
+      "quote": "now marks enemies for",
+      "trigger_spell": 582304,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804832
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 13000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Flux Arc 705643 (aura_stormbringer lightning procs, AscensionStormbringerLightning.cpp MarkFluxArc): a damaging hit of Forked Lightning or Arm of Thorim by a player holding 705643 casts the mark 804832 (DurationIndex 1 = 10000 ms, Effect[0] DUMMY) on the target; Effect[1] ADD_FLAT_MODIFIER SPELLMOD_DURATION BasePoints 9999 + 1 = 10000 ms is the $s2 of the tooltip (10 sec). The mark applied at about 2000 ms is gone 13000 ms after the cast start (10000 ms lifetime).",
+      "gate_spell": 705643,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705643,
+      "name": "Flux Arc 705643 (Call Lightning deals an additional 15% of its damage to a marked enemy)",
+      "kind": "metric_delta",
+      "variant": "splash_share",
+      "label_suffix": "splash_share",
+      "quote": "Your Call Lightning against marked enemies deals an additional",
+      "trigger_spell": 501395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 705644,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.015,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Flux Arc 705643 Effect[0] aura 354 BasePoints 14 + 1 = 15% ($s1): SplashFluxArc casts 705644 (SCHOOL_DAMAGE) on a target holding the caster's mark 804832 for 15% of the Call Lightning hit. The dummy holds the mark (set by the caster, a precondition fixture) and Call Lightning 501395 (Static 100 and marker 707050 by cast_auras) hits it with crits off (16255 -100%) and 823764: the damage of 705644 over the damage of the Call Lightning hit is 0.15 with the passive learned, 0 without it (before phase).",
+      "gate_spell": 705643,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804832,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 501395,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
     }
   ],
   "player_observations": [],
