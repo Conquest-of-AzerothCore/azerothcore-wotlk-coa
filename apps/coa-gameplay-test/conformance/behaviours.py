@@ -24,7 +24,7 @@ from metric_delta_options.use_time_contrast import class_model as use_time_class
 from metric_delta_options import (checked_options, forbids_expected, option_after_trigger_steps,
                                   option_attack_phase_steps, option_class_file, option_fixtures, option_model,
                                   option_phase_steps, option_setup_cast_steps, option_setup_cast_target,
-                                  option_trigger_cast, parsed_options)
+                                  option_swing_steps, option_trigger_cast, parsed_options)
 from procs import cast_interval, swing_interval
 from profile import (CASTER, DBC_DIR, DISPEL_TYPE_NAMES, base_steps, measurement, off_hand_steps, off_hand_weapon,
                      USES_RANGED_SLOT_ATTRIBUTE, one_hand_main, player_fixture)
@@ -2273,7 +2273,7 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
             tail = [] if peaceful_gate else option_after_trigger_steps(spec, after)
             if spec.post_swing_wait_ms:
                 tail += [{'action': 'wait', 'label': 'after swings', 'ms': spec.post_swing_wait_ms}]
-            return prefix + swings + tail
+            return prefix + (option_swing_steps(spec, records, swing_interval(class_file), after) or swings) + tail
 
         if peaceful_gate:
             unsupported = [name for name, value in (('forced_chance', spec.forced_chance),
@@ -2283,7 +2283,8 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
                                                     ('game_time', spec.game_time),
                                                     ('post_swing_wait_ms', spec.post_swing_wait_ms or None),
                                                     ('after_trigger_casts',
-                                                     dict(spec.options).get('after_trigger_casts')))
+                                                     dict(spec.options).get('after_trigger_casts')),
+                                                    ('swing_cast', dict(spec.options).get('swing_cast')))
                            if value is not None]
             if unsupported:
                 raise ValueError(f'{spec.spell} peaceful gate-cast attack_swings runs after before before and does '
