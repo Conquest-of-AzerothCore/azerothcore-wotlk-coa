@@ -7566,6 +7566,75 @@
     },
     {
       "spell": 704849,
+      "name": "Fire and Brimstone 5 stacks: Blaze tick x1.1",
+      "kind": "hit_ratio",
+      "variant": "blaze_tick_5",
+      "label_suffix": "blaze_tick_5",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "observe_spell": 572160,
+      "expected": 1.1,
+      "learn": [
+        572160
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            707480,
+            0
+          ],
+          [
+            707480,
+            5
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 707480 2% per stack on Ember spender damage: 5 stacks, Blaze 572160 periodic ticks (Q-py-5 B, F10).",
+      "critical": false,
+      "cast_power": 1213,
+      "cast_wait_ms": 8000
+    },
+    {
+      "spell": 704849,
       "name": "Fire and Brimstone 5 stacks: Ember Touch heal x1.1",
       "kind": "hit_ratio",
       "variant": "heal_5",
@@ -17021,7 +17090,90 @@
       "expected_source": "680970 e0 adds 40 ($s1) to Meteor Slam 300985 effect 1, aura 271 on Explode and Lava Shard. A real Meteor before each hit in both arms.",
       "critical": false,
       "cast_power": 1213,
-      "second_hit_expected": 1.0
+      "second_hit_expected": 1.0,
+      "parts": 4
+    },
+    {
+      "spell": 680970,
+      "name": "Dark Iron Legacy: Explode uses the bonus, the next Lava Shard gets none",
+      "kind": "hit_ratio",
+      "variant": "explode_then_lava",
+      "label_suffix": "explode_then_lava",
+      "quote": "Targets affected by the disorient from Meteor take an additional $s1% increased damage from the next Explode or Lava Shard.",
+      "observe_spell": 503237,
+      "expected": 1.0,
+      "learn": [
+        503237,
+        502056,
+        570750
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704823,
+            1
+          ]
+        ],
+        "casts": [
+          502056,
+          570750
+        ],
+        "casts_wait_ms": 600
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            680970,
+            1
+          ],
+          [
+            704823,
+            1
+          ]
+        ],
+        "casts": [
+          502056,
+          570750
+        ],
+        "casts_wait_ms": 600
+      },
+      "trials": 33,
+      "expected_source": "Q-py-6 B (M-2c-2): Meteor, Explode, then Lava Shard in both arms; Explode used the bonus, so the Lava Shard is unchanged.",
+      "critical": false,
+      "cast_power": 1213,
+      "parts": 4
     },
     {
       "spell": 680977,
@@ -23752,7 +23904,7 @@
           }
         ]
       },
-      "trials": 27,
+      "trials": 33,
       "critical": false,
       "metric": "spell_heal_total",
       "target": "ally",
@@ -23763,6 +23915,157 @@
       },
       "cast_power": 1213,
       "expected_source": "Two real Kindles before each Ember Touch: 805474 2 stacks x 5% ($805474s1)."
+    },
+    {
+      "spell": 805448,
+      "name": "Rekindle: 2 stacks give +10% on Cinderheart",
+      "kind": "hit_ratio",
+      "variant": "healing_bonus_cinderheart",
+      "label_suffix": "healing_bonus_cinderheart",
+      "quote": "Healing done by Kindle now increases your healing done on the target $805474s1% for $805474d,",
+      "observe_spell": 502052,
+      "expected": 1.1,
+      "learn": [
+        502052,
+        803825,
+        805448
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 803825,
+            "target": "ally",
+            "power": 1213
+          },
+          {
+            "spell": 803825,
+            "target": "ally",
+            "power": 1213
+          }
+        ]
+      },
+      "trials": 20,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "fixture": {
+        "spell_power": 5000
+      },
+      "cast_power": 1213,
+      "expected_source": "Two real Kindles before each Cinderheart: 805474 2 stacks x 5% ($805474s1)."
+    },
+    {
+      "spell": 805448,
+      "name": "Rekindle: 2 stacks give +10% on Roaring Pyre ticks",
+      "kind": "metric_delta",
+      "variant": "healing_bonus_periodic",
+      "label_suffix": "healing_bonus_periodic",
+      "quote": "Healing done by Kindle now increases your healing done on the target $805474s1% for $805474d,",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "cast_in_before": false,
+      "expected": 1.1,
+      "tolerance": 0.025,
+      "ratio_to_metric": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 704279,
+          "target": "ally2",
+          "caster_entry": 50359
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "learn": [
+        704278,
+        805448
+      ],
+      "target": "dummy",
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          805474,
+          2,
+          "ally",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "wait_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ally with 2 stacks of 805474 over a second ally without, both under one Roaring Pyre (704279, periodic): the second ally is the control, ratio 1.1; no tick before the cast."
     },
     {
       "spell": 704862,
@@ -24691,6 +24994,67 @@
       ],
       "force_crit": "spell",
       "observe_source": "704277 effect 0 amount over the effective Ember Touch heal = $s1 30%."
+    },
+    {
+      "spell": 704275,
+      "name": "Shielded by Flames: a critical overheal gives 30% of the whole heal plus the level term",
+      "kind": "metric_delta",
+      "variant": "overheal_share",
+      "label_suffix": "overheal_share",
+      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+      "trigger_spell": 572894,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 704277,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 0.3477,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 704275,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          30000,
+          30000
+        ]
+      },
+      "expire_ms": 1000,
+      "ratio_to_metric": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 572894,
+          "target": "ally"
+        },
+        "actor": "caster",
+        "increments": true
+      },
+      "tolerance": 0.003,
+      "target": "ally",
+      "measure_actor": "ally",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "observe_source": "Full-health ally: 704277 amount over the whole Ember Touch heal = 30% + the DBC level term 46 / heal (M-2c-5, F12); heals near 964 give 0.3477."
     },
     {
       "spell": 704275,
