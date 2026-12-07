@@ -9398,6 +9398,804 @@
       "expected": 1,
       "wait_ms": 3500,
       "observe_source": "804748 Ancestral Keg Effect[0] 50 TRANS_DOOR places gameobject 9000118 (type 22 spellcaster, Data0 570762; rev_20260930_80_barbarian_ancestral_keg_use_spell.sql), DurationIndex 9 = 30000 ms ($d). 570762 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 2000 ms of 572066 (Effect[0] HEAL_PCT 4, Effect[1] ENERGIZE_PCT 4; Spell.dbc), AuraInterruptFlags 8. The ally's 572066 heal events (spell_heal_count) 3500 ms after the cast: its first 2000 ms tick lands after the use at 1000 ms."
+    },
+    {
+      "spell": 572331,
+      "name": "Keg Smash (Tankard 5 stacks: cooldown 10000 -> 5000 ms)",
+      "kind": "cost_gate",
+      "variant": "tankard_cooldown",
+      "label_suffix": "tankard_cooldown",
+      "quote": "This ability empties your Tankard, consuming Fill Level stacks and triggering a reduced cooldown based on stacks consumed.",
+      "gated_spell": 572331,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "target": "dummy",
+      "margin_ms": 300,
+      "learn": [
+        572331
+      ],
+      "cast_auras": [
+        {
+          "spell": 572331,
+          "auras": [
+            805813
+          ],
+          "stacks": 5,
+          "reason": "Fill Level 92083 feeds the Tankard 805813 by a periodic trigger; the stacks are set directly"
+        }
+      ],
+      "only_arm": "with",
+      "observe_source": "805813 Fill Level Effect[0] aura 108 SPELLMOD_COOLDOWN (misc 11) BasePoints -11 + 1 = -10% per stack, class mask words 0 2 / 1 1 / 2 2097155 match Ramhorn Rage 805804 SpellFamilyFlags[0] 2, Keg Smash 572331 [1] 1025 and Splash Zone 706404 [2] 2 (Spell.dbc). 572331 CategoryRecoveryTime 10000 ms. The Tankard is set to 5 stacks before every cast of the spell (cast_auras, 805813 is a caster aura the Fill Level passive 92083 would feed); each cast empties it (AscensionBarbarian.cpp:145-155)."
+    },
+    {
+      "spell": 572331,
+      "name": "Keg Smash (Tankard 5 stacks: cooldown 10000 -> 5000 ms)",
+      "kind": "cost_gate",
+      "variant": "tankard_cooldown_beyond",
+      "label_suffix": "tankard_cooldown_beyond",
+      "quote": "This ability empties your Tankard, consuming Fill Level stacks and triggering a reduced cooldown based on stacks consumed.",
+      "gated_spell": 572331,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "target": "dummy",
+      "margin_ms": 300,
+      "learn": [
+        572331
+      ],
+      "cast_auras": [
+        {
+          "spell": 572331,
+          "auras": [
+            805813
+          ],
+          "stacks": 5,
+          "reason": "Fill Level 92083 feeds the Tankard 805813 by a periodic trigger; the stacks are set directly"
+        }
+      ],
+      "only_arm": "beyond",
+      "observe_source": "805813 Fill Level Effect[0] aura 108 SPELLMOD_COOLDOWN (misc 11) BasePoints -11 + 1 = -10% per stack, class mask words 0 2 / 1 1 / 2 2097155 match Ramhorn Rage 805804 SpellFamilyFlags[0] 2, Keg Smash 572331 [1] 1025 and Splash Zone 706404 [2] 2 (Spell.dbc). 572331 CategoryRecoveryTime 10000 ms. The Tankard is set to 5 stacks before every cast of the spell (cast_auras, 805813 is a caster aura the Fill Level passive 92083 would feed); each cast empties it (AscensionBarbarian.cpp:145-155)."
+    },
+    {
+      "spell": 706404,
+      "name": "Splash Zone (Tankard 5 stacks: cooldown 30000 -> 15000 ms)",
+      "kind": "cost_gate",
+      "variant": "tankard_cooldown",
+      "label_suffix": "tankard_cooldown",
+      "quote": "This ability empties your Tankard, consuming Fill Level stacks and triggering reduced cooldown based on stacks consumed.",
+      "gated_spell": 706404,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "target": "dummy",
+      "margin_ms": 300,
+      "learn": [
+        706404
+      ],
+      "cast_auras": [
+        {
+          "spell": 706404,
+          "auras": [
+            805813
+          ],
+          "stacks": 5,
+          "reason": "Fill Level 92083 feeds the Tankard 805813 by a periodic trigger; the stacks are set directly"
+        }
+      ],
+      "only_arm": "with",
+      "observe_source": "805813 Fill Level Effect[0] aura 108 SPELLMOD_COOLDOWN (misc 11) BasePoints -11 + 1 = -10% per stack, class mask words 0 2 / 1 1 / 2 2097155 match Ramhorn Rage 805804 SpellFamilyFlags[0] 2, Keg Smash 572331 [1] 1025 and Splash Zone 706404 [2] 2 (Spell.dbc). 706404 CategoryRecoveryTime 30000 ms. The Tankard is set to 5 stacks before every cast of the spell (cast_auras, 805813 is a caster aura the Fill Level passive 92083 would feed); each cast empties it (AscensionBarbarian.cpp:145-155)."
+    },
+    {
+      "spell": 706404,
+      "name": "Splash Zone (Tankard 5 stacks: cooldown 30000 -> 15000 ms)",
+      "kind": "cost_gate",
+      "variant": "tankard_cooldown_beyond",
+      "label_suffix": "tankard_cooldown_beyond",
+      "quote": "This ability empties your Tankard, consuming Fill Level stacks and triggering reduced cooldown based on stacks consumed.",
+      "gated_spell": 706404,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "target": "dummy",
+      "margin_ms": 300,
+      "learn": [
+        706404
+      ],
+      "cast_auras": [
+        {
+          "spell": 706404,
+          "auras": [
+            805813
+          ],
+          "stacks": 5,
+          "reason": "Fill Level 92083 feeds the Tankard 805813 by a periodic trigger; the stacks are set directly"
+        }
+      ],
+      "only_arm": "beyond",
+      "observe_source": "805813 Fill Level Effect[0] aura 108 SPELLMOD_COOLDOWN (misc 11) BasePoints -11 + 1 = -10% per stack, class mask words 0 2 / 1 1 / 2 2097155 match Ramhorn Rage 805804 SpellFamilyFlags[0] 2, Keg Smash 572331 [1] 1025 and Splash Zone 706404 [2] 2 (Spell.dbc). 706404 CategoryRecoveryTime 30000 ms. The Tankard is set to 5 stacks before every cast of the spell (cast_auras, 805813 is a caster aura the Fill Level passive 92083 would feed); each cast empties it (AscensionBarbarian.cpp:145-155)."
+    },
+    {
+      "spell": 805804,
+      "name": "Ramhorn Rage (Tankard 5 stacks: cooldown 120000 -> 60000 ms)",
+      "kind": "cost_gate",
+      "variant": "tankard_cooldown",
+      "label_suffix": "tankard_cooldown",
+      "quote": "This ability empties your Tankard, consuming Fill Level stacks and triggering with a reduced cooldown based on stacks consumed.",
+      "gated_spell": 805804,
+      "resource": "cooldown",
+      "reduction": 60000,
+      "target": "dummy",
+      "margin_ms": 300,
+      "learn": [
+        805804
+      ],
+      "cast_auras": [
+        {
+          "spell": 805804,
+          "auras": [
+            805813
+          ],
+          "stacks": 5,
+          "reason": "Fill Level 92083 feeds the Tankard 805813 by a periodic trigger; the stacks are set directly"
+        }
+      ],
+      "only_arm": "with",
+      "observe_source": "805813 Fill Level Effect[0] aura 108 SPELLMOD_COOLDOWN (misc 11) BasePoints -11 + 1 = -10% per stack, class mask words 0 2 / 1 1 / 2 2097155 match Ramhorn Rage 805804 SpellFamilyFlags[0] 2, Keg Smash 572331 [1] 1025 and Splash Zone 706404 [2] 2 (Spell.dbc). 805804 CategoryRecoveryTime 120000 ms. The Tankard is set to 5 stacks before every cast of the spell (cast_auras, 805813 is a caster aura the Fill Level passive 92083 would feed); each cast empties it (AscensionBarbarian.cpp:145-155)."
+    },
+    {
+      "spell": 805804,
+      "name": "Ramhorn Rage (Tankard 5 stacks: cooldown 120000 -> 60000 ms)",
+      "kind": "cost_gate",
+      "variant": "tankard_cooldown_beyond",
+      "label_suffix": "tankard_cooldown_beyond",
+      "quote": "This ability empties your Tankard, consuming Fill Level stacks and triggering with a reduced cooldown based on stacks consumed.",
+      "gated_spell": 805804,
+      "resource": "cooldown",
+      "reduction": 60000,
+      "target": "dummy",
+      "margin_ms": 300,
+      "learn": [
+        805804
+      ],
+      "cast_auras": [
+        {
+          "spell": 805804,
+          "auras": [
+            805813
+          ],
+          "stacks": 5,
+          "reason": "Fill Level 92083 feeds the Tankard 805813 by a periodic trigger; the stacks are set directly"
+        }
+      ],
+      "only_arm": "beyond",
+      "observe_source": "805813 Fill Level Effect[0] aura 108 SPELLMOD_COOLDOWN (misc 11) BasePoints -11 + 1 = -10% per stack, class mask words 0 2 / 1 1 / 2 2097155 match Ramhorn Rage 805804 SpellFamilyFlags[0] 2, Keg Smash 572331 [1] 1025 and Splash Zone 706404 [2] 2 (Spell.dbc). 805804 CategoryRecoveryTime 120000 ms. The Tankard is set to 5 stacks before every cast of the spell (cast_auras, 805813 is a caster aura the Fill Level passive 92083 would feed); each cast empties it (AscensionBarbarian.cpp:145-155)."
+    },
+    {
+      "spell": 805813,
+      "name": "Fill Level (one stack every 2 s once Fill Level is learned)",
+      "kind": "metric_delta",
+      "variant": "natural_gain",
+      "label_suffix": "natural_gain",
+      "quote": "granting you 1 stack of Fill Level every $500061t1 sec.",
+      "trigger_spell": 805813,
+      "gate_spell": 92083,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805813
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "attack_swings": 2,
+      "expire_ms": 500,
+      "observe_source": "500061 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL EffectAmplitude 2000 ms, EffectTriggerSpell 805813 (Spell.dbc); learning 92083 gives the caster 500061 (AscensionBarbarian.cpp:79-86). Two swing intervals of the 3600 ms reference weapon read 3 stacks (ticks at 2000, 4000 and 6000 ms; the fourth tick at 8000 ms is later than the reading)."
+    },
+    {
+      "spell": 572331,
+      "name": "Keg Smash (empties the Tankard: 5 stacks -> 0)",
+      "kind": "metric_delta",
+      "variant": "empties",
+      "label_suffix": "empties",
+      "quote": "This ability empties your Tankard, consuming Fill Level stacks and triggering a reduced cooldown based on stacks consumed.",
+      "trigger_spell": 572331,
+      "gate_spell": 572331,
+      "target": "dummy",
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805813
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          805813,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionBarbarian.cpp:145-155: a cast of an Ancestry ability whose SpellFamilyFlags match the Tankard's Effect[0] class mask removes 805813 and adds Empty Tankard 806055. The Tankard is set to 5 stacks in both phases (fixture); the before reading is taken with no cast, the after reading after one real cast."
+    },
+    {
+      "spell": 706404,
+      "name": "Splash Zone (empties the Tankard: 5 stacks -> 0)",
+      "kind": "metric_delta",
+      "variant": "empties",
+      "label_suffix": "empties",
+      "quote": "This ability empties your Tankard, consuming Fill Level stacks and triggering reduced cooldown based on stacks consumed.",
+      "trigger_spell": 706404,
+      "gate_spell": 706404,
+      "target": "dummy",
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805813
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          805813,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionBarbarian.cpp:145-155: a cast of an Ancestry ability whose SpellFamilyFlags match the Tankard's Effect[0] class mask removes 805813 and adds Empty Tankard 806055. The Tankard is set to 5 stacks in both phases (fixture); the before reading is taken with no cast, the after reading after one real cast."
+    },
+    {
+      "spell": 805804,
+      "name": "Ramhorn Rage (empties the Tankard: 5 stacks -> 0)",
+      "kind": "metric_delta",
+      "variant": "empties",
+      "label_suffix": "empties",
+      "quote": "This ability empties your Tankard, consuming Fill Level stacks and triggering with a reduced cooldown based on stacks consumed.",
+      "trigger_spell": 805804,
+      "gate_spell": 805804,
+      "target": "dummy",
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805813
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          805813,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionBarbarian.cpp:145-155: a cast of an Ancestry ability whose SpellFamilyFlags match the Tankard's Effect[0] class mask removes 805813 and adds Empty Tankard 806055. The Tankard is set to 5 stacks in both phases (fixture); the before reading is taken with no cast, the after reading after one real cast."
+    },
+    {
+      "spell": 707541,
+      "name": "Crystal Enhancements (stack cap with Blood-Cursed Armor 685028)",
+      "kind": "group_stack_cap",
+      "variant": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 685028,
+      "partner_effect": 0,
+      "metric": "armor",
+      "relation": "additive",
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "observe_source": "data/sql/updates/pending_db_world/rev_1789953857480777600.sql:4-20 spell_group 2000200 (raid armor group, stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists Crystal Enhancements 707541 and Blood-Cursed Armor 685028, both passive Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID with aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (armor), BasePoints 389 + 1 with 25 per level (Spell.dbc, read at the class level 60 = 1140). The caster's armor is read baseline, after learning 707541 alone and after also learning 685028: the combined reading stays at the single value, relation additive, tolerance 1 (the Ranger Defense of the Ancients 705094 entry reads the same pair)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 572331,
+      "name": "Keg Smash (Physical attack power term 0.15)",
+      "variant": "ap_keg_physical",
+      "label_suffix": "ap_keg_physical",
+      "quote": "Smash an enemy for ${$m1+0+$AP*0.15} Physical damage,",
+      "expected": 0.15,
+      "observe_spell": 572331,
+      "learn": [
+        572331
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 92,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.15,
+        "source": "tooltip of Keg Smash 572331: Smash an enemy for ${$m1+0+$AP*0.15} Physical damage,",
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Keg Smash (Physical attack power term 0.15): tooltip Smash an enemy for ${$m1+0+$AP*0.15} Physical damage, Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of non-critical hits at the dummy is 0.15 x the read attack-power difference x the damage-done factor read before every cast (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). Spell penetration 823764 in both arms."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 572331,
+      "name": "Keg Smash (Frost attack power term 0.25 on the nearby enemies)",
+      "variant": "ap_keg_frost",
+      "label_suffix": "ap_keg_frost",
+      "quote": "plus an additional ${$m2+0+$AP*0.25} Frost damage to up to $805809i nearby enemies.",
+      "expected": 0.25,
+      "observe_spell": 805809,
+      "cast_spell": 572331,
+      "cast_wait_ms": 1600,
+      "learn": [
+        572331
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.25,
+        "source": "tooltip of Keg Smash 572331: plus an additional ${$m2+0+$AP*0.25} Frost damage to up to $805809i nearby enemies.",
+        "done_factor": true
+      },
+      "expected_source": "Keg Smash (Frost attack power term 0.25 on the nearby enemies): tooltip plus an additional ${$m2+0+$AP*0.25} Frost damage to up to $805809i nearby enemies. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of non-critical hits at the dummy is 0.25 x the read attack-power difference x the damage-done factor read before every cast (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). Spell penetration 823764 in both arms."
+    },
+    {
+      "spell": 805804,
+      "name": "Ramhorn Rage (is an Enrage effect: Berserker Axe accepted after a real cast)",
+      "kind": "metric_delta",
+      "variant": "enrage_effect",
+      "label_suffix": "enrage_effect",
+      "quote": "Enrage Effect",
+      "trigger_spell": 503413,
+      "gate_spell": 805804,
+      "setup_casts": [
+        805804
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503413
+      },
+      "before_expected": 22,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "805804 Dispel 9 (enrage aura state, Spell.dbc; AscensionBarbarianCompletion.cpp:229 lists 805804 as an enrage source). Berserker Axe 503413 needs CasterAuraState 17 (AURA_STATE_ENRAGE): refused with SPELL_FAILED_CASTER_AURASTATE 22 without an Enrage-state aura and accepted after a real Ramhorn Rage cast (the same read as the Berserker Axe requires_enraged entry)."
+    },
+    {
+      "spell": 573064,
+      "name": "Ale of The God-King (Tankard 5 stacks: cooldown 15000 -> 7500 ms)",
+      "kind": "cost_gate",
+      "variant": "tankard_cooldown_ale",
+      "label_suffix": "tankard_cooldown_ale",
+      "quote": "This ability consumes Fill Level stacks and triggers a reduced cooldown based on stacks consumed.",
+      "gated_spell": 573064,
+      "resource": "cooldown",
+      "reduction": 7500,
+      "target": "dummy",
+      "margin_ms": 300,
+      "learn": [
+        573064,
+        804834
+      ],
+      "setup_casts": [
+        [
+          804834,
+          "caster"
+        ]
+      ],
+      "cast_auras": [
+        {
+          "spell": 573064,
+          "auras": [
+            805813
+          ],
+          "stacks": 5,
+          "reason": "Fill Level 92083 feeds the Tankard 805813 by a periodic trigger; the stacks are set directly"
+        },
+        {
+          "spell": 573064,
+          "auras": [
+            805814
+          ],
+          "reason": "CasterAuraSpell of Ale: Full Tankard is a marker the Tankard script adds at 10 stacks and removes when the Tankard is emptied; it is set before every cast, the attempt included"
+        }
+      ],
+      "only_arm": "with",
+      "observe_source": "805813 Fill Level Effect[0] aura 108 SPELLMOD_COOLDOWN (misc 11) -10% per stack, class mask word 2 2097155 includes Ale of The God-King 573064 SpellFamilyFlags[2] 2097152 (Spell.dbc); 573064 CategoryRecoveryTime 15000 ms, CasterAuraSpell 805814 Full Tankard (set by the harness before each cast). An Honored Ancestor is called first (Ancestor's Call 804834): the Ale targets the caster's pet (TARGET_UNIT_PET) and is refused with NO_PET without one."
+    },
+    {
+      "spell": 573064,
+      "name": "Ale of The God-King (Tankard 5 stacks: cooldown 15000 -> 7500 ms)",
+      "kind": "cost_gate",
+      "variant": "tankard_cooldown_ale_beyond",
+      "label_suffix": "tankard_cooldown_ale_beyond",
+      "quote": "This ability consumes Fill Level stacks and triggers a reduced cooldown based on stacks consumed.",
+      "gated_spell": 573064,
+      "resource": "cooldown",
+      "reduction": 7500,
+      "target": "dummy",
+      "margin_ms": 300,
+      "learn": [
+        573064,
+        804834
+      ],
+      "setup_casts": [
+        [
+          804834,
+          "caster"
+        ]
+      ],
+      "cast_auras": [
+        {
+          "spell": 573064,
+          "auras": [
+            805813
+          ],
+          "stacks": 5,
+          "reason": "Fill Level 92083 feeds the Tankard 805813 by a periodic trigger; the stacks are set directly"
+        },
+        {
+          "spell": 573064,
+          "auras": [
+            805814
+          ],
+          "reason": "CasterAuraSpell of Ale: Full Tankard is a marker the Tankard script adds at 10 stacks and removes when the Tankard is emptied; it is set before every cast, the attempt included"
+        }
+      ],
+      "only_arm": "beyond",
+      "observe_source": "805813 Fill Level Effect[0] aura 108 SPELLMOD_COOLDOWN (misc 11) -10% per stack, class mask word 2 2097155 includes Ale of The God-King 573064 SpellFamilyFlags[2] 2097152 (Spell.dbc); 573064 CategoryRecoveryTime 15000 ms, CasterAuraSpell 805814 Full Tankard (set by the harness before each cast). An Honored Ancestor is called first (Ancestor's Call 804834): the Ale targets the caster's pet (TARGET_UNIT_PET) and is refused with NO_PET without one."
+    },
+    {
+      "spell": 705218,
+      "name": "The Finest Ale (Ale keeps the Tankard: 5 stacks stay)",
+      "kind": "metric_delta",
+      "variant": "keeps_tankard",
+      "label_suffix": "keeps_tankard",
+      "quote": "no longer empties",
+      "trigger_spell": 573064,
+      "gate_spell": 705218,
+      "learn": [
+        804834
+      ],
+      "setup_casts": [
+        804834
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805813
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          805813,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionBarbarian.cpp:145-155: a cast of Ale of The God-King 573064 (or 805780, 573224, 573225) empties the Tankard 805813 unless the caster holds The Finest Ale 705218 (preserveTankard). The Tankard is set to 5 stacks in both phases; a real Ale cast leaves 0 without 705218 and 5 with it. Ale needs its Honored Ancestor: Ancestor's Call 804834 is cast first in both phases."
+    },
+    {
+      "spell": 705208,
+      "name": "The Spins (Keg Smash makes the Honored Ancestor cast Ancestral Whirl)",
+      "kind": "metric_delta",
+      "variant": "ancestor_whirl",
+      "label_suffix": "ancestor_whirl",
+      "quote": "Casting Keg Smash now causes your Honored Ancestor to perform an Ancestral Whirl attack upon nearby enemies.",
+      "trigger_spell": 572331,
+      "gate_spell": 705208,
+      "learn": [
+        804834
+      ],
+      "setup_casts": [
+        804834
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "entry": 51265,
+        "spell": 804756
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionBarbarianAbilities.cpp:147-149: when a non-triggered Keg Smash (SpellFamilyFlags[1] 1) finishes and the caster holds 705208, the Honored Ancestor casts 804756 (the Ancestral Whirl copy, Spell.dbc) at itself. Ancestor's Call 804834 raises the Honored Ancestor 51265 first in both phases; the Ancestor's casts of 804756 are read after one Keg Smash, 0 without 705208 and 1 with it."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 802391,
+      "name": "Breath of The North (Frost attack power term 0.2)",
+      "variant": "ap_breath",
+      "label_suffix": "ap_breath",
+      "quote": "Unleashes a frost breath, dealing ${$m1+0+$AP*0.2} Frost damage",
+      "expected": 0.2,
+      "observe_spell": 802391,
+      "learn": [
+        802391
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 69,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.2,
+        "source": "tooltip of Breath of The North 802391: Unleashes a frost breath, dealing ${$m1+0+$AP*0.2} Frost damage",
+        "done_factor": true
+      },
+      "expected_source": "Breath of The North (Frost attack power term 0.2): tooltip Unleashes a frost breath, dealing ${$m1+0+$AP*0.2} Frost damage Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of non-critical hits at the dummy is 0.2 x the read attack-power difference x the damage-done factor read before every cast (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). Spell penetration 823764 in both arms."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705216,
+      "quote": "In addition, your attacks now ignore Armor against Frozen targets.",
+      "observe_spell": 501034,
+      "critical": false,
+      "trials": 100,
+      "parts": 5,
+      "name": "Icebound Ancestry (all armor of a Frozen target ignored)",
+      "variant": "ignores_armor_frozen",
+      "label_suffix": "ignores_armor_frozen",
+      "expected": 2.00509,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          705216
+        ]
+      },
+      "target_auras": [
+        [
+          22856,
+          1
+        ]
+      ],
+      "expected_source": "705216 Effect[2] aura 112 (conditional combat rule {705216, family 18, effect 2, selector 21008, condition 4 AURA_STATE_FROZEN, BasePoints 99 + 1 = 100%}, AscensionConditionalCombatData.h:34) ignores all armor of a Frozen victim (Unit.cpp:4587-4616 HasAscensionConditionalCombatState). Smash 501034 (physical, non-critical hits) at the dummy with Lesser Armor 673 effect 0 set to 5000 (a fixture size, not a claimed value: armor 5528 = 528 pinned reference armor plus 5000); Ice Lock 22856 on the dummy gives the Frozen aura state. Classic combat armor mitigation at caster level 60: damage kept = K / (armor + K), K = 5500, so ignoring all armor gives (5528 + 5500) / 5500 = 2.0051 (Fel Haze 803903 and Vindicator 704938 use the same fixture); an unfrozen target keeps its armor: ratio 1.0."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705216,
+      "quote": "In addition, your attacks now ignore Armor against Frozen targets.",
+      "observe_spell": 501034,
+      "critical": false,
+      "trials": 129,
+      "parts": 5,
+      "name": "Icebound Ancestry (an unfrozen target keeps its armor)",
+      "variant": "keeps_armor_unfrozen",
+      "label_suffix": "keeps_armor_unfrozen",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          705216
+        ]
+      },
+      "expected_source": "705216 Effect[2] aura 112 (conditional combat rule {705216, family 18, effect 2, selector 21008, condition 4 AURA_STATE_FROZEN, BasePoints 99 + 1 = 100%}, AscensionConditionalCombatData.h:34) ignores all armor of a Frozen victim (Unit.cpp:4587-4616 HasAscensionConditionalCombatState). Smash 501034 (physical, non-critical hits) at the dummy with Lesser Armor 673 effect 0 set to 5000 (a fixture size, not a claimed value: armor 5528 = 528 pinned reference armor plus 5000); Ice Lock 22856 on the dummy gives the Frozen aura state. Classic combat armor mitigation at caster level 60: damage kept = K / (armor + K), K = 5500, so ignoring all armor gives (5528 + 5500) / 5500 = 2.0051 (Fel Haze 803903 and Vindicator 704938 use the same fixture); an unfrozen target keeps its armor: ratio 1.0."
+    },
+    {
+      "spell": 805810,
+      "name": "Cheers! (duration 30 min on ally)",
+      "kind": "cast_applies_aura",
+      "variant": "cheers_duration",
+      "label_suffix": "duration",
+      "quote": "Designate an ally as your drinking partner for $d,",
+      "expected_ms": 1800000,
+      "applied_aura": 805810,
+      "target": "ally",
+      "cast_spell": 805810,
+      "cast_target": "ally",
+      "observe_source": "805810 DurationIndex 30 = 1800000 ms ($d; Spell.dbc). Real cast of 805810 at the grouped ally: absent before, present right after, and the expiry pair brackets 1800000 ms on the accelerated clock (Bloodsoaked Offering 572403 uses the same read)."
     }
   ],
   "player_observations": [],
