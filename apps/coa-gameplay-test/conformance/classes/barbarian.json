@@ -1847,7 +1847,7 @@
         ]
       },
       "critical": false,
-      "trials": 142,
+      "trials": 166,
       "parts": 2,
       "expected_source": "705169 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE (misc 1 Physical) BasePoints 4 + 1 = 5% ($s1, Spell.dbc); Smash 501034 is Physical."
     },
@@ -2777,6 +2777,109 @@
       ],
       "gate_timing": "start",
       "trigger_only_after": true
+    },
+    {
+      "spell": 561360,
+      "name": "Mak'Gora (a crit on an enemy above 80% challenges it)",
+      "kind": "metric_delta",
+      "variant": "challenge_high",
+      "label_suffix": "challenge_high",
+      "quote": "Critical strikes on enemies above 80% or below 20% health now challenges them to a Mak'Gora.",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 803908
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "561360 Effect[1] aura 42 PROC_TRIGGER_SPELL 803908 (Spell.dbc); the dummy is at full health, above 80%.",
+      "gate_spell": 561360,
+      "expected_gain": 1,
+      "measure_actor": "dummy",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 561360,
+      "name": "Mak'Gora (a crit on an enemy below 20% challenges it)",
+      "kind": "metric_delta",
+      "variant": "challenge_low",
+      "label_suffix": "challenge_low",
+      "quote": "Critical strikes on enemies above 80% or below 20% health now challenges them to a Mak'Gora.",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801753
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "561360 Effect[0] aura 42 PROC_TRIGGER_SPELL 801753 (Spell.dbc); the dummy is held at 15% health.",
+      "gate_spell": 561360,
+      "expected_gain": 1,
+      "phase_target_health_pct": [
+        99,
+        15
+      ],
+      "measure_actor": "dummy",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 561360,
+      "name": "Mak'Gora (a crit on an enemy at 50% does not challenge it)",
+      "kind": "metric_delta",
+      "variant": "challenge_mid",
+      "label_suffix": "challenge_mid",
+      "quote": "Critical strikes on enemies above 80% or below 20% health now challenges them to a Mak'Gora.",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801753
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "561360 challenges only above 80% or below 20% health: at 50% the crit leaves 801753 absent (the 803908 variant is read separately).",
+      "gate_spell": 561360,
+      "phase_target_health_pct": [
+        99,
+        50
+      ],
+      "measure_actor": "dummy",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
