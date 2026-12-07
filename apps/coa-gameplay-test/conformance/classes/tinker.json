@@ -34908,13 +34908,6 @@
       "arithmetic": "$d = 803802 DurationIndex 8 = SpellDuration 15000 ms (server DBC set 4e4ed9ba), the lifetime of the beacon 55036 summoned by Effect[1] (C0 read unmodelled: the spell applies no aura on the caster); duration reads it present in game time [13600, 14800] ms and gone in [15200, 16400] ms (+-10%)"
     },
     {
-      "label": "560787 effect_value #0",
-      "checked_by": [
-        "560787 behaviour_metric_delta enhancer_amount"
-      ],
-      "arithmetic": "${$681513m1+$681513ppl1+$BH*.9}: enhancer_amount reads the heal of the Emergency Enhancer 560787 beacon zap as 0.7724 of the Zap! heal (tolerance 0.004; final prove reads 0.7733 and 0.7736, ok x2; lot V1)"
-    },
-    {
       "label": "806758 effect_value 806781e0 #4",
       "checked_by": [
         "806757 behaviour_metric_delta haymaker_min",
@@ -34928,29 +34921,6 @@
         "705817 behaviour_metric_delta pet_summon_share"
       ],
       "arithmetic": "705817 Effect[0] BasePoints 14 + 1 = 15, the share of the pet or summon damage returned as healing (server DBC set 4e4ed9ba); pet_summon_share reads the heals of 560786 over the pet melee damage as 0.1484 against 0.15 +-0.01, ok x2 (lot V1)"
-    },
-    {
-      "label": "705846 effect_value #0",
-      "checked_by": [
-        "705846 behaviour_metric_delta radiator_amount_0"
-      ],
-      "arithmetic": "705847 Effect[0] heal BasePoints 2 + 1..2 (DieSides 2) + RealPointsPerLevel 0.5 (server DBC set 4e4ed9ba); radiator_amount_0 reads the radiator heal at band 20..22 (reads 20 and 21), ok x2 (lot V1)"
-    },
-    {
-      "label": "705846 effect_value #2",
-      "checked_by": [
-        "705846 behaviour_metric_delta radiator_amount_bh"
-      ],
-      "arithmetic": "$bh*0.0402857 added to the 705847 heal; radiator_amount_bh reads 664 and 665 inside the band 662..670 (computed 665.8..666.6 before the engine truncation of the level term and heal), ok x2 (lot V1)"
-    },
-    {
-      "label": "705846 effect_radius 705847e0 #1",
-      "checked_by": [
-        "705846 behaviour_metric_delta radiator_cap",
-        "705846 behaviour_metric_delta radiator_near",
-        "705846 behaviour_metric_delta radiator_far"
-      ],
-      "arithmetic": "705847 Effect[0] EffectRadiusIndex 13 (server DBC set 4e4ed9ba); radiator_near heals the ally in range (1), radiator_far at 16 yd reads 0, radiator_cap heals 5 of 6 damaged allies and neither the 6th nor the Tinker, ok x2 (lot V1)"
     },
     {
       "label": "680975 spell_duration 504594 #2",
@@ -35693,13 +35663,6 @@
       "checked_by": [
         "547209 behaviour_metric_delta bomb_armor_held",
         "547209 behaviour_metric_delta bomb_armor_gone"
-      ],
-      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
-    },
-    {
-      "label": "803802 effect_value 801256e0 #1",
-      "checked_by": [
-        "803802 behaviour_metric_delta beacon_armor"
       ],
       "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
     },

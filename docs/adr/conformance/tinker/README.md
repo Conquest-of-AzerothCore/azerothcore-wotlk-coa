@@ -134,21 +134,27 @@ outside this change): add `[823764, 1, "caster", "caster"]` to the `phase_auras`
 
 ## Observations not fixed
 
-- Pending SQL file name order: the Piercing and Explosive `rev_179...` files run before `rev_20260907_20`, which would
-  reset their flags on a from-scratch database (noticed at M-10, not changed).
-- The tooltip of Build: Mechsuit 803451 reads "draining -1 Scrap every 0 sec" (outside this class pass; no row was
-  written for it).
 - Claim 197, design D1: the Fire `hit_ratio` read of the penetration against a dummy holding a Fire resistance aura
   shows +3.9 and +4.4% against +6.36% expected; the server resist chance moves 12 to 6.4 at 14 stacks. The claim is
   carried by `titan_resist`, the gap is unexplained.
-- Five value links in the class file resolve to no label and no ledger label uses them: `560787 effect_value #0`,
-  `705846 effect_value #0`, `705846 effect_value #2`, `705846 effect_radius 705847e0 #1`, `803802 effect_value
-  801256e0 #1`.
 - `707277` and `707259 synergy_damage` are flip candidates (the turret is stunned before the casts, so reads fall
   between shots; +4.37 to +4.51% against 5%, band 3 to 7); neither flipped in the pair.
 - Main-side, not this branch: Primalist `704099` expected 0.4 was overwritten to 0.375 by #14940 (the tooltip says 40%,
   the read is 0.399); Sun Cleric `804057` `shooter_ranged` is voided since #14940 changed the shooter's attack time
   (fixture `attack_time_ms` 2434.78, run reads 2105.26).
+
+## Fixed after the class end
+
+- Pending SQL file name order: the Piercing and Explosive `rev_179...` files run before `rev_20260907_20`, which
+  resets their `PROC_ATTR_TRIGGERED_CAN_PROC` flag on a from-scratch database. `rev_20261207_00` sorts after every
+  Tinker file and sets the flag on 653235 and 653237 again.
+- The five value links that resolved to no label and no ledger label (`560787 effect_value #0`,
+  `705846 effect_value #0`, `705846 effect_value #2`, `705846 effect_radius 705847e0 #1`, `803802 effect_value
+  801256e0 #1`) are removed from the class file; the class snapshot is rewritten.
+- The tooltip of the Build: Mechsuit aura 803451 read "draining -1 Scrap every 0 sec": its text prints
+  `$707474q1` (the MiscValue -1 of 707474) and `$t3` (803451 Effect[2] has no amplitude). `rev_20261207_01` streams
+  the Spell.dbc string with "draining 5 Scrap every sec", the drain of the suit 801384 (1 Scrap per 200 ms tick of
+  its Effect[2]) and the words of the 801384 text.
 
 ## Cost
 
