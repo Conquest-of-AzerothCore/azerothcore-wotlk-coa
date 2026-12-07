@@ -5699,6 +5699,561 @@
       "trials": 166,
       "parts": 129,
       "expected_source": "801782 ProcChance 25 ($h = 25%), Effect[0] aura 42 PROC_TRIGGER_SPELL 801783; spell_proc ProcFlags 69972 Chance 0 (rev_20260919_20_coa_proc_chance_parity.sql) so the DBC ProcChance rolls; AscensionBarbarianEvents.cpp:208-209 passes an outgoing direct Physical hit and :298-299 casts 801783. Control: Ancestral Strike 802450 hits without 801782, treatment: after a real learn; the points are the share of hits followed by a cast of 801783."
+    },
+    {
+      "spell": 705167,
+      "name": "Bloody Fighter R1 (Brutal Swing crit +5)",
+      "kind": "hit_ratio",
+      "variant": "brutal_swing_crit",
+      "label_suffix": "brutal_swing_crit",
+      "quote": "Increases the critical strike chance of Brutal Swing and Smash by $s1%.",
+      "swing_hand": 0,
+      "metric": "spell_damage_total",
+      "swing_cast": 501001,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          705167
+        ]
+      },
+      "trials": 50,
+      "expected_source": "705167 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE (misc 7) BasePoints 4 + 1 = +5% on class mask word 1 2 (Brutal Swing), word 0 268435456 (Smash 501034) (Spell.dbc).",
+      "parts": 130,
+      "rate": "critical",
+      "expected_points": 5,
+      "expected": 1.0
+    },
+    {
+      "spell": 707760,
+      "name": "Bloody Fighter R2 (Brutal Swing crit +10)",
+      "kind": "hit_ratio",
+      "variant": "brutal_swing_crit",
+      "label_suffix": "brutal_swing_crit",
+      "quote": "Increases the critical strike chance of Brutal Swing and Smash by $s1%.",
+      "swing_hand": 0,
+      "metric": "spell_damage_total",
+      "swing_cast": 501001,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          707760
+        ]
+      },
+      "trials": 50,
+      "expected_source": "707760 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE (misc 7) BasePoints 9 + 1 = +10% on class mask word 1 2 (Brutal Swing), word 0 268435456 (Smash 501034) (Spell.dbc).",
+      "parts": 130,
+      "rate": "critical",
+      "expected_points": 10,
+      "expected": 1.0
+    },
+    {
+      "spell": 706481,
+      "name": "Body Builder (size +7% while Strength is below Agility)",
+      "kind": "metric_delta",
+      "variant": "object_scale",
+      "label_suffix": "object_scale",
+      "quote": "Increases your size by $706508s2%",
+      "trigger_spell": 60235,
+      "gate_spell": 706481,
+      "target": "caster",
+      "metric": "object_scale",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.07,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706481 Effect[1] (via 706508 Effect[1] aura 61 SPELL_AURA_MOD_SCALE, BasePoints 6 + 1 = 7%, the tooltip's $706508s2; Spell.dbc) with the reference Strength 86 below Agility 133: object scale 1.00 before the learn and 1.07 after (owner answer Q-bb-2, M-2-5)."
+    },
+    {
+      "spell": 501009,
+      "name": "Crush (the dummy is stunned 4500 ms after the cast start)",
+      "kind": "metric_delta",
+      "variant": "stun_held",
+      "label_suffix": "stun_held",
+      "quote": "stunning them for $504875d",
+      "trigger_spell": 501009,
+      "target": "dummy",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "expected_gain": 1,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "501009 Crush Effect[1] TRIGGER_SPELL 504875 (Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 27 = 3000 ms), cast time index 5 = 2000 ms: the stun runs from about 2000 ms to 5000 ms after the cast start; read at 4500 ms."
+    },
+    {
+      "spell": 501009,
+      "name": "Crush (the dummy is no longer stunned 5500 ms after the cast start)",
+      "kind": "metric_delta",
+      "variant": "stun_gone",
+      "label_suffix": "stun_gone",
+      "quote": "stunning them for $504875d",
+      "trigger_spell": 501009,
+      "target": "dummy",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "expected_gain": 0,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "504875 lasts 3000 ms (DurationIndex 27) from the end of the 2000 ms Crush cast: gone by 5500 ms."
+    },
+    {
+      "spell": 807183,
+      "name": "Crusher (Crush no longer stuns: not stunned 1500 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "no_stun",
+      "label_suffix": "no_stun",
+      "quote": "Removes the cast time of Crush, but its damage is reduced by $s1% and it no longer stuns the enemy.",
+      "trigger_spell": 501009,
+      "gate_spell": 807183,
+      "target": "dummy",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "expected_gain": 0,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "With 807183 Crush is instant (SPELLMOD_CASTING_TIME) so its 3000 ms stun 504875 would run from 0 to 3000 ms if it were applied; the control entry 501009 stun_held reads the stun without Crusher. Read at 1500 ms."
+    },
+    {
+      "spell": 560450,
+      "name": "Anger Issues (a critical hit reduces the cooldown of Carnage)",
+      "kind": "metric_delta",
+      "variant": "carnage_cooldown",
+      "label_suffix": "carnage_cooldown",
+      "quote": "Scoring a critical strike against an enemy now reduces the cooldown of Carnage by $/1000;705188S1 sec.",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 803814
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "560450 Effect[0] aura 42 PROC_TRIGGER_SPELL 705188; 705188 Effect[0] effect 165 BasePoints -4001 = -4000 ms on Carnage 803814 (Spell.dbc). Carnage is cast for real before each forced-crit Smash; the cooldown-modify packet count of Carnage is read (0 without the talent).",
+      "gate_spell": 560450,
+      "expected_gain": 1,
+      "setup_casts": [
+        803814
+      ],
+      "setup_wait_ms": 1700,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 804745,
+      "name": "Horde Breaker (Crush always critically strikes a target affected by Headbutt)",
+      "kind": "hit_ratio",
+      "variant": "crush_headbutt_crit",
+      "label_suffix": "crush_headbutt_crit",
+      "quote": "Your Crush now applies Wounded to enemies for $570739d and is now guaranteed to critically strike enemies affected by Headbutt.",
+      "observe_spell": 501009,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          804745
+        ]
+      },
+      "trials": 40,
+      "parts": 2,
+      "rate": "critical",
+      "expected_points": 100,
+      "expected": 1.0,
+      "cast_power": 100,
+      "cast_wait_ms": 2600,
+      "expected_source": "804745 Horde Breaker: the tooltip's 'guaranteed to critically strike enemies affected by Headbutt'. The Headbutt aura 520711 (Effect[0] aura 12 MOD_STUN, DurationIndex 35 = 4000 ms) is set on the dummy by the caster before every Crush in both arms (a real Headbutt cast every 2.6 s runs into stun diminishing returns and ends before the 2000 ms Crush lands); control: Crush without 804745, treatment: after learning 804745; critical rate 0 vs 100 points.",
+      "target_auras": [
+        [
+          520711,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 804745,
+      "name": "Horde Breaker (Wounded: Physical damage taken +4%)",
+      "kind": "metric_delta",
+      "variant": "wounded_taken",
+      "label_suffix": "wounded_taken",
+      "quote": "Your Crush now applies Wounded to enemies for $570739d",
+      "trigger_spell": 501009,
+      "gate_spell": 804745,
+      "target": "dummy",
+      "metric": "melee_damage_taken",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1040,
+      "tolerance": 0.5,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "expected_gain": 40,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "570739 Wounded Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (misc 1 Physical) BasePoints 3 + 1 = +4% ($s1, Spell.dbc), applied to the dummy by Crush with 804745 learned: the damage-taken calculation of a fixed 1000 from the dummy reads 1000 before and 1040 after the Crush (cast time 2000 ms).",
+      "cast_in_before": false,
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 705186,
+      "name": "Increases Crit damage (crush_crit_damage)",
+      "kind": "hit_ratio",
+      "variant": "crush_crit_damage",
+      "label_suffix": "crush_crit_damage",
+      "quote": "Increases the critical damage of Crush, Brutal Swing, and Decapitate by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 501009,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705186
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected_source": "705186 Effect[0] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 19 + 1 = +20% ($s1, Spell.dbc), class mask widened by AscensionBarbarianCompletion.cpp ApplyContracts to Crush 64, Brutal Swing 2 and Decapitate 2048 of SpellFamilyFlags[1]. Owner ruling 2026-11-12 (Scourgebane): the crit bonus grows, not the whole hit; a melee critical hit deals 200%, so the bonus above the hit grows from 100% to 120% and a critical hit grows by 2.2 / 2.0 = 1.1 (the shape of Templar Upheave! 520442). Melee crits forced, only critical hits compared, attack power fixture 20000 so the AP part dominates the weapon die.",
+      "trials": 40,
+      "parts": 2,
+      "cast_power": 100,
+      "cast_wait_ms": 2600
+    },
+    {
+      "spell": 705186,
+      "name": "Increases Crit damage (decapitate_crit_damage)",
+      "kind": "hit_ratio",
+      "variant": "decapitate_crit_damage",
+      "label_suffix": "decapitate_crit_damage",
+      "quote": "Increases the critical damage of Crush, Brutal Swing, and Decapitate by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 573228,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705186
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected_source": "705186 Effect[0] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 19 + 1 = +20% ($s1, Spell.dbc), class mask widened by AscensionBarbarianCompletion.cpp ApplyContracts to Crush 64, Brutal Swing 2 and Decapitate 2048 of SpellFamilyFlags[1]. Owner ruling 2026-11-12 (Scourgebane): the crit bonus grows, not the whole hit; a melee critical hit deals 200%, so the bonus above the hit grows from 100% to 120% and a critical hit grows by 2.2 / 2.0 = 1.1 (the shape of Templar Upheave! 520442). Melee crits forced, only critical hits compared, attack power fixture 20000 so the AP part dominates the weapon die.",
+      "trials": 20,
+      "cast_power": 100,
+      "target_health_pct": 30
+    },
+    {
+      "spell": 705186,
+      "name": "Increases Crit damage (brutal_swing_crit_damage)",
+      "kind": "hit_ratio",
+      "variant": "brutal_swing_crit_damage",
+      "label_suffix": "brutal_swing_crit_damage",
+      "quote": "Increases the critical damage of Crush, Brutal Swing, and Decapitate by $s1%.",
+      "expected": 1.1,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705186
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected_source": "705186 Effect[0] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 19 + 1 = +20% ($s1, Spell.dbc), class mask widened by AscensionBarbarianCompletion.cpp ApplyContracts to Crush 64, Brutal Swing 2 and Decapitate 2048 of SpellFamilyFlags[1]. Owner ruling 2026-11-12 (Scourgebane): the crit bonus grows, not the whole hit; a melee critical hit deals 200%, so the bonus above the hit grows from 100% to 120% and a critical hit grows by 2.2 / 2.0 = 1.1 (the shape of Templar Upheave! 520442). Melee crits forced, only critical hits compared, attack power fixture 20000 so the AP part dominates the weapon die.",
+      "trials": 40,
+      "parts": 2,
+      "swing_hand": 0,
+      "metric": "spell_damage_total",
+      "swing_cast": 501001
+    },
+    {
+      "spell": 573228,
+      "name": "Decapitate (only usable below 35% health: refused 111 at full health, castable at 30%)",
+      "kind": "metric_delta",
+      "variant": "below_35",
+      "label_suffix": "below_35",
+      "quote": "Only usable on enemies below 35% health.",
+      "trigger_spell": 573228,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 573228
+      },
+      "before_expected": 111,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_gain": -111,
+      "cast_power": 100,
+      "target_health_pct": 30,
+      "observe_source": "573228 TargetAuraState 13 (AURA_STATE_HEALTHLESS_35_PERCENT): refused with SPELL_FAILED_TARGET_AURASTATE 111 against the dummy at full health, castable after the dummy is set to 30% health (0)."
+    },
+    {
+      "spell": 573228,
+      "name": "Decapitate (consumes half of the remaining Energy)",
+      "kind": "metric_delta",
+      "variant": "energy_half",
+      "label_suffix": "energy_half",
+      "quote": "After paying its base cost, Decapitate consumes half of your remaining Energy, up to $s3 additional Energy.",
+      "trigger_spell": 573228,
+      "target": "dummy",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 100,
+      "expected": 28,
+      "tolerance": 1,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "expected_gain": -72,
+      "cast_power": 100,
+      "target_health_pct": 30,
+      "disable_regeneration": true,
+      "observe_source": "573228 ManaCost 45 Energy (PowerType 3): 100 - 45 = 55 remaining, half = 27.5, below the cap $s3 = 55 (EffectBasePoints[2] 54 + 1): 100 - 45 - 27 = 28 (+-1 for the rounding of the half) on a hit against a dummy at 30% health."
+    },
+    {
+      "spell": 573228,
+      "name": "Decapitate (each additional Energy spent +1% damage against monsters)",
+      "kind": "hit_ratio",
+      "variant": "extra_energy",
+      "label_suffix": "extra_energy",
+      "quote": "Against monsters, each additional Energy spent increases its damage by 1%.",
+      "expected": 1.27,
+      "observe_spell": 573228,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "cast_power": 45
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "cast_power": 100
+      },
+      "critical": false,
+      "trials": 20,
+      "target_health_pct": 30,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected_source": "573228 ManaCost 45, extra Energy = half of the remaining after the base cost up to 55: control cast with 45 Energy spends 0 extra (1.00), treatment with 100 Energy spends 27 extra (1.27, +1% each against a creature dummy): ratio 1.27."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 800637,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "spell": 800637,
+      "name": "Storm of Steel (7 strikes: one at the cast and one every 0.5 s over 3 s)",
+      "variant": "strikes",
+      "label_suffix": "strikes",
+      "quote": "Begin striking your target every $t1 sec for $800628s1% Weapon Damage for $d.",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800628,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 7,
+      "wait_ms": 3700,
+      "observe_source": "800637 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 800628, EffectAmplitude 500 ms ($t1 = 0.5 s), DurationIndex 27 = 3000 ms ($d), AttributesEx5 SPELL_ATTR5_EXTRA_INITIAL_PERIOD (513): a first strike at the cast and then every 500 ms to 3000 ms = 1 + 3000 / 500 = 7 strikes of 800628 on the dummy (the plain count 3000 / 500 = 6 ignores the initial period; DBC over tooltip arithmetic, G-44).",
+      "cast_in_before": false
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 800637,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "tolerance": 150,
+      "expire_ms": 500,
+      "spell": 704240,
+      "name": "Steel Fury (Storm of Steel lasts 3000 -> 5500 ms)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "In addition, the duration of Storm of Steel is increased by $/1000;s2 sec.",
+      "gate_spell": 704240,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 800637
+      },
+      "before_expected": 1000,
+      "expected": 3500,
+      "expected_gain": 2500,
+      "wait_ms": 2000,
+      "observe_source": "704240 Effect[1] aura 107 SPELLMOD_DURATION (misc 1) BasePoints 2499 + 1 = +2500 ms ($/1000;s2 = 2.5 s) on Storm of Steel 800637; 800637 DurationIndex 27 = 3000 ms. Read 2000 ms after the cast (the global cooldown has ended, the first aura 1000 ms from its end): remaining 1000 ms before the learn, 3500 ms after (5500 - 2000).",
+      "measure_actor": "dummy"
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 800637,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "spell": 704240,
+      "name": "Steel Fury (one strike gives +4% damage: the first stack reads 4)",
+      "variant": "first_stack",
+      "label_suffix": "first_stack",
+      "quote": "Dealing damage with Storm of Steel increases the damage of its subsequent strikes by $800645s1%",
+      "gate_spell": 704240,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 800645,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "wait_ms": 150,
+      "observe_source": "800645 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 3 + 1 = 4 ($800645s1, Spell.dbc): after the first strike (500 ms) one stack reads 4.",
+      "cast_in_before": false
     }
   ],
   "player_observations": [],
