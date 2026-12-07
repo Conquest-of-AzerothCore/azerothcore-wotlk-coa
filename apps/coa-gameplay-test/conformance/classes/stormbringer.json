@@ -7123,6 +7123,98 @@
         ]
       },
       "observe_source": "CONTRACT: AscensionStormbringerContracts.cpp ApplyContracts copies Effect[0] BasePoints onto Effect[2] of Tome of Lightning (commit b8f0b3d4ac, align Tome interrupt reduction with tooltip #1678), so the interrupt reduction is -20% = $s1 of the tooltip, not the -25% of the DBC Effect[2] BasePoints -26. Tome of Lightning 300606 Effect[0] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD MiscValue 9 (MECHANIC_SILENCE) BasePoints -21 + 1 = -20% ($s1) and Effect[2] MiscValue 26 (MECHANIC_INTERRUPT) BasePoints -26 + 1 = -25% (Spell.dbc). Spell::EffectInterruptCast calls ModSpellDuration on Counterspell 29961 (Mechanic 26, DurationIndex 31 = 8000 ms, ALWAYS_HIT, plus 823764 on the striker) interrupting Forked Lightning 582304 (Nature 8) at 500 ms: an 8000 ms Nature lockout without the passive (control phase), 6400 ms with it (-20%, see the contract line) (Player::ProhibitSpellSchool, SPELL_FAILED_NOT_READY = 67). Probe Volt 501409 (Nature, instant, reset_cooldown false). Coagulated Shield 504897 (Bloodmage) precedent. probe at game_time [6900, 7200] ms, about 6600 to 6900 ms after the interrupt (above 6400): refused (67) in the control phase, accepted (0) with the passive"
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705645,
+      "quote": "Increases the critical damage of",
+      "observe_spell": 501428,
+      "name": "Crackling Devastation 705645 (Electrocute critical damage +30 percent)",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "expected": 1.1,
+      "critical": true,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705645
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "expected_source": "705645 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS) BasePoints 29 + 1 = +30% ($s1), class mask word 1 = 2097152 (Electrocute). Electrocute 501428 is DmgClass 1 (magic): Unit::SpellCriticalDamageBonus gives a crit bonus of half the damage, ApplySpellMod SPELLMOD_CRIT_DAMAGE_BONUS raises that bonus by 30% (1.50x -> 1.65x): whole-hit ratio 1.65 / 1.50 = 1.10 (bonus-only reading of ADR 1441 and the Runemaster / Knight of Xoroth precedents). Forced spell crits (critical hits only compared), Electrocutioner 804592 held to lift the health gate, 823764, +20000 spell power so the stat part dominates the die, without and with 705645 learned.",
+      "parts": 3,
+      "learn": [
+        501428
+      ],
+      "force_crit": "spell",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 804827,
+      "quote": "Increases the critical damage of your spells by",
+      "observe_spell": 504634,
+      "name": "Thunderous 804827 (spell critical damage +150 percent)",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "expected": 1.5,
+      "critical": true,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          804827
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "804827 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS MiscValue 126 (the six magic schools: Nature is included), BasePoints 149 + 1 = +150% ($s1). Shock 504634 is DmgClass 1 (magic): Unit::SpellCriticalDamageBonus crit_bonus = damage / 2, AddPct(crit_bonus, 150) = 1.25 x damage: a critical hit is 2.25x instead of 1.50x: whole-hit ratio 2.25 / 1.50 = 1.50 (bonus-only scaling, Witch Doctor 807296 and Cultist 563123 precedents). Forced spell crits of Shock hits (critical hits only), 823764, +20000 spell power, without and with 804827 learned.",
+      "parts": 3,
+      "learn": [
+        504634
+      ],
+      "force_crit": "spell",
+      "fixture": {
+        "spell_power": 20000
+      }
     }
   ],
   "player_observations": [],
