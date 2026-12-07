@@ -15,42 +15,48 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 
 ## Count of record
 
-429 claims: 289 behaviour, 140 data, 0 unproven; not_measured 68, tool_gaps_pending 0. One worldserver build holds
-the record, `1f7def36e288f59cee88425b512e7599e8b71fa0af88ab728219961727923bf9` (built from `a0e37b8d6a`), each part
-judged with `compare --build` on it:
+429 claims: 429 behaviour, 0 data, 0 unproven; not_measured 68, tool_gaps_pending 0. The owner asked for a behaviour
+test of every data claim (O-j-3, 2026-12-07); this record supersedes the class-end count of 289 behaviour / 140 data
+/ 0 unproven. `conformance.py audit --build` stamps the record build
+`4fbd3a994c32222a06ef927f9c7ea21df19beb51ecc5638b98d801fce8a65b61` (built at `11963344cb`; `2d1f13a4b5` changed
+scenario JSON only) on 359 compare outputs merged over the base `c0/compare`:
 
-| Part | Runs | Generated at | Claims it settles |
-|---|---|---|---|
-| P-1: class-end pair | 20261206-211212, 20261206-212139 (3104 scenarios each, all passed) | `a0e37b8d6a` | 283 claims behaviour, 140 data; 6 left (claims 23, 99, 103, 127, 144, 239) |
-| R-1: flips and unproven claims | 20261206-214131, -214250, -214353, -214457, -214559 (110 scenarios each, all passed) | `b624f96204` | the six claims (trial sizing, fixture timing, one added spell power hit), every cited label ok 5 of 5 |
+| Part | Runs | Claims it settles |
+|---|---|---|
+| P-1: class-end pair | 20261206-211212, 20261206-212139 (3104 generated scenarios each, all passed), build `1f7def36...` | 283 behaviour, 140 data, 6 unproven |
+| R-1: flips and unproven claims | 20261206-214131 to -214559 (110 scenarios, five times, all passed), same build | the six claims (23, 99, 103, 127, 144, 239) |
+| D-1: data-claim lots E, R, S, passes 2, 2b, 3 | counted pairs on the lot builds | the 140 data claims, one behaviour label each |
+| Lane F rounds 10 to 12 | counted pairs on the lane F builds | fixes F-22 to F-26 (ADR 0005), 402 sized crit run, 407 |
+| I-16, I-17, I-18b | integration compares; I-18b pairs on the record build | `807823` radius, `801096 arcane_bonus_one/two` |
 
-The audit merges P-1 run 1, P-1 run 2 and the five R-1 compare outputs in that order. The
-[class report](report.md) gives the coverage by evidence, the server fixes with their evidence, the owner rulings,
+The D-1, pass and lane F verdicts ran on their own lot or lane builds before the final integration. On the record
+build, the 233 `runemaster-*` catalog scenarios ran once (225 passed, the 8 known failures of the report, section 7).
+The [class report](report.md) gives the coverage by evidence, the server fixes with their evidence, the owner rulings,
 the client texts to align, the tool changes, the cost and what could not be verified.
 
 Class 32 is registered in `FINISHED_CLASSES` and `GENERATIONS` with its digest file `snapshots/runemaster.json`
-(3134 generated files).
+(4310 generated files at `2d1f13a4b5`).
 
 ## Re-auditable verdict set
 
-The set (guide 9.9) is not in the repository: it is 29 MB unpacked, the pair's manifest alone 11 MB, as for the
-Ranger, the Reaper and the Starcaller (owner answer Q-r43-1, 2026-11-29). It lives in
-`~/coa-resources/conformance-archives/runemaster/` on the workstation; the owner copies the folder to the
-`conformance-archives/runemaster/` folder of his USB coa-resources drive himself.
+The set (guide 9.9) is not in the repository: it is 32 MB unpacked, as for the Ranger, the Reaper and the Starcaller
+(owner answer Q-r43-1, 2026-11-29). It lives in `~/coa-resources/conformance-archives/runemaster/` on the workstation;
+the owner copies the folder to the `conformance-archives/runemaster/` folder of his USB coa-resources drive himself.
 
 | File | Bytes | SHA-256 | Contents |
 |---|---|---|---|
-| `runemaster-p1-verdict-set.tar.zst` | 669080 | `1c4f16d96acbf5cf521c983c1916f4c4beba0ab841ce47f1be056525799bd34d` | `runemaster-record/`: `p1/` the pair's `compare` outputs (`verdicts.json`, `report.md`, `alerts.tsv`, `questions.md`), manifest and scenario list; `r1/` the five rerun `compare` outputs, manifest and scenario list; `stamps/` the seven verify_all `report.json`; `audit/` `coverage.json` and `coverage-r1.json` (the record); `ledger/` the class file and ledger at `b624f96204`; `plan/` the decisions log, the pair and rerun reports, the closing check, mentor batches M-13 and M-14 and `cost.json`; `BUILD.txt`; `README.md` |
+| `runemaster-final-verdict-set.tar.zst` | 710465 | `a4aad127b438eb0584160c5a06d61576d7a30836847218be6f17c076c61c4029` | `runemaster-final-record/`: `results/NNN-*` the 359 compare outputs in merge order (`results-order.tsv` names each working path), including the P-1 pair and the R-1 reruns; `base/c0-compare`; `ledger/` the ledger and class file at `2d1f13a4b5`; `audit/coverage-final.json` (the record); `stamps/` the I-18 and I-18b verify_all `report.json`; `plan/` the decisions log, mentor batches M-15 to M-18, the I-16 to I-18b, D-X and lane F reports, `cost.json` and the 140 data-claim list; `BUILD.txt`; `README.md` |
+| `runemaster-p1-verdict-set.tar.zst` | 669080 | `1c4f16d96acbf5cf521c983c1916f4c4beba0ab841ce47f1be056525799bd34d` | the superseded P-1 + R-1 record (289 / 140 / 0 on build `1f7def36...`), kept |
 
-`sha256sum -c runemaster-p1-verdict-set.tar.zst.sha256` from the folder checks it. A re-audit needs the server DBC
-set whose Spell.dbc sha256 starts `4e4ed9ba`. Unpack with `zstd -dc runemaster-p1-verdict-set.tar.zst | tar -x` and
-run, from the repository root (`A` is the unpacked `runemaster-record` folder):
+`sha256sum -c <file>.sha256` from the folder checks each. A re-audit needs the server DBC set whose Spell.dbc sha256
+starts `4e4ed9ba`. Unpack with `zstd -dc runemaster-final-verdict-set.tar.zst | tar -x` and run, from the repository
+root at `2d1f13a4b5` or later (`A` is the unpacked `runemaster-final-record` folder):
 
 ```
 python -B apps/coa-gameplay-test/conformance/conformance.py audit --class 32 \
-  --clauses $A/ledger/runemaster_clauses.json \
-  --results $A/p1/compare-run1 $A/p1/compare-run2 $A/r1/run{1..5} \
-  --build 1f7def36e288f59cee88425b512e7599e8b71fa0af88ab728219961727923bf9 --out coverage.json
+  --clauses $A/ledger/runemaster_clauses.json --base-results $A/base/c0-compare \
+  --results $(ls -d $A/results/* | sort) \
+  --build 4fbd3a994c32222a06ef927f9c7ea21df19beb51ecc5638b98d801fce8a65b61 --out coverage.json
 ```
 
-It reproduces 429 claims, 289 behaviour, 140 data, 0 unproven (checked on 2026-12-06 from the unpacked archive).
+It reproduces 429 claims, 429 behaviour, 0 data, 0 unproven (checked on 2026-12-07 from the unpacked archive).
