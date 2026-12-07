@@ -18,6 +18,13 @@ bool First(AuraEffect const* effect)
             return false;
     return true;
 }
+bool Last(AuraEffect const* effect)
+{
+    for (uint8 i = effect->GetEffIndex() + 1; i < MAX_SPELL_EFFECTS; ++i)
+        if (effect->GetBase()->HasEffect(i))
+            return false;
+    return true;
+}
 class aura_ascension_pyromancer_lifecycle : public AuraScript
 {
     PrepareAuraScript(aura_ascension_pyromancer_lifecycle);
@@ -93,8 +100,17 @@ class aura_ascension_pyromancer_lifecycle : public AuraScript
         for (Unit* ally : Allies(player, GetTarget(), radius > 0 ? radius : 10, count))
             Cast(player, ally, id);
     }
+    void Reborn()
+    {
+        Player* player = Owner(GetCaster());
+        if (player && GetTarget() == player && player->IsAlive() &&
+            GetTargetApplication()->GetRemoveMode() == AURA_REMOVE_BY_EXPIRE)
+            Cast(player, player, 573231);
+    }
     void Remove(AuraEffect const* effect, AuraEffectHandleModes)
     {
+        if (GetId() == 573220 && Last(effect))
+            Reborn();
         if (!First(effect))
             return;
         Player* player = Owner(GetCaster());
@@ -114,8 +130,6 @@ class aura_ascension_pyromancer_lifecycle : public AuraScript
             player->RemoveAurasDueToSpell(807147);
         if (id == 92128 || id == 520937)
             Refresh(player);
-        if (id == 573220 && expired && player->IsAlive())
-            Cast(player, player, 573231);
         if (id == 680369)
         {
             if (expired && player->IsAlive())
