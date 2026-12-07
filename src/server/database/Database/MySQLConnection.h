@@ -78,9 +78,9 @@ public:
     bool _Query(std::string_view sql, MySQLResult** pResult, MySQLField** pFields, uint64* pRowCount, uint32* pFieldCount);
     bool _Query(PreparedStatementBase* stmt, MySQLPreparedStatement** mysqlStmt, MySQLResult** pResult, uint64* pRowCount, uint32* pFieldCount);
 
-    bool BeginTransaction();
+    void BeginTransaction();
     void RollbackTransaction();
-    bool CommitTransaction();
+    void CommitTransaction();
     int ExecuteTransaction(std::shared_ptr<TransactionBase> transaction);
     std::size_t EscapeString(char* to, char const* from, std::size_t length);
     void Ping();

@@ -737,6 +737,9 @@ bool ManastormClientBridge::HandleIncoming(WorldSession* session, WorldPacket co
 
 bool ManastormClientBridge::HasPendingLoadoutUpdates(Player* player)
 {
+    if (!player)
+        return false;
+
     std::lock_guard<std::mutex> lock(_loadoutMutex);
     if (_loadoutQueues.contains(player->GetGUID().GetCounter()))
         return true;

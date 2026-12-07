@@ -24,9 +24,9 @@ void WarmAccount(Player* player);
 
 uint32 Claim(Player* player, uint32 count);
 
-uint32 ClaimForAccount(uint32 accountId, Player* player, uint32 count, uint64* windowId = nullptr);
+uint32 ClaimForAccount(uint32 accountId, Player* player, uint32 count);
 
-void Refund(uint32 accountId, uint32 count, uint64 windowId);
+void Refund(uint32 accountId, uint32 count);
 
 Allowance GetAllowance(uint32 accountId);
 

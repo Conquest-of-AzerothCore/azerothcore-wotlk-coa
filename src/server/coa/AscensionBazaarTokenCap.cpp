@@ -29,11 +29,9 @@ struct Window
     uint32 start = 0;
     uint32 earned = 0;
     uint32 lastNotice = 0;
-    uint64 id = 0;
 };
 
 std::mutex capLock;
-uint64 nextWindowId = 0;
 std::unordered_map<uint32, Window> windows;
 
 uint32 Now()
@@ -138,11 +136,8 @@ uint32 AscensionBazaarTokenCap::Claim(Player* player, uint32 count)
     return ClaimForAccount(player->GetSession()->GetAccountId(), player, count);
 }
 
-uint32 AscensionBazaarTokenCap::ClaimForAccount(uint32 accountId, Player* player, uint32 count, uint64* windowId)
+uint32 AscensionBazaarTokenCap::ClaimForAccount(uint32 accountId, Player* player, uint32 count)
 {
-    if (windowId)
-        *windowId = 0;
-
     uint32 const cap = GetCap();
     if (!accountId || !count || !cap)
         return count;
@@ -163,12 +158,6 @@ uint32 AscensionBazaarTokenCap::ClaimForAccount(uint32 accountId, Player* player
         allowed = window.earned < cap ? std::min(count, cap - window.earned) : 0;
         if (allowed)
         {
-            if (windowId)
-            {
-                if (!window.id)
-                    window.id = ++nextWindowId;
-                *windowId = window.id;
-            }
             window.earned += allowed;
             SaveIfNewer(accountId, window);
         }
@@ -193,22 +182,18 @@ uint32 AscensionBazaarTokenCap::ClaimForAccount(uint32 accountId, Player* player
     return allowed;
 }
 
-void AscensionBazaarTokenCap::Refund(uint32 accountId, uint32 count, uint64 windowId)
+void AscensionBazaarTokenCap::Refund(uint32 accountId, uint32 count)
 {
-    if (!accountId || !count || !windowId || !GetCap())
+    if (!accountId || !count || !GetCap())
         return;
 
     std::unique_lock<std::mutex> guard(capLock);
     Window& window = WindowRef(accountId, guard);
-    if (window.id != windowId || Expired(window, Now()))
+    if (Expired(window, Now()))
         return;
 
     window.earned -= std::min(count, window.earned);
-    auto* stmt = CharacterDatabase.GetPreparedStatement(CHAR_UPD_BAZAAR_TOKEN_HOURLY_CAP_WINDOW);
-    stmt->SetData(0, window.earned);
-    stmt->SetData(1, accountId);
-    stmt->SetData(2, window.start);
-    CharacterDatabase.Execute(stmt);
+    Overwrite(accountId, window);
 }
 
 AscensionBazaarTokenCap::Allowance AscensionBazaarTokenCap::GetAllowance(uint32 accountId)

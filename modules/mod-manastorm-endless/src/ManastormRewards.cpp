@@ -93,19 +93,18 @@ struct ManastormRewardPublication
 
 ManastormCoATokenClaims::~ManastormCoATokenClaims()
 {
-    for (auto const& [accountId, count, windowId] : _claims)
-        AscensionBazaarTokenCap::Refund(accountId, count, windowId);
+    for (auto const& [accountId, count] : _claims)
+        AscensionBazaarTokenCap::Refund(accountId, count);
 }
 
 uint32 ManastormCoATokenClaims::Claim(ObjectGuid::LowType characterGuid, uint32 requested)
 {
     ObjectGuid const guid = ObjectGuid::Create<HighGuid::Player>(characterGuid);
     uint32 const accountId = sCharacterCache->GetCharacterAccountIdByGuid(guid);
-    uint64 windowId = 0;
     uint32 const granted = AscensionBazaarTokenCap::ClaimForAccount(
-        accountId, ObjectAccessor::FindConnectedPlayer(guid), requested, &windowId);
-    if (windowId)
-        _claims.push_back({ accountId, granted, windowId });
+        accountId, ObjectAccessor::FindConnectedPlayer(guid), requested);
+    if (accountId && granted)
+        _claims.emplace_back(accountId, granted);
     return granted;
 }
 
@@ -2886,7 +2885,6 @@ void ManastormRewards::PublishCommitted(
             ++inventoryStacks;
         }
 
-        uint32 const moneyBeforeDelivery = player->GetMoney();
         uint32 deliveredMoney = 0;
         if (publication->MailData.money &&
             player->ModifyMoney(int32(publication->MailData.money)))
@@ -2980,13 +2978,31 @@ void ManastormRewards::PublishCommitted(
 
             if (deliveredMoney)
             {
-                if (!CharacterDatabase.CommitTransactionAndWait(inventoryTransaction))
-                {
-                    player->SetMoney(moneyBeforeDelivery);
-                    LOG_ERROR(LOG_FILTER, "Could not confirm Manastorm gold delivery for character {} from mail {}.",
-                        publication->CharacterGuid, publication->MailData.messageID);
-                    continue;
-                }
+                ObjectGuid::LowType const characterGuid = publication->CharacterGuid;
+                uint32 const mailId = publication->MailData.messageID;
+                TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(inventoryTransaction);
+                callback.AfterComplete(
+                    [characterGuid, mailId, deliveredMoney](bool committed)
+                    {
+                        if (committed)
+                            return;
+
+                        LOG_ERROR(
+                            LOG_FILTER,
+                            "Could not confirm Manastorm gold delivery for character {} from mail {}.",
+                            characterGuid,
+                            mailId);
+
+                        if (Player* onlinePlayer = ObjectAccessor::FindConnectedPlayer(
+                                ObjectGuid::Create<HighGuid::Player>(characterGuid)))
+                        {
+                            onlinePlayer->ModifyMoney(
+                                -int32(std::min<uint32>(deliveredMoney, onlinePlayer->GetMoney())));
+                        }
+
+                        sMailMgr->OnMailSent(characterGuid);
+                    });
+                ManastormMgr::Instance().QueueTransactionCallback(std::move(callback));
             }
             else
                 CharacterDatabase.CommitTransaction(inventoryTransaction);

@@ -304,12 +304,6 @@ TransactionCallback DatabaseWorkerPool<T>::AsyncCommitTransaction(SQLTransaction
 }
 
 template <class T>
-bool DatabaseWorkerPool<T>::CommitTransactionAndWait(SQLTransaction<T> transaction)
-{
-    return AsyncCommitTransaction(std::move(transaction)).m_future.get();
-}
-
-template <class T>
 void DatabaseWorkerPool<T>::DirectCommitTransaction(SQLTransaction<T>& transaction)
 {
     T* connection = GetFreeConnection();

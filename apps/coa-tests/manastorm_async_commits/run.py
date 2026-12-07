@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 MODULE = ROOT / 'modules/mod-manastorm-endless/src'
 COA = ROOT / 'src/server/coa'
+DB = ROOT / 'src/server/database/Database'
 
 
 def method(source, signature):
@@ -48,6 +49,8 @@ def method(source, signature):
 
 def check_sources():
     save_h = (COA / 'AscensionAsyncCharacterSave.h').read_text(encoding='utf-8')
+    compat_cpp = (COA / 'AscensionCompat.cpp').read_text(encoding='utf-8')
+    db_pool_h = (DB / 'DatabaseWorkerPool.h').read_text(encoding='utf-8')
     rewards_h = (MODULE / 'ManastormRewards.h').read_text(encoding='utf-8')
     rewards_cpp = (MODULE / 'ManastormRewards.cpp').read_text(encoding='utf-8')
     greedy_cpp = (MODULE / 'ManastormGreedyDemon.cpp').read_text(encoding='utf-8')
@@ -56,6 +59,8 @@ def check_sources():
     entry_cpp = (MODULE / 'Manastorm.cpp').read_text(encoding='utf-8')
 
     assert 'ManastormGreedyReward' not in save_h
+    assert 'CommitTransactionAndWait' not in db_pool_h
+    assert 'CommitTransactionAndWait' not in rewards_cpp
     assert 'AscensionAsyncCharacterSave.h' not in rewards_cpp
     assert 'ObjectGuid chestGuid' in rewards_h
     assert '_inFlightGreedyRewards' in rewards_h
@@ -74,6 +79,7 @@ def check_sources():
     publish_fn = method(rewards_cpp, 'void ManastormRewards::PublishCommitted(')
     assert 'CHAR_UPD_MAIL' in publish_fn
     assert 'hasRemainingMail' in publish_fn
+    assert 'QueueTransactionCallback(' in publish_fn
 
     claim_fn = method(greedy_cpp, 'bool ManastormGreedyDemon::ClaimLoot(')
     assert 'gameObject->GetGUID(), quality, goldCopper, error' in claim_fn
@@ -82,25 +88,25 @@ def check_sources():
     assert 'void ClearPendingLoadoutUpdates(ObjectGuid::LowType guid);' in bridge_h
     assert 'InFlightGeneration' in bridge_h
     assert 'MAX_PENDING_LOADOUT_UPDATES = 8;' in bridge_cpp
+    assert 'HasPendingLoadoutUpdates(' in bridge_cpp
     assert 'InFlightGeneration != generation' in bridge_cpp
     assert 'QueueTransactionCallback(' in bridge_cpp
 
     logout_fn = method(entry_cpp, 'void OnPlayerLogout(')
     assert 'ClearPendingLoadoutUpdates(' in logout_fn
 
+    assert 'MissingAutomaticTalentSpell' in compat_cpp
+    upload_fn = ' '.join(method(compat_cpp, 'bool ApplyKnownEntriesUpload(').split())
+    assert 'if (!switching && !activeSpecMissing && changes.empty() && removed.empty())' in upload_fn
+    assert 'MissingAutomaticTalentSpell(' in upload_fn
 
 
 def build_cpp_fixture():
     rewards_cpp = (MODULE / 'ManastormRewards.cpp').read_text(encoding='utf-8')
     bridge_cpp = (MODULE / 'ManastormClientBridge.cpp').read_text(encoding='utf-8')
-
     compat_cpp = (COA / 'AscensionCompat.cpp').read_text(encoding='utf-8')
-    unchanged_upload = method(compat_cpp, 'if (!switching && !activeSpecMissing && changes.empty() && removed.empty())')
-    cap_cpp = (COA / 'AscensionBazaarTokenCap.cpp').read_text(encoding='utf-8')
-    window_decl = method(cap_cpp, 'struct Window') + ';'
-    cap_claim_fn = method(cap_cpp, 'uint32 AscensionBazaarTokenCap::ClaimForAccount(')
-    cap_refund_fn = method(cap_cpp, 'void AscensionBazaarTokenCap::Refund(')
 
+    unchanged_upload = method(compat_cpp, 'if (!switching && !activeSpecMissing && changes.empty() && removed.empty())')
     award_fn = method(rewards_cpp, 'bool ManastormRewards::AwardCoAGreedyReward(')
     prep_fn = method(rewards_cpp, 'bool ManastormRewards::PrepareItemDelivery(')
     pub_fn = method(rewards_cpp, 'void ManastormRewards::PublishCommitted(')
@@ -164,8 +170,7 @@ def build_cpp_fixture():
         '    CHAR_DEL_MAIL_BY_ID = 5,',
         '    CHAR_DEL_MAIL_ITEM_BY_ID = 6,',
         '    CHAR_DEL_MAIL_ITEM = 7,',
-        '    CHAR_UPD_MAIL = 8,',
-        '    CHAR_UPD_BAZAAR_TOKEN_HOURLY_CAP_WINDOW = 9',
+        '    CHAR_UPD_MAIL = 8',
         '};',
         '',
         'namespace GameTime { inline Seconds GetGameTime() { return Seconds(1000); } }',
@@ -234,23 +239,17 @@ def build_cpp_fixture():
         'struct DbMock',
         '{',
         '    std::vector<CharacterDatabaseTransaction> syncCommits;',
-        '    bool followUpCommitted = true;',
-        '    std::vector<PreparedStatement> writes;',
-        '    void Execute(PreparedStatement* stmt) { writes.push_back(*stmt); delete stmt; }',
+        '    std::vector<CharacterDatabaseTransaction> asyncCommits;',
         '    CharacterDatabaseTransaction BeginTransaction() { return std::make_shared<TransactionObj>(); }',
         '    PreparedStatement* GetPreparedStatement(int id) { return new PreparedStatement{ id, {} }; }',
         '    TransactionCallback AsyncCommitTransaction(CharacterDatabaseTransaction tr)',
         '    {',
+        '        asyncCommits.push_back(tr);',
         '        TransactionCallback cb;',
         '        cb.trans = std::move(tr);',
         '        return cb;',
         '    }',
         '    void CommitTransaction(CharacterDatabaseTransaction tr) { syncCommits.push_back(std::move(tr)); }',
-        '    bool CommitTransactionAndWait(CharacterDatabaseTransaction tr)',
-        '    {',
-        '        CommitTransaction(std::move(tr));',
-        '        return followUpCommitted;',
-        '    }',
         '} CharacterDatabase;',
         '',
         'enum class CoAEconomyEvent { Reward = 1 };',
@@ -377,22 +376,20 @@ def build_cpp_fixture():
         '{',
         '    struct MemberSlot { ObjectGuid guid; };',
         '    std::vector<MemberSlot> slots;',
-        '    auto const& GetMemberSlots() const { return slots; }',
+        '    std::vector<MemberSlot> const& GetMemberSlots() const { return slots; }',
         '};',
         'struct Player',
         '{',
         '    ObjectGuid guid;',
         '    WorldSession* session = nullptr;',
-        '    Group* group = nullptr;',
         '    Map* map = nullptr;',
+        '    Group* group = nullptr;',
         '    bool inWorld = true;',
         '    bool fullBags = false;',
+        '    uint8 level = 15;',
         '    uint32 money = 0;',
         '    uint32 moneyCap = 1000000;',
-        '    uint32 level = 10;',
         '    std::unordered_set<uint32> knownSpells;',
-        '    uint32 GetLevel() const { return level; }',
-        '    bool HasSpell(uint32 spell) const { return knownSpells.contains(spell); }',
         '    std::vector<std::unique_ptr<Mail>> mails;',
         '    std::vector<std::unique_ptr<Item>> bagItems;',
         '    std::vector<std::unique_ptr<Item>> mItems;',
@@ -403,10 +400,11 @@ def build_cpp_fixture():
         '    ObjectGuid GetGUID() const { return guid; }',
         '    WorldSession* GetSession() const { return session; }',
         '    Map* FindMap() const { return map; }',
-        '    bool IsInWorld() const { return inWorld; }',
         '    Group* GetGroup() const { return group; }',
+        '    bool IsInWorld() const { return inWorld; }',
+        '    uint8 GetLevel() const { return level; }',
+        '    bool HasSpell(uint32 spell) const { return knownSpells.contains(spell); }',
         '    uint32 GetMoney() const { return money; }',
-        '    void SetMoney(uint32 amount) { money = amount; }',
         '    bool ModifyMoney(int32 delta)',
         '    {',
         '        int64 next = int64(money) + int64(delta);',
@@ -498,30 +496,7 @@ def build_cpp_fixture():
         'namespace AscensionBazaarTokenCap',
         '{',
         '    struct Allowance { uint32 earned = 0; uint32 cap = 0; uint32 end = 0; };',
-        '    uint32 GetCap() { return 100; }',
-        '    void SendClientState(Player*) {}',
-        '    uint32 ClaimForAccount(uint32, Player*, uint32, uint64*);',
-        '    void Refund(uint32, uint32, uint64);',
         '}',
-        'struct ChatHandler',
-        '{',
-        '    explicit ChatHandler(WorldSession*) {}',
-        '    template<typename... Args> void PSendSysMessage(char const*, Args...) {}',
-        '};',
-        window_decl,
-        'std::mutex capLock;',
-        'uint64 nextWindowId = 0;',
-        'constexpr uint32 CAPPED_REMINDER_INTERVAL_SECONDS = 300;',
-        'std::unordered_map<uint32, Window> windows;',
-        'uint32 windowClock = 1000;',
-        'uint32 Now() { return windowClock; }',
-        'uint32 WindowSeconds() { return 3600; }',
-        method(cap_cpp, 'bool Expired('),
-        method(cap_cpp, 'uint32 MinutesLeft('),
-        'Window& WindowRef(uint32 accountId, std::unique_lock<std::mutex>&) { return windows[accountId]; }',
-        'void SaveIfNewer(uint32, Window const&) {}',
-        cap_claim_fn,
-        cap_refund_fn,
         'struct ManastormWeeklyCacheAllowance { uint32 Earned = 0; uint32 Limit = 0; uint32 ResetTime = 0; };',
         'struct ManastormCoATokenState {};',
         'struct ManastormRewardPublication',
@@ -633,17 +608,6 @@ def build_cpp_fixture():
         '',
         'int main()',
         '{',
-        '    uint64 originalWindow = 0;',
-        '    uint64 currentWindow = 0;',
-        '    assert(AscensionBazaarTokenCap::ClaimForAccount(42, nullptr, 30, &originalWindow) == 30);',
-        '    windowClock += WindowSeconds();',
-        '    assert(AscensionBazaarTokenCap::ClaimForAccount(42, nullptr, 70, &currentWindow) == 70);',
-        '    AscensionBazaarTokenCap::Refund(42, 30, originalWindow);',
-        '    assert(windows.at(42).earned == 70 && CharacterDatabase.writes.empty());',
-        '    AscensionBazaarTokenCap::Refund(42, 70, currentWindow);',
-        '    assert(windows.at(42).earned == 0 && CharacterDatabase.writes.size() == 1);',
-        '    assert(CharacterDatabase.writes.front().uargs[2] == windowClock);',
-        '',
         '    Player talentPlayer;',
         '    Talent automatic{ 1, { 301 }, 7 };',
         '    Talent otherSpec{ 1, { 301 }, 8 };',
@@ -665,7 +629,7 @@ def build_cpp_fixture():
         '    GameObject chest6{ ObjectGuid::Create<HighGuid::GameObject>(106), GO_FLAG_NOT_SELECTABLE, GO_READY };',
         '    GameObject chest7{ ObjectGuid::Create<HighGuid::GameObject>(107), GO_FLAG_NOT_SELECTABLE, GO_READY };',
         '    GameObject chest8{ ObjectGuid::Create<HighGuid::GameObject>(108), GO_FLAG_NOT_SELECTABLE, GO_READY };',
-        '    stageMap.gameObjects[chest8.guid.raw] = &chest8;',
+        '    GameObject chest9{ ObjectGuid::Create<HighGuid::GameObject>(109), GO_FLAG_NOT_SELECTABLE, GO_READY };',
         '    stageMap.gameObjects[chest1.guid.raw] = &chest1;',
         '    stageMap.gameObjects[chest2.guid.raw] = &chest2;',
         '    stageMap.gameObjects[chest3.guid.raw] = &chest3;',
@@ -673,6 +637,8 @@ def build_cpp_fixture():
         '    stageMap.gameObjects[chest5.guid.raw] = &chest5;',
         '    stageMap.gameObjects[chest6.guid.raw] = &chest6;',
         '    stageMap.gameObjects[chest7.guid.raw] = &chest7;',
+        '    stageMap.gameObjects[chest8.guid.raw] = &chest8;',
+        '    stageMap.gameObjects[chest9.guid.raw] = &chest9;',
         '',
         '    Player p1;',
         '    p1.guid = ObjectGuid::Create<HighGuid::Player>(55);',
@@ -695,10 +661,13 @@ def build_cpp_fixture():
         '    assert(p1.money == 1500);',
         '    assert(p1.bagItems.size() == 1 && p1.bagItems[0]->count == 50);',
         '    assert(p1.mails.empty());',
-        '    assert(CharacterDatabase.syncCommits.size() == 1);',
-        '    assert(std::find(CharacterDatabase.syncCommits[0]->stmtIds.begin(),',
-        '        CharacterDatabase.syncCommits[0]->stmtIds.end(), CHAR_DEL_MAIL_BY_ID) !=',
-        '        CharacterDatabase.syncCommits[0]->stmtIds.end());',
+        '    assert(ManastormMgr::Instance().callbacks.size() == 1);',
+        '    auto delCb1 = std::move(ManastormMgr::Instance().callbacks[0]);',
+        '    ManastormMgr::Instance().callbacks.clear();',
+        '    assert(std::find(CharacterDatabase.asyncCommits.back()->stmtIds.begin(),',
+        '        CharacterDatabase.asyncCommits.back()->stmtIds.end(), CHAR_DEL_MAIL_BY_ID) !=',
+        '        CharacterDatabase.asyncCommits.back()->stmtIds.end());',
+        '    delCb1.fn(true);',
         '    assert(ManastormCoATokenClaims::keptCount == 1);',
         '    assert(chest1.lootState == GO_JUST_DEACTIVATED && chest1.lootActor == &p1);',
         '    assert(p1.messages.size() == 2);',
@@ -720,6 +689,8 @@ def build_cpp_fixture():
         '    auto gcb3 = std::move(ManastormMgr::Instance().callbacks[0]);',
         '    ManastormMgr::Instance().callbacks.clear();',
         '    gcb3.fn(true);',
+        '    ManastormMgr::Instance().callbacks[0].fn(true);',
+        '    ManastormMgr::Instance().callbacks.clear();',
         '    assert(p1.money == 2000);',
         '    assert(chest3.lootState == GO_JUST_DEACTIVATED && chest3.lootActor == nullptr);',
         '    p1.map = &stageMap;',
@@ -730,12 +701,14 @@ def build_cpp_fixture():
         '    auto gcb4 = std::move(ManastormMgr::Instance().callbacks[0]);',
         '    ManastormMgr::Instance().callbacks.clear();',
         '    gcb4.fn(true);',
+        '    assert(ManastormMgr::Instance().callbacks.size() == 1);',
+        '    ManastormMgr::Instance().callbacks[0].fn(true);',
+        '    ManastormMgr::Instance().callbacks.clear();',
         '    assert(p1.money == 2500);',
         '    assert(p1.mails.size() == 1 && p1.mails[0]->money == 0 && p1.mails[0]->HasItems());',
-        '    assert(CharacterDatabase.syncCommits.size() == 1);',
-        '    assert(CharacterDatabase.syncCommits[0]->stmtIds[0] == CHAR_UPD_MAIL);',
-        '    assert(CharacterDatabase.syncCommits[0]->stmtUargs[0][0] == 1);',
-        '    assert(CharacterDatabase.syncCommits[0]->stmtUargs[0][3] == 0);',
+        '    assert(CharacterDatabase.asyncCommits.back()->stmtIds[0] == CHAR_UPD_MAIL);',
+        '    assert(CharacterDatabase.asyncCommits.back()->stmtUargs[0][0] == 1);',
+        '    assert(CharacterDatabase.asyncCommits.back()->stmtUargs[0][3] == 0);',
         '    p1.fullBags = false;',
         '    p1.mails.clear();',
         '    p1.mItems.clear();',
@@ -746,6 +719,7 @@ def build_cpp_fixture():
         '    auto gcb5 = std::move(ManastormMgr::Instance().callbacks[0]);',
         '    ManastormMgr::Instance().callbacks.clear();',
         '    gcb5.fn(true);',
+        '    assert(ManastormMgr::Instance().callbacks.empty());',
         '    assert(p1.bagItems.size() == 3);',
         '    assert(p1.mails.size() == 1 && p1.mails[0]->money == 500 && !p1.mails[0]->HasItems());',
         '    assert(CharacterDatabase.syncCommits.size() == 1);',
@@ -755,7 +729,6 @@ def build_cpp_fixture():
         '    p1.moneyCap = 1000000;',
         '    p1.mails.clear();',
         '',
-        '    CharacterDatabase.syncCommits.clear();',
         '    rewards.nextEncounterTokens = 0;',
         '    assert(rewards.AwardCoAGreedyReward(&p1, run, chest6.guid, 2, 500, err));',
         '    auto gcb6 = std::move(ManastormMgr::Instance().callbacks[0]);',
@@ -764,17 +737,38 @@ def build_cpp_fixture():
         '    assert(gcb6.trans->stmtUargs[1][8] == 0);',
         '    assert(gcb6.trans->stmtUargs[1][11] == 500);',
         '    gcb6.fn(true);',
-        '    assert(p1.money == 3000);',
-        '    assert(p1.mails.empty());',
-        '    assert(CharacterDatabase.syncCommits.size() == 1);',
-        '    CharacterDatabase.followUpCommitted = false;',
-        '    assert(rewards.AwardCoAGreedyReward(&p1, run, chest8.guid, 2, 500, err));',
-        '    auto failedDelivery = std::move(ManastormMgr::Instance().callbacks[0]);',
+        '    assert(ManastormMgr::Instance().callbacks.size() == 1);',
+        '    ManastormMgr::Instance().callbacks[0].fn(true);',
         '    ManastormMgr::Instance().callbacks.clear();',
-        '    failedDelivery.fn(true);',
         '    assert(p1.money == 3000);',
         '    assert(p1.mails.empty());',
-        '    CharacterDatabase.followUpCommitted = true;',
+        '',
+        '    assert(rewards.AwardCoAGreedyReward(&p1, run, chest8.guid, 2, 500, err));',
+        '    auto gcb8 = std::move(ManastormMgr::Instance().callbacks[0]);',
+        '    ManastormMgr::Instance().callbacks.clear();',
+        '    gcb8.fn(true);',
+        '    assert(p1.money == 3500);',
+        '    assert(p1.ModifyMoney(-100));',
+        '    assert(p1.money == 3400);',
+        '    int sentBeforeRollback = g_mailMgr.sentCount;',
+        '    assert(ManastormMgr::Instance().callbacks.size() == 1);',
+        '    auto delCb8 = std::move(ManastormMgr::Instance().callbacks[0]);',
+        '    ManastormMgr::Instance().callbacks.clear();',
+        '    delCb8.fn(false);',
+        '    assert(p1.money == 2900);',
+        '    assert(g_mailMgr.sentCount == sentBeforeRollback + 1);',
+        '',
+        '    p1.money = 200;',
+        '    assert(rewards.AwardCoAGreedyReward(&p1, run, chest9.guid, 2, 500, err));',
+        '    auto gcb9 = std::move(ManastormMgr::Instance().callbacks[0]);',
+        '    ManastormMgr::Instance().callbacks.clear();',
+        '    gcb9.fn(true);',
+        '    assert(p1.money == 700);',
+        '    p1.money = 200;',
+        '    ManastormMgr::Instance().callbacks[0].fn(false);',
+        '    ManastormMgr::Instance().callbacks.clear();',
+        '    assert(p1.money == 0);',
+        '    p1.money = 3000;',
         '    rewards.nextEncounterTokens = 50;',
         '',
         '    assert(rewards.AwardCoAGreedyReward(&p1, run, chest7.guid, 2, 500, err));',
@@ -789,6 +783,7 @@ def build_cpp_fixture():
         '    ObjectAccessor::players[55] = &p1;',
         '    g_knownSpells = { 101, 102, 201 };',
         '    ManastormClientBridge bridge;',
+        '    assert(!bridge.HasPendingLoadoutUpdates(nullptr));',
         '    Player leader;',
         '    leader.guid = ObjectGuid::Create<HighGuid::Player>(56);',
         '    Group group{ { { leader.guid }, { p1.guid } } };',
@@ -862,6 +857,16 @@ def build_cpp_fixture():
         '    assert(reconnected.loadoutUpdates.size() == 1);',
         '    assert(reconnected.loadoutUpdates[0] == std::make_pair(2u, 201u));',
         '    assert(p1.loadoutUpdates.empty() && bridge._loadoutQueues.empty());',
+        '',
+        '    bridge.results.clear();',
+        '    bridge.EnqueueLoadoutUpdate(&p1, 2, 201);',
+        '    auto staleFail = std::move(ManastormMgr::Instance().callbacks[0]);',
+        '    ManastormMgr::Instance().callbacks.clear();',
+        '    bridge.ClearPendingLoadoutUpdates(55);',
+        '    staleFail.fn(false);',
+        '    assert(bridge.results.empty());',
+        '    assert(reconnected.loadoutUpdates.size() == 1);',
+        '    assert(bridge._loadoutQueues.empty());',
         '    ObjectAccessor::players[55] = &p1;',
         '',
         '    bridge.results.clear();',
