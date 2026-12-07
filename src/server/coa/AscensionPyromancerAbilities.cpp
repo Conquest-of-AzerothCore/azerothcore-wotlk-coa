@@ -236,6 +236,12 @@ class pyromancer_spells : public AllSpellScript
             return;
         if (id == 804076)
             Cast(player, target, 300985);
+        if (AuraEffect* meteorBonus = target->GetAuraEffect(300985, EFFECT_1, spell->GetCaster()->GetGUID()))
+            if (meteorBonus->GetAmount() && meteorBonus->IsAffectedOnSpell(info))
+            {
+                meteorBonus->ChangeAmount(0);
+                meteorBonus->SetCanBeRecalculated(false);
+            }
         bool old = State(player).event;
         State(player).event = true;
         if (damage)

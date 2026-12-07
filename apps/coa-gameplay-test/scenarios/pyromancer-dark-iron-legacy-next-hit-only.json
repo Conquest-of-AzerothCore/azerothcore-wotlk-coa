@@ -1,0 +1,916 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Dark Iron Legacy boosts only the next Explode or Lava Shard (lane F13)",
+  "contract": "Lane F13 (owner answer Q-py-6 B, mentor M-2c-2, claim 142): Dark Iron Legacy 680970 reads \"Targets affected by the disorient from Meteor take an additional $s1% increased damage from the next Explode or Lava Shard\" (40). 680970 effect 0 adds 40 to effect 1 of Meteor Slam 300985 (aura 271, damage taken from the caster, Explode and Lava Shard mask). The class rule: when an Explode or a Lava Shard of the caster hits a target that carries the caster's 300985, that hit keeps the bonus and the aura's effect 1 amount is then set to 0; the disorient stays, and a new Meteor recalculates the amount. Level 60 Pyromancers with 680970, level 60 dummies 36, spell penetration 823764, crits off (Cruelty 705109 effect 0 at -100), Heat 807389 and Flamecasting 804301 at 0, Ember 807533 3 for Explode, 0 spell power; every cast cancels the global cooldown and resets its own cooldown. Meteor 502056 is cast first each time; its impact 804076 applies 300985 (4 s). Each hit stays under the disorient's damage allowance (lot N2). Expected hits: Lava Shard 503237 (431 + 1..31) x 0.8 against the dummy's armor, plain 290..380 (lot N2 mean 333), with 40% 420..530 (N2 mean 465); Explode 570750 (838 + 1..43) x 0.8 x 1.4 = 940..987; Flare Bolt 502018 (564 + 1..64) x 0.8 = 452..502 plain. (a) lava: Meteor, Lava Shard +40% and the amount falls to 0 with 300985 still present, a second Lava Shard +0% with 300985 still present, a new Meteor gives 40 again and the next Lava Shard +40%. (b) explode: Meteor, Explode +40% and the amount falls to 0, then Lava Shard +0%. (c) flare: Meteor, Flare Bolt unchanged and the amount stays 40, then Lava Shard +40%. Before the change the second Lava Shard gained +39% (lot N2).",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "lava",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "explode",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "flare",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "lava_dummy",
+      "owner": "lava",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "explode_dummy",
+      "owner": "explode",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "flare_dummy",
+      "owner": "flare",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "lava",
+      "spell": 502056
+    },
+    {
+      "action": "learn",
+      "actor": "lava",
+      "spell": 503237
+    },
+    {
+      "action": "set_aura",
+      "actor": "lava",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "lava",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "lava",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "lava: spell penetration 823764 removes the dummy's resistance",
+      "actor": "lava",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "lava: Cruelty 705109 at -100 removes critical hits",
+      "actor": "lava",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "lava",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "lava: Dark Iron Legacy 680970",
+      "actor": "lava",
+      "spell": 680970,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "explode",
+      "spell": 502056
+    },
+    {
+      "action": "learn",
+      "actor": "explode",
+      "spell": 503237
+    },
+    {
+      "action": "learn",
+      "actor": "explode",
+      "spell": 570750
+    },
+    {
+      "action": "set_aura",
+      "actor": "explode",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "explode",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "explode",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "explode: spell penetration 823764 removes the dummy's resistance",
+      "actor": "explode",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "explode: Cruelty 705109 at -100 removes critical hits",
+      "actor": "explode",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "explode",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "explode: Dark Iron Legacy 680970",
+      "actor": "explode",
+      "spell": 680970,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "flare",
+      "spell": 502056
+    },
+    {
+      "action": "learn",
+      "actor": "flare",
+      "spell": 503237
+    },
+    {
+      "action": "learn",
+      "actor": "flare",
+      "spell": 502018
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "flare: spell penetration 823764 removes the dummy's resistance",
+      "actor": "flare",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "flare: Cruelty 705109 at -100 removes critical hits",
+      "actor": "flare",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "flare: Dark Iron Legacy 680970",
+      "actor": "flare",
+      "spell": 680970,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "lava",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "lava",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "lava",
+      "spell": 502056
+    },
+    {
+      "action": "cast",
+      "label": "lava: cast 502056",
+      "actor": "lava",
+      "spell": 502056,
+      "target": "lava_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "lava: 502056 was cast",
+      "actor": "lava",
+      "metric": "cast_failure",
+      "spell": 502056,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "lava: Meteor Slam carries +40% from the caster (680970 on effect 1)",
+      "actor": "lava_dummy",
+      "metric": "aura_amount",
+      "spell": 300985,
+      "caster": "lava",
+      "effect": 1,
+      "equals": 40,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "lava",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "lava",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "lava",
+      "spell": 503237
+    },
+    {
+      "action": "cast",
+      "label": "lava: cast 503237",
+      "actor": "lava",
+      "spell": 503237,
+      "target": "lava_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "lava: 503237 was cast",
+      "actor": "lava",
+      "metric": "cast_failure",
+      "spell": 503237,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "lava: 503237 hit #1 landed",
+      "actor": "lava",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "lava_dummy",
+      "periodic": false,
+      "critical": false,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "lava: the first Lava Shard gains 40%",
+      "actor": "lava",
+      "metric": "spell_damage_total",
+      "spell": 503237,
+      "target": "lava_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 420,
+      "max": 530
+    },
+    {
+      "action": "snapshot",
+      "label": "lava: damage so far",
+      "actor": "lava",
+      "metric": "spell_damage_total",
+      "save_as": "lava_first",
+      "spell": 503237,
+      "target": "lava_dummy",
+      "periodic": false,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING lava: the first Lava Shard used the bonus",
+      "actor": "lava_dummy",
+      "metric": "aura_amount",
+      "spell": 300985,
+      "caster": "lava",
+      "effect": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "lava: the disorient stays",
+      "actor": "lava_dummy",
+      "metric": "aura",
+      "spell": 300985,
+      "caster": "lava",
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "lava",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "lava",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "lava",
+      "spell": 503237
+    },
+    {
+      "action": "cast",
+      "label": "lava: cast 503237",
+      "actor": "lava",
+      "spell": 503237,
+      "target": "lava_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "lava: 503237 was cast",
+      "actor": "lava",
+      "metric": "cast_failure",
+      "spell": 503237,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "lava: 503237 hit #2 landed",
+      "actor": "lava",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "lava_dummy",
+      "periodic": false,
+      "critical": false,
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING lava: the second Lava Shard gains nothing",
+      "actor": "lava",
+      "metric": "spell_damage_total",
+      "spell": 503237,
+      "target": "lava_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 290,
+      "max": 380,
+      "relative_to": "lava_first"
+    },
+    {
+      "action": "snapshot",
+      "label": "lava: damage so far",
+      "actor": "lava",
+      "metric": "spell_damage_total",
+      "save_as": "lava_second",
+      "spell": 503237,
+      "target": "lava_dummy",
+      "periodic": false,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "lava: Meteor Slam is still on the target after the second Lava Shard",
+      "actor": "lava_dummy",
+      "metric": "aura",
+      "spell": 300985,
+      "caster": "lava",
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "lava",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "lava",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "lava",
+      "spell": 502056
+    },
+    {
+      "action": "cast",
+      "label": "lava: cast 502056",
+      "actor": "lava",
+      "spell": 502056,
+      "target": "lava_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "lava: 502056 was cast",
+      "actor": "lava",
+      "metric": "cast_failure",
+      "spell": 502056,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING lava: a new Meteor restores the bonus",
+      "actor": "lava_dummy",
+      "metric": "aura_amount",
+      "spell": 300985,
+      "caster": "lava",
+      "effect": 1,
+      "equals": 40,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "lava",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "lava",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "lava",
+      "spell": 503237
+    },
+    {
+      "action": "cast",
+      "label": "lava: cast 503237",
+      "actor": "lava",
+      "spell": 503237,
+      "target": "lava_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "lava: 503237 was cast",
+      "actor": "lava",
+      "metric": "cast_failure",
+      "spell": 503237,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "lava: 503237 hit #3 landed",
+      "actor": "lava",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "lava_dummy",
+      "periodic": false,
+      "critical": false,
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "lava: the Lava Shard after the new Meteor gains 40%",
+      "actor": "lava",
+      "metric": "spell_damage_total",
+      "spell": 503237,
+      "target": "lava_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 420,
+      "max": 530,
+      "relative_to": "lava_second"
+    },
+    {
+      "action": "set_power",
+      "actor": "explode",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "explode",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "explode",
+      "spell": 502056
+    },
+    {
+      "action": "cast",
+      "label": "explode: cast 502056",
+      "actor": "explode",
+      "spell": 502056,
+      "target": "explode_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "explode: 502056 was cast",
+      "actor": "explode",
+      "metric": "cast_failure",
+      "spell": 502056,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "explode: Meteor Slam carries +40%",
+      "actor": "explode_dummy",
+      "metric": "aura_amount",
+      "spell": 300985,
+      "caster": "explode",
+      "effect": 1,
+      "equals": 40,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "explode",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "explode",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "explode",
+      "spell": 570750
+    },
+    {
+      "action": "cast",
+      "label": "explode: cast 570750",
+      "actor": "explode",
+      "spell": 570750,
+      "target": "explode_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "explode: 570750 was cast",
+      "actor": "explode",
+      "metric": "cast_failure",
+      "spell": 570750,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "explode: 570750 hit #1 landed",
+      "actor": "explode",
+      "metric": "spell_damage_count",
+      "spell": 570750,
+      "target": "explode_dummy",
+      "periodic": false,
+      "critical": false,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "explode: Explode gains 40%",
+      "actor": "explode",
+      "metric": "spell_damage_total",
+      "spell": 570750,
+      "target": "explode_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 935,
+      "max": 990
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING explode: Explode used the bonus",
+      "actor": "explode_dummy",
+      "metric": "aura_amount",
+      "spell": 300985,
+      "caster": "explode",
+      "effect": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "explode: the disorient stays after Explode",
+      "actor": "explode_dummy",
+      "metric": "aura",
+      "spell": 300985,
+      "caster": "explode",
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "explode",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "explode",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "explode",
+      "spell": 503237
+    },
+    {
+      "action": "cast",
+      "label": "explode: cast 503237",
+      "actor": "explode",
+      "spell": 503237,
+      "target": "explode_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "explode: 503237 was cast",
+      "actor": "explode",
+      "metric": "cast_failure",
+      "spell": 503237,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "explode: 503237 hit #1 landed",
+      "actor": "explode",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "explode_dummy",
+      "periodic": false,
+      "critical": false,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING explode: the Lava Shard after Explode gains nothing",
+      "actor": "explode",
+      "metric": "spell_damage_total",
+      "spell": 503237,
+      "target": "explode_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 290,
+      "max": 380
+    },
+    {
+      "action": "set_power",
+      "actor": "flare",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "flare",
+      "spell": 502056
+    },
+    {
+      "action": "cast",
+      "label": "flare: cast 502056",
+      "actor": "flare",
+      "spell": 502056,
+      "target": "flare_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "flare: 502056 was cast",
+      "actor": "flare",
+      "metric": "cast_failure",
+      "spell": 502056,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "flare: Meteor Slam carries +40%",
+      "actor": "flare_dummy",
+      "metric": "aura_amount",
+      "spell": 300985,
+      "caster": "flare",
+      "effect": 1,
+      "equals": 40,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "flare",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "flare",
+      "spell": 502018
+    },
+    {
+      "action": "cast",
+      "label": "flare: cast 502018",
+      "actor": "flare",
+      "spell": 502018,
+      "target": "flare_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "flare: 502018 was cast",
+      "actor": "flare",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "flare: 502018 hit #1 landed",
+      "actor": "flare",
+      "metric": "spell_damage_count",
+      "spell": 502018,
+      "target": "flare_dummy",
+      "periodic": false,
+      "critical": false,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL flare: Flare Bolt gains nothing",
+      "actor": "flare",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "flare_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 450,
+      "max": 504
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL flare: Flare Bolt leaves the bonus",
+      "actor": "flare_dummy",
+      "metric": "aura_amount",
+      "spell": 300985,
+      "caster": "flare",
+      "effect": 1,
+      "equals": 40
+    },
+    {
+      "action": "set_power",
+      "actor": "flare",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "flare",
+      "spell": 503237
+    },
+    {
+      "action": "cast",
+      "label": "flare: cast 503237",
+      "actor": "flare",
+      "spell": 503237,
+      "target": "flare_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "flare: 503237 was cast",
+      "actor": "flare",
+      "metric": "cast_failure",
+      "spell": 503237,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "flare: 503237 hit #1 landed",
+      "actor": "flare",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "flare_dummy",
+      "periodic": false,
+      "critical": false,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL flare: the Lava Shard after Flare Bolt still gains 40%",
+      "actor": "flare",
+      "metric": "spell_damage_total",
+      "spell": 503237,
+      "target": "flare_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 420,
+      "max": 530
+    }
+  ]
+}
