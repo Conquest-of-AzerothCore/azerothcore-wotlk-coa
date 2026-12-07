@@ -1125,6 +1125,25 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Shock 504634 tooltip ${$cond($gt($spa,$spn),$m1+0+$spa*0.55,$m1+0+$spn*0.55)}: Effect[0] BasePoints 481 DieSides 50 (m1 482..531, no per-level term, SpellLevel 60) plus 0.55 x the higher of Arcane and Nature spell power (spell_bonus_data row 504634 direct 0.55). player_spell_power 20000 raises every school, so the term is 11000: raw 11482..11531, times the class tuning 887004 (+36%: 7 + 1 + int(60 x 0.48) = 36, read as known_aura) = 15616..15682 at exactly 1.36; the band's top is raw x 1.40 = 16143 because every Stormbringer landed-hit mean carries about +2% over the 1.36 model (I-0: 1.0157-1.0226; this prove read 15946 and 15918, 1.383-1.389 of the raw value), recorded as an observation, never as the expectation. 823764 removes the dummy's partial resist and 16255 -100% removes spell crits. A coefficient of 0.50 would read at most 14743 and 0.60 17000+. Control (before) is the uncast read 0; the same cast at spell power 0 is the hit_mean label."
+    },
+    {
+      "spell": 707365,
+      "name": "Overload Mechanical (disorients a Mechanical enemy for 40 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "disorienting them for $d (8 sec vs players).",
+      "expected_ms": 40000,
+      "applied_aura": 707365,
+      "target": "dummy",
+      "cast_spell": 707365,
+      "cast_target": "dummy",
+      "caster_auras": [
+        823764
+      ],
+      "dummy_distance": 8,
+      "observe_source": "707365 Effect[0] aura 5 SPELL_AURA_MOD_CONFUSE, TargetCreatureType 256 (Mechanical), DurationIndex 64 = 40000 ms ($d against creatures; the 8 sec is the player limit of the diminishing returns / player duration). The stock dummy entry 36 (Harvest Golem) is a Mechanical creature (creature_template.type 9). The aura is read on the dummy before and after the stated end, timed from a real cast; Spell penetration 823764 on the caster keeps a resist out of the read. Speed 33 yd/s: the aura lands about 250 ms after the cast at 8 yd, so its readback waits read_after_ms 400.",
+      "read_after_ms": 400
     }
   ],
   "player_observations": [],
