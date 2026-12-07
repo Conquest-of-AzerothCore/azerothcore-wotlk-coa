@@ -10,9 +10,12 @@
     "spell": 92081,
     "clause": "Increases your maximum Energy by $s1%.",
     "labels": [
-      "92081 effect_value e0 #0"
+      "92081 behaviour_metric_delta max_energy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 92082,
@@ -400,9 +403,13 @@
     "spell": 560444,
     "clause": "Increases the critical strike chance of Decapitate and Headhunter's Spear by $s1% against targets below 20% health.",
     "labels": [
-      "560444 effect_value e0 #0"
+      "560444 behaviour_hit_ratio decapitate_low_health",
+      "560444 behaviour_hit_ratio spear_low_health"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 560446,
@@ -721,9 +728,12 @@
     "spell": 561160,
     "clause": "Increases your Strength by $s1%.",
     "labels": [
-      "561160 effect_value e0 #0"
+      "561160 behaviour_metric_delta strength"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 561314,
@@ -908,9 +918,12 @@
     "spell": 570236,
     "clause": "Your Smash now regenerate $560463s1% of your maximum Energy.",
     "labels": [
-      "570236 effect_value 560463e0 #0"
+      "570236 behaviour_metric_delta smash_energy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 570242,
@@ -1175,17 +1188,23 @@
     "spell": 705173,
     "clause": "Increases the damage of Smash by $s1%",
     "labels": [
-      "705173 effect_value e0 #0"
+      "705173 behaviour_hit_ratio smash_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 705173,
     "clause": "and your expertise by $s2.",
     "labels": [
-      "705173 effect_value e1 #1"
+      "705173 behaviour_metric_delta expertise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 705176,
@@ -1293,9 +1312,13 @@
     "spell": 705204,
     "clause": "Increases the damage of Ancestral Strike and Barbaric Whirl by $s1%.",
     "labels": [
-      "705204 effect_value e0 #0"
+      "705204 behaviour_hit_ratio ancestral_strike",
+      "705204 behaviour_hit_ratio barbaric_whirl"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 705206,
@@ -1505,9 +1528,12 @@
     "spell": 706481,
     "clause": "and your melee attack power by $s1% of your Strength.",
     "labels": [
-      "706481 effect_value e0 #1"
+      "706481 behaviour_metric_delta strength_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 706558,
@@ -1674,25 +1700,36 @@
     "spell": 707761,
     "clause": "Increases the damage of Smash by $s1%",
     "labels": [
-      "707761 effect_value e0 #0"
+      "707761 behaviour_hit_ratio smash_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 707761,
     "clause": "and your expertise by $s2.",
     "labels": [
-      "707761 effect_value e1 #1"
+      "707761 behaviour_metric_delta expertise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 707762,
     "clause": "Reduces the cooldown of Crush by $/1000;s1 sec.",
     "labels": [
-      "707762 effect_value e0 #0"
+      "707762 cost_gate 501009 crush_cooldown without",
+      "707762 cost_gate 501009 crush_cooldown with",
+      "707762 cost_gate 501009 crush_cooldown beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 707763,
@@ -2245,9 +2282,14 @@
     "spell": 803085,
     "clause": "Reduces the Energy cost of your spells and abilities by $s1%.",
     "labels": [
-      "803085 effect_value e0 #0"
+      "803085 cost_gate 500453 whirl_cost without",
+      "803085 cost_gate 500453 whirl_cost with",
+      "803085 cost_gate 500453 whirl_cost beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 803511,
@@ -2513,9 +2555,12 @@
     "spell": 804730,
     "clause": "You are marked by the Warspear symbol, granting $s1% increased attack power to party and raid members.",
     "labels": [
-      "804730 effect_value e0 #0"
+      "804730 behaviour_party_stat_ratio party_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 804730,
@@ -2527,9 +2572,17 @@
     "spell": 804730,
     "clause": "In addition, reduces the cooldown of Spears by $/1000;s3 sec.",
     "labels": [
-      "804730 effect_value e2 #1"
+      "804730 cost_gate 503406 headhunter_cooldown without",
+      "804730 cost_gate 503406 headhunter_cooldown with",
+      "804730 cost_gate 503406 headhunter_cooldown beyond",
+      "804730 cost_gate 806892 maiming_cooldown without",
+      "804730 cost_gate 806892 maiming_cooldown with",
+      "804730 cost_gate 806892 maiming_cooldown beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 804731,
@@ -2599,9 +2652,12 @@
     "spell": 804745,
     "clause": "Your Crush now applies Wounded to enemies for $570739d and is now guaranteed to critically strike enemies affected by Headbutt.",
     "labels": [
-      "804745 spell_duration 570739 #0"
+      "804745 behaviour_cast_applies_aura wounded"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 804745,
@@ -2646,17 +2702,25 @@
     "spell": 804750,
     "clause": "Reduces the cooldown of Barbaric Whirl by $/1000;s1 sec",
     "labels": [
-      "804750 effect_value e0 #0"
+      "804750 cost_gate 500453 whirl_cooldown without",
+      "804750 cost_gate 500453 whirl_cooldown with",
+      "804750 cost_gate 500453 whirl_cooldown beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 804750,
     "clause": "and increases its damage dealt by $s2% on enemies below 35% health.",
     "labels": [
-      "804750 effect_value e1 #1"
+      "804750 behaviour_hit_ratio whirl_low_health"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 807948,
@@ -2941,9 +3005,12 @@
     "spell": 805927,
     "clause": "Increases the duration of Born in Blood by $/1000;s1 sec.",
     "labels": [
-      "805927 effect_value e0 #0"
+      "805927 behaviour_metric_delta born_expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 805997,
@@ -2975,16 +3042,25 @@
   {
     "spell": 807047,
     "clause": "Reduces the cast time of Crush by 1 sec",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807047 behaviour_metric_delta cast_held",
+      "807047 behaviour_metric_delta cast_ended"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 807047,
     "clause": "and increases its damage against monsters by $s2%.",
     "labels": [
-      "807047 effect_value e1 #0"
+      "807047 behaviour_hit_ratio crush_monsters"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 807183,
@@ -3020,17 +3096,25 @@
     "spell": 807863,
     "clause": "Your Headhunter's Spear now restores $807909s1% of your maximum Energy",
     "labels": [
-      "807863 effect_value 807909e0 #0"
+      "807863 behaviour_metric_delta far_energy",
+      "807863 behaviour_metric_delta near_energy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 807863,
     "clause": "and deals $s2% increased damage when you strike an enemy that is more than 20 yds away.",
     "labels": [
-      "807863 effect_value e1 #1"
+      "807863 behaviour_hit_ratio far_damage",
+      "807863 behaviour_hit_ratio near_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 807864,
