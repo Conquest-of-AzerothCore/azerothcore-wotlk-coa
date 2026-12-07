@@ -153,6 +153,13 @@ amplitude) and `compare` expects the token divided by it, with the total's flat 
 one point off per tick alerts. A listed effect whose points roll, or whose token is not a
 total over its ticks, stops generation. Felsworn lists Felstrike 802678 effect 0: Malice of Gul'dan 800214 and Fel
 Apprentice 92088 show `${($d*1000/$T1)*($m1+0+$SP*.05)}`, 54 over six ticks at SP 0, judged as 9 per tick.
+A class file's `per_tick_count_products` (`{spell, effect, ticks_spell, ticks_effect, reason}`, ADR 1637,
+provisional) lists a foreign effect whose token multiplies its points by the tick count of another spell's periodic
+effect, `${($<ticks_spell>d*1000/$<ticks_spell>T<n>)*($<spell>m<n>)}`: the step reads `spell_effect_value` of the
+listed effect once, the model carries `ticks` (duration over amplitude of `ticks_spell` effect `ticks_effect`) and
+`compare` expects the token divided by it, as for a listed per-tick total. A token that does not name the duration,
+the amplitude and the points, a periodic probe reason, or a listing given twice stops generation. Stormbringer lists
+707058 effect 0 with the Shock DoT 560336 effect 0: Shock 504634 shows 2 ticks x 10 = 20, judged as 10.
 A class file's `value_read_effects` (`{spell, token: [spell, effect], read: [spell, effect], reason}`, ADR 1445,
 provisional) moves the read of one token of the rank `spell` to the effect a server contract adds the coefficients
 to: the token is the effect the reader resolved (own `$mN`/`$sN` or `$<id>mN`), `read` the effect `spell_effect_value`

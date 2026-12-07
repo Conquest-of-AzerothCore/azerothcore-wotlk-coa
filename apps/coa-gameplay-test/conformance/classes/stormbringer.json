@@ -3,6 +3,16 @@
   "name": "Stormbringer",
   "race": 1,
   "level": 60,
+  "missile_wait_at_dummy": true,
+  "per_tick_count_products": [
+    {
+      "spell": 707058,
+      "effect": 0,
+      "ticks_spell": 560336,
+      "ticks_effect": 0,
+      "reason": "Shock 504634 shows ${($560336d*1000/$560336T1)*($707058m1)}%: the 10% per tick of 707058 effect 0 (aura 354, BasePoints 9) times the ticks of the Shock DoT 560336 effect 0 (SPELL_AURA_PERIODIC_DAMAGE, amplitude 500 ms over its duration: 2 ticks) = 20. The probe reads 707058 effect 0 once (10) and the judge divides the token by the tick count (lot C gap 5, claim 337)."
+    }
+  ],
   "weapon": {
     "item": 2535,
     "slot": 15,
