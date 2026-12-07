@@ -11,7 +11,7 @@ struct Rank
     std::uint32_t SpellId;
     std::uint8_t RequiredLevel;
 };
-inline constexpr std::array<Rank, 2711> Ranks =
+inline constexpr std::array<Rank, 2712> Ranks =
 {{
     { 12, 300857, 300882, 10 },
     { 12, 300857, 300883, 24 },
@@ -601,6 +601,7 @@ inline constexpr std::array<Rank, 2711> Ranks =
     { 16, 680282, 680593, 42 },
     { 16, 680282, 680594, 52 },
     { 16, 707044, 707905, 32 },
+    { 16, 707044, 707906, 56 },
     { 16, 800227, 501415, 18 },
     { 16, 800227, 501416, 26 },
     { 16, 800227, 501417, 34 },

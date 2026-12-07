@@ -9814,6 +9814,1705 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 501395,
+      "quote": "dealing ${$m1+0+$spn*1} Nature damage",
+      "observe_spell": 501395,
+      "name": "Call Lightning (Nature spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 1.0,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        501395
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 1.0,
+        "source": "${$m1+0+$spn*1} of Call Lightning 501395",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Call Lightning (Nature spell power term): the tooltip states the term ${$m1+0+$spn*1} of Call Lightning 501395. The reference character reads 0 spell power, so the hit mean cannot see it. Two nature spell powers at one level: QA Test +1000 SP 10030 Effect[0] (aura 345, all schools, MiscValue 127) set to 1000 (control) and 3000 (treatment), read as spell_power school 3 before every cast; the per-hit difference is the coefficient x the read difference x the damage-done factor (spell_damage_done, a 1000 probe of the spell at the dummy: carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial when the spell spends Static. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 567520,
+      "quote": "dealing ${$m1+0+$spn*1.2} Nature damage",
+      "observe_spell": 567520,
+      "name": "Arm of Thorim (Nature spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 1.2,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        567520
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 1.2,
+        "source": "${$m1+0+$spn*1.2} of Arm of Thorim 567520",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Arm of Thorim (Nature spell power term): the tooltip states the term ${$m1+0+$spn*1.2} of Arm of Thorim 567520. The reference character reads 0 spell power, so the hit mean cannot see it. Two nature spell powers at one level: QA Test +1000 SP 10030 Effect[0] (aura 345, all schools, MiscValue 127) set to 1000 (control) and 3000 (treatment), read as spell_power school 3 before every cast; the per-hit difference is the coefficient x the read difference x the damage-done factor (spell_damage_done, a 1000 probe of the spell at the dummy: carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial when the spell spends Static. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 567520,
+      "quote": "Damage and cast time increased based on",
+      "observe_spell": 567520,
+      "name": "Arm of Thorim landed hit Static 1 then 100",
+      "variant": "static_1_100",
+      "label_suffix": "static_1_100",
+      "expected": 1.11866,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 74,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "expected_source": "Arm of Thorim 567520 'Damage and cast time increased based on Static level.' Owner answer Q-sb-4 B (2026-12-07), a log-read hypothesis the owner chose: damage x (1 + 0.12 x Static / 100), Static read at cast start. Control Static 1 (x 1.0012), treatment Static 100 (x 1.12): ratio 1.12 / 1.0012 = 1.11866. Spell penetration 823764 in both arms, non-critical hits only, 0 spell power. Static 100 makes a 3000 ms cast (F-4), 2000 ms above the 1000 ms DBC cast time the trial wait counts, so each cast waits 1000 ms more (cast_wait_ms).",
+      "cast_wait_ms": 1000,
+      "parts": 3
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 567520,
+      "quote": "Damage and cast time increased based on",
+      "observe_spell": 567520,
+      "name": "Arm of Thorim landed hit Static 1 then 50",
+      "variant": "static_1_50",
+      "label_suffix": "static_1_50",
+      "expected": 1.05873,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 102,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            50
+          ]
+        ]
+      },
+      "expected_source": "Arm of Thorim 567520 'Damage and cast time increased based on Static level.' Owner answer Q-sb-4 B (2026-12-07), a log-read hypothesis the owner chose: damage x (1 + 0.12 x Static / 100), Static read at cast start. Control Static 1 (x 1.0012), treatment Static 50 (x 1.06): ratio 1.06 / 1.0012 = 1.05873. Spell penetration 823764 in both arms, non-critical hits only, 0 spell power.",
+      "parts": 3
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 501428,
+      "quote": "for ${$m1+0+$spn*0.45} Nature damage",
+      "observe_spell": 501428,
+      "name": "Electrocute (Nature spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.45,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        501428
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.45,
+        "source": "${$m1+0+$spn*0.45} of Electrocute 501428",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Electrocute (Nature spell power term): the tooltip states the term ${$m1+0+$spn*0.45} of Electrocute 501428. The reference character reads 0 spell power, so the hit mean cannot see it. Two nature spell powers at one level: QA Test +1000 SP 10030 Effect[0] (aura 345, all schools, MiscValue 127) set to 1000 (control) and 3000 (treatment), read as spell_power school 3 before every cast; the per-hit difference is the coefficient x the read difference x the damage-done factor (spell_damage_done, a 1000 probe of the spell at the dummy: carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial when the spell spends Static. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels).",
+      "target_health_pct": 30,
+      "cast_power": 1535
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 582304,
+      "quote": "dealing ${$m1+$sp*0.49} Nature damage",
+      "observe_spell": 582304,
+      "name": "Forked Lightning (spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.49,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        582304
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.49,
+        "source": "${$m1+$sp*0.49} of Forked Lightning 582304",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Forked Lightning (spell power term): the tooltip states the term ${$m1+$sp*0.49} of Forked Lightning 582304. The reference character reads 0 spell power, so the hit mean cannot see it. Two nature spell powers at one level: QA Test +1000 SP 10030 Effect[0] (aura 345, all schools, MiscValue 127) set to 1000 (control) and 3000 (treatment), read as spell_power school 3 before every cast; the per-hit difference is the coefficient x the read difference x the damage-done factor (spell_damage_done, a 1000 probe of the spell at the dummy: carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial when the spell spends Static. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels).",
+      "cast_power": 1535
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807259,
+      "quote": "${$m1+0+$spn*0.25} Nature damage",
+      "observe_spell": 807259,
+      "name": "Discharge (Nature spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.25,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        807259
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            681016,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            681016,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.25,
+        "source": "${$m1+0+$spn*0.25} of Discharge 807259",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Discharge (Nature spell power term): the tooltip states the term ${$m1+0+$spn*0.25} of Discharge 807259. The reference character reads 0 spell power, so the hit mean cannot see it. Two nature spell powers at one level: QA Test +1000 SP 10030 Effect[0] (aura 345, all schools, MiscValue 127) set to 1000 (control) and 3000 (treatment), read as spell_power school 3 before every cast; the per-hit difference is the coefficient x the read difference x the damage-done factor (spell_damage_done, a 1000 probe of the spell at the dummy: carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial when the spell spends Static. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 504634,
+      "quote": "Shock an enemy for",
+      "observe_spell": 504634,
+      "name": "Shock (Nature and Arcane spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.55,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        504634
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.55,
+        "source": "${$cond($gt($spa, $spn), $m1+0+$spa*0.55, $m1+0+$spn*0.55)} of Shock 504634 (both schools raised together)",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Shock (Nature and Arcane spell power term): the tooltip states the term ${$cond($gt($spa, $spn), $m1+0+$spa*0.55, $m1+0+$spn*0.55)} of Shock 504634 (both schools raised together). The reference character reads 0 spell power, so the hit mean cannot see it. Two nature spell powers at one level: QA Test +1000 SP 10030 Effect[0] (aura 345, all schools, MiscValue 127) set to 1000 (control) and 3000 (treatment), read as spell_power school 3 before every cast; the per-hit difference is the coefficient x the read difference x the damage-done factor (spell_damage_done, a 1000 probe of the spell at the dummy: carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial when the spell spends Static. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels).",
+      "cast_power": 1535
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 532751,
+      "quote": "dealing ${$532753m1+$532753ppl1+$spn*.55} Nature damage.",
+      "observe_spell": 532753,
+      "name": "Stormfury (zap spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.55,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 13,
+      "learn": [
+        532751
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.55,
+        "source": "$spn*.55 of Stormfury 532751 on its zap 532753",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Stormfury zap 532753: tooltip term $532753m1+$532753ppl1+$spn*.55 of the 532751 text (M-2-2: DBC coefficient 1.0 on effect 2 cleared at load). Spell power read before every cast, +1000 then +3000 (aura 10030); hit difference = 0.55 x 2000 x damage-done factor. 823764, non-critical, Static 100 and marker 707050 set before every trial. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 570141,
+      "quote": "for ${$m1+0+$spn*0.42} Nature damage.",
+      "observe_spell": 570141,
+      "name": "Gale (Nature spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.42,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        570141
+      ],
+      "restore_charges": true,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.42,
+        "source": "${$m1+0+$spn*0.42} of Gale 570141",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Gale (Nature spell power term): the tooltip states ${$m1+0+$spn*0.42}. Same design as lot C Call Lightning sp_slope: QA Test +1000 SP 10030 Effect[0] set to 1000 (control) and 3000 (treatment), spell_power school 3 read before every cast; the per-hit difference is 0.42 x the read difference x the damage-done factor (spell_damage_done probe carrying the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only, charges restored between casts. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels)."
+    },
+    {
+      "spell": 501475,
+      "name": "Invigorating Surge (heal +0.245 spell power at 10000 spell power)",
+      "kind": "metric_delta",
+      "variant": "heal_sp",
+      "label_suffix": "heal_sp",
+      "quote": "Shock an ally's body, revitalizing it and instantly healing them for ${$m1+0+$SP*.245}.",
+      "trigger_spell": 501475,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 501475,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3184,
+      "tolerance": 0.5,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell power contrast arm of heal: player_spell_power 10000 adds 0.245 x 10000 = 2450 to the 734 base: about 3184.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 50,
+      "player_spell_power": {
+        "amount": 10000,
+        "hit_arm": true
+      },
+      "after_at_least": 3170,
+      "after_at_most": 3198
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.571, $m1+0+$spn*0.871)} Frost damage",
+      "observe_spell": 807111,
+      "name": "Brine (Nature spell power term, all schools raised)",
+      "variant": "sp_slope_nature",
+      "label_suffix": "sp_slope_nature",
+      "expected": 0.871,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        560020,
+        804020
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.871,
+        "source": "$spn*0.871 of Brine 807111 (all schools raised, equal Frost and Nature)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Brine (Nature spell power term, all schools raised): tooltip term of 807111 ($spn*0.871 of Brine 807111 (all schools raised, equal Frost and Nature)). Spell power read before every cast; +1000 then +3000 of aura 10030; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.571, $m1+0+$spn*0.871)} Frost damage",
+      "observe_spell": 807111,
+      "name": "Brine (Frost spell power term, Frost only raised)",
+      "variant": "sp_slope_frost",
+      "label_suffix": "sp_slope_frost",
+      "expected": 0.571,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        560020,
+        804020
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            7697,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7697,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            7697,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7697,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 4,
+        "coefficient": 0.571,
+        "source": "$spfr*0.571 of Brine 807111 (Frost spell power only)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Brine (Frost spell power term, Frost only raised): tooltip term of 807111 ($spfr*0.571 of Brine 807111 (Frost spell power only)). Spell power read before every cast; +1000 then +3000 of aura 7697; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.571, $m1+0+$spn*0.871)} Frost damage",
+      "observe_spell": 807111,
+      "name": "Brine (Nature spell power term, Nature only raised)",
+      "variant": "sp_slope_nature_only",
+      "label_suffix": "sp_slope_nature_only",
+      "expected": 0.871,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        560020,
+        804020
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            7690,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7690,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            7690,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7690,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.871,
+        "source": "$spn*0.871 of Brine 807111 (Nature spell power only)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Brine (Nature spell power term, Nature only raised): tooltip term of 807111 ($spn*0.871, Frost spell power not strictly higher than Nature). Owner answer Q-sb-5 A (M-3-3): the Frost coefficient applies only when Frost spell power is strictly higher, else the Nature one. Spell power read before every cast; +1000 then +3000 of aura 7690 (Nature only, M-2-13); hit difference = coefficient x read difference x damage-done factor. 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 503359,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*1, $m1+0+$spn*1.5)} Frost damage",
+      "observe_spell": 503359,
+      "name": "Torrential Wrath (Nature spell power term, all schools raised)",
+      "variant": "sp_slope_nature",
+      "label_suffix": "sp_slope_nature",
+      "expected": 1.5,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        560020,
+        500040
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            573249,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            573249,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 1.5,
+        "source": "$spn*1.5 of Torrential Wrath 503359 (all schools raised)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Torrential Wrath (Nature spell power term, all schools raised): tooltip term of 503359 ($spn*1.5 of Torrential Wrath 503359 (all schools raised)). Spell power read before every cast; +1000 then +3000 of aura 10030; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 503359,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*1, $m1+0+$spn*1.5)} Frost damage",
+      "observe_spell": 503359,
+      "name": "Torrential Wrath (Frost spell power term, Frost only raised)",
+      "variant": "sp_slope_frost",
+      "label_suffix": "sp_slope_frost",
+      "expected": 1.0,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        560020,
+        500040
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            573249,
+            1
+          ],
+          [
+            7697,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7697,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            573249,
+            1
+          ],
+          [
+            7697,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7697,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 4,
+        "coefficient": 1.0,
+        "source": "$spfr*1 of Torrential Wrath 503359 (Frost spell power only)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Torrential Wrath (Frost spell power term, Frost only raised): tooltip term of 503359 ($spfr*1 of Torrential Wrath 503359 (Frost spell power only)). Spell power read before every cast; +1000 then +3000 of aura 7697; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 503359,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*1, $m1+0+$spn*1.5)} Frost damage",
+      "observe_spell": 503359,
+      "name": "Torrential Wrath (Nature spell power term, Nature only raised)",
+      "variant": "sp_slope_nature_only",
+      "label_suffix": "sp_slope_nature_only",
+      "expected": 1.5,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        560020,
+        500040
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            573249,
+            1
+          ],
+          [
+            7690,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7690,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            573249,
+            1
+          ],
+          [
+            7690,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7690,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 1.5,
+        "source": "$spn*1.5 of Torrential Wrath 503359 (Nature spell power only)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Torrential Wrath (Nature spell power term, Nature only raised): tooltip term of 503359 ($spn*1.5, Frost spell power not strictly higher than Nature). Owner answer Q-sb-5 A (M-3-3): the Frost coefficient applies only when Frost spell power is strictly higher, else the Nature one. Spell power read before every cast; +1000 then +3000 of aura 7690 (Nature only, M-2-13); hit difference = coefficient x read difference x damage-done factor. 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807716,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.3, $m1+0+$spn*0.3)} Frost damage",
+      "observe_spell": 807716,
+      "name": "Deluge (spell power term, all schools raised)",
+      "variant": "sp_slope_all",
+      "label_suffix": "sp_slope_all",
+      "expected": 0.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        806400
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.3,
+        "source": "$spn*0.3 of Deluge 807716 (all schools raised)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Deluge (spell power term, all schools raised): tooltip term of 807716 ($spn*0.3 of Deluge 807716 (all schools raised)). Spell power read before every cast; +1000 then +3000 of aura 10030; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807716,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.3, $m1+0+$spn*0.3)} Frost damage",
+      "observe_spell": 807716,
+      "name": "Deluge (Frost spell power term, Frost only raised)",
+      "variant": "sp_slope_frost",
+      "label_suffix": "sp_slope_frost",
+      "expected": 0.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        806400
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            7697,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7697,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            7697,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7697,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 4,
+        "coefficient": 0.3,
+        "source": "$spfr*0.3 of Deluge 807716 (Frost spell power only)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Deluge (Frost spell power term, Frost only raised): tooltip term of 807716 ($spfr*0.3 of Deluge 807716 (Frost spell power only)). Spell power read before every cast; +1000 then +3000 of aura 7697; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807716,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.3, $m1+0+$spn*0.3)} Frost damage",
+      "observe_spell": 807716,
+      "name": "Deluge (Nature spell power term, Nature only raised)",
+      "variant": "sp_slope_nature_only",
+      "label_suffix": "sp_slope_nature_only",
+      "expected": 0.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        806400
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            7690,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7690,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            7690,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            7690,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.3,
+        "source": "$spn*0.3 of Deluge 807716 (Nature spell power only)",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Deluge (Nature spell power term, Nature only raised): tooltip term of 807716 ($spn*0.3, Frost spell power not strictly higher than Nature). Owner answer Q-sb-5 A (M-3-3): the Frost coefficient applies only when Frost spell power is strictly higher, else the Nature one. Spell power read before every cast; +1000 then +3000 of aura 7690 (Nature only, M-2-13); hit difference = coefficient x read difference x damage-done factor. 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "Scales with modifiers to",
+      "observe_spell": 807111,
+      "name": "Tempest Sovereign (Brine takes the Shock damage modifier Electric Energy 804278)",
+      "variant": "brine_shock_mod",
+      "label_suffix": "brine_shock_mod",
+      "expected": 1.2,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 65,
+      "learn": [
+        560020,
+        804020
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          804278
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Electric Energy 804278 Effect[0] aura 108 (BasePoints 19 + DieSides 1 = +20%) with EffectSpellClassMask[0] 2048 (Shock family flags word 0), not Brine's word 1 128: the Brine hit must still rise by the Shock modifier ('Scales with modifiers to Shock'). Landed non-critical Brine hits, 823764, with and without the modifier.",
+      "parts": 3
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 504634,
+      "quote": "Shock an enemy for",
+      "observe_spell": 504634,
+      "name": "Shock (control: Electric Energy 804278 raises the Shock hit by 20 percent)",
+      "variant": "electric_energy_control",
+      "label_suffix": "electric_energy_control",
+      "expected": 1.2,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 74,
+      "learn": [
+        504634
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          804278
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Control of brine_shock_mod: Electric Energy 804278 Effect[0] aura 108 (+20%, EffectSpellClassMask[0] 2048 = Shock): the Shock hit with and without it.",
+      "parts": 5
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "Scales with modifiers to",
+      "observe_spell": 807111,
+      "name": "Tempest Sovereign (Brine takes the Shock damage modifier Shocking 705683)",
+      "variant": "brine_shocking",
+      "label_suffix": "brine_shocking",
+      "expected": 1.1,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 65,
+      "learn": [
+        560020,
+        804020
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705683,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Shocking 705683 Effect[0] aura 108 op 0 (BasePoints 9 + DieSides 1 = +10%) with EffectSpellClassMask[0] 2048 (Shock word 0), not Brine's word 1 128. The spell is not passive (no SPELL_ATTR0_PASSIVE, no DurationIndex), so learning it applies nothing: the treatment sets its aura. Landed non-critical Brine hits, 823764, with and without the aura.",
+      "parts": 3
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "Scales with modifiers to",
+      "observe_spell": 807111,
+      "name": "Tempest Sovereign (Brine takes the Shock damage modifier High Voltage 570192)",
+      "variant": "brine_high_voltage",
+      "label_suffix": "brine_high_voltage",
+      "expected": 1.2,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 65,
+      "learn": [
+        560020,
+        804020
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            570192,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). High Voltage 570192 Effect[0] aura 108 op 0 (BasePoints 19 + DieSides 1 = +20%) with EffectSpellClassMask[0] 2048 (Shock word 0), not Brine's word 1 128. The spell is not passive (no SPELL_ATTR0_PASSIVE, DurationIndex 31: a timed buff), so learning it applies nothing: the treatment sets its aura. Landed non-critical Brine hits, 823764, with and without the aura.",
+      "parts": 3
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "Scales with modifiers to",
+      "observe_spell": 807111,
+      "name": "Brine Nature spell power term with Invoking Storms rank 2 707793",
+      "variant": "sp_slope_invoking_storms",
+      "label_suffix": "sp_slope_invoking_storms",
+      "expected": 1.1323,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        560020,
+        804020,
+        707793
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 1.1323,
+        "source": "$spn*0.871 of Brine 807111 with Invoking Storms rank 2 707793 learned",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Invoking Storms rank 2 707793 aura 108 op 41 +30% on Shock word 0 2048 (the class turns it into SPELLMOD_BONUS_MULTIPLIER): Brine's Nature coefficient 0.871 x 1.3 = 1.1323. Spell power read before every cast; +1000 then +3000 of aura 10030 (all schools raised, Nature coefficient); hit difference = coefficient x read difference x damage-done factor. The plain 0.871 arm is 807111 sp_slope_nature. 823764, non-critical."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "Scales with modifiers to",
+      "observe_spell": 807111,
+      "name": "Brine Nature spell power term with Master Elementalist 705662",
+      "variant": "sp_slope_master_elementalist",
+      "label_suffix": "sp_slope_master_elementalist",
+      "expected": 0.971,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "learn": [
+        560020,
+        804020,
+        705662
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.971,
+        "source": "$spn*0.871 of Brine 807111 with Master Elementalist 705662 learned",
+        "done_factor": true
+      },
+      "cast_power": 1535,
+      "expected_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Master Elementalist 705662 Effect[0] aura 107 op 24 (SPELLMOD_BONUS_MULTIPLIER) BasePoints 9 + DieSides 1 = +10 on Shock word 0 2048: Brine's Nature coefficient 0.871 + 0.10 = 0.971. Spell power read before every cast; +1000 then +3000 of aura 10030 (all schools raised, Nature coefficient); hit difference = coefficient x read difference x damage-done factor. The plain 0.871 arm is 807111 sp_slope_nature. 823764, non-critical."
+    },
+    {
+      "spell": 807111,
+      "name": "Brine critical strike chance with Titanic Thunderbolt rank 2 707794 (+8%)",
+      "kind": "metric_delta",
+      "variant": "brine_titanic_thunderbolt",
+      "label_suffix": "brine_titanic_thunderbolt",
+      "quote": "Scales with modifiers to",
+      "trigger_spell": 60235,
+      "gate_spell": 707794,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 807111,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "expected_gain": 8,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Titanic Thunderbolt rank 2 707794 Effect[0] aura 107 op 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 7 + DieSides 1 = +8 on Shock word 0 2048. Reads live SpellDoneCritChance of Brine 807111 before and after a real learn of 707794 (expected gain +8.0 points); 60235 is a neutral trigger cast."
+    },
+    {
+      "spell": 807111,
+      "name": "Brine range with Lightning Cage 560030 (+35 yd)",
+      "kind": "metric_delta",
+      "variant": "brine_lightning_cage",
+      "label_suffix": "brine_lightning_cage",
+      "quote": "Scales with modifiers to",
+      "trigger_spell": 560030,
+      "gate_spell": 560030,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "spell_max_range",
+      "fields": {
+        "spell": 807111
+      },
+      "before_expected": 35,
+      "expected": 70,
+      "expected_gain": 35,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Lightning Cage 560030 Effect[2] aura 107 op 5 (SPELLMOD_RANGE) BasePoints 34 + DieSides 1 = +35 on Shock word 0 2048 ('their range is doubled'). Brine 807111 RangeIndex 35 = 35 yd (SpellRange.dbc RangeMax 35): 35 yd before the cage, 70 yd right after casting 560030 (spell_max_range, use-time read)."
     }
   ],
   "player_observations": [],
