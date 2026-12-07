@@ -62,7 +62,8 @@ struct npc_ascension_pyromancer_summon : public ScriptedAI
     explicit npc_ascension_pyromancer_summon(Creature* creature) : ScriptedAI(creature) {}
     ObjectGuid owner, command;
     EventMap timers;
-    uint32 dormant = 0, diveTime = 0;
+    uint32 dormant = 0, dormantHeals = 0, diveTime = 0;
+    Milliseconds dormantPeriod = 0ms;
     Position previous;
     std::set<ObjectGuid> shielded, occupants;
     bool firstShield = false;
@@ -129,12 +130,15 @@ struct npc_ascension_pyromancer_summon : public ScriptedAI
         }
         if (action == 2)
         {
-            dormant = std::max(1, sSpellMgr->GetSpellInfo(707060)->GetDuration());
+            SpellInfo const* command = sSpellMgr->GetSpellInfo(707060);
+            dormant = std::max(1, command->GetDuration());
+            dormantPeriod = Milliseconds(std::max<uint32>(1, command->Effects[EFFECT_1].Amplitude));
+            dormantHeals = uint32(dormant / dormantPeriod.count());
             diveTime = 0;
             me->GetMotionMaster()->Clear(false);
             me->GetMotionMaster()->MoveIdle();
             me->SetDisplayId(20245);
-            timers.RescheduleEvent(1, 2s);
+            timers.RescheduleEvent(1, dormantPeriod);
         }
     }
     void Shields(Player* player)
@@ -199,11 +203,13 @@ struct npc_ascension_pyromancer_summon : public ScriptedAI
             return;
         if (me->GetEntry() == 50258)
         {
-            uint32 id = dormant ? 706856 : 707110;
+            uint32 id = dormantHeals ? 706856 : 707110;
             SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
             float radius = info->Effects[0].CalcRadius(player);
             for (Unit* ally : Allies(player, me, radius > 0 ? radius : 15, info->MaxAffectedTargets))
                 Cast(player, ally, id);
+            if (dormantHeals)
+                --dormantHeals;
         }
         if (me->GetEntry() == 52258)
         {
@@ -221,8 +227,8 @@ struct npc_ascension_pyromancer_summon : public ScriptedAI
         Milliseconds next = 5000ms;
         if (me->GetEntry() == 52258)
             next = 200ms;
-        else if (dormant)
-            next = 2000ms;
+        else if (dormantHeals)
+            next = dormantPeriod;
         else if (me->GetEntry() == 50258)
             next = PhoenixPeriod(player);
         timers.ScheduleEvent(1, next);
