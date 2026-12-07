@@ -9,7 +9,6 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include <algorithm>
-#include <cmath>
 namespace AscensionPyromancer
 {
 void ApplyContracts(SpellInfo* info)
@@ -276,7 +275,7 @@ class pyromancer_scaling : public UnitScript
                 Any(aura->GetSpellInfo(), {805500, 800791, 680962, 706874}))
                 ++count;
         }
-        return std::pow(1 + Amount(rank, 0, player) / 100.0f, count);
+        return 1 + float(count) * Amount(rank, 0, player) / 100.0f;
     }
     float Factor(Unit* target, Unit* caster, SpellInfo const* info)
     {
