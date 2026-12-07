@@ -3517,6 +3517,2545 @@
       "quote": "$?a807533[][]Consumes 1 Ember",
       "observe_source": "CasterAuraSpell 807533 and the class Ember cost rule: refused without an Ember with SPELL_FAILED_NO_POWER (85, the Ember is the missing resource), accepted with one.",
       "blocked_reason": 85
+    },
+    {
+      "spell": 504707,
+      "name": "Ember Skin: haste rating is 10% of Spirit (reference Spirit 130)",
+      "kind": "metric_delta",
+      "variant": "haste_spirit",
+      "label_suffix": "haste_spirit",
+      "quote": "increasing your spell haste rating by $s3% of your Spirit",
+      "trigger_spell": 504707,
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 19
+      },
+      "before_expected": 0,
+      "expected": 0.1,
+      "observe_source": "DBC 504707 e2 aura 220 BasePoints 9+1 = 10%, rating mask CR_HASTE_SPELL (19), stat 4. Spell haste rating over Spirit: 0 uncast, 0.1 after one cast (reference Spirit 130); tolerance covers the integer truncation.",
+      "ratio_to_metric": {
+        "metric": "stat",
+        "fields": {
+          "stat": 4
+        }
+      },
+      "tolerance": 0.008,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504707,
+      "name": "Ember Skin: haste rating is 10% of Spirit (Spirit +64 (48104))",
+      "kind": "metric_delta",
+      "variant": "haste_spirit_scroll",
+      "label_suffix": "haste_spirit_scroll",
+      "quote": "increasing your spell haste rating by $s3% of your Spirit",
+      "trigger_spell": 504707,
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 19
+      },
+      "before_expected": 0,
+      "expected": 0.1,
+      "observe_source": "DBC 504707 e2 aura 220 BasePoints 9+1 = 10%, rating mask CR_HASTE_SPELL (19), stat 4. Spell haste rating over Spirit: 0 uncast, 0.1 after one cast (Spirit +64 (48104)); tolerance covers the integer truncation.",
+      "ratio_to_metric": {
+        "metric": "stat",
+        "fields": {
+          "stat": 4
+        }
+      },
+      "tolerance": 0.008,
+      "phase_auras": [
+        [
+          48104,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504707,
+      "name": "Ember Skin: run speed +15%",
+      "kind": "metric_delta",
+      "variant": "run_speed",
+      "label_suffix": "run_speed",
+      "quote": "and increasing your movement speed and mounted movement speed by $s1%.",
+      "trigger_spell": 504707,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.15,
+      "observe_source": "DBC 504707 e0 aura 31, 15%. Run speed rate 1.0 uncast, 1.15 after one cast.",
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504707,
+      "name": "Ember Skin: mounted speed +15%",
+      "kind": "metric_delta",
+      "variant": "mounted_speed",
+      "label_suffix": "mounted_speed",
+      "quote": "and increasing your movement speed and mounted movement speed by $s1%.",
+      "trigger_spell": 504707,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.84,
+      "observe_source": "DBC 504707 e1 aura 172, 15%; Brown Horse 458 gives +60% (1.6). One cast, then the mount: 1.6 x 1.15 = 1.84 (1.6 without the Skin).",
+      "after_trigger_auras": [
+        [
+          458,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0.001,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504707,
+      "name": "504707 Skin lasts 30 min",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 504707,
+      "metric": "aura",
+      "fields": {
+        "spell": 504707
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DurationIndex 30 = 1800000 ms ($d). One real cast: the aura is on at 1750 s and gone at 1850 s of game time.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 1750000,
+      "expiry_wait_ms": 100000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          1700000,
+          1799000
+        ],
+        "expired": [
+          1801000,
+          1900000
+        ]
+      },
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504720,
+      "name": "504720 Skin lasts 30 min",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 504720,
+      "metric": "aura",
+      "fields": {
+        "spell": 504720
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DurationIndex 30 = 1800000 ms ($d). One real cast: the aura is on at 1750 s and gone at 1850 s of game time.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 1750000,
+      "expiry_wait_ms": 100000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          1700000,
+          1799000
+        ],
+        "expired": [
+          1801000,
+          1900000
+        ]
+      },
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680387,
+      "name": "680387 Skin lasts 30 min",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 680387,
+      "metric": "aura",
+      "fields": {
+        "spell": 680387
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DurationIndex 30 = 1800000 ms ($d). One real cast: the aura is on at 1750 s and gone at 1850 s of game time.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 1750000,
+      "expiry_wait_ms": 100000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          1700000,
+          1799000
+        ],
+        "expired": [
+          1801000,
+          1900000
+        ]
+      },
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 681314,
+      "name": "681314 Skin lasts 30 min",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 681314,
+      "metric": "aura",
+      "fields": {
+        "spell": 681314
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DurationIndex 30 = 1800000 ms ($d). One real cast: the aura is on at 1750 s and gone at 1850 s of game time.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 1750000,
+      "expiry_wait_ms": 100000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          1700000,
+          1799000
+        ],
+        "expired": [
+          1801000,
+          1900000
+        ]
+      },
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504707,
+      "name": "Only 1 Skin active",
+      "kind": "exclusivity",
+      "variant": "skins",
+      "quote": "Can only have 1 Skin active at a time.",
+      "chain": [
+        504707,
+        504720,
+        680387,
+        681314
+      ],
+      "wait_ms": 2000
+    },
+    {
+      "spell": 504707,
+      "name": "504707 Skin is removed by 681314",
+      "kind": "metric_delta",
+      "variant": "one_skin_reverse",
+      "label_suffix": "one_skin_reverse",
+      "quote": "Can only have 1 Skin active at a time.",
+      "trigger_spell": 681314,
+      "metric": "aura",
+      "fields": {
+        "spell": 504707
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Reverse direction of the exclusivity chain: 504707 cast for real, then 681314: the aura of 504707 goes from 1 to 0.",
+      "learn": [
+        504707
+      ],
+      "setup_casts": [
+        504707
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504720,
+      "name": "504720 Skin is removed by 504707",
+      "kind": "metric_delta",
+      "variant": "one_skin_reverse",
+      "label_suffix": "one_skin_reverse",
+      "quote": "Can only have 1 Skin active at a time.",
+      "trigger_spell": 504707,
+      "metric": "aura",
+      "fields": {
+        "spell": 504720
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Reverse direction of the exclusivity chain: 504720 cast for real, then 504707: the aura of 504720 goes from 1 to 0.",
+      "learn": [
+        504720
+      ],
+      "setup_casts": [
+        504720
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680387,
+      "name": "680387 Skin is removed by 504720",
+      "kind": "metric_delta",
+      "variant": "one_skin_reverse",
+      "label_suffix": "one_skin_reverse",
+      "quote": "Can only have 1 Skin active at a time.",
+      "trigger_spell": 504720,
+      "metric": "aura",
+      "fields": {
+        "spell": 680387
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Reverse direction of the exclusivity chain: 680387 cast for real, then 504720: the aura of 680387 goes from 1 to 0.",
+      "learn": [
+        680387
+      ],
+      "setup_casts": [
+        680387
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 681314,
+      "name": "681314 Skin is removed by 680387",
+      "kind": "metric_delta",
+      "variant": "one_skin_reverse",
+      "label_suffix": "one_skin_reverse",
+      "quote": "Can only have 1 Skin active at a time.",
+      "trigger_spell": 680387,
+      "metric": "aura",
+      "fields": {
+        "spell": 681314
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Reverse direction of the exclusivity chain: 681314 cast for real, then 680387: the aura of 681314 goes from 1 to 0.",
+      "learn": [
+        681314
+      ],
+      "setup_casts": [
+        681314
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504720,
+      "name": "Ashen Skin: 40% of mana regeneration continues in combat",
+      "kind": "metric_delta",
+      "variant": "regen_in_combat",
+      "label_suffix": "regen_in_combat",
+      "quote": "allowing $s1% of your mana regeneration to continue in combat",
+      "trigger_spell": 504720,
+      "metric": "mana_regen_interrupted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0.4,
+      "observe_source": "DBC 504720 e0 aura 134 MOD_MANA_REGEN_INTERRUPT 40%. Interrupted regeneration over full regeneration: 0 uncast, 0.4 after one cast.",
+      "ratio_to_metric": {
+        "metric": "mana_regen",
+        "fields": {}
+      },
+      "tolerance": 0.001,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504720,
+      "name": "Ashen Skin: every periodic damage tick restores 1% of base mana",
+      "kind": "metric_delta",
+      "variant": "periodic_mana",
+      "label_suffix": "periodic_mana",
+      "quote": "and periodic damage dealt restores $505187s1% of your base mana.",
+      "trigger_spell": 572160,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 505187,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 36,
+      "observe_source": "DBC 505187 e0 1% ($505187s1); base mana 1213 (class file) so 12 per tick. One Blaze 572160 (periodic only; ticks at apply, 3 s, 6 s) with Ashen Skin: 3 ticks, 36 mana.",
+      "target": "dummy",
+      "setup_casts": [
+        504720
+      ],
+      "setup_target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_wait_ms": 1600,
+      "learn": [
+        504720
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 7000,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572160,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Blaze ticks at apply, 3 s and 6 s"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 504720,
+      "name": "Ashen Skin: a direct hit restores no mana",
+      "kind": "metric_delta",
+      "variant": "direct_no_mana",
+      "label_suffix": "direct_no_mana",
+      "quote": "and periodic damage dealt restores $505187s1% of your base mana.",
+      "trigger_spell": 503237,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 505187,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Lava Shard 503237 (direct damage only) with Ashen Skin: no 505187 energize; the arm counts the Lava Shard hits.",
+      "target": "dummy",
+      "setup_casts": [
+        504720
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "learn": [
+        504720
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 503237,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "one Lava Shard hit per phase"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 680387,
+      "name": "Magma Skin: armor +200% of Intellect",
+      "kind": "metric_delta",
+      "variant": "armor_int",
+      "label_suffix": "armor_int",
+      "quote": "increasing your Armor by $s1% of your Intellect",
+      "trigger_spell": 680387,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 262,
+      "observe_source": "DBC 680387 e0 aura 182 200% of stat 3; reference Intellect 131 -> +262 armor.",
+      "expected_gain": 262,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680387,
+      "name": "Magma Skin retaliation_damage",
+      "kind": "metric_delta",
+      "variant": "retaliation_damage",
+      "label_suffix": "retaliation_damage",
+      "quote": "and causing melee and ranged damage taken to deal ${$m2+0+$SP*.05} Fire damage to the attacker and generate Heat.",
+      "trigger_spell": 680387,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 524623
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "observe_source": "DBC e1 $m2 = 25 at level 60, 0 spell power; class aura 887012 -20% on player damage: one melee-class strike (23583, no active defense) is answered by 20 Fire damage from the Pyromancer (524623).",
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_attacks_taken",
+            "fields": {
+              "target": "striker"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the passive striker never swings"
+          }
+        ]
+      },
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680387,
+      "name": "Magma Skin retaliation_sp",
+      "kind": "metric_delta",
+      "variant": "retaliation_sp",
+      "label_suffix": "retaliation_sp",
+      "quote": "and causing melee and ranged damage taken to deal ${$m2+0+$SP*.05} Fire damage to the attacker and generate Heat.",
+      "trigger_spell": 680387,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 524623
+      },
+      "before_expected": 0,
+      "expected": 4020,
+      "observe_source": "Spell power 100000: (25 + 0.05 x 100000) x 0.8 = 4020.",
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1000,
+      "player_spell_power": 100000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_attacks_taken",
+            "fields": {
+              "target": "striker"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the passive striker never swings"
+          }
+        ]
+      },
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680387,
+      "name": "Magma Skin retaliation_per_hit",
+      "kind": "metric_delta",
+      "variant": "retaliation_per_hit",
+      "label_suffix": "retaliation_per_hit",
+      "quote": "and causing melee and ranged damage taken to deal ${$m2+0+$SP*.05} Fire damage to the attacker and generate Heat.",
+      "trigger_spell": 680387,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 524623
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "observe_source": "10 melee strikes 200 ms apart give 10 retaliation hits (per hit taken, no internal cooldown stated).",
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 10,
+        "wait_ms": 200,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_attacks_taken",
+            "fields": {
+              "target": "striker"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the passive striker never swings"
+          }
+        ]
+      },
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680387,
+      "name": "Magma Skin retaliation_spell_none",
+      "kind": "metric_delta",
+      "variant": "retaliation_spell_none",
+      "label_suffix": "retaliation_spell_none",
+      "quote": "and causing melee and ranged damage taken to deal ${$m2+0+$SP*.05} Fire damage to the attacker and generate Heat.",
+      "trigger_spell": 680387,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 524623
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "A magic spell hit (41394) causes no retaliation.",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_attacks_taken",
+            "fields": {
+              "target": "striker"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the passive striker never swings"
+          }
+        ]
+      },
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680387,
+      "name": "Magma Skin heat_melee_one",
+      "kind": "metric_delta",
+      "variant": "heat_melee_one",
+      "label_suffix": "heat_melee_one",
+      "quote": "and causing melee and ranged damage taken to deal ${$m2+0+$SP*.05} Fire damage to the attacker and generate Heat.",
+      "trigger_spell": 680387,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "One melee strike: Heat 807389 goes from 0 to 1..3.",
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 1,
+      "after_at_most": 3,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680387,
+      "name": "Magma Skin heat_melee_ten",
+      "kind": "metric_delta",
+      "variant": "heat_melee_ten",
+      "label_suffix": "heat_melee_ten",
+      "quote": "and causing melee and ranged damage taken to deal ${$m2+0+$SP*.05} Fire damage to the attacker and generate Heat.",
+      "trigger_spell": 680387,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "observe_source": "Ten melee strikes 200 ms apart: Heat 10..30 (every hit generates).",
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 10,
+        "wait_ms": 200,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 10,
+      "after_at_most": 30,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680387,
+      "name": "Magma Skin: a spell hit generates no Heat",
+      "kind": "metric_delta",
+      "variant": "heat_spell_none",
+      "label_suffix": "heat_spell_none",
+      "quote": "and causing melee and ranged damage taken to deal ${$m2+0+$SP*.05} Fire damage to the attacker and generate Heat.",
+      "trigger_spell": 680387,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "A magic spell hit (41394) generates no Heat.",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 681314,
+      "name": "Dragon Skin stun_still_held",
+      "kind": "metric_delta",
+      "variant": "stun_still_held",
+      "label_suffix": "stun_still_held",
+      "quote": "reducing the duration of stun effects on you by $s3%,",
+      "trigger_spell": 681314,
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "Hammer of Justice 853 (3000 ms) on the caster, read about 1900 ms after it: held without and with Dragon Skin (2250 ms).",
+      "dummy_casts_at_caster": {
+        "spell": 853,
+        "casts": 1,
+        "gap_ms": 1900,
+        "lead_ms": 1600,
+        "hit": true
+      },
+      "wait_ms": 50,
+      "select_dummy": true,
+      "expire_ms": 40000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 681314,
+      "name": "Dragon Skin stun_ends_early",
+      "kind": "metric_delta",
+      "variant": "stun_ends_early",
+      "label_suffix": "stun_ends_early",
+      "quote": "reducing the duration of stun effects on you by $s3%,",
+      "trigger_spell": 681314,
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Read about 2600 ms after the stun: held without Dragon Skin (3000 ms), gone with it (25% shorter, 2250 ms).",
+      "dummy_casts_at_caster": {
+        "spell": 853,
+        "casts": 1,
+        "gap_ms": 2600,
+        "lead_ms": 1600,
+        "hit": true
+      },
+      "wait_ms": 50,
+      "select_dummy": true,
+      "expire_ms": 40000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 681314,
+      "name": "Dragon Skin: all resistances +33",
+      "kind": "metric_delta",
+      "variant": "all_resistances",
+      "label_suffix": "all_resistances",
+      "quote": "and increasing all resistances by ${$m1}",
+      "trigger_spell": 681314,
+      "metric": "resistance",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 33,
+      "observe_source": "DBC e0 aura 22 mask 126, $m1 = 33 at level 60. Frost resistance 0 -> 33; arms read Nature, Shadow and Arcane the same.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 0,
+            "expected": 33,
+            "tolerance": 0,
+            "source": "mask 126 covers every magic school"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 5
+            },
+            "before_expected": 0,
+            "expected": 33,
+            "tolerance": 0,
+            "source": "mask 126 covers every magic school"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 6
+            },
+            "before_expected": 0,
+            "expected": 33,
+            "tolerance": 0,
+            "source": "mask 126 covers every magic school"
+          }
+        ]
+      },
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 681314,
+      "name": "Dragon Skin: Fire resistance +10 more",
+      "kind": "metric_delta",
+      "variant": "fire_resistance",
+      "label_suffix": "fire_resistance",
+      "quote": "and Fire Resistance by an additional ${$m2}.",
+      "trigger_spell": 681314,
+      "metric": "resistance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 43,
+      "observe_source": "DBC e1 aura 22 mask 4, $m2 = 10 on top of e0 33: Fire resistance 0 -> 43.",
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706872,
+      "name": "Magma Guardian on 504707",
+      "kind": "effectiveness_delta",
+      "variant": "ember_speed",
+      "label_suffix": "ember_speed",
+      "quote": "Increases the effectiveness of your Skin spells by $s1%.",
+      "trigger_spell": 504707,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.15,
+      "expected": 1.22,
+      "observe_source": "Ember Skin run speed +15% -> int(15 x 1.5) = +22% with Magma Guardian 50% (integer aura amount, known engine rounding).",
+      "gate_spell": 706872,
+      "phase_auras": [
+        [
+          504707,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "tolerance": 0.001
+    },
+    {
+      "spell": 706872,
+      "name": "Magma Guardian on 681314",
+      "kind": "effectiveness_delta",
+      "variant": "dragon_resist",
+      "label_suffix": "dragon_resist",
+      "quote": "Increases the effectiveness of your Skin spells by $s1%.",
+      "trigger_spell": 681314,
+      "metric": "resistance",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 33,
+      "expected": 49,
+      "observe_source": "Dragon Skin resistances 33 -> int(33 x 1.5) = 49.",
+      "gate_spell": 706872,
+      "phase_auras": [
+        [
+          681314,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "tolerance": 0.001
+    },
+    {
+      "spell": 706878,
+      "name": "Flaming Finesse on Seal of Alysrazor",
+      "kind": "effectiveness_delta",
+      "variant": "alysrazor_int",
+      "label_suffix": "alysrazor_int",
+      "quote": "Increases the effectiveness of your Seal spells by $s2%.",
+      "trigger_spell": 802822,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 162,
+      "expected": 168,
+      "observe_source": "Seal of Alysrazor Intellect +31 -> int(31 x 1.2) = 37 with Flaming Finesse 20%: 162 -> 168.",
+      "gate_spell": 706878,
+      "phase_auras": [
+        [
+          802822,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "tolerance": 0.5
+    },
+    {
+      "spell": 802822,
+      "name": "802822 Intellect +31 on the ally",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Empowers an ally with the power of the eternal phoenix, increasing their Intellect by $s1 for $d.",
+      "trigger_spell": 802822,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 131,
+      "expected": 162,
+      "observe_source": "DBC e0 aura 29 stat 3, 31 ($s1). Grouped ally Intellect 131 -> 162 after one real cast.",
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802822,
+      "name": "802822 lasts 30 min on the ally",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Empowers an ally with the power of the eternal phoenix, increasing their Intellect by $s1 for $d.",
+      "trigger_spell": 802822,
+      "metric": "aura",
+      "fields": {
+        "spell": 802822
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DurationIndex 30 = 1800000 ms ($d): on at 1750 s, gone at 1850 s of game time.",
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 1750000,
+      "expiry_wait_ms": 100000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          1700000,
+          1799000
+        ],
+        "expired": [
+          1801000,
+          1900000
+        ]
+      },
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 570170,
+      "name": "570170 Intellect +31 on the ally",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Empowers you and nearby allies with the power of the eternal phoenix, increasing their Intellect by $s1 for $d.",
+      "trigger_spell": 570170,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 131,
+      "expected": 162,
+      "observe_source": "DBC e0 aura 29 stat 3, 31 ($s1). Grouped ally Intellect 131 -> 162 after one real cast.",
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 570170,
+      "name": "570170 lasts 30 min on the ally",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Empowers you and nearby allies with the power of the eternal phoenix, increasing their Intellect by $s1 for $d.",
+      "trigger_spell": 570170,
+      "metric": "aura",
+      "fields": {
+        "spell": 570170
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DurationIndex 30 = 1800000 ms ($d): on at 1750 s, gone at 1850 s of game time.",
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 1750000,
+      "expiry_wait_ms": 100000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          1700000,
+          1799000
+        ],
+        "expired": [
+          1801000,
+          1900000
+        ]
+      },
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 570170,
+      "name": "Greater Seal of Alysrazor: an ally outside the group gets nothing",
+      "kind": "metric_delta",
+      "variant": "stranger_none",
+      "label_suffix": "stranger_none",
+      "quote": "Empowers you and nearby allies with the power of the eternal phoenix, increasing their Intellect by $s1 for $d.",
+      "trigger_spell": 570170,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 131,
+      "expected": 131,
+      "observe_source": "An ungrouped player 5 yd away keeps 131 Intellect.",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 808012,
+      "name": "808012 restores 33 mana every 5 sec",
+      "kind": "metric_delta",
+      "variant": "mana_per_5",
+      "label_suffix": "mana_per_5",
+      "quote": "Bless an ally with the power of Al'ar, restoring $s1 mana every 5 sec.",
+      "trigger_spell": 808012,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 396,
+      "observe_source": "DBC e0 aura 85, 33 per 5 s. Grouped ally from 0 mana over 60 s without and with the seal: the gain grows by 12 x 33 = 396 (10% band for the regeneration ticks).",
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ],
+        "control_wait": true
+      },
+      "wait_ms": 60000,
+      "expected_gain": 396,
+      "tolerance": 39,
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 808060,
+      "name": "808060 restores 33 mana every 5 sec",
+      "kind": "metric_delta",
+      "variant": "mana_per_5",
+      "label_suffix": "mana_per_5",
+      "quote": "Bless all party and raid members with the power of Al'ar, restoring $s1 mana every 5 sec.",
+      "trigger_spell": 808060,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 396,
+      "observe_source": "DBC e0 aura 85, 33 per 5 s. Grouped ally from 0 mana over 60 s without and with the seal: the gain grows by 12 x 33 = 396 (10% band for the regeneration ticks).",
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ],
+        "control_wait": true
+      },
+      "wait_ms": 60000,
+      "expected_gain": 396,
+      "tolerance": 39,
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 1119751,
+      "name": "Only 1 Descension active",
+      "kind": "exclusivity",
+      "variant": "descensions",
+      "quote": "Only 1 Descension spell can be active at a time.",
+      "chain": [
+        1119751,
+        1119758,
+        1119953
+      ],
+      "wait_ms": 2000
+    },
+    {
+      "spell": 1119751,
+      "name": "1119751 is removed by 1119953",
+      "kind": "metric_delta",
+      "variant": "one_descension_reverse",
+      "label_suffix": "one_descension_reverse",
+      "quote": "Only 1 Descension spell can be active at a time.",
+      "trigger_spell": 1119953,
+      "metric": "aura",
+      "fields": {
+        "spell": 1119751
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Reverse direction: 1119751 cast for real, then 1119953: the aura of 1119751 goes from 1 to 0.",
+      "learn": [
+        1119751
+      ],
+      "setup_casts": [
+        1119751
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 1119758,
+      "name": "1119758 is removed by 1119751",
+      "kind": "metric_delta",
+      "variant": "one_descension_reverse",
+      "label_suffix": "one_descension_reverse",
+      "quote": "Only 1 Descension spell can be active at a time.",
+      "trigger_spell": 1119751,
+      "metric": "aura",
+      "fields": {
+        "spell": 1119758
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Reverse direction: 1119758 cast for real, then 1119751: the aura of 1119758 goes from 1 to 0.",
+      "learn": [
+        1119758
+      ],
+      "setup_casts": [
+        1119758
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 1119953,
+      "name": "1119953 is removed by 1119758",
+      "kind": "metric_delta",
+      "variant": "one_descension_reverse",
+      "label_suffix": "one_descension_reverse",
+      "quote": "Only 1 Descension spell can be active at a time.",
+      "trigger_spell": 1119758,
+      "metric": "aura",
+      "fields": {
+        "spell": 1119953
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Reverse direction: 1119953 cast for real, then 1119758: the aura of 1119953 goes from 1 to 0.",
+      "learn": [
+        1119953
+      ],
+      "setup_casts": [
+        1119953
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 1119751,
+      "name": "1119751 reaches a party member at 39 yd, not at 45 yd",
+      "kind": "metric_delta",
+      "variant": "party_reach",
+      "label_suffix": "party_reach",
+      "quote": "All party or raid members within $a3 yds lose $s3% less casting or channeling time when damaged.",
+      "trigger_spell": 1119751,
+      "metric": "aura",
+      "fields": {
+        "spell": 1119751
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DBC radius 40 yd. Grouped ally at 39 yd gains it, grouped ally2 at 45 yd does not.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 1119751
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "45 yd is outside the 40 yd radius (area auras add combat reach)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 1119751
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the caster is a party member"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 39,
+        "ally2": 45
+      },
+      "wait_ms": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 1119751,
+      "name": "1119751 does not reach a player outside the group",
+      "kind": "metric_delta",
+      "variant": "stranger_none",
+      "label_suffix": "stranger_none",
+      "quote": "All party or raid members within $a3 yds lose $s3% less casting or channeling time when damaged.",
+      "trigger_spell": 1119751,
+      "metric": "aura",
+      "fields": {
+        "spell": 1119751
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "An ungrouped player 5 yd away gains nothing.",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "wait_ms": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 1119953,
+      "name": "1119953 reaches a party member at 39 yd, not at 45 yd",
+      "kind": "metric_delta",
+      "variant": "party_reach",
+      "label_suffix": "party_reach",
+      "quote": "All party or raid members within $a1 yds gain $s1 additional Fire resistance.",
+      "trigger_spell": 1119953,
+      "metric": "resistance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "observe_source": "DBC radius 40 yd. Grouped ally at 39 yd gains it, grouped ally2 at 45 yd does not.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 2
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "45 yd is outside the 40 yd radius (area auras add combat reach)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 2
+            },
+            "before_expected": 0,
+            "expected": 60,
+            "tolerance": 0,
+            "source": "the caster is a party member"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 39,
+        "ally2": 45
+      },
+      "wait_ms": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 1119953,
+      "name": "1119953 does not reach a player outside the group",
+      "kind": "metric_delta",
+      "variant": "stranger_none",
+      "label_suffix": "stranger_none",
+      "quote": "All party or raid members within $a1 yds gain $s1 additional Fire resistance.",
+      "trigger_spell": 1119953,
+      "metric": "resistance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "An ungrouped player 5 yd away gains nothing.",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "wait_ms": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 1119751,
+      "name": "Descension of Thaurissan: 35% less pushback",
+      "kind": "pushback_reduction",
+      "variant": "pushback",
+      "label_suffix": "pushback",
+      "quote": "All party or raid members within $a3 yds lose $s3% less casting or channeling time when damaged.",
+      "cast_spell": 502019,
+      "strike_spell": 41394,
+      "strike_at_ms": 800,
+      "reducer_spell": 1119751,
+      "reducer_wait_ms": 1600,
+      "expected_pct": 35,
+      "repeats": 10,
+      "cast_power": 1213,
+      "dummy_distance": 20,
+      "windows": [
+        [
+          2465,
+          2535
+        ],
+        [
+          2940,
+          3040
+        ],
+        [
+          2765,
+          2865
+        ]
+      ]
+    },
+    {
+      "spell": 1119758,
+      "name": "Descension of Executus shield_packets: the dummy strikes a grouped ally",
+      "kind": "metric_delta",
+      "variant": "shield_packets",
+      "label_suffix": "shield_packets",
+      "quote": "Deals ${$m1+0} Fire damage to any enemy that strikes a party or raid member.",
+      "trigger_spell": 1119758,
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 591
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "observe_source": "DBC e0 aura 15 damage shield, $m1 = 41, class aura -20% on the Pyromancer damage: 32. The grouped ally attacks the aggressive dummy, which swings back at the ally (the caster neither attacks nor is attacked): damage shield packets (opcode 591) without and with the Descension.",
+      "target_reaction": 2,
+      "select_dummy": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_swings": {
+          "ms": 9000,
+          "delay_ms": 1000,
+          "source": "the ally melees the dummy, which melees it back"
+        },
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "wait_ms": 1000,
+      "after_at_least": 3,
+      "after_at_most": 8,
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 1119758,
+      "name": "Descension of Executus shield_spell: the dummy strikes a grouped ally",
+      "kind": "metric_delta",
+      "variant": "shield_spell",
+      "label_suffix": "shield_spell",
+      "quote": "Deals ${$m1+0} Fire damage to any enemy that strikes a party or raid member.",
+      "trigger_spell": 1119758,
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 591,
+        "index": 4
+      },
+      "before_expected": -1,
+      "expected": 1119758,
+      "observe_source": "DBC e0 aura 15 damage shield, $m1 = 41, class aura -20% on the Pyromancer damage: 32. The grouped ally attacks the aggressive dummy, which swings back at the ally (the caster neither attacks nor is attacked): damage shield packets (opcode 591) without and with the Descension.",
+      "target_reaction": 2,
+      "select_dummy": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_swings": {
+          "ms": 9000,
+          "delay_ms": 1000,
+          "source": "the ally melees the dummy, which melees it back"
+        },
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "wait_ms": 1000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 1119758,
+      "name": "Descension of Executus shield_damage: the dummy strikes a grouped ally",
+      "kind": "metric_delta",
+      "variant": "shield_damage",
+      "label_suffix": "shield_damage",
+      "quote": "Deals ${$m1+0} Fire damage to any enemy that strikes a party or raid member.",
+      "trigger_spell": 1119758,
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 591,
+        "index": 5
+      },
+      "before_expected": -1,
+      "expected": 32,
+      "observe_source": "DBC e0 aura 15 damage shield, $m1 = 41, class aura -20% on the Pyromancer damage: 32. The grouped ally attacks the aggressive dummy, which swings back at the ally (the caster neither attacks nor is attacked): damage shield packets (opcode 591) without and with the Descension.",
+      "target_reaction": 2,
+      "select_dummy": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_swings": {
+          "ms": 9000,
+          "delay_ms": 1000,
+          "source": "the ally melees the dummy, which melees it back"
+        },
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "wait_ms": 1000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680387,
+      "name": "Magma Skin answers ranged strikes",
+      "kind": "metric_delta",
+      "variant": "retaliation_ranged",
+      "label_suffix": "retaliation_ranged",
+      "quote": "and causing melee and ranged damage taken to deal ${$m2+0+$SP*.05} Fire damage to the attacker and generate Heat.",
+      "trigger_spell": 680387,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 524623
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "after_at_least": 3,
+      "after_at_most": 5,
+      "observe_source": "Five ranged-class strikes (Shoot 6660, DmgClass 3; a shot can miss): at least 3 are answered.",
+      "cast_in_before": false,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 6660,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 5,
+        "wait_ms": 600,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true,
+        "reaction": 0,
+        "dx": -7.0
+      }
+    },
+    {
+      "spell": 706650,
+      "name": "Lava-Drenched: helpful spells resist dispel 30%",
+      "kind": "offensive_dispel_resist_rate",
+      "variant": "dispel_resist",
+      "label_suffix": "dispel_resist",
+      "quote": "Reduces the chance for your helpful spells to be dispelled by $s1%.",
+      "buff_spell": 802822,
+      "treatment_resist_pct": 30,
+      "control_resist_pct": 0,
+      "parts": 7,
+      "observe_source": "706650 $s1 = 30 (BasePoints -31 + DieSides 1 = -30, displayed unsigned). Seal of Alysrazor 802822 (Dispel 1) held by the caster, dispelled by 527: survives 0 times in 100 without the talent, 30 in 100 with it."
+    },
+    {
+      "spell": 707645,
+      "kind": "peaceful_resurrect",
+      "variant": "peaceful",
+      "label_suffix": "peaceful",
+      "name": "Phoenix Rebirth: 820 health, 1030 mana, refused in combat",
+      "quote": "Brings a dead ally back to life with $s1 health",
+      "combat_cast": 572160,
+      "claims": [
+        {
+          "claim": "health",
+          "quote": "Brings a dead ally back to life with $s1 health"
+        },
+        {
+          "claim": "mana",
+          "quote": "and $q1 mana."
+        },
+        {
+          "claim": "refusal",
+          "quote": "Cannot be cast when in combat."
+        }
+      ],
+      "observe_source": "707645 e0 effect 113 SPELL_EFFECT_RESURRECT_NEW, BasePoints 819+1 = 820 health, MiscValue 1030 mana; Attributes hold NOT_IN_COMBAT_ONLY_PEACEFUL."
+    },
+    {
+      "spell": 807679,
+      "name": "Reborn from Ash: usable on self while dead",
+      "kind": "metric_delta",
+      "variant": "self_alive",
+      "label_suffix": "self_alive",
+      "quote": "and $q mana, can also be used on self while dead.",
+      "trigger_spell": 807679,
+      "metric": "alive",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The caster dies (spell 7), then casts Reborn from Ash on itself while dead: still dead without the cast, alive with it.",
+      "target": "caster",
+      "setup_casts": [
+        7
+      ],
+      "setup_target": "caster",
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "cast_in_before": false,
+      "wait_ms": 4000
+    },
+    {
+      "spell": 807679,
+      "name": "Reborn from Ash: self resurrect restores 1030 mana",
+      "kind": "metric_delta",
+      "variant": "self_mana",
+      "label_suffix": "self_mana",
+      "quote": "and $q mana, can also be used on self while dead.",
+      "trigger_spell": 807679,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 1030,
+      "observe_source": "807679 MiscValue 1030 mana ($q). The caster at 0 mana dies (spell 7), then casts while dead: 0 mana without the cast, 1030 with it.",
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "target": "caster",
+      "setup_casts": [
+        7
+      ],
+      "setup_target": "caster",
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "cast_in_before": false,
+      "wait_ms": 4000
+    },
+    {
+      "spell": 807679,
+      "name": "Reborn from Ash: self resurrect restores 820 health",
+      "kind": "metric_delta",
+      "variant": "self_health",
+      "label_suffix": "self_health",
+      "quote": "and $q mana, can also be used on self while dead.",
+      "trigger_spell": 807679,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 820,
+      "observe_source": "807679 $s1 = 820 (BasePoints 819+1), the same health the tooltip states for the ally path. The caster dies (spell 7), then casts while dead: 0 without the cast.",
+      "target": "caster",
+      "setup_casts": [
+        7
+      ],
+      "setup_target": "caster",
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "cast_in_before": false,
+      "wait_ms": 4000
+    },
+    {
+      "spell": 802120,
+      "name": "Essence of Malygos: an ally gains 24% of maximum mana",
+      "kind": "metric_delta",
+      "variant": "ally_share",
+      "label_suffix": "ally_share",
+      "quote": "Imbue an ally with the essence of Malygos, restoring $s1% of their maximum mana every $t1 sec for $d.",
+      "trigger_spell": 802120,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 0.24,
+      "observe_source": "802120 e0 BasePoints 3+1 = 4% every 1000 ms (Amplitude) for 6000 ms (DurationIndex 32): 6 ticks, 24% of the ally maximum mana. Ally at 0 mana, regeneration off.",
+      "wait_ms": 8000,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.004
+    },
+    {
+      "spell": 802120,
+      "name": "Essence of Malygos: 12% after 3.5 s",
+      "kind": "metric_delta",
+      "variant": "ally_half",
+      "label_suffix": "ally_half",
+      "quote": "Imbue an ally with the essence of Malygos, restoring $s1% of their maximum mana every $t1 sec for $d.",
+      "trigger_spell": 802120,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 0.12,
+      "observe_source": "One tick per second ($t1): 3 ticks of 4% at 3.5 s.",
+      "wait_ms": 3500,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.004
+    },
+    {
+      "spell": 802120,
+      "name": "Essence of Malygos: on yourself the effect is doubled",
+      "kind": "metric_delta",
+      "variant": "self_share",
+      "label_suffix": "self_share",
+      "quote": "If used on yourself this effect is doubled.",
+      "trigger_spell": 802120,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 802120,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0.48,
+      "observe_source": "Doubled: 8% per tick, 6 ticks, 48% of the caster maximum mana (24% on an ally).",
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.002,
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true
+    },
+    {
+      "spell": 807159,
+      "name": "Purifying Flames: Essence of Malygos lasts 3 s longer",
+      "kind": "metric_delta",
+      "variant": "longer",
+      "label_suffix": "longer",
+      "quote": "Increases the duration of Essence of Malygos by $/1000;s1 sec.",
+      "trigger_spell": 802120,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0.24,
+      "expected": 0.36,
+      "observe_source": "807159 e0 aura 107 SPELLMOD_DURATION +3000 ms: 4% ticks, 6 without the talent (24% of the ally maximum mana) and 9 with it (36%). Ally mana set to 0 before each cast.",
+      "target": "ally",
+      "measure_actor": "ally",
+      "learn": [
+        802120
+      ],
+      "wait_ms": 11000,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.004
+    },
+    {
+      "spell": 807159,
+      "name": "Purifying Flames: the Essence is still on at 8 s and gone at 10 s",
+      "kind": "metric_delta",
+      "variant": "aura_lasts",
+      "label_suffix": "aura_lasts",
+      "quote": "Increases the duration of Essence of Malygos by $/1000;s1 sec.",
+      "trigger_spell": 802120,
+      "metric": "aura",
+      "fields": {
+        "spell": 802120
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Essence of Malygos lasts 6000 ms; with +3000 ms it lasts 9000 ms. 7.5 s after the cast the ally has no Essence without the talent and has it with it.",
+      "target": "ally",
+      "measure_actor": "ally",
+      "learn": [
+        802120
+      ],
+      "wait_ms": 7500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 807686,
+      "name": "Binding Flames: on an ally, 25% of missing mana at once",
+      "kind": "metric_delta",
+      "variant": "ally_mana",
+      "label_suffix": "ally_mana",
+      "quote": "When you use Essence of Malygos on an ally other than yourself, you now instantly regenerate $807768s1% of your missing mana.",
+      "trigger_spell": 802120,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 807768,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0.25,
+      "observe_source": "$807768s1 = 25 (BasePoints 24+1). Caster at 0 mana (all missing) casts Essence of Malygos at an ally: nothing without the talent, 25% of maximum mana with it.",
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "learn": [
+        802120
+      ],
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.004
+    },
+    {
+      "spell": 807686,
+      "name": "Binding Flames: nothing on yourself",
+      "kind": "metric_delta",
+      "variant": "self_none",
+      "label_suffix": "self_none",
+      "quote": "When you use Essence of Malygos on an ally other than yourself, you now instantly regenerate $807768s1% of your missing mana.",
+      "trigger_spell": 802120,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 807768,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Same with the caster as target: the clause says an ally other than yourself.",
+      "target": "caster",
+      "learn": [
+        802120
+      ],
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "tolerance": 0.004
+    },
+    {
+      "spell": 804868,
+      "name": "Flame Seeker: tracks dragonkin",
+      "kind": "metric_delta",
+      "variant": "dragonkin",
+      "label_suffix": "dragonkin",
+      "quote": "Allows you to track elementals and dragonkin on the minimap.",
+      "trigger_spell": 804868,
+      "metric": "track_creature_type",
+      "fields": {
+        "id": 2
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804868 e0 aura 44 MOD_TRACK_CREATURES MiscValue 2 (dragonkin).",
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804868,
+      "name": "Flame Seeker: tracks elementals",
+      "kind": "metric_delta",
+      "variant": "elementals",
+      "label_suffix": "elementals",
+      "quote": "Allows you to track elementals and dragonkin on the minimap.",
+      "trigger_spell": 804868,
+      "metric": "track_creature_type",
+      "fields": {
+        "id": 4
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804868 e1 aura 44 MiscValue 4 (elemental).",
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807622,
+      "name": "Volcanic Shell: +50 Heat",
+      "kind": "metric_delta",
+      "variant": "heat",
+      "label_suffix": "heat",
+      "quote": "Generates 50 Heat",
+      "trigger_spell": 807622,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "observe_source": "Tooltip: 50 Heat (aura 807389 stacks). Heat set to 0 before.",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807622,
+      "name": "Volcanic Shell lasts 10 s",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 807622,
+      "metric": "aura",
+      "fields": {
+        "spell": 807622
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "DurationIndex 1 = 10000 ms. One real cast: on at 9 s, gone at 11 s of game time.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          8000,
+          9999
+        ],
+        "expired": [
+          10001,
+          12000
+        ]
+      },
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807622,
+      "name": "Volcanic Shell: absorbs 2443 + 3 x spell power",
+      "kind": "taken_hit",
+      "variant": "absorb",
+      "label_suffix": "absorb",
+      "judge": "absorb",
+      "quote": "Conjure a shield of magma and fire around you, absorbing ${$m1+$SP*3} damage.",
+      "strike_spell": 101350,
+      "strikes": 3,
+      "trials": 3,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "absorb_constant": 2443,
+      "absorb_terms": [
+        {
+          "coefficient": 3.0,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              807622,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        },
+        {
+          "name": "spell_power",
+          "auras": [
+            [
+              10030,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              807622,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "observe_source": "807622 e0 aura 69 BasePoints 2282+1 = 2283 plus RealPointsPerLevel 40 x (60 - 56) = 2443 ($m1 at level 60), plus 3 x spell power ($SP*3); spell power from the 10030 helper."
+    },
+    {
+      "spell": 560749,
+      "name": "Cauterize removes 1 bleed from an ally",
+      "kind": "metric_delta",
+      "variant": "one_bleed",
+      "label_suffix": "one_bleed",
+      "quote": "Cauterize an ally's wound, removing 1 bleed effect from them.",
+      "trigger_spell": 560749,
+      "metric": "aura",
+      "fields": {
+        "spell": 772,
+        "target": "ally"
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "observe_source": "Two bleeds (Rend 772, Rupture 1943, Mechanic 15) on a grouped ally: both present without the cast, exactly one left after one Cauterize.",
+      "target": "ally",
+      "measure_actor": "ally",
+      "fields_sum": {
+        "spell": 1943,
+        "target": "ally"
+      },
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            772,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            1943,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 570121,
+      "name": "Conjure Campfire: cooking 2 s after the cast",
+      "kind": "metric_delta",
+      "variant": "cooking_fire",
+      "label_suffix": "cooking_fire",
+      "quote": "Light a special campfire that allows cooking for $d.",
+      "trigger_spell": 2538,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 2538
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Charred Wolf Meat 2538 requires spell focus 4 (cooking fire). Without a fire the recipe never goes off; 2 s after one Conjure Campfire (DurationIndex 9 = 30000 ms) it goes off 1 time(s).",
+      "setup_wait_ms": 2000,
+      "target": "caster",
+      "learn": [
+        2538
+      ],
+      "setup_casts": [
+        570121
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "wait_ms": 3000,
+      "skill_line": {
+        "skill": 185,
+        "value": 75,
+        "maximum": 75
+      }
+    },
+    {
+      "spell": 570121,
+      "name": "Conjure Campfire: cooking 27 s after the cast",
+      "kind": "metric_delta",
+      "variant": "cooking_late",
+      "label_suffix": "cooking_late",
+      "quote": "Light a special campfire that allows cooking for $d.",
+      "trigger_spell": 2538,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 2538
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Charred Wolf Meat 2538 requires spell focus 4 (cooking fire). Without a fire the recipe never goes off; 27 s after one Conjure Campfire (DurationIndex 9 = 30000 ms) it goes off 1 time(s).",
+      "setup_wait_ms": 27000,
+      "target": "caster",
+      "learn": [
+        2538
+      ],
+      "setup_casts": [
+        570121
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "wait_ms": 3000,
+      "skill_line": {
+        "skill": 185,
+        "value": 75,
+        "maximum": 75
+      }
+    },
+    {
+      "spell": 570121,
+      "name": "Conjure Campfire: cooking 31 s after the cast",
+      "kind": "metric_delta",
+      "variant": "cooking_expired",
+      "label_suffix": "cooking_expired",
+      "quote": "Light a special campfire that allows cooking for $d.",
+      "trigger_spell": 2538,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 2538
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Charred Wolf Meat 2538 requires spell focus 4 (cooking fire). Without a fire the recipe never goes off; 31 s after one Conjure Campfire (DurationIndex 9 = 30000 ms) it goes off 0 time(s).",
+      "setup_wait_ms": 31000,
+      "target": "caster",
+      "learn": [
+        2538
+      ],
+      "setup_casts": [
+        570121
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "wait_ms": 3000,
+      "skill_line": {
+        "skill": 185,
+        "value": 75,
+        "maximum": 75
+      }
+    },
+    {
+      "spell": 804662,
+      "name": "Melt Lock opens a locked lockbox",
+      "kind": "metric_delta",
+      "variant": "lockbox",
+      "label_suffix": "lockbox",
+      "quote": "Magically unlocks treasure chests and other locked items.",
+      "trigger_spell": 804662,
+      "metric": "loot_count",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804662 e0 effect 33 OPEN_LOCK picklock, BasePoints 14+1 + 5 x (60 - 11) = 260. Eternium Lockbox 5760: still locked uncast, loot after one cast, no lockpicking skill.",
+      "after_at_least": 1,
+      "locked_item": {
+        "item": 5760
+      },
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500
+    },
+    {
+      "spell": 804662,
+      "name": "Melt Lock opens a locked chest",
+      "kind": "metric_delta",
+      "variant": "chest",
+      "label_suffix": "chest",
+      "quote": "Magically unlocks treasure chests and other locked items.",
+      "trigger_spell": 804662,
+      "metric": "loot_count",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Large Iron Bound Chest 75297: no loot uncast, loot after one cast.",
+      "after_at_least": 1,
+      "locked_gameobject": {
+        "entry": 75297,
+        "distance": 3
+      },
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500
     }
   ],
   "player_observations": [],
