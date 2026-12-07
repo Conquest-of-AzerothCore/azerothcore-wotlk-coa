@@ -353,13 +353,11 @@ class starcaller_spells : public AllSpellScript
                         break;
                 }
         }
-        if (healing)
-        {
-            if (Any(info, {801990, 574328}) && (player->HasAura(800504) || player->HasAura(803554)))
-                Cast(player, target, 574154);
-            if (Any(info, {801990, 574328}) && player->HasAura(300237))
-                Copy(player, target, 524703, healing / 10);
-        }
+        if (spell->GetScriptHealingIncludingOverheal() && Any(info, {801990, 574328}) &&
+            (player->HasAura(800504) || player->HasAura(803554)))
+            Cast(player, target, 574154);
+        if (healing && Any(info, {801990, 574328}) && player->HasAura(300237))
+            Copy(player, target, 524703, healing / 10);
         if (spell->GetScriptHealingIncludingOverheal() && critical && Any(info, {575030, 801987}) &&
             player->HasAura(704725))
             Cast(player, target, 574154);
