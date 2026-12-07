@@ -4,6 +4,7 @@
 #include "ScriptMgr.h"
 #include "Spell.h"
 #include "SpellAuraEffects.h"
+#include "SpellAuras.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
@@ -29,7 +30,127 @@ enum StormbringerLightningSpells : uint32
     SPELL_VOLT_FIRST_RANK = 500928,
     SPELL_VOLT_HIGH_VOLTAGE = 500936,
     SPELL_BODY_OF_LIGHTNING = 500041,
-    SPELL_BODY_OF_LIGHTNING_DAMAGE = 800406
+    SPELL_BODY_OF_LIGHTNING_DAMAGE = 800406,
+    SPELL_STATIC = 803102
+};
+
+constexpr int32 ARM_OF_THORIM_CAST_MS_PER_STATIC = 20;
+constexpr float ARM_OF_THORIM_DAMAGE_PCT_PER_STATIC = 0.12f;
+constexpr char const* ARM_OF_THORIM_CAST_TIME = "stormbringer_arm_of_thorim_cast_time";
+
+struct ArmOfThorimStaticCastTime final : DataMap::Base
+{
+    Spell const* Cast = nullptr;
+    SpellModifier* Modifier = nullptr;
+};
+
+bool IsStormbringerArmOfThorimCast(Spell const* spell)
+{
+    Unit const* caster = spell->GetCaster();
+    return caster && caster->IsPlayer() && caster->getClass() == CLASS_STORMBRINGER && !spell->IsTriggered() &&
+        sSpellMgr->GetFirstSpellInChain(spell->GetSpellInfo()->Id) == SPELL_ARM_OF_THORIM_FIRST_RANK;
+}
+
+void RemoveArmOfThorimStaticCastTime(Player* player)
+{
+    ArmOfThorimStaticCastTime* pending = player->CustomData.Get<ArmOfThorimStaticCastTime>(ARM_OF_THORIM_CAST_TIME);
+    if (!pending || !pending->Modifier)
+        return;
+    player->AddSpellMod(pending->Modifier, false);
+    delete pending->Modifier;
+    pending->Modifier = nullptr;
+    pending->Cast = nullptr;
+}
+
+void RemoveArmOfThorimStaticCastTimeOf(Spell const* spell)
+{
+    Player* player = spell->GetCaster() ? spell->GetCaster()->ToPlayer() : nullptr;
+    ArmOfThorimStaticCastTime const* pending =
+        player ? player->CustomData.Get<ArmOfThorimStaticCastTime>(ARM_OF_THORIM_CAST_TIME) : nullptr;
+    if (pending && pending->Cast == spell)
+        RemoveArmOfThorimStaticCastTime(player);
+}
+
+class stormbringer_arm_of_thorim_static : public AllSpellScript
+{
+public:
+    stormbringer_arm_of_thorim_static() : AllSpellScript("stormbringer_arm_of_thorim_static",
+        {ALLSPELLHOOK_CAN_PREPARE, ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_PREPARE,
+         ALLSPELLHOOK_ON_CALCULATED_TARGET}) { }
+
+    bool CanPrepare(Spell* spell, SpellCastTargets const*, AuraEffect const*) override
+    {
+        if (!IsStormbringerArmOfThorimCast(spell))
+            return true;
+
+        Player* player = spell->GetCaster()->ToPlayer();
+        RemoveArmOfThorimStaticCastTime(player);
+        Aura* staticAura = player->GetAura(SPELL_STATIC);
+        uint32 const statics = staticAura ? staticAura->GetStackAmount() : 0;
+        spell->SetScriptValue(SPELL_STATIC, statics);
+        if (!statics)
+            return true;
+
+        SpellInfo const* info = spell->GetSpellInfo();
+        SpellModifier* castTime = new SpellModifier(staticAura);
+        castTime->op = SPELLMOD_CASTING_TIME;
+        castTime->type = SPELLMOD_FLAT;
+        castTime->value = int32(statics) * ARM_OF_THORIM_CAST_MS_PER_STATIC;
+        castTime->mask = info->SpellFamilyFlags;
+        castTime->spellId = info->Id;
+        castTime->targetSpellId = info->Id;
+        player->AddSpellMod(castTime, true);
+        ArmOfThorimStaticCastTime* pending =
+            player->CustomData.GetDefault<ArmOfThorimStaticCastTime>(ARM_OF_THORIM_CAST_TIME);
+        pending->Cast = spell;
+        pending->Modifier = castTime;
+        return true;
+    }
+
+    void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
+    {
+        if (result != SPELL_CAST_OK)
+            RemoveArmOfThorimStaticCastTimeOf(spell);
+    }
+
+    void OnSpellPrepare(Spell* spell, Unit*, SpellInfo const*) override
+    {
+        RemoveArmOfThorimStaticCastTimeOf(spell);
+    }
+
+    void OnSpellCalculatedTarget(Spell* spell, Unit*, TargetInfo& result) override
+    {
+        if (!IsStormbringerArmOfThorimCast(spell))
+            return;
+
+        uint64 const statics = spell->GetScriptValue(SPELL_STATIC);
+        if (!statics)
+            return;
+
+        float const multiplier = 1.0f + float(statics) * ARM_OF_THORIM_DAMAGE_PCT_PER_STATIC / 100.0f;
+        result.damage = uint32(result.damage * multiplier);
+        result.damageBeforeTakenMods = uint32(result.damageBeforeTakenMods * multiplier);
+    }
+};
+
+class stormbringer_arm_of_thorim_static_owner : public UnitScript
+{
+public:
+    stormbringer_arm_of_thorim_static_owner() : UnitScript("stormbringer_arm_of_thorim_static_owner", true,
+        {UNITHOOK_ON_AURA_REMOVE}) { }
+
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
+    {
+        Player* player = unit->ToPlayer();
+        Aura const* aura = application ? application->GetBase() : nullptr;
+        if (!player || !aura || aura->GetId() != SPELL_STATIC)
+            return;
+
+        ArmOfThorimStaticCastTime const* pending =
+            player->CustomData.Get<ArmOfThorimStaticCastTime>(ARM_OF_THORIM_CAST_TIME);
+        if (pending && pending->Modifier && pending->Modifier->ownerAura == aura)
+            RemoveArmOfThorimStaticCastTime(player);
+    }
 };
 
 class stormbringer_lightning_procs : public AllSpellScript
@@ -180,6 +301,8 @@ class aura_ascension_body_of_lightning : public AuraScript
 void AddSC_AscensionStormbringerLightning()
 {
     new stormbringer_lightning_procs();
+    new stormbringer_arm_of_thorim_static();
+    new stormbringer_arm_of_thorim_static_owner();
     RegisterSpellScript(spell_ascension_eye_of_the_storm_pulse);
     RegisterSpellScript(aura_ascension_body_of_lightning);
 }

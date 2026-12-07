@@ -997,6 +997,85 @@
     },
     {
       "kind": "hit_ratio",
+      "spell": 567520,
+      "quote": "Damage and cast time increased based on",
+      "observe_spell": 567520,
+      "name": "Arm of Thorim landed hit Static 1 then 100",
+      "variant": "static_1_100",
+      "label_suffix": "static_1_100",
+      "expected": 1.11866,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 90,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "expected_source": "Arm of Thorim 567520 'Damage and cast time increased based on Static level.' Owner answer Q-sb-4 B (2026-12-07), a log-read hypothesis the owner chose: damage x (1 + 0.12 x Static / 100), Static read at cast start. Control Static 1 (x 1.0012), treatment Static 100 (x 1.12): ratio 1.12 / 1.0012 = 1.11866. Spell penetration 823764 in both arms, non-critical hits only, 0 spell power. Static 100 makes a 3000 ms cast (F-4), 2000 ms above the 1000 ms DBC cast time the trial wait counts, so each cast waits 1000 ms more (cast_wait_ms).",
+      "cast_wait_ms": 1000,
+      "parts": 3
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 567520,
+      "quote": "Damage and cast time increased based on",
+      "observe_spell": 567520,
+      "name": "Arm of Thorim landed hit Static 1 then 50",
+      "variant": "static_1_50",
+      "label_suffix": "static_1_50",
+      "expected": 1.05873,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 90,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            50
+          ]
+        ]
+      },
+      "expected_source": "Arm of Thorim 567520 'Damage and cast time increased based on Static level.' Owner answer Q-sb-4 B (2026-12-07), a log-read hypothesis the owner chose: damage x (1 + 0.12 x Static / 100), Static read at cast start. Control Static 1 (x 1.0012), treatment Static 50 (x 1.06): ratio 1.06 / 1.0012 = 1.05873. Spell penetration 823764 in both arms, non-critical hits only, 0 spell power.",
+      "parts": 3
+    },
+    {
+      "kind": "hit_ratio",
       "spell": 501428,
       "quote": "for ${$m1+0+$spn*0.45} Nature damage",
       "observe_spell": 501428,
