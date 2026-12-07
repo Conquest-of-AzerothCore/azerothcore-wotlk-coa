@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "Worldforged Pack Kodo Satchel has one spawn in Thousand Needles (#14140)",
+  "contract": "#14140 reported a second Pack Kodo Satchel pickup (gameobject entry 515519) in Thousand Needles. rev_20261014_95 moved guid 6942019, the 2026_09_23_05 realm-map Teldrassil row, onto a single-record LootCollector pin at (-5161.31, -1617.48), a second copy beside guid 6942018 at the realm campsite spot. rev_20261207_14140 removes the duplicate. Expected: no Pack Kodo Satchel within 20 yd of the reported spot; the kept spawn 6942018 stays covered by worldforged-pack-kodo-satchel-position-10338.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -5164.05,
+    "y": -1617.06,
+    "z": -56.26,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no duplicate Pack Kodo Satchel stands at the single-record pin",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 515519,
+      "equals": 0
+    }
+  ]
+}

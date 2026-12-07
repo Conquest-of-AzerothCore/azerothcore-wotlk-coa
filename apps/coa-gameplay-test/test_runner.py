@@ -464,6 +464,24 @@ class RunnerTests(unittest.TestCase):
                 with self.subTest(metric=metric, steps=steps), self.assertRaises(ValueError):
                     run.validate(scenario)
 
+    def test_client_packet_process_queued_is_boolean(self):
+        step = {'action': 'client_packet', 'actor': 'caster', 'opcode': 1374, 'fields': [{'u32': 3}]}
+        self.scenario['steps'].append(step)
+        step['process_queued'] = True
+        self.assertIs(run.validate(self.scenario), self.scenario)
+        for value in (1, 'true', None):
+            step['process_queued'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'process_queued must be boolean'):
+                run.validate(self.scenario)
+
+    def test_bank_item_count_needs_an_item(self):
+        step = {'action': 'assert', 'actor': 'caster', 'metric': 'bank_item_count', 'equals': 1}
+        self.scenario['steps'].append(step)
+        with self.assertRaisesRegex(ValueError, 'metric needs item'):
+            run.validate(self.scenario)
+        step['item'] = 2576
+        self.assertIs(run.validate(self.scenario), self.scenario)
+
     def test_player_packet_fields_require_a_player(self):
         step = {'action': 'client_packet', 'actor': 'caster', 'opcode': 364, 'consumed': False}
         self.scenario['steps'].append(step)

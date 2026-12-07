@@ -278,6 +278,7 @@ constexpr uint16 CMSG_RECOVER_VENDORED_ITEM = 0x05E0;
 constexpr uint16 CMSG_QUERY_DELETED_ITEM_RECOVERY = 0x05E2;
 constexpr uint16 CMSG_RECOVER_DELETED_ITEM = 0x05E4;
 constexpr uint16 CMSG_CLAIM_TUTORIAL_REWARD = 0x06A8;
+constexpr uint16 CMSG_EQUIPMENTSET_ITEM_PLACE_IN_BANK = 0x055E;
 
 constexpr std::array<uint16, 10> MODULE_EXTENSION_OPCODES = {
     0x0682, 0x0684,
@@ -297,6 +298,7 @@ constexpr ExtensionOpcodeIdentity EXTENSION_OPCODES[] = {
     {CMSG_ANTICHEAT_ALERT, "CMSG_ANTICHEAT_ALERT"},
     {CMSG_CUSTOM_ASCENSION_POINT_SPEND_REQUEST, "CMSG_CUSTOM_ASCENSION_POINT_SPEND_REQUEST"},
     {0x053B, "CMSG_ASCENSIONGM_TICKET_LIST_REQUEST"},
+    {CMSG_EQUIPMENTSET_ITEM_PLACE_IN_BANK, "CMSG_EQUIPMENTSET_ITEM_PLACE_IN_BANK"},
     {CMSG_EXTENSION_INITIALIZED, "CMSG_EXTENSION_INITIALIZED"},
     {0x05A1, "CMSG_CHALLENGE_QUERY_FAILURE"},
     {CMSG_ITEM_QUERY_BULK, "CMSG_ITEM_QUERY_BULK"},
@@ -9894,6 +9896,21 @@ bool QueueAscensionDungeonDifficulty(WorldSession* session, WorldPacket const& p
     return true;
 }
 
+bool QueueEquipmentPlaceInBank(WorldSession* session, WorldPacket const& packet)
+{
+    if (packet.GetOpcode() != CMSG_EQUIPMENTSET_ITEM_PLACE_IN_BANK)
+        return false;
+    if (!session || packet.size() != sizeof(uint32))
+        return true;
+    uint32 const slot = packet.read<uint32>(0);
+    if (slot >= EQUIPMENT_SLOT_END)
+        return true;
+    WorldPacket* request = new WorldPacket(CMSG_AUTOBANK_ITEM, 2 * sizeof(uint8));
+    *request << uint8(INVENTORY_SLOT_BAG_0) << uint8(slot);
+    session->QueuePacket(request);
+    return true;
+}
+
 class AscensionCompatServerScript : public ServerScript {
 public:
   AscensionCompatServerScript()
@@ -10028,7 +10045,7 @@ public:
             AscensionCompatConfig::ENABLED))
       return true;
 
-    if (QueueAscensionDungeonDifficulty(session, packet))
+    if (QueueAscensionDungeonDifficulty(session, packet) || QueueEquipmentPlaceInBank(session, packet))
       return false;
 
     uint32 opcode = packet.GetOpcode();

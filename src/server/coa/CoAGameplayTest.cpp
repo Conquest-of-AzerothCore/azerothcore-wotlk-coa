@@ -7380,6 +7380,12 @@ private:
             Require(sObjectMgr->GetItemTemplate(item) != nullptr, "Unknown item in metric");
             return player->GetItemCount(item);
         }
+        if (metric == "bank_item_count")
+        {
+            uint32 item = step.get<uint32>("item");
+            Require(sObjectMgr->GetItemTemplate(item) != nullptr, "Unknown item in metric");
+            return player->GetItemCount(item, true) - player->GetItemCount(item, false);
+        }
         if (metric == "token_count")
         {
             uint32 item = step.get<uint32>("item");
@@ -8323,6 +8329,11 @@ private:
             if (early && !consumed)
                 if (char const* handler = DeliverToSession(player, request))
                     record.put("core_handler", handler);
+            if (step.get<bool>("process_queued", false))
+            {
+                WorldSessionFilter filter(player->GetSession());
+                player->GetSession()->Update(0, filter);
+            }
         }
         else if (action == "specialization" || action == "advancement_rank")
         {
