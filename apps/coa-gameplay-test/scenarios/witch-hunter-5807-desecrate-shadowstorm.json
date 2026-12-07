@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Casting Desecrate triggers Shadowstorm once its 3 sec cooldown expires (#5807)",
-  "contract": "Shadowstorm 520277 streamed Description (2026-12-05): 'Damage dealt by Pommel Smash now has a $h% chance to trigger a Shadowstorm. Casting Desecrate triggers Shadowstorm (3 sec cooldown).' ProcChance is 20 and its effect 0 triggers 520278. Desecrate 680518 (family 21, flags word 2 0x800000) requires caster aura 803166 and a weapon. Spaced beyond the 3 sec Desecrate ICD (3500 ms between casts), each Desecrate cast must produce one Shadowstorm SMSG_SPELL_GO, six casts in sequence; with only the 20% Pommel Smash path six consecutive casts all succeeding has probability 0.2^6. Desecrate's EquippedItemSubClassMask 1378 admits only two-handed weapons, so the fixture equips Bastard Sword 1194 (two-handed sword) with Two-Handed Swords 202.",
+  "name": "Casting Desecrate always triggers Shadowstorm (#5807)",
+  "contract": "Shadowstorm 520277 Spell.dbc Description: 'Damage dealt by Pommel Smash now has a $h% chance to trigger a Shadowstorm. Casting Desecrate always triggers Shadowstorm.' ProcChance is 20 and its effect 0 triggers 520278. Desecrate 680518 (family 21, flags word 2 0x800000) requires caster aura 803166 and a weapon. Each Desecrate cast must produce one Shadowstorm SMSG_SPELL_GO, six casts in sequence; with only the 20% Pommel Smash path six consecutive casts all succeeding has probability 0.2^6. Desecrate's EquippedItemSubClassMask 1378 admits only two-handed weapons, so the fixture equips Bastard Sword 1194 (two-handed sword) with Two-Handed Swords 202.",
   "timeout_ms": 120000,
   "players": [
     {
