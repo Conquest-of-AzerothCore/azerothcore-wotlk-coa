@@ -85,6 +85,23 @@ void Extend(Unit* owner, uint32 id, int32 amount, int32 cap)
     }
 }
 
+static bool FlatAfterWeaponPercent(uint32 id)
+{
+    static constexpr std::array<std::pair<uint32, uint32>, 20> smashThrowSwingDecapitateAndSpears =
+    {{
+        {801755, 801755}, {501027, 501035}, {570724, 570724}, {578277, 578285},
+        {804136, 804136}, {806876, 806881}, {572614, 572614},
+        {500913, 500913}, {500996, 501002},
+        {804414, 804414}, {806905, 806908}, {573228, 573228},
+        {804137, 804137}, {503402, 503407}, {504712, 504712},
+        {560881, 560881}, {560555, 560559},
+        {500984, 500984}, {503088, 503093},
+        {504217, 504217}
+    }};
+    return std::any_of(smashThrowSwingDecapitateAndSpears.begin(), smashThrowSwingDecapitateAndSpears.end(),
+        [id](std::pair<uint32, uint32> const& ranks) { return id >= ranks.first && id <= ranks.second; });
+}
+
 void ApplyContracts(SpellInfo* info)
 {
     if (!info || info->SpellFamilyName != 18)
@@ -231,6 +248,10 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[EFFECT_1].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
     if (id == 560521)
         info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
+    if (id == 803513)
+        info->Effects[EFFECT_1].BasePoints = 1;
+    if (FlatAfterWeaponPercent(id))
+        info->AscensionFlatAfterWeaponPercent = true;
 }
 }
 
@@ -406,6 +427,9 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
         uint32 id = GetId();
         if (id == 801761 && player->HasAura(707410))
             player->CastSpell(player, 521240, true);
+        if (id == 801761)
+            if (AuraEffect const* frostCritical = player->GetAuraEffect(705168, EFFECT_1))
+                player->CastCustomSpell(801762, SPELLVALUE_BASE_POINT0, frostCritical->GetAmount(), player, true);
         if (id == 801761)
         {
             if (AuraEffect* cost = player->GetAuraEffect(707410, EFFECT_0))

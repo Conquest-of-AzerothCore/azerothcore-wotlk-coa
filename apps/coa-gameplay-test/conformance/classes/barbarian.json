@@ -3507,6 +3507,99 @@
       "expected_gain": 50
     },
     {
+      "spell": 705168,
+      "name": "Ancestor's Fury (Frost damage +10% while Unbridled Rage is active)",
+      "kind": "hit_ratio",
+      "variant": "frost_damage",
+      "label_suffix": "frost_damage",
+      "quote": "Unbridled Rage now also increases your Frost damage and critical strike chance by $s1%.",
+      "observe_spell": 802391,
+      "learn": [
+        802391
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 166,
+      "parts": 3,
+      "expected": 1.1,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "learn": [
+          705168
+        ]
+      },
+      "expected_source": "705168 Effect[0] aura 107 SPELLMOD_EFFECT3 (misc 23) BasePoints 9 + 1 = +10 on class mask word 0 134217728 = Unbridled Rage 801761 (SpellFamilyFlags[0]): 801761 Effect[2] is aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, misc 16 (Frost), BasePoints -1 + 1 = 0, so the Frost damage done rises from +0% to +10% while Unbridled Rage is active; Effect[1] of 705168 (aura 107 misc 23, mask word 0 2097152 = companion 801762, aura 350 misc 16) carries the critical strike half (Spell.dbc). Breath of The North 802391 (Frost, non-critical hits) at the dummy with Unbridled Rage 801761 held in both arms; the treatment learns 705168: expected ratio 1.10 against 1.00."
+    },
+    {
+      "spell": 705168,
+      "name": "Ancestor's Fury (Frost critical strike chance +10 points while Unbridled Rage is active)",
+      "kind": "metric_delta",
+      "variant": "frost_spell_crit",
+      "label_suffix": "frost_spell_crit",
+      "quote": "Unbridled Rage now also increases your Frost damage and critical strike chance by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705168,
+      "setup_actor_aura": 801761,
+      "target": "dummy",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 802391,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705168 Effect[1] aura 107 SPELLMOD_EFFECT3 (misc 23) BasePoints 9 + 1 = 10 on class mask word 0 2097152, the hidden companion 801762 'Unbridled Rage' (DurationIndex 31 = 8000 ms), whose only effect is aura 350 SPELL_AURA_ASCENSION_MOD_CRIT_CHANCE MiscValue 16 (Frost) (Spell.dbc). Owner ruling Q-bb-8 A (ADR barbarian 0013): a Barbarian who knows 705168 and gains Unbridled Rage 801761 also gains 801762 with the amount of 705168 Effect[1]. setup_actor_aura sets 801761 at the start of each phase; in the after phase 705168 is already learned, so the set (a re-application of the held aura) brings 801762. spell_done_crit_chance of Breath of The North 802391 (SchoolMask 16) at the dummy, the melee field refreshed before each read: +10 points with the talent, none without.",
+      "crit_field_refresh": true
+    },
+    {
+      "spell": 705168,
+      "name": "Ancestor's Fury (control: the melee critical chance does not move)",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Unbridled Rage now also increases your Frost damage and critical strike chance by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705168,
+      "setup_actor_aura": 801761,
+      "target": "dummy",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705168 Effect[1] aura 107 SPELLMOD_EFFECT3 (misc 23) BasePoints 9 + 1 = 10 on class mask word 0 2097152, the hidden companion 801762 'Unbridled Rage' (DurationIndex 31 = 8000 ms), whose only effect is aura 350 SPELL_AURA_ASCENSION_MOD_CRIT_CHANCE MiscValue 16 (Frost) (Spell.dbc). Owner ruling Q-bb-8 A (ADR barbarian 0013): a Barbarian who knows 705168 and gains Unbridled Rage 801761 also gains 801762 with the amount of 705168 Effect[1]. setup_actor_aura sets 801761 at the start of each phase; in the after phase 705168 is already learned, so the set (a re-application of the held aura) brings 801762. Control: the melee critical chance field takes only the Physical mask of aura 350 (StatSystem.cpp:850), so the Frost companion leaves it unchanged (gain 0).",
+      "crit_field_refresh": true
+    },
+    {
       "spell": 706354,
       "name": "Face Smasher (ability crit cuts Battle Vigor cooldown)",
       "kind": "metric_delta",
@@ -7284,6 +7377,194 @@
     {
       "kind": "metric_delta",
       "trigger_spell": 802391,
+      "gate_spell": 712673,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          48169,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          24448,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "spell": 712673,
+      "name": "To The Bone (the curse lasts 8 s)",
+      "variant": "curse_duration",
+      "label_suffix": "curse_duration",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803513
+      },
+      "before_expected": 0,
+      "expected": 7500,
+      "expected_gain": 7500,
+      "tolerance": 1000,
+      "observe_source": "712673 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 803513 on damage of Breath of The North 802391 (AscensionBarbarianEvents.cpp:285, cast at the target); 803513 To The Bone Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 126 (the six magic schools), BasePoints -21 + DieSides 1 = -20, RealPointsPerLevel -1.14583 from BaseLevel 12: under the stock per-level truncation (SpellInfo.cpp:497, G-28) -20 + int32(48 x -1.14583) = -74 at level 60 (the tooltip ${-($803513m1+$803513ppl1)} prints 75; Blood Mage Cursed Blood 803722 has the same effect and reads -74). Breath of The North needs the caster aura 806055 (harness required_aura_steps). 803513 DurationIndex 31 = 8000 ms ($803513d): the remaining duration of 803513 on the dummy 500 ms after a Breath cast with 712673 learned (0 without)."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802391,
+      "gate_spell": 712673,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          48169,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          24448,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "spell": 712673,
+      "name": "To The Bone (the debuff raises Magic damage taken: amount of 803513 effect 1 is +2)",
+      "variant": "magic_amount",
+      "label_suffix": "magic_amount",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803513,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "observe_source": "712673 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 803513 on damage of Breath of The North 802391 (AscensionBarbarianEvents.cpp:285, cast at the target); 803513 To The Bone Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 126 (the six magic schools), BasePoints -21 + DieSides 1 = -20, RealPointsPerLevel -1.14583 from BaseLevel 12: under the stock per-level truncation (SpellInfo.cpp:497, G-28) -20 + int32(48 x -1.14583) = -74 at level 60 (the tooltip ${-($803513m1+$803513ppl1)} prints 75; Blood Mage Cursed Blood 803722 has the same effect and reads -74). Breath of The North needs the caster aura 806055 (harness required_aura_steps). 803513 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126, BasePoints -3 + DieSides 1 = -2 in Spell.dbc; Blood Mage Cursed Blood 803722 carries BasePoints +1 on the same effect (+2). Owner ruling Q-bb-9 A (ADR barbarian 0014): the class contract gives 803513 Effect[1] the base of 803722, so the debuff raises the magic damage taken by 2 (the tooltip $803513s2 reads 2 and says increases)."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802450,
+      "gate_spell": 712673,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 600,
+      "expire_ms": 1600,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560530,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "spell": 712673,
+      "name": "To The Bone (a fixed Frost hit on the debuffed dummy is 1.02 times the hit without the talent)",
+      "variant": "magic_hit",
+      "label_suffix": "magic_hit",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560529,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 1000,
+      "tolerance": 0.005,
+      "observe_source": "803513 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (the six magic schools), +2 under the owner ruling Q-bb-9 A (ADR barbarian 0014; Spell.dbc BasePoints -3 + 1 = -2, twin 803722 BasePoints +1). The fixed magic hit is Clanlord's Totem's Frost bonus 560529 (SchoolMask 16): the aura 560530 on the caster casts it on a direct hit for attack power x 0.35 (AscensionRaidDamageAuras.cpp, no die roll). Each phase sets 560530 with amount 0 (no bonus from the Breath's own hit), casts Breath of The North 802391 at the dummy (803513 with 712673 learned, none without), sets 560530 again (its amount recomputed from the attack power, QA Test AP 10031 at +10000 so that the integer hit near 3850 keeps its rounding below 0.03%), then one Ancestral Strike 802450 triggers one 560529 hit: the per-hit mean of uncritical hits (16255 = -100) without the talent, then with it; their ratio is 1.02 within 0.005 (today's -2 would read 0.98). Spell penetration 823764 floors the dummy's magic resistance at 0 in both phases, so the resistance half cannot change the hit.",
+      "learn": [
+        802391
+      ],
+      "setup_casts": [
+        802391
+      ],
+      "setup_wait_ms": 1600,
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10031,
+          0,
+          10000
+        ],
+        [
+          560530,
+          0,
+          0
+        ]
+      ],
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            560530,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 560529,
+          "target": "dummy",
+          "critical": false
+        },
+        "increments": true
+      },
+      "expected": 1020,
+      "expected_ratio": 1.02
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802391,
       "gate_spell": 805812,
       "target": "dummy",
       "cast_power": 100,
@@ -11010,7 +11291,7 @@
     },
     {
       "spell": 501034,
-      "name": "Smash (165% of the weapon roll plus 232, reference attack power)",
+      "name": "Smash (165% of the weapon roll, plus 232 after the percent, reference attack power)",
       "kind": "metric_delta",
       "variant": "weapon_base",
       "label_suffix": "weapon_base",
@@ -11053,15 +11334,15 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 686.86,
-      "tolerance": 30.79,
+      "expected": 541.01,
+      "tolerance": 30.65,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "501034 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 231 + 1 = 232 ($m1, main hand), Effect[2] 31 WEAPON_PERCENT_DAMAGE BasePoints 164 + 1 = 165% ($s3). Effect[0] comes before Effect[2], so the engine adds the flat to the roll before the percent (SpellEffects.cpp:4749-4766, ADR 0010 DBC order; Spell::EffectWeaponDmg): 1.65 x (W + 232). Requires Enraged: neutral Enrage 705213 on the caster in both phases (cast_auras). The Brutality 2H set has no off-hand, so the triggered off-hand Smash 578284 does not strike. Class file weapon item 2531 (2H melee 90.86-127.3, normalized speed 3.3 s) with the reference attack power 379 (reference_stats): normalized weapon roll = 90.86..127.3 + AP / 14 x 3.3. Class tuning 887000 (+6%) and the dummy's armor 528 at level 60 (kept 5500 / (5500 + 528) = 0.9124, Unit::CalcArmorReducedDamage); 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. Bounds are the model's min and max, widened by 1. "
+      "observe_source": "501034 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 231 + 1 = 232 ($m1, main hand), Effect[2] 31 WEAPON_PERCENT_DAMAGE BasePoints 164 + 1 = 165% ($s3). Owner ruling Q-bb-10 A (ADR barbarian 0015): the class contract sets AscensionFlatAfterWeaponPercent on every rank of Smash, Throw Weapon, Brutal Swing, Decapitate, Headhunter's Spear, Barbed Spear, Impaling Spear and Javelin Toss, so the engine applies the percent to the roll and adds the flat after it, as the text reads (SpellEffects.cpp:4743-4747): 1.65 x W + 232. Requires Enraged: neutral Enrage 705213 on the caster in both phases (cast_auras). The Brutality 2H set has no off-hand, so the triggered off-hand Smash 578284 does not strike. Class file weapon item 2531 (2H melee 90.86-127.3, normalized speed 3.3 s) with the reference attack power 379 (reference_stats): normalized weapon roll = 90.86..127.3 + AP / 14 x 3.3. Class tuning 887000 (+6%) and the dummy's armor 528 at level 60 (kept 5500 / (5500 + 528) = 0.9124, Unit::CalcArmorReducedDamage); 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. Bounds are the model's min and max, widened by 1 + 0.001 x max (lot R1 model.py, literal order). Before the ruling the server read 684 and 657 (8230 and 8188 at +20000) in the DBC order."
     },
     {
       "spell": 501034,
-      "name": "Smash off-hand rank 578284 (165% of half the off-hand roll plus half of 232, Dual Wield set, attack power 379)",
+      "name": "Smash off-hand rank 578284 (165% of half the off-hand roll, plus half of 232 after the percent, Dual Wield set, attack power 379)",
       "kind": "metric_delta",
       "variant": "offhand_base",
       "label_suffix": "offhand_base",
@@ -11104,16 +11385,16 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 254.53,
-      "tolerance": 5.25,
+      "expected": 182.46,
+      "tolerance": 5.79,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "578284 (Off-hand Rank 9, requires the off-hand weapon, triggered by 501034 Effect[1]) Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 231 + 1 = 232, Effect[2] 31 WEAPON_PERCENT_DAMAGE BasePoints 164 + 1 = 165% (Spell.dbc). The server halves an off-hand hit (UNIT_MOD_DAMAGE_OFFHAND total percent 0.5, Unit.cpp:600, applied to the weapon roll in CalculateDamage and to the flat in Spell::EffectWeaponDmg, SpellEffects.cpp:4703-4716); the flat comes before the percent in effect order. Off-hand item 2029 (17.325-28.875, normalized speed 2.4) with attack power 379: roll = (17.325..28.875 + 379 / 14 x 2.4) x 0.5 = 41..46, flat 232 x 0.5 = 116, (roll + 116) x 1.65 = 259..267 before class tuning 887000 (+6%) and the dummy's armor 528 (kept 0.9124): 250.54..258.52; bounds widened by 1 + 0.001 x max. Candidate readings: with the flat in the off-hand hit (DBC, expected here) 254.53 +- 5.25; without it (the text: 'plus ... with your main-hand') 65.43..73.41 (69.42 +- 5.06); with the full 232 (no halving) 435.65..443.63. A flat in the off-hand hit is a text and DBC difference that joins Q-bb-10 and the class report, not a fix. Requires Enraged: neutral Enrage 705213 on the caster in both phases (cast_auras). Spell penetration 823764 and 16255 = -100 (no crit).",
+      "observe_source": "578284 (Off-hand Rank 9, requires the off-hand weapon, triggered by 501034 Effect[1]) Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 231 + 1 = 232, Effect[2] 31 WEAPON_PERCENT_DAMAGE BasePoints 164 + 1 = 165% (Spell.dbc). The server halves an off-hand hit (UNIT_MOD_DAMAGE_OFFHAND total percent 0.5, Unit.cpp:600, applied to the weapon roll in CalculateDamage and to the flat in Spell::EffectWeaponDmg, SpellEffects.cpp:4703-4716). Owner ruling Q-bb-10 A (ADR barbarian 0015): the class contract sets AscensionFlatAfterWeaponPercent on every rank of Smash, Throw Weapon, Brutal Swing, Decapitate, Headhunter's Spear, Barbed Spear, Impaling Spear and Javelin Toss, so the engine applies the percent to the roll and adds the flat after it, as the text reads (SpellEffects.cpp:4743-4747): the off-hand ranks of Smash take the same order as the main hand. Off-hand item 2029 (17.325-28.875, normalized speed 2.4) with attack power 379: roll = (17.325..28.875 + 379 / 14 x 2.4) x 0.5 = 41.15..46.92, 1.65 x roll + 116 (232 x 0.5) before class tuning 887000 (+6%) and the dummy's armor 528 (kept 0.9124): 177.85..187.07; bounds widened by 1 + 0.001 x max. Lot P2 read 250 and 256 in the DBC order (1.65 x (roll + 116)). The text puts the flat on the main hand only ('plus ... with your main-hand'); the off-hand flat is a text and DBC difference for the class report, not part of this ruling. Requires Enraged: neutral Enrage 705213 on the caster in both phases (cast_auras). Spell penetration 823764 and 16255 = -100 (no crit).",
       "weapon_set": "Dual Wield"
     },
     {
       "spell": 501034,
-      "name": "Smash (165% of the weapon roll at +20000 attack power)",
+      "name": "Smash (165% of the weapon roll plus 232 at +20000 attack power)",
       "kind": "metric_delta",
       "variant": "weapon_ap",
       "label_suffix": "weapon_ap",
@@ -11156,16 +11437,16 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 8209.93,
-      "tolerance": 38.31,
+      "expected": 8064.08,
+      "tolerance": 38.17,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "501034 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 231 + 1 = 232 ($m1, main hand), Effect[2] 31 WEAPON_PERCENT_DAMAGE BasePoints 164 + 1 = 165% ($s3). Effect[0] comes before Effect[2], so the engine adds the flat to the roll before the percent (SpellEffects.cpp:4749-4766, ADR 0010 DBC order; Spell::EffectWeaponDmg): 1.65 x (W + 232). Requires Enraged: neutral Enrage 705213 on the caster in both phases (cast_auras). The Brutality 2H set has no off-hand, so the triggered off-hand Smash 578284 does not strike. Class file weapon item 2531 (2H melee 90.86-127.3, normalized speed 3.3 s) with the reference attack power 379 (reference_stats): normalized weapon roll = 90.86..127.3 + AP / 14 x 3.3. Class tuning 887000 (+6%) and the dummy's armor 528 at level 60 (kept 5500 / (5500 + 528) = 0.9124, Unit::CalcArmorReducedDamage); 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. Bounds are the model's min and max, widened by 1. ",
+      "observe_source": "501034 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 231 + 1 = 232 ($m1, main hand), Effect[2] 31 WEAPON_PERCENT_DAMAGE BasePoints 164 + 1 = 165% ($s3). Owner ruling Q-bb-10 A (ADR barbarian 0015): the class contract sets AscensionFlatAfterWeaponPercent on every rank of Smash, Throw Weapon, Brutal Swing, Decapitate, Headhunter's Spear, Barbed Spear, Impaling Spear and Javelin Toss, so the engine applies the percent to the roll and adds the flat after it, as the text reads (SpellEffects.cpp:4743-4747): 1.65 x W + 232. Requires Enraged: neutral Enrage 705213 on the caster in both phases (cast_auras). The Brutality 2H set has no off-hand, so the triggered off-hand Smash 578284 does not strike. Class file weapon item 2531 (2H melee 90.86-127.3, normalized speed 3.3 s) with attack power 20379 (reference 379 + 20000): normalized weapon roll = 90.86..127.3 + AP / 14 x 3.3. Class tuning 887000 (+6%) and the dummy's armor 528 at level 60 (kept 5500 / (5500 + 528) = 0.9124, Unit::CalcArmorReducedDamage); 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. Bounds are the model's min and max, widened by 1 + 0.001 x max (lot R1 model.py, literal order). Before the ruling the server read 684 and 657 (8230 and 8188 at +20000) in the DBC order.",
       "player_attack_power": 20000
     },
     {
       "spell": 572614,
-      "name": "Throw Weapon (125% of the ranged roll plus 161, reference ranged attack power)",
+      "name": "Throw Weapon (125% of the ranged roll, plus 161 after the percent, reference ranged attack power)",
       "kind": "metric_delta",
       "variant": "damage_base",
       "label_suffix": "damage_base",
@@ -11202,12 +11483,12 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 296.92,
-      "tolerance": 19.45,
+      "expected": 257.99,
+      "tolerance": 19.41,
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "572614 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 160 + 1 = 161 ($m1), Effect[1] 31 WEAPON_PERCENT_DAMAGE BasePoints 124 + 1 = 125% ($s2); the flat comes first in effect order, so the engine adds it to the ranged roll before the percent (SpellEffects.cpp:4749-4766, ADR 0010 DBC order, Quick Shot 572732 precedent). Class file ranged item 29010 (33-63, normalized speed 2.8), reference ranged attack power 183: W = 33..63 + RAP / 14 x 2.8. Class tuning 887000 (+6%), dummy armor 528 (kept 0.9124), 823764 and 16255 = -100. The dummy stands 10 yd away (SpellRange 54). ",
+      "observe_source": "572614 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 160 + 1 = 161 ($m1), Effect[1] 31 WEAPON_PERCENT_DAMAGE BasePoints 124 + 1 = 125% ($s2). Owner ruling Q-bb-10 A (ADR barbarian 0015): the class contract sets AscensionFlatAfterWeaponPercent on every rank of Smash, Throw Weapon, Brutal Swing, Decapitate, Headhunter's Spear, Barbed Spear, Impaling Spear and Javelin Toss, so the engine applies the percent to the roll and adds the flat after it, as the text reads (SpellEffects.cpp:4743-4747): 1.25 x W + 161. Class file ranged item 29010 (33-63, normalized speed 2.8), reference ranged attack power 183: W = 33..63 + RAP / 14 x 2.8. Class tuning 887000 (+6%), dummy armor 528 (kept 0.9124), 823764 and 16255 = -100. The dummy stands 10 yd away (SpellRange 54). Bounds widened by 1 + 0.001 x max (lot R1 model.py, literal order). Before the ruling the server read 283 and 285 (5147 and 5140 at +20000) in the DBC order.",
       "dummy_distance": 10
     },
     {
@@ -11249,12 +11530,12 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 5132.68,
-      "tolerance": 24.28,
+      "expected": 5093.75,
+      "tolerance": 24.25,
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "572614 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 160 + 1 = 161 ($m1), Effect[1] 31 WEAPON_PERCENT_DAMAGE BasePoints 124 + 1 = 125% ($s2); the flat comes first in effect order, so the engine adds it to the ranged roll before the percent (SpellEffects.cpp:4749-4766, ADR 0010 DBC order, Quick Shot 572732 precedent). Class file ranged item 29010 (33-63, normalized speed 2.8), reference ranged attack power 183: W = 33..63 + RAP / 14 x 2.8. Class tuning 887000 (+6%), dummy armor 528 (kept 0.9124), 823764 and 16255 = -100. The dummy stands 10 yd away (SpellRange 54). ",
+      "observe_source": "572614 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 160 + 1 = 161 ($m1), Effect[1] 31 WEAPON_PERCENT_DAMAGE BasePoints 124 + 1 = 125% ($s2). Owner ruling Q-bb-10 A (ADR barbarian 0015): the class contract sets AscensionFlatAfterWeaponPercent on every rank of Smash, Throw Weapon, Brutal Swing, Decapitate, Headhunter's Spear, Barbed Spear, Impaling Spear and Javelin Toss, so the engine applies the percent to the roll and adds the flat after it, as the text reads (SpellEffects.cpp:4743-4747): 1.25 x W + 161. Class file ranged item 29010 (33-63, normalized speed 2.8), ranged attack power 20183 (reference 183 + 20000): W = 33..63 + RAP / 14 x 2.8. Class tuning 887000 (+6%), dummy armor 528 (kept 0.9124), 823764 and 16255 = -100. The dummy stands 10 yd away (SpellRange 54). Bounds widened by 1 + 0.001 x max (lot R1 model.py, literal order). Before the ruling the server read 283 and 285 (5147 and 5140 at +20000) in the DBC order.",
       "dummy_distance": 10,
       "player_ranged_attack_power": 20000
     },
@@ -12524,7 +12805,16 @@
   "hit_notes": [],
   "conditional_spells": [],
   "weapon_percent_before_flat": [
+    500913,
     500915,
+    500984,
+    500996,
+    500997,
+    500998,
+    500999,
+    501000,
+    501001,
+    501002,
     501003,
     501004,
     501005,
@@ -12533,7 +12823,62 @@
     501008,
     501009,
     501010,
-    501011
+    501011,
+    501027,
+    501028,
+    501029,
+    501030,
+    501031,
+    501032,
+    501033,
+    501034,
+    501035,
+    503088,
+    503089,
+    503090,
+    503091,
+    503092,
+    503093,
+    503402,
+    503403,
+    503404,
+    503405,
+    503406,
+    503407,
+    504217,
+    504712,
+    560555,
+    560556,
+    560557,
+    560558,
+    560559,
+    560881,
+    570724,
+    572614,
+    573228,
+    578277,
+    578278,
+    578279,
+    578280,
+    578281,
+    578282,
+    578283,
+    578284,
+    578285,
+    801755,
+    804136,
+    804137,
+    804414,
+    806876,
+    806877,
+    806878,
+    806879,
+    806880,
+    806881,
+    806905,
+    806906,
+    806907,
+    806908
   ],
   "self_stack_bonus": [],
   "dual_target_effects": [],
