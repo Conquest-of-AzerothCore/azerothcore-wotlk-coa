@@ -6840,6 +6840,1005 @@
       "gate_spell": 92083,
       "cast_power": 100,
       "observe_source": "Ancestral Roar 501062 (and its nine other ranks) Effect[1] 3 SPELL_EFFECT_DUMMY (BasePoints 29, no trigger spell) carries the '$?s92083[ and 1 Fill Level stack]' branch; the Barbarian casts hook adds one stack of Fill Level 805813 (StackAmount 10, Spell.dbc) to the caster when it has Fill Level's helper aura 500061, which 92083 puts on the player (ADR conformance/barbarian/0011). 500061 Effect[0] aura 23 amplitude 2000 also feeds one 805813 stack every 2000 ms from the learn of 92083, with no initial tick: the treatment reads 805813 1600 ms after that learn (expire_ms 1300, so the 1500 ms global cooldown (StartRecoveryTime) of the before phase's roar has ended at the treatment cast; wait_ms 300), before the feed's first stack at 2000 ms. Control of fill_level: the same steps and reads with no enrage, so both roars are refused (CasterAuraState 17, SPELL_FAILED_CASTER_AURASTATE) and no roar runs; the reads stay 0 and 0, so the treatment's stack is not a feed tick. A control, not a counted proof."
+    },
+    {
+      "spell": 705212,
+      "name": "Unified Rage (Ancestral Combat 25% -> 50% while Unbridled Rage is active)",
+      "kind": "hit_ratio",
+      "variant": "unbridled_rage_chance",
+      "label_suffix": "unbridled_rage_chance",
+      "quote": "Your Unbridled Rage now increases your chance to trigger Ancestral Combat by $s1%.",
+      "expected": 1.0,
+      "rate": "proc",
+      "rate_spell": 801783,
+      "expected_points": 25,
+      "observe_spell": 802450,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "learn": [
+          801782
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "learn": [
+          801782,
+          705212
+        ]
+      },
+      "trials": 166,
+      "parts": 266,
+      "expected_source": "705212 Effect[0] aura 107 SPELLMOD_EFFECT2 (misc 12) BasePoints 24 + 1 = +25 flat on Unbridled Rage 801761 (class mask word 0 134217728); 801761 Effect[1] aura 107 SPELLMOD_CHANCE_OF_SUCCESS (misc 18, BasePoints -1 = 0) on Ancestral Combat 801782 (class mask word 1 33554432). Both arms learn 801782 and hold Unbridled Rage 801761 active; the treatment also learns 705212, so the points are the added share of hits followed by a cast of 801783 (F-1 candidate of the plan)."
+    },
+    {
+      "spell": 706558,
+      "name": "Hunting for Sport (armor ignored during Unbridled Rage: 913 -> 929 of 1000)",
+      "kind": "metric_delta",
+      "variant": "armor_ignore",
+      "label_suffix": "armor_ignore",
+      "quote": "While Unbridled Rage is active, your attacks now ignore $s1% of the target's Armor.",
+      "trigger_spell": 60235,
+      "gate_spell": 706558,
+      "setup_actor_aura": 801761,
+      "target": "dummy",
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "metric": "armor_reduced_damage",
+      "fields": {
+        "spell": 501034,
+        "target": "dummy"
+      },
+      "before_expected": 913,
+      "expected": 929,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "observe_source": "706558 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 19 + 1 = 20 ($s1) after lane F4 (ADR barbarian/0008), applied while Unbridled Rage 801761 is on the caster. The dummy (Harvest Golem 36, min_level_armor) has 528 armor; Unit::CalcArmorReducedDamage at level 60 uses the classic constant 85 x 60 + 400 = 5500: 1000 x (1 - (528/5500)/(1 + 528/5500)) = 912.4 -> 913; ignoring 20% leaves 422.4: 1000 x (1 - (422.4/5500)/(1 + 422.4/5500)) = 928.7 -> 929 (regression barbarian-hunting-for-sport-armor-penetration-14185.json). Smash 501034 is read per 1000 (armor_reduced_damage); a no-op trigger carries the phases because Smash's own cast needs an Enrage state and would void the trial. Unbridled Rage 801761 is set on the caster in both phases (the talent is the only variable); the before read is the talent unknown."
+    },
+    {
+      "spell": 706558,
+      "name": "Hunting for Sport (no armor ignored without Unbridled Rage: 913 -> 913)",
+      "kind": "metric_delta",
+      "variant": "no_rage",
+      "label_suffix": "no_rage",
+      "quote": "While Unbridled Rage is active, your attacks now ignore $s1% of the target's Armor.",
+      "trigger_spell": 60235,
+      "gate_spell": 706558,
+      "target": "dummy",
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "metric": "armor_reduced_damage",
+      "fields": {
+        "spell": 501034,
+        "target": "dummy"
+      },
+      "before_expected": 913,
+      "expected": 913,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "observe_source": "706558 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 19 + 1 = 20 ($s1) after lane F4 (ADR barbarian/0008), applied while Unbridled Rage 801761 is on the caster. The dummy (Harvest Golem 36, min_level_armor) has 528 armor; Unit::CalcArmorReducedDamage at level 60 uses the classic constant 85 x 60 + 400 = 5500: 1000 x (1 - (528/5500)/(1 + 528/5500)) = 912.4 -> 913; ignoring 20% leaves 422.4: 1000 x (1 - (422.4/5500)/(1 + 422.4/5500)) = 928.7 -> 929 (regression barbarian-hunting-for-sport-armor-penetration-14185.json). Smash 501034 is read per 1000 (armor_reduced_damage); a no-op trigger carries the phases because Smash's own cast needs an Enrage state and would void the trial. Contrast arm: Unbridled Rage is not on the caster in either phase, so the talent learned in the after phase must leave the armor reduction at 913."
+    },
+    {
+      "spell": 800132,
+      "name": "Thane's Guard (main hand attack time 2200 -> 1571.4 ms with a shield)",
+      "kind": "metric_delta",
+      "variant": "shield_haste",
+      "label_suffix": "shield_haste",
+      "quote": "Gain the Shield proficiency and while wearing a shield you gain $s1% increased attack speed",
+      "trigger_spell": 60235,
+      "gate_spell": 800132,
+      "target": "caster",
+      "weapon_set": "Dual Wield",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2200,
+      "expected": 1571.4285714285716,
+      "expected_gain": -628.5714285714284,
+      "tolerance": 10,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "shield_after_learn": {
+        "item": 17190,
+        "slot": 16,
+        "rejected_before": true
+      },
+      "observe_source": "800132 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 39 + 1 = 40% ($s1), Effect[1] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT MiscValue 1 MiscValueB 64 (shield armor) BasePoints 99 + 1 = 100% ($s2), EquippedItemClass 4 SubClassMask 64 (Spell.dbc); TalentProficiencies {12, 800132, 9116} (AscensionCustomClassData.h:1525) teaches Shield 9116. Shield 17190 Ornate Buckler (item_template: class 4 subclass 6, InventoryType 14, template armor 1377 (worn 1212, see shield_armor), RequiredLevel 42). The Dual Wield weapon set (2029 main hand, no learned 800132) is used because the Ancestry Thane's Guard set learns 800132 itself: the shield equip is refused before the learn (shield_after_learn, rejected_before) and accepted after it. Expected main hand attack time 2200 / 1.40 = 1571.4 ms."
+    },
+    {
+      "spell": 800132,
+      "name": "Thane's Guard (shield armor +100%: gain 2 x 1212)",
+      "kind": "metric_delta",
+      "variant": "shield_armor",
+      "label_suffix": "shield_armor",
+      "quote": "and $s2% increased Armor contribution from your shield.",
+      "trigger_spell": 60235,
+      "gate_spell": 800132,
+      "target": "caster",
+      "weapon_set": "Dual Wield",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 287,
+      "expected": 2711,
+      "expected_gain": 2424,
+      "tolerance": 3,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "shield_after_learn": {
+        "item": 17190,
+        "slot": 16,
+        "rejected_before": true
+      },
+      "observe_source": "800132 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 39 + 1 = 40% ($s1), Effect[1] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT MiscValue 1 MiscValueB 64 (shield armor) BasePoints 99 + 1 = 100% ($s2), EquippedItemClass 4 SubClassMask 64 (Spell.dbc); TalentProficiencies {12, 800132, 9116} (AscensionCustomClassData.h:1525) teaches Shield 9116. Shield 17190 Ornate Buckler (item_template: class 4 subclass 6, InventoryType 14, template armor 1377 (worn 1212, see shield_armor), RequiredLevel 42). The Dual Wield weapon set (2029 main hand, no learned 800132) is used because the Ancestry Thane's Guard set learns 800132 itself: the shield equip is refused before the learn (shield_after_learn, rejected_before) and accepted after it. Expected armor gain after learn and equip: the worn shield armor 1212 (Player::GetItemArmorBySubclass(6), level-scaled by LocalLevelScaling::WornArmorFor, Player.cpp:7354; read 1212 for this item by the Guardian fixture entry 705331) plus 100% of it = 2424, against a gain of 1212 if only the shield counted. Before: 287 measured with the Dual Wield set and no shield."
+    },
+    {
+      "spell": 800132,
+      "name": "Thane's Guard fixture (worn shield 17190 armor of subclass 6: 0 -> 1212)",
+      "kind": "metric_delta",
+      "variant": "fixture_shield_sub6",
+      "label_suffix": "fixture_shield_sub6",
+      "quote": "and $s2% increased Armor contribution from your shield.",
+      "trigger_spell": 60235,
+      "gate_spell": 800132,
+      "target": "caster",
+      "weapon_set": "Dual Wield",
+      "metric": "item_armor_by_subclass",
+      "fields": {
+        "subclass": 6
+      },
+      "before_expected": 0,
+      "expected": 1212,
+      "expected_gain": 1212,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "shield_after_learn": {
+        "item": 17190,
+        "slot": 16,
+        "rejected_before": true
+      },
+      "observe_source": "Fixture state, not a claim: the worn shield armor read by Player::GetItemArmorBySubclass(6) is 1212 once 800132 is learned and the shield is equipped (Guardian fixture entry 705331 reads 1212 for the same item); it grounds the shield_armor expectation 2 x 1212."
+    },
+    {
+      "spell": 706558,
+      "name": "Hunting for Sport (damage vs 2528 armor while Unbridled Rage is active: x1.0672)",
+      "kind": "hit_ratio",
+      "variant": "armor_ratio",
+      "label_suffix": "armor_ratio",
+      "quote": "While Unbridled Rage is active, your attacks now ignore $s1% of the target's Armor.",
+      "observe_spell": 501034,
+      "critical": false,
+      "trials": 155,
+      "parts": 5,
+      "expected": 1.0672125917260449,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            2000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            2000
+          ]
+        ],
+        "learn": [
+          706558
+        ]
+      },
+      "expected_source": "706558 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 19 + 1 = 20 ($s1) after lane F4 (ADR barbarian/0008), applied while Unbridled Rage 801761 is on the caster. The dummy (Harvest Golem 36, min_level_armor) has 528 armor; Unit::CalcArmorReducedDamage at level 60 uses the classic constant 85 x 60 + 400 = 5500: 1000 x (1 - (528/5500)/(1 + 528/5500)) = 912.4 -> 913; ignoring 20% leaves 422.4: 1000 x (1 - (422.4/5500)/(1 + 422.4/5500)) = 928.7 -> 929 (regression barbarian-hunting-for-sport-armor-penetration-14185.json). Smash 501034 is read per 1000 (armor_reduced_damage); a no-op trigger carries the phases because Smash's own cast needs an Enrage state and would void the trial. Fixture: Lesser Armor 673 effect 0 set to 2000 on the dummy (armor 2528 = 528 + 2000, a fixture size as in Icebound Ancestry 705216), Unbridled Rage 801761 held in both arms (its +10% Physical cancels in the ratio). Armor 2528 sits below the armor penetration cap of Unit::CalcArmorReducedDamage (min((armor + 5500) / 3, armor) = armor up to 2750), so 20% of the whole armor is ignored: damage kept = 5500 / (5500 + armor), without the talent 5500/8028, with 20% ignored (armor 2022.4) 5500/7522.4, ratio 8028 / 7522.4 = 1.0672 (an unaffected server reads 1.0)."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 501062,
+      "gate_spell": 705162,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "spell": 705162,
+      "name": "Uniting Voice (Ancestral Roar hastes a grouped ally by 5%)",
+      "variant": "ally_haste",
+      "label_suffix": "ally_haste",
+      "quote": "Casting Ancestral Roar now increases haste of party and raid members by $560946s1% for $560946d.",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3200,
+      "expected": 3047.6190476190477,
+      "expected_gain": -152.3809523809523,
+      "tolerance": 5,
+      "observe_source": "705162 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 560946 on an outgoing damage critical hit or a cast of Ancestral Roar (spell_proc, AscensionBarbarianEvents.cpp:183, 317); 560946 Uniting Voice Effect[0] 65 APPLY_AREA_AURA_RAID aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 4 + 1 = 5% ($560946s1), DurationIndex 18 = 20000 ms ($560946d), EffectRadiusIndex 12, TargetA 22 TargetB 30 (Spell.dbc, SpellDuration.dbc). A grouped ally 3 yd from the caster reads its main hand attack time after a cast of Ancestral Roar 501062 without 705162 (3200 ms) and after one with it learned (3200 / 1.05 = 3047.6 ms); the Roar cast carries the Enrage state marker 705213 (class cast_auras)."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 501062,
+      "gate_spell": 705162,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "spell": 705162,
+      "name": "Uniting Voice (the ally's buff lasts 20 s)",
+      "variant": "ally_duration",
+      "label_suffix": "ally_duration",
+      "quote": "Casting Ancestral Roar now increases haste of party and raid members by $560946s1% for $560946d.",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 560946
+      },
+      "before_expected": 0,
+      "expected": 18400,
+      "expected_gain": 18400,
+      "tolerance": 300,
+      "observe_source": "705162 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 560946 on an outgoing damage critical hit or a cast of Ancestral Roar (spell_proc, AscensionBarbarianEvents.cpp:183, 317); 560946 Uniting Voice Effect[0] 65 APPLY_AREA_AURA_RAID aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 4 + 1 = 5% ($560946s1), DurationIndex 18 = 20000 ms ($560946d), EffectRadiusIndex 12, TargetA 22 TargetB 30 (Spell.dbc, SpellDuration.dbc). The grouped ally's remaining duration of 560946 1600 ms after the Roar cast (the raid area aura reaches the ally on its next update) is the full 20000 ms ($560946d) less that wait, so 18400 within 300; 0 without 705162."
+    },
+    {
+      "spell": 705162,
+      "name": "Uniting Voice (does not stack with Monster Hunting 300872)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 501062,
+      "gate_spell": 705162,
+      "target": "caster",
+      "phase_auras": [
+        [
+          300872,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3272.7272727272725,
+      "expected": 3272.7272727272725,
+      "expected_gain": 0,
+      "tolerance": 5,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "observe_source": "705162 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 560946 on an outgoing damage critical hit or a cast of Ancestral Roar (spell_proc, AscensionBarbarianEvents.cpp:183, 317); 560946 Uniting Voice Effect[0] 65 APPLY_AREA_AURA_RAID aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 4 + 1 = 5% ($560946s1), DurationIndex 18 = 20000 ms ($560946d), EffectRadiusIndex 12, TargetA 22 TargetB 30 (Spell.dbc, SpellDuration.dbc). data/sql/updates/pending_db_world/rev_20260908_06_barbarian_completion.sql:312-313 puts 560946 in spell_group 2000182 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) with Monster Hunting 300872 and Ancestral Fury 804731, aura 192 +10% each. The caster holds Monster Hunting (phase aura) in both phases: its main hand attack time is 3600 / 1.10 = 3272.7 ms after a Roar cast without 705162 and must stay 3272.7 after one with it (the stronger amount only), not 3600 / 1.155."
+    },
+    {
+      "spell": 705162,
+      "name": "Uniting Voice (a critical strike extends the buff by 1 s)",
+      "kind": "metric_delta",
+      "variant": "crit_extension",
+      "label_suffix": "crit_extension",
+      "quote": "Critical strikes extend the duration of the buff by $/1000;573259s1 sec.",
+      "trigger_spell": 560558,
+      "gate_spell": 705162,
+      "setup_casts": [
+        501062
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 560946
+      },
+      "before_expected": 0,
+      "expected": 17885,
+      "after_at_least": 17585,
+      "after_at_most": 18185,
+      "wait_ms": 1500,
+      "expire_ms": 1000,
+      "observe_source": "705162 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 560946 on an outgoing damage critical hit or a cast of Ancestral Roar (spell_proc, AscensionBarbarianEvents.cpp:183, 317); 560946 Uniting Voice Effect[0] 65 APPLY_AREA_AURA_RAID aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 4 + 1 = 5% ($560946s1), DurationIndex 18 = 20000 ms ($560946d), EffectRadiusIndex 12, TargetA 22 TargetB 30 (Spell.dbc, SpellDuration.dbc). 573259 Effect[0] misc 560946 base 999 + 1 = +1000 ms ($/1000;573259s1); AscensionBarbarianEvents.cpp:317 extends 560946 by 1000 ms per outgoing damage critical hit. 705162 stays learned in both phases; the after phase casts Ancestral Roar (the buff, 20000 ms), waits 1600 ms, then a forced ranged critical Barbed Spear 560558 and reads the remaining duration 1500 ms later: 20000 + 1000 - elapsed (measured). Without the extension the read would be 1000 ms lower."
+    },
+    {
+      "spell": 705162,
+      "name": "Uniting Voice (control: alone it hastes the caster by 5%)",
+      "kind": "metric_delta",
+      "variant": "stack_cap_control",
+      "label_suffix": "stack_cap_control",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 501062,
+      "gate_spell": 705162,
+      "target": "caster",
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3600,
+      "expected": 3428.5714285714284,
+      "expected_gain": -171.42857142857156,
+      "tolerance": 5,
+      "observe_source": "705162 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 560946 on an outgoing damage critical hit or a cast of Ancestral Roar (spell_proc, AscensionBarbarianEvents.cpp:183, 317); 560946 Uniting Voice Effect[0] 65 APPLY_AREA_AURA_RAID aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 4 + 1 = 5% ($560946s1), DurationIndex 18 = 20000 ms ($560946d), EffectRadiusIndex 12, TargetA 22 TargetB 30 (Spell.dbc, SpellDuration.dbc). Control arm of the stack cap: without Monster Hunting the Roar cast hastes the caster itself (party member) from 3600 ms to 3600 / 1.05 = 3428.6 ms, so the unchanged 3272.7 of the stack_cap entry is the cap, not a missing buff."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802391,
+      "gate_spell": 712673,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          48169,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          24448,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "spell": 712673,
+      "name": "To The Bone (Breath of the North reduces Shadow resistance 130 -> 56)",
+      "variant": "resist_reduction",
+      "label_suffix": "resist_reduction",
+      "quote": "Damage dealt by Breath of the North now reduces enemies' resistances by ${-($803513m1+$803513ppl1)}",
+      "metric": "resistance",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 130,
+      "expected": 56,
+      "expected_gain": -74,
+      "tolerance": 0,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 4
+            },
+            "before_expected": 90,
+            "expected": 16,
+            "tolerance": 0,
+            "source": "803513 E0 aura 22 MiscValue 126 reduces all six magic resistances (Frost school 4: 90 - 74 = 16)."
+          }
+        ]
+      },
+      "observe_source": "712673 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 803513 on damage of Breath of The North 802391 (AscensionBarbarianEvents.cpp:285, cast at the target); 803513 To The Bone Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 126 (the six magic schools), BasePoints -21 + DieSides 1 = -20, RealPointsPerLevel -1.14583 from BaseLevel 12: under the stock per-level truncation (SpellInfo.cpp:497, G-28) -20 + int32(48 x -1.14583) = -74 at level 60 (the tooltip ${-($803513m1+$803513ppl1)} prints 75; Blood Mage Cursed Blood 803722 has the same effect and reads -74). Breath of The North needs the caster aura 806055 (harness required_aura_steps). Precondition fixtures on the dummy: Shadow Protection 48169 (+130 Shadow) and Frost Resistance 24448 (+90 Frost), so that Unit::GetResistance does not clamp at 0; read 500 ms after a Breath cast with 712673 learned against the same cast without it."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802391,
+      "gate_spell": 805812,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "spell": 805812,
+      "name": "Frost Giant's Fury (one-handed: attack time 2200 -> 2000 ms)",
+      "variant": "haste_1h",
+      "label_suffix": "haste_1h",
+      "quote": "Casting Breath of the North now grants you $570106s1% melee attack speed,",
+      "weapon_set": "Dual Wield",
+      "before_expected": 2200,
+      "expected": 2000,
+      "expected_gain": -200,
+      "tolerance": 5,
+      "observe_source": "805812 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 570106 (AscensionBarbarianCompletion.cpp:484-488, talent(805812, 570106) on a cast of Breath of The North 802391, SpellFamilyFlags[1] 16777216); 570106 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 9 + 1 = 10% ($570106s1), DurationIndex 31 = 8000 ms ($570106d); a two-handed weapon also adds 570222 aura 138 BasePoints 19 + 1 = 20% ($570222s1, EquippedItemClass 2) (Completion.cpp:486-487). Each aura 138 divides the attack time by its own factor. Breath needs the caster aura 806055 (harness required_aura_steps).Dual Wield weapon set (one-hand 2029, speed 2200 ms): 2200 / 1.10 = 2000 ms after a Breath cast with 805812 learned, 2200 without."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802391,
+      "gate_spell": 805812,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "spell": 805812,
+      "name": "Frost Giant's Fury (two-handed: attack time 3600 -> 2727.3 ms)",
+      "variant": "haste_2h",
+      "label_suffix": "haste_2h",
+      "quote": "plus an additional $570222s1% when using a two-handed weapon,",
+      "before_expected": 3600,
+      "expected": 2727.272727272727,
+      "expected_gain": -872.727272727273,
+      "tolerance": 5,
+      "observe_source": "805812 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 570106 (AscensionBarbarianCompletion.cpp:484-488, talent(805812, 570106) on a cast of Breath of The North 802391, SpellFamilyFlags[1] 16777216); 570106 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 9 + 1 = 10% ($570106s1), DurationIndex 31 = 8000 ms ($570106d); a two-handed weapon also adds 570222 aura 138 BasePoints 19 + 1 = 20% ($570222s1, EquippedItemClass 2) (Completion.cpp:486-487). Each aura 138 divides the attack time by its own factor. Breath needs the caster aura 806055 (harness required_aura_steps).Ancestry two-hand set (2531, speed 3600 ms): 3600 / 1.10 / 1.20 = 2727.3 ms after a Breath cast, 3600 without; the one-hand entry reads only the 10%."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802391,
+      "gate_spell": 805812,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 570106
+      },
+      "spell": 805812,
+      "name": "Frost Giant's Fury (the haste lasts 8 s)",
+      "variant": "haste_duration",
+      "label_suffix": "haste_duration",
+      "quote": "for $570106d.",
+      "before_expected": 0,
+      "expected": 7500,
+      "expected_gain": 7500,
+      "tolerance": 1000,
+      "observe_source": "805812 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 570106 (AscensionBarbarianCompletion.cpp:484-488, talent(805812, 570106) on a cast of Breath of The North 802391, SpellFamilyFlags[1] 16777216); 570106 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 9 + 1 = 10% ($570106s1), DurationIndex 31 = 8000 ms ($570106d); a two-handed weapon also adds 570222 aura 138 BasePoints 19 + 1 = 20% ($570222s1, EquippedItemClass 2) (Completion.cpp:486-487). Each aura 138 divides the attack time by its own factor. Breath needs the caster aura 806055 (harness required_aura_steps).The remaining duration of 570106 on the caster 500 ms after the cast, 8000 ms - the wait."
+    },
+    {
+      "spell": 804729,
+      "name": "Ancestor's Call (teaches Ancestor's Call 804834)",
+      "kind": "metric_delta",
+      "variant": "teaches",
+      "label_suffix": "teaches",
+      "quote": "Teaches you Ancestor's Call.",
+      "trigger_spell": 60235,
+      "gate_spell": 804729,
+      "target": "caster",
+      "specialization": 3,
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 804834
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "804729 Ancestor's Call (CharacterAdvancement 31153, spec 3 ANCESTRY): AscensionTaughtAbilityData.h { 12, 3, 0, 804729, 804834 } teaches Ancestor's Call 804834 through SynchronizeTaughtAbilities while the Ancestry specialization 3 is active; 804834 Effect[0] SPELL_EFFECT_SUMMON_PET (56) MiscValue 51265 (Honored Ancestor); AscensionBarbarian::Ancestor accepts exactly that entry in the guardian pet slot. Specialization 3 is set before the before phase; knows_spell 804834 reads 0 before and 1 after a real learn of 804729."
+    },
+    {
+      "spell": 804834,
+      "name": "Ancestor's Call (casting 804834 calls one Honored Ancestor)",
+      "kind": "metric_delta",
+      "variant": "summons",
+      "label_suffix": "summons",
+      "quote": "Call an Honored Ancestor to aid you in battle until dismissed that scales with your Agility and attack power.",
+      "trigger_spell": 804834,
+      "gate_spell": 804729,
+      "target": "caster",
+      "specialization": 3,
+      "cast_in_before": false,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 51265
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804729 Ancestor's Call (CharacterAdvancement 31153, spec 3 ANCESTRY): AscensionTaughtAbilityData.h { 12, 3, 0, 804729, 804834 } teaches Ancestor's Call 804834 through SynchronizeTaughtAbilities while the Ancestry specialization 3 is active; 804834 Effect[0] SPELL_EFFECT_SUMMON_PET (56) MiscValue 51265 (Honored Ancestor); AscensionBarbarian::Ancestor accepts exactly that entry in the guardian pet slot. The Honored Ancestor 51265 is counted as an owned creature of the caster 1500 ms after a real cast of 804834, taught by the learn (0 before)."
+    },
+    {
+      "spell": 804834,
+      "name": "Ancestor's Call (Barbaric Whirl makes the Honored Ancestor cast Ancestral Whirl 804756)",
+      "kind": "metric_delta",
+      "variant": "whirl_mimic",
+      "label_suffix": "whirl_mimic",
+      "quote": "Whenever you use Barbaric Whirl or Whirling Advance, your Honored Ancestor mimics it.",
+      "trigger_spell": 500453,
+      "gate_spell": 804729,
+      "learn": [
+        804834
+      ],
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_casts": [
+        804834
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "entry": 51265,
+        "spell": 804756
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "observe_source": "804729 Ancestor's Call (CharacterAdvancement 31153, spec 3 ANCESTRY): AscensionTaughtAbilityData.h { 12, 3, 0, 804729, 804834 } teaches Ancestor's Call 804834 through SynchronizeTaughtAbilities while the Ancestry specialization 3 is active; 804834 Effect[0] SPELL_EFFECT_SUMMON_PET (56) MiscValue 51265 (Honored Ancestor); AscensionBarbarian::Ancestor accepts exactly that entry in the guardian pet slot. AscensionBarbarianAbilities.cpp:150-152: when a non-triggered Barbaric Whirl (500002, 500450-500453) finishes, the Honored Ancestor casts 804756 at itself. The Honored Ancestor is summoned in the before phase only (setup_only_before); Barbaric Whirl 500453 is cast only in the after phase, so the Ancestor's casts of 804756 read 0 without the Whirl and 1 after it."
+    },
+    {
+      "spell": 705221,
+      "name": "Rage of the North (ally_ale)",
+      "kind": "metric_delta",
+      "variant": "ally_ale",
+      "label_suffix": "ally_ale",
+      "quote": "In addition, casting Ale of the God-King now casts it on an additional nearby allied player within $573077a1 yds.",
+      "trigger_spell": 573064,
+      "gate_spell": 705221,
+      "learn": [
+        573064,
+        804834
+      ],
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_casts": [
+        804834
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 573077
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705221 Rage of the North Effect[0] aura 107 ADD_FLAT_MODIFIER misc 4 SPELLMOD_CHARGES BasePoints 9 + 1 = 10 on class mask word 2 2097152 (Ale of The God-King family); Effect[1] aura 42 trigger 573077 (Spell.dbc). AscensionBarbarianAbilities.cpp:153-173: after a non-triggered Ale cast with 705221 known the nearest living grouped friendly player within 30 yd in line of sight receives 573077 (Ale helper, ProcCharges 10). An Honored Ancestor is called first (Ale targets the caster's pet); a grouped ally 3 yd away reads the helper aura 573077 after a real cast of Ale 573064."
+    },
+    {
+      "spell": 705221,
+      "name": "Rage of the North (ally_ale_charges)",
+      "kind": "metric_delta",
+      "variant": "ally_ale_charges",
+      "label_suffix": "ally_ale_charges",
+      "quote": "Increases the amount of attacks that can trigger your Ale of The God-King by $s1.",
+      "trigger_spell": 573064,
+      "gate_spell": 705221,
+      "learn": [
+        573064,
+        804834
+      ],
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_casts": [
+        804834
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 573077
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705221 Rage of the North Effect[0] aura 107 ADD_FLAT_MODIFIER misc 4 SPELLMOD_CHARGES BasePoints 9 + 1 = 10 on class mask word 2 2097152 (Ale of The God-King family); Effect[1] aura 42 trigger 573077 (Spell.dbc). AscensionBarbarianAbilities.cpp:153-173: after a non-triggered Ale cast with 705221 known the nearest living grouped friendly player within 30 yd in line of sight receives 573077 (Ale helper, ProcCharges 10). An Honored Ancestor is called first (Ale targets the caster's pet); a grouped ally 3 yd away reads the helper aura 573077 after a real cast of Ale 573064."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 804737,
+      "name": "Clanlord's Totem (additional Frost damage: attack power term 0.35)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "quote": "The totem emanates an aura for $560530d, causing allied players within $a3 yds to deal ${$AP*0.35} additional damage as Frost damage when they deal direct damage",
+      "expected": 0.35,
+      "observe_spell": 560529,
+      "learn": [
+        560558
+      ],
+      "cast_spell": 560558,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 560530,
+            "target": "caster"
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 560530,
+            "target": "caster"
+          }
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.35,
+        "source": "tooltip ${$AP*0.35} of Clanlord's Totem 804737",
+        "done_factor": true
+      },
+      "expected_source": "804737 Clanlord's Totem Effect[2] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE (142) of 560530 on the raid area around the caster (TargetA 22, TargetB 56, EffectRadiusIndex 12); 560530 Effect[0] aura 231 PROC_TRIGGER_SPELL_WITH_VALUE of 560529 (Frost, SchoolMask 16), AscensionRaidDamageAuras.cpp: aura_ascension_raid_damage_aura sets the amount to attack power x 0.35 of the aura's caster and the aura's owner casts 560529 on a hostile direct hit (spell_proc 560530 ProcFlags 69972, rev_20260930_90_raid_damage_auras_proc.sql). Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment) before the aura 560530 is set on the caster; the per-hit difference of 560529 after a Barbed Spear 560558 at the dummy is 0.35 x the read attack-power difference x the damage-done factor read before every cast. Spell penetration 823764 in both arms."
+    },
+    {
+      "spell": 804737,
+      "name": "Clanlord's Totem (totem_duration)",
+      "kind": "cast_applies_aura",
+      "variant": "totem_duration",
+      "label_suffix": "totem_duration",
+      "quote": "Drop the Clanlord's Totem at the target location where it will remain for $d.",
+      "expected_ms": 15000,
+      "applied_aura": 804737,
+      "target": "ally",
+      "cast_spell": 804737,
+      "cast_target": "ally",
+      "observe_source": "804737 Clanlord's Totem (Spell.dbc): Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA (27) aura 281 MOD_HONOR_GAIN_PCT BasePoints 49 + 1 = 50 ($s2) in a dynamic object of EffectRadiusIndex 10, DurationIndex 8 ($d); Effect[2] TRIGGER_SPELL_WITH_VALUE 560530 (DurationIndex 8 = 15000 ms) on the raid area around the caster, which triggers Exhaustion 573255 (DurationIndex 3 = 60000 ms, ExcludeCasterAuraSpell of 804737). A real cast of 804737 with a grouped ally reads the aura 804737 absent before the cast, present after, and an expiry pair around 15000 ms."
+    },
+    {
+      "spell": 804737,
+      "name": "Clanlord's Totem (aura_duration)",
+      "kind": "cast_applies_aura",
+      "variant": "aura_duration",
+      "label_suffix": "aura_duration",
+      "quote": "The totem emanates an aura for $560530d,",
+      "expected_ms": 15000,
+      "applied_aura": 560530,
+      "target": "ally",
+      "cast_spell": 804737,
+      "cast_target": "ally",
+      "observe_source": "804737 Clanlord's Totem (Spell.dbc): Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA (27) aura 281 MOD_HONOR_GAIN_PCT BasePoints 49 + 1 = 50 ($s2) in a dynamic object of EffectRadiusIndex 10, DurationIndex 8 ($d); Effect[2] TRIGGER_SPELL_WITH_VALUE 560530 (DurationIndex 8 = 15000 ms) on the raid area around the caster, which triggers Exhaustion 573255 (DurationIndex 3 = 60000 ms, ExcludeCasterAuraSpell of 804737). A real cast of 804737 with a grouped ally reads the aura 560530 absent before the cast, present after, and an expiry pair around 15000 ms."
+    },
+    {
+      "spell": 804737,
+      "name": "Clanlord's Totem (exhaustion_duration)",
+      "kind": "cast_applies_aura",
+      "variant": "exhaustion_duration",
+      "label_suffix": "exhaustion_duration",
+      "quote": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
+      "expected_ms": 60000,
+      "applied_aura": 573255,
+      "target": "ally",
+      "cast_spell": 804737,
+      "cast_target": "ally",
+      "observe_source": "804737 Clanlord's Totem (Spell.dbc): Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA (27) aura 281 MOD_HONOR_GAIN_PCT BasePoints 49 + 1 = 50 ($s2) in a dynamic object of EffectRadiusIndex 10, DurationIndex 8 ($d); Effect[2] TRIGGER_SPELL_WITH_VALUE 560530 (DurationIndex 8 = 15000 ms) on the raid area around the caster, which triggers Exhaustion 573255 (DurationIndex 3 = 60000 ms, ExcludeCasterAuraSpell of 804737). A real cast of 804737 with a grouped ally reads the aura 573255 absent before the cast, present after, and an expiry pair around 60000 ms."
+    },
+    {
+      "spell": 806229,
+      "name": "Ancestral Evolution (the caster reflects 20% of the damage the dummy deals)",
+      "kind": "metric_delta",
+      "variant": "reflect",
+      "label_suffix": "reflect",
+      "quote": "Honor your ancestor's and gain their blessing, allowing all party and raid members to reflect ${$m1}% of all damage taken for $d.",
+      "trigger_spell": 806229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 4,
+        "gap_ms": 1500,
+        "lead_ms": 1000,
+        "hit": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806229,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 80,
+      "after_at_least": 79,
+      "after_at_most": 81,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "806229 Ancestral Evolution Effect[0] APPLY_AREA_AURA_RAID (65) aura 4 DUMMY BasePoints 19 + 1 = 20 ($m1) DurationIndex 18 (Spell.dbc); aura_ascension_ancestral_evolution (AscensionBarbarianEvents.cpp:73-112, spell_proc 806229 ProcFlags 1048576 Chance 100): the aura's owner deals amount percent of each hit it takes to the attacker as a damage with the aura's school mask. The dummy casts Damage 100 (TEST) 2653 (Fire, 99 + 1 = 100) at the caster 4 times; the damage log of 806229 on the dummy is read (0 in the before phase, which does not cast the trigger)."
+    },
+    {
+      "spell": 500995,
+      "name": "War Cry (a grouped ally holds Exhaustion after the cast)",
+      "kind": "metric_delta",
+      "variant": "exh_applied",
+      "label_suffix": "exh_applied",
+      "quote": "Allies cannot benefit from this spell again for $572126d.",
+      "trigger_spell": 500995,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 572126
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500995 War Cry (Spell.dbc): ExcludeTargetAuraSpell 572126, Effect[0..2] TargetA 56 UNIT_RAID_AREA within EffectRadiusIndex 20; 572126 Exhaustion DurationIndex 5 ($572126d), ToolTip 'Cannot benefit from War Cry.'. No script, spell_linked_spell or SQL row in this tree applies 572126 (grep of src and data/sql/updates). A grouped ally 3 yd from the caster reads the aura 572126 after a real cast of 500995."
+    },
+    {
+      "spell": 500995,
+      "name": "War Cry (a grouped ally 23 yd away holds the aura)",
+      "kind": "metric_delta",
+      "variant": "radius_in",
+      "label_suffix": "radius_in",
+      "quote": "and attack power by ${$m2+0} of party and raid members within $a1 yds for $d.",
+      "trigger_spell": 500995,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500995
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500995 War Cry Effect[0..2] TargetA 56 UNIT_RAID_AREA, EffectRadiusIndex 20 = 25 yd (SpellRadius.dbc RadiusMax 25.0, the $a1 of the tooltip), MaxAffectedTargets 25. A real cast, then the grouped ally's aura 500995 read after 800 ms (absent before: the before phase does not cast). The area search adds the units' reach to the radius (Inspiring Presence 705352 on the Guardian took 98 yd in and 106 out for 100). The ally stands 23 yd away. ",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 23,
+            "expected": 23,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 23 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 23
+      }
+    },
+    {
+      "spell": 500995,
+      "name": "War Cry (a grouped ally 30 yd away does not hold the aura)",
+      "kind": "metric_delta",
+      "variant": "radius_out",
+      "label_suffix": "radius_out",
+      "quote": "and attack power by ${$m2+0} of party and raid members within $a1 yds for $d.",
+      "trigger_spell": 500995,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500995
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500995 War Cry Effect[0..2] TargetA 56 UNIT_RAID_AREA, EffectRadiusIndex 20 = 25 yd (SpellRadius.dbc RadiusMax 25.0, the $a1 of the tooltip), MaxAffectedTargets 25. A real cast, then the grouped ally's aura 500995 read after 800 ms (absent before: the before phase does not cast). The area search adds the units' reach to the radius (Inspiring Presence 705352 on the Guardian took 98 yd in and 106 out for 100). The ally stands 30 yd away. ",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 30,
+            "expected": 30,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 30 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 30
+      }
+    },
+    {
+      "spell": 712429,
+      "name": "Rally Behind Me! (a second Warband within 90 s is refused)",
+      "kind": "metric_delta",
+      "variant": "second_use_refused",
+      "label_suffix": "second_use_refused",
+      "quote": "Can only occur once every 1.5 min.",
+      "trigger_spell": 560883,
+      "gate_spell": 712429,
+      "setup_casts": [
+        560883
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 560883
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "expected_gain": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionBarbarianCompletion.cpp:511-515: with 712429 known, the first Warband 560883 clears its cooldown and starts a 90000 ms cooldown on 712429 (Warband RecoveryTime 90000 ms). 712429 stays known in both phases; the before phase attempts Warband as the first use (accepted, 0), the after phase makes one setup cast (the free use) and attempts again within the window: refused with SPELL_FAILED_NOT_READY 67."
     }
   ],
   "player_observations": [],
