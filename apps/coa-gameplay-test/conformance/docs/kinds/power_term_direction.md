@@ -59,6 +59,9 @@ Options (ADR 1269; without them the scenario, model and verdict text stay byte-i
   the start, and `cast_power` is required and must pay both flat costs. It refuses `talent`, `hit_spell` and
   `sample`. The alert texts name the control spell and the cast spell instead of the passive.
 - `hit_spell`: the spell whose non-critical damage on the dummy is read (default `cast_spell`).
+- `dummy_distance` (ADR 1642, provisional): the dummy stands this many yards from the caster (a number above 0 and at
+  most 100, the `metric_delta` limit) instead of the default 3, for a cast spell with a minimum range; the contract
+  says "at the dummy N yd away". Refused with `sample: "absorb"` (that cast is on the caster).
 - `cast_power`: the caster's power of the cast spell's type is set to this value before each cast (refused below its
   flat cost).
 - `sample: "absorb"` with `strike_spell` and `refill_spell`: `cast_spell` effect 0 is `SPELL_AURA_SCHOOL_ABSORB`, cast
@@ -84,7 +87,8 @@ Felsworn (ADR 1269): Felcaked Blades 574145 and Felblade 574146 on Sargeron Smit
 Barrier 707527 with Infernal Constitution 805256, Ray of Pain 54416 and Full Heal 17683.
 
 Barbarian (ADR 1620): Brutal Form 705235 on Born in Blood 560521 (`sample: "heal"`), +300 Agility with the attack
-power held equal (530003 and 9141).
+power held equal (530003 and 9141). Power Tosser 570242 on Throw Weapon 572614 (ADR 1642): `dummy_distance` 15, since
+Throw Weapon's range is 5 to 30 yd (SpellRange 54).
 
 Guardian (ADR 1540): Footman's Call 705376 on Pulverize 800311, QA Test +100 Block Value 10037 at 10 stacks (+1000
 block value), `power_settle_ms` 1100 for the 1 s refresh of 707662's dynamic amount. Ram 573211 (ADR 1542): its own
