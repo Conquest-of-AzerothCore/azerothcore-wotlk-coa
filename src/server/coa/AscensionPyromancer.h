@@ -57,6 +57,7 @@ std::list<Unit*> Allies(Player* player, Unit* center, float range, uint32 count)
 uint32 Highest(Player* player, uint32 root);
 void Reduce(Player* player, uint32 root, int32 milliseconds);
 void ReducePercent(Player* player, uint32 root, uint32 percent);
+void ReduceShareOfFullCooldown(Player* player, uint32 spell, uint32 percent);
 void ExtendOwned(Player* player, Unit* target, uint32 root, uint32 milliseconds, uint32 cap);
 void SyncBlazeHealingReduction(Player* player, Unit* target, Aura const* blaze);
 uint32 Burning(Player* player, Unit* target);

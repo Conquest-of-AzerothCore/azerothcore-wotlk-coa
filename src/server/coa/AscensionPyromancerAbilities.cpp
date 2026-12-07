@@ -201,8 +201,7 @@ class pyromancer_spells : public AllSpellScript
                     uint32 percent = 5;
                     if (extra && Named(sSpellMgr->GetSpellInfo(pair.first), 802168))
                         percent += extra;
-                    uint32 const delay = player->GetSpellCooldownDelay(pair.first);
-                    player->ModifySpellCooldown(pair.first, -int32(CalculatePct(delay, percent)));
+                    ReduceShareOfFullCooldown(player, pair.first, percent);
                 }
         }
         if (spell->GetScriptValue(524707))
