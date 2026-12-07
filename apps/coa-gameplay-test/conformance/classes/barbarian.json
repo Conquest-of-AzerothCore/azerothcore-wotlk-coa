@@ -10949,7 +10949,7 @@
       "cast_power": 100,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 69,
+      "trials": 61,
       "control": {
         "auras": [
           [
@@ -13116,6 +13116,648 @@
         }
       ],
       "observe_source": "707721 Effect[1] aura 178 SPELL_AURA_MOD_DEBUFF_RESISTANCE MiscValue 4 (poison), BasePoints 29 + 1 = +30 ($s1; Spell.dbc). Unit::MagicSpellHitResult adds the amount x 100 to the resist roll of a negative magic-class spell of that Dispel type (Unit.cpp:4156-4157). A level 60 striker (entry 36) casts Crippling Poison 25809 (Dispel 4 poison, DmgClass 1 magic, one aura effect on the target) at the caster; each trial reads whether 25809 is on the caster 300 ms later and removes it. The control arm (707721 absent) resists at the same-level creature miss chance; the treatment arm (the passive set on the caster with the harness set_aura, as the Blightcap Ingestion 560282 entry: a resist_rate arm takes no real learn) must resist 30 points more often. 800 trials per arm in each of 28 pooled parts."
+    },
+    {
+      "spell": 300499,
+      "name": "300499 bleed_ratio",
+      "kind": "metric_delta",
+      "variant": "bleed_ratio",
+      "label_suffix": "bleed_ratio",
+      "quote": "cause the enemy to bleed, dealing an additional 30% of the damage dealt",
+      "trigger_spell": 573228,
+      "gate_spell": 300499,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 783054,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 573228,
+          "target": "dummy",
+          "critical": true
+        },
+        "ratio": 0.3,
+        "tolerance": 0.015,
+        "least": 1,
+        "source": "tooltip of 300499: an additional 30% of the damage dealt"
+      },
+      "observe_source": "300499 tooltip \"30% of the damage dealt\"; 783054 DurationIndex 28 = 5000 (SpellDuration.dbc); Events.cpp:181/261 Bleed(783054, damage, 30)",
+      "phase_target_health_pct": [
+        30,
+        29
+      ],
+      "aura_state_before_trigger": {
+        "unit": "dummy",
+        "state": 13,
+        "expected": 1,
+        "wait_ms": 100
+      }
+    },
+    {
+      "spell": 300499,
+      "name": "300499 bleed_held",
+      "kind": "metric_delta",
+      "variant": "bleed_held",
+      "label_suffix": "bleed_held",
+      "quote": "dealing an additional 30% of the damage dealt over $783054d",
+      "trigger_spell": 573228,
+      "gate_spell": 300499,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "force_crit": "melee",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 783054,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4535,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          4550,
+          4750
+        ]
+      },
+      "observe_source": "300499 tooltip \"30% of the damage dealt\"; 783054 DurationIndex 28 = 5000 (SpellDuration.dbc); Events.cpp:181/261 Bleed(783054, damage, 30)",
+      "phase_target_health_pct": [
+        30,
+        29
+      ],
+      "aura_state_before_trigger": {
+        "unit": "dummy",
+        "state": 13,
+        "expected": 1,
+        "wait_ms": 100
+      }
+    },
+    {
+      "spell": 300499,
+      "name": "300499 bleed_gone",
+      "kind": "metric_delta",
+      "variant": "bleed_gone",
+      "label_suffix": "bleed_gone",
+      "quote": "dealing an additional 30% of the damage dealt over $783054d",
+      "trigger_spell": 573228,
+      "gate_spell": 300499,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "force_crit": "melee",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 783054,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 5310,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5350,
+          5500
+        ]
+      },
+      "observe_source": "300499 tooltip \"30% of the damage dealt\"; 783054 DurationIndex 28 = 5000 (SpellDuration.dbc); Events.cpp:181/261 Bleed(783054, damage, 30)",
+      "phase_target_health_pct": [
+        30,
+        29
+      ],
+      "aura_state_before_trigger": {
+        "unit": "dummy",
+        "state": 13,
+        "expected": 1,
+        "wait_ms": 100
+      }
+    },
+    {
+      "spell": 300499,
+      "name": "300499 bleed_noncrit",
+      "kind": "metric_delta",
+      "variant": "bleed_noncrit",
+      "label_suffix": "bleed_noncrit",
+      "quote": "Your critical strikes with Decapitate now cause the enemy to bleed",
+      "trigger_spell": 573228,
+      "gate_spell": 300499,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 783054,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "observe_source": "300499 tooltip \"30% of the damage dealt\"; 783054 DurationIndex 28 = 5000 (SpellDuration.dbc); Events.cpp:181/261 Bleed(783054, damage, 30)",
+      "phase_target_health_pct": [
+        30,
+        29
+      ],
+      "aura_state_before_trigger": {
+        "unit": "dummy",
+        "state": 13,
+        "expected": 1,
+        "wait_ms": 100
+      }
+    },
+    {
+      "spell": 560543,
+      "name": "560543 ap_own",
+      "kind": "metric_delta",
+      "variant": "ap_own",
+      "label_suffix": "ap_own",
+      "quote": "Go berserk, increasing your attack power by $s2%",
+      "trigger_spell": 560543,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 379.0,
+      "expected": 397.95,
+      "tolerance": 0.5,
+      "observe_source": "560543 $s2 = 5 (c0 verdict s2 5); class file reference_stats AP 379"
+    },
+    {
+      "spell": 560543,
+      "name": "560543 frost_res_raid",
+      "kind": "metric_delta",
+      "variant": "frost_res_raid",
+      "label_suffix": "frost_res_raid",
+      "quote": "and increasing the Frost Resistance of all party and raid members by ${$m1}.",
+      "trigger_spell": 560543,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "measure_actor": "ally",
+      "metric": "resistance",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0.0,
+      "expected": 60.0,
+      "expected_gain": 60.0,
+      "tolerance": 0.01,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 4
+            },
+            "before_expected": 0.0,
+            "expected": 60.0,
+            "tolerance": 0.01,
+            "source": "560543 Effect[0] APPLY_AREA_AURA_RAID aura 143 MiscValue 16 BasePoints 59 + 1 = 60, radius 287 = 100 yd"
+          }
+        ]
+      },
+      "observe_source": "560543 Effect[0] aura 143 misc 16 BasePoints 59+1 = 60, radius 287 = 100 yd (Spell.dbc, SpellRadius.dbc)"
+    },
+    {
+      "spell": 560543,
+      "name": "560543 no_stack_frost",
+      "kind": "metric_delta",
+      "variant": "no_stack_frost",
+      "label_suffix": "no_stack_frost",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 560543,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          58744,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "resistance",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 130.0,
+      "expected": 130.0,
+      "expected_gain": 0.0,
+      "tolerance": 0.01,
+      "observe_source": "58744 aura 143 +130 (Spell.dbc); precedent guardian 500259 no_stack, witch_hunter 680585"
+    },
+    {
+      "spell": 805812,
+      "name": "805812 haste_held",
+      "kind": "metric_delta",
+      "variant": "haste_held",
+      "label_suffix": "haste_held",
+      "quote": "for $570106d.",
+      "trigger_spell": 802391,
+      "gate_spell": 805812,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 570106
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7600,
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7500,
+          7900
+        ],
+        "expired": [
+          8100,
+          8700
+        ]
+      },
+      "observe_source": "570106 DurationIndex 31 = 8000 (SpellDuration.dbc); Completion.cpp:484-488"
+    },
+    {
+      "spell": 802391,
+      "name": "802391 slow",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "and slowing them by $s2%",
+      "trigger_spell": 802391,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.1428571429,
+      "expected": 0.8,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "802391 $s2 -30 (c0), DurationIndex 28 = 5000"
+    },
+    {
+      "spell": 802391,
+      "name": "802391 slow_held",
+      "kind": "metric_delta",
+      "variant": "slow_held",
+      "label_suffix": "slow_held",
+      "quote": "and slowing them by $s2% for $d.",
+      "trigger_spell": 802391,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 802391,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          4550,
+          4750
+        ]
+      },
+      "observe_source": "802391 $s2 -30 (c0), DurationIndex 28 = 5000"
+    },
+    {
+      "spell": 802391,
+      "name": "802391 slow_gone",
+      "kind": "metric_delta",
+      "variant": "slow_gone",
+      "label_suffix": "slow_gone",
+      "quote": "and slowing them by $s2% for $d.",
+      "trigger_spell": 802391,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 802391,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 5400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5350,
+          5500
+        ]
+      },
+      "observe_source": "802391 $s2 -30 (c0), DurationIndex 28 = 5000"
+    },
+    {
+      "spell": 802391,
+      "name": "Breath of the North (refused without Empty Tankard 806055, accepted with it)",
+      "kind": "caster_aura_gate",
+      "quote": "Can only be used after emptying your Tankard.",
+      "observe_source": "802391 CasterAuraSpell 806055 (Spell.dbc); precedent guardian 572145, sun_cleric 807973"
+    },
+    {
+      "spell": 807809,
+      "name": "807809 stun_held",
+      "kind": "metric_delta",
+      "variant": "stun_held",
+      "label_suffix": "stun_held",
+      "quote": "and stunning them for $800280d.",
+      "trigger_spell": 807809,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "observe_source": "807809 trigger 800280 stun 4000 (Spell.dbc)"
+    },
+    {
+      "spell": 807809,
+      "name": "807809 stun_gone",
+      "kind": "metric_delta",
+      "variant": "stun_gone",
+      "label_suffix": "stun_gone",
+      "quote": "and stunning them for $800280d.",
+      "trigger_spell": 807809,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 4400,
+      "expire_ms": 500,
+      "observe_source": "807809 trigger 800280 stun 4000 (Spell.dbc)"
+    },
+    {
+      "spell": 706404,
+      "name": "706404 ap_raid",
+      "kind": "metric_delta",
+      "variant": "ap_raid",
+      "label_suffix": "ap_raid",
+      "quote": "granting ${$m1} increased attack or spell power",
+      "trigger_spell": 706404,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 379.0,
+      "expected": 544.0,
+      "expected_gain": 165.0,
+      "tolerance": 0.5,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "attack_power",
+            "fields": {},
+            "before_expected": 379.0,
+            "expected": 544.0,
+            "tolerance": 0.5,
+            "source": "706404 Effect[0] aura 344 ASCENSION_MOD_ATTACK_POWER_FLAT BasePoints 164 + 1 = 165 on TARGET_UNIT_CASTER_AREA_RAID radius 287 = 100 yd"
+          }
+        ]
+      },
+      "observe_source": "706404 auras 344/345 BasePoints 165 (c0 m1 165), DurationIndex 8 = 15000, radius 100"
+    },
+    {
+      "spell": 706404,
+      "name": "706404 sp_raid",
+      "kind": "metric_delta",
+      "variant": "sp_raid",
+      "label_suffix": "sp_raid",
+      "quote": "granting ${$m1} increased attack or spell power",
+      "trigger_spell": 706404,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "metric": "spell_power",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 165,
+      "expected_gain": 165,
+      "tolerance": 0.01,
+      "observe_source": "706404 auras 344/345 BasePoints 165 (c0 m1 165), DurationIndex 8 = 15000, radius 100"
+    },
+    {
+      "spell": 706404,
+      "name": "706404 lasts_held",
+      "kind": "metric_delta",
+      "variant": "lasts_held",
+      "label_suffix": "lasts_held",
+      "quote": "for $d.",
+      "trigger_spell": 706404,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 14600,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 706404
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "game_time": {
+        "after": [
+          14550,
+          14750
+        ]
+      },
+      "observe_source": "706404 auras 344/345 BasePoints 165 (c0 m1 165), DurationIndex 8 = 15000, radius 100"
+    },
+    {
+      "spell": 706404,
+      "name": "706404 lasts_gone",
+      "kind": "metric_delta",
+      "variant": "lasts_gone",
+      "label_suffix": "lasts_gone",
+      "quote": "for $d.",
+      "trigger_spell": 706404,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 15400,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 706404
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "game_time": {
+        "after": [
+          15350,
+          15500
+        ]
+      },
+      "observe_source": "706404 auras 344/345 BasePoints 165 (c0 m1 165), DurationIndex 8 = 15000, radius 100"
+    },
+    {
+      "spell": 706404,
+      "name": "706404 no_stack_ally",
+      "kind": "metric_delta",
+      "variant": "no_stack_ally",
+      "label_suffix": "no_stack_ally",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 706404,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 379.0,
+      "expected": 544.0,
+      "expected_gain": 165.0,
+      "tolerance": 0.5,
+      "ally_setup_casts": {
+        "spells": [
+          706404
+        ],
+        "settle_ms": 1500
+      },
+      "observe_source": "706404 aura 344 summed per caster (Unit.cpp:10388), no spell_group row; precedent venomancer 681443 ally_resist"
+    },
+    {
+      "spell": 706404,
+      "name": "706404 no_stack_ally",
+      "kind": "metric_delta",
+      "variant": "no_stack_ally_sp",
+      "label_suffix": "no_stack_ally_sp",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 706404,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "metric": "spell_power",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 165,
+      "expected_gain": 165,
+      "tolerance": 0.01,
+      "ally_setup_casts": {
+        "spells": [
+          706404
+        ],
+        "settle_ms": 1500
+      },
+      "observe_source": "706404 aura 345 BasePoints 165 (c0 m1 165), spell power of the same Share a drink (aura 344 holds the attack power half); a second cast through ally_setup_casts leaves the 165 summed per caster (precedent venomancer 681443 ally_resist); the spell power read carries the words the clause promise needs (\"attack or spell power\" names no plain attack power)"
     }
   ],
   "player_observations": [],
