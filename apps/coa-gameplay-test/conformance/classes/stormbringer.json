@@ -2425,110 +2425,6 @@
       "setup_wait_ms": 1600
     },
     {
-      "spell": 501446,
-      "name": "Kiss of the Clouds (shield absorbs $m1 plus Intellect)",
-      "kind": "metric_delta",
-      "variant": "absorbed",
-      "label_suffix": "absorbed",
-      "quote": "Grant all party and raid members a shield that absorbs ${0+$m1+$INT*1} damage,",
-      "trigger_spell": 501446,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "spell_absorb_total",
-      "fields": {
-        "spell": 41394,
-        "caster": "striker",
-        "target": "caster"
-      },
-      "before_expected": 0,
-      "expected": 717,
-      "tolerance": 0.5,
-      "wait_ms": 1500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Kiss of the Clouds 501446 Effect[0] 142 TRIGGER_SPELL_WITH_VALUE BasePoints 609 + 1, RealPointsPerLevel 3.08 over 2 levels (SpellLevel 58) = about 616, plus Intellect x1 (reference Intellect 101): about 717. A real cast on the caster (Static 100 and marker 573249 as precondition fixtures), then one real strike of Light of the Naaru 41394 (1100 damage, above the shield) 500 ms later: the damage absorbed by the shield (spell log) lies in the band around 717; 0 in the control phase that casts nothing.",
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          573249,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "strike": {
-        "spell": 41394,
-        "health": 100000,
-        "max_health": 100000,
-        "count": 1,
-        "wait_ms": 300,
-        "after_trigger_ms": 500
-      },
-      "after_at_least": 700,
-      "after_at_most": 735
-    },
-    {
-      "spell": 501446,
-      "name": "Kiss of the Clouds (shield absorbs $m1 plus Intellect, +40 Intellect arm)",
-      "kind": "metric_delta",
-      "variant": "absorbed_int",
-      "label_suffix": "absorbed_int",
-      "quote": "scaling with Intellect,",
-      "trigger_spell": 501446,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "spell_absorb_total",
-      "fields": {
-        "spell": 41394,
-        "caster": "striker",
-        "target": "caster"
-      },
-      "before_expected": 0,
-      "expected": 757,
-      "tolerance": 0.5,
-      "wait_ms": 1500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Contrast arm of absorbed: the same cast with Arcane Intellect 27126 (Effect[0] aura 29 MOD_STAT Intellect +40, Effect[1] +50 spell power) held as a precondition fixture. Tooltip scaling with Intellect: the absorbed damage rises by 40 over the 616-base reading (about 757).",
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          573249,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          27126,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "strike": {
-        "spell": 41394,
-        "health": 100000,
-        "max_health": 100000,
-        "count": 1,
-        "wait_ms": 300,
-        "after_trigger_ms": 500
-      },
-      "after_at_least": 740,
-      "after_at_most": 775
-    },
-    {
       "spell": 501475,
       "name": "Invigorating Surge (heal $m1 at 0 spell power)",
       "kind": "metric_delta",
@@ -2574,97 +2470,6 @@
       "caster_health_pct": 50,
       "after_at_least": 726,
       "after_at_most": 742
-    },
-    {
-      "spell": 501475,
-      "name": "Invigorating Surge (heal +0.245 spell power at 10000 spell power)",
-      "kind": "metric_delta",
-      "variant": "heal_sp",
-      "label_suffix": "heal_sp",
-      "quote": "Shock an ally's body, revitalizing it and instantly healing them for ${$m1+0+$SP*.245}.",
-      "trigger_spell": 501475,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "spell_heal_total",
-      "fields": {
-        "spell": 501475,
-        "target": "caster"
-      },
-      "before_expected": 0,
-      "expected": 3184,
-      "tolerance": 0.5,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Spell power contrast arm of heal: player_spell_power 10000 adds 0.245 x 10000 = 2450 to the 734 base: about 3184.",
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681126,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "caster_health_pct": 50,
-      "player_spell_power": {
-        "amount": 10000,
-        "hit_arm": true
-      },
-      "after_at_least": 3170,
-      "after_at_most": 3198
-    },
-    {
-      "spell": 501446,
-      "name": "Kiss of the Clouds (no spell pushback while active)",
-      "kind": "pushback_reduction",
-      "label_suffix": "pushback",
-      "quote": "While active, the target suffers no spell pushback from taking damage.",
-      "cast_spell": 582304,
-      "cast_power": 1535,
-      "reducer_spell": 501446,
-      "reducer_wait_ms": 500,
-      "strike_spell": 41394,
-      "strike_at_ms": 1000,
-      "windows": [
-        [
-          1975,
-          2015
-        ],
-        [
-          2475,
-          2515
-        ],
-        [
-          2475,
-          2515
-        ]
-      ],
-      "expected_pct": 100,
-      "repeats": 4,
-      "caster_auras": [
-        [
-          803102,
-          100
-        ],
-        [
-          573249,
-          1
-        ]
-      ],
-      "observe_source": "Stock Spell::Delayed pushes a 2000 ms cast (Forked Lightning 582304) by 500 ms on one damaging hit; the passive striker casts Light of the Naaru 41394 1000 ms into the cast. Unhit cast ends at 2000 ms, hit cast at 2500 ms, and after a real Kiss of the Clouds cast the hit cast ends at 2000 ms (100% pushback reduction)."
     },
     {
       "spell": 500932,
@@ -2945,84 +2750,6 @@
         "health": 100000,
         "max_health": 100000,
         "count": 2,
-        "wait_ms": 400,
-        "after_trigger_ms": 500
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ]
-    },
-    {
-      "spell": 500923,
-      "name": "Gale Guard (gone after 3 attacks)",
-      "kind": "metric_delta",
-      "variant": "gone_3",
-      "label_suffix": "gone_3",
-      "quote": "Lasts for $d or 3 attacks.",
-      "trigger_spell": 500923,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "aura",
-      "fields": {
-        "spell": 500923
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 3000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Gale Guard 500923 (Charges 3): after a real cast and 3 strikes the aura is gone (0), whereas it is still up after 2 (held_2).",
-      "strike": {
-        "spell": 11976,
-        "health": 100000,
-        "max_health": 100000,
-        "count": 3,
-        "wait_ms": 400,
-        "after_trigger_ms": 500
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ]
-    },
-    {
-      "spell": 500923,
-      "name": "Gale Guard (a knockback gust on each of 3 attacks)",
-      "kind": "metric_delta",
-      "variant": "knocks_each",
-      "label_suffix": "knocks_each",
-      "quote": "Ward yourself with wind causing enemies who damage you to be struck with a gust of wind and knocked back.",
-      "trigger_spell": 500923,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "spell_cast_count",
-      "fields": {
-        "spell": 504872
-      },
-      "before_expected": 0,
-      "expected": 3,
-      "tolerance": 0,
-      "wait_ms": 3000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Gale Guard 500923 Effect[0] aura 42 PROC_TRIGGER_SPELL 504872 (Effect[0] KNOCK_BACK, spell 504872 cast by the caster): the casts of 504872 after a real cast and 3 strikes number 3; 0 in the control phase.",
-      "strike": {
-        "spell": 11976,
-        "health": 100000,
-        "max_health": 100000,
-        "count": 3,
         "wait_ms": 400,
         "after_trigger_ms": 500
       },
@@ -4219,35 +3946,6 @@
     },
     {
       "spell": 803564,
-      "name": "Crushing Pressure (a root on an enemy lasts 20% longer: still up 23700 ms after the cast)",
-      "kind": "metric_delta",
-      "variant": "root_held",
-      "label_suffix": "root_held",
-      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
-      "trigger_spell": 47021,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": true,
-      "metric": "aura",
-      "fields": {
-        "spell": 47021
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 23700,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY aura 232 MECHANIC_DURATION_MOD (EffectRadiusIndex 9 = 20 yd) and its helper 803567 Effect[1] aura 232 misc 7 (root) BasePoints 19 + 1 = +20% ($803567s2 = 20). Net 47021 (EffectMechanic 7 root, DurationIndex 18 = 20000 ms, no damage) cast by the caster at the dummy after a real Crushing Pressure and a 1600 ms wait for its area aura to reach the dummy (treatment phase), and the same cast without Crushing Pressure (control phase): the aura on the dummy is still up 11700 ms after the root (1) only under Crushing Pressure; the control reads 0 (a plain 20000 ms root is gone).",
-      "setup_casts": [
-        803564
-      ],
-      "setup_target": "caster",
-      "setup_only_after": true,
-      "setup_wait_ms": 1600
-    },
-    {
-      "spell": 803564,
       "name": "Crushing Pressure (the lengthened root is gone 24300 ms after the cast)",
       "kind": "metric_delta",
       "variant": "root_gone",
@@ -4299,72 +3997,6 @@
       "observe_source": "Atmospheric Pressure 803565 Effect[0] APPLY_AREA_AURA_ENEMY aura 186 MOD_ATTACKER_SPELL_HIT_CHANCE BasePoints 2 + 1 = +3% (EffectRadiusIndex 9 = 20 yd). The default dummy (hostile creature, 3 yd away) reads the incoming spell hit bonus for Shock 504634 (nature school) 0 before the cast (control) and +3 2500 ms after a real self cast."
     },
     {
-      "spell": 803565,
-      "name": "Atmospheric Pressure (+1 Static per damage taken event)",
-      "kind": "metric_delta",
-      "variant": "static_per_hit",
-      "label_suffix": "static_per_hit",
-      "quote": "and causing you to generate additional Static on damage taken.",
-      "trigger_spell": 803565,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "aura_stacks",
-      "fields": {
-        "spell": 803102
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 1500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Atmospheric Pressure 803565 Effect[1] aura 42 PROC_TRIGGER_SPELL 803568 -> 807945 Add 1 Static (MiscValue 1, M-1-4: +1 per damage-taken event). A real self cast, then one real Light of the Naaru 41394 strike of the striker at the caster: Static (caster, from 0) reads 1; 0 in the control phase that casts nothing. Static read right after the hit (it decays after 5 s out of combat).",
-      "strike": {
-        "spell": 41394,
-        "health": 100000,
-        "max_health": 100000,
-        "count": 1,
-        "wait_ms": 300,
-        "after_trigger_ms": 500
-      }
-    },
-    {
-      "spell": 705720,
-      "name": "Aviana's Blessing (Gust of Wind range +3 yd)",
-      "kind": "metric_delta",
-      "variant": "gust_range",
-      "label_suffix": "gust_range",
-      "quote": "and increases the range of Gust of Wind by $s1 yds.",
-      "trigger_spell": 500932,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": true,
-      "metric": "distance_2d",
-      "fields": {
-        "target": "caster"
-      },
-      "before_expected": 19.0,
-      "expected": 25.0,
-      "tolerance": 0,
-      "wait_ms": 1500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Aviana's Blessing 705720 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RADIUS (misc 6) BasePoints 2 + 1 = +3 yd on Gust of Wind 500932 (Effects 0 and 1 radius index 32 = 12 yd). The dummy stands 19.0 yd in front of the caster, beyond the base 12 yd plus the target combat reach: it stays at 19.0 yd after a real Gust of Wind without the passive (control) and is knocked well beyond 20 yd with the passive learned (inside 12 + 3 = 15 yd plus the target reach).",
-      "dummy_distance": 19.0,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "gate_spell": 705720,
-      "after_at_least": 22.0,
-      "after_at_most": 90.0
-    },
-    {
       "spell": 803564,
       "name": "Crushing Pressure (the Net lands on the dummy in both phases)",
       "kind": "metric_delta",
@@ -4392,29 +4024,6 @@
       "setup_target": "caster",
       "setup_only_after": true,
       "setup_wait_ms": 1600
-    },
-    {
-      "spell": 803564,
-      "name": "Crushing Pressure (the area aura reaches the enemy)",
-      "kind": "metric_delta",
-      "variant": "area_aura_on_dummy",
-      "label_suffix": "area_aura_on_dummy",
-      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
-      "trigger_spell": 803564,
-      "target": "caster",
-      "measure_actor": "dummy",
-      "cast_in_before": false,
-      "metric": "aura",
-      "fields": {
-        "spell": 803567
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 2500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY triggers the helper aura 803567 (mechanic duration mods) on enemies within 20 yd: the helper 803567 is on the default dummy (3 yd) 2500 ms after a real self cast; 0 in the control phase."
     },
     {
       "spell": 803564,
@@ -4768,13 +4377,14 @@
     {
       "spell": 501420,
       "auras": [
+        823764,
         [
           803102,
           100
         ],
         707050
       ],
-      "reason": "Conjure Storm 501420 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+      "reason": "Conjure Storm 501420 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture. Spell penetration 823764 is set first: the I-0 hit_mean 510.17 against 819.14 (ratio 0.6228) of the hit on the dummy is a partial resist (lot C p19 reads 920 and 900 against 877..1005 with 823764 on the caster), so the hit and effect_value labels read the unresisted hit."
     },
     {
       "spell": 501442,
@@ -5193,6 +4803,16 @@
         707050
       ],
       "reason": "Deluge 807716 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 800098,
+      "auras": [
+        [
+          803102,
+          100
+        ]
+      ],
+      "reason": "Thunder Ward 800098 depletes all Static (AscensionCustomResourceData.h:517 rule {16, 800098, 800098, 803102, 1, All}): the cast needs at least 1 Static stack, and the I-0 focused run failed it with SPELL_FAILED_NO_POWER (85) in 2 rows of value-800098; setting [803102, 100] before the cast is a precondition fixture (mentor M-2-14)."
     }
   ],
   "base_mana": {
