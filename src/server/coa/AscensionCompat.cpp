@@ -6284,7 +6284,10 @@ private:
       row.Values[SPELL_ATTRIBUTES_FIELD + 5] = info->AttributesEx5;
     }
     if (info->Id == X53_TOURING_ROCKET_SUMMON)
+    {
       row.Values[SPELL_ATTRIBUTES_FIELD + 4] = info->AttributesEx4;
+      row.Values[SPELL_WIRE_SLOT(SPELL_EFFECTS_FIELD)] = SPELL_EFFECT_APPLY_AURA;
+    }
     if (info->Id == 805027 ||
         (info->Id >= 807938 && info->Id <= 807941))
     {
