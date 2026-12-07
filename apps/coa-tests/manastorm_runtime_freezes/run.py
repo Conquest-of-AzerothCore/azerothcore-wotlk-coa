@@ -430,6 +430,7 @@ def build_cpp_fixture():
         '        newItemPushes.emplace_back(item->GetEntry(), count);',
         '    }',
         '    void SaveInventoryAndGoldToDB(CharacterDatabaseTransaction&) { ++savedInventoryCalls; }',
+        '    void SaveGoldToDB(CharacterDatabaseTransaction&) {}',
         '    uint32 money = 0;',
         '    uint32 GetMoney() const { return money; }',
         '    void SetMoney(uint32 value) { money = value; }',

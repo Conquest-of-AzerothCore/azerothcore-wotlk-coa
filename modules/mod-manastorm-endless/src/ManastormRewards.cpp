@@ -2675,6 +2675,23 @@ void ManastormRewards::OnPendingCurrencySettled(ObjectGuid::LowType characterGui
 void ManastormRewards::PublishCommitted(
     std::vector<std::shared_ptr<ManastormRewardPublication>>& publications) const
 {
+    auto attachRemainingMail = [](Player* target, ManastormRewardPublication& pub)
+    {
+        if (!target || target->GetMail(pub.MailData.messageID))
+            return;
+
+        target->AddNewMailDeliverTime(pub.MailData.deliver_time);
+        target->AddMail(new Mail(pub.MailData));
+
+        for (std::unique_ptr<Item>& item : pub.Items)
+        {
+            if (item)
+                target->AddMItem(item.release());
+        }
+
+        target->SendNewMail();
+    };
+
     for (std::shared_ptr<ManastormRewardPublication>& publication :
         publications)
     {
@@ -2978,29 +2995,48 @@ void ManastormRewards::PublishCommitted(
 
             if (deliveredMoney)
             {
-                ObjectGuid::LowType const characterGuid = publication->CharacterGuid;
-                uint32 const mailId = publication->MailData.messageID;
                 TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(inventoryTransaction);
                 callback.AfterComplete(
-                    [characterGuid, mailId, deliveredMoney](bool committed)
+                    [publication, hasRemainingMail, inventoryStacks, deliveredMoney, attachRemainingMail](
+                        bool committed)
                     {
                         if (committed)
+                        {
+                            if (!hasRemainingMail)
+                                return;
+
+                            sMailMgr->OnMailSent(publication->CharacterGuid);
+                            Player* onlinePlayer = ObjectAccessor::FindConnectedPlayer(
+                                ObjectGuid::Create<HighGuid::Player>(publication->CharacterGuid));
+                            attachRemainingMail(onlinePlayer, *publication);
                             return;
+                        }
 
                         LOG_ERROR(
                             LOG_FILTER,
                             "Could not confirm Manastorm gold delivery for character {} from mail {}.",
-                            characterGuid,
-                            mailId);
+                            publication->CharacterGuid,
+                            publication->MailData.messageID);
 
-                        if (Player* onlinePlayer = ObjectAccessor::FindConnectedPlayer(
-                                ObjectGuid::Create<HighGuid::Player>(characterGuid)))
+                        Player* onlinePlayer = ObjectAccessor::FindConnectedPlayer(
+                            ObjectGuid::Create<HighGuid::Player>(publication->CharacterGuid));
+                        if (onlinePlayer)
                         {
-                            onlinePlayer->ModifyMoney(
-                                -int32(std::min<uint32>(deliveredMoney, onlinePlayer->GetMoney())));
+                            uint32 const rollbackAmount =
+                                std::min<uint32>(deliveredMoney, onlinePlayer->GetMoney());
+                            if (rollbackAmount > 0 && onlinePlayer->ModifyMoney(-int32(rollbackAmount)))
+                            {
+                                CharacterDatabaseTransaction rollbackTransaction =
+                                    CharacterDatabase.BeginTransaction();
+                                onlinePlayer->SaveGoldToDB(rollbackTransaction);
+                                CharacterDatabase.CommitTransaction(rollbackTransaction);
+                            }
                         }
 
-                        sMailMgr->OnMailSent(characterGuid);
+                        publication->MailData.money = deliveredMoney;
+                        sMailMgr->OnMailSent(publication->CharacterGuid);
+                        if (inventoryStacks == 0)
+                            attachRemainingMail(onlinePlayer, *publication);
                     });
                 ManastormMgr::Instance().QueueTransactionCallback(std::move(callback));
             }
@@ -3008,40 +3044,14 @@ void ManastormRewards::PublishCommitted(
                 CharacterDatabase.CommitTransaction(inventoryTransaction);
         }
 
-        if (hasRemainingMail)
+        if (!deliveredMoney && hasRemainingMail)
         {
             //
             // At least one reward attachment did not fit. Keep only those
             // remaining attachments in the already-committed reward mail.
             //
-            sMailMgr->OnMailSent(
-                publication->
-                    CharacterGuid);
-
-            player->
-                AddNewMailDeliverTime(
-                    publication->
-                        MailData
-                            .deliver_time);
-
-            player->
-                AddMail(
-                    new Mail(
-                        publication->
-                            MailData));
-
-            for (std::unique_ptr<Item>& item :
-                publication->Items)
-            {
-                if (item)
-                {
-                    player->
-                        AddMItem(
-                            item.release());
-                }
-            }
-
-            player->SendNewMail();
+            sMailMgr->OnMailSent(publication->CharacterGuid);
+            attachRemainingMail(player, *publication);
         }
 
         LOG_INFO(
