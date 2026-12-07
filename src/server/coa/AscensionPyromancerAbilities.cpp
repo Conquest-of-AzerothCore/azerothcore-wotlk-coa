@@ -40,7 +40,11 @@ bool Select(uint32 id, SpellInfo const* info)
         return false;
     }
 }
-constexpr uint32 ChargesKey = 1802168;
+constexpr uint32 ChargesKeyBase = 1000000;
+bool OwnsCharges(uint32 id)
+{
+    return id == 802168 || id == 524707;
+}
 void Snapshot(Player* player, Spell* spell)
 {
     if (spell->IsTriggered())
@@ -52,8 +56,8 @@ void Snapshot(Player* player, Spell* spell)
                 if (!aura->GetScriptValue(802168))
                     aura->SetScriptValue(802168, ++State(player).sequence);
                 spell->SetScriptValue(id, aura->GetScriptValue(802168));
-                if (id == 802168 && !spell->GetScriptValue(ChargesKey))
-                    spell->SetScriptValue(ChargesKey, aura->GetCharges());
+                if (OwnsCharges(id) && !spell->GetScriptValue(ChargesKeyBase + id))
+                    spell->SetScriptValue(ChargesKeyBase + id, aura->GetCharges());
             }
 }
 void Finish(Player* player, Spell* spell)
@@ -62,17 +66,15 @@ void Finish(Player* player, Spell* spell)
         if (uint64 generation = spell->GetScriptValue(id))
             if (Aura* aura = player->GetAura(id); aura && generation == aura->GetScriptValue(802168))
             {
-                if (id == 802168 && aura->IsUsingCharges())
+                if (OwnsCharges(id) && aura->IsUsingCharges())
                 {
                     spell->m_appliedMods.erase(aura);
-                    uint32 const start = uint32(spell->GetScriptValue(ChargesKey));
+                    uint32 const start = uint32(spell->GetScriptValue(ChargesKeyBase + id));
                     if (start > 1)
                         aura->SetCharges(start - 1);
                     else
                         aura->Remove();
                 }
-                else if ((id == 524707 || id == 802168) && aura->GetCharges() > 1)
-                    aura->SetCharges(aura->GetCharges() - 1);
                 else
                     aura->Remove();
             }
@@ -83,7 +85,8 @@ class pyromancer_spells : public AllSpellScript
     pyromancer_spells()
         : AllSpellScript("pyromancer_spells", {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST,
                                                ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_CRIT_CHANCE,
-                                               ALLSPELLHOOK_ON_INTERRUPT_DURATION, ALLSPELLHOOK_ON_SPELL_CHECK_CAST})
+                                               ALLSPELLHOOK_ON_INTERRUPT_DURATION, ALLSPELLHOOK_ON_SPELL_CHECK_CAST,
+                                               ALLSPELLHOOK_ON_GLOBAL_COOLDOWN})
     {
     }
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
@@ -94,6 +97,13 @@ class pyromancer_spells : public AllSpellScript
             return;
         if (spell->m_targets.GetDstPos()->GetPositionZ() - caster->GetPositionZ() > DragonLeapMaxClimb)
             result = SPELL_FAILED_NOPATH;
+    }
+    void OnSpellGlobalCooldown(Spell* spell, int32&) override
+    {
+        Player* player = Owner(spell->GetCaster());
+        if (player && spell->GetScriptValue(524707))
+            if (Aura* aura = player->GetAura(524707))
+                spell->m_appliedMods.erase(aura);
     }
     void OnSpellInterruptDuration(Spell* spell, Unit*, int32& duration) override
     {
