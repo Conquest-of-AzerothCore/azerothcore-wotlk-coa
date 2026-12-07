@@ -432,6 +432,426 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 570141,
+      "name": "Gale (3 charges, 10 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 10 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 10000,
+      "target": "dummy",
+      "observe_source": "Gale 570141 tooltip 3 Charges, 10 sec recharge: three real casts at the dummy leave 2, 1, 0 charges, a fourth is refused, no charge is back before 10000 ms and one is back by 10000 ms (5% band)."
+    },
+    {
+      "spell": 572399,
+      "name": "Stabilizing Pressure (only 1 Pressure: Barometric replaced)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Only 1 Pressure spell can be active at a time.",
+      "trigger_spell": 572399,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803563
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Stabilizing Pressure (only 1 Pressure: Barometric replaced) cast for real with Barometric Pressure 803563 cast first (setup cast, kept in the uncast before phase): the other aura is on the caster before (1) and gone after the new cast (0), which the exclusive spell group (stack rule read in the effective DB) enforces. void_on_cast_failure: a refused cast is not a pass.",
+      "setup_casts": [
+        803563
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600
+    },
+    {
+      "spell": 803563,
+      "name": "Barometric Pressure (only 1 Pressure: Stabilizing replaced)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Only 1 Pressure spell can be active at a time.",
+      "trigger_spell": 803563,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 572399
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Barometric Pressure (only 1 Pressure: Stabilizing replaced) cast for real with Stabilizing Pressure 572399 cast first (setup cast, kept in the uncast before phase): the other aura is on the caster before (1) and gone after the new cast (0), which the exclusive spell group (stack rule read in the effective DB) enforces. void_on_cast_failure: a refused cast is not a pass.",
+      "setup_casts": [
+        572399
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600
+    },
+    {
+      "spell": 803564,
+      "name": "Crushing Pressure (only 1 Pressure: Barometric replaced)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Only 1 Pressure spell can be active at a time.",
+      "trigger_spell": 803564,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803563
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Crushing Pressure (only 1 Pressure: Barometric replaced) cast for real with Barometric Pressure 803563 cast first (setup cast, kept in the uncast before phase): the other aura is on the caster before (1) and gone after the new cast (0), which the exclusive spell group (stack rule read in the effective DB) enforces. void_on_cast_failure: a refused cast is not a pass.",
+      "setup_casts": [
+        803563
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600
+    },
+    {
+      "spell": 803565,
+      "name": "Atmospheric Pressure (only 1 Pressure: Barometric replaced)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Only 1 Pressure spell can be active at a time.",
+      "trigger_spell": 803565,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803563
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Atmospheric Pressure (only 1 Pressure: Barometric replaced) cast for real with Barometric Pressure 803563 cast first (setup cast, kept in the uncast before phase): the other aura is on the caster before (1) and gone after the new cast (0), which the exclusive spell group (stack rule read in the effective DB) enforces. void_on_cast_failure: a refused cast is not a pass.",
+      "setup_casts": [
+        803563
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600
+    },
+    {
+      "spell": 680594,
+      "name": "Whirlwind Aegis (only 1 Aegis: Shocking Aegis replaced)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Can only have 1 Aegis up at a time.",
+      "trigger_spell": 680594,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 680316
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Whirlwind Aegis (only 1 Aegis: Shocking Aegis replaced) cast for real with Shocking Aegis 680316 cast first (setup cast, kept in the uncast before phase): the other aura is on the caster before (1) and gone after the new cast (0), which the exclusive spell group (stack rule read in the effective DB) enforces. void_on_cast_failure: a refused cast is not a pass.",
+      "setup_casts": [
+        680316
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600
+    },
+    {
+      "spell": 503323,
+      "name": "Call of the Wind (does not stack with Call of the Storm)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Does not stack with Call of the Storm.",
+      "trigger_spell": 503323,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 578315
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Call of the Wind (does not stack with Call of the Storm) cast for real with Call of the Storm 578315 cast first (setup cast, kept in the uncast before phase): the other aura is on the caster before (1) and gone after the new cast (0), which the exclusive spell group (stack rule read in the effective DB) enforces. void_on_cast_failure: a refused cast is not a pass.",
+      "setup_casts": [
+        578315
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (shield absorbs $m1 plus Intellect)",
+      "kind": "metric_delta",
+      "variant": "absorbed",
+      "label_suffix": "absorbed",
+      "quote": "Grant all party and raid members a shield that absorbs ${0+$m1+$INT*1} damage,",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 717,
+      "tolerance": 0.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Kiss of the Clouds 501446 Effect[0] 142 TRIGGER_SPELL_WITH_VALUE BasePoints 609 + 1, RealPointsPerLevel 3.08 over 2 levels (SpellLevel 58) = about 616, plus Intellect x1 (reference Intellect 101): about 717. A real cast on the caster (Static 100 and marker 573249 as precondition fixtures), then one real strike of Light of the Naaru 41394 (1100 damage, above the shield) 500 ms later: the damage absorbed by the shield (spell log) lies in the band around 717; 0 in the control phase that casts nothing.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500
+      },
+      "after_at_least": 700,
+      "after_at_most": 735
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (shield absorbs $m1 plus Intellect, +40 Intellect arm)",
+      "kind": "metric_delta",
+      "variant": "absorbed_int",
+      "label_suffix": "absorbed_int",
+      "quote": "scaling with Intellect,",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 757,
+      "tolerance": 0.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Contrast arm of absorbed: the same cast with Arcane Intellect 27126 (Effect[0] aura 29 MOD_STAT Intellect +40, Effect[1] +50 spell power) held as a precondition fixture. Tooltip scaling with Intellect: the absorbed damage rises by 40 over the 616-base reading (about 757).",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          27126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500
+      },
+      "after_at_least": 740,
+      "after_at_most": 775
+    },
+    {
+      "spell": 501475,
+      "name": "Invigorating Surge (heal $m1 at 0 spell power)",
+      "kind": "metric_delta",
+      "variant": "heal",
+      "label_suffix": "heal",
+      "quote": "Shock an ally's body, revitalizing it and instantly healing them for ${$m1+0+$SP*.245}.",
+      "trigger_spell": 501475,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 501475,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 734,
+      "tolerance": 0.5,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Invigorating Surge 501475 Effect[0] HEAL BasePoints 731 + 1, RealPointsPerLevel 1.142 over 2 levels (SpellLevel 58) = about 734 at 0 spell power. A real self cast (Static 100 and marker 681126 as precondition fixtures, spell crits off 984954, caster held at 50% health so nothing is overhealed): the heal lies in the band; 0 in the control phase that casts nothing.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 50,
+      "after_at_least": 726,
+      "after_at_most": 742
+    },
+    {
+      "spell": 501475,
+      "name": "Invigorating Surge (heal +0.245 spell power at 10000 spell power)",
+      "kind": "metric_delta",
+      "variant": "heal_sp",
+      "label_suffix": "heal_sp",
+      "quote": "Shock an ally's body, revitalizing it and instantly healing them for ${$m1+0+$SP*.245}.",
+      "trigger_spell": 501475,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 501475,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3184,
+      "tolerance": 0.5,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell power contrast arm of heal: player_spell_power 10000 adds 0.245 x 10000 = 2450 to the 734 base: about 3184.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 50,
+      "player_spell_power": {
+        "amount": 10000,
+        "hit_arm": true
+      },
+      "after_at_least": 3170,
+      "after_at_most": 3198
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (no spell pushback while active)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback",
+      "quote": "While active, the target suffers no spell pushback from taking damage.",
+      "cast_spell": 582304,
+      "cast_power": 1535,
+      "reducer_spell": 501446,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          1975,
+          2015
+        ],
+        [
+          2475,
+          2515
+        ],
+        [
+          2475,
+          2515
+        ]
+      ],
+      "expected_pct": 100,
+      "repeats": 4,
+      "caster_auras": [
+        [
+          803102,
+          100
+        ],
+        [
+          573249,
+          1
+        ]
+      ],
+      "observe_source": "Stock Spell::Delayed pushes a 2000 ms cast (Forked Lightning 582304) by 500 ms on one damaging hit; the passive striker casts Light of the Naaru 41394 1000 ms into the cast. Unhit cast ends at 2000 ms, hit cast at 2500 ms, and after a real Kiss of the Clouds cast the hit cast ends at 2000 ms (100% pushback reduction)."
     }
   ],
   "player_observations": [],
