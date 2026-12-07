@@ -24470,6 +24470,67 @@
       },
       "cast_power": 1000,
       "select_dummy": true
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (the silence lasts 3 sec)",
+      "kind": "metric_delta",
+      "variant": "silence_lasts",
+      "label_suffix": "silence_lasts",
+      "quote": "and silences the target for $808020d.",
+      "trigger_spell": 502827,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 808020,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "808020 DurationIndex 27 = 3000 ms ($808020d). One real Palm Sigil: Arcane 807323 (marker 808089 on the caster), then one real Primordial Blast 502827 at the dummy 10 yd away (instant direct Magic damage): the silence 808020 on the dummy is read present at 2700 ms and gone 600 ms later, counted from the Blast cast.",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          2500,
+          2900
+        ],
+        "expired": [
+          3200,
+          3600
+        ]
+      },
+      "dummy_distance": 10,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        807323
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1700,
+      "gate_timing": "start",
+      "trigger_only_after": true
     }
   ],
   "player_observations": [],
