@@ -1123,8 +1123,16 @@
   {
     "spell": 520488,
     "clause": "The next fear effect used against the target will fail, using up the ward.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520488 behaviour_metric_delta first_fear_fails",
+      "520488 behaviour_metric_delta ward_used_up",
+      "520488 behaviour_metric_delta second_fear_lands",
+      "520488 behaviour_metric_delta ward_used_up_caster"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g3-ward2"
   },
   {
     "spell": 520488,
@@ -2709,12 +2717,13 @@
       "704849 behaviour_hit_ratio lava_unchanged",
       "704849 behaviour_metric_delta lava_gain",
       "704849 behaviour_metric_delta rollover_gain",
-      "704849 behaviour_metric_delta duration"
+      "704849 behaviour_metric_delta duration",
+      "704849 behaviour_metric_delta gain_at_cap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b5",
+    "source_prove": "g3-a",
     "reason": "F10: Blaze ticks +10% at 5 stacks."
   },
   {
@@ -2816,12 +2825,13 @@
       "704862 behaviour_metric_delta swing_none",
       "704862 behaviour_metric_delta on_at_7s",
       "704862 behaviour_metric_delta off_at_9s",
-      "704862 behaviour_hit_ratio healing_bonus"
+      "704862 behaviour_hit_ratio healing_bonus",
+      "704862 behaviour_metric_delta gain_at_cap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b1",
+    "source_prove": "g3-a",
     "reason": "F14."
   },
   {
@@ -3788,12 +3798,13 @@
       "800796 behaviour_metric_delta summoned",
       "800796 behaviour_metric_delta near_ally",
       "800796 behaviour_metric_delta far_ally_none",
-      "800796 behaviour_metric_delta stranger_none"
+      "800796 behaviour_metric_delta stranger_none",
+      "800796 behaviour_metric_delta egg_period_hasted"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a1"
+    "source_prove": "g3-b"
   },
   {
     "spell": 800796,
@@ -4419,12 +4430,13 @@
     "spell": 802780,
     "clause": "and $807402s2% of your missing mana.",
     "labels": [
-      "807400 behaviour_metric_delta mana_ticks"
+      "807400 behaviour_metric_delta mana_ticks",
+      "807400 behaviour_metric_delta mana_amount"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a2"
+    "source_prove": "g3-a"
   },
   {
     "spell": 802791,
@@ -4817,12 +4829,13 @@
       "805378 behaviour_metric_delta one_at_6s",
       "805378 behaviour_metric_delta three_at_12s",
       "805378 behaviour_metric_delta no_talent_one_at_8s",
-      "805378 behaviour_metric_delta infernus_unchanged"
+      "805378 behaviour_metric_delta infernus_unchanged",
+      "805378 behaviour_metric_delta egg_period_hasted"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g1-w2"
+    "source_prove": "g3-b"
   },
   {
     "spell": 805448,
@@ -4833,13 +4846,14 @@
       "805448 behaviour_metric_delta off_at_21s",
       "805448 behaviour_metric_delta healing_bonus_periodic",
       "805448 behaviour_hit_ratio healing_bonus",
-      "805448 behaviour_hit_ratio healing_bonus_cinderheart"
+      "805448 behaviour_hit_ratio healing_bonus_cinderheart",
+      "805448 behaviour_hit_ratio healing_bonus_ignis"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b4",
-    "reason": "F15. Measured only (Q-py-5 B): Ignis Ultimatus heal 680370, outside the DBC mask of 805474, gets +0% at 2 stacks."
+    "source_prove": "g3-b",
+    "reason": "F15, lane F41: the Ignis Ultimatus heal 680370, outside the DBC mask of 805474, gets +10% at 2 stacks like the listed heals (healing_bonus_ignis)."
   },
   {
     "spell": 805448,
@@ -5448,7 +5462,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "b1",
-    "reason": "M-2c-3, text-align: the text shows the level-30 value 30, the server gives 45 at level 60 (DBC per-level points, Q-py-2 A). The data label stays ambiguous_tooltip (sign of the formula); no effect_overrides entry."
+    "reason": "M-2c-3: 807510 scales with level through its SkillLineAbility row (ADR 0014), so the text shows 45 at level 60, the value the server gives (Q-py-2 A). The data label stays ambiguous_tooltip (sign of the formula); no effect_overrides entry."
   },
   {
     "spell": 807686,

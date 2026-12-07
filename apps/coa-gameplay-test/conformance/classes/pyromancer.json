@@ -65603,6 +65603,382 @@
         "wait_ms": 300,
         "after_trigger_ms": 1500
       }
+    },
+    {
+      "spell": 807400,
+      "name": "Volcano: one eruption restores 2% of the missing mana",
+      "kind": "metric_delta",
+      "variant": "mana_amount",
+      "label_suffix": "mana_amount",
+      "quote": "and $807402s2% of your missing mana.",
+      "trigger_spell": 572622,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 807402,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 36,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807400,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 802780,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "observe_source": "Mana set to the class base_mana 1213; 572622 costs 7 + 12% of 1213 = 152, so 1061 at the first eruption; maximum mana of this character 2898: int(2% x (2898 - 1061)) = 36. One eruption by 2.8 s (cast 2 s, next one 1.5 s later)."
+    },
+    {
+      "spell": 704862,
+      "name": "Lifebinder's Fire: an Ember generated at 5 Embers gives one stack",
+      "kind": "metric_delta",
+      "variant": "gain_at_cap",
+      "label_suffix": "gain_at_cap",
+      "quote": "Generating an Ember now increases your healing done by $680367s1% for $680367d,",
+      "trigger_spell": 572806,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680367
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 704862,
+      "phase_auras": [
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 1000,
+      "observe_source": "M-2-4 (lane F39): 572806 generates one Ember with 5 held; one stack of 680367, 0 without the talent."
+    },
+    {
+      "spell": 704849,
+      "name": "Fire and Brimstone: an Ember generated at 5 Embers gives one stack",
+      "kind": "metric_delta",
+      "variant": "gain_at_cap",
+      "label_suffix": "gain_at_cap",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "trigger_spell": 572806,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707480
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 704849,
+      "phase_auras": [
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          707480,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 1000,
+      "observe_source": "M-2-4 (lane F39): 572806 generates one Ember with 5 held; one stack of 707480, 0 without the talent."
+    },
+    {
+      "spell": 805378,
+      "name": "Crescendo and 25% spell haste: three heals by 9.6 s",
+      "kind": "metric_delta",
+      "variant": "egg_period_hasted",
+      "label_suffix": "egg_period_hasted",
+      "quote": "Increases the tick rate of your Phoenix Egg by $/1000;s1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 9600,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "M-2-6 (lane F40): Flamecasting 804301 x5 = 25% haste, cast 1.6 s, period 3000 x 0.8 = 2400 ms: heals at 4.0, 6.4 and 8.8 s. An unhasted 3 s period gives 2 by 9.6 s."
+    },
+    {
+      "spell": 800796,
+      "name": "Phoenix Egg: the period follows the owner's spell haste",
+      "kind": "metric_delta",
+      "variant": "egg_period_hasted",
+      "label_suffix": "egg_period_hasted",
+      "quote": "Summon a Phoenix at the target location that heals nearby party members for ${$707110m1*$<scalingbp>+$BH*.1} every $712290t1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 10500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "M-2-6 (lane F40): Flamecasting 804301 x5 = 25% haste, cast 1.6 s, $712290t1 5000 x 0.8 = 4000 ms: heals at 5.6 and 9.6 s. An unhasted 5 s period gives 1 by 10.5 s."
+    },
+    {
+      "spell": 520488,
+      "name": "Neltharion's Resolve: the ally's refused fear uses up the caster's ward",
+      "kind": "metric_delta",
+      "variant": "ward_used_up_caster",
+      "label_suffix": "ward_used_up_caster",
+      "quote": "The next fear effect used against the target will fail, using up the ward.",
+      "trigger_spell": 520488,
+      "metric": "aura",
+      "fields": {
+        "spell": 520488
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 200,
+      "void_on_cast_failure": true,
+      "cast_in_before": true,
+      "dummy_casts_at_caster": {
+        "spell": 5782,
+        "casts": 1,
+        "gap_ms": 2000,
+        "lead_ms": 1600,
+        "hit": true,
+        "target": "ally"
+      },
+      "select_dummy": true,
+      "cast_power": 1213,
+      "expire_ms": 25000,
+      "phase_auras": [
+        [
+          339,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          339,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Dummy casts Fear 5782 at the grouped ally: the caster's ward of the same cast is gone (lane F22; the party entry shows the caster warded).",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": true
+      }
+    },
+    {
+      "spell": 805448,
+      "name": "Rekindle: 2 stacks give +10% on the Ignis Ultimatus heal",
+      "kind": "hit_ratio",
+      "variant": "healing_bonus_ignis",
+      "label_suffix": "healing_bonus_ignis",
+      "quote": "Healing done by Kindle now increases your healing done on the target $805474s1% for $805474d,",
+      "observe_spell": 680370,
+      "expected": 1.1,
+      "learn": [
+        680370,
+        805448
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 805474,
+            "target": "ally",
+            "power": 1213
+          },
+          {
+            "spell": 805474,
+            "target": "ally",
+            "power": 1213
+          }
+        ]
+      },
+      "trials": 20,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 8,
+      "fixture": {
+        "spell_power": 5000
+      },
+      "cast_power": 1213,
+      "expected_source": "Rekindle 805474 cast twice on the ally before each Ignis Ultimatus heal 680370: 2 stacks x 5% ($805474s1); 1 stack would read 1.05, none 1.00. 680370 is outside the DBC mask of 805474 (M-2-9, lane F41)."
     }
   ],
   "player_observations": [],
