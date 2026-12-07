@@ -3007,6 +3007,9 @@ Options with a module:
   cast of a named setup spell, the after and expired readings judged in windows from that cast (ADR 1389, provisional)
 - [`trigger_target_item`](metric_delta_options/trigger_target_item.md): the trigger cast at an item the caster
   carries instead of a unit, with the `item_enchantment` read as state evidence (ADR 1541, provisional)
+- [`swing_cast`](metric_delta_options/swing_cast.md): a next-swing spell cast before every `attack_swings` swing,
+  each swing a window of half the swing interval, a phase without one landed hit per swing unmeasured, the named
+  point `swing_steps` (ADR 1615, provisional)
 - `single_target` (`target_entry`, `cast_power`, ADR 1328): optional hostile-target mode for `SPELL_ATTR5_LIMIT_N`
   crowd control; when `target_entry` is set, spawns two hostile creatures (`dummy`, `dummy2`) of that entry at 5 yd
   instead of two grouped allies, with optional explicit `cast_power` before each cast. Omitting both reproduces the
