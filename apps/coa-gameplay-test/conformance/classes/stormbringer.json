@@ -3391,6 +3391,31 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 804724,
+      "name": "Windride (a summon request reaches the grouped ally)",
+      "kind": "metric_delta",
+      "variant": "summon_pending",
+      "label_suffix": "summon_pending",
+      "quote": "You call upon the wind to bring a friendly party or raid member to your location.",
+      "trigger_spell": 804724,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "summon_pending",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Windride 804724 (CastingTimeIndex 6 = 5000 ms) Effect[0] SPELL_EFFECT_SUMMON_PLAYER on a friendly party or raid member, AttributesEx2 IGNORE_LINE_OF_SIGHT added by AscensionStormbringerContracts.cpp: the pending summon of the grouped ally reads 0 before the cast and 1 once the cast has ended (precedent: Knight of Xoroth Drag Through Hell 804773 summon_pending, M-9-A3). The arrival after the ally accepts is not read: gap G-U-4.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "select_ally": "ally"
     }
   ],
   "player_observations": [],
