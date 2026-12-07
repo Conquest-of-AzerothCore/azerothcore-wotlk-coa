@@ -25,6 +25,8 @@
   "steps": [
     { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
     { "action": "learn", "actor": "pyro", "spell": 802119 },
+    { "action": "learn", "actor": "pyro", "spell": 800792 },
+    { "action": "learn", "actor": "pyro", "spell": 520937 },
     { "action": "learn", "actor": "pyro", "spell": 802174 },
     { "action": "cast", "label": "Put Draconic Invocation on its 180 s cooldown", "actor": "pyro", "spell": 802119 },
     { "action": "assert", "label": "Draconic Invocation cast succeeded", "actor": "pyro", "metric": "cast_failure", "spell": 802119, "equals": 0, "within_ms": 2000 },

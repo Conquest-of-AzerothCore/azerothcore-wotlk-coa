@@ -62,7 +62,7 @@
         567589,
         567590
       ],
-      "citation": "AscensionPyromancerData.h:103-104 (PyromancerEchoRanks) and AscensionPyromancer.cpp:415-436 (Refresh): with talent 520937 the server teaches Rank 1 and every Echo of Nozdormu rank whose SpellLevel is at most the player level, and replaces Explode by the highest; ranks ordered by DBC SpellLevel 11/18/24/30/34/40/44/50/56/60 (mentor M-1-7)"
+      "citation": "AscensionPyromancerData.h:110-111 (PyromancerEchoRanks) and AscensionPyromancer.cpp:437-459 (Refresh): with talent 520937 the server teaches Rank 1 and every Echo of Nozdormu rank whose SpellLevel is at most the player level, and replaces Explode by the highest; ranks ordered by DBC SpellLevel 11/18/24/30/34/40/44/50/56/60 (mentor M-1-7)"
     }
   ],
   "alternate_weapons": [],
