@@ -53,38 +53,65 @@
   {
     "spell": 92128,
     "clause": "Teaches you Draconic Aspect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92128 behaviour_metric_delta teaches"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2b"
   },
   {
     "spell": 92128,
     "clause": "Unleash your Draconic Aspect, increasing your spell damage by $s3% of your Intellect",
     "labels": [
-      "92128 effect_value 802117e2 #0"
+      "802117 behaviour_metric_delta spell_damage_int131",
+      "802117 behaviour_metric_delta spell_damage_int231"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 92128,
     "clause": "and your critical damage with spells by $s2%.",
     "labels": [
-      "92128 effect_value 802117e1 #1"
+      "802117 behaviour_hit_ratio crit_damage",
+      "802117 behaviour_hit_ratio noncrit_unchanged",
+      "802117 behaviour_metric_delta crit_chance_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 92128,
     "clause": "While active, dealing direct damage to an enemy inflicts the target with Dragon's Wrath.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802117 behaviour_metric_delta direct",
+      "802117 behaviour_metric_delta periodic_none"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 92128,
     "clause": "Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
     "labels": [
-      "92128 effect_value 802173e0 #2"
+      "802173 behaviour_metric_delta wrath_sp0",
+      "802173 behaviour_metric_delta wrath_sp1000",
+      "802173 behaviour_metric_delta no_resist",
+      "802173 behaviour_metric_delta no_absorb"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4",
+    "note": "text-align: judged on the server per-level base (Q-py-2 A)"
   },
   {
     "spell": 300751,
@@ -110,14 +137,27 @@
   {
     "spell": 300755,
     "clause": "Direct critical strikes now generate an additional 20 Heat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300755 behaviour_metric_delta direct_crit",
+      "300755 behaviour_metric_delta noncrit_none",
+      "300755 behaviour_metric_delta periodic_crit_none"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 300755,
     "clause": "You gain Intellect equal to 100% of your critical strike rating.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300755 behaviour_metric_delta int_rating100",
+      "300755 behaviour_metric_delta int_rating300"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 300757,
@@ -182,9 +222,18 @@
     "spell": 300956,
     "clause": "Increases the damage and healing of your Ember spenders by $s1%.",
     "labels": [
-      "300956 effect_value e0 #0"
+      "300956 behaviour_hit_ratio explode",
+      "300956 behaviour_hit_ratio neltharion",
+      "300956 behaviour_hit_ratio echo",
+      "300956 behaviour_hit_ratio ember_touch_heal",
+      "300956 behaviour_hit_ratio blaze_tick",
+      "300956 behaviour_hit_ratio lava_shard_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b5",
+    "reason": "Q-py-5 B (F10): Explode and Blaze ticks +15%."
   },
   {
     "spell": 300970,
@@ -702,16 +751,26 @@
     "spell": 504750,
     "clause": "Damage dealt by Echo of Nozdormu and Flames of Neltharion now has a $h% chance to cast an additional time for $s1% of the damage dealt.",
     "labels": [
-      "504750 effect_value #0",
-      "504750 effect_value e0 #1"
+      "504750 behaviour_metric_delta copy_share",
+      "504750 behaviour_metric_delta copy_never_crits",
+      "504750 behaviour_metric_delta rate_neltharion",
+      "504750 behaviour_metric_delta echo_triggers"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5"
   },
   {
     "spell": 504750,
     "clause": "Damage dealt in this way can trigger this effect up to 3 additional times.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504750 behaviour_metric_delta chain_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5"
   },
   {
     "spell": 504754,
@@ -824,15 +883,27 @@
     "spell": 520381,
     "clause": "Generating Heat now reduces the cooldown of Draconic Invocation and Essence of Malygos by $520824s1%.",
     "labels": [
-      "520381 effect_value 520824e0 #0"
+      "520381 behaviour_metric_delta cut_event_invocation",
+      "520381 behaviour_metric_delta cut_amount_invocation",
+      "520381 behaviour_metric_delta cut_event_malygos",
+      "520381 behaviour_metric_delta cut_amount_malygos"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3b"
   },
   {
     "spell": 520381,
     "clause": "Can only occur once per sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520381 behaviour_metric_delta once_inside_1s",
+      "520381 behaviour_metric_delta again_after_1s"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3b"
   },
   {
     "spell": 520402,
@@ -909,33 +980,54 @@
   {
     "spell": 520770,
     "clause": "Allows the periodic damage of Blaze to critically strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520770 behaviour_metric_delta blaze_crits"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5b"
   },
   {
     "spell": 520770,
     "clause": "In addition, damage dealt by Echo of Nozdormu or Aspect of Time now has a $h% chance to guarantee your next Blaze within $520927d to critically strike",
     "labels": [
-      "520770 effect_value #0",
-      "520770 spell_duration 520927 #1"
+      "520770 behaviour_metric_delta guaranteed_crit",
+      "520770 behaviour_metric_delta consumed",
+      "520770 behaviour_metric_delta kept_by_flare",
+      "520770 behaviour_metric_delta echo_grants_at_7s",
+      "520770 behaviour_metric_delta echo_gone_at_11s",
+      "520770 behaviour_metric_delta aspect_of_time_grants",
+      "520770 behaviour_metric_delta neltharion_alone_none",
+      "520770 behaviour_metric_delta rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5b"
   },
   {
     "spell": 520770,
     "clause": "and increase its critical damage by $520927s2%",
     "labels": [
-      "520770 effect_value 520927e1 #2"
+      "520770 behaviour_metric_delta crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5b"
   },
   {
     "spell": 520770,
     "clause": "and duration by $520927s3%.",
     "labels": [
-      "520770 effect_value 520927e2 #3"
+      "520770 behaviour_metric_delta duration",
+      "520770 behaviour_metric_delta ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5b"
   },
   {
     "spell": 520873,
@@ -958,32 +1050,54 @@
   {
     "spell": 520937,
     "clause": "Transforms your Explode into Echo of Nozdormu.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520937 behaviour_metric_delta replaces_explode"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2b"
   },
   {
     "spell": 520937,
     "clause": "$?a807533[][]Consumes 1 Ember",
     "labels": [
-      "520937 effect_value #2"
+      "567590 behaviour_metric_delta ember_spend",
+      "567590 behaviour_cast_gate caster_aura_blocked",
+      "567590 behaviour_cast_gate caster_aura_allowed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2b"
   },
   {
     "spell": 520937,
     "clause": "Obliterate an enemy, dealing ${$m1+0+$SP*1.05} Chromatic Damage",
     "labels": [
-      "520937 effect_value 567590e0 #0"
+      "567590 behaviour_metric_delta damage_sp0",
+      "567590 behaviour_metric_delta damage_sp1000",
+      "567590 behaviour_metric_delta not_fire_only"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2b"
   },
   {
     "spell": 520937,
     "clause": "and reducing all spell and ability cooldowns by $802804s1%.",
     "labels": [
-      "520937 effect_value 802804e0 #1"
+      "567590 behaviour_metric_delta cut_event_invocation",
+      "567590 behaviour_metric_delta cut_event_malygos",
+      "567590 behaviour_metric_delta cut_event_leap",
+      "567590 behaviour_metric_delta cut_fresh",
+      "567590 behaviour_metric_delta cut_half"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2b"
   },
   {
     "spell": 524818,
@@ -1310,9 +1424,18 @@
     "spell": 573283,
     "clause": "Activating Draconic Invocation now causes your next Echo of Nozdormu or Flames of Neltharion within $573284d to be instant cast.",
     "labels": [
-      "573283 spell_duration 573284 #0"
+      "573283 behaviour_metric_delta instant_neltharion",
+      "573283 behaviour_metric_delta instant_echo",
+      "573283 behaviour_metric_delta consumed",
+      "573283 behaviour_metric_delta second_not_instant",
+      "573283 behaviour_metric_delta kept_by_flare",
+      "573283 behaviour_metric_delta on_at_9s",
+      "573283 behaviour_metric_delta off_at_11s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3b"
   },
   {
     "spell": 680369,
@@ -1549,9 +1672,17 @@
     "spell": 680970,
     "clause": "Targets affected by the disorient from Meteor take an additional $s1% increased damage from the next Explode or Lava Shard.",
     "labels": [
-      "680970 effect_value e0 #0"
+      "680970 behaviour_hit_ratio lava",
+      "680970 behaviour_hit_ratio explode",
+      "680970 behaviour_hit_ratio flare_unchanged",
+      "680970 behaviour_hit_ratio lava_next",
+      "680970 behaviour_hit_ratio explode_then_lava"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b7",
+    "reason": "Q-py-6 B (F13): only the next Explode or Lava Shard is amplified."
   },
   {
     "spell": 680977,
@@ -1686,43 +1817,64 @@
     "spell": 681334,
     "clause": "Damage dealt by Dragon's Wrath now increases your Intellect by $681362s1% for $681362d,",
     "labels": [
-      "681334 effect_value 681362e0 #0",
-      "681334 spell_duration 681362 #1"
+      "681334 behaviour_metric_delta wrath_stack",
+      "681334 behaviour_metric_delta intellect",
+      "681334 behaviour_metric_delta int_on_at_18s",
+      "681334 behaviour_metric_delta int_off_at_21s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 681334,
     "clause": "stacking $681362u times.",
     "labels": [
-      "681334 max_stacks 681362 #2"
+      "681334 behaviour_metric_delta int_cap_from_9",
+      "681334 behaviour_metric_delta int_cap_holds_10"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 681334,
     "clause": "Consuming an Ember now increases your critical strike chance by $681517s1%",
     "labels": [
-      "681334 effect_value 681517e0 #3"
+      "681334 behaviour_metric_delta ember_stack",
+      "681334 behaviour_metric_delta crit_chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 681334,
     "clause": "and your critical damage by $681517s2% for $681517d,",
     "labels": [
-      "681334 effect_value 681517e1 #4",
-      "681334 spell_duration 681517 #5"
+      "681334 behaviour_hit_ratio crit_damage_5_stacks",
+      "681334 behaviour_metric_delta crit_on_at_18s",
+      "681334 behaviour_metric_delta crit_off_at_21s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 681334,
     "clause": "stacking $681517u times.",
     "labels": [
-      "681334 max_stacks 681517 #6"
+      "681334 behaviour_metric_delta crit_cap_from_4",
+      "681334 behaviour_metric_delta crit_cap_holds_5"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 704273,
@@ -1970,9 +2122,14 @@
     "spell": 704814,
     "clause": "Your Echo of Nozdormu now reduces the cooldown of Aspect's Blessing by an additional $s1%.",
     "labels": [
-      "704814 effect_value e0 #0"
+      "704814 behaviour_metric_delta extra_cut_fresh",
+      "704814 behaviour_metric_delta extra_cut_half",
+      "704814 behaviour_metric_delta ready_at_55500"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 704815,
@@ -2091,9 +2248,22 @@
     "spell": 704824,
     "clause": "Pyroclasm now causes your next 3 Lava Shards within $524707d to trigger no cooldown and be free of cost.",
     "labels": [
-      "704824 spell_duration 524707 #0"
+      "704824 behaviour_metric_delta grant",
+      "704824 behaviour_metric_delta no_cooldown_three",
+      "704824 behaviour_metric_delta free_three",
+      "704824 behaviour_metric_delta consumed",
+      "704824 behaviour_metric_delta two_left_one",
+      "704824 behaviour_metric_delta two_charges_left",
+      "704824 behaviour_metric_delta one_left_present",
+      "704824 behaviour_metric_delta kept_by_flare",
+      "704824 behaviour_metric_delta on_at_11s",
+      "704824 behaviour_metric_delta off_at_13s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b1",
+    "reason": "F11."
   },
   {
     "spell": 704831,
@@ -2136,6 +2306,7 @@
     "labels": [
       "704849 behaviour_hit_ratio explode_1",
       "704849 behaviour_hit_ratio explode_5",
+      "704849 behaviour_hit_ratio blaze_tick_5",
       "704849 behaviour_hit_ratio heal_5",
       "704849 behaviour_hit_ratio lava_unchanged",
       "704849 behaviour_metric_delta lava_gain",
@@ -2145,7 +2316,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b1"
+    "source_prove": "b5",
+    "reason": "F10: Blaze ticks +10% at 5 stacks."
   },
   {
     "spell": 704849,
@@ -2156,7 +2328,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b1"
+    "source_prove": "b5",
+    "reason": "Re-proved on F10."
   },
   {
     "spell": 704851,
@@ -2227,10 +2400,17 @@
     "spell": 704862,
     "clause": "Generating an Ember now increases your healing done by $680367s1% for $680367d,",
     "labels": [
-      "704862 effect_value 680367e0 #0",
-      "704862 spell_duration 680367 #1"
+      "704862 behaviour_metric_delta grant",
+      "704862 behaviour_metric_delta swing_none",
+      "704862 behaviour_metric_delta on_at_7s",
+      "704862 behaviour_metric_delta off_at_9s",
+      "704862 behaviour_hit_ratio healing_bonus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b1",
+    "reason": "F14."
   },
   {
     "spell": 704862,
@@ -2262,9 +2442,12 @@
     "spell": 705559,
     "clause": "Damage dealt by Dragon's Wrath now has a $707651h% chance to become unstable,",
     "labels": [
-      "705559 effect_value #0"
+      "705559 behaviour_metric_delta rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4c"
   },
   {
     "spell": 705559,
@@ -2278,15 +2461,27 @@
     "spell": 705559,
     "clause": "but burning ${$707651m2+$707651ppl2+$INT*.4} mana.",
     "labels": [
-      "705559 effect_value 707651e1 #2"
+      "705559 behaviour_metric_delta mana_int131",
+      "705559 behaviour_metric_delta mana_int1131"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4c"
   },
   {
     "spell": 705559,
     "clause": "Both the damage dealt and mana burned scale with your Intellect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705559 behaviour_metric_delta scales_int131",
+      "705559 behaviour_metric_delta scales_int1131",
+      "705559 behaviour_metric_delta mana_int131",
+      "705559 behaviour_metric_delta mana_int1131"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4c"
   },
   {
     "spell": 706238,
@@ -2304,10 +2499,19 @@
     "spell": 706239,
     "clause": "Being struck by a melee attack while Draconic Aspect is active now has a $h% chance to make your next Flare Bolt within $707478d instant cast.",
     "labels": [
-      "706239 effect_value #0",
-      "706239 spell_duration 707478 #1"
+      "706239 behaviour_metric_delta melee_grants",
+      "706239 behaviour_metric_delta no_aspect_none",
+      "706239 behaviour_metric_delta spell_hit_none",
+      "706239 behaviour_metric_delta instant_flare",
+      "706239 behaviour_metric_delta consumed",
+      "706239 behaviour_metric_delta on_at_7s",
+      "706239 behaviour_metric_delta off_at_9s",
+      "706239 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4,a4b"
   },
   {
     "spell": 706464,
@@ -2679,9 +2883,14 @@
     "spell": 707325,
     "clause": "but its cooldown is doubled, and its mana cost is increased by $s3%.",
     "labels": [
-      "707325 effect_value e2 #1"
+      "707325 behaviour_metric_delta cooldown",
+      "707325 behaviour_metric_delta not_ready_at_61s",
+      "707325 behaviour_metric_delta mana_cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3b"
   },
   {
     "spell": 707432,
@@ -2745,9 +2954,13 @@
     "spell": 707479,
     "clause": "Damage dealt by Aspect of Time now heals you equal to $s1% of the damage dealt.",
     "labels": [
-      "707479 effect_value e0 #0"
+      "707479 behaviour_metric_delta heal_share",
+      "707479 behaviour_metric_delta no_aspect_no_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 707482,
@@ -3112,7 +3325,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b12"
+    "source_prove": "b12",
+    "reason": "M-2c-4: cap 12 not discriminated (harness admits 12 creatures); code reads MaxAffectedTargets of 680973."
   },
   {
     "spell": 800811,
@@ -3396,9 +3610,17 @@
     "spell": 802164,
     "clause": "Consuming Embers now has a $h% chance to trigger Dragon's Wrath on all enemies affected by Blaze.",
     "labels": [
-      "802164 effect_value #0"
+      "802164 behaviour_metric_delta blazed_enemies",
+      "802164 behaviour_metric_delta blazed_second",
+      "802164 behaviour_metric_delta unblazed_spared",
+      "802164 behaviour_metric_delta blazed_setup_only",
+      "802164 behaviour_metric_delta no_blaze_none",
+      "802164 behaviour_metric_delta rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5c"
   },
   {
     "spell": 802167,
@@ -3420,23 +3642,41 @@
     "spell": 802168,
     "clause": "Your next Echo of Nozdormu or Flames of Neltharion is guaranteed to critically strike and triggers Aspect of Time, casting an additional time for $504750s1% of the damage dealt.",
     "labels": [
-      "802168 effect_value 504750e0 #0"
+      "802168 behaviour_metric_delta crit_neltharion",
+      "802168 behaviour_metric_delta copy_neltharion",
+      "802168 behaviour_metric_delta crit_echo",
+      "802168 behaviour_metric_delta copy_echo",
+      "802168 behaviour_metric_delta copy_share",
+      "802168 behaviour_metric_delta next_only",
+      "802168 behaviour_metric_delta kept_by_flare"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3b"
   },
   {
     "spell": 802168,
     "clause": "Lasts $d.",
     "labels": [
-      "802168 aura_duration_ms #1"
+      "802168 behaviour_metric_delta on_at_14s",
+      "802168 behaviour_metric_delta off_at_16s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3b"
   },
   {
     "spell": 802168,
     "clause": "Damage dealt in this way can trigger up to 3 additional times.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802168 behaviour_metric_delta chain_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3b"
   },
   {
     "spell": 802169,
@@ -3477,40 +3717,63 @@
     "spell": 802780,
     "clause": "Every 3rd combined cast of Flames of Neltharion or Echo of Nozdormu now grants Aspect of Earth for $807400d.",
     "labels": [
-      "802780 spell_duration 807400 #0"
+      "802780 behaviour_metric_delta third_cast",
+      "802780 behaviour_metric_delta two_casts_none",
+      "802780 behaviour_metric_delta real_volcano"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3b"
   },
   {
     "spell": 802780,
     "clause": "Creates a volcano beneath the primary target that erupts dealing ${$807540m1+$SP*.11} Fire Damage,",
     "labels": [
-      "802780 effect_value 807540e0 #1"
+      "807400 behaviour_metric_delta tick_sp0_min",
+      "807400 behaviour_metric_delta tick_sp0_max",
+      "807400 behaviour_metric_delta tick_sp1000_min",
+      "807400 behaviour_metric_delta tick_sp1000_max"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 802780,
     "clause": "repeating every $807540t1 sec for $807540d.",
     "labels": [
-      "802780 aura_amplitude_ms #2",
-      "802780 spell_duration 807540 #3"
+      "807400 behaviour_metric_delta ticks",
+      "807400 behaviour_metric_delta period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 802780,
     "clause": "Damage dealt by the volcano generates 1 Heat",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807400 behaviour_metric_delta heat_per_tick",
+      "807400 behaviour_metric_delta heat_two_targets"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 802780,
     "clause": "and $807402s2% of your missing mana.",
     "labels": [
-      "802780 effect_value 807402e1 #4"
+      "807400 behaviour_metric_delta mana_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 802791,
@@ -3835,10 +4098,18 @@
     "spell": 805448,
     "clause": "Healing done by Kindle now increases your healing done on the target $805474s1% for $805474d,",
     "labels": [
-      "805448 effect_value 805474e0 #0",
-      "805448 spell_duration 805474 #1"
+      "805448 behaviour_metric_delta grant",
+      "805448 behaviour_metric_delta on_at_18s",
+      "805448 behaviour_metric_delta off_at_21s",
+      "805448 behaviour_metric_delta healing_bonus_periodic",
+      "805448 behaviour_hit_ratio healing_bonus",
+      "805448 behaviour_hit_ratio healing_bonus_cinderheart"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b4",
+    "reason": "F15. Measured only (Q-py-5 B): Ignis Ultimatus heal 680370, outside the DBC mask of 805474, gets +0% at 2 stacks."
   },
   {
     "spell": 805448,
@@ -4279,7 +4550,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a1"
+    "source_prove": "b1",
+    "reason": "M-2c-3, text-align: the text shows the level-30 value 30, the server gives 45 at level 60 (DBC per-level points, Q-py-2 A). The data label stays ambiguous_tooltip (sign of the formula); no effect_overrides entry."
   },
   {
     "spell": 807686,
