@@ -249,8 +249,7 @@
       "501009 effect_value e2 #1",
       "501009 spell_duration 504875 #2",
       "501009 behaviour_metric_delta stun_held",
-      "501009 behaviour_metric_delta stun_gone",
-      "501009 hit_mean"
+      "501009 behaviour_metric_delta stun_gone"
     ],
     "kind": "claim",
     "evidence": "data",
@@ -1918,14 +1917,9 @@
     "spell": 705212,
     "clause": "Your Unbridled Rage now increases your chance to trigger Ancestral Combat by $s1%.",
     "labels": [
-      "705212 effect_value e0 #0",
-      "705212 behaviour_hit_ratio unbridled_rage_chance"
+      "705212 effect_value e0 #0"
     ],
-    "kind": "claim",
-    "evidence": "data",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c2-b3-1-fin",
-    "reason": "Label attached only: first read after F-bb-5 at the class-end pair."
+    "kind": "claim"
   },
   {
     "spell": 705214,
@@ -3522,14 +3516,9 @@
     "clause": "Attempt to decapitate an injured enemy, dealing $s2% Weapon Damage plus ${$m1+0}.",
     "labels": [
       "573228 effect_value e1 #0",
-      "573228 effect_value e0 #1",
-      "573228 hit_mean"
+      "573228 effect_value e0 #1"
     ],
-    "kind": "claim",
-    "evidence": "data",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c2-b3-1-fin",
-    "reason": "Label attached only; held by Q-bb-10."
+    "kind": "claim"
   },
   {
     "spell": 573228,
@@ -4155,14 +4144,9 @@
     "spell": 807809,
     "clause": "Throw one of your extra tankards at an enemy, dealing ${$m2+0} Frost damage",
     "labels": [
-      "807809 effect_value e1 #0",
-      "807809 hit_mean"
+      "807809 effect_value e1 #0"
     ],
-    "kind": "claim",
-    "evidence": "data",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c2-b3-1-fin",
-    "reason": "Label attached only; judged at the class-end pair."
+    "kind": "claim"
   },
   {
     "spell": 807809,
