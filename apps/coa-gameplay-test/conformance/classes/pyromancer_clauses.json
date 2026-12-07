@@ -337,8 +337,16 @@
   {
     "spell": 502056,
     "clause": "Direct damage dealt will break the effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "502056 behaviour_metric_delta break_direct_large",
+      "502056 behaviour_metric_delta keep_periodic",
+      "502056 behaviour_metric_delta keep_direct_small"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1",
+    "note": "text-align (M-2a-1): propose \"Enough direct damage will break the effect.\" at class end"
   },
   {
     "spell": 500166,
@@ -998,8 +1006,13 @@
   {
     "spell": 560749,
     "clause": "Cauterize an ally's wound, removing 1 bleed effect from them.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560749 behaviour_metric_delta one_bleed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 570001,
@@ -1288,10 +1301,19 @@
     "spell": 680387,
     "clause": "and causing melee and ranged damage taken to deal ${$m2+0+$SP*.05} Fire damage to the attacker and generate Heat.",
     "labels": [
-      "680387 effect_value e1 #1",
-      "680387 aura_amount e1 #1"
+      "680387 behaviour_metric_delta retaliation_damage",
+      "680387 behaviour_metric_delta retaliation_sp",
+      "680387 behaviour_metric_delta retaliation_per_hit",
+      "680387 behaviour_metric_delta retaliation_spell_none",
+      "680387 behaviour_metric_delta heat_melee_one",
+      "680387 behaviour_metric_delta heat_melee_ten",
+      "680387 behaviour_metric_delta heat_spell_none",
+      "680387 behaviour_metric_delta retaliation_ranged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 680387,
@@ -2237,9 +2259,14 @@
     "spell": 706877,
     "clause": "Increases the critical strike chance of Lava Shard and Cinderheart by $s1% against Burning targets.",
     "labels": [
-      "706877 effect_value e0 #0"
+      "706877 behaviour_hit_ratio burning_crit",
+      "706877 behaviour_hit_ratio burning_crit_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b3",
+    "note": "Cinderheart half on an artificial precondition (M-2a-5): the caster Blaze set on a grouped ally"
   },
   {
     "spell": 706878,
@@ -3339,9 +3366,16 @@
     "spell": 807679,
     "clause": "Returns a dead ally to life with $s1 health",
     "labels": [
-      "807679 effect_value e0 #0"
+      "807679 cast_combat revive combat",
+      "807679 cast_combat revive cast_failure",
+      "807679 cast_combat revive alive before",
+      "807679 cast_combat revive alive after",
+      "807679 cast_combat revive health after"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 807679,
@@ -3354,8 +3388,16 @@
   {
     "spell": 807679,
     "clause": "Can be used in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807679 cast_combat revive combat",
+      "807679 cast_combat revive cast_failure",
+      "807679 cast_combat revive alive before",
+      "807679 cast_combat revive alive after"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 804300,
@@ -3421,7 +3463,7 @@
       "804662 behaviour_metric_delta chest"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "final2"
   },
@@ -3530,10 +3572,12 @@
     "spell": 807622,
     "clause": "While active, you have $s3% increased resistance to Dispel mechanics.",
     "labels": [
-      "807622 effect_value e2 #2",
-      "807622 aura_amount e2 #2"
+      "807622 behaviour_metric_delta dispel_resist"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 805483,
