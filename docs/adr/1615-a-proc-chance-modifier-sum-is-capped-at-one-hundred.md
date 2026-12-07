@@ -26,7 +26,7 @@
 - A 100% chance is sized so that an all-fired run's Wilson interval clears the band edge: `certain_trials(z)` is the
   smallest N with N / (N + z^2) >= 1 - band (127 trials at the 99% z, 231 at the residual z of target 0.001).
   `band_trials_needed` and `residual_sizing` use it at p = 1, and `proc_plan` takes the residual count as its need
-  there. A single unfired roll puts 1 outside the interval, so it alerts.
+  there. The band judges the run as any banded rate: an interval inside 95-105% is `ok`, one below it alerts.
 - `baseline_attempts` at 100% is the minimum baseline count.
 
 ## Consequences

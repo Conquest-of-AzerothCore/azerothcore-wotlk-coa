@@ -532,7 +532,8 @@ model item gains `while_held`; `compare` alerts when the effect is no longer aur
 
 The aura chance plus the modifiers is capped at 100 (ADR 1615, provisional), in `proc_chance` and in `compare`, as
 the per-stack form already did. A 100% chance is sized so that an all-fired run's Wilson interval clears the band edge
-(`certain_trials`: 127 trials at the 99% z, 231 at the residual z of target 0.001); one unfired roll alerts.
+(`certain_trials`: 127 trials at the 99% z, 231 at the residual z of target 0.001); the band then judges it as any
+banded rate (an interval inside 95-105% is `ok`).
 Runemaster: Fire Engraving 653211 with Zenith 712389 held (Effect[0] +100): 30 -> 100 (claim 81).
 
 ### A chance modifier cast for real (ADR 1486, provisional)

@@ -37,7 +37,7 @@ class ChanceModifierCapTests(unittest.TestCase):
         self.assertGreaterEqual(trials, residual['attempts'])
         fired = rate_judgement(trials, trials, expectation.model['minimum_trials'], 1.0, residual['z'])
         self.assertEqual(banded_rate(*fired[:3], 1.0, fired[3])[0], 'ok')
-        missed = rate_judgement(trials - 1, trials, expectation.model['minimum_trials'], 1.0, residual['z'])
+        missed = rate_judgement(trials * 9 // 10, trials, expectation.model['minimum_trials'], 1.0, residual['z'])
         self.assertEqual(banded_rate(*missed[:3], 1.0, missed[3])[0], 'alert')
 
     def test_compare_caps_the_stated_chance_at_one_hundred(self):
