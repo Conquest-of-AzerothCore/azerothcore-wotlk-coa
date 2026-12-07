@@ -86,7 +86,8 @@ class SwingCasterHealthScenarioTests(unittest.TestCase):
                                                 'value': 30 * FIXTURE_MAX_HEALTH // 100,
                                                 'maximum': FIXTURE_MAX_HEALTH})
             self.assertEqual(steps[read_index]['metric'], 'health_pct')
-            self.assertEqual((steps[read_index + 1]['metric'], steps[read_index + 1]['hand']), ('melee_damage_count', 0))
+            hits = steps[read_index + 1]
+            self.assertEqual((hits['metric'], hits['hand']), ('melee_damage_count', 0))
         self.assertTrue(attacks[0] < reads[1])
         swings = expectation.model['swing_caster_health_pct']['swings']
         for moment in ('before', 'after'):

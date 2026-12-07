@@ -29,10 +29,11 @@
 
 Option 1 (`metric_delta_options/swing_caster_health_pct.py`). Each swing phase starts with `set_health` at the stated
 share of the fixture maximum and a `health_pct` read; `disable_regeneration` is required, so nothing raises the health
-before the swings; a read above the set percent, or a missing one, makes the verdict `unmeasured`. The caster's landed main-hand hits are
-read before the attack and before the phase's reading, and a phase without one is `unmeasured` as well (a one-interval
-phase lands one or two swings depending on where the swing timer stands, so the guard asks for at least one). `caster_health_pct`
-and `caster_health` stay cast-only and are refused beside the option. Absent, nothing changes.
+before the swings; a read above the set percent, or a missing one, makes the verdict `unmeasured`. The caster's landed
+main-hand hits are read before the attack and before the phase's reading, and a phase without one is `unmeasured` as
+well (a one-interval phase lands one or two swings depending on where the swing timer stands, so the guard asks for at
+least one). `caster_health_pct` and `caster_health` stay cast-only and are refused beside the option. Absent, nothing
+changes.
 
 ## Consequences
 
