@@ -385,6 +385,7 @@ void AddSC_AscensionStormbringerStormflow();
 void AddSC_AscensionStormbringerFog();
 void AddSC_AscensionStormbringerSurge();
 void AddSC_AscensionStormbringerIonicAura();
+void AddSC_AscensionStormbringerKissOfTheClouds();
 void AddSC_AscensionBloodmageSecondary();
 void AddSC_AscensionBloodmageHemostasis();
 void AddSC_AscensionBloodmageDarkwing();
@@ -705,6 +706,7 @@ void AddCoAScripts()
     AddSC_AscensionStormbringerFog();
     AddSC_AscensionStormbringerSurge();
     AddSC_AscensionStormbringerIonicAura();
+    AddSC_AscensionStormbringerKissOfTheClouds();
     AddSC_AscensionBloodmageSecondary();
     AddSC_AscensionBloodmageHemostasis();
     AddSC_AscensionBloodmageDarkwing();
