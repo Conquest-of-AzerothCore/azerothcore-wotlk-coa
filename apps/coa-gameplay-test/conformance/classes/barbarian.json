@@ -6254,6 +6254,411 @@
       "wait_ms": 150,
       "observe_source": "800645 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 3 + 1 = 4 ($800645s1, Spell.dbc): after the first strike (500 ms) one stack reads 4.",
       "cast_in_before": false
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704876,
+      "name": "Rancor (a Brutal Swing hit triggers 2 extra main-hand auto attacks)",
+      "variant": "extra_attacks",
+      "label_suffix": "extra_attacks",
+      "quote": "Your Brutal Swing triggers $s1 extra auto attacks against your current target for each target hit.",
+      "trigger_spell": 704876,
+      "gate_spell": 704876,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "swing_cast": 501001,
+      "learn": [
+        501001
+      ],
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "melee_attack_count",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 2 (704876 Effect[0] aura 4 dummy, BasePoints 1 + DieSides 1, Spell.dbc). Server path: spell_ascension_barbarian_ability::Hit (AscensionBarbarianAbilities.cpp:132-137) calls HandleProcExtraAttackFor(victim, 2) for a damaging Brutal Swing hit (SpellFamilyFlags[1] 2) with 704876 on the caster; HandleProcExtraAttackFor runs AttackerStateUpdate(victim, BASE_ATTACK, extra) twice (Unit.cpp:3361-3368), and an extra attack does not reset the swing timer. One dummy, one queued Brutal Swing 501001 per phase (swing_cast): the queued swing is logged as spell damage, not as a melee attack, so the caster's main-hand melee_attack_count (every SMSG_ATTACKERSTATEUPDATE, landed or not) over a window of half the 3600 ms swing interval reads 0 without Rancor and 2 with it (cumulative 0 then 2)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300505,
+      "name": "Relentless (a critical Brutal Swing refunds 10 Energy)",
+      "variant": "brutal_swing_crit_refund",
+      "label_suffix": "brutal_swing_crit_refund",
+      "quote": "Critical strikes with Ancestral Strike and Brutal Swing now refund 10 Energy.",
+      "trigger_spell": 300505,
+      "gate_spell": 300505,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "swing_cast": 501001,
+      "learn": [
+        501001
+      ],
+      "cast_power": 50,
+      "force_crit": "melee",
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 5,
+      "expected": 15,
+      "expected_gain": 10,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 501001,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "force_crit melee: the one Brutal Swing of each phase is a critical hit (cumulative 1 then 2), so the refund condition holds in the after phase (M-3-3 rule 3)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 560915
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "The refund is ModifyPower(POWER_ENERGY, 10) in AscensionClassMechanics12To17.cpp:154-160, not a cast of the DBC donor 560915 (Energize 20): 300505 Effect[0] aura 42 has ProcFlags 0 and no spell_proc row, so 560915 is never cast and its 20 Energy is not added."
+          }
+        ]
+      },
+      "observe_source": "Tooltip literal 10 (300505 Description; owner answer Q-bb-3 A: 10 Energy). Brutal Swing 501001 costs 45 Energy (ManaCost 45, PowerType 3, Spell.dbc). Each phase sets Energy to 50 (cast_power) right before the queued Brutal Swing, regeneration off, every swing a forced critical: without Relentless the swing leaves 50 - 45 = 5 Energy, with it 50 - 45 + 10 = 15 (gain 10)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300505,
+      "name": "Relentless (control: a non-critical Brutal Swing refunds nothing)",
+      "variant": "brutal_swing_no_crit",
+      "label_suffix": "brutal_swing_no_crit",
+      "quote": "Critical strikes with Ancestral Strike and Brutal Swing now refund 10 Energy.",
+      "trigger_spell": 300505,
+      "gate_spell": 300505,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "swing_cast": 501001,
+      "learn": [
+        501001
+      ],
+      "cast_power": 50,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 501001,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "No crit fixture: the reference character's stored melee crit is 0 (M-3-3), and this arm reads the Brutal Swing critical count as 0 in both phases (M-3-3 rule 3)."
+          }
+        ]
+      },
+      "observe_source": "Contrast arm of brutal_swing_crit_refund: same layout without force_crit. Brutal Swing 501001 costs 45 Energy (Spell.dbc); a non-critical swing leaves 50 - 45 = 5 Energy with and without Relentless."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300505,
+      "name": "Relentless (a critical Ancestral Strike refunds 10 Energy)",
+      "variant": "ancestral_strike_crit_refund",
+      "label_suffix": "ancestral_strike_crit_refund",
+      "quote": "Critical strikes with Ancestral Strike and Brutal Swing now refund 10 Energy.",
+      "trigger_spell": 802450,
+      "gate_spell": 300505,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 50,
+      "force_crit": "melee",
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 15,
+      "expected": 25,
+      "expected_gain": 10,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 802450,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "force_crit melee: the Ancestral Strike of each phase is a critical hit (cumulative 1 then 2)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 560915
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "The refund is ModifyPower(POWER_ENERGY, 10) (AscensionClassMechanics12To17.cpp:154-160); the DBC donor 560915 (Energize 20) is never cast (300505 ProcFlags 0, no spell_proc row)."
+          }
+        ]
+      },
+      "observe_source": "Tooltip literal 10 (owner answer Q-bb-3 A). Ancestral Strike 802450 (in BARBARIAN_ANCESTRAL_STRIKE 802444-802450, AscensionClassMechanics12To17.cpp:44-48) costs 35 Energy (ManaCost 35, PowerType 3, Spell.dbc). Energy set to 50 before each cast, regeneration off, forced melee crit: without Relentless 50 - 35 = 15, with it 50 - 35 + 10 = 25 (gain 10). The phases are 2000 ms apart (expire_ms), past the 1500 ms global cooldown of 802450 (StartRecoveryTime 1500)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300505,
+      "name": "Relentless (control: a non-critical Ancestral Strike refunds nothing)",
+      "variant": "ancestral_strike_no_crit",
+      "label_suffix": "ancestral_strike_no_crit",
+      "quote": "Critical strikes with Ancestral Strike and Brutal Swing now refund 10 Energy.",
+      "trigger_spell": 802450,
+      "gate_spell": 300505,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 50,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 15,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 802450,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "No crit fixture (stored melee crit 0, M-3-3): the Ancestral Strike critical count reads 0 in both phases (M-3-3 rule 3)."
+          }
+        ]
+      },
+      "observe_source": "Contrast arm of ancestral_strike_crit_refund without force_crit: 50 - 35 = 15 Energy with and without Relentless. The phases are 2000 ms apart (expire_ms), past the 1500 ms global cooldown of 802450 (StartRecoveryTime 1500)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800943,
+      "name": "Savagery (an auto attack below 35% health grants Born in Blood)",
+      "variant": "auto_attack_low_health",
+      "label_suffix": "auto_attack_low_health",
+      "quote": "While below 35% health, your auto attacks, Ancestral Strike, and Throw Weapon now grant Born in Blood.",
+      "trigger_spell": 800943,
+      "gate_spell": 800943,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "swing_caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "observe_source": "Server gate: the Barbarian event aura grants Born in Blood 560521 (cast on the caster) for an outgoing direct hit while owner->HealthBelowPct(35), any auto attack or a spell of SpellFamilyFlags[1] 0x100000 (Ancestral Strike) or 0x40000 (Throw Weapon) (AscensionBarbarianEvents.cpp:196-197, :253-254); spell_proc 800943 ProcFlags 69972 (includes 0x4 done melee auto attack), Cooldown 2000. The caster is set to 30% health before each one-swing phase (swing_caster_health_pct, regeneration off): without Savagery no Born in Blood, with it 560521 is on the caster after the swing. Born in Blood lasts 4000 ms (DurationIndex 35, SpellDuration.dbc), longer than the 3600 ms swing window before the reading."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800943,
+      "name": "Savagery (control: an auto attack at 60% health grants nothing)",
+      "variant": "auto_attack_high_health",
+      "label_suffix": "auto_attack_high_health",
+      "quote": "While below 35% health, your auto attacks, Ancestral Strike, and Throw Weapon now grant Born in Blood.",
+      "trigger_spell": 800943,
+      "gate_spell": 800943,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "swing_caster_health_pct": 60,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "observe_source": "Contrast arm of auto_attack_low_health for the 'below 35% health' condition: the same layout at 60% health (above the HealthBelowPct(35) gate, AscensionBarbarianEvents.cpp:196); Born in Blood 560521 stays absent with and without Savagery."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800943,
+      "name": "Savagery (Ancestral Strike below 35% health grants Born in Blood)",
+      "variant": "ancestral_strike_low_health",
+      "label_suffix": "ancestral_strike_low_health",
+      "quote": "While below 35% health, your auto attacks, Ancestral Strike, and Throw Weapon now grant Born in Blood.",
+      "trigger_spell": 802450,
+      "gate_spell": 800943,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 802450,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "The Ancestral Strike of each phase landed (cumulative 1 then 2)."
+          }
+        ]
+      },
+      "observe_source": "Ancestral Strike 802450 (SpellFamilyFlags[1] 0x100000, the Savagery filter of AscensionBarbarianEvents.cpp:196-197) cast at the dummy with the caster at 30% health (caster_health_pct, set right before the cast, regeneration off): Born in Blood 560521 absent without Savagery, on the caster with it, read 500 ms after the cast (duration 4000 ms). Phases 2000 ms apart, past the 1500 ms global cooldown."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800943,
+      "name": "Savagery (Throw Weapon below 35% health grants Born in Blood)",
+      "variant": "throw_weapon_low_health",
+      "label_suffix": "throw_weapon_low_health",
+      "quote": "While below 35% health, your auto attacks, Ancestral Strike, and Throw Weapon now grant Born in Blood.",
+      "trigger_spell": 572614,
+      "gate_spell": 800943,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572614,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "The Throw Weapon of each phase landed (cumulative 1 then 2)."
+          }
+        ]
+      },
+      "observe_source": "Throw Weapon 572614 (SpellFamilyFlags[1] 0x40000, the Savagery filter of AscensionBarbarianEvents.cpp:196-197) cast at the dummy 15 yd away with the caster at 30% health (caster_health_pct, regeneration off): Born in Blood 560521 absent without Savagery, on the caster with it, read 3500 ms after the cast start (the cast and the projectile flight end before; duration 4000 ms)."
+    },
+    {
+      "kind": "internal_cooldown_gate",
+      "spell": 800943,
+      "name": "Savagery (Born in Blood at most once every 2 sec)",
+      "quote": "Can only occur once every 2 sec.",
+      "trigger_spell": 802450,
+      "observe_spell": 560521,
+      "internal_cooldown_ms": 2000,
+      "target": "dummy",
+      "caster_health_pct": 30,
+      "closed_gap_ms": 1600,
+      "reopen_margin_ms": 1400,
+      "observe_source": "spell_proc 800943 Cooldown 2000 (tooltip 'once every 2 sec'). Three Ancestral Strikes 802450 at the dummy with the caster set to 30% health before each: 1600 ms then 1800 ms apart (both past the 1500 ms global cooldown of 802450, StartRecoveryTime 1500, so no cast is refused by it). Born in Blood 560521 casts by the caster: +1 after the first, +0 for the second (1600 ms, inside the 2000 ms internal cooldown), +1 for the third (3400 ms after the first)."
     }
   ],
   "player_observations": [],
