@@ -16,6 +16,7 @@
  */
 
 #include "AccountMgr.h"
+#include "AscensionPresencePrivacy.h"
 #include "BattlefieldMgr.h"
 #include "RBAC.h"
 #include "Battleground.h"
@@ -501,6 +502,14 @@ void WorldSession::HandleWhoOpcode(WorldPacket& recvData)
         if (!s_show)
         {
             continue;
+        }
+
+        if (_player->GetGUID() != target.GetGuid() && !IsGMAccount() &&
+            PresencePrivacy::Hidden(target.GetTeamId() == team, target.IsHighRisk(), target.IsMercenary()))
+        {
+            Player* hidden = ObjectAccessor::FindConnectedPlayer(target.GetGuid());
+            if (!hidden || !PresencePrivacy::MutualFriends(_player, hidden))
+                continue;
         }
 
         // 49 is maximum player count sent to client - can be overridden

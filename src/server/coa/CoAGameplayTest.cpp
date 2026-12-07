@@ -1494,6 +1494,7 @@ struct Actor
     std::map<uint32, int32> vendorStock;
     uint32 vendorPriceSum = 0;
     uint32 whoResponses = 0;
+    std::map<std::pair<uint64, uint8>, uint32> friendNotices;
     uint32 lootReceived = 0;
     std::array<uint32, 2> meleeAttacksByHand{};
     std::map<ObjectGuid, uint32> meleeAttacksTakenFrom;
@@ -2008,6 +2009,8 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
                     actor.questLogSentAtExtendedState[slot] = value->second;
             }
     }
+    if (packet.GetOpcode() == SMSG_FRIEND_STATUS && packet.size() >= sizeof(uint8) + sizeof(uint64))
+        ++actor.friendNotices[{ packet.read<uint64>(sizeof(uint8)), packet.read<uint8>(0) }];
     if (packet.GetOpcode() == SMSG_CHAR_CREATE && packet.size() == sizeof(uint8))
         actor.charCreateResult = packet.read<uint8>(0);
     if (packet.GetOpcode() == SMSG_STABLE_RESULT && packet.size() == sizeof(uint8))
@@ -5846,6 +5849,22 @@ private:
             auto found = actor.whoClasses.find(_actors.at(step.get<std::string>("target")).name);
             return found == actor.whoClasses.end() ? 0 : found->second;
         }
+        if (metric == "friend_notices")
+        {
+            std::string const notice = step.get<std::string>("notice");
+            Require(notice == "online" || notice == "offline", "Friend notice must be online or offline");
+            Actor const& actor = _actors.at(step.get<std::string>("actor"));
+            uint64 const target = GetPlayer(step.get<std::string>("target"))->GetGUID().GetRawValue();
+            uint8 const result = notice == "online" ? FRIEND_ONLINE : FRIEND_OFFLINE;
+            auto const found = actor.friendNotices.find({ target, result });
+            return found == actor.friendNotices.end() ? 0 : found->second;
+        }
+        if (metric == "friend_status" || metric == "friend_area")
+        {
+            FriendInfo info;
+            SocialMgr::GetFriendInfo(player, GetPlayer(step.get<std::string>("target"))->GetGUID(), info);
+            return metric == "friend_status" ? uint32(info.Status) : info.Area;
+        }
         if (metric == "cast_speed_multiplier")
             return player->GetFloatValue(UNIT_MOD_CAST_SPEED);
         if (metric == "spell_crit_chance")
@@ -9254,6 +9273,27 @@ private:
             Require(ignored != player && player->GetSocial(), "Ignore fixture needs another player");
             Require(player->GetSocial()->AddToSocialList(ignored->GetGUID(), SOCIAL_FLAG_IGNORED),
                 "Could not add the player to the ignore list");
+        }
+        else if (action == "befriend")
+        {
+            Player* friendPlayer = GetPlayer(step.get<std::string>("target"));
+            Require(friendPlayer != player && player->GetSocial(), "Befriend fixture needs another player");
+            Require(player->GetSocial()->AddToSocialList(friendPlayer->GetGUID(), SOCIAL_FLAG_FRIEND),
+                "Could not add the player to the friend list");
+        }
+        else if (action == "add_friend")
+        {
+            WorldPacket packet(CMSG_ADD_FRIEND, 32);
+            packet << _actors.at(step.get<std::string>("target")).name << std::string();
+            player->GetSession()->HandleAddFriendOpcode(packet);
+            Require(player->GetSocial()->HasFriend(GetPlayer(step.get<std::string>("target"))->GetGUID()),
+                "Add friend request did not add the player");
+        }
+        else if (action == "remove_friend")
+        {
+            WorldPacket packet(CMSG_DEL_FRIEND, 8);
+            packet << GetPlayer(step.get<std::string>("target"))->GetGUID();
+            player->GetSession()->HandleDelFriendOpcode(packet);
         }
         else if (action == "leave_group")
         {
