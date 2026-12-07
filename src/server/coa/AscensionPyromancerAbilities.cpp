@@ -292,7 +292,7 @@ class pyromancer_spells : public AllSpellScript
                     uint32 stacks = fumes->GetStackAmount();
                     fumes->Remove();
                     Copy(player, target, 801687, stacks * Amount(801687));
-                    ExtendOwned(player, target, 805500, 1000, INT32_MAX);
+                    ExtendOwned(player, target, 805500, uint32(std::max(0, Amount(801687, EFFECT_1))), INT32_MAX);
                 }
             if (id == 802173)
             {
