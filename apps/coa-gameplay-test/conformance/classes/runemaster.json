@@ -23126,6 +23126,328 @@
       "expected_source": "800758 Effect[0] aura 112 OVERRIDE_CLASS_SCRIPTS MiscValue 20007 MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 99 + 1 = +100% ($s1). Non-critical Glyphic Ruin 572120 hits on the dummy at 20000 spell power with spell penetration 823764 and 800758 learned in both arms, against an unfrozen dummy and against a dummy held by Frost Nova 122: expected ratio 2.0."
     },
     {
+      "spell": 500296,
+      "name": "Power Engraving (Elemental Burst landed hits +20% inside it)",
+      "kind": "hit_ratio",
+      "variant": "magic_hit",
+      "label_suffix": "magic_hit",
+      "quote": "granting $s1% increased Magic Damage dealt",
+      "expected": 1.2,
+      "observe_spell": 502834,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            984954,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            984954,
+            1
+          ]
+        ],
+        "casts": [
+          500296
+        ],
+        "casts_wait_ms": 1500
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "500296 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 19 + 1 = +20% ($s1), a persistent area aura at the caster. Non-critical Elemental Burst 502834 hits on the dummy at 20000 spell power with spell penetration 823764, cast outside and inside a real Power Engraving: expected ratio 1.2."
+    },
+    {
+      "spell": 300584,
+      "name": "Bursting Pulses (Primordial Pulse ticks +15% per Earth-engraved weapon)",
+      "kind": "hit_ratio",
+      "variant": "pulse_hit",
+      "label_suffix": "pulse_hit",
+      "quote": "and increases it's damage by $s2%.",
+      "expected": 1.15,
+      "observe_spell": 520111,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653221,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300584
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653221,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "300584 Effect[1] aura 107 ADD_FLAT_MODIFIER MiscValue 23, BasePoints 14 + 1 = +15% ($s2) per engraved weapon; it acts through Earth Engraving 653221 (issue 10467 scenario: one engraved weapon gives one 15% bonus). Non-critical Primordial Pulse ticks 520111 (cast through 563206) on the dummy at 20000 spell power with 653221 held and spell penetration 823764, without and with 300584 learned: expected ratio 1.15.",
+      "cast_spell": 563206,
+      "cast_wait_ms": 2500,
+      "dummy_distance": 3
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 520229,
+      "name": "Granite Resolve 520229 (Physical damage taken -30%)",
+      "variant": "physical_taken",
+      "label_suffix": "physical_taken",
+      "judge": "damage_ratio",
+      "expected": 0.7,
+      "quote": "Become hard as stone, reducing your Physical damage taken by $s1% for $d.",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            705636
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 705636,
+              "equals": 0
+            }
+          ],
+          "auras": []
+        },
+        {
+          "name": "treatment",
+          "unlearn": [
+            705636
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 705636,
+              "equals": 0
+            }
+          ],
+          "auras": [
+            [
+              520229,
+              1
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "expected_source": "520229 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 1 (Physical), BasePoints -31 + 1 = -30% ($s1): Void Zone 92559 (1000 Physical, DmgClass 0) at the caster without and with Granite Resolve 520229 held, Primal Rune 705636 unlearned in both arms: expected ratio 0.7."
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 500464,
+      "name": "Guarding Rune 500464 (Magic damage taken -40% inside it)",
+      "variant": "magic_taken",
+      "label_suffix": "magic_taken",
+      "judge": "damage_ratio",
+      "expected": 0.6,
+      "quote": "summoning a barrier that causes allies within the radius to take $s1% reduced Magic damage.",
+      "strike_spell": 101423,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "cast_power": 1480,
+      "striker_spell_hit": true,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "opening_casts": [
+            [
+              500464,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 2000
+        }
+      ],
+      "expected_source": "500464 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (all schools), BasePoints -41 + 1 = -40% ($s1), a persistent area aura at the caster. Arcane Volley 101423 (999 Arcane, DmgClass magic) at the caster standing outside and inside a real Guarding Rune: expected ratio 0.6."
+    },
+    {
+      "spell": 800736,
+      "name": "Runic Tattoos 800736 (resource costs -10%, read on a real Elemental Burst)",
+      "kind": "metric_delta",
+      "variant": "cost_cast",
+      "label_suffix": "cost_cast",
+      "quote": "Reduces the resource costs of your spells and abilities by $s3%.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        502834
+      ],
+      "disable_regeneration": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1303,
+      "expected": 1320.5,
+      "after_at_least": 1320,
+      "after_at_most": 1321,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "gate_spell": 800736,
+      "observe_source": "800736 Effect[2] -10%. Elemental Burst 502834 costs 12% of the 1480 create mana (177.6); before the learn the cast leaves 1480-177 = 1303; with the 10% cut 159.8 leaves 1320 or 1321."
+    },
+    {
+      "spell": 803785,
+      "name": "Runic Tattoos: Water 803785 (resource costs -20%, read on a real Elemental Burst)",
+      "kind": "metric_delta",
+      "variant": "cost_cast",
+      "label_suffix": "cost_cast",
+      "quote": "and reduces the mana cost of your spells and abilities by $s2%",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        502834
+      ],
+      "disable_regeneration": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1303,
+      "expected": 1339.0,
+      "after_at_least": 1339,
+      "after_at_most": 1339,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "after_auras": [
+        [
+          803785,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "803785 Effect[1] aura 72 MOD_POWER_COST_SCHOOL_PCT -20%. Elemental Burst 502834 costs 177.6; the Water tattoo set after the first cast leaves 1480-141 = 1339 (177 floored first, x0.8 = 141.6 floored)."
+    },
+    {
+      "spell": 804561,
+      "name": "Unleashed Tattoos 804561 (Glyphic Ruin cost -50% with Runic Tattoos: Water)",
+      "kind": "metric_delta",
+      "variant": "cost_cast",
+      "label_suffix": "cost_cast",
+      "quote": "While Runic Tattoos: Water is active, the cost of your Glyphic Ruin is now reduced by $807378s1%.",
+      "trigger_spell": 572120,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        572120
+      ],
+      "disable_regeneration": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1362,
+      "expected": 1421.0,
+      "after_at_least": 1420,
+      "after_at_most": 1422,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "gate_spell": 804561,
+      "setup_actor_aura": 803785,
+      "weapon_set": "Glyphic",
+      "observe_source": "Glyphic Ruin 572120 costs 10% of the 1480 create mana (148); Runic Tattoos: Water 803785 (-20%, set in both phases) leaves 1480-118 = 1362 before the learn; 804561 applies 807378 (SPELLMOD_COST pct -50 for Glyphic Ruin), 148 x 0.5 x 0.8 = 59.2 leaves 1421 (+-1)."
+    },
+    {
       "spell": 803752,
       "name": "Runic Tattoos: Fire 803752 (Smolder critical hits +15% of the critical bonus)",
       "kind": "hit_ratio",
@@ -23170,7 +23492,7 @@
       "label_suffix": "explosion_crit",
       "quote": "and its critical damage is increased by $s2%.",
       "expected": 1.0333,
-      "observe_spell": 653212,
+      "observe_spell": 653210,
       "cast_power": 1480,
       "control": {
         "auras": [
@@ -23200,7 +23522,6 @@
       },
       "expected_source": "521219 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 9 + 1 = +10% ($s2) on the Fire Engraving explosion 653212 (family 38 mask 16). 653212 is DmgClass 1 (magic): the crit bonus is 50% of the damage (Unit::SpellCriticalDamageBonus), x1.1 with the modifier: 1.55 against 1.5, ratio 1.0333. Forced critical explosions of Weapon Engraving: Fire 653210 cast at the dummy at 20000 spell power with spell penetration 823764, without and with 521219 learned: expected ratio 1.0333.",
       "force_crit": "spell",
-      "cast_spell": 653210,
       "cast_wait_ms": 3600
     },
     {
@@ -23563,78 +23884,212 @@
       "observe_source": "534807 Effect[0] aura 354 BasePoints 119 + 1 = 120 ($s1) with the helper 807012 (SCHOOL_DAMAGE, BasePoints 0, amount from the proc). The sigil is cast for real in the after phase only (marker 808089, penetration 823764, crits off); the next Elemental Burst 502838 hit is followed by Palm Sigil: Fire 807012 for 120% of its damage: ratio 1.2 (the 807012 description says 100%: a disagreement the measure settles)."
     },
     {
-      "spell": 500296,
-      "name": "Power Engraving (Elemental Burst landed hits +20% inside it)",
-      "kind": "hit_ratio",
-      "variant": "magic_hit",
-      "label_suffix": "magic_hit",
-      "quote": "granting $s1% increased Magic Damage dealt",
-      "expected": 1.2,
-      "observe_spell": 502834,
-      "cast_power": 1480,
-      "weapon_set": "Glyphic",
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
+      "spell": 803785,
+      "name": "Runic Tattoos: Water 803785 (restores 185 mana every 5 seconds: +370 over 10 seconds, read on regeneration)",
+      "kind": "metric_delta",
+      "variant": "mana_regen",
+      "label_suffix": "mana_regen",
+      "quote": "Attune yourself with water, restoring ${$m1} mana every 5 seconds",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
       },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ],
-        "casts": [
-          500296
-        ],
-        "casts_wait_ms": 1500
-      },
-      "critical": false,
-      "trials": 40,
-      "parts": 3,
+      "before_expected": 0,
+      "expected": 1406,
+      "expected_gain": 1406,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
       "void_on_cast_failure": true,
-      "fixture": {
-        "spell_power": 20000
-      },
-      "expected_source": "500296 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 19 + 1 = +20% ($s1), a persistent area aura at the caster. Non-critical Elemental Burst 502834 hits on the dummy at 20000 spell power with spell penetration 823764, cast outside and inside a real Power Engraving: expected ratio 1.2."
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN MiscValue 0 (mana), amount 185 per 5 seconds at level 60 (the mana_per_5 entry); Player::UpdateManaRegen adds amount / 5 to the regeneration per second, applied on every 2000 ms regeneration tick, so a 10000 ms window holds exactly 5 ticks whatever the tick phase. The before phase sets mana 0 and waits 10000 ms with regeneration on (the baseline of the unattuned caster); the after phase sets mana 1480, casts the tattoo (cost 30% of 1480 = 444) and waits 10000 ms: gain = 1480 - 444 + 370 = 1406.",
+      "cast_in_before": false,
+      "phase_power": [
+        0,
+        0,
+        1480
+      ],
+      "phase_power_in_uncast_before": true
     },
     {
-      "spell": 300584,
-      "name": "Bursting Pulses (Primordial Pulse ticks +15% per Earth-engraved weapon)",
+      "spell": 524697,
+      "name": "Flowing Rivers 524697 (Runic Tattoos: Water regenerates more mana over 10 seconds)",
+      "kind": "metric_delta",
+      "variant": "mana_regen",
+      "label_suffix": "mana_regen",
+      "quote": "and the mana restored by Runic Tattoos: Water by $s2%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 92,
+      "expected_gain": 92,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN MiscValue 0 (mana), amount 185 per 5 seconds at level 60 (the mana_per_5 entry); Player::UpdateManaRegen adds amount / 5 to the regeneration per second, applied on every 2000 ms regeneration tick, so a 10000 ms window holds exactly 5 ticks whatever the tick phase. Both phases set mana 1480, cast the tattoo for real (cost 444) and wait 10000 ms with regeneration on; the passive is learned between the phases, so the tattoo is recast with the modified amount. 524697 Effect[1] SPELLMOD_EFFECT1 pct +25%: 185 x 1.25 = 231, +46 per 5 seconds = +92 over 10 seconds.",
+      "gate_spell": 524697
+    },
+    {
+      "spell": 705619,
+      "name": "Alteration 705619 (Runic Tattoos: Water regenerates more mana over 10 seconds)",
+      "kind": "metric_delta",
+      "variant": "mana_regen",
+      "label_suffix": "mana_regen",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 92,
+      "expected_gain": 92,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN MiscValue 0 (mana), amount 185 per 5 seconds at level 60 (the mana_per_5 entry); Player::UpdateManaRegen adds amount / 5 to the regeneration per second, applied on every 2000 ms regeneration tick, so a 10000 ms window holds exactly 5 ticks whatever the tick phase. Both phases set mana 1480, cast the tattoo for real (cost 444) and wait 10000 ms with regeneration on; the passive is learned between the phases, so the tattoo is recast with the modified amount. 705619 SPELLMOD_ALL_EFFECTS pct +25%: 231, +92 over 10 seconds.",
+      "gate_spell": 705619
+    },
+    {
+      "spell": 707875,
+      "name": "Alteration 707875 (Runic Tattoos: Water regenerates more mana over 10 seconds)",
+      "kind": "metric_delta",
+      "variant": "mana_regen",
+      "label_suffix": "mana_regen",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 184,
+      "expected_gain": 184,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN MiscValue 0 (mana), amount 185 per 5 seconds at level 60 (the mana_per_5 entry); Player::UpdateManaRegen adds amount / 5 to the regeneration per second, applied on every 2000 ms regeneration tick, so a 10000 ms window holds exactly 5 ticks whatever the tick phase. Both phases set mana 1480, cast the tattoo for real (cost 444) and wait 10000 ms with regeneration on; the passive is learned between the phases, so the tattoo is recast with the modified amount. 707875 SPELLMOD_ALL_EFFECTS pct +50%: 277, +92 per 5 seconds = +184 over 10 seconds.",
+      "gate_spell": 707875
+    },
+    {
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (Runic Tattoos: Water regenerates more mana over 10 seconds)",
+      "kind": "metric_delta",
+      "variant": "mana_regen",
+      "label_suffix": "mana_regen",
+      "quote": "For the duration, your Runic Tattoos have $s1% increased effectiveness.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 370,
+      "expected_gain": 370,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN MiscValue 0 (mana), amount 185 per 5 seconds at level 60 (the mana_per_5 entry); Player::UpdateManaRegen adds amount / 5 to the regeneration per second, applied on every 2000 ms regeneration tick, so a 10000 ms window holds exactly 5 ticks whatever the tick phase. Both phases set mana 1480, cast the tattoo for real (cost 444) and wait 10000 ms with regeneration on; the passive is learned between the phases, so the tattoo is recast with the modified amount. 806543 Effect[0] SPELLMOD_ALL_EFFECTS pct +100% while it is held: 370, +185 per 5 seconds = +370 over 10 seconds.",
+      "after_auras": [
+        [
+          806543,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705543,
+      "name": "Forbidden Engraving 705543 (Weapon Engraving: Earth payload hits +20%)",
       "kind": "hit_ratio",
-      "variant": "pulse_hit",
-      "label_suffix": "pulse_hit",
-      "quote": "and increases it's damage by $s2%.",
-      "expected": 1.15,
-      "observe_spell": 520111,
+      "variant": "payload_hit",
+      "label_suffix": "payload_hit",
+      "quote": "Increases the effectiveness of your Weapon Engravings by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 653272,
       "cast_power": 1480,
       "control": {
+        "learn": [
+          653272
+        ],
         "auras": [
           [
             823764,
-            1
-          ],
-          [
-            653221,
             1
           ]
         ]
       },
       "treatment": {
         "learn": [
-          300584
+          653272,
+          705543
         ],
         "auras": [
           [
             823764,
-            1
-          ],
-          [
-            653221,
             1
           ]
         ]
@@ -23646,73 +24101,192 @@
       "fixture": {
         "spell_power": 20000
       },
-      "expected_source": "300584 Effect[1] aura 107 ADD_FLAT_MODIFIER MiscValue 23, BasePoints 14 + 1 = +15% ($s2) per engraved weapon; it acts through Earth Engraving 653221 (issue 10467 scenario: one engraved weapon gives one 15% bonus). Non-critical Primordial Pulse ticks 520111 (cast through 563206) on the dummy at 20000 spell power with 653221 held and spell penetration 823764, without and with 300584 learned: expected ratio 1.15.",
-      "cast_spell": 563206,
-      "cast_wait_ms": 2500,
-      "dummy_distance": 3
+      "expected_source": "705543 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS) BasePoints 19 + 1 = +20% ($s1). Non-critical Weapon Engraving: Earth payload hits 653272 cast at the dummy at 20000 spell power with spell penetration 823764, without and with 705543 learned: expected ratio 1.2.",
+      "dummy_distance": 10
     },
     {
-      "kind": "taken_hit",
-      "spell": 520229,
-      "name": "Granite Resolve 520229 (Physical damage taken -30%)",
-      "variant": "physical_taken",
-      "label_suffix": "physical_taken",
-      "judge": "damage_ratio",
-      "expected": 0.7,
-      "quote": "Become hard as stone, reducing your Physical damage taken by $s1% for $d.",
-      "strike_spell": 92559,
-      "caster_health_pct": 100,
-      "caster_max_health": 100000,
-      "trials": 10,
-      "strikes": 1,
-      "settle_ms": 200,
-      "arms": [
-        {
-          "name": "control",
-          "unlearn": [
-            705636
-          ],
-          "checks": [
-            {
-              "metric": "aura",
-              "spell": 705636,
-              "equals": 0
-            }
-          ],
-          "auras": []
-        },
-        {
-          "name": "treatment",
-          "unlearn": [
-            705636
-          ],
-          "checks": [
-            {
-              "metric": "aura",
-              "spell": 705636,
-              "equals": 0
-            }
-          ],
-          "auras": [
-            [
-              520229,
-              1
-            ]
-          ],
-          "refresh": true
-        }
+      "spell": 806993,
+      "name": "Devastating Flames 806993 (Weapon Engraving: Fire periodic damage +20%)",
+      "kind": "hit_ratio",
+      "variant": "tick_hit",
+      "label_suffix": "tick_hit",
+      "quote": "Increases the damage dealt of Weapon Engraving: Fire by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 653210,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          806993
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "806993 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 22 (SPELLMOD_DOT) BasePoints 19 + 1 = +20% ($s1) on Weapon Engraving: Fire 653210 (family 38 mask 4096). Non-critical periodic ticks of Firebrand 653210 cast at the dummy at 20000 spell power (read before its explosion), with spell penetration 823764, without and with 806993 learned: expected ratio 1.2.",
+      "cast_wait_ms": 2200,
+      "dummy_distance": 10
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 712307,
+      "quote": "Brand an enemy, dealing ${$m1+0+$AP*.28+$SP*0.15} Fire damage with each weapon",
+      "observe_spell": 712322,
+      "cast_spell": 712307,
+      "cast_wait_ms": 1500,
+      "cast_power": 1480,
+      "learn": [
+        712307
       ],
-      "expected_source": "520229 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 1 (Physical), BasePoints -31 + 1 = -30% ($s1): Void Zone 92559 (1000 Physical, DmgClass 0) at the caster without and with Granite Resolve 520229 held, Primal Rune 705636 unlearned in both arms: expected ratio 0.7."
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Runic Brand 712307 (spell power term of the weapon hit)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.15,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "coefficient": 0.15,
+        "source": "tooltip ${$m1+0+$AP*.28+$SP*0.15} of Runic Brand 712307",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 712307,
+      "quote": "Brand an enemy, dealing ${$m1+0+$AP*.28+$SP*0.15} Fire damage with each weapon",
+      "observe_spell": 712322,
+      "cast_spell": 712307,
+      "cast_wait_ms": 1500,
+      "cast_power": 1480,
+      "learn": [
+        712307
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Runic Brand 712307 (attack power term of the weapon hit)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.28,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.28,
+        "source": "tooltip ${$m1+0+$AP*.28+$SP*0.15} of Runic Brand 712307",
+        "held": [
+          "spell_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      }
     },
     {
       "kind": "taken_hit",
-      "spell": 500464,
-      "name": "Guarding Rune 500464 (Magic damage taken -40% inside it)",
-      "variant": "magic_taken",
-      "label_suffix": "magic_taken",
+      "spell": 561263,
+      "name": "Inscription: Leyline 561263 (spell damage taken +75)",
+      "variant": "spell_taken",
+      "label_suffix": "spell_taken",
       "judge": "damage_ratio",
-      "expected": 0.6,
-      "quote": "summoning a barrier that causes allies within the radius to take $s1% reduced Magic damage.",
+      "expected": 1.075,
+      "quote": "Attunes an ally to the leylines, increasing damage taken from spells by up to $s1",
       "strike_spell": 101423,
       "caster_health_pct": 100,
       "caster_max_health": 100000,
@@ -23741,140 +24315,159 @@
           ],
           "opening_casts": [
             [
-              500464,
+              561263,
               "caster"
             ]
           ],
-          "opening_settle_ms": 2000
+          "opening_settle_ms": 500
         }
       ],
-      "expected_source": "500464 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (all schools), BasePoints -41 + 1 = -40% ($s1), a persistent area aura at the caster. Arcane Volley 101423 (999 Arcane, DmgClass magic) at the caster standing outside and inside a real Guarding Rune: expected ratio 0.6."
+      "expected_source": "561263 Effect[0] aura 14 MOD_DAMAGE_TAKEN MiscValue 126, BasePoints 74 + 1 = +75 flat ($s1). Arcane Volley 101423 (1000 Arcane) at the caster without and with a real Inscription: Leyline on it: (1000 + 75) / 1000 = 1.075."
     },
     {
-      "spell": 800736,
-      "name": "Runic Tattoos 800736 (resource costs -10%, read on a real Elemental Burst)",
-      "kind": "metric_delta",
-      "variant": "cost_cast",
-      "label_suffix": "cost_cast",
-      "quote": "Reduces the resource costs of your spells and abilities by $s3%.",
-      "trigger_spell": 502834,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "learn": [
-        502834
-      ],
-      "disable_regeneration": true,
+      "spell": 705619,
+      "name": "Alteration 705619 (Runic Tattoos: Fire critical damage bonus +25% of 15%)",
+      "kind": "hit_ratio",
+      "variant": "tattoo_crit",
+      "label_suffix": "tattoo_crit",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "expected": 1.01395,
+      "observe_spell": 502628,
       "cast_power": 1480,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
         ]
-      ],
-      "metric": "power",
-      "fields": {
-        "power": 0
       },
-      "before_expected": 1303,
-      "expected": 1320.5,
-      "after_at_least": 1320,
-      "after_at_most": 1321,
-      "tolerance": 0,
-      "wait_ms": 2800,
-      "expire_ms": 500,
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
+        ],
+        "learn": [
+          705619
+        ]
+      },
+      "critical": true,
+      "trials": 60,
+      "parts": 3,
       "void_on_cast_failure": true,
-      "dummy_distance": 10,
-      "gate_spell": 800736,
-      "observe_source": "800736 Effect[2] -10%. Elemental Burst 502834 costs 12% of the 1480 create mana (177.6); before the learn the cast leaves 1480-177 = 1303; with the 10% cut 159.8 leaves 1320 or 1321."
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "705619 SPELLMOD_ALL_EFFECTS pct +25% scales the amount of Runic Tattoos: Fire 803752 Effect[1] (MOD_CRIT_DAMAGE_BONUS 15) to 18 (18.75 truncated). Smolder 502628 is DmgClass 2 (melee): crit bonus 100% of the damage x(1 + amount): 2.18 against 2.15, ratio 1.01395. Forced critical Smolder hits at 20000 spell power with 803752 set in both arms, without and with 705619 learned.",
+      "force_crit": "melee",
+      "control_excluded": {
+        "residual": 0.0001
+      }
     },
     {
-      "spell": 803785,
-      "name": "Runic Tattoos: Water 803785 (resource costs -20%, read on a real Elemental Burst)",
-      "kind": "metric_delta",
-      "variant": "cost_cast",
-      "label_suffix": "cost_cast",
-      "quote": "and reduces the mana cost of your spells and abilities by $s2%",
-      "trigger_spell": 502834,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "learn": [
-        502834
-      ],
-      "disable_regeneration": true,
+      "spell": 707875,
+      "name": "Alteration 707875 (Runic Tattoos: Fire critical damage bonus +50% of 15%)",
+      "kind": "hit_ratio",
+      "variant": "tattoo_crit",
+      "label_suffix": "tattoo_crit",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "expected": 1.03256,
+      "observe_spell": 502628,
       "cast_power": 1480,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
         ]
-      ],
-      "metric": "power",
-      "fields": {
-        "power": 0
       },
-      "before_expected": 1303,
-      "expected": 1337.5,
-      "after_at_least": 1337,
-      "after_at_most": 1338,
-      "tolerance": 0,
-      "wait_ms": 2800,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "dummy_distance": 10,
-      "after_auras": [
-        [
-          803785,
-          1,
-          "caster",
-          "caster"
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
+        ],
+        "learn": [
+          707875
         ]
-      ],
-      "observe_source": "803785 Effect[1] aura 72 MOD_POWER_COST_SCHOOL_PCT -20%. Elemental Burst 502834 costs 177.6; the Water tattoo set after the first cast leaves 1480-142 = 1338 (142.08 floored) or 1337."
+      },
+      "critical": true,
+      "trials": 60,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "707875 SPELLMOD_ALL_EFFECTS pct +50% scales 803752 Effect[1] to 22 (22.5 truncated): 2.22 against 2.15, ratio 1.03256. Forced critical Smolder hits at 20000 spell power with 803752 set in both arms, without and with 707875 learned.",
+      "force_crit": "melee"
     },
     {
-      "spell": 804561,
-      "name": "Unleashed Tattoos 804561 (Glyphic Ruin cost -50% with Runic Tattoos: Water)",
-      "kind": "metric_delta",
-      "variant": "cost_cast",
-      "label_suffix": "cost_cast",
-      "quote": "While Runic Tattoos: Water is active, the cost of your Glyphic Ruin is now reduced by $807378s1%.",
-      "trigger_spell": 572120,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "learn": [
-        572120
-      ],
-      "disable_regeneration": true,
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (Runic Tattoos: Fire critical damage bonus +100% of 15%)",
+      "kind": "hit_ratio",
+      "variant": "tattoo_crit",
+      "label_suffix": "tattoo_crit",
+      "quote": "For the duration, your Runic Tattoos have $s1% increased effectiveness.",
+      "expected": 1.06977,
+      "observe_spell": 502628,
       "cast_power": 1480,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
         ]
-      ],
-      "metric": "power",
-      "fields": {
-        "power": 0
       },
-      "before_expected": 1362,
-      "expected": 1421.0,
-      "after_at_least": 1420,
-      "after_at_most": 1422,
-      "tolerance": 0,
-      "wait_ms": 3500,
-      "expire_ms": 500,
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ],
+          [
+            806543,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "trials": 60,
+      "parts": 3,
       "void_on_cast_failure": true,
-      "dummy_distance": 10,
-      "gate_spell": 804561,
-      "setup_actor_aura": 803785,
-      "weapon_set": "Glyphic",
-      "observe_source": "Glyphic Ruin 572120 costs 10% of the 1480 create mana (148); Runic Tattoos: Water 803785 (-20%, set in both phases) leaves 1480-118 = 1362 before the learn; 804561 applies 807378 (SPELLMOD_COST pct -50 for Glyphic Ruin), 148 x 0.5 x 0.8 = 59.2 leaves 1421 (+-1)."
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "806543 Effect[0] SPELLMOD_ALL_EFFECTS pct +100% scales 803752 Effect[1] to 30: 2.30 against 2.15, ratio 1.06977. Forced critical Smolder hits at 20000 spell power with 803752 set in both arms and Primordial Fury 806543 set in the treatment arm.",
+      "force_crit": "melee"
     }
   ],
   "player_observations": [],
