@@ -17,7 +17,7 @@ def dummy_item(**changes) -> dict:
 
 def air_entry(held: bool = True, **item) -> dict:
     entry = {key: value for key, value in plain_entry(FIRE_ENGRAVING).items()
-             if key not in ('residual_target', 'min_detectable')}
+             if key not in ('band', 'residual_target', 'min_detectable')}
     air = [{'spell': AIR_ENGRAVING, 'stacks': 1, 'source': 'held Air Engraving'}] if held else []
     return {**entry, 'attempt_auras': [*entry.get('attempt_auras', []), *air],
             'chance_modifiers': [dummy_item(**item)]}
