@@ -6895,6 +6895,234 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 300606,
+      "name": "Tome of Lightning 300606 (silence duration -20%: read at game_time [7350, 7650] ms (below 8000): still active (1) in both phases)",
+      "kind": "metric_delta",
+      "variant": "silence_held",
+      "label_suffix": "silence_held",
+      "quote": "reduces the duration of interrupt and silence effects against you by",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_spell": 300606,
+      "strike": {
+        "spell": 23207,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 23207,
+        "caster": "striker"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7400,
+      "expire_ms": 22000,
+      "game_time": {
+        "after": [
+          7350,
+          7650
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "CONTRACT: AscensionStormbringerContracts.cpp ApplyContracts copies Effect[0] BasePoints onto Effect[2] of Tome of Lightning (commit b8f0b3d4ac, align Tome interrupt reduction with tooltip #1678), so the interrupt reduction is -20% = $s1 of the tooltip, not the -25% of the DBC Effect[2] BasePoints -26. Tome of Lightning 300606 Effect[0] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD MiscValue 9 (MECHANIC_SILENCE) BasePoints -21 + 1 = -20% ($s1) and Effect[2] MiscValue 26 (MECHANIC_INTERRUPT) BasePoints -26 + 1 = -25% (Spell.dbc). Silence 23207 (DmgClass 0, Mechanic 9, DurationIndex 1 = 10000 ms) cast by the striker right after the anchor Greatness 60229 (instant self cast, game_time anchor): 10000 ms without the passive (control phase), 8000 ms with it learned; expire_ms 22000 lets the 10000 ms silence and the 15000 ms DIMINISHING_SILENCE timer reset between phases. Coagulated Shield 504897 (Bloodmage) precedent. read at game_time [7350, 7650] ms (below 8000): still active (1) in both phases"
+    },
+    {
+      "spell": 300606,
+      "name": "Tome of Lightning 300606 (silence duration -20%: read at game_time [8250, 8550] ms (above 8000): still active (1) in the control phase, expired (0) with the passive)",
+      "kind": "metric_delta",
+      "variant": "silence_ends",
+      "label_suffix": "silence_ends",
+      "quote": "reduces the duration of interrupt and silence effects against you by",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_spell": 300606,
+      "strike": {
+        "spell": 23207,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 23207,
+        "caster": "striker"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 8300,
+      "expire_ms": 22000,
+      "game_time": {
+        "after": [
+          8250,
+          8550
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "CONTRACT: AscensionStormbringerContracts.cpp ApplyContracts copies Effect[0] BasePoints onto Effect[2] of Tome of Lightning (commit b8f0b3d4ac, align Tome interrupt reduction with tooltip #1678), so the interrupt reduction is -20% = $s1 of the tooltip, not the -25% of the DBC Effect[2] BasePoints -26. Tome of Lightning 300606 Effect[0] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD MiscValue 9 (MECHANIC_SILENCE) BasePoints -21 + 1 = -20% ($s1) and Effect[2] MiscValue 26 (MECHANIC_INTERRUPT) BasePoints -26 + 1 = -25% (Spell.dbc). Silence 23207 (DmgClass 0, Mechanic 9, DurationIndex 1 = 10000 ms) cast by the striker right after the anchor Greatness 60229 (instant self cast, game_time anchor): 10000 ms without the passive (control phase), 8000 ms with it learned; expire_ms 22000 lets the 10000 ms silence and the 15000 ms DIMINISHING_SILENCE timer reset between phases. Coagulated Shield 504897 (Bloodmage) precedent. read at game_time [8250, 8550] ms (above 8000): still active (1) in the control phase, expired (0) with the passive"
+    },
+    {
+      "spell": 300606,
+      "name": "Tome of Lightning 300606 (interrupt lockout -20%: probe at game_time [6200, 6500] ms, about 5500 to 5800 ms after the interrupt (below 6400): refused (67) in both phases)",
+      "kind": "metric_delta",
+      "variant": "interrupt_held",
+      "label_suffix": "interrupt_held",
+      "quote": "reduces the duration of interrupt and silence effects against you by",
+      "trigger_spell": 582304,
+      "learn": [
+        501409
+      ],
+      "gate_spell": 300606,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "strike": {
+        "spell": 29961,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 500
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 501409,
+          "target": "dummy",
+          "delay_ms": 5550,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582304,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Counterspell 29961 (SPELL_ATTR3_ALWAYS_HIT) interrupted Forked Lightning 582304 in both phases (0 damage hits on the dummy; a missed interrupt lets the cast finish and hit)"
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501409
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 10000,
+      "game_time": {
+        "after": [
+          6200,
+          6500
+        ]
+      },
+      "observe_source": "CONTRACT: AscensionStormbringerContracts.cpp ApplyContracts copies Effect[0] BasePoints onto Effect[2] of Tome of Lightning (commit b8f0b3d4ac, align Tome interrupt reduction with tooltip #1678), so the interrupt reduction is -20% = $s1 of the tooltip, not the -25% of the DBC Effect[2] BasePoints -26. Tome of Lightning 300606 Effect[0] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD MiscValue 9 (MECHANIC_SILENCE) BasePoints -21 + 1 = -20% ($s1) and Effect[2] MiscValue 26 (MECHANIC_INTERRUPT) BasePoints -26 + 1 = -25% (Spell.dbc). Spell::EffectInterruptCast calls ModSpellDuration on Counterspell 29961 (Mechanic 26, DurationIndex 31 = 8000 ms, ALWAYS_HIT, plus 823764 on the striker) interrupting Forked Lightning 582304 (Nature 8) at 500 ms: an 8000 ms Nature lockout without the passive (control phase), 6400 ms with it (-20%, see the contract line) (Player::ProhibitSpellSchool, SPELL_FAILED_NOT_READY = 67). Probe Volt 501409 (Nature, instant, reset_cooldown false). Coagulated Shield 504897 (Bloodmage) precedent. probe at game_time [6200, 6500] ms, about 5500 to 5800 ms after the interrupt (below 6400): refused (67) in both phases"
+    },
+    {
+      "spell": 300606,
+      "name": "Tome of Lightning 300606 (interrupt lockout -20%: probe at game_time [6900, 7200] ms, about 6600 to 6900 ms after the interrupt (above 6400): refused (67) in the control phase, accepted (0) with the passive)",
+      "kind": "metric_delta",
+      "variant": "interrupt_ends",
+      "label_suffix": "interrupt_ends",
+      "quote": "reduces the duration of interrupt and silence effects against you by",
+      "trigger_spell": 582304,
+      "learn": [
+        501409
+      ],
+      "gate_spell": 300606,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "strike": {
+        "spell": 29961,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 500
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 501409,
+          "target": "dummy",
+          "delay_ms": 6900,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582304,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Counterspell 29961 (SPELL_ATTR3_ALWAYS_HIT) interrupted Forked Lightning 582304 in both phases (0 damage hits on the dummy; a missed interrupt lets the cast finish and hit)"
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501409
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 10000,
+      "game_time": {
+        "after": [
+          7600,
+          7900
+        ]
+      },
+      "observe_source": "CONTRACT: AscensionStormbringerContracts.cpp ApplyContracts copies Effect[0] BasePoints onto Effect[2] of Tome of Lightning (commit b8f0b3d4ac, align Tome interrupt reduction with tooltip #1678), so the interrupt reduction is -20% = $s1 of the tooltip, not the -25% of the DBC Effect[2] BasePoints -26. Tome of Lightning 300606 Effect[0] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD MiscValue 9 (MECHANIC_SILENCE) BasePoints -21 + 1 = -20% ($s1) and Effect[2] MiscValue 26 (MECHANIC_INTERRUPT) BasePoints -26 + 1 = -25% (Spell.dbc). Spell::EffectInterruptCast calls ModSpellDuration on Counterspell 29961 (Mechanic 26, DurationIndex 31 = 8000 ms, ALWAYS_HIT, plus 823764 on the striker) interrupting Forked Lightning 582304 (Nature 8) at 500 ms: an 8000 ms Nature lockout without the passive (control phase), 6400 ms with it (-20%, see the contract line) (Player::ProhibitSpellSchool, SPELL_FAILED_NOT_READY = 67). Probe Volt 501409 (Nature, instant, reset_cooldown false). Coagulated Shield 504897 (Bloodmage) precedent. probe at game_time [6900, 7200] ms, about 6600 to 6900 ms after the interrupt (above 6400): refused (67) in the control phase, accepted (0) with the passive"
     }
   ],
   "player_observations": [],
