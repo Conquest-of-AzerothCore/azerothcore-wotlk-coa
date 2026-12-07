@@ -180,18 +180,24 @@
     "spell": 500453,
     "clause": "Whirl in a barbaric fury, striking up to $i nearby enemies with both weapons,",
     "labels": [
-      "500453 effect_value #0"
+      "500453 behaviour_metric_delta targets"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 500453,
     "clause": "dealing $s1% Weapon Damage plus $s2.",
     "labels": [
-      "500453 effect_value e0 #1",
-      "500453 effect_value e1 #2"
+      "500453 behaviour_metric_delta damage_base",
+      "500453 behaviour_metric_delta damage_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 500060,
@@ -253,7 +259,8 @@
     "spell": 504916,
     "clause": "Whirl forward, dealing ${$m1+0+$AP*.15} Physical damage to enemies in your way.",
     "labels": [
-      "504916 effect_value e0 #0"
+      "504916 behaviour_metric_delta damage_base",
+      "504916 behaviour_metric_delta damage_ap"
     ],
     "kind": "claim",
     "text_source": {
@@ -265,7 +272,10 @@
       "ruling": null,
       "spell": 504916,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 504916,
@@ -417,9 +427,13 @@
     "spell": 520711,
     "clause": "Savagely headbutt an enemy, dealing ${$m2+0+$AP*0.375} Physical damage,",
     "labels": [
-      "520711 effect_value e1 #0"
+      "520711 behaviour_metric_delta damage_base",
+      "520711 behaviour_metric_delta damage_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 520711,
@@ -481,7 +495,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f1"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 560364,
@@ -536,7 +550,13 @@
     "spell": 560446,
     "clause": "Damage dealt by Ancestral Strike and Crush now scales with your Strength, adding damage equal to 30% of your Strength.",
     "dbc_clause": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
-    "labels": [],
+    "labels": [
+      "560446 behaviour_metric_delta strike_str",
+      "560446 behaviour_metric_delta strike_str_100",
+      "560446 behaviour_metric_delta crush_str",
+      "560446 behaviour_metric_delta crush_str_100",
+      "560446 behaviour_hit_ratio strike_hits"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -547,7 +567,10 @@
       "ruling": null,
       "spell": 560446,
       "dbc_differs": "Description differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "t2"
   },
   {
     "spell": 560450,
@@ -826,7 +849,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane-f6/verdicts/bib-560521"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 560886,
@@ -1177,7 +1200,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 570242,
@@ -1503,7 +1526,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f3"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 705173,
@@ -1573,7 +1596,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2b"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 705198,
@@ -1662,7 +1685,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f3"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 705204,
@@ -1701,8 +1724,14 @@
   {
     "spell": 705211,
     "clause": "Critical strikes with Frost damage now generate a stack of Fill Level.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705211 behaviour_metric_delta crit_stack",
+      "705211 behaviour_metric_delta no_crit_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 705211,
@@ -1767,7 +1796,7 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a6"
+    "source_prove": "p1-m7b"
   },
   {
     "spell": 705221,
@@ -1778,13 +1807,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a6"
+    "source_prove": "p1-m7b"
   },
   {
     "spell": 705222,
     "clause": "Scoring a kill blow with Decapitate now refunds 100% of your maximum Energy.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705222 behaviour_metric_delta refund"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 705227,
@@ -2018,7 +2052,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f1"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 707410,
@@ -2208,8 +2242,14 @@
   {
     "spell": 707764,
     "clause": "and giving direct damage taken a chance to restore 10 Energy.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707764 behaviour_metric_delta conflict_gain",
+      "707764 behaviour_metric_delta conflict_amount"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1"
   },
   {
     "spell": 707764,
@@ -2310,12 +2350,13 @@
     "spell": 712429,
     "clause": "Can only occur once every 1.5 min.",
     "labels": [
-      "712429 behaviour_metric_delta second_use_refused"
+      "712429 behaviour_metric_delta second_use_refused",
+      "712429 behaviour_metric_delta window_length"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a12",
+    "source_prove": "p1-m7b",
     "reason": "Lot A2b prove a12: the second use inside the window is refused (cast failure 67) and the first use is accepted; caveat: Warband's own RecoveryTime is 90000 ms, equal to the window, so a stock cooldown refuses the second use as well, and the talent-specific effect is the free first use (first_use_ready)."
   },
   {
@@ -2353,9 +2394,17 @@
     "spell": 712468,
     "clause": "The scent of blood fills nearby enemies with dread, increasing their Physical damage taken while below 35% health by $712681s1% and causes your killing blows to grant you Born in Blood.",
     "labels": [
-      "712468 effect_value 712681e0 #0"
+      "712468 behaviour_metric_delta kill_grant",
+      "712468 behaviour_metric_delta kill_energy",
+      "712468 behaviour_metric_delta taken_low",
+      "712468 behaviour_metric_delta taken_high",
+      "712468 behaviour_hit_ratio bloodshed_low",
+      "712468 behaviour_hit_ratio bloodshed_high"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p1-m8"
   },
   {
     "spell": 712468,
@@ -2377,7 +2426,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f1"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 712468,
@@ -2474,7 +2523,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f3"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 800193,
@@ -2591,7 +2640,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f1"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 801549,
@@ -2638,7 +2687,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f3"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 802450,
@@ -2669,17 +2718,25 @@
     "spell": 501034,
     "clause": "Smash an enemy with both weapons for $s3% Weapon Damage,",
     "labels": [
-      "501034 effect_value e2 #0"
+      "501034 behaviour_metric_delta weapon_base",
+      "501034 behaviour_metric_delta weapon_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 501034,
     "clause": "plus ${$m1+0} with your main-hand.",
     "labels": [
-      "501034 effect_value e0 #1"
+      "501034 behaviour_metric_delta weapon_base",
+      "501034 behaviour_metric_delta weapon_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 801758,
@@ -2859,9 +2916,12 @@
     "spell": 801782,
     "clause": "Your Physical damage dealt now has a $h% chance to trigger an additional main hand attack as Frost damage on your target and grant a stack of Fill Level.",
     "labels": [
-      "801782 effect_value #0"
+      "801782 behaviour_metric_delta stack_one"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 802792,
@@ -2946,9 +3006,13 @@
     "spell": 803814,
     "clause": "and causing killing enemies that yield experience or honor to grant you Born in Blood. Lasts for $d.",
     "labels": [
-      "803814 aura_duration_ms #4"
+      "560521 behaviour_metric_delta energy_803814",
+      "560521 behaviour_metric_delta heal_803814"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p1-m8"
   },
   {
     "spell": 803814,
@@ -2970,7 +3034,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f1"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 803817,
@@ -2984,10 +3048,13 @@
     "spell": 572614,
     "clause": "Throw your ranged weapon at an enemy dealing $s2% Ranged Weapon Damage plus ${$m1+0} Physical damage.",
     "labels": [
-      "572614 effect_value e1 #0",
-      "572614 effect_value e0 #1"
+      "572614 behaviour_metric_delta damage_base",
+      "572614 behaviour_metric_delta damage_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 572614,
@@ -3019,7 +3086,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "r8"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 503406,
@@ -3226,12 +3293,13 @@
     "spell": 804729,
     "clause": "Whenever you use Barbaric Whirl or Whirling Advance, your Honored Ancestor mimics it.",
     "labels": [
-      "804834 behaviour_metric_delta whirl_mimic"
+      "804834 behaviour_metric_delta whirl_mimic",
+      "804834 behaviour_metric_delta advance_mimic"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a5"
+    "source_prove": "p1-m7b"
   },
   {
     "spell": 804729,
@@ -3290,12 +3358,13 @@
     "spell": 804731,
     "clause": "to party and raid members within $a1 yds.",
     "labels": [
-      "804731 behaviour_party_stat_ratio ranged_haste"
+      "804731 behaviour_party_stat_ratio ranged_haste",
+      "804731 behaviour_party_stat_ratio raid"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2",
+    "source_prove": "p1-m8",
     "promise_of": "Emanate a powerful aura, granting $s1% increased melee and ranged haste"
   },
   {
@@ -3449,24 +3518,37 @@
     "spell": 807948,
     "clause": "After you kill an enemy that yields experience or honor, you can use this ability to consume its meat, regaining $o1% of your health over $d.",
     "labels": [
-      "807948 effect_value #0",
-      "807948 aura_duration_ms #1"
+      "807948 behaviour_metric_delta consume"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 807948,
     "clause": "Not usable in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807948 behaviour_metric_delta in_combat_refused"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 804768,
     "clause": "Attacks from your Ancestral Combat now heal your Honored Ancestor for $804769s2% maximum health and cause it to perform an Ancestral Whirl attack.",
     "labels": [
-      "804768 effect_value 804769e1 #0"
+      "804768 effect_value 804769e1 #0",
+      "804768 behaviour_metric_delta whirl",
+      "804768 behaviour_metric_delta heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p1-m7b",
+    "reason": "Whirl and heal events by behaviour (prove m7b, 2 runs); the 5% size stays on its data label 804768 effect_value 804769e1 (the heal_size ratio read was unmeasured, gaps.md)."
   },
   {
     "spell": 573064,
@@ -3616,25 +3698,35 @@
     "spell": 805810,
     "clause": "reducing all damage they take by $s2%,",
     "labels": [
-      "805810 effect_value e1 #1",
-      "805810 aura_amount e1 #1"
+      "805810 behaviour_hit_ratio cheers_reduction",
+      "805810 behaviour_taken_hit cheers_split"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "k2"
   },
   {
     "spell": 805810,
     "clause": "and causing $s1% of all damage they take to be redirected to you.",
     "labels": [
-      "805810 effect_value e0 #2",
-      "805810 aura_amount e0 #2"
+      "805810 behaviour_taken_hit cheers_split"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "k2"
   },
   {
     "spell": 805810,
     "clause": "You can only have 1 ally designated at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805810 behaviour_single_target"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "k2"
   },
   {
     "spell": 805811,
@@ -3895,7 +3987,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "p1-m8"
   },
   {
     "spell": 807863,
