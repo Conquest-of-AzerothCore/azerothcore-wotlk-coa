@@ -42,5 +42,6 @@
   run x04) and Heroic Strike 78 (melee class, runs x05), on both the cost_gate and the metric_delta path. The cause is
   not established; a hypothesis to check is that the striker casts were triggered (the harness default
   `TRIGGERED_FULL_MASK`) as well.
-- Claim 283 does not use this field: it is read with the strike spell 16067 against a caster holding Vulnerable 213,
-  and a `spell_damage_count` critical read proves the strike critical. No code was changed for this limit.
+- Claim 283 does not use this field: it is read with Light of the Naaru 41394 cast untriggered by the striker
+  (ADR 1536) against a caster holding Vulnerable 213, and a `spell_damage_count` critical read proves the strike
+  critical (lot D-1 pass 2b). No code was changed for this limit.

@@ -11,6 +11,7 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 | [0002](0002-runemaster-weapon-sets.md) | Runemaster weapon sets | accepted |
 | [0003](0003-runemaster-owner-rulings-q-rm-1-to-q-rm-12.md) | Runemaster owner rulings Q-rm-1 to Q-rm-12 | accepted (owner answers of 2026-12-06; Q-rm-10 B is an owner exception against the DBC) |
 | [0004](0004-runemaster-server-fixes-f-1-to-f-21.md) | Runemaster server fixes F-1 to F-21 | accepted (one grouped ADR, mentor M-14-2) |
+| [0005](0005-runemaster-server-fixes-f-22-to-f-26.md) | Runemaster server fixes F-22 to F-26 and rulings Q-rm-13, Q-rm-14 | accepted (one grouped ADR, mentor M-18-5) |
 
 ## Count of record
 

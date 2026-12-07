@@ -36,3 +36,13 @@
 - Claim 216 can use Lesser Armor 673 at about 5500 in both arms, 706520 in the treatment only (M-17-1c).
 - Without the keys the swing and cast steps are unchanged; finished classes byte-identical (`snapshots` check).
 - Test: `test_hit_ratio_swing_target_armor.py`.
+
+## Known limits (mentor M-18-5c, 2026-12-07)
+
+- A harness `set_aura` keeps an aura that is still held and does not renew its duration (`CoAGameplayTest.cpp`
+  `set_aura`: `AddAura` only when `GetAura` finds none; `Aura::SetStackAmount` leaves the duration). An arm fixture
+  shorter than the arm therefore lapses: Fire Carving 706520 (6 s) set once lasted only the first swings of a
+  four-minute arm (+0.12% against +5.26%), and `refresh: true` still left 66 of 399 treatment intervals at the
+  control level (+4.39%), lot D-1 pass 3 runs z01 and z02.
+- A short buff used as a swing fixture is cast for real instead: the arm `learn`s the spell and `casts` it on the
+  caster before every swing interval (claim 216, runs z03 and z05). No code was changed for this limit.
