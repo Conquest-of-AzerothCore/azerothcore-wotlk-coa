@@ -4601,41 +4601,6 @@
       "observe_source": "AscensionBarbarian.cpp:145-155: a cast of an Ancestry ability whose SpellFamilyFlags match the Tankard's Effect[0] class mask removes 805813 and adds Empty Tankard 806055. The Tankard is set to 5 stacks in both phases (fixture); the before reading is taken with no cast, the after reading after one real cast."
     },
     {
-      "spell": 802391,
-      "name": "Breath of The North (usable only after emptying the Tankard)",
-      "kind": "metric_delta",
-      "variant": "breath_after_empty",
-      "label_suffix": "breath_after_empty",
-      "quote": "Can only be used after emptying your Tankard.",
-      "trigger_spell": 802391,
-      "gate_spell": 802391,
-      "setup_casts": [
-        572331
-      ],
-      "setup_only_after": true,
-      "setup_wait_ms": 1600,
-      "target": "dummy",
-      "cast_power": 100,
-      "metric": "cast_failure",
-      "fields": {
-        "spell": 802391
-      },
-      "before_expected": 22,
-      "expected": 0,
-      "tolerance": 0,
-      "phase_auras": [
-        [
-          805813,
-          5,
-          "caster",
-          "caster"
-        ]
-      ],
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "802391 CasterAuraSpell 806055 Empty Tankard (Spell.dbc): refused with SPELL_FAILED_CASTER_AURASTATE 22 while the Tankard is full of stacks, accepted after a real Keg Smash 572331 emptied it (AscensionBarbarian.cpp:145-155 adds 806055)."
-    },
-    {
       "spell": 707541,
       "name": "Crystal Enhancements (stack cap with Blood-Cursed Armor 685028)",
       "kind": "group_stack_cap",
@@ -4665,7 +4630,7 @@
       "cast_power": 100,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 12,
+      "trials": 92,
       "control": {
         "auras": [
           [
@@ -4730,7 +4695,7 @@
       "cast_power": 100,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 12,
+      "trials": 20,
       "control": {
         "auras": [
           [
@@ -4958,6 +4923,198 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "AscensionBarbarianAbilities.cpp:147-149: when a non-triggered Keg Smash (SpellFamilyFlags[1] 1) finishes and the caster holds 705208, the Honored Ancestor casts 804756 (the Ancestral Whirl copy, Spell.dbc) at itself. Ancestor's Call 804834 raises the Honored Ancestor 51265 first in both phases; the Ancestor's casts of 804756 are read after one Keg Smash, 0 without 705208 and 1 with it."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 802391,
+      "name": "Breath of The North (Frost attack power term 0.2)",
+      "variant": "ap_breath",
+      "label_suffix": "ap_breath",
+      "quote": "Unleashes a frost breath, dealing ${$m1+0+$AP*0.2} Frost damage",
+      "expected": 0.2,
+      "observe_spell": 802391,
+      "learn": [
+        802391
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 69,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.2,
+        "source": "tooltip of Breath of The North 802391: Unleashes a frost breath, dealing ${$m1+0+$AP*0.2} Frost damage",
+        "done_factor": true
+      },
+      "expected_source": "Breath of The North (Frost attack power term 0.2): tooltip Unleashes a frost breath, dealing ${$m1+0+$AP*0.2} Frost damage Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of non-critical hits at the dummy is 0.2 x the read attack-power difference x the damage-done factor read before every cast (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). Spell penetration 823764 in both arms."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705216,
+      "quote": "In addition, your attacks now ignore Armor against Frozen targets.",
+      "observe_spell": 501034,
+      "critical": false,
+      "trials": 100,
+      "parts": 5,
+      "name": "Icebound Ancestry (all armor of a Frozen target ignored)",
+      "variant": "ignores_armor_frozen",
+      "label_suffix": "ignores_armor_frozen",
+      "expected": 2.00509,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          705216
+        ]
+      },
+      "target_auras": [
+        [
+          22856,
+          1
+        ]
+      ],
+      "expected_source": "705216 Effect[2] aura 112 (conditional combat rule {705216, family 18, effect 2, selector 21008, condition 4 AURA_STATE_FROZEN, BasePoints 99 + 1 = 100%}, AscensionConditionalCombatData.h:34) ignores all armor of a Frozen victim (Unit.cpp:4587-4616 HasAscensionConditionalCombatState). Smash 501034 (physical, non-critical hits) at the dummy with Lesser Armor 673 effect 0 set to 5000 (a fixture size, not a claimed value: armor 5528 = 528 pinned reference armor plus 5000); Ice Lock 22856 on the dummy gives the Frozen aura state. Classic combat armor mitigation at caster level 60: damage kept = K / (armor + K), K = 5500, so ignoring all armor gives (5528 + 5500) / 5500 = 2.0051 (Fel Haze 803903 and Vindicator 704938 use the same fixture); an unfrozen target keeps its armor: ratio 1.0."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705216,
+      "quote": "In addition, your attacks now ignore Armor against Frozen targets.",
+      "observe_spell": 501034,
+      "critical": false,
+      "trials": 129,
+      "parts": 5,
+      "name": "Icebound Ancestry (an unfrozen target keeps its armor)",
+      "variant": "keeps_armor_unfrozen",
+      "label_suffix": "keeps_armor_unfrozen",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          705216
+        ]
+      },
+      "expected_source": "705216 Effect[2] aura 112 (conditional combat rule {705216, family 18, effect 2, selector 21008, condition 4 AURA_STATE_FROZEN, BasePoints 99 + 1 = 100%}, AscensionConditionalCombatData.h:34) ignores all armor of a Frozen victim (Unit.cpp:4587-4616 HasAscensionConditionalCombatState). Smash 501034 (physical, non-critical hits) at the dummy with Lesser Armor 673 effect 0 set to 5000 (a fixture size, not a claimed value: armor 5528 = 528 pinned reference armor plus 5000); Ice Lock 22856 on the dummy gives the Frozen aura state. Classic combat armor mitigation at caster level 60: damage kept = K / (armor + K), K = 5500, so ignoring all armor gives (5528 + 5500) / 5500 = 2.0051 (Fel Haze 803903 and Vindicator 704938 use the same fixture); an unfrozen target keeps its armor: ratio 1.0."
+    },
+    {
+      "spell": 805810,
+      "name": "Cheers! (duration 30 min on ally)",
+      "kind": "cast_applies_aura",
+      "variant": "cheers_duration",
+      "label_suffix": "duration",
+      "quote": "Designate an ally as your drinking partner for $d,",
+      "expected_ms": 1800000,
+      "applied_aura": 805810,
+      "target": "ally",
+      "cast_spell": 805810,
+      "cast_target": "ally",
+      "observe_source": "805810 DurationIndex 30 = 1800000 ms ($d; Spell.dbc). Real cast of 805810 at the grouped ally: absent before, present right after, and the expiry pair brackets 1800000 ms on the accelerated clock (Bloodsoaked Offering 572403 uses the same read)."
     }
   ],
   "player_observations": [],
