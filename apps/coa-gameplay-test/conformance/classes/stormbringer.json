@@ -5888,6 +5888,306 @@
         "ally": 39,
         "ally2": 45
       }
+    },
+    {
+      "spell": 572303,
+      "name": "Calm the Storm (removes the enrage effect)",
+      "kind": "metric_delta",
+      "variant": "enrage_removed",
+      "label_suffix": "enrage_removed",
+      "quote": "removing $s1 enrage effect from them.",
+      "trigger_spell": 572303,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          706668,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          8599,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "measure_actor": "dummy",
+      "fields": {
+        "spell": 8599
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "DBC 572303 Effect[0] SPELL_EFFECT_DISPEL EffectMiscValue 9 (dispel type enrage), die sides 1; stock Enrage 8599 has Dispel 9; held on the dummy from the phase aura, gone after the cast.",
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572866,
+      "trigger_spell": 572866,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Stormflow (depletes 20 Static)",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 20 Static",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 80,
+      "wait_ms": 500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572866,
+      "trigger_spell": 572866,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Stormflow (eight damage ticks over the channel)",
+      "variant": "channel_ticks",
+      "label_suffix": "channel_ticks",
+      "quote": "Channel a storm beam upon an enemy, dealing ${($d*1000/$T1)*($m1+0+$SP*.2)} Frost Damage over $d,",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "wait_ms": 9500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572866,
+      "trigger_spell": 572866,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Stormflow (the channel ends after 8 s), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "Channel a storm beam upon an enemy, dealing ${($d*1000/$T1)*($m1+0+$SP*.2)} Frost Damage over $d,",
+      "metric": "aura",
+      "fields": {
+        "spell": 572866
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          7000,
+          8000
+        ],
+        "expired": [
+          8000,
+          9000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572866,
+      "trigger_spell": 572866,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Stormflow (a Bloodlust 2825 haste aura shortens the channel: the beam is gone before 7300 ms)",
+      "variant": "haste_duration",
+      "label_suffix": "haste_duration",
+      "quote": "scaling with your spell haste.",
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 572866
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 7300,
+      "after_auras": [
+        [
+          2825,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572866,
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 3000,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Stormflow (Shock lands at once during the channel, not outside it)",
+      "variant": "shock_instant",
+      "label_suffix": "shock_instant",
+      "quote": "can be instantly cast while channeling",
+      "setup_casts": [
+        572866
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "cast_in_before": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504634,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 700,
+      "observe_source": "Shock 504634 has CastingTimeIndex 5 (SpellCastTimes 2000 ms): read 700 ms after the cast outside a channel it has not landed (0). The read is cumulative over the scenario: the first Shock lands during the 3000 ms gap (1), the second is cast 2000 ms into a Stormflow channel and lands within 700 ms (2); a Shock that were not instant while channeling would read 1."
     }
   ],
   "player_observations": [],
