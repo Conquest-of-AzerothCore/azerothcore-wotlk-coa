@@ -74,9 +74,12 @@
     "spell": 92153,
     "clause": "Runeblade now strikes your target an additional time for $500462s1% of the damage dealt with your offhand weapon.",
     "labels": [
-      "92153 effect_value 500462e0 #0"
+      "92153 effect_value 500462e0 #0",
+      "92153 behaviour_metric_delta extra_strike"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 92154,
@@ -229,9 +232,12 @@
     "spell": 300584,
     "clause": "and increases it's damage by $s2%.",
     "labels": [
-      "300584 effect_value e1 #1"
+      "300584 effect_value e1 #1",
+      "300584 behaviour_hit_ratio pulse_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 300944,
@@ -508,10 +514,11 @@
     "labels": [
       "500296 effect_value e0 #1",
       "500296 aura_amount e0 #1",
-      "500296 behaviour_metric_delta damage_value"
+      "500296 behaviour_metric_delta damage_value",
+      "500296 behaviour_metric_delta magic_hit_single"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p02"
   },
@@ -546,9 +553,12 @@
     "clause": "summoning a barrier that causes allies within the radius to take $s1% reduced Magic damage.",
     "labels": [
       "500464 effect_value e0 #1",
-      "500464 aura_amount e0 #1"
+      "500464 aura_amount e0 #1",
+      "500464 behaviour_hit_ratio magic_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 500464,
@@ -566,17 +576,24 @@
     "spell": 500476,
     "clause": "While Weapon Engraving: Fire is active, your Elemental Burst now deals $s1% increased damage as Fire damage",
     "labels": [
-      "500476 effect_value e0 #0"
+      "500476 effect_value e0 #0",
+      "500476 behaviour_metric_delta fire_part"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 500476,
     "clause": "and your chance to trigger Weapon Engraving: Fire is increased by $500475s2%.",
     "labels": [
-      "500476 effect_value 500475e1 #1"
+      "500476 effect_value 500475e1 #1",
+      "653211 proc_rate with 500476"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q01"
   },
   {
     "spell": 500501,
@@ -935,9 +952,12 @@
     "labels": [
       "520229 effect_value e0 #0",
       "520229 aura_amount e0 #0",
-      "520229 aura_duration_ms #1"
+      "520229 aura_duration_ms #1",
+      "520229 behaviour_hit_ratio physical_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 520229,
@@ -1095,9 +1115,12 @@
     "spell": 521219,
     "clause": "and its critical damage is increased by $s2%.",
     "labels": [
-      "521219 effect_value e1 #0"
+      "521219 effect_value e1 #0",
+      "521219 behaviour_hit_ratio explosion_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 524697,
@@ -1114,9 +1137,14 @@
     "spell": 524697,
     "clause": "and the mana restored by Runic Tattoos: Water by $s2%.",
     "labels": [
-      "524697 effect_value e1 #1"
+      "524697 effect_value e1 #1",
+      "524697 behaviour_metric_delta regen_gain",
+      "524697 behaviour_metric_delta regen_amount"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x02"
   },
   {
     "spell": 524930,
@@ -1240,7 +1268,8 @@
     "clause": "Engrave a fire rune into your palm, your next direct damaging spell deals $s1% bonus damage as Fire.",
     "labels": [
       "534807 effect_value e0 #0",
-      "534807 aura_amount e0 #0"
+      "534807 aura_amount e0 #0",
+      "534807 behaviour_metric_delta fire_bonus"
     ],
     "kind": "claim",
     "text_source": {
@@ -1252,7 +1281,9 @@
       "ruling": null,
       "spell": 534807,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 534807,
@@ -1375,9 +1406,12 @@
     "spell": 560050,
     "clause": "Increases the spell power scaling of Primordial Blast by $s1%.",
     "labels": [
-      "560050 effect_value e0 #0"
+      "560050 effect_value e0 #0",
+      "560050 behaviour_hit_ratio sp_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 560053,
@@ -1639,9 +1673,12 @@
     "clause": "Attunes an ally to the leylines, increasing damage taken from spells by up to $s1",
     "labels": [
       "561263 effect_value e0 #0",
-      "561263 aura_amount e0 #0"
+      "561263 aura_amount e0 #0",
+      "561263 behaviour_hit_ratio spell_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 561263,
@@ -2259,9 +2296,14 @@
     "spell": 705543,
     "clause": "Increases the effectiveness of your Weapon Engravings by $s1%.",
     "labels": [
-      "705543 effect_value e0 #0"
+      "705543 effect_value e0 #0",
+      "705543 behaviour_hit_ratio payload_hit",
+      "705543 behaviour_hit_ratio payload_hit_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r11b"
   },
   {
     "spell": 705546,
@@ -2433,10 +2475,11 @@
     "clause": "Increases your Magic Damage dealt by $s1%",
     "labels": [
       "705564 effect_value e0 #0",
-      "705564 behaviour_metric_delta magic_damage"
+      "705564 behaviour_metric_delta magic_damage",
+      "705564 behaviour_hit_ratio magic_hit"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p04"
   },
@@ -2798,17 +2841,23 @@
     "spell": 705613,
     "clause": "Increases the damage of Fist of the Ancients while you have Weapon Engraving: Fire active by $s1%.",
     "labels": [
-      "705613 effect_value e0 #0"
+      "705613 effect_value e0 #0",
+      "705613 behaviour_hit_ratio fota_fire"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705614,
     "clause": "Increases the damage of Fist of the Ancients while you have Weapon Engraving: Fire active by $s1%.",
     "labels": [
-      "705614 effect_value e0 #0"
+      "705614 effect_value e0 #0",
+      "705614 behaviour_hit_ratio fota_fire"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705615,
@@ -2901,9 +2950,12 @@
     "spell": 705619,
     "clause": "Increases the effectiveness of your Runic Tattoos by $s1%.",
     "labels": [
-      "705619 effect_value e0 #0"
+      "705619 effect_value e0 #0",
+      "705619 behaviour_hit_ratio tattoo_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705621,
@@ -2949,10 +3001,11 @@
     "labels": [
       "705625 spell_duration 520097 #2",
       "520091 behaviour_metric_delta dot_tick",
-      "520091 behaviour_metric_delta dot_tick_sp"
+      "520091 behaviour_metric_delta dot_tick_sp",
+      "520091 behaviour_metric_delta dot_total"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p11",
     "dropped_labels": [
@@ -2964,9 +3017,12 @@
     "spell": 705625,
     "clause": "The periodic damage stacks up to $520097u times.",
     "labels": [
-      "705625 max_stacks 520097 #3"
+      "705625 max_stacks 520097 #3",
+      "520091 behaviour_metric_delta stack_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705625,
@@ -3379,9 +3435,12 @@
     "spell": 707654,
     "clause": "Increases the spell power scaling of Frigid Blast by $s2%,",
     "labels": [
-      "707654 effect_value e1 #0"
+      "707654 effect_value e1 #0",
+      "707654 behaviour_hit_ratio sp_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707654,
@@ -3401,9 +3460,12 @@
     "spell": 707654,
     "clause": "Additionally, Frigid Fusion now accumulates $s3% more damage on the target.",
     "labels": [
-      "707654 effect_value e2 #2"
+      "707654 effect_value e2 #2",
+      "707654 behaviour_metric_delta fusion_release"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707717,
@@ -3453,9 +3515,12 @@
     "spell": 707875,
     "clause": "Increases the effectiveness of your Runic Tattoos by $s1%.",
     "labels": [
-      "707875 effect_value e0 #0"
+      "707875 effect_value e0 #0",
+      "707875 behaviour_hit_ratio tattoo_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707876,
@@ -3518,10 +3583,11 @@
     "clause": "Increases your Magic Damage dealt by $s1%",
     "labels": [
       "707879 effect_value e0 #0",
-      "707879 behaviour_metric_delta magic_damage"
+      "707879 behaviour_metric_delta magic_damage",
+      "707879 behaviour_hit_ratio magic_hit"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p04"
   },
@@ -3540,9 +3606,13 @@
     "spell": 712307,
     "clause": "Brand an enemy, dealing ${$m1+0+$AP*.28+$SP*0.15} Fire damage with each weapon,",
     "labels": [
-      "712307 effect_value e0 #0"
+      "712307 effect_value e0 #0",
+      "712307 behaviour_hit_ratio sp_slope",
+      "712307 behaviour_hit_ratio ap_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 712307,
@@ -3584,12 +3654,13 @@
     "clause": "Critical strikes with Hoarfrost now cause your next spell within $712464d to cast as if the target were Frozen.",
     "labels": [
       "712308 spell_duration 712464 #0",
-      "712308 behaviour_metric_delta crit_tick_aura"
+      "712308 behaviour_metric_delta crit_tick_aura",
+      "712308 behaviour_metric_delta window_last_tick"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p52"
+    "source_prove": "x03"
   },
   {
     "spell": 712325,
@@ -3669,10 +3740,11 @@
     "clause": "Reduces the resource costs of your spells and abilities by $s3%.",
     "labels": [
       "800736 effect_value e2 #0",
-      "800736 behaviour_metric_delta cost"
+      "800736 behaviour_metric_delta cost",
+      "800736 behaviour_metric_delta cost_cast"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p09"
   },
@@ -3714,9 +3786,12 @@
     "spell": 800758,
     "clause": "Increases the damage of Glyphic Ruin by $s1% against Frozen targets.",
     "labels": [
-      "800758 effect_value e0 #0"
+      "800758 effect_value e0 #0",
+      "800758 behaviour_hit_ratio ruin_frozen"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 800995,
@@ -3808,9 +3883,13 @@
     "spell": 801096,
     "clause": "For each enemy in the radius, your damage dealt deals an additional $803258s1% of the damage as Arcane damage,",
     "labels": [
-      "801096 effect_value 803258e0 #1"
+      "801096 effect_value 803258e0 #1",
+      "801096 behaviour_metric_delta arcane_bonus_one",
+      "801096 behaviour_metric_delta arcane_bonus_two"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 801096,
@@ -3968,10 +4047,11 @@
     "labels": [
       "803752 effect_value e1 #1",
       "803752 aura_amount e1 #1",
-      "803752 behaviour_metric_delta crit_damage"
+      "803752 behaviour_metric_delta crit_damage",
+      "803752 behaviour_hit_ratio crit_hit_smolder"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p05"
   },
@@ -3981,12 +4061,14 @@
     "labels": [
       "803785 effect_value e0 #0",
       "803785 aura_amount e0 #0",
-      "803785 behaviour_metric_delta mana_per_5"
+      "803785 behaviour_metric_delta mana_per_5",
+      "806543 behaviour_metric_delta regen_gain",
+      "803785 behaviour_metric_delta regen_amount"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p77"
+    "source_prove": "x02"
   },
   {
     "spell": 803785,
@@ -3994,10 +4076,11 @@
     "labels": [
       "803785 effect_value e1 #1",
       "803785 aura_amount e1 #1",
-      "803785 behaviour_metric_delta cost"
+      "803785 behaviour_metric_delta cost",
+      "803785 behaviour_metric_delta cost_cast"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p77"
   },
@@ -4079,9 +4162,12 @@
     "clause": "Unleashing a Glyph increases the damage of your Unleashed Glyphs by $520077s1% for $520077d,",
     "labels": [
       "802204 effect_value 520077e0 #0",
-      "802204 spell_duration 520077 #1"
+      "802204 spell_duration 520077 #1",
+      "802204 behaviour_hit_ratio scroll_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 802204,
@@ -4157,12 +4243,13 @@
     "clause": "Increases the duration of Ley Lock by $/1000;S1 sec.",
     "labels": [
       "802669 effect_value e0 #0",
-      "802669 behaviour_metric_delta longer_lock"
+      "802669 behaviour_metric_delta longer_lock",
+      "802669 behaviour_expiry lockout_talent"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p23"
+    "source_prove": "x03"
   },
   {
     "spell": 803013,
@@ -4418,17 +4505,23 @@
     "spell": 804561,
     "clause": "While Runic Tattoos: Fire is active, your Glyphic Ruin now has $807377s1% increased critical damage.",
     "labels": [
-      "804561 effect_value 807377e0 #0"
+      "804561 effect_value 807377e0 #0",
+      "804561 behaviour_hit_ratio ruin_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804561,
     "clause": "While Runic Tattoos: Water is active, the cost of your Glyphic Ruin is now reduced by $807378s1%.",
     "labels": [
-      "804561 effect_value 807378e0 #1"
+      "804561 effect_value 807378e0 #1",
+      "804561 behaviour_metric_delta cost_cast"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804580,
@@ -4929,9 +5022,13 @@
     "spell": 805796,
     "clause": "and the chance to trigger Weapon Engraving: Earth by $806982s2%,",
     "labels": [
-      "805796 effect_value 806982e1 #3"
+      "805796 effect_value 806982e1 #3",
+      "653219 proc_rate with 806982"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q02"
   },
   {
     "spell": 805796,
@@ -4975,10 +5072,11 @@
     "labels": [
       "806543 effect_value e0 #2",
       "806543 aura_amount e0 #2",
-      "806543 behaviour_metric_delta fury_tattoo_air"
+      "806543 behaviour_metric_delta fury_tattoo_air",
+      "806543 behaviour_hit_ratio tattoo_crit"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p59"
   },
@@ -5142,17 +5240,23 @@
     "clause": "and increase the damage dealt by your Runic Brand and Weapon Engravings by $807379s2% for $807379d.",
     "labels": [
       "806984 effect_value 807379e1 #0",
-      "806984 spell_duration 807379 #1"
+      "806984 spell_duration 807379 #1",
+      "806984 behaviour_metric_delta brand_zenith"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 806993,
     "clause": "Increases the damage dealt of Weapon Engraving: Fire by $s1%.",
     "labels": [
-      "806993 effect_value e0 #0"
+      "806993 effect_value e0 #0",
+      "806993 behaviour_hit_ratio tick_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 806996,
@@ -5274,9 +5378,13 @@
     "spell": 807172,
     "clause": "Increases the damage of Runeblade and Runic Brand by $s1%.",
     "labels": [
-      "807172 effect_value e0 #0"
+      "807172 effect_value e0 #0",
+      "807172 behaviour_hit_ratio runeblade_hit",
+      "807172 behaviour_hit_ratio brand_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807204,
@@ -5376,18 +5484,25 @@
     "spell": 807504,
     "clause": "Increases the spell power scaling of your Unleashed Glyphs by $s1%.",
     "labels": [
-      "807504 effect_value e0 #0"
+      "807504 effect_value e0 #0",
+      "807504 behaviour_hit_ratio sp_hit_direct"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r11c"
   },
   {
     "spell": 807504,
     "clause": "In addition, dealing damage with Elemental Burst now increases the target's spell damage taken by $504844s1% for $504844d.",
     "labels": [
       "807504 effect_value 504844e0 #1",
-      "807504 spell_duration 504844 #2"
+      "807504 spell_duration 504844 #2",
+      "807504 behaviour_hit_ratio ley_mark"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807505,
