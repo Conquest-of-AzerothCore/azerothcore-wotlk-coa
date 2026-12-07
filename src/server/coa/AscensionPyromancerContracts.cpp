@@ -106,6 +106,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 807402)
         info->Effects[1].Effect = 0;
+    if (id == 301212 && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION)
+        info->Effects[EFFECT_1].Effect = 0;
     if (id == 680842)
         info->ExcludeTargetAuraSpell = 681265;
     if (id == 807768)
@@ -191,6 +193,8 @@ void ApplyContracts(SpellInfo* info)
     {
         info->AscensionIgnoreAbsorbAndResistance = true;
     }
+    if (Named(info, 802107))
+        info->AttributesEx4 |= SPELL_ATTR4_NO_CAST_LOG;
     if (id == 680370 || id == 680371)
         info->Attributes |= SPELL_ATTR0_NO_IMMUNITIES;
     for (uint32 heal : {707110, 706856, 806742, 806743, 806749, 712482})
@@ -222,7 +226,7 @@ class pyromancer_scaling : public UnitScript
         : UnitScript("pyromancer_scaling", true,
                      {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
                       UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_MODIFY_HEAL_RECEIVED, UNITHOOK_ON_AURA_APPLY,
-                      UNITHOOK_ON_PERIODIC_DAMAGE_RESULT})
+                      UNITHOOK_ON_AURA_REMOVE, UNITHOOK_ON_PERIODIC_DAMAGE_RESULT})
     {
     }
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
@@ -308,6 +312,13 @@ class pyromancer_scaling : public UnitScript
         Player* player = Owner(target);
         if (player == target && player && aura->GetSpellInfo()->HasAura(SPELL_AURA_MOD_STUN) && player->HasAura(524818))
             Cast(player, player, 524819);
+    }
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode mode) override
+    {
+        if (unit && application && mode == AURA_REMOVE_BY_EXPIRE &&
+            application->GetBase()->GetId() == DeathFromAboveSoar &&
+            application->GetBase()->GetCasterGUID() == unit->GetGUID())
+            unit->RemoveDynObject(DeathFromAboveGround);
     }
     void OnPeriodicDamageResult(Unit*, Unit* caster, uint32 damage, SpellInfo const* info) override
     {
