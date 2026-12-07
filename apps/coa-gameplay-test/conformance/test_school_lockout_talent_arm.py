@@ -11,10 +11,10 @@ TALENT_MS = 500
 
 
 def talent_entry(**changes) -> dict:
-    return ley_lock_entry(spell=ARCANE_LOCK_TALENT, name='Ley Lock duration talent', label_suffix='talent',
-                          quote='Increases the duration of Ley Lock by $/1000;S1 sec.',
-                          talent_arm={'effect': 0, 'source': 'Effect[0] aura 107 MiscValue 1, BasePoints 499'},
-                          **changes)
+    return ley_lock_entry(**{'spell': ARCANE_LOCK_TALENT, 'name': 'Ley Lock duration talent', 'label_suffix': 'talent',
+                             'quote': 'Increases the duration of Ley Lock by $/1000;S1 sec.',
+                             'talent_arm': {'effect': 0, 'source': 'Effect[0] aura 107 MiscValue 1, BasePoints 499'},
+                             **changes})
 
 
 def two_arm_run(scenario: dict, expectation, ends_ms: tuple[float, float]) -> Run:
@@ -62,8 +62,11 @@ class SchoolLockoutTalentArmTest(unittest.TestCase):
         casts = [index for index, step in enumerate(scenario['steps'])
                  if step['action'] == 'cast' and step['spell'] == LEY_LOCK]
         self.assertEqual(len(casts), 2)
-        self.assertEqual(scenario['steps'][casts[1] - 2], {'action': 'reset_cooldown', 'actor': 'caster',
-                                                           'spell': LEY_LOCK})
+        resets = [index for index, step in enumerate(scenario['steps'])
+                  if step == {'action': 'reset_cooldown', 'actor': 'caster', 'spell': LEY_LOCK}]
+        self.assertEqual(len(resets), 2)
+        self.assertLess(labels.index(without['after_label']), resets[1])
+        self.assertLess(resets[1], casts[1])
         self.assertEqual(expectation.displayed, str(LEY_LOCK_LOCKOUT_MS + TALENT_MS))
 
     def test_the_stated_ends_pass_and_a_talent_that_adds_nothing_alerts(self):
