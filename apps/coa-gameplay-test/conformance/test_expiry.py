@@ -936,5 +936,12 @@ class HourEndAcceleratedCapTest(unittest.TestCase):
             timed(dict(scenario), MAX_ACCELERATED_SCENARIO_MS - TIMEOUT_MARGIN_MS + 1, MAX_ACCELERATED_SCENARIO_MS)
 
 
+def load_tests(loader, tests, pattern):
+    from importlib import import_module
+    for name in ('test_school_lockout_cast_end', 'test_school_lockout_talent_arm'):
+        tests.addTests(loader.loadTestsFromModule(import_module(name)))
+    return tests
+
+
 if __name__ == '__main__':
     unittest.main()

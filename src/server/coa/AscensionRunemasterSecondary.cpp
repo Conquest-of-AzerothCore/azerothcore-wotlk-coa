@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionTalentReplacementData.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "Random.h"
 #include "ScriptMgr.h"
@@ -46,7 +47,11 @@ enum RunemasterSecondarySpells : uint32
     SPELL_ETERNAL_MAGIC_CHARGES = 3,
     SPELL_FIRE_ENGRAVING = 653211,
     SPELL_FIREBRAND = 653210,
-    SPELL_WIZARDRY = 705632
+    SPELL_WIZARDRY = 705632,
+    SPELL_LEYLINE_ADJUSTMENT = 561265,
+    SPELL_POWER_ENGRAVING = 500296,
+    SPELL_AIR_ENGRAVING = 653223,
+    SPELL_EXPANSIVE_ENGRAVER = 807496
 };
 
 bool IsPrimordialBlast(uint32 spellId)
@@ -123,6 +128,8 @@ public:
             SyncUnleashed(player);
         if (aura->GetCasterGUID() != player->GetGUID())
             return;
+        if (aura->GetId() == SPELL_LEYLINE_ADJUSTMENT)
+            player->GetThreatMgr().UnregisterRedirectThreat(SPELL_LEYLINE_ADJUSTMENT);
         if (root == SPELL_RIFTBLADE)
             player->RemoveAurasDueToSpell(SPELL_RIFTBLADE_COUNTER, player->GetGUID());
         if (root == SPELL_SPELLFIRE_RUNES)
@@ -302,21 +309,8 @@ class aura_ascension_runemaster_fire_engraving : public AuraScript
 {
     PrepareAuraScript(aura_ascension_runemaster_fire_engraving);
 
-    bool Check(ProcEventInfo& event)
+    static void Brand(Unit* player, Unit* target)
     {
-        Unit* player = GetTarget();
-        DamageInfo const* damage = event.GetDamageInfo();
-        Unit* target = event.GetActionTarget();
-        return player->IsPlayer() && player->getClass() == CLASS_SPIRIT_MAGE && event.GetActor() == player &&
-            target && target != player && target->IsAlive() && damage && damage->GetDamage() &&
-            damage->GetDamageType() != DOT;
-    }
-
-    void Proc(AuraEffect const*, ProcEventInfo& event)
-    {
-        PreventDefaultAction();
-        Unit* player = GetTarget();
-        Unit* target = event.GetActionTarget();
         if (Aura* brand = target->GetAura(SPELL_FIREBRAND, player->GetGUID()))
         {
             int32 const duration = brand->GetDuration();
@@ -327,11 +321,65 @@ class aura_ascension_runemaster_fire_engraving : public AuraScript
         player->CastSpell(target, SPELL_FIREBRAND, true);
     }
 
+    int32 ExpansiveChanceBonus() const
+    {
+        Unit* player = GetTarget();
+        AuraEffect const* expansive = player->GetAuraEffect(SPELL_EXPANSIVE_ENGRAVER, EFFECT_0);
+        return expansive && player->HasAura(SPELL_AIR_ENGRAVING, player->GetGUID()) ? expansive->GetAmount() : 0;
+    }
+
+    bool Check(ProcEventInfo& event)
+    {
+        Unit* player = GetTarget();
+        DamageInfo const* damage = event.GetDamageInfo();
+        Unit* target = event.GetActionTarget();
+        if (!player->IsPlayer() || player->getClass() != CLASS_SPIRIT_MAGE || event.GetActor() != player ||
+            !target || target == player || !target->IsAlive() || !damage || !damage->GetDamage() ||
+            damage->GetDamageType() == DOT)
+            return false;
+        int32 const bonus = ExpansiveChanceBonus();
+        SpellProcEntry const* entry = sSpellMgr->GetSpellProcEntry(GetId());
+        if (!bonus || !entry)
+            return true;
+        float chance = entry->Chance + float(bonus);
+        player->ToPlayer()->ApplySpellMod(GetId(), SPELLMOD_CHANCE_OF_SUCCESS, chance);
+        if (roll_chance_f(chance))
+            player->m_Events.AddEventAtOffset([player, targetGuid = target->GetGUID()]()
+            {
+                Unit* branded = ObjectAccessor::GetUnit(*player, targetGuid);
+                if (branded && branded->IsAlive())
+                    Brand(player, branded);
+            }, 1ms);
+        return false;
+    }
+
+    void Proc(AuraEffect const*, ProcEventInfo& event)
+    {
+        PreventDefaultAction();
+        Brand(GetTarget(), event.GetActionTarget());
+    }
+
     void Register() override
     {
         DoCheckProc += AuraCheckProcFn(aura_ascension_runemaster_fire_engraving::Check);
         OnEffectProc += AuraEffectProcFn(aura_ascension_runemaster_fire_engraving::Proc, EFFECT_0,
                                          SPELL_AURA_PROC_TRIGGER_SPELL);
+    }
+};
+
+class aura_ascension_runemaster_power_engraving : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_runemaster_power_engraving);
+
+    bool CheckTarget(Unit* target)
+    {
+        return GetAura()->GetApplicationOfTarget(target->GetGUID()) ||
+            GetAura()->GetApplicationMap().size() < GetSpellInfo()->MaxAffectedTargets;
+    }
+
+    void Register() override
+    {
+        DoCheckAreaTarget += AuraCheckAreaTargetFn(aura_ascension_runemaster_power_engraving::CheckTarget);
     }
 };
 
@@ -397,4 +445,5 @@ void AddSC_AscensionRunemasterSecondary()
     RegisterSpellScript(aura_ascension_arcane_palm_sigil);
     RegisterSpellScript(aura_ascension_damage_palm_sigil);
     RegisterSpellScript(aura_ascension_runemaster_fire_engraving);
+    RegisterSpellScript(aura_ascension_runemaster_power_engraving);
 }

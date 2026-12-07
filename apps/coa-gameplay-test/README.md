@@ -1092,6 +1092,9 @@ graveyard transfer), before the save, so the saved state matches a real logout o
 
 `item_duration` requires `item` and reads the
 remaining duration in seconds of the first carried copy of that item.
+`item_enchantment_duration` requires `item` and `slot` and reads the remaining duration in milliseconds of the
+enchantment in that slot of the first carried copy (0 without one). It first copies the player's running enchantment
+timers into the item fields (`Player::UpdateEnchantmentDurations`, the sync a save performs), so the value counts down.
 `race` reads the loaded unit's current race. `faction` reads its server faction template, which clients may be
 sent differently (`sent_faction`). `pet_native_display` reads the guardian's native display,
 which the pet save path persists and transformation removal restores.

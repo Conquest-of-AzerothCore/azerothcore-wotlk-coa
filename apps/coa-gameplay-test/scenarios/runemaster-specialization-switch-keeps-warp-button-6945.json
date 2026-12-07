@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "name": "A specialization switch keeps a thrown Warpdagger, its known Warp and its button (#6945, #14831)",
+  "contract": [
+    "Warpdagger 500287 is CharacterAdvancement 29218, Tab 87 (the class tree), AbilityEssenceCost 1. Since #14831 a specialization switch keeps a paid class-tree spell the uploaded build keeps (AscensionCompat.cpp keepSpells), and the specialization step uploads the known class-tree entries as the client does, so a switch (Glyphic 62 to Riftblade 63) leaves Warpdagger known: Warp Ready 500289 stays up, Warp 500587 stays known and in place of Warpdagger, its button stays on a known spell, and Warp still returns to the dagger after the switch.",
+    "Expected: after the switch Warpdagger and Warp are known, the travel is intact, no button holds an unknown spell, and casting Warp ends the travel."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "rm",
+      "race": 1,
+      "class": 32,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login state settle",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "label": "Enter Glyphic",
+      "actor": "rm",
+      "id": 62
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 1180
+    },
+    {
+      "action": "add_item",
+      "actor": "rm",
+      "item": 2092
+    },
+    {
+      "action": "equip",
+      "actor": "rm",
+      "item": 2092,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 500287
+    },
+    {
+      "action": "cast",
+      "label": "Toss Warpdagger",
+      "actor": "rm",
+      "spell": 500287
+    },
+    {
+      "action": "assert",
+      "label": "The thrown dagger replaces Warpdagger with Warp",
+      "actor": "rm",
+      "metric": "temporary_spell_replacement",
+      "spell": 500287,
+      "equals": 500587,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_action_button",
+      "label": "Warp on button 2",
+      "actor": "rm",
+      "button": 2,
+      "spell": 500587
+    },
+    {
+      "action": "specialization",
+      "label": "Switch to Riftblade",
+      "actor": "rm",
+      "id": 63
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Warpdagger is still known after the switch",
+      "actor": "rm",
+      "metric": "knows_spell",
+      "spell": 500287,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Warp Ready travel aura is still up",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 500289,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Warpdagger is still replaced by Warp",
+      "actor": "rm",
+      "metric": "temporary_spell_replacement",
+      "spell": 500287,
+      "equals": 500587
+    },
+    {
+      "action": "assert",
+      "label": "Warp is still known",
+      "actor": "rm",
+      "metric": "knows_spell",
+      "spell": 500587,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Warp button still holds the known Warp",
+      "actor": "rm",
+      "metric": "action_button",
+      "button": 2,
+      "equals": 500587
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Warp back to the dagger after the switch",
+      "actor": "rm",
+      "spell": 500587
+    },
+    {
+      "action": "assert",
+      "label": "Warp ends the travel and hands Warpdagger back",
+      "actor": "rm",
+      "metric": "temporary_spell_replacement",
+      "spell": 500287,
+      "equals": 500287,
+      "within_ms": 2000
+    }
+  ]
+}

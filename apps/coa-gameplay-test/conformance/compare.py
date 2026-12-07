@@ -57,14 +57,16 @@ from observations import player_observations
 from tooltip_readings import player_tooltip_readings, reading_band, reading_for
 from passives import PASSIVE_DELTA, VERSUS_AURA_STATE, cleaned_tooltip, family_spells, literal_token
 from proc_avoided import attack_imbalance
-from proc_critical import control_verdict as critical_control_verdict
+from proc_critical import (EXCLUSIONS as CRITICAL_EXCLUSIONS, control_verdict as critical_control_verdict,
+                           echo_casts as critical_echo_casts)
 from proc_target_state import missing as target_state_missing
 from proc_stacks import (STACK_EVENTS, baseline_held as stack_baseline_held, capped as stack_capped,
                          part_offset as stack_part_offset)
-from procs import (AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, CHANCE_REDUCTION, DELTA_CHECK, DELTA_SANITY_FACTOR,
-                   PER_STACK_CHANCE, PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK, STRIKER_SPELL_TRIALS,
-                   TAKEN_HIT_BLOCK_GUARDS, UNBLOCKED_DAMAGE, VOLLEY_ICD, VOLLEY_RESIDUAL, chance_of, event_chance,
-                   logged_volley_odds, rate_band, residual_note, wilson_interval)
+from procs import (ADD_FLAT_MODIFIER, AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, CHANCE_REDUCTION, DELTA_CHECK,
+                   DELTA_SANITY_FACTOR, PER_STACK_CHANCE, PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK,
+                   SPELL_AURA_DUMMY, SPELLMOD_CHANCE_OF_SUCCESS, STRIKER_SPELL_TRIALS, TAKEN_HIT_BLOCK_GUARDS,
+                   UNBLOCKED_DAMAGE, VOLLEY_ICD, VOLLEY_RESIDUAL, chance_of, event_chance, logged_volley_odds,
+                   rate_band, residual_note, wilson_interval)
 from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_from, known_aura_label, probe_aura_label,
                      require_server_sha, server_requirement)
 from questions import (DATA_ISSUE, READINGS_QUESTION, SERVER_BEHAVIOUR, TEXT_QUESTION, TOOLTIP_VALUE, asked, cleaned,
@@ -1540,6 +1542,20 @@ def stated_chance(manifest: dict, run: Run, expectation: Expectation, tooltips: 
             return replace(base, measured=measured, explanation=f'the tooltip of {tooltip} no longer shows the '
                                                                 f'chance modifier token {token}')
         chance += points
+    for modifier in expectation.model.get('chance_modifier_points', ()):
+        spell, effect = modifier['points_spell'], modifier['effect']
+        if 'while_held' in modifier:
+            if tooltips.spell_field(spell, f'EffectApplyAuraName[{effect}]') != SPELL_AURA_DUMMY:
+                return replace(base, measured=measured, explanation=f'{spell} Effect[{effect}] is no longer the '
+                                                                    f'dummy aura {SPELL_AURA_DUMMY}')
+        elif tooltips.spell_field(spell, f'EffectApplyAuraName[{effect}]') != ADD_FLAT_MODIFIER \
+                or tooltips.spell_field(spell, f'EffectMiscValue[{effect}]') != SPELLMOD_CHANCE_OF_SUCCESS:
+            return replace(base, measured=measured, explanation=f'{spell} Effect[{effect}] is no longer a flat '
+                                                                f'SPELLMOD_CHANCE_OF_SUCCESS modifier')
+        base_points, sides = tooltips.effect_points(spell, effect)
+        chance += (base_points + sides) * modifier['stacks']
+    if expectation.model.get('chance_modifiers') or expectation.model.get('chance_modifier_points'):
+        chance = min(100.0, chance)
     per_stack = expectation.model.get(PER_STACK_CHANCE)
     if per_stack:
         points = chance_of(tooltips.read(per_stack['tooltip'], caster).values, per_stack['token'], PERCENT_KIND)
@@ -1849,6 +1865,7 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     own_summons = model.get('events_baseline_per_attempt', 0)
     no_hit = model.get('trigger_lands_no_hit', False)
     trigger_hits: list[str] = []
+    echo_total = 0.0
     for _, run, part in parts:
         if trigger:
             reasons += failure_reasons(run, trigger)
@@ -1862,9 +1879,12 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
         excluded = [run.values.get(label) for label in part.model.get('trial_exclusions', [])]
         grant_reads = [(grant, run.values.get(label)) for grant in part.model.get('grants', [])
                        for label in grant['labels']]
+        echoes = critical_echo_casts(part.model, run.values, len(failure_reasons(run, trigger)) if trigger else 0)
         if None in values or None in held or None in excluded or None in added_held.values() \
                 or any(read is None for _, read in grant_reads):
             unmeasured.append(f'{run.key} ({run.status}: {run.message})')
+        elif isinstance(echoes, str):
+            unmeasured.append(f'{run.key} ({echoes})')
         elif any(read <= 0 for _, read in grant_reads):
             ungranted.append(f'{run.key} ({ungranted_text(grant_reads)})')
         elif stack_capped(part.model, run.values):
@@ -1888,7 +1908,8 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
             part_totals = dict(zip(wanted[1:], values[1:]))
             if no_hit and part_totals[labels['trials']] > 0:
                 trigger_hits.append(f'{run.key} ({part_totals[labels["trials"]]:g})')
-            part_totals[labels['trials']] -= sum(excluded)
+            part_totals[labels['trials']] -= sum(excluded) + (echoes or 0.0)
+            echo_total += echoes or 0.0
             if part_baseline:
                 control = part_baseline if part_baseline.get('control_weapon') else None
                 baseline_trials, baseline_events = held
@@ -1976,6 +1997,8 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     procs = events / model['events_per_proc']
     trials = sum(totals[label] for label in readings[0]['labels']) if no_hit else totals[labels['trials']]
     notes = f'{len(counted)} of {model["parts"]} parts'
+    if model.get(CRITICAL_EXCLUSIONS):
+        notes += f'; {echo_total:g} echo casts of {trigger} left the trials'
     if without_aura:
         presence = model.get('presence_read')
         absent = (f'minion {presence["entry"]} without {presence["spell"]}' if presence
@@ -4655,7 +4678,8 @@ def behaviour_internal_cooldown_gate_verdict(base: Verdict, run: Run, model: dic
     roll = model.get('forced_roll')
     if roll is not None:
         released = run.values.get(roll['released_label'])
-        fixture = f'forcing fixture: a {roll["talent"]} SPELLMOD_CHANCE_OF_SUCCESS +1000% spell modifier mutant'
+        fixture = (f'forcing fixture: a {roll["talent"]} SPELLMOD_CHANCE_OF_SUCCESS '
+                   f'+{roll.get("forced_percent", 1000)}% spell modifier mutant')
         if released is None or released != 0:
             return replace(base, status='alert', measured=released, explanation=f'{fixture}: the modifier is still '
                                                                                 f'active at the end ({released})')
@@ -5713,16 +5737,18 @@ def behaviour_dispel_count_verdict(base: Verdict, run: Run, model: dict) -> Verd
         removed.append(sum(1 for before, after in values if before > 0 and after <= 0))
     kind = DISPEL_TYPE_NAMES[model['dispel_type']]
     expected = model['expected']
+    holder = model.get('holder', 'ally')
+    auras = 'debuffs' if holder == 'ally' else 'buffs'
     if any(count != len(model['reads'][0]) for count in carried):
         return replace(base, status='unmeasured', explanation=(
-            f'{model["arm"]}: the ally carried {carried} {kind} debuffs before the casts, not '
+            f'{model["arm"]}: the {holder} carried {carried} {kind} {auras} before the casts, not '
             f'{len(model["reads"][0])} each time; the removals cannot be counted'))
     faults = [f'trial {index}: {count} removed' for index, count in enumerate(removed, 1) if count != expected]
     status = 'alert' if faults else 'ok'
     mean = sum(removed) / len(removed)
     return replace(base, status=status, measured=float(mean), expected=float(expected), low=float(expected),
                    high=float(expected), explanation=(
-                       f'{model["arm"]}: {kind} debuffs removed per '
+                       f'{model["arm"]}: {kind} {auras} removed per '
                        + ('cast' if model.get('cast', True) else 'wait with no cast') + f' {removed} of {carried[0]} '
                        f'carried, against '
                        f'{expected}; ' + ('; '.join(faults) if faults else 'every cast matches')
@@ -6244,16 +6270,18 @@ def behaviour_threat_redirect_verdict(base: Verdict, run: Run, model: dict) -> V
                 return replace(base, explanation=missing_measurement(
                     run, moments['before'][holder] if before is None else moments['after'][holder]))
             gained[(phase, holder)] = after - before
-    ally, caster = (holder for holder in model['reads']['control']['before'])
-    control_ok = gained[('control', ally)] > 0 and abs(gained[('control', caster)]) <= FLOAT_EPSILON
-    treatment_ok = abs(gained[('treatment', ally)]) <= FLOAT_EPSILON and gained[('treatment', caster)] > 0
+    redirect = model.get('redirect')
+    attacker, receiver = ((redirect['attacker'], redirect['receiver']) if redirect
+                          else (holder for holder in model['reads']['control']['before']))
+    control_ok = gained[('control', attacker)] > 0 and abs(gained[('control', receiver)]) <= FLOAT_EPSILON
+    treatment_ok = abs(gained[('treatment', attacker)]) <= FLOAT_EPSILON and gained[('treatment', receiver)] > 0
     status = 'ok' if control_ok and treatment_ok else 'alert'
-    return replace(base, status=status, measured=gained[('treatment', caster)],
-                   expected=gained[('control', ally)], low=0.0, high=None,
-                   explanation=f'threat gained on the dummy without the spell: {ally} '
-                               f'{gained[("control", ally)]:g}, {caster} {gained[("control", caster)]:g} (must be '
-                               f'positive and 0); with it: {ally} {gained[("treatment", ally)]:g}, {caster} '
-                               f'{gained[("treatment", caster)]:g} (must be 0 and positive)')
+    return replace(base, status=status, measured=gained[('treatment', receiver)],
+                   expected=gained[('control', attacker)], low=0.0, high=None,
+                   explanation=f'threat gained on the dummy without the spell: {attacker} '
+                               f'{gained[("control", attacker)]:g}, {receiver} {gained[("control", receiver)]:g} '
+                               f'(must be positive and 0); with it: {attacker} {gained[("treatment", attacker)]:g}, '
+                               f'{receiver} {gained[("treatment", receiver)]:g} (must be 0 and positive)')
 
 
 def behaviour_expiry_verdict(base: Verdict, run: Run, model: dict) -> Verdict:

@@ -500,7 +500,8 @@ SPELL_CRIT_WORDS = rf'{CRIT_WORDS}|critically str(?:ike|uck)|critical chance'
 RATING_WORDS = '|'.join(['rating', *sorted({re.escape(name) for name in RATING_NAMES.values()})])
 POWER_WORDS = '|'.join(sorted(re.escape(name) for name in POWER_NAMES.values()))
 STATE_PROMISES = {
-    'stat': r'strength|agility|stamina|intellect|spirit', 'stat_exact': r'strength|agility|stamina|intellect|spirit',
+    'stat': r'strength|agility|stamina|intellect|spirit|(?:total|all) stats',
+    'stat_exact': r'strength|agility|stamina|intellect|spirit|(?:total|all) stats',
     'armor': r'armou?r', 'combat_rating': RATING_WORDS, 'melee_hit_chance': r'hit chance|chance to hit',
     'spell_hit_chance': r'hit chance|chance to hit', 'expertise': r'expertise',
     'spell_power': r'spell power|spell damage',

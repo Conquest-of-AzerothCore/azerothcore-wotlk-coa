@@ -3,10 +3,12 @@
 #include "Log.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "Spell.h"
 #include "SpellAuraEffects.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include <algorithm>
 #include <vector>
 
 namespace
@@ -15,11 +17,23 @@ enum RunemasterTalentMechanicSpells : uint32
 {
     SPELL_RUNIC_BRAND = 712299,
     SPELL_CINDERSTORM_RUNES = 706458,
+    SPELL_ELEMENTS_HEED_MY_CALL = 706670,
     SPELL_TURBULENT_SPIRAL = 707153,
     SPELL_GLYPHIC_DESTRUCTION = 800758,
+    SPELL_MELTING_RUNES = 803013,
+    SPELL_PRIMORDIAL_FURY = 806543,
     SPELL_RUNIC_OMEN = 520285,
-    SPELL_RUNIC_OMEN_EMPOWER = 705596
+    SPELL_RUNIC_OMEN_EMPOWER = 705596,
+    SPELL_EXPANSIVE_ENGRAVER = 807496,
+    SPELL_AIR_ENGRAVING = 653223,
+    SPELL_WEAPON_ENGRAVING_EARTH = 653272,
+    SPELL_WEAPON_ENGRAVING_ICE = 653217,
+    SPELL_ICEBOUND_MOMENTUM_DAMAGE = 712491,
+    SPELL_FIREBRAND = 653210
 };
+
+constexpr uint32 EXPANSIVE_EARTH_PCT_PER_TARGET = 10;
+constexpr uint64 EXPANSIVE_EARTH_TARGET_CAP = 5;
 
 constexpr uint32 RUNEMASTER_SPELL_FAMILY = uint32(CLASS_SPIRIT_MAGE) + 6;
 
@@ -171,6 +185,77 @@ public:
     }
 };
 
+class runemaster_elements_heed_my_call_metadata : public GlobalScript
+{
+public:
+    runemaster_elements_heed_my_call_metadata() : GlobalScript("runemaster_elements_heed_my_call_metadata",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info->Id != SPELL_ELEMENTS_HEED_MY_CALL || info->SpellFamilyName != RUNEMASTER_SPELL_FAMILY)
+            return;
+        SpellEffectInfo& effect = info->Effects[EFFECT_0];
+        flag96 const hurricaneStrike(0, 0, 4);
+        flag96 const recorded(8389376, 0, 0);
+        bool const covered = effect.SpellClassMask == (recorded | hurricaneStrike);
+        if (effect.Effect != SPELL_EFFECT_APPLY_AURA || effect.ApplyAuraName != SPELL_AURA_ADD_PCT_MODIFIER ||
+            effect.MiscValue != SPELLMOD_CRIT_DAMAGE_BONUS || effect.BasePoints != 14 ||
+            (effect.SpellClassMask != recorded && !covered))
+        {
+            LOG_ERROR("coa", "Skipped unexpected Elements, Heed My Call! record {}", info->Id);
+            return;
+        }
+        effect.SpellClassMask = recorded | hurricaneStrike;
+    }
+};
+
+class runemaster_expansive_engraver_earth : public AllSpellScript
+{
+public:
+    runemaster_expansive_engraver_earth() : AllSpellScript("runemaster_expansive_engraver_earth",
+        {ALLSPELLHOOK_ON_CALCULATED_TARGET}) { }
+
+    void OnSpellCalculatedTarget(Spell* spell, Unit* target, TargetInfo& hit) override
+    {
+        Unit* caster = spell->GetCaster();
+        if (spell->GetSpellInfo()->Id != SPELL_WEAPON_ENGRAVING_EARTH || !target || hit.damage <= 0 ||
+            !IsRunemaster(caster) || !caster->HasAura(SPELL_EXPANSIVE_ENGRAVER) ||
+            !caster->HasAura(SPELL_AIR_ENGRAVING))
+            return;
+        uint64 const order = spell->GetScriptValue(SPELL_EXPANSIVE_ENGRAVER) + 1;
+        spell->SetScriptValue(SPELL_EXPANSIVE_ENGRAVER, order);
+        uint32 const bonusPct = uint32(std::min(order, EXPANSIVE_EARTH_TARGET_CAP)) * EXPANSIVE_EARTH_PCT_PER_TARGET;
+        AddPct(hit.damage, bonusPct);
+        AddPct(hit.damageBeforeTakenMods, bonusPct);
+    }
+};
+
+class runemaster_expansive_engraver_ice : public AllSpellScript
+{
+public:
+    runemaster_expansive_engraver_ice() : AllSpellScript("runemaster_expansive_engraver_ice",
+        {ALLSPELLHOOK_ON_CRIT_CHANCE}) { }
+
+    void OnSpellCritChance(Spell* spell, Unit* target, float& chance) override
+    {
+        uint32 const id = spell->GetSpellInfo()->Id;
+        if (id == SPELL_WEAPON_ENGRAVING_ICE || id == SPELL_ICEBOUND_MOMENTUM_DAMAGE)
+            chance += ChanceAgainstFirebrand(spell, target);
+    }
+
+private:
+    static float ChanceAgainstFirebrand(Spell const* spell, Unit const* target)
+    {
+        Unit const* caster = spell->GetCaster();
+        if (!target || spell->GetSpellInfo()->SpellFamilyName != RUNEMASTER_SPELL_FAMILY || !IsRunemaster(caster) ||
+            !target->HasAura(SPELL_FIREBRAND, caster->GetGUID()))
+            return 0.0f;
+        AuraEffect const* ice = caster->GetAuraEffect(SPELL_EXPANSIVE_ENGRAVER, EFFECT_2);
+        return ice ? float(ice->GetAmount()) : 0.0f;
+    }
+};
+
 class runemaster_glyphic_destruction_metadata : public GlobalScript
 {
 public:
@@ -199,6 +284,58 @@ public:
         effect.MiscValueB = ASCENSION_CLASSMASK_AURASTATE_DAMAGE;
     }
 };
+class runemaster_melting_runes_metadata : public GlobalScript
+{
+public:
+    runemaster_melting_runes_metadata() : GlobalScript("runemaster_melting_runes_metadata",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info->Id != SPELL_MELTING_RUNES || info->SpellFamilyName != RUNEMASTER_SPELL_FAMILY)
+            return;
+        SpellEffectInfo& effect = info->Effects[EFFECT_0];
+        int32 const state = AURA_STATE_FROZEN;
+        bool const copied = effect.ApplyAuraName == SPELL_AURA_OVERRIDE_CLASS_SCRIPTS &&
+            effect.MiscValue == ASCENSION_CLASSMASK_AURASTATE_DAMAGE && effect.MiscValueB == state;
+        bool const converted = effect.ApplyAuraName == SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE &&
+            effect.MiscValue == state && effect.MiscValueB == ASCENSION_CLASSMASK_AURASTATE_DAMAGE;
+        if (effect.Effect != SPELL_EFFECT_APPLY_AURA || (!copied && !converted) || effect.BasePoints != 24 ||
+            effect.DieSides != 1 || effect.SpellClassMask != flag96(0, 16, 0) ||
+            effect.TargetA.GetTarget() != TARGET_UNIT_CASTER || effect.TargetB.GetTarget())
+        {
+            LOG_ERROR("coa", "Skipped unexpected Melting Runes record {}", info->Id);
+            return;
+        }
+        effect.ApplyAuraName = SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE;
+        effect.MiscValue = state;
+        effect.MiscValueB = ASCENSION_CLASSMASK_AURASTATE_DAMAGE;
+    }
+};
+class runemaster_primordial_fury_metadata : public GlobalScript
+{
+public:
+    runemaster_primordial_fury_metadata() : GlobalScript("runemaster_primordial_fury_metadata",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info->Id != SPELL_PRIMORDIAL_FURY || info->SpellFamilyName != RUNEMASTER_SPELL_FAMILY)
+            return;
+        SpellEffectInfo& effect = info->Effects[EFFECT_2];
+        int32 const recorded = 4;
+        int32 const additionalTargetsAndPrimary = recorded + 1;
+        if (effect.Effect != SPELL_EFFECT_APPLY_AURA || effect.ApplyAuraName != SPELL_AURA_ADD_FLAT_MODIFIER ||
+            effect.MiscValue != SPELLMOD_JUMP_TARGETS || effect.DieSides != 1 ||
+            effect.SpellClassMask != flag96(0, 0, 0x40000) ||
+            (effect.BasePoints != recorded && effect.BasePoints != additionalTargetsAndPrimary))
+        {
+            LOG_ERROR("coa", "Skipped unexpected Primordial Fury record {}", info->Id);
+            return;
+        }
+        effect.BasePoints = additionalTargetsAndPrimary;
+    }
+};
 }
 
 void AddSC_AscensionRunemasterTalentMechanics()
@@ -207,5 +344,10 @@ void AddSC_AscensionRunemasterTalentMechanics()
     RegisterSpellScript(spell_ascension_runemaster_runic_omen_empower);
     RegisterSpellScript(aura_ascension_runemaster_turbulence);
     new runemaster_cinderstorm_runes_metadata();
+    new runemaster_elements_heed_my_call_metadata();
     new runemaster_glyphic_destruction_metadata();
+    new runemaster_melting_runes_metadata();
+    new runemaster_primordial_fury_metadata();
+    new runemaster_expansive_engraver_earth();
+    new runemaster_expansive_engraver_ice();
 }

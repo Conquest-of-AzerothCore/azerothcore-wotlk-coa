@@ -297,7 +297,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   only the entry's own spell, ADR 0553; not the other `setup_only_after` condition contrast; a
   `stat_gain` verdict gets it from its judge under attribution reads and names its read, ADR 0258), and the clause
   text names the stat (`coverage.STATE_PROMISES`, for example `armor` needs "armor", `spell_power` "spell power" or
-  "spell damage", `max_health` "maximum health" or "total health", ADR 1521; `max_power` takes the power names of
+  "spell damage", `max_health` "maximum health" or "total health", ADR 1521; `stat` and `stat_exact` a primary
+  attribute name, "total stats" or "all stats", ADR 1626; `max_power` takes the power names of
   `passives.POWER_NAMES` and `combat_rating` "rating" or a
   `passives.RATING_NAMES` phrase such as "armor penetration", ADR 0190; `loot_count`, the unlooted items of the
   caster's open loot window, "pocket" or "loot", ADR 1378). A `stat_exact` read in a learned or

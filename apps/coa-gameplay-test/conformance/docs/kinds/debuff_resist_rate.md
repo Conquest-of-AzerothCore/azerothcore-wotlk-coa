@@ -33,3 +33,9 @@ removes it, and removes `clear_auras` before every strike (precondition fixtures
   minimum, an interval keeping the other chance); an entry above `residual` is refused. `expiry_trials` per part
   read `lockout_aura` at `lockout_ms - expiry_margin_ms` and `lockout_ms + expiry_margin_ms` after the priming
   strike: on every primed trial it is held, then gone. Labels `<suffix>` and `<suffix>_expiry`.
+
+`treatment_auras` (ADR 1628, any mode): a list of `[spell, stacks]` pairs set on the caster before every strike
+after the learn (treatment and low-health trials, every lockout trial), after the cleared auras; the control strikes
+without them. It holds the auras a real cast leaves on the caster when the resist comes from a cast aura rather than
+a passive (Runic Tattoos: Air 802630, whose aura exists only after the tattoo is cast). A held aura cannot be the
+strike spell or a cleared aura. Without the key the scenario is unchanged.
