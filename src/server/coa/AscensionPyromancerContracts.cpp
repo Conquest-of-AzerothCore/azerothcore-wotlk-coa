@@ -9,7 +9,6 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include <algorithm>
-#include <cmath>
 namespace AscensionPyromancer
 {
 void ApplyContracts(SpellInfo* info)
@@ -108,7 +107,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 807402)
         info->Effects[1].Effect = 0;
-    if (id == 301212 && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION)
+    if ((id == 301212 || id == 801687) &&
+        info->Effects[EFFECT_1].Effect == SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION)
         info->Effects[EFFECT_1].Effect = 0;
     if (id == 680842)
         info->ExcludeTargetAuraSpell = 681265;
@@ -192,14 +192,28 @@ void ApplyContracts(SpellInfo* info)
         if (info->Effects[0].MiscValue == SPELLMOD_DAMAGE)
             mod(1, SPELL_AURA_ADD_PCT_MODIFIER, info->Effects[0].BasePoints + 1, SPELLMOD_DOT, mask);
     }
-    if (id == 802173 || id == 520826 || id == 680370 || id == 680371)
+    if (id == 802173 || id == 520826 || id == 680370 || id == 680371 || id == 803547)
     {
         info->AscensionIgnoreAbsorbAndResistance = true;
     }
-    if (Named(info, 802107))
+    if (Named(info, 802107) || id == 520019)
         info->AttributesEx4 |= SPELL_ATTR4_NO_CAST_LOG;
     if (id == 680370 || id == 680371)
         info->Attributes |= SPELL_ATTR0_NO_IMMUNITIES;
+    if (id == 803459)
+        if (SpellInfo const* step = sSpellMgr->GetSpellInfo(801929))
+        {
+            auto& hit = info->Effects[EFFECT_0];
+            hit.BasePoints = step->Effects[EFFECT_1].BasePoints;
+            hit.DieSides = step->Effects[EFFECT_1].DieSides;
+            hit.RealPointsPerLevel = step->Effects[EFFECT_1].RealPointsPerLevel;
+            hit.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ENEMY);
+            hit.TargetB = SpellImplicitTargetInfo();
+        }
+    if (id == PyromancerSupernovaGrip || id == PyromancerSupernovaPull ||
+        std::find(std::begin(PyromancerSupernovaWards), std::end(PyromancerSupernovaWards), id) !=
+            std::end(PyromancerSupernovaWards))
+        info->AttributesEx &= ~SPELL_ATTR1_IS_SELF_CHANNELED;
     for (uint32 heal : {707110, 706856, 806742, 806743, 806749, 712482})
         if (id == heal)
         {
@@ -276,7 +290,7 @@ class pyromancer_scaling : public UnitScript
                 Any(aura->GetSpellInfo(), {805500, 800791, 680962, 706874}))
                 ++count;
         }
-        return std::pow(1 + Amount(rank, 0, player) / 100.0f, count);
+        return 1 + float(count) * Amount(rank, 0, player) / 100.0f;
     }
     float Factor(Unit* target, Unit* caster, SpellInfo const* info)
     {
@@ -316,9 +330,30 @@ class pyromancer_scaling : public UnitScript
         Player* player = Owner(target);
         if (player == target && player && aura->GetSpellInfo()->HasAura(SPELL_AURA_MOD_STUN) && player->HasAura(524818))
             Cast(player, player, 524819);
+        LengthenUnderSupernova(target, aura);
+    }
+    static void LengthenUnderSupernova(Unit* target, Aura* aura)
+    {
+        SpellInfo const* info = aura->GetSpellInfo();
+        if (!target || info->IsPositive() || aura->GetMaxDuration() <= 0 ||
+            !(info->GetAllEffectsMechanicMask() & ((1ULL << MECHANIC_STUN) | (1ULL << MECHANIC_ROOT))))
+            return;
+        for (AuraEffect const* mark : target->GetAuraEffectsByType(SPELL_AURA_MECHANIC_DURATION_MOD))
+            if (mark->GetId() == PyromancerSupernova && mark->GetEffIndex() == EFFECT_0 && mark->GetAmount() > 0 &&
+                Owner(mark->GetCaster()))
+            {
+                aura->SetMaxDuration(int32(
+                    std::min<int64>(INT32_MAX, int64(aura->GetMaxDuration()) * (100 + mark->GetAmount()) / 100)));
+                aura->SetDuration(aura->GetMaxDuration());
+                return;
+            }
     }
     void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode mode) override
     {
+        if (unit && application && application->GetBase()->GetId() == PyromancerSupernova &&
+            application->GetBase()->GetCasterGUID() == unit->GetGUID())
+            for (uint32 ward : PyromancerSupernovaWards)
+                unit->RemoveAurasDueToSpell(ward, unit->GetGUID());
         if (unit && application && mode == AURA_REMOVE_BY_EXPIRE &&
             application->GetBase()->GetId() == DeathFromAboveSoar &&
             application->GetBase()->GetCasterGUID() == unit->GetGUID())

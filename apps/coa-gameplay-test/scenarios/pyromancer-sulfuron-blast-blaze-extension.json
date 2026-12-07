@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Sulfuron Blast extends Blaze once per detonation (lane F25)",
+  "contract": "Lane F25 (mentor M-2g-3, claim 383): Sulfur Fumes 807224 reads \"... extending the duration of Blaze on them by 1 sec.\" Spell.dbc 801687 (sha 4e4ed9ba) effect 1 is SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION (177), BasePoints 999 + DieSides 1 = 1000 ms, MiscValue 805500 (Blaze). The detonation cast 801687 (its effect 1 ran) and then called ExtendOwned with a literal 1000: two extensions. As in ADR 0010, ExtendOwned now reads 801687 effect 1 and the class contract sets that effect to no effect. Two level 60 Pyromancers with Sulfuron Harbinger 807146 (Blaze lasts 11250 ms), spell penetration 823764, crits off (Cruelty 705109 at -100, so no Blaze tick adds Fumes), Heat and Flamecasting cleared, one Ember for Blaze 572160. 'fumes' gets one stack of Sulfur Fumes 807224 on its dummy before each of two Flare Bolts 502018; 'plain' casts the same spells without Fumes. After the first detonation 'fumes' Blaze lasts 1000 ms longer than 'plain' Blaze (800..1200; the doubled extension gives 2000), after the second 2000 ms (1800..2200; doubled gives 4000). The Blaze healing reduction 806958 follows the extended Blaze (300 ms). The blast keeps its damage: one stack x (262 + 1) x 0.8 (class aura) = 210..211 (lot band 210..263), and the Fumes are gone after each detonation.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "fumes",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "fumes_dummy",
+      "owner": "fumes",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "plain_dummy",
+      "owner": "plain",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "fumes",
+      "spell": 572160
+    },
+    {
+      "action": "learn",
+      "actor": "fumes",
+      "spell": 502018
+    },
+    {
+      "action": "learn",
+      "actor": "fumes",
+      "spell": 807146
+    },
+    {
+      "action": "set_aura",
+      "actor": "fumes",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "fumes",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "fumes",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "fumes",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "fumes: Cruelty 705109 at -100 removes critical hits",
+      "actor": "fumes",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "fumes",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 572160
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 502018
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 807146
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "plain: Cruelty 705109 at -100 removes critical hits",
+      "actor": "plain",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "cast",
+      "label": "fumes: Blaze",
+      "actor": "fumes",
+      "spell": 572160,
+      "target": "fumes_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "plain: Blaze",
+      "actor": "plain",
+      "spell": 572160,
+      "target": "plain_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP fumes: Blaze burns the dummy",
+      "actor": "fumes_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "fumes",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP plain: Blaze burns the dummy",
+      "actor": "plain_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "plain",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "label": "fumes: one stack of Sulfur Fumes on the dummy (1)",
+      "actor": "fumes",
+      "spell": 807224,
+      "stacks": 1,
+      "target": "fumes_dummy",
+      "caster": "fumes"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP fumes: Sulfur Fumes on the dummy (1)",
+      "actor": "fumes_dummy",
+      "metric": "aura_stacks",
+      "spell": 807224,
+      "caster": "fumes",
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "fumes",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "fumes",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "fumes: Flare Bolt 1",
+      "actor": "fumes",
+      "spell": 502018,
+      "target": "fumes_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "plain: Flare Bolt 1",
+      "actor": "plain",
+      "spell": 502018,
+      "target": "plain_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "fumes: the cast of 502018 succeeded",
+      "actor": "fumes",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP fumes: Flare Bolt 1 hit",
+      "actor": "fumes",
+      "metric": "spell_damage_count",
+      "spell": 502018,
+      "target": "fumes_dummy",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "plain: the cast of 502018 succeeded",
+      "actor": "plain",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP plain: Flare Bolt 1 hit",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 502018,
+      "target": "plain_dummy",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Let the detonation resolve",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "fumes: the Fumes are gone after detonation 1",
+      "actor": "fumes_dummy",
+      "metric": "aura",
+      "spell": 807224,
+      "caster": "fumes",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "fumes: blast 1 keeps its damage (210..263 per detonation)",
+      "actor": "fumes",
+      "metric": "spell_damage_total",
+      "spell": 801687,
+      "target": "fumes_dummy",
+      "min": 210,
+      "max": 263
+    },
+    {
+      "action": "assert",
+      "label": "fumes: one blast per detonation (1)",
+      "actor": "fumes",
+      "metric": "spell_damage_count",
+      "spell": 801687,
+      "target": "fumes_dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL plain: no blast without Fumes (1)",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 801687,
+      "target": "plain_dummy",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain_dummy",
+      "metric": "aura_duration_ms",
+      "save_as": "plain_blaze1",
+      "spell": 572160,
+      "caster": "plain"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fumes: 1 detonation extend Blaze by 1000 ms",
+      "actor": "fumes_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "fumes",
+      "relative_to": "plain_blaze1",
+      "min": 800,
+      "max": 1200
+    },
+    {
+      "action": "snapshot",
+      "actor": "fumes_dummy",
+      "metric": "aura_duration_ms",
+      "save_as": "fumes_blaze1",
+      "spell": 572160,
+      "caster": "fumes"
+    },
+    {
+      "action": "assert",
+      "label": "fumes: the Blaze healing reduction follows the extended Blaze (1)",
+      "actor": "fumes_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 806958,
+      "caster": "fumes",
+      "relative_to": "fumes_blaze1",
+      "min": -300,
+      "max": 300
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "label": "fumes: one stack of Sulfur Fumes on the dummy (2)",
+      "actor": "fumes",
+      "spell": 807224,
+      "stacks": 1,
+      "target": "fumes_dummy",
+      "caster": "fumes"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP fumes: Sulfur Fumes on the dummy (2)",
+      "actor": "fumes_dummy",
+      "metric": "aura_stacks",
+      "spell": 807224,
+      "caster": "fumes",
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "fumes",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "fumes",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "fumes: Flare Bolt 2",
+      "actor": "fumes",
+      "spell": 502018,
+      "target": "fumes_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "plain: Flare Bolt 2",
+      "actor": "plain",
+      "spell": 502018,
+      "target": "plain_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "fumes: the cast of 502018 succeeded",
+      "actor": "fumes",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP fumes: Flare Bolt 2 hit",
+      "actor": "fumes",
+      "metric": "spell_damage_count",
+      "spell": 502018,
+      "target": "fumes_dummy",
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "plain: the cast of 502018 succeeded",
+      "actor": "plain",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP plain: Flare Bolt 2 hit",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 502018,
+      "target": "plain_dummy",
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Let the detonation resolve",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "fumes: the Fumes are gone after detonation 2",
+      "actor": "fumes_dummy",
+      "metric": "aura",
+      "spell": 807224,
+      "caster": "fumes",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "fumes: blast 2 keeps its damage (210..263 per detonation)",
+      "actor": "fumes",
+      "metric": "spell_damage_total",
+      "spell": 801687,
+      "target": "fumes_dummy",
+      "min": 420,
+      "max": 526
+    },
+    {
+      "action": "assert",
+      "label": "fumes: one blast per detonation (2)",
+      "actor": "fumes",
+      "metric": "spell_damage_count",
+      "spell": 801687,
+      "target": "fumes_dummy",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL plain: no blast without Fumes (2)",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 801687,
+      "target": "plain_dummy",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain_dummy",
+      "metric": "aura_duration_ms",
+      "save_as": "plain_blaze2",
+      "spell": 572160,
+      "caster": "plain"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fumes: 2 detonations extend Blaze by 2000 ms",
+      "actor": "fumes_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "fumes",
+      "relative_to": "plain_blaze2",
+      "min": 1800,
+      "max": 2200
+    },
+    {
+      "action": "snapshot",
+      "actor": "fumes_dummy",
+      "metric": "aura_duration_ms",
+      "save_as": "fumes_blaze2",
+      "spell": 572160,
+      "caster": "fumes"
+    },
+    {
+      "action": "assert",
+      "label": "fumes: the Blaze healing reduction follows the extended Blaze (2)",
+      "actor": "fumes_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 806958,
+      "caster": "fumes",
+      "relative_to": "fumes_blaze2",
+      "min": -300,
+      "max": 300
+    }
+  ]
+}

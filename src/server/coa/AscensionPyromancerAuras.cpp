@@ -103,8 +103,7 @@ class aura_ascension_pyromancer_lifecycle : public AuraScript
     void Reborn()
     {
         Player* player = Owner(GetCaster());
-        if (player && GetTarget() == player && player->IsAlive() &&
-            GetTargetApplication()->GetRemoveMode() == AURA_REMOVE_BY_EXPIRE)
+        if (player && GetTarget() == player && player->IsAlive())
             Cast(player, player, 573231);
     }
     void Remove(AuraEffect const* effect, AuraEffectHandleModes)

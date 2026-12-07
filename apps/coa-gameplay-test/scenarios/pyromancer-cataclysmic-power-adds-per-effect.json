@@ -1,0 +1,948 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Cataclysmic Power adds per periodic effect (lane F24)",
+  "contract": "Lane F24 (mentor M-2g-2, claims 341, 391, 392): Cataclysmic Power (ranks 804617 / 807882 / 807912, 3 / 6 / 9%) reads \"Increases the damage of Flare Bolt by $s1% for each periodic effect you have on the target.\" Spell.dbc (sha 4e4ed9ba) gives each rank aura 107 (a flat modifier): the data adds points, and Combustion 520884 with the same wording adds in the same file. The class code returned (1 + pct/100)^count; it now returns 1 + count x pct/100. Level 60 Pyromancers at 100000 spell power (Flare Bolt 502018: (565..628 + 0.571 x 100000) x 0.8, so the die moves a hit by under 0.1%), spell penetration 823764, crits off (Cruelty 705109 at -100), Heat, Ember and Flamecasting cleared before every cast. 'base' (no talent) casts Flare Bolt once on its dummy: the reference hit. 'r3' (rank 3, 807912) casts four times on its dummy with 0, 1, 2 and 3 of its own periodic effects (Blaze 572160, Ignite 502029, Infernus 706874, set by fixture): x1.00, 1.09, 1.18, 1.27 of the reference (band 0.004; a compounding server gives 1.1881 and 1.2950). 'r1' (rank 1, 804617) with Blaze and Ignite: x1.06. 'other' (rank 3) with Blaze and Ignite of a second Pyromancer 'ally' on its dummy: x1.00.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "base",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_power": 100000
+    },
+    {
+      "id": "r3",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_power": 100000
+    },
+    {
+      "id": "r1",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_power": 100000
+    },
+    {
+      "id": "other",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_power": 100000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "base_dummy",
+      "owner": "base",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "r3_dummy",
+      "owner": "r3",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "r1_dummy",
+      "owner": "r1",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "other_dummy",
+      "owner": "other",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "base",
+      "spell": 502018
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "base: Cruelty 705109 at -100 removes critical hits",
+      "actor": "base",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "r3",
+      "spell": 502018
+    },
+    {
+      "action": "learn",
+      "actor": "r3",
+      "spell": 807912
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "r3: Cruelty 705109 at -100 removes critical hits",
+      "actor": "r3",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "r1",
+      "spell": 502018
+    },
+    {
+      "action": "learn",
+      "actor": "r1",
+      "spell": 804617
+    },
+    {
+      "action": "set_aura",
+      "actor": "r1",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r1",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r1",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r1",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "r1: Cruelty 705109 at -100 removes critical hits",
+      "actor": "r1",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "r1",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "other",
+      "spell": 502018
+    },
+    {
+      "action": "learn",
+      "actor": "other",
+      "spell": 807912
+    },
+    {
+      "action": "set_aura",
+      "actor": "other",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "other",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "other",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "other",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "other: Cruelty 705109 at -100 removes critical hits",
+      "actor": "other",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "other",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 572160
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 502029
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "ally: Cruelty 705109 at -100 removes critical hits",
+      "actor": "ally",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "r1: its Blaze on its dummy",
+      "actor": "r1",
+      "spell": 572160,
+      "stacks": 1,
+      "target": "r1_dummy",
+      "caster": "r1"
+    },
+    {
+      "action": "set_aura",
+      "label": "r1: its Ignite on its dummy",
+      "actor": "r1",
+      "spell": 502029,
+      "stacks": 1,
+      "target": "r1_dummy",
+      "caster": "r1"
+    },
+    {
+      "action": "set_aura",
+      "label": "ally: the ally's Blaze on other's dummy",
+      "actor": "ally",
+      "spell": 572160,
+      "stacks": 1,
+      "target": "other_dummy",
+      "caster": "ally"
+    },
+    {
+      "action": "set_aura",
+      "label": "ally: the ally's Ignite on other's dummy",
+      "actor": "ally",
+      "spell": 502029,
+      "stacks": 1,
+      "target": "other_dummy",
+      "caster": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP r1: r1 owns aura 572160 on the dummy",
+      "actor": "r1_dummy",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "r1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP r1: r1 owns aura 502029 on the dummy",
+      "actor": "r1_dummy",
+      "metric": "aura",
+      "spell": 502029,
+      "caster": "r1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP other: ally owns aura 572160 on the dummy",
+      "actor": "other_dummy",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "ally",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP other: ally owns aura 502029 on the dummy",
+      "actor": "other_dummy",
+      "metric": "aura",
+      "spell": 502029,
+      "caster": "ally",
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "base",
+      "metric": "spell_damage_total",
+      "save_as": "base_before1",
+      "spell": 502018,
+      "target": "base_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "base: Flare Bolt (first cast)",
+      "actor": "base",
+      "spell": 502018,
+      "target": "base_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "r3",
+      "metric": "spell_damage_total",
+      "save_as": "r3_before1",
+      "spell": 502018,
+      "target": "r3_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "r3: Flare Bolt (first cast)",
+      "actor": "r3",
+      "spell": 502018,
+      "target": "r3_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "r1",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r1",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r1",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "r1",
+      "metric": "spell_damage_total",
+      "save_as": "r1_before1",
+      "spell": 502018,
+      "target": "r1_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "r1: Flare Bolt (first cast)",
+      "actor": "r1",
+      "spell": 502018,
+      "target": "r1_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "other",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "other",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "other",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "other",
+      "metric": "spell_damage_total",
+      "save_as": "other_before1",
+      "spell": 502018,
+      "target": "other_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "other: Flare Bolt (first cast)",
+      "actor": "other",
+      "spell": 502018,
+      "target": "other_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "base: the cast of 502018 succeeded",
+      "actor": "base",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP base: Flare Bolt hit",
+      "actor": "base",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "base_dummy",
+      "relative_to": "base_before1",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "r3: the cast of 502018 succeeded",
+      "actor": "r3",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP r3: Flare Bolt hit",
+      "actor": "r3",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "r3_dummy",
+      "relative_to": "r3_before1",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "r1: the cast of 502018 succeeded",
+      "actor": "r1",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP r1: Flare Bolt hit",
+      "actor": "r1",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "r1_dummy",
+      "relative_to": "r1_before1",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "other: the cast of 502018 succeeded",
+      "actor": "other",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP other: Flare Bolt hit",
+      "actor": "other",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "other_dummy",
+      "relative_to": "other_before1",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Let every Flare Bolt log settle",
+      "ms": 500
+    },
+    {
+      "action": "snapshot",
+      "actor": "base",
+      "metric": "spell_damage_total",
+      "save_as": "reference",
+      "spell": 502018,
+      "target": "base_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL r3: rank 3, no periodic effect: x1.00 of the reference hit",
+      "actor": "r3",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "r3_dummy",
+      "relative_to": "r3_before1",
+      "ratio_to": "reference",
+      "min": 0.996,
+      "max": 1.004
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING r1: rank 1, two periodic effects (1 + 2 x 3%): x1.06 of the reference hit",
+      "actor": "r1",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "r1_dummy",
+      "relative_to": "r1_before1",
+      "ratio_to": "reference",
+      "min": 1.056,
+      "max": 1.064
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL other: rank 3, two periodic effects of another Pyromancer do not count: x1.00 of the reference hit",
+      "actor": "other",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "other_dummy",
+      "relative_to": "other_before1",
+      "ratio_to": "reference",
+      "min": 0.996,
+      "max": 1.004
+    },
+    {
+      "action": "set_aura",
+      "label": "r3: its Blaze on its dummy",
+      "actor": "r3",
+      "spell": 572160,
+      "stacks": 1,
+      "target": "r3_dummy",
+      "caster": "r3"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP r3: Blaze is on its dummy",
+      "actor": "r3_dummy",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "r3",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "r3",
+      "metric": "spell_damage_total",
+      "save_as": "r3_before2",
+      "spell": 502018,
+      "target": "r3_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "r3: Flare Bolt (1 periodic effect)",
+      "actor": "r3",
+      "spell": 502018,
+      "target": "r3_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "r3: the cast of 502018 succeeded",
+      "actor": "r3",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP r3: Flare Bolt hit",
+      "actor": "r3",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "r3_dummy",
+      "relative_to": "r3_before2",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Flare Bolt log settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING r3: rank 3, 1 periodic effect (1 + 1 x 9%): x1.09 of the reference hit",
+      "actor": "r3",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "r3_dummy",
+      "relative_to": "r3_before2",
+      "ratio_to": "reference",
+      "min": 1.086,
+      "max": 1.094
+    },
+    {
+      "action": "set_aura",
+      "label": "r3: its Ignite on its dummy",
+      "actor": "r3",
+      "spell": 502029,
+      "stacks": 1,
+      "target": "r3_dummy",
+      "caster": "r3"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP r3: Ignite is on its dummy",
+      "actor": "r3_dummy",
+      "metric": "aura",
+      "spell": 502029,
+      "caster": "r3",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "r3",
+      "metric": "spell_damage_total",
+      "save_as": "r3_before3",
+      "spell": 502018,
+      "target": "r3_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "r3: Flare Bolt (2 periodic effects)",
+      "actor": "r3",
+      "spell": 502018,
+      "target": "r3_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "r3: the cast of 502018 succeeded",
+      "actor": "r3",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP r3: Flare Bolt hit",
+      "actor": "r3",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "r3_dummy",
+      "relative_to": "r3_before3",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Flare Bolt log settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING r3: rank 3, 2 periodic effects (1 + 2 x 9%): x1.18 of the reference hit",
+      "actor": "r3",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "r3_dummy",
+      "relative_to": "r3_before3",
+      "ratio_to": "reference",
+      "min": 1.176,
+      "max": 1.184
+    },
+    {
+      "action": "set_aura",
+      "label": "r3: its Infernus on its dummy",
+      "actor": "r3",
+      "spell": 706874,
+      "stacks": 1,
+      "target": "r3_dummy",
+      "caster": "r3"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP r3: Infernus is on its dummy",
+      "actor": "r3_dummy",
+      "metric": "aura",
+      "spell": 706874,
+      "caster": "r3",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r3",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "r3",
+      "metric": "spell_damage_total",
+      "save_as": "r3_before4",
+      "spell": 502018,
+      "target": "r3_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "r3: Flare Bolt (3 periodic effects)",
+      "actor": "r3",
+      "spell": 502018,
+      "target": "r3_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "r3: the cast of 502018 succeeded",
+      "actor": "r3",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP r3: Flare Bolt hit",
+      "actor": "r3",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "r3_dummy",
+      "relative_to": "r3_before4",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Flare Bolt log settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING r3: rank 3, 3 periodic effects (1 + 3 x 9%): x1.27 of the reference hit",
+      "actor": "r3",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "r3_dummy",
+      "relative_to": "r3_before4",
+      "ratio_to": "reference",
+      "min": 1.266,
+      "max": 1.274
+    }
+  ]
+}
