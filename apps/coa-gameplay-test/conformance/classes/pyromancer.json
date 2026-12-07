@@ -19573,6 +19573,5717 @@
       "tolerance": 0.05,
       "wait_ms": 500,
       "void_on_cast_failure": true
+    },
+    {
+      "spell": 502052,
+      "name": "502052 generates 30 Heat",
+      "kind": "metric_delta",
+      "variant": "heat_gain",
+      "label_suffix": "heat_gain",
+      "quote": "Generates 30 Heat",
+      "trigger_spell": 502052,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"Generates 30 Heat\" (M-1-6): Heat cleared, one real cast on a damaged grouped ally."
+    },
+    {
+      "spell": 803825,
+      "name": "803825 generates 20 Heat",
+      "kind": "metric_delta",
+      "variant": "heat_gain",
+      "label_suffix": "heat_gain",
+      "quote": "Generates 20 Heat",
+      "trigger_spell": 803825,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"Generates 20 Heat\" (M-1-6): Heat cleared, one real cast on a damaged grouped ally."
+    },
+    {
+      "spell": 572894,
+      "name": "Ember Touch consumes 1 Ember",
+      "kind": "metric_delta",
+      "variant": "ember_spend",
+      "label_suffix": "ember_spend",
+      "quote": "Consumes 1 Ember",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "wait_ms": 2000,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"Consumes 1 Ember\": 3 Embers set, one real cast leaves 2."
+    },
+    {
+      "spell": 572894,
+      "name": "Ember Touch is refused at 0 Embers",
+      "kind": "caster_aura_gate",
+      "variant": "ember_gate",
+      "label_suffix": "ember_gate",
+      "quote": "Consumes 1 Ember",
+      "blocked_reason": 85,
+      "observe_source": "CasterAuraSpell 807533: refused without an Ember with SPELL_FAILED_NO_POWER (85), accepted with one."
+    },
+    {
+      "spell": 502052,
+      "name": "502052 amount_sp0: heal in [1156, 1279]",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "Mend an ally with healing flames, healing for ${$m1+0+$SP*0.65+$SPI*1}, additionally scaling with your Spirit.",
+      "trigger_spell": 502052,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502052,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1156,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "after_at_least": 1156,
+      "after_at_most": 1279,
+      "expire_ms": 500,
+      "observe_source": "Tooltip $m1+0+$SP*0.65+$SPI*1.0; DBC roll 1027..1148 at level 60; Spirit 130, spell power 0; heals carry no class damage factor."
+    },
+    {
+      "spell": 502052,
+      "name": "502052 amount_sp1000: heal in [1806, 1929]",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "Mend an ally with healing flames, healing for ${$m1+0+$SP*0.65+$SPI*1}, additionally scaling with your Spirit.",
+      "trigger_spell": 502052,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502052,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1806,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "after_at_least": 1806,
+      "after_at_most": 1929,
+      "player_spell_power": {
+        "amount": 1000,
+        "hit_arm": true
+      },
+      "expire_ms": 500,
+      "observe_source": "Tooltip $m1+0+$SP*0.65+$SPI*1.0; DBC roll 1027..1148 at level 60; Spirit 130, spell power 1000; heals carry no class damage factor."
+    },
+    {
+      "spell": 502052,
+      "name": "502052 amount_spirit: heal in [2456, 2579]",
+      "kind": "metric_delta",
+      "variant": "amount_spirit",
+      "label_suffix": "amount_spirit",
+      "quote": "Mend an ally with healing flames, healing for ${$m1+0+$SP*0.65+$SPI*1}, additionally scaling with your Spirit.",
+      "trigger_spell": 502052,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502052,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 2456,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807935,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          807935,
+          0,
+          1000
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "after_at_least": 2456,
+      "after_at_most": 2579,
+      "expire_ms": 500,
+      "observe_source": "Tooltip $m1+0+$SP*0.65+$SPI*1.0; DBC roll 1027..1148 at level 60; Spirit 1430 (Spirit raised by 807935 at +1000%), spell power 0; heals carry no class damage factor."
+    },
+    {
+      "spell": 803825,
+      "name": "803825 amount_sp0: heal in [608, 644]",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "Mend an ally with flames, healing them for ${$m1+0+$SP*0.35+$SPI*.4}, additionally scaling with your Spirit.",
+      "trigger_spell": 803825,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 803825,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 608,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "after_at_least": 608,
+      "after_at_most": 644,
+      "expire_ms": 500,
+      "observe_source": "Tooltip $m1+0+$SP*0.35+$SPI*0.4; DBC roll 557..591 at level 60; Spirit 130, spell power 0; heals carry no class damage factor."
+    },
+    {
+      "spell": 803825,
+      "name": "803825 amount_sp1000: heal in [958, 994]",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "Mend an ally with flames, healing them for ${$m1+0+$SP*0.35+$SPI*.4}, additionally scaling with your Spirit.",
+      "trigger_spell": 803825,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 803825,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 958,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "after_at_least": 958,
+      "after_at_most": 994,
+      "player_spell_power": {
+        "amount": 1000,
+        "hit_arm": true
+      },
+      "expire_ms": 500,
+      "observe_source": "Tooltip $m1+0+$SP*0.35+$SPI*0.4; DBC roll 557..591 at level 60; Spirit 130, spell power 1000; heals carry no class damage factor."
+    },
+    {
+      "spell": 803825,
+      "name": "803825 amount_spirit: heal in [1128, 1164]",
+      "kind": "metric_delta",
+      "variant": "amount_spirit",
+      "label_suffix": "amount_spirit",
+      "quote": "Mend an ally with flames, healing them for ${$m1+0+$SP*0.35+$SPI*.4}, additionally scaling with your Spirit.",
+      "trigger_spell": 803825,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 803825,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1128,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807935,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          807935,
+          0,
+          1000
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "after_at_least": 1128,
+      "after_at_most": 1164,
+      "expire_ms": 500,
+      "observe_source": "Tooltip $m1+0+$SP*0.35+$SPI*0.4; DBC roll 557..591 at level 60; Spirit 1430 (Spirit raised by 807935 at +1000%), spell power 0; heals carry no class damage factor."
+    },
+    {
+      "spell": 572894,
+      "name": "572894 amount_sp0: heal in [603, 657]",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "Warm an ally with everliving flames, healing them for ${$m1+0+$SP*0.176111+$SPI*1}, additonally scaling with your Spirit.",
+      "trigger_spell": 572894,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572894,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 603,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "after_at_least": 603,
+      "after_at_most": 657,
+      "expire_ms": 500,
+      "observe_source": "Tooltip $m1+0+$SP*0.176111+$SPI*1.0; DBC roll 474..526 at level 60; Spirit 130, spell power 0; heals carry no class damage factor."
+    },
+    {
+      "spell": 572894,
+      "name": "572894 amount_sp1000: heal in [779, 833]",
+      "kind": "metric_delta",
+      "variant": "amount_sp1000",
+      "label_suffix": "amount_sp1000",
+      "quote": "Warm an ally with everliving flames, healing them for ${$m1+0+$SP*0.176111+$SPI*1}, additonally scaling with your Spirit.",
+      "trigger_spell": 572894,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572894,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 779,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "after_at_least": 779,
+      "after_at_most": 833,
+      "player_spell_power": {
+        "amount": 1000,
+        "hit_arm": true
+      },
+      "expire_ms": 500,
+      "observe_source": "Tooltip $m1+0+$SP*0.176111+$SPI*1.0; DBC roll 474..526 at level 60; Spirit 130, spell power 1000; heals carry no class damage factor."
+    },
+    {
+      "spell": 572894,
+      "name": "572894 amount_spirit: heal in [1903, 1957]",
+      "kind": "metric_delta",
+      "variant": "amount_spirit",
+      "label_suffix": "amount_spirit",
+      "quote": "Warm an ally with everliving flames, healing them for ${$m1+0+$SP*0.176111+$SPI*1}, additonally scaling with your Spirit.",
+      "trigger_spell": 572894,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572894,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1903,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807935,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          807935,
+          0,
+          1000
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "after_at_least": 1903,
+      "after_at_most": 1957,
+      "expire_ms": 500,
+      "observe_source": "Tooltip $m1+0+$SP*0.176111+$SPI*1.0; DBC roll 474..526 at level 60; Spirit 1430 (Spirit raised by 807935 at +1000%), spell power 0; heals carry no class damage factor."
+    },
+    {
+      "spell": 503913,
+      "name": "Fiery Faith: spell crit rating +15% of Spirit",
+      "kind": "metric_delta",
+      "variant": "crit_rating",
+      "label_suffix": "crit_rating",
+      "quote": "Increases your spell critical strike rating by $s1% of your Spirit.",
+      "trigger_spell": 502019,
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 10
+      },
+      "before_expected": 0,
+      "expected": 19,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 503913,
+      "target": "dummy",
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "DBC aura 220 15% of Spirit 130 = 19 spell crit rating (CR 10)."
+    },
+    {
+      "spell": 805552,
+      "name": "805552 Spirit",
+      "kind": "metric_delta",
+      "variant": "spirit",
+      "label_suffix": "spirit",
+      "quote": "Increases your Spirit by $s1%.",
+      "trigger_spell": 502019,
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 130,
+      "expected": 143,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 805552,
+      "target": "dummy",
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "DBC aura 137 stat 4: 130 -> 143."
+    },
+    {
+      "spell": 807935,
+      "name": "807935 Spirit",
+      "kind": "metric_delta",
+      "variant": "spirit",
+      "label_suffix": "spirit",
+      "quote": "Increases your Spirit by $s1%.",
+      "trigger_spell": 502019,
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 130,
+      "expected": 156,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 807935,
+      "target": "dummy",
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "DBC aura 137 stat 4: 130 -> 156."
+    },
+    {
+      "spell": 704851,
+      "name": "Living Flame: crit chance of 572894",
+      "kind": "metric_delta",
+      "variant": "crit_ember_touch",
+      "label_suffix": "crit_ember_touch",
+      "quote": "Increases the critical strike chance of Ember Touch by $s1%.",
+      "trigger_spell": 572894,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 572894,
+        "target": "ally"
+      },
+      "before_expected": 5.8781,
+      "expected": 15.8781,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "gate_spell": 704851,
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "expire_ms": 500,
+      "observe_source": "DBC 704851 SPELLMOD_CRITICAL_CHANCE +10 on mask 0x40 (Ember Touch only)."
+    },
+    {
+      "spell": 704851,
+      "name": "Living Flame: crit chance of 803825",
+      "kind": "metric_delta",
+      "variant": "crit_kindle_unchanged",
+      "label_suffix": "crit_kindle_unchanged",
+      "quote": "Increases the critical strike chance of Ember Touch by $s1%.",
+      "trigger_spell": 803825,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 803825,
+        "target": "ally"
+      },
+      "before_expected": 5.8781,
+      "expected": 5.8781,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "gate_spell": 704851,
+      "cast_in_before": false,
+      "tolerance": 0.001,
+      "expire_ms": 500,
+      "observe_source": "DBC 704851 SPELLMOD_CRITICAL_CHANCE +10 on mask 0x40 (Ember Touch only)."
+    },
+    {
+      "spell": 704861,
+      "name": "Ember Charm: 502052 cast time -15%",
+      "kind": "cast_time_cut",
+      "variant": "cut_cinderheart",
+      "label_suffix": "cut_cinderheart",
+      "quote": "Reduces the cast time of Cinderheart and Kindle by $s1%.",
+      "cast_spell": 502052,
+      "cast_target": "caster",
+      "repeats": 3,
+      "treatment_learn": [
+        704861
+      ],
+      "cast_power": 1213,
+      "expected_pct": 15,
+      "windows": [
+        [
+          2800,
+          3200
+        ],
+        [
+          2350,
+          2750
+        ]
+      ],
+      "observe_source": "DBC 704861 SPELLMOD_CASTING_TIME -15% ($s1)."
+    },
+    {
+      "spell": 704861,
+      "name": "Ember Charm: 803825 cast time -15%",
+      "kind": "cast_time_cut",
+      "variant": "cut_kindle",
+      "label_suffix": "cut_kindle",
+      "quote": "Reduces the cast time of Cinderheart and Kindle by $s1%.",
+      "cast_spell": 803825,
+      "cast_target": "caster",
+      "repeats": 3,
+      "treatment_learn": [
+        704861
+      ],
+      "cast_power": 1213,
+      "expected_pct": 15,
+      "windows": [
+        [
+          1800,
+          2200
+        ],
+        [
+          1500,
+          1900
+        ]
+      ],
+      "observe_source": "DBC 704861 SPELLMOD_CASTING_TIME -15% ($s1)."
+    },
+    {
+      "spell": 704861,
+      "name": "Ember Charm: Flare Bolt cast time unchanged",
+      "kind": "metric_delta",
+      "variant": "flare_unchanged",
+      "label_suffix": "flare_unchanged",
+      "quote": "Reduces the cast time of Cinderheart and Kindle by $s1%.",
+      "trigger_spell": 502019,
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 502019
+      },
+      "before_expected": 2500,
+      "expected": 2500,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 704861,
+      "target": "dummy",
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Negative control: 502019 is outside mask 0x2."
+    },
+    {
+      "spell": 503915,
+      "name": "Sageweaving: 502052 cast time -15% after 1 Ember(s) consumed",
+      "kind": "cast_time_cut",
+      "variant": "cut_cinderheart",
+      "label_suffix": "cut_cinderheart",
+      "quote": "Consuming an Ember now reduces the cast time of your next Cinderheart or Kindle by $806783s1% for $806783d,",
+      "cast_spell": 502052,
+      "cast_target": "caster",
+      "repeats": 3,
+      "treatment_learn": [
+        503915
+      ],
+      "treatment_casts": [
+        {
+          "spell": 572806,
+          "target": "caster",
+          "wait_ms": 300
+        },
+        {
+          "spell": 807536,
+          "target": "caster",
+          "wait_ms": 300
+        }
+      ],
+      "cast_power": 1213,
+      "expected_pct": 15,
+      "windows": [
+        [
+          2800,
+          3200
+        ],
+        [
+          2350,
+          2750
+        ]
+      ],
+      "observe_source": "Real Ember gain 572806 then spend 807536 (Resource()); 806783 -15% cast time per stack."
+    },
+    {
+      "spell": 503915,
+      "name": "Sageweaving: 803825 cast time -15% after 1 Ember(s) consumed",
+      "kind": "cast_time_cut",
+      "variant": "cut_kindle",
+      "label_suffix": "cut_kindle",
+      "quote": "Consuming an Ember now reduces the cast time of your next Cinderheart or Kindle by $806783s1% for $806783d,",
+      "cast_spell": 803825,
+      "cast_target": "caster",
+      "repeats": 3,
+      "treatment_learn": [
+        503915
+      ],
+      "treatment_casts": [
+        {
+          "spell": 572806,
+          "target": "caster",
+          "wait_ms": 300
+        },
+        {
+          "spell": 807536,
+          "target": "caster",
+          "wait_ms": 300
+        }
+      ],
+      "cast_power": 1213,
+      "expected_pct": 15,
+      "windows": [
+        [
+          1800,
+          2200
+        ],
+        [
+          1500,
+          1900
+        ]
+      ],
+      "observe_source": "Real Ember gain 572806 then spend 807536 (Resource()); 806783 -15% cast time per stack."
+    },
+    {
+      "spell": 503915,
+      "name": "Sageweaving: 803825 cast time -30% after 2 Ember(s) consumed",
+      "kind": "cast_time_cut",
+      "variant": "cut_two_stacks",
+      "label_suffix": "cut_two_stacks",
+      "quote": "stacking $806783u times.",
+      "cast_spell": 803825,
+      "cast_target": "caster",
+      "repeats": 3,
+      "treatment_learn": [
+        503915
+      ],
+      "treatment_casts": [
+        {
+          "spell": 572806,
+          "target": "caster",
+          "wait_ms": 300
+        },
+        {
+          "spell": 807536,
+          "target": "caster",
+          "wait_ms": 300
+        },
+        {
+          "spell": 572806,
+          "target": "caster",
+          "wait_ms": 300
+        },
+        {
+          "spell": 807536,
+          "target": "caster",
+          "wait_ms": 300
+        }
+      ],
+      "cast_power": 1213,
+      "expected_pct": 30,
+      "windows": [
+        [
+          1800,
+          2200
+        ],
+        [
+          1200,
+          1600
+        ]
+      ],
+      "observe_source": "Real Ember gain 572806 then spend 807536 (Resource()); 806783 -15% cast time per stack."
+    },
+    {
+      "spell": 503915,
+      "name": "Sageweaving: one stack per Ember consumed",
+      "kind": "metric_delta",
+      "variant": "one_per_ember",
+      "label_suffix": "one_per_ember",
+      "quote": "Consuming an Ember now reduces the cast time of your next Cinderheart or Kindle by $806783s1% for $806783d,",
+      "trigger_spell": 807536,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806783
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 503915,
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          806783,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 1000,
+      "observe_source": "One 807536 consumption from 3 Embers gives 1 stack of 806783 (0 without the talent)."
+    },
+    {
+      "spell": 503915,
+      "name": "Sageweaving: 2 stacks at most",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $806783u times.",
+      "trigger_spell": 807536,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806783
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "learn": [
+        503915
+      ],
+      "setup_casts": [
+        807536,
+        807536
+      ],
+      "setup_wait_ms": 300,
+      "setup_in_before": false,
+      "phase_auras": [
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          806783,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Three consumptions leave 2 stacks ($806783u)."
+    },
+    {
+      "spell": 503915,
+      "name": "Sageweaving: The next Cinderheart uses it up",
+      "kind": "metric_delta",
+      "variant": "next_cinderheart",
+      "label_suffix": "next_cinderheart",
+      "quote": "Consuming an Ember now reduces the cast time of your next Cinderheart or Kindle by $806783s1% for $806783d,",
+      "trigger_spell": 502052,
+      "metric": "aura",
+      "fields": {
+        "spell": 806783
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 5000,
+      "void_on_cast_failure": true,
+      "learn": [
+        503915,
+        502052
+      ],
+      "target": "caster",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          806783,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "The next Cinderheart uses it up."
+    },
+    {
+      "spell": 503915,
+      "name": "Sageweaving: The next Kindle uses it up",
+      "kind": "metric_delta",
+      "variant": "next_kindle",
+      "label_suffix": "next_kindle",
+      "quote": "Consuming an Ember now reduces the cast time of your next Cinderheart or Kindle by $806783s1% for $806783d,",
+      "trigger_spell": 803825,
+      "metric": "aura",
+      "fields": {
+        "spell": 806783
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 5000,
+      "void_on_cast_failure": true,
+      "learn": [
+        503915,
+        803825
+      ],
+      "target": "caster",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          806783,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "The next Kindle uses it up."
+    },
+    {
+      "spell": 503915,
+      "name": "Sageweaving: An unrelated Flare Bolt keeps it",
+      "kind": "metric_delta",
+      "variant": "kept_by_flare",
+      "label_suffix": "kept_by_flare",
+      "quote": "Consuming an Ember now reduces the cast time of your next Cinderheart or Kindle by $806783s1% for $806783d,",
+      "trigger_spell": 502019,
+      "metric": "aura",
+      "fields": {
+        "spell": 806783
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 5000,
+      "void_on_cast_failure": true,
+      "learn": [
+        503915,
+        502019
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          806783,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "An unrelated Flare Bolt keeps it."
+    },
+    {
+      "spell": 503915,
+      "name": "Sageweaving buff on_at_11s",
+      "kind": "metric_delta",
+      "variant": "on_at_11s",
+      "label_suffix": "on_at_11s",
+      "quote": "Consuming an Ember now reduces the cast time of your next Cinderheart or Kindle by $806783s1% for $806783d,",
+      "trigger_spell": 807536,
+      "metric": "aura",
+      "fields": {
+        "spell": 806783
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 11000,
+      "void_on_cast_failure": true,
+      "learn": [
+        503915
+      ],
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          806783,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "806783 lasts 12 s ($806783d)."
+    },
+    {
+      "spell": 503915,
+      "name": "Sageweaving buff off_at_13s",
+      "kind": "metric_delta",
+      "variant": "off_at_13s",
+      "label_suffix": "off_at_13s",
+      "quote": "Consuming an Ember now reduces the cast time of your next Cinderheart or Kindle by $806783s1% for $806783d,",
+      "trigger_spell": 807536,
+      "metric": "aura",
+      "fields": {
+        "spell": 806783
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 13000,
+      "void_on_cast_failure": true,
+      "learn": [
+        503915
+      ],
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          806783,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "806783 lasts 12 s ($806783d)."
+    },
+    {
+      "spell": 504733,
+      "name": "Burning Passion: an effective healing crit gives 10 Heat",
+      "kind": "metric_delta",
+      "variant": "crit_heat",
+      "label_suffix": "crit_heat",
+      "quote": "Effective healing critical strikes now generate 10 Heat.",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "gate_spell": 504733,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572894,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the trigger heal landed"
+          }
+        ]
+      },
+      "cast_in_before": false,
+      "target": "ally",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "expire_ms": 500,
+      "observe_source": "Tooltip 10 Heat; forced-crit Ember Touch (no Heat of its own) on a damaged ally."
+    },
+    {
+      "spell": 504733,
+      "name": "Burning Passion: no Heat on a full-health ally",
+      "kind": "metric_delta",
+      "variant": "full_health_none",
+      "label_suffix": "full_health_none",
+      "quote": "Effective healing critical strikes now generate 10 Heat.",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "learn": [
+        504733
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          30000,
+          30000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572894,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the trigger heal landed"
+          }
+        ]
+      },
+      "cast_in_before": false,
+      "target": "ally",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "expire_ms": 500,
+      "observe_source": "A full-health ally gives no effective healing."
+    },
+    {
+      "spell": 504733,
+      "name": "Burning Passion: no Heat on a non-critical heal",
+      "kind": "metric_delta",
+      "variant": "noncrit_none",
+      "label_suffix": "noncrit_none",
+      "quote": "Effective healing critical strikes now generate 10 Heat.",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "learn": [
+        504733
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572894,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the trigger heal landed"
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Crits off: no Heat."
+    },
+    {
+      "spell": 504733,
+      "name": "Burning Passion: a damage crit gives no Heat",
+      "kind": "metric_delta",
+      "variant": "damage_crit_none",
+      "label_suffix": "damage_crit_none",
+      "quote": "Effective healing critical strikes now generate 10 Heat.",
+      "trigger_spell": 570750,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "learn": [
+        504733
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Only healing crits count: forced-crit Explode."
+    },
+    {
+      "spell": 570001,
+      "name": "Cauterizing Wounds: an Ember Touch heal grants Flamecasting",
+      "kind": "metric_delta",
+      "variant": "grant",
+      "label_suffix": "grant",
+      "quote": "Healing done by Ember Touch now grants you Flamecasting.",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "gate_spell": 570001,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572894,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "the trigger heal landed"
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 16000,
+      "observe_source": "One stack per heal (M-1-6); 0 without the talent."
+    },
+    {
+      "spell": 570001,
+      "name": "Cauterizing Wounds: no Flamecasting from a full-health Ember Touch",
+      "kind": "metric_delta",
+      "variant": "full_health",
+      "label_suffix": "full_health",
+      "quote": "Healing done by Ember Touch now grants you Flamecasting.",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          30000,
+          30000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572894,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the trigger heal landed"
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "\"Healing done\": none on a full-health ally."
+    },
+    {
+      "spell": 570001,
+      "name": "Cauterizing Wounds: Kindle grants no Flamecasting",
+      "kind": "metric_delta",
+      "variant": "kindle_none",
+      "label_suffix": "kindle_none",
+      "quote": "Healing done by Ember Touch now grants you Flamecasting.",
+      "trigger_spell": 803825,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 803825,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the trigger heal landed"
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "Only Ember Touch is named."
+    },
+    {
+      "spell": 804301,
+      "name": "Flamecasting from Ember Touch: 5% spell haste",
+      "kind": "metric_delta",
+      "variant": "cauter_spell_haste",
+      "label_suffix": "cauter_spell_haste",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 572894,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.952381,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "tolerance": 0.0001,
+      "expire_ms": 500,
+      "observe_source": "804301 e1 5% spell haste per stack: 1/1.05."
+    },
+    {
+      "spell": 804301,
+      "name": "Flamecasting still on at 13 s",
+      "kind": "metric_delta",
+      "variant": "cauter_on_at_13s",
+      "label_suffix": "cauter_on_at_13s",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 13500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Duration 15 s ($d)."
+    },
+    {
+      "spell": 804301,
+      "name": "Flamecasting gone at 16 s",
+      "kind": "metric_delta",
+      "variant": "cauter_off_at_16s",
+      "label_suffix": "cauter_off_at_16s",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 16000,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Duration 15 s ($d)."
+    },
+    {
+      "spell": 804301,
+      "name": "Flamecasting 4 -> 5",
+      "kind": "metric_delta",
+      "variant": "cauter_cap_from_4",
+      "label_suffix": "cauter_cap_from_4",
+      "quote": "Stacks $u times.",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 4,
+      "expected": 5,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "$u = 5."
+    },
+    {
+      "spell": 804301,
+      "name": "Flamecasting stays at 5",
+      "kind": "metric_delta",
+      "variant": "cauter_cap_holds_5",
+      "label_suffix": "cauter_cap_holds_5",
+      "quote": "Stacks $u times.",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 5,
+      "expected": 5,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "$u = 5: a sixth application adds nothing."
+    },
+    {
+      "spell": 804301,
+      "name": "570001 no_refresh_stacks",
+      "kind": "metric_delta",
+      "variant": "cauter_no_refresh_stacks",
+      "label_suffix": "cauter_no_refresh_stacks",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "setup_casts": [
+        807392
+      ],
+      "setup_target": "caster",
+      "setup_in_before": false,
+      "setup_wait_ms": 8000,
+      "expire_ms": 500,
+      "observe_source": "1 stack(s) set (15 s), 8 s later an Ember Touch adds one; the buff still ends at the first expiry."
+    },
+    {
+      "spell": 804301,
+      "name": "570001 no_refresh_end",
+      "kind": "metric_delta",
+      "variant": "cauter_no_refresh_end",
+      "label_suffix": "cauter_no_refresh_end",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "setup_casts": [
+        807392
+      ],
+      "setup_target": "caster",
+      "setup_in_before": false,
+      "setup_wait_ms": 8000,
+      "expire_ms": 500,
+      "observe_source": "1 stack(s) set (15 s), 8 s later an Ember Touch adds one; the buff still ends at the first expiry."
+    },
+    {
+      "spell": 570207,
+      "name": "Brilliance: Flamecasting 6 -> 7",
+      "kind": "metric_delta",
+      "variant": "cap_6_to_7",
+      "label_suffix": "cap_6_to_7",
+      "quote": "Flamecasting can now stack $s1 additional times.",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 6,
+      "expected": 7,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001,
+        570207
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          6,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "$u 5 + $s1 2 = 7."
+    },
+    {
+      "spell": 804301,
+      "name": "Brilliance: Flamecasting stays at 7",
+      "kind": "metric_delta",
+      "variant": "brill_cap_holds_7",
+      "label_suffix": "brill_cap_holds_7",
+      "quote": "Stacks $u times.",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 7,
+      "expected": 7,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001,
+        570207
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          7,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Cap 7."
+    },
+    {
+      "spell": 804301,
+      "name": "Flamecasting cap 5 without Brilliance, 6th stack with it",
+      "kind": "metric_delta",
+      "variant": "brill_cap_both",
+      "label_suffix": "brill_cap_both",
+      "quote": "Stacks $u times.",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 5,
+      "expected": 6,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001
+      ],
+      "gate_spell": 570207,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 16000,
+      "observe_source": "5 stacks set, one Ember Touch: 5 without Brilliance, 6 with it."
+    },
+    {
+      "spell": 804301,
+      "name": "Brilliance: 7 stacks give 35% spell haste",
+      "kind": "metric_delta",
+      "variant": "brill_spell_haste",
+      "label_suffix": "brill_spell_haste",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 572894,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 0.769231,
+      "expected": 0.740741,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001,
+        570207
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          6,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "tolerance": 0.0001,
+      "expire_ms": 500,
+      "observe_source": "5% per stack, 7 stacks: 1/1.35."
+    },
+    {
+      "spell": 804301,
+      "name": "Brilliance Flamecasting still on at 13 s",
+      "kind": "metric_delta",
+      "variant": "brill_on_at_13s",
+      "label_suffix": "brill_on_at_13s",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 13500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001,
+        570207
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Duration 15 s ($d)."
+    },
+    {
+      "spell": 804301,
+      "name": "Brilliance Flamecasting gone at 16 s",
+      "kind": "metric_delta",
+      "variant": "brill_off_at_16s",
+      "label_suffix": "brill_off_at_16s",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 16000,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001,
+        570207
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Duration 15 s ($d)."
+    },
+    {
+      "spell": 804301,
+      "name": "570207 no_refresh_stacks",
+      "kind": "metric_delta",
+      "variant": "brill_no_refresh_stacks",
+      "label_suffix": "brill_no_refresh_stacks",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 572894,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 6,
+      "expected": 7,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001,
+        570207
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          6,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "setup_casts": [
+        807392
+      ],
+      "setup_target": "caster",
+      "setup_in_before": false,
+      "setup_wait_ms": 8000,
+      "expire_ms": 500,
+      "observe_source": "6 stack(s) set (15 s), 8 s later an Ember Touch adds one; the buff still ends at the first expiry."
+    },
+    {
+      "spell": 804301,
+      "name": "570207 no_refresh_end",
+      "kind": "metric_delta",
+      "variant": "brill_no_refresh_end",
+      "label_suffix": "brill_no_refresh_end",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001,
+        570207
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          6,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "setup_casts": [
+        807392
+      ],
+      "setup_target": "caster",
+      "setup_in_before": false,
+      "setup_wait_ms": 8000,
+      "expire_ms": 500,
+      "observe_source": "6 stack(s) set (15 s), 8 s later an Ember Touch adds one; the buff still ends at the first expiry."
+    },
+    {
+      "spell": 706859,
+      "name": "Veins of Fire spirit_one_stack",
+      "kind": "metric_delta",
+      "variant": "spirit_one_stack",
+      "label_suffix": "spirit_one_stack",
+      "quote": "Flamecasting now also grants $s1% increased Spirit per stack.",
+      "trigger_spell": 572894,
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 130,
+      "expected": 133.5,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001
+      ],
+      "gate_spell": 706859,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 16000,
+      "tolerance": 0.5,
+      "observe_source": "3% Spirit per Flamecasting stack on Spirit 130; the stat field truncates the float (StatSystem.cpp UpdateStats), so a 130 reading stands for [130, 131): 133.5 +- 0.5."
+    },
+    {
+      "spell": 706859,
+      "name": "Veins of Fire spirit_five_stacks",
+      "kind": "metric_delta",
+      "variant": "spirit_five_stacks",
+      "label_suffix": "spirit_five_stacks",
+      "quote": "Flamecasting now also grants $s1% increased Spirit per stack.",
+      "trigger_spell": 572894,
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 130,
+      "expected": 149.5,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        570001
+      ],
+      "gate_spell": 706859,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 16000,
+      "tolerance": 0.5,
+      "observe_source": "3% Spirit per Flamecasting stack on Spirit 130; the stat field truncates the float (StatSystem.cpp UpdateStats), so a 130 reading stands for [130, 131): 149.5 +- 0.5."
+    },
+    {
+      "spell": 704273,
+      "name": "Tender Touch 704273 copies",
+      "kind": "ally_heal_reach",
+      "variant": "copies",
+      "label_suffix": "copies",
+      "quote": "Effective healing done by Ember Touch now heals up to $704274i of the lowest health allies near your target for an additional $s1% of the amount healed.",
+      "allies": [
+        {
+          "id": "primary",
+          "dx": 10,
+          "dy": 0,
+          "grouped": true,
+          "health": 10000,
+          "maximum": 30000
+        },
+        {
+          "id": "low1",
+          "dx": 12,
+          "dy": 0,
+          "grouped": true,
+          "health": 1000,
+          "maximum": 30000
+        },
+        {
+          "id": "low2",
+          "dx": 8,
+          "dy": 0,
+          "grouped": true,
+          "health": 2000,
+          "maximum": 30000
+        },
+        {
+          "id": "low3",
+          "dx": 10,
+          "dy": 3,
+          "grouped": true,
+          "health": 3000,
+          "maximum": 30000
+        },
+        {
+          "id": "higher",
+          "dx": 10,
+          "dy": -3,
+          "grouped": true,
+          "health": 20000,
+          "maximum": 30000
+        },
+        {
+          "id": "stranger",
+          "dx": 11,
+          "dy": 2,
+          "grouped": false,
+          "health": 500,
+          "maximum": 30000
+        },
+        {
+          "id": "far",
+          "dx": 10,
+          "dy": 25,
+          "grouped": true,
+          "health": 500,
+          "maximum": 30000
+        }
+      ],
+      "casts": [
+        {
+          "spell": 572894,
+          "target": "primary",
+          "watch_ms": 2000,
+          "poll_ms": 500
+        }
+      ],
+      "gate_spell": 704273,
+      "checks": [
+        {
+          "name": "copies_reach",
+          "judge": "reach",
+          "spell": 704274,
+          "healed": [
+            "low1",
+            "low2",
+            "low3"
+          ],
+          "unhealed": [
+            "higher",
+            "stranger",
+            "far"
+          ],
+          "reference": "low1",
+          "minimum": 1
+        },
+        {
+          "name": "copies_count",
+          "judge": "per_source",
+          "spell": 704274,
+          "source": 572894,
+          "per_event": 3
+        },
+        {
+          "name": "copies_share",
+          "judge": "share",
+          "spell": 704274,
+          "source": 572894,
+          "expected": 0.15,
+          "band": [
+            -1.5,
+            0.5
+          ],
+          "band_reason": "integer truncation of the percentage",
+          "minimum": 1
+        }
+      ],
+      "observe_source": "Tooltip: up to 3 ($704274i) of the lowest health allies near the target for 15% ($s1) of the amount healed. Radius 10 yd (704274 radius 13)."
+    },
+    {
+      "spell": 704273,
+      "name": "Tender Touch 704273 copies_boosted",
+      "kind": "ally_heal_reach",
+      "variant": "copies_boosted",
+      "label_suffix": "copies_boosted",
+      "quote": "Effective healing done by Ember Touch now heals up to $704274i of the lowest health allies near your target for an additional $s1% of the amount healed.",
+      "allies": [
+        {
+          "id": "primary",
+          "dx": 10,
+          "dy": 0,
+          "grouped": true,
+          "health": 10000,
+          "maximum": 30000
+        },
+        {
+          "id": "low1",
+          "dx": 12,
+          "dy": 0,
+          "grouped": true,
+          "health": 1000,
+          "maximum": 30000
+        },
+        {
+          "id": "low2",
+          "dx": 8,
+          "dy": 0,
+          "grouped": true,
+          "health": 2000,
+          "maximum": 30000
+        },
+        {
+          "id": "low3",
+          "dx": 10,
+          "dy": 3,
+          "grouped": true,
+          "health": 3000,
+          "maximum": 30000
+        },
+        {
+          "id": "higher",
+          "dx": 10,
+          "dy": -3,
+          "grouped": true,
+          "health": 20000,
+          "maximum": 30000
+        },
+        {
+          "id": "stranger",
+          "dx": 11,
+          "dy": 2,
+          "grouped": false,
+          "health": 500,
+          "maximum": 30000
+        },
+        {
+          "id": "far",
+          "dx": 10,
+          "dy": 25,
+          "grouped": true,
+          "health": 500,
+          "maximum": 30000
+        }
+      ],
+      "casts": [
+        {
+          "spell": 572894,
+          "target": "primary",
+          "watch_ms": 2000,
+          "poll_ms": 500
+        }
+      ],
+      "gate_spell": 704273,
+      "checks": [
+        {
+          "name": "copies_boosted_reach",
+          "judge": "reach",
+          "spell": 704274,
+          "healed": [
+            "low1",
+            "low2",
+            "low3"
+          ],
+          "unhealed": [
+            "higher",
+            "stranger",
+            "far"
+          ],
+          "reference": "low1",
+          "minimum": 1
+        },
+        {
+          "name": "copies_boosted_count",
+          "judge": "per_source",
+          "spell": 704274,
+          "source": 572894,
+          "per_event": 3
+        },
+        {
+          "name": "copies_boosted_share",
+          "judge": "share",
+          "spell": 704274,
+          "source": 572894,
+          "expected": 0.15,
+          "band": [
+            -1.5,
+            0.5
+          ],
+          "band_reason": "integer truncation of the percentage",
+          "minimum": 1
+        }
+      ],
+      "caster_auras": [
+        [
+          680367,
+          5
+        ]
+      ],
+      "observe_source": "Tooltip: up to 3 ($704274i) of the lowest health allies near the target for 15% ($s1) of the amount healed. Radius 10 yd (704274 radius 13). Caster holds 5 stacks of 680367 (+10% healing done): the copy grows through its source only."
+    },
+    {
+      "spell": 704273,
+      "name": "Tender Touch 704273: full-health target gives no copy",
+      "kind": "metric_delta",
+      "variant": "full_health_none",
+      "label_suffix": "full_health_none",
+      "quote": "Effective healing done by Ember Touch now heals up to $704274i of the lowest health allies near your target for an additional $s1% of the amount healed.",
+      "trigger_spell": 572894,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 704274,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        704273
+      ],
+      "target": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": {
+          "ally": [
+            30000,
+            30000
+          ],
+          "ally2": [
+            1000,
+            30000
+          ]
+        },
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572894,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the trigger heal landed"
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "\"Effective healing\": a full-health target gives none."
+    },
+    {
+      "spell": 707786,
+      "name": "Tender Touch 707786 copies",
+      "kind": "ally_heal_reach",
+      "variant": "copies",
+      "label_suffix": "copies",
+      "quote": "Effective healing done by Ember Touch now heals up to $704274i of the lowest health allies near your target for an additional $s1% of the amount healed.",
+      "allies": [
+        {
+          "id": "primary",
+          "dx": 10,
+          "dy": 0,
+          "grouped": true,
+          "health": 10000,
+          "maximum": 30000
+        },
+        {
+          "id": "low1",
+          "dx": 12,
+          "dy": 0,
+          "grouped": true,
+          "health": 1000,
+          "maximum": 30000
+        },
+        {
+          "id": "low2",
+          "dx": 8,
+          "dy": 0,
+          "grouped": true,
+          "health": 2000,
+          "maximum": 30000
+        },
+        {
+          "id": "low3",
+          "dx": 10,
+          "dy": 3,
+          "grouped": true,
+          "health": 3000,
+          "maximum": 30000
+        },
+        {
+          "id": "higher",
+          "dx": 10,
+          "dy": -3,
+          "grouped": true,
+          "health": 20000,
+          "maximum": 30000
+        },
+        {
+          "id": "stranger",
+          "dx": 11,
+          "dy": 2,
+          "grouped": false,
+          "health": 500,
+          "maximum": 30000
+        },
+        {
+          "id": "far",
+          "dx": 10,
+          "dy": 25,
+          "grouped": true,
+          "health": 500,
+          "maximum": 30000
+        }
+      ],
+      "casts": [
+        {
+          "spell": 572894,
+          "target": "primary",
+          "watch_ms": 2000,
+          "poll_ms": 500
+        }
+      ],
+      "gate_spell": 707786,
+      "checks": [
+        {
+          "name": "copies_reach",
+          "judge": "reach",
+          "spell": 704274,
+          "healed": [
+            "low1",
+            "low2",
+            "low3"
+          ],
+          "unhealed": [
+            "higher",
+            "stranger",
+            "far"
+          ],
+          "reference": "low1",
+          "minimum": 1
+        },
+        {
+          "name": "copies_count",
+          "judge": "per_source",
+          "spell": 704274,
+          "source": 572894,
+          "per_event": 3
+        },
+        {
+          "name": "copies_share",
+          "judge": "share",
+          "spell": 704274,
+          "source": 572894,
+          "expected": 0.3,
+          "band": [
+            -1.5,
+            0.5
+          ],
+          "band_reason": "integer truncation of the percentage",
+          "minimum": 1
+        }
+      ],
+      "observe_source": "Tooltip: up to 3 ($704274i) of the lowest health allies near the target for 30% ($s1) of the amount healed. Radius 10 yd (704274 radius 13)."
+    },
+    {
+      "spell": 707786,
+      "name": "Tender Touch 707786 copies_boosted",
+      "kind": "ally_heal_reach",
+      "variant": "copies_boosted",
+      "label_suffix": "copies_boosted",
+      "quote": "Effective healing done by Ember Touch now heals up to $704274i of the lowest health allies near your target for an additional $s1% of the amount healed.",
+      "allies": [
+        {
+          "id": "primary",
+          "dx": 10,
+          "dy": 0,
+          "grouped": true,
+          "health": 10000,
+          "maximum": 30000
+        },
+        {
+          "id": "low1",
+          "dx": 12,
+          "dy": 0,
+          "grouped": true,
+          "health": 1000,
+          "maximum": 30000
+        },
+        {
+          "id": "low2",
+          "dx": 8,
+          "dy": 0,
+          "grouped": true,
+          "health": 2000,
+          "maximum": 30000
+        },
+        {
+          "id": "low3",
+          "dx": 10,
+          "dy": 3,
+          "grouped": true,
+          "health": 3000,
+          "maximum": 30000
+        },
+        {
+          "id": "higher",
+          "dx": 10,
+          "dy": -3,
+          "grouped": true,
+          "health": 20000,
+          "maximum": 30000
+        },
+        {
+          "id": "stranger",
+          "dx": 11,
+          "dy": 2,
+          "grouped": false,
+          "health": 500,
+          "maximum": 30000
+        },
+        {
+          "id": "far",
+          "dx": 10,
+          "dy": 25,
+          "grouped": true,
+          "health": 500,
+          "maximum": 30000
+        }
+      ],
+      "casts": [
+        {
+          "spell": 572894,
+          "target": "primary",
+          "watch_ms": 2000,
+          "poll_ms": 500
+        }
+      ],
+      "gate_spell": 707786,
+      "checks": [
+        {
+          "name": "copies_boosted_reach",
+          "judge": "reach",
+          "spell": 704274,
+          "healed": [
+            "low1",
+            "low2",
+            "low3"
+          ],
+          "unhealed": [
+            "higher",
+            "stranger",
+            "far"
+          ],
+          "reference": "low1",
+          "minimum": 1
+        },
+        {
+          "name": "copies_boosted_count",
+          "judge": "per_source",
+          "spell": 704274,
+          "source": 572894,
+          "per_event": 3
+        },
+        {
+          "name": "copies_boosted_share",
+          "judge": "share",
+          "spell": 704274,
+          "source": 572894,
+          "expected": 0.3,
+          "band": [
+            -1.5,
+            0.5
+          ],
+          "band_reason": "integer truncation of the percentage",
+          "minimum": 1
+        }
+      ],
+      "caster_auras": [
+        [
+          680367,
+          5
+        ]
+      ],
+      "observe_source": "Tooltip: up to 3 ($704274i) of the lowest health allies near the target for 30% ($s1) of the amount healed. Radius 10 yd (704274 radius 13). Caster holds 5 stacks of 680367 (+10% healing done): the copy grows through its source only."
+    },
+    {
+      "spell": 707786,
+      "name": "Tender Touch 707786: full-health target gives no copy",
+      "kind": "metric_delta",
+      "variant": "full_health_none",
+      "label_suffix": "full_health_none",
+      "quote": "Effective healing done by Ember Touch now heals up to $704274i of the lowest health allies near your target for an additional $s1% of the amount healed.",
+      "trigger_spell": 572894,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 704274,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        707786
+      ],
+      "target": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": {
+          "ally": [
+            30000,
+            30000
+          ],
+          "ally2": [
+            1000,
+            30000
+          ]
+        },
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572894,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the trigger heal landed"
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "\"Effective healing\": a full-health target gives none."
+    },
+    {
+      "spell": 704855,
+      "name": "Soothing Flames: 30% of the kindle heal over 3 s",
+      "kind": "metric_delta",
+      "variant": "copy_kindle",
+      "label_suffix": "copy_kindle",
+      "quote": "Healing done by Kindle and Cinderheart now additionally heals the target for 30% of the healing done over $807403d.",
+      "trigger_spell": 803825,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 807403,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "wait_ms": 6500,
+      "void_on_cast_failure": true,
+      "gate_spell": 704855,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "ratio_to_metric": {
+        "metric": "spell_effective_heal_total",
+        "fields": {
+          "spell": 803825,
+          "target": "ally"
+        },
+        "increments": true
+      },
+      "tolerance": 0.006,
+      "expire_ms": 1000,
+      "observe_source": "807403 total over the effective source heal = 0.30; 0 without the talent."
+    },
+    {
+      "spell": 704855,
+      "name": "Soothing Flames: 30% of the cinderheart heal over 3 s",
+      "kind": "metric_delta",
+      "variant": "copy_cinderheart",
+      "label_suffix": "copy_cinderheart",
+      "quote": "Healing done by Kindle and Cinderheart now additionally heals the target for 30% of the healing done over $807403d.",
+      "trigger_spell": 502052,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 807403,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "wait_ms": 7500,
+      "void_on_cast_failure": true,
+      "gate_spell": 704855,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "ratio_to_metric": {
+        "metric": "spell_effective_heal_total",
+        "fields": {
+          "spell": 502052,
+          "target": "ally"
+        },
+        "increments": true
+      },
+      "tolerance": 0.006,
+      "expire_ms": 1000,
+      "observe_source": "807403 total over the effective source heal = 0.30; 0 without the talent."
+    },
+    {
+      "spell": 704855,
+      "name": "Soothing Flames: 30% of the kindle_twice heal over 3 s",
+      "kind": "metric_delta",
+      "variant": "copy_kindle_twice",
+      "label_suffix": "copy_kindle_twice",
+      "quote": "Healing done by Kindle and Cinderheart now additionally heals the target for 30% of the healing done over $807403d.",
+      "trigger_spell": 803825,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 807403,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "wait_ms": 6500,
+      "void_on_cast_failure": true,
+      "gate_spell": 704855,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "ratio_to_metric": {
+        "metric": "spell_effective_heal_total",
+        "fields": {
+          "spell": 803825,
+          "target": "ally"
+        },
+        "increments": true
+      },
+      "tolerance": 0.006,
+      "expire_ms": 1000,
+      "setup_casts": [
+        803825
+      ],
+      "setup_wait_ms": 2500,
+      "observe_source": "807403 total over the effective source heal = 0.30; 0 without the talent. Two Kindles inside the window: the remainder is carried."
+    },
+    {
+      "spell": 704855,
+      "name": "Soothing Flames: the copy grows through its source only",
+      "kind": "metric_delta",
+      "variant": "copy_boosted",
+      "label_suffix": "copy_boosted",
+      "quote": "Healing done by Kindle and Cinderheart now additionally heals the target for 30% of the healing done over $807403d.",
+      "trigger_spell": 803825,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 807403,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "wait_ms": 6500,
+      "void_on_cast_failure": true,
+      "gate_spell": 704855,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "ratio_to_metric": {
+        "metric": "spell_effective_heal_total",
+        "fields": {
+          "spell": 803825,
+          "target": "ally"
+        },
+        "increments": true
+      },
+      "tolerance": 0.006,
+      "expire_ms": 1000,
+      "observe_source": "Caster holds 5 stacks of 680367 (+10% healing done): the source grows, 807403 over the effective source heal stays 0.30."
+    },
+    {
+      "spell": 704855,
+      "name": "Soothing Flames: 3 ticks over 3 s",
+      "kind": "metric_delta",
+      "variant": "ticks",
+      "label_suffix": "ticks",
+      "quote": "Healing done by Kindle and Cinderheart now additionally heals the target for 30% of the healing done over $807403d.",
+      "trigger_spell": 803825,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 807403,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 7000,
+      "void_on_cast_failure": true,
+      "learn": [
+        704855
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "807403 amplitude 1 s, duration 3 s."
+    },
+    {
+      "spell": 805448,
+      "name": "Rekindle: a Kindle heal puts 805474 on the target",
+      "kind": "metric_delta",
+      "variant": "grant",
+      "label_suffix": "grant",
+      "quote": "Healing done by Kindle now increases your healing done on the target $805474s1% for $805474d,",
+      "trigger_spell": 803825,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805474
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "gate_spell": 805448,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 1000,
+      "observe_source": "One stack per Kindle heal; 0 without the talent."
+    },
+    {
+      "spell": 805448,
+      "name": "Rekindle: 2 stacks at most",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $805474u times.",
+      "trigger_spell": 803825,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805474
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "learn": [
+        805448
+      ],
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "setup_casts": [
+        803825,
+        803825
+      ],
+      "setup_wait_ms": 2500,
+      "setup_in_before": false,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Three Kindles leave 2 stacks ($805474u)."
+    },
+    {
+      "spell": 805448,
+      "name": "Rekindle: stacks are per target",
+      "kind": "metric_delta",
+      "variant": "two_targets",
+      "label_suffix": "two_targets",
+      "quote": "stacking $805474u times.",
+      "trigger_spell": 803825,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805474
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "learn": [
+        805448
+      ],
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          1000,
+          30000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 805474
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "its own single stack"
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "setup_casts": [
+        803825
+      ],
+      "setup_wait_ms": 2500,
+      "setup_in_before": false,
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 803825,
+          "delay_ms": 2500,
+          "target": "ally2"
+        }
+      ],
+      "expire_ms": 500,
+      "observe_source": "Two Kindles on ally then one on ally2: 2 stacks and 1."
+    },
+    {
+      "spell": 805448,
+      "name": "Rekindle debuff on_at_18s",
+      "kind": "metric_delta",
+      "variant": "on_at_18s",
+      "label_suffix": "on_at_18s",
+      "quote": "Healing done by Kindle now increases your healing done on the target $805474s1% for $805474d,",
+      "trigger_spell": 803825,
+      "metric": "aura",
+      "fields": {
+        "spell": 805474
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 20300,
+      "void_on_cast_failure": true,
+      "learn": [
+        805448
+      ],
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "805474 lasts 20 s ($805474d); read from the cast start (2 s cast)."
+    },
+    {
+      "spell": 805448,
+      "name": "Rekindle debuff off_at_21s",
+      "kind": "metric_delta",
+      "variant": "off_at_21s",
+      "label_suffix": "off_at_21s",
+      "quote": "Healing done by Kindle now increases your healing done on the target $805474s1% for $805474d,",
+      "trigger_spell": 803825,
+      "metric": "aura",
+      "fields": {
+        "spell": 805474
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 23500,
+      "void_on_cast_failure": true,
+      "learn": [
+        805448
+      ],
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "805474 lasts 20 s ($805474d); read from the cast start (2 s cast)."
+    },
+    {
+      "spell": 805448,
+      "name": "Rekindle: 2 stacks give +10% healing on the target",
+      "kind": "hit_ratio",
+      "variant": "healing_bonus",
+      "label_suffix": "healing_bonus",
+      "quote": "Healing done by Kindle now increases your healing done on the target $805474s1% for $805474d,",
+      "observe_spell": 572894,
+      "expected": 1.1,
+      "learn": [
+        572894,
+        803825,
+        805448
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 803825,
+            "target": "ally",
+            "power": 1213
+          },
+          {
+            "spell": 803825,
+            "target": "ally",
+            "power": 1213
+          }
+        ]
+      },
+      "trials": 27,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "fixture": {
+        "spell_power": 5000
+      },
+      "cast_power": 1213,
+      "expected_source": "Two real Kindles before each Ember Touch: 805474 2 stacks x 5% ($805474s1)."
+    },
+    {
+      "spell": 704862,
+      "name": "Lifebinder's Fire: generating an Ember gives one stack",
+      "kind": "metric_delta",
+      "variant": "grant",
+      "label_suffix": "grant",
+      "quote": "Generating an Ember now increases your healing done by $680367s1% for $680367d,",
+      "trigger_spell": 572806,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680367
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 704862,
+      "phase_auras": [
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 1000,
+      "observe_source": "Real gain 572806 (Resource()); 0 without the talent."
+    },
+    {
+      "spell": 704862,
+      "name": "Lifebinder's Fire 4 -> 5",
+      "kind": "metric_delta",
+      "variant": "cap_from_4",
+      "label_suffix": "cap_from_4",
+      "quote": "stacking $680367u times.",
+      "trigger_spell": 572806,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680367
+      },
+      "before_expected": 4,
+      "expected": 5,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "learn": [
+        704862
+      ],
+      "phase_auras": [
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "$680367u = 5."
+    },
+    {
+      "spell": 704862,
+      "name": "Lifebinder's Fire stays at 5",
+      "kind": "metric_delta",
+      "variant": "cap_holds_5",
+      "label_suffix": "cap_holds_5",
+      "quote": "stacking $680367u times.",
+      "trigger_spell": 572806,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680367
+      },
+      "before_expected": 5,
+      "expected": 5,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "learn": [
+        704862
+      ],
+      "phase_auras": [
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "$680367u = 5."
+    },
+    {
+      "spell": 704862,
+      "name": "Lifebinder's Fire: a staff swing adds no stack",
+      "kind": "metric_delta",
+      "variant": "swing_none",
+      "label_suffix": "swing_none",
+      "quote": "Generating an Ember now increases your healing done by $680367s1% for $680367d,",
+      "trigger_spell": 704862,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680367
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "attack_swings": 4,
+      "gate_spell": 704862,
+      "observe_source": "Watch: the DBC proc field is a melee flag; only Ember generation counts."
+    },
+    {
+      "spell": 704862,
+      "name": "Lifebinder's Fire on_at_7s",
+      "kind": "metric_delta",
+      "variant": "on_at_7s",
+      "label_suffix": "on_at_7s",
+      "quote": "Generating an Ember now increases your healing done by $680367s1% for $680367d,",
+      "trigger_spell": 572806,
+      "metric": "aura",
+      "fields": {
+        "spell": 680367
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7000,
+      "void_on_cast_failure": true,
+      "learn": [
+        704862
+      ],
+      "phase_auras": [
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "680367 lasts 8 s ($680367d)."
+    },
+    {
+      "spell": 704862,
+      "name": "Lifebinder's Fire off_at_9s",
+      "kind": "metric_delta",
+      "variant": "off_at_9s",
+      "label_suffix": "off_at_9s",
+      "quote": "Generating an Ember now increases your healing done by $680367s1% for $680367d,",
+      "trigger_spell": 572806,
+      "metric": "aura",
+      "fields": {
+        "spell": 680367
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 9000,
+      "void_on_cast_failure": true,
+      "learn": [
+        704862
+      ],
+      "phase_auras": [
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "680367 lasts 8 s ($680367d)."
+    },
+    {
+      "spell": 704862,
+      "name": "Lifebinder's Fire: 5 stacks give +10% healing",
+      "kind": "hit_ratio",
+      "variant": "healing_bonus",
+      "label_suffix": "healing_bonus",
+      "quote": "Generating an Ember now increases your healing done by $680367s1% for $680367d,",
+      "observe_spell": 803825,
+      "expected": 1.1,
+      "learn": [
+        803825
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            680367,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            680367,
+            0
+          ],
+          [
+            680367,
+            5
+          ]
+        ]
+      },
+      "trials": 20,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "cast_power": 1213,
+      "expected_source": "680367 2% healing done per stack ($680367s1)."
+    },
+    {
+      "spell": 704848,
+      "name": "Touched by Fire 704848: slope_cinderheart",
+      "kind": "hit_ratio",
+      "variant": "slope_cinderheart",
+      "label_suffix": "slope_cinderheart",
+      "quote": "Your Cinderheart, Ember Touch, and Kindle now gains an additional $s1% of your bonus healing spell power.",
+      "observe_spell": 502052,
+      "expected": 1.2265,
+      "learn": [
+        502052
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704848,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704848,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "cast_power": 1213,
+      "expected_source": "Coefficient 0.65 (tooltip of 502052) plus 0.15 at 100000 spell power, mean roll and Spirit 1217.5: ratio 1.2265."
+    },
+    {
+      "spell": 704848,
+      "name": "Touched by Fire 704848: slope_kindle",
+      "kind": "hit_ratio",
+      "variant": "slope_kindle",
+      "label_suffix": "slope_kindle",
+      "quote": "Your Cinderheart, Ember Touch, and Kindle now gains an additional $s1% of your bonus healing spell power.",
+      "observe_spell": 803825,
+      "expected": 1.421,
+      "learn": [
+        803825
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704848,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704848,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "cast_power": 1213,
+      "expected_source": "Coefficient 0.35 (tooltip of 803825) plus 0.15 at 100000 spell power, mean roll and Spirit 626: ratio 1.421."
+    },
+    {
+      "spell": 704848,
+      "name": "Touched by Fire 704848: slope_ember_touch",
+      "kind": "hit_ratio",
+      "variant": "slope_ember_touch",
+      "label_suffix": "slope_ember_touch",
+      "quote": "Your Cinderheart, Ember Touch, and Kindle now gains an additional $s1% of your bonus healing spell power.",
+      "observe_spell": 572894,
+      "expected": 1.8223,
+      "learn": [
+        572894
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704848,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704848,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "cast_power": 1213,
+      "expected_source": "Coefficient 0.176111 (tooltip of 572894) plus 0.15 at 100000 spell power, mean roll and Spirit 630: ratio 1.8223."
+    },
+    {
+      "spell": 704853,
+      "name": "Touched by Fire 704853: slope_cinderheart",
+      "kind": "hit_ratio",
+      "variant": "slope_cinderheart",
+      "label_suffix": "slope_cinderheart",
+      "quote": "Your Cinderheart, Ember Touch, and Kindle now gains an additional $s1% of your bonus healing spell power.",
+      "observe_spell": 502052,
+      "expected": 1.4531,
+      "learn": [
+        502052
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704853,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704853,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "cast_power": 1213,
+      "expected_source": "Coefficient 0.65 (tooltip of 502052) plus 0.3 at 100000 spell power, mean roll and Spirit 1217.5: ratio 1.4531."
+    },
+    {
+      "spell": 704853,
+      "name": "Touched by Fire 704853: slope_kindle",
+      "kind": "hit_ratio",
+      "variant": "slope_kindle",
+      "label_suffix": "slope_kindle",
+      "quote": "Your Cinderheart, Ember Touch, and Kindle now gains an additional $s1% of your bonus healing spell power.",
+      "observe_spell": 803825,
+      "expected": 1.8421,
+      "learn": [
+        803825
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704853,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704853,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "cast_power": 1213,
+      "expected_source": "Coefficient 0.35 (tooltip of 803825) plus 0.3 at 100000 spell power, mean roll and Spirit 626: ratio 1.8421."
+    },
+    {
+      "spell": 704853,
+      "name": "Touched by Fire 704853: slope_ember_touch",
+      "kind": "hit_ratio",
+      "variant": "slope_ember_touch",
+      "label_suffix": "slope_ember_touch",
+      "quote": "Your Cinderheart, Ember Touch, and Kindle now gains an additional $s1% of your bonus healing spell power.",
+      "observe_spell": 572894,
+      "expected": 2.6446,
+      "learn": [
+        572894
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704853,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            704853,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "cast_power": 1213,
+      "expected_source": "Coefficient 0.176111 (tooltip of 572894) plus 0.3 at 100000 spell power, mean roll and Spirit 630: ratio 2.6446."
+    },
+    {
+      "spell": 560561,
+      "name": "From The Ashes at 34% health",
+      "kind": "hit_ratio",
+      "variant": "below_34",
+      "label_suffix": "below_34",
+      "quote": "Increases your healing done to allies below 35% health by $s1%.",
+      "observe_spell": 803825,
+      "expected": 1.25,
+      "learn": [
+        803825
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            560561,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            560561,
+            1
+          ]
+        ]
+      },
+      "trials": 37,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 34,
+      "ally_distance": 10,
+      "fixture": {
+        "spell_power": 1000
+      },
+      "cast_power": 1213,
+      "expected_source": "560561 +25% healing done ($s1) to allies below 35%; ally at 34% before every Kindle."
+    },
+    {
+      "spell": 560561,
+      "name": "From The Ashes at 36% health",
+      "kind": "hit_ratio",
+      "variant": "above_36",
+      "label_suffix": "above_36",
+      "quote": "Increases your healing done to allies below 35% health by $s1%.",
+      "observe_spell": 803825,
+      "expected": 1.0,
+      "learn": [
+        803825
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            560561,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            560561,
+            1
+          ]
+        ]
+      },
+      "trials": 25,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 36,
+      "ally_distance": 10,
+      "fixture": {
+        "spell_power": 1000
+      },
+      "cast_power": 1213,
+      "expected_source": "560561 +25% healing done ($s1) to allies below 35%; ally at 36% before every Kindle."
+    },
+    {
+      "spell": 704275,
+      "name": "Shielded by Flames: absorb = 30% of the healing done",
+      "kind": "metric_delta",
+      "variant": "shield_share",
+      "label_suffix": "shield_share",
+      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+      "trigger_spell": 572894,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 704277,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 704275,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "expire_ms": 1000,
+      "ratio_to_metric": {
+        "metric": "spell_effective_heal_total",
+        "fields": {
+          "spell": 572894,
+          "target": "ally"
+        },
+        "actor": "caster",
+        "increments": true
+      },
+      "tolerance": 0.002,
+      "target": "ally",
+      "measure_actor": "ally",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "observe_source": "704277 effect 0 amount over the effective Ember Touch heal = $s1 30%."
+    },
+    {
+      "spell": 704275,
+      "name": "Shielded by Flames: no shield on a non-critical heal",
+      "kind": "metric_delta",
+      "variant": "noncrit_none",
+      "label_suffix": "noncrit_none",
+      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 704277
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "learn": [
+        704275
+      ],
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Crits off."
+    },
+    {
+      "spell": 704275,
+      "name": "Shielded by Flames on_at_7s",
+      "kind": "metric_delta",
+      "variant": "on_at_7s",
+      "label_suffix": "on_at_7s",
+      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 704277
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7000,
+      "void_on_cast_failure": true,
+      "learn": [
+        704275
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "target": "ally",
+      "measure_actor": "ally",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "704277 lasts 8 s ($704277d)."
+    },
+    {
+      "spell": 704275,
+      "name": "Shielded by Flames off_at_9s",
+      "kind": "metric_delta",
+      "variant": "off_at_9s",
+      "label_suffix": "off_at_9s",
+      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 704277
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 9000,
+      "void_on_cast_failure": true,
+      "learn": [
+        704275
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "target": "ally",
+      "measure_actor": "ally",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "704277 lasts 8 s ($704277d)."
+    },
+    {
+      "spell": 706464,
+      "name": "Warmth: 25% of periodic damage heals the lowest health ally",
+      "kind": "metric_delta",
+      "variant": "copy_share",
+      "label_suffix": "copy_share",
+      "quote": "You now radiate warmth to nearby allies, healing the lowest health nearby ally equal to $s1% of your periodic damage dealt.",
+      "trigger_spell": 572160,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 707892,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0.25,
+      "wait_ms": 7000,
+      "void_on_cast_failure": true,
+      "learn": [
+        706464,
+        572160
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "tolerance": 0.005,
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 572160,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": {
+          "ally": [
+            1000,
+            30000
+          ],
+          "ally2": [
+            20000,
+            30000
+          ]
+        },
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 707892,
+              "target": "ally2"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "only the lowest health ally"
+          }
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "707892 total over Blaze damage = $s1 25%; the higher ally gets none."
+    },
+    {
+      "spell": 706464,
+      "name": "Warmth: caster healing done does not scale the copy",
+      "kind": "metric_delta",
+      "variant": "copy_boosted",
+      "label_suffix": "copy_boosted",
+      "quote": "You now radiate warmth to nearby allies, healing the lowest health nearby ally equal to $s1% of your periodic damage dealt.",
+      "trigger_spell": 572160,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 707892,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0.25,
+      "wait_ms": 7000,
+      "void_on_cast_failure": true,
+      "learn": [
+        706464,
+        572160
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "tolerance": 0.005,
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 572160,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Caster holds 5 stacks of 680367 (+10% healing done): the copy ignores it, 707892 over Blaze damage stays 0.25."
+    },
+    {
+      "spell": 706464,
+      "name": "Warmth: direct damage heals nobody",
+      "kind": "metric_delta",
+      "variant": "direct_none",
+      "label_suffix": "direct_none",
+      "quote": "You now radiate warmth to nearby allies, healing the lowest health nearby ally equal to $s1% of your periodic damage dealt.",
+      "trigger_spell": 570750,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707892,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "learn": [
+        706464
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 570750,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the direct hit landed"
+          }
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Periodic damage only: Explode direct hit."
+    },
+    {
+      "spell": 707432,
+      "name": "Ashen Priest: 20% mana regeneration in combat",
+      "kind": "metric_delta",
+      "variant": "regen_in_combat",
+      "label_suffix": "regen_in_combat",
+      "quote": "In addition, $s2% of your mana regeneration continues while in combat.",
+      "trigger_spell": 502019,
+      "metric": "mana_regen_interrupted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0.2,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 707432,
+      "target": "dummy",
+      "cast_in_before": false,
+      "ratio_to_metric": {
+        "metric": "mana_regen",
+        "fields": {}
+      },
+      "tolerance": 0.001,
+      "expire_ms": 500,
+      "observe_source": "DBC aura 134 20% ($s2)."
+    },
+    {
+      "spell": 707432,
+      "name": "Ashen Priest: a critical heal gives allies Replenishment",
+      "kind": "metric_delta",
+      "variant": "crit_grant",
+      "label_suffix": "crit_grant",
+      "quote": "Your critical heals now grant allies Replenishment.",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "learn": [
+        707432
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "measure_actor": "ally2",
+      "target": "ally",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Forced-crit Ember Touch; 0 without the talent is the uncast read."
+    },
+    {
+      "spell": 707432,
+      "name": "Ashen Priest: no Replenishment on a non-critical heal",
+      "kind": "metric_delta",
+      "variant": "noncrit_none",
+      "label_suffix": "noncrit_none",
+      "quote": "Your critical heals now grant allies Replenishment.",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "learn": [
+        707432
+      ],
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "observe_source": "Crits off."
+    },
+    {
+      "spell": 707432,
+      "name": "Ashen Priest: melee swings give no Replenishment",
+      "kind": "metric_delta",
+      "variant": "swing_none",
+      "label_suffix": "swing_none",
+      "quote": "Your critical heals now grant allies Replenishment.",
+      "trigger_spell": 707432,
+      "metric": "aura",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "attack_swings": 4,
+      "gate_spell": 707432,
+      "observe_source": "Watch: the DBC proc field of 707432 is a melee flag; only critical heals count."
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment: 5% of maximum mana per 5 s for 15 s",
+      "kind": "metric_delta",
+      "variant": "mana_share",
+      "label_suffix": "mana_share",
+      "quote": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+      "trigger_spell": 572894,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 1257670,
+        "power": 0,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 432,
+      "wait_ms": 18000,
+      "void_on_cast_failure": true,
+      "learn": [
+        707432
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 1257670,
+              "power": 0,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "three ticks"
+          }
+        ],
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "1257670 $s1 5% per 5 s, 15 s: 3 ticks of floor(5% of the ally maximum mana 2898) = 432."
     }
   ],
   "player_observations": [],
