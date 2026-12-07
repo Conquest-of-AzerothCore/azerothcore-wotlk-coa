@@ -7371,6 +7371,203 @@
       "wait_ms": 700,
       "expire_ms": 500,
       "observe_source": "804729 Ancestor's Call (CharacterAdvancement 31153, spec 3 ANCESTRY): AscensionTaughtAbilityData.h { 12, 3, 0, 804729, 804834 } teaches Ancestor's Call 804834 through SynchronizeTaughtAbilities while the Ancestry specialization 3 is active; 804834 Effect[0] SPELL_EFFECT_SUMMON_PET (56) MiscValue 51265 (Honored Ancestor); AscensionBarbarian::Ancestor accepts exactly that entry in the guardian pet slot. AscensionBarbarianAbilities.cpp:150-152: when a non-triggered Barbaric Whirl (500002, 500450-500453) finishes, the Honored Ancestor casts 804756 at itself. The Honored Ancestor is summoned in the before phase only (setup_only_before); Barbaric Whirl 500453 is cast only in the after phase, so the Ancestor's casts of 804756 read 0 without the Whirl and 1 after it."
+    },
+    {
+      "spell": 705221,
+      "name": "Rage of the North (ally_ale)",
+      "kind": "metric_delta",
+      "variant": "ally_ale",
+      "label_suffix": "ally_ale",
+      "quote": "In addition, casting Ale of the God-King now casts it on an additional nearby allied player within $573077a1 yds.",
+      "trigger_spell": 573064,
+      "gate_spell": 705221,
+      "learn": [
+        573064,
+        804834
+      ],
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_casts": [
+        804834
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 573077
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705221 Rage of the North Effect[0] aura 107 ADD_FLAT_MODIFIER misc 4 SPELLMOD_CHARGES BasePoints 9 + 1 = 10 on class mask word 2 2097152 (Ale of The God-King family); Effect[1] aura 42 trigger 573077 (Spell.dbc). AscensionBarbarianAbilities.cpp:153-173: after a non-triggered Ale cast with 705221 known the nearest living grouped friendly player within 30 yd in line of sight receives 573077 (Ale helper, ProcCharges 10). An Honored Ancestor is called first (Ale targets the caster's pet); a grouped ally 3 yd away reads the helper aura 573077 after a real cast of Ale 573064."
+    },
+    {
+      "spell": 705221,
+      "name": "Rage of the North (ally_ale_charges)",
+      "kind": "metric_delta",
+      "variant": "ally_ale_charges",
+      "label_suffix": "ally_ale_charges",
+      "quote": "Increases the amount of attacks that can trigger your Ale of The God-King by $s1.",
+      "trigger_spell": 573064,
+      "gate_spell": 705221,
+      "learn": [
+        573064,
+        804834
+      ],
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_casts": [
+        804834
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 573077
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705221 Rage of the North Effect[0] aura 107 ADD_FLAT_MODIFIER misc 4 SPELLMOD_CHARGES BasePoints 9 + 1 = 10 on class mask word 2 2097152 (Ale of The God-King family); Effect[1] aura 42 trigger 573077 (Spell.dbc). AscensionBarbarianAbilities.cpp:153-173: after a non-triggered Ale cast with 705221 known the nearest living grouped friendly player within 30 yd in line of sight receives 573077 (Ale helper, ProcCharges 10). An Honored Ancestor is called first (Ale targets the caster's pet); a grouped ally 3 yd away reads the helper aura 573077 after a real cast of Ale 573064."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 804737,
+      "name": "Clanlord's Totem (additional Frost damage: attack power term 0.35)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "quote": "The totem emanates an aura for $560530d, causing allied players within $a3 yds to deal ${$AP*0.35} additional damage as Frost damage when they deal direct damage",
+      "expected": 0.35,
+      "observe_spell": 560529,
+      "learn": [
+        560558
+      ],
+      "cast_spell": 560558,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 24,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 560530,
+            "target": "caster"
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 560530,
+            "target": "caster"
+          }
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.35,
+        "source": "tooltip ${$AP*0.35} of Clanlord's Totem 804737",
+        "done_factor": true
+      },
+      "expected_source": "804737 Clanlord's Totem Effect[2] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE (142) of 560530 on the raid area around the caster (TargetA 22, TargetB 56, EffectRadiusIndex 12); 560530 Effect[0] aura 231 PROC_TRIGGER_SPELL_WITH_VALUE of 560529 (Frost, SchoolMask 16), AscensionRaidDamageAuras.cpp: aura_ascension_raid_damage_aura sets the amount to attack power x 0.35 of the aura's caster and the aura's owner casts 560529 on a hostile direct hit (spell_proc 560530 ProcFlags 69972, rev_20260930_90_raid_damage_auras_proc.sql). Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment) before the aura 560530 is set on the caster; the per-hit difference of 560529 after a Barbed Spear 560558 at the dummy is 0.35 x the read attack-power difference x the damage-done factor read before every cast. Spell penetration 823764 in both arms."
+    },
+    {
+      "spell": 804737,
+      "name": "Clanlord's Totem (totem_duration)",
+      "kind": "cast_applies_aura",
+      "variant": "totem_duration",
+      "label_suffix": "totem_duration",
+      "quote": "Drop the Clanlord's Totem at the target location where it will remain for $d.",
+      "expected_ms": 15000,
+      "applied_aura": 804737,
+      "target": "ally",
+      "cast_spell": 804737,
+      "cast_target": "ally",
+      "observe_source": "804737 Clanlord's Totem (Spell.dbc): Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA (27) aura 281 MOD_HONOR_GAIN_PCT BasePoints 49 + 1 = 50 ($s2) in a dynamic object of EffectRadiusIndex 10, DurationIndex 8 ($d); Effect[2] TRIGGER_SPELL_WITH_VALUE 560530 (DurationIndex 8 = 15000 ms) on the raid area around the caster, which triggers Exhaustion 573255 (DurationIndex 3 = 60000 ms, ExcludeCasterAuraSpell of 804737). A real cast of 804737 with a grouped ally reads the aura 804737 absent before the cast, present after, and an expiry pair around 15000 ms."
+    },
+    {
+      "spell": 804737,
+      "name": "Clanlord's Totem (aura_duration)",
+      "kind": "cast_applies_aura",
+      "variant": "aura_duration",
+      "label_suffix": "aura_duration",
+      "quote": "The totem emanates an aura for $560530d,",
+      "expected_ms": 15000,
+      "applied_aura": 560530,
+      "target": "ally",
+      "cast_spell": 804737,
+      "cast_target": "ally",
+      "observe_source": "804737 Clanlord's Totem (Spell.dbc): Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA (27) aura 281 MOD_HONOR_GAIN_PCT BasePoints 49 + 1 = 50 ($s2) in a dynamic object of EffectRadiusIndex 10, DurationIndex 8 ($d); Effect[2] TRIGGER_SPELL_WITH_VALUE 560530 (DurationIndex 8 = 15000 ms) on the raid area around the caster, which triggers Exhaustion 573255 (DurationIndex 3 = 60000 ms, ExcludeCasterAuraSpell of 804737). A real cast of 804737 with a grouped ally reads the aura 560530 absent before the cast, present after, and an expiry pair around 15000 ms."
+    },
+    {
+      "spell": 804737,
+      "name": "Clanlord's Totem (exhaustion_duration)",
+      "kind": "cast_applies_aura",
+      "variant": "exhaustion_duration",
+      "label_suffix": "exhaustion_duration",
+      "quote": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
+      "expected_ms": 60000,
+      "applied_aura": 573255,
+      "target": "ally",
+      "cast_spell": 804737,
+      "cast_target": "ally",
+      "observe_source": "804737 Clanlord's Totem (Spell.dbc): Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA (27) aura 281 MOD_HONOR_GAIN_PCT BasePoints 49 + 1 = 50 ($s2) in a dynamic object of EffectRadiusIndex 10, DurationIndex 8 ($d); Effect[2] TRIGGER_SPELL_WITH_VALUE 560530 (DurationIndex 8 = 15000 ms) on the raid area around the caster, which triggers Exhaustion 573255 (DurationIndex 3 = 60000 ms, ExcludeCasterAuraSpell of 804737). A real cast of 804737 with a grouped ally reads the aura 573255 absent before the cast, present after, and an expiry pair around 60000 ms."
     }
   ],
   "player_observations": [],
