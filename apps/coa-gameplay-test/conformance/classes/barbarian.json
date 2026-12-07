@@ -12762,6 +12762,41 @@
       "post_swing_wait_ms": 800,
       "expected": 0,
       "observe_source": "805804 DurationIndex 27 = 3000 ms; 805807 DurationIndex 8 = 15000 ms ($805807d); each melee auto attack extends 805804 by 2000 ms until its start duration plus the extensions reach the 805807 duration (AscensionBarbarianEvents.cpp:120-132 ExtendLimited, :206 auto-attack gate, :296). Attack-speed fixture (row 337, tool item T5, data only): LeCraft Test Spell Haste 6560 Effect[1] aura 192 MOD_MELEE_RANGED_HASTE +200% (Spell.dbc) set on the caster in both phases, so the 3600 ms weapon swings every 1200 ms and each swing adds more than it costs; without it the aura dies near 9 s (3000 + 2000 per 3600 ms swing). End arm: swings continue until about 15200 ms after the cast and the read comes at about 16000 ms: an uncapped aura would still hold; the two arms bracket the cap between 13.6 and 16 s."
+    },
+    {
+      "spell": 804748,
+      "kind": "metric_delta",
+      "trigger_spell": 804748,
+      "target": "ally",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Ancestral Keg (a grouped mage ally's keg tick restores its mana)",
+      "variant": "keg_ally_mana",
+      "label_suffix": "keg_ally_mana",
+      "quote": "Place a keg on the ground for $d that allies can use to restore their health and mana.",
+      "measure_actor": "ally",
+      "ally_player": {
+        "class": 8,
+        "power": 0
+      },
+      "use_gameobject_after": {
+        "entry": 9000118,
+        "uses": 1,
+        "gap_ms": 1000,
+        "user": "ally"
+      },
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 572066,
+        "target": "ally"
+      },
+      "expected": 1,
+      "wait_ms": 3500,
+      "observe_source": "804748 Ancestral Keg Effect[0] 50 TRANS_DOOR places gameobject 9000118 (type 22 spellcaster, Data0 570762; rev_20260930_80_barbarian_ancestral_keg_use_spell.sql), DurationIndex 9 = 30000 ms ($d). 570762 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 2000 ms of 572066 (Effect[0] HEAL_PCT 4, Effect[1] ENERGIZE_PCT 4 MiscValue 0 = mana; Spell.dbc). A grouped mage ally (ally_player class 8, mana set to 0 each phase, regeneration off; ADR 1619) uses the caster's keg 1000 ms after the cast; its 572066 energize events (spell_energize_count) 3500 ms after the use: the first 2000 ms tick. The health half is keg_ally_heal (lot S2)."
     }
   ],
   "player_observations": [],
