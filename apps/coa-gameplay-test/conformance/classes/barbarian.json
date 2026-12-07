@@ -12797,6 +12797,68 @@
       "expected": 1,
       "wait_ms": 3500,
       "observe_source": "804748 Ancestral Keg Effect[0] 50 TRANS_DOOR places gameobject 9000118 (type 22 spellcaster, Data0 570762; rev_20260930_80_barbarian_ancestral_keg_use_spell.sql), DurationIndex 9 = 30000 ms ($d). 570762 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 2000 ms of 572066 (Effect[0] HEAL_PCT 4, Effect[1] ENERGIZE_PCT 4 MiscValue 0 = mana; Spell.dbc). A grouped mage ally (ally_player class 8, mana set to 0 each phase, regeneration off; ADR 1619) uses the caster's keg 1000 ms after the cast; its 572066 energize events (spell_energize_count) 3500 ms after the use: the first 2000 ms tick. The health half is keg_ally_heal (lot S2)."
+    },
+    {
+      "spell": 705234,
+      "kind": "metric_delta",
+      "quote": "Increases the critical strike chance of Spears and Berserker Axe by $s1% against bleeding targets.",
+      "trigger_spell": 560558,
+      "gate_spell": 705234,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 504217,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Frothing Savage (Javelin Toss critical strike chance on a bleeding dummy)",
+      "variant": "bleed_crit",
+      "label_suffix": "bleed_crit",
+      "phase_auras": [
+        [
+          782801,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "expected": 8,
+      "expected_gain": 8,
+      "observe_source": "705234 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS BasePoints 7 + 1 = 8 ($s1), MiscValueB 18 (bleeding state); AscensionBarbarianCompletion.cpp:105-108 sets ASCENSION_STATE_MASKED_CRIT and the class mask word0 5120 (Javelin Toss 504217 SpellFamilyFlags[0] 1024). The conditional modifier is added in Unit::SpellTakenCritChance (Unit.cpp, ASCENSION_CONDITIONAL_CRIT_CHANCE), which spell_taken_crit_chance reads after Player::SpellDoneCritChance; the gain does not depend on the attack type of the done part. Spear Shards 782801 (Mechanic 15 bleed, aura 3, 3000 ms; Spell.dbc) set on the dummy by the caster makes it a bleeding target. The dummy holds 782801 in both phases; the caster's Javelin Toss 504217 crit chance against it is read before (705234 unknown) and after a real learn: gain 8 points."
+    },
+    {
+      "spell": 705234,
+      "kind": "metric_delta",
+      "quote": "Increases the critical strike chance of Spears and Berserker Axe by $s1% against bleeding targets.",
+      "trigger_spell": 560558,
+      "gate_spell": 705234,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 504217,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Frothing Savage (no gain on a dummy that is not bleeding)",
+      "variant": "plain_crit",
+      "label_suffix": "plain_crit",
+      "expected": 0,
+      "expected_gain": 0,
+      "observe_source": "705234 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS BasePoints 7 + 1 = 8 ($s1), MiscValueB 18 (bleeding state); AscensionBarbarianCompletion.cpp:105-108 sets ASCENSION_STATE_MASKED_CRIT and the class mask word0 5120 (Javelin Toss 504217 SpellFamilyFlags[0] 1024). The conditional modifier is added in Unit::SpellTakenCritChance (Unit.cpp, ASCENSION_CONDITIONAL_CRIT_CHANCE), which spell_taken_crit_chance reads after Player::SpellDoneCritChance; the gain does not depend on the attack type of the done part. Spear Shards 782801 (Mechanic 15 bleed, aura 3, 3000 ms; Spell.dbc) set on the dummy by the caster makes it a bleeding target. Control: no bleed on the dummy in either phase; the same read gains 0."
     }
   ],
   "player_observations": [],
