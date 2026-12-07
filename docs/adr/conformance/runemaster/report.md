@@ -4,7 +4,7 @@ Written 2026-12-06 and updated 2026-12-07 from the working record in `.agents/pl
 gitignored, not in the repository), on the class branch `feat/runemaster-conformance` (merge base with `origin/main`:
 `8c9f01a522`, merged into the branch at I-17). The class-end pair P-1 ran at `a0e37b8d6a`; the focused reruns R-1
 settled its flips and six unproven claims. The owner then asked for a behaviour test of every data claim (O-j-3): the
-data-claim lots D-1, their second and third passes, lane F rounds 10 to 12 and the integrations I-16 to I-18b turned
+data-claim lots D-1, their second and third passes, lane F rounds 10 to 13 and the integrations I-16 to I-18b turned
 the 140 data claims into behaviour. Sections follow guide 9.9 and the Starcaller and Reaper reports' layout.
 Publication (push, PR) needs the owner's go.
 
@@ -36,10 +36,11 @@ Source key (paths are relative to P unless they start with `docs/`, `src/`, `app
 - `audit-extra --class 32 --strict` at `a0e37b8d6a`: `advancement=170 extra=40 excluded=1 stock=6 unchained=0
   unaccounted=0 missing_dbc=0` [P1].
 - DBC set for every verdict: the server set at `/srv/coa/server-data/dbc`, Spell.dbc sha256 `4e4ed9ba...`.
-- Changes against `origin/main` `8c9f01a522` (`git diff --name-only origin/main...HEAD` at `2d1f13a4b5`, 139 files):
+- Changes against `origin/main` `8c9f01a522` (`git diff --name-only origin/main...HEAD` at `da2a74c6bf`, 144 files):
   8 files under `src/server/coa/` (six `AscensionRunemaster*`, the shared `AscensionClassMechanics.cpp` and the harness
-  `CoAGameplayTest.cpp`), no file under `src/server/game/` and no file of `ENGINE_FILES`, 9 pending SQL files, 40
-  scenarios under `apps/coa-gameplay-test/scenarios/` (21 added, 19 modified), 52 files under
+  `CoAGameplayTest.cpp`), no file under `src/server/game/` and no file of `ENGINE_FILES`, 9 pending SQL files, 44
+  scenario files under `apps/coa-gameplay-test/scenarios/` (23 added, 1 deleted, 20 modified; the renamed #6945
+  scenario counts as one deleted and one added), 52 files under
   `apps/coa-gameplay-test/conformance`, `run.py` and the gameplay-test README, the Runemaster ADR folder and the shared
   ADRs 1611 to 1631.
 
@@ -47,12 +48,15 @@ Source key (paths are relative to P unless they start with `docs/`, `src/`, `app
 
 ### 2.1 Count of record
 
-**429 claims, 429 behaviour, 0 data, 0 unproven; not_measured 68; tool_gaps_pending 0** (P `c1/i18/audit-b.json`,
-reproduced from the archived verdict set, section 8). The earlier count of record, 289 behaviour / 140 data / 0
+**429 claims, 429 behaviour, 0 data, 0 unproven; not_measured 68; tool_gaps_pending 0** (P `c1/i19/audit-r13.json`,
+reproduced from the archived verdict set and its round 13 supplement, section 8; `c1/i18/audit-b.json` is the count
+before the round 13 label, statuses and clauses identical). The earlier count of record, 289 behaviour / 140 data / 0
 unproven on build `1f7def36...` (P-1 + R-1), is superseded; its compare outputs are part of the new set.
 
-`conformance.py audit --build 4fbd3a994c32222a06ef927f9c7ea21df19beb51ecc5638b98d801fce8a65b61` merges 359 compare
-outputs over the base `c0/compare`, in their working order (a later result replaces the labels of an earlier one):
+`conformance.py audit --build 4fbd3a994c32222a06ef927f9c7ea21df19beb51ecc5638b98d801fce8a65b61` merges 361 compare
+outputs (359, then the two of lane F round 13) over the base `c0/compare`, in their working order (a later result
+replaces the labels of an earlier one). `--build` restamps every merged verdict with that build (`audit.py`), so the
+stamp names the build of the record, not the build that measured each verdict; the table says where each part ran:
 
 | Part | Content | Runs |
 |---|---|---|
@@ -61,12 +65,14 @@ outputs over the base `c0/compare`, in their working order (a later result repla
 | R-1 focused reruns | 110 scenarios, five times, same build, all passed: the six unproven claims and five flips | 20261206-214131 to -214559 |
 | D-1 lots E, S and R | the new behaviour entries for the 140 data claims, counted pairs | lot E r01-r04, lot S s01-s18, lot R d01-d08 (run1, run2) |
 | Passes 2, 2b and 3 | 85, 274, 308, 322, 44, 373 (q01, q02, x01-x08); 283, 124 (y02, y03); 81, 403, 216 (z04, z05) | run1, run2 each |
-| Lane F rounds 10 to 12 | F-22 to F-26, the 402 sized crit run, 407, `801096` | p01, p03, r10a, r11a-c, r12, r12f26 (run1, run2) |
+| Lane F rounds 10 to 13 | F-22 to F-26, the 402 sized crit runs (Ice Engraving; Icebound Momentum, `momentum_firebrand_crit`, review finding I-1), 407, `801096` | p01, p03, r10a, r11a-c, r12, r12f26, r13i1s (run1, run2) |
 | I-16, I-17 compares; I-18b pairs | generated entries on the integration builds; `807823` radius and `801096 arcane_bonus_one/two` on the record build | i16, i17 compare; i18b run1, run2 |
 
 The record build `4fbd3a99...` was built at `11963344cb` (I-18); `2d1f13a4b5` (I-18b) changed scenario JSON only. The
-D-1, pass and lane F verdicts were measured on their own lot or lane builds and stamped with the record build by
-`--build`; the runs on the record build itself are the I-18b step e (the 233 `runemaster-*` catalog scenarios: 225
+P-1 pair and the R-1 reruns ran on build `1f7def36...` at `a0e37b8d6a`, before the `origin/main` merge that changed
+monster resistance and before F-22 to F-26. The D-1, pass and lane F verdicts were measured on their own lot or lane
+builds and stamped with the record build by `--build`; the round 13 run ran on the lane F build of `da2a74c6bf`
+(worldserver sha256 `b8ebd7408f6829af...`), whose three Runemaster sources differ from the record build's; the runs on the record build itself are the I-18b step e (the 233 `runemaster-*` catalog scenarios: 225
 passed, the 8 known failures of section 7) and its counted pairs. No long rerun of every generated scenario ran after
 P-1 (owner O-j-5); the one-run screen of class 32 in R-S2 is the only run of the generated scenarios on the final
 build (section 8).
@@ -113,9 +119,10 @@ Two flips are cited by no claim: 712334 `hit_mean` ok / tolerated (section 7) an
   (85, 283, 124, 216) and tool gaps for lane T. The claims first reported unreachable (274, 124, 81) got new designs and
   were proven; none stayed unreachable.
 - Passes 2, 2b and 3 and the controller's counted proc runs (84, 174, 214; 44 and 373) and sized runs (402: control
-  637/16900, treatment 5627/16900; 403: 0.5995 and 0.5959 against 0.60) closed the rest. The tool changes they needed
+  637/16900, treatment 5627/16900, and for Icebound Momentum control 0/23270, treatment 7033/23270; 403: 0.5995 and
+  0.5959 against 0.60) closed the rest. The tool changes they needed
   are the lane T ADRs 1611-1614 and 1629-1631 (section 5).
-- Audit progression: I-16 381 / 48 / 0, I-17 423 / 6 / 0, I-18 and I-18b 429 / 0 / 0.
+- Audit progression: I-16 381 / 48 / 0, I-17 423 / 6 / 0, I-18, I-18b and round 13 (I-19) 429 / 0 / 0.
 
 ### 2.5 Uncited generated alerts
 
@@ -403,12 +410,17 @@ another T3 session).
   - `runemaster-final-verdict-set.tar.zst` (710465 bytes, sha256
     `a4aad127b438eb0584160c5a06d61576d7a30836847218be6f17c076c61c4029`, 32 MB unpacked): the record. A re-audit from
     the unpacked archive reproduces 429 / 429 / 0 / 0, with statuses and clauses identical to the working audit
-    (checked 2026-12-07). The [README](README.md) gives the contents and the command.
+    (checked 2026-12-07); at the final head the audit also takes the supplement below. The [README](README.md) gives
+    the contents and the command.
+  - `runemaster-r13-supplement.tar.zst` (50753 bytes, sha256
+    `2da2e0ce75e99f0df068a8d8d75adbd501aeca12a4e776e5e9acde893fce4bab`): the two compare outputs of the round 13 sized
+    Icebound Momentum crit run and the audit that merges them (429 / 429 / 0 / 0, not_measured 68).
   - `runemaster-p1-verdict-set.tar.zst` (669080 bytes, sha256
     `1c4f16d96acbf5cf521c983c1916f4c4beba0ab841ce47f1be056525799bd34d`): the superseded P-1 + R-1 record (289 / 140 /
     0), kept.
-- `FINISHED_CLASSES` and `GENERATIONS` register class 32 with its digest file `snapshots/runemaster.json` (4310
-  generated files at `2d1f13a4b5`; `snapshots.py check --class 32` matches). No file owned by another class names the
+- `FINISHED_CLASSES` and `GENERATIONS` register class 32 with its digest file `snapshots/runemaster.json` (4440
+  digest entries at `da2a74c6bf`, 130 more than at `2d1f13a4b5` for the new scenario's generated files;
+  `snapshots.py check --class 32` matches). No file owned by another class names the
   Runemaster (the files that do, `AscensionCompat.cpp`, `AscensionItemLadder.cpp`, `CoAScriptLoader.cpp` and
   `AscensionClassMechanics.cpp`, are shared), so `tools/coa_file_classes.json` is unchanged.
 - Count of record of `runemaster/all` in a records map (O-j-4): R-S2 adds it to the working map

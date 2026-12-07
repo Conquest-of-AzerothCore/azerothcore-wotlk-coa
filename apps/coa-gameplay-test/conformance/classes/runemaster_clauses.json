@@ -5449,12 +5449,13 @@
     "clause": "Ice: Ice Engraving and Icebound Momentum gain $s3 percentage points of critical strike chance against targets affected by your Firebrand.",
     "labels": [
       "807496 effect_value e2 #0",
-      "807496 behaviour_crit_rate ice_firebrand_crit"
+      "807496 behaviour_crit_rate ice_firebrand_crit",
+      "807496 behaviour_crit_rate momentum_firebrand_crit"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "r12"
+    "source_prove": "r13i1s"
   },
   {
     "spell": 807496,

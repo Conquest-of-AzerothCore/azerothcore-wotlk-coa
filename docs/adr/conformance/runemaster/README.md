@@ -18,25 +18,30 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 
 429 claims: 429 behaviour, 0 data, 0 unproven; not_measured 68, tool_gaps_pending 0. The owner asked for a behaviour
 test of every data claim (O-j-3, 2026-12-07); this record supersedes the class-end count of 289 behaviour / 140 data
-/ 0 unproven. `conformance.py audit --build` stamps the record build
+/ 0 unproven. `conformance.py audit --build` restamps every merged verdict with the record build
 `4fbd3a994c32222a06ef927f9c7ea21df19beb51ecc5638b98d801fce8a65b61` (built at `11963344cb`; `2d1f13a4b5` changed
-scenario JSON only) on 359 compare outputs merged over the base `c0/compare`:
+scenario JSON only); the stamp does not say which build measured a verdict (see below). The count merges 361 compare
+outputs (the 359 of the final set and the two of the round 13 run) over the base `c0/compare`:
 
 | Part | Runs | Claims it settles |
 |---|---|---|
 | P-1: class-end pair | 20261206-211212, 20261206-212139 (3104 generated scenarios each, all passed), build `1f7def36...` | 283 behaviour, 140 data, 6 unproven |
 | R-1: flips and unproven claims | 20261206-214131 to -214559 (110 scenarios, five times, all passed), same build | the six claims (23, 99, 103, 127, 144, 239) |
 | D-1: data-claim lots E, R, S, passes 2, 2b, 3 | counted pairs on the lot builds | the 140 data claims, one behaviour label each |
-| Lane F rounds 10 to 12 | counted pairs on the lane F builds | fixes F-22 to F-26 (ADR 0005), 402 sized crit run, 407 |
+| Lane F rounds 10 to 13 | counted pairs on the lane F builds | fixes F-22 to F-26 (ADR 0005), 402 sized crit runs (Ice Engraving, and Icebound Momentum since review finding I-1, ADR 0006), 407 |
 | I-16, I-17, I-18b | integration compares; I-18b pairs on the record build | `807823` radius, `801096 arcane_bonus_one/two` |
 
-The D-1, pass and lane F verdicts ran on their own lot or lane builds before the final integration. On the record
+Where each set ran: the P-1 pair and the R-1 reruns ran on build `1f7def36...` at `a0e37b8d6a`, before the
+`origin/main` merge (monster resistance) and before fixes F-22 to F-26. The D-1, pass and lane F verdicts ran on their
+own lot or lane builds before the final integration; the round 13 run (`807496 momentum_firebrand_crit`) ran on the
+lane F build of `da2a74c6bf` (worldserver sha256 `b8ebd7408f6829af...`), whose three Runemaster sources differ from
+the record build's. Only the I-18b step e and its counted pairs ran on the record build itself. On the record
 build, the 233 `runemaster-*` catalog scenarios ran once (225 passed, the 8 known failures of the report, section 7).
 The [class report](report.md) gives the coverage by evidence, the server fixes with their evidence, the owner rulings,
 the client texts to align, the tool changes, the cost and what could not be verified.
 
 Class 32 is registered in `FINISHED_CLASSES` and `GENERATIONS` with its digest file `snapshots/runemaster.json`
-(4310 generated files at `2d1f13a4b5`).
+(4440 digest entries at `da2a74c6bf`, the manifest included).
 
 ## Re-auditable verdict set
 
@@ -47,17 +52,20 @@ the owner copies the folder to the `conformance-archives/runemaster/` folder of 
 | File | Bytes | SHA-256 | Contents |
 |---|---|---|---|
 | `runemaster-final-verdict-set.tar.zst` | 710465 | `a4aad127b438eb0584160c5a06d61576d7a30836847218be6f17c076c61c4029` | `runemaster-final-record/`: `results/NNN-*` the 359 compare outputs in merge order (`results-order.tsv` names each working path), including the P-1 pair and the R-1 reruns; `base/c0-compare`; `ledger/` the ledger and class file at `2d1f13a4b5`; `audit/coverage-final.json` (the record); `stamps/` the I-18 and I-18b verify_all `report.json`; `plan/` the decisions log, mentor batches M-15 to M-18, the I-16 to I-18b, D-X and lane F reports, `cost.json` and the 140 data-claim list; `BUILD.txt`; `README.md` |
+| `runemaster-r13-supplement.tar.zst` | 50753 | `2da2e0ce75e99f0df068a8d8d75adbd501aeca12a4e776e5e9acde893fce4bab` | `runemaster-r13-supplement/`: `run1`, `run2` the two compare outputs of the sized Icebound Momentum crit run (prove `r13i1s`, lane F round 13), `audit-r13.json` the audit that merges them, `README.md` |
 | `runemaster-p1-verdict-set.tar.zst` | 669080 | `1c4f16d96acbf5cf521c983c1916f4c4beba0ab841ce47f1be056525799bd34d` | the superseded P-1 + R-1 record (289 / 140 / 0 on build `1f7def36...`), kept |
 
 `sha256sum -c <file>.sha256` from the folder checks each. A re-audit needs the server DBC set whose Spell.dbc sha256
 starts `4e4ed9ba`. Unpack with `zstd -dc runemaster-final-verdict-set.tar.zst | tar -x` and run, from the repository
-root at `2d1f13a4b5` or later (`A` is the unpacked `runemaster-final-record` folder):
+root at `da2a74c6bf` or later (`A` is the unpacked `runemaster-final-record` folder, `B` the unpacked
+`runemaster-r13-supplement` folder; the ledger is the repository's, whose claim 402 row names the round 13 label):
 
 ```
 python -B apps/coa-gameplay-test/conformance/conformance.py audit --class 32 \
-  --clauses $A/ledger/runemaster_clauses.json --base-results $A/base/c0-compare \
-  --results $(ls -d $A/results/* | sort) \
+  --clauses apps/coa-gameplay-test/conformance/classes/runemaster_clauses.json --base-results $A/base/c0-compare \
+  --results $(ls -d $A/results/* | sort) $B/run1 $B/run2 \
   --build 4fbd3a994c32222a06ef927f9c7ea21df19beb51ecc5638b98d801fce8a65b61 --out coverage.json
 ```
 
-It reproduces 429 claims, 429 behaviour, 0 data, 0 unproven (checked on 2026-12-07 from the unpacked archive).
+It reproduces 429 claims, 429 behaviour, 0 data, 0 unproven, not_measured 68 (checked on 2026-12-07 from the unpacked
+archives; `$A/ledger/` keeps the ledger of `2d1f13a4b5`, which reproduces the same count without `$B`).
