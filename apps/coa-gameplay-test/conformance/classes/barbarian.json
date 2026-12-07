@@ -70,6 +70,11 @@
       "citation": "2026-05-16 10:56:54.394, spell 504912 Whirling Advance, Ascension combat log, private archive"
     },
     {
+      "spell": 504217,
+      "name": "Javelin Toss",
+      "citation": "2026-08-09 16:37:10.830, spell 504217 Javelin Toss, Ascension combat log, private archive"
+    },
+    {
       "spell": 520523,
       "name": "Headbutt",
       "citation": "2026-05-16 11:02:31.099, spell 520523 Headbutt, Ascension combat log, private archive"
@@ -158,6 +163,11 @@
       "spell": 804765,
       "name": "Grisly Meal",
       "citation": "2026-05-25 01:04:21.145, spell 807946 Grisly Meal, Ascension combat log, private archive"
+    },
+    {
+      "spell": 807236,
+      "name": "Rapid Throw",
+      "citation": "ascensionsidekick data.js, Gurubashi Technique tooltip naming Rapid Throw (\"transform your next cast of it within into Rapid Throw\"), fetched 2026-09-18; no event of spell 807236 or of the name Rapid Throw in the 279 indexed combat logs (coa-history, 2026-12-07)"
     }
   ],
   "excluded_extra_spells": [
@@ -14753,6 +14763,315 @@
       "expire_ms": 500,
       "observe_source": "probe",
       "crit_field_refresh": true
+    },
+    {
+      "spell": 705198,
+      "name": "705198 rapid_chance",
+      "kind": "flat_chance_rate",
+      "variant": "rapid_chance",
+      "label_suffix": "rapid_chance",
+      "quote": "Casting Throw Weapon now has a $h% chance to transform your next cast of it",
+      "chance_pct": 25,
+      "talents": [
+        705198
+      ],
+      "trigger_spell": 572614,
+      "trigger_target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "layout": [
+        {
+          "do": "start"
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 3100
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 572614
+      },
+      "event": {
+        "metric": "aura_stacks",
+        "spell": 706487,
+        "reset": 0
+      },
+      "cycles": 48,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 40,
+      "streams": 12,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Throw Weapon 572614 single target (EffectImplicitTargetA 6, no radius); 706487 on the caster; nobody grouped",
+        "wards": []
+      },
+      "observe_source": "Row 143: 705198 $h 25; Completion.cpp:564-565 roll_chance_i(25). Expected: 706487 per Throw Weapon cast 25%."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707765,
+      "name": "707765 throw_damage",
+      "variant": "throw_damage",
+      "label_suffix": "throw_damage",
+      "quote": "Increases the damage of Throw Weapon, Gutspiller, and Guts Spilled by $s1%.",
+      "observe_spell": 572614,
+      "critical": false,
+      "trials": 65,
+      "parts": 6,
+      "expected": 1.2,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707765
+        ]
+      },
+      "dummy_distance": 15,
+      "expected_source": "Row 208: 572614 SpellFamilyFlags[1] 262144; 707765 s1 20 (c0). Expected: 1.20."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707765,
+      "name": "707765 rapid_scales",
+      "variant": "rapid_scales",
+      "label_suffix": "rapid_scales",
+      "quote": "Increases the damage of Throw Weapon, Gutspiller, and Guts Spilled by $s1%.",
+      "observe_spell": 807236,
+      "critical": false,
+      "trials": 86,
+      "parts": 16,
+      "expected": 1.2,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707765
+        ]
+      },
+      "dummy_distance": 15,
+      "expected_source": "Row 147: 707765 s1 20 on word1 262144 = 807236 SpellFamilyFlags[1] 262144 (Spell.dbc). Expected: 1.20."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707765,
+      "name": "707765 javelin_scales",
+      "variant": "javelin_scales",
+      "label_suffix": "javelin_scales",
+      "quote": "Increases the damage of Throw Weapon, Gutspiller, and Guts Spilled by $s1%.",
+      "observe_spell": 504217,
+      "critical": false,
+      "trials": 65,
+      "parts": 5,
+      "expected": 1.2,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707765
+        ]
+      },
+      "dummy_distance": 15,
+      "expected_source": "Row 196: 504217 SpellFamilyFlags[1] 262144 (Spell.dbc); 707765 s1 20. Expected: 1.20."
+    },
+    {
+      "spell": 560521,
+      "name": "560521 heal_807482",
+      "kind": "metric_delta",
+      "variant": "heal_807482",
+      "label_suffix": "heal_807482",
+      "quote": "Battle fuels your vitality, restoring ${($d*1000/$T1)*($m1+$AP*0.05)} health",
+      "trigger_spell": 807482,
+      "target": "dummy",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 256,
+      "expected_gain": 256,
+      "tolerance": 0.0,
+      "wait_ms": 5200,
+      "expire_ms": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "Row 148: Completion.cpp:566-570 (807482 casts 560521); templates heal_560205 / energy entries of 560521. Expected: heal 256 (AP Test 56412), Energy 12."
+    },
+    {
+      "spell": 560521,
+      "name": "560521 energy_807482",
+      "kind": "metric_delta",
+      "variant": "energy_807482",
+      "label_suffix": "energy_807482",
+      "quote": "and $o2 Energy over $d.",
+      "trigger_spell": 807482,
+      "target": "dummy",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 12.0,
+      "expected_gain": 12.0,
+      "tolerance": 0.0,
+      "wait_ms": 5200,
+      "expire_ms": 1000,
+      "cast_in_before": false,
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "Row 148: Completion.cpp:566-570 (807482 casts 560521); templates heal_560205 / energy entries of 560521. Expected: heal 256 (AP Test 56412), Energy 12."
+    },
+    {
+      "spell": 706653,
+      "name": "706653 hunt_slow",
+      "kind": "metric_delta",
+      "variant": "hunt_slow",
+      "label_suffix": "hunt_slow",
+      "quote": "Increases the effectiveness of your Spirit spells by $s1%.",
+      "gate_spell": 706653,
+      "trigger_spell": 707763,
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "dummy_distance": 5,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.9142857,
+      "expected": 0.8571429,
+      "tolerance": 0.001,
+      "observe_source": "Row 180: 707763 BasePoints -21+1 = -20; 706653 +25% ALL_EFFECTS on Spirit mask (c0 25); dummy 1.1428571429. Expected: dummy speed 0.9142857 -> 0.8571429."
+    },
+    {
+      "spell": 807864,
+      "name": "807864 hunt_reach",
+      "kind": "metric_delta",
+      "variant": "hunt_reach",
+      "label_suffix": "hunt_reach",
+      "quote": "Increases the range of your Spirit spells by $s1 yds.",
+      "gate_spell": 807864,
+      "trigger_spell": 707763,
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "dummy_distance": 20,
+      "metric": "aura",
+      "fields": {
+        "spell": 707763
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "observe_source": "Row 374: 707763 radius 13 = 10 yd; 807864 +20 (c0 20). Expected: 707763 on dummy at 20 yd 0 -> 1; at 35 yd stays 0."
+    },
+    {
+      "spell": 807864,
+      "name": "807864 hunt_beyond",
+      "kind": "metric_delta",
+      "variant": "hunt_beyond",
+      "label_suffix": "hunt_beyond",
+      "quote": "Increases the range of your Spirit spells by $s1 yds.",
+      "gate_spell": 807864,
+      "trigger_spell": 707763,
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "dummy_distance": 35,
+      "metric": "aura",
+      "fields": {
+        "spell": 707763
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "observe_source": "Row 374: 707763 radius 13 = 10 yd; 807864 +20 (c0 20). Expected: 707763 on dummy at 20 yd 0 -> 1; at 35 yd stays 0."
+    },
+    {
+      "spell": 707661,
+      "name": "707661 javelin_replaces",
+      "kind": "metric_delta",
+      "variant": "javelin_replaces",
+      "label_suffix": "javelin_replaces",
+      "quote": "Transforms your Throw Weapon into Javelin Toss",
+      "trigger_spell": 60235,
+      "gate_spell": 707661,
+      "target": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 804136
+      },
+      "before_expected": 804136,
+      "expected": 504217,
+      "expected_gain": -299919,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Row 194: AscensionTalentReplacementData.h:67; 707661 s1 5 (c0). Expected: 804136 -> 504217; crit +5.",
+      "specialization": 1,
+      "learn_after_specialization": [
+        804136
+      ]
     }
   ],
   "player_observations": [],
