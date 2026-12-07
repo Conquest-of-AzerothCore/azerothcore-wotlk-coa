@@ -6862,6 +6862,39 @@
       "setup_only_after": true,
       "setup_target": "caster",
       "setup_wait_ms": 1600
+    },
+    {
+      "spell": 560568,
+      "name": "Electrifying Aura 560568 (does not stack with N'zoth's Cunning 300888: the caster Nature spell crit stays +3, not +6)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 3,
+      "expected": 3,
+      "tolerance": 0.01,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Electrifying Aura 560568 is in spell_group 2113015 (CoA class auras: crit:SPELL_AURA_MOD_CRIT_PCT, stack_rule 1) and in 2000181 (stack_rule 3) with N'zoth's Cunning 300888 (Effect[0] APPLY_AREA_AURA_RAID aura 290 MOD_CRIT_PCT BasePoints 2 + 1 = +3%, nothing else). 300888 is held on the caster in both phases (pending rev_20261122_01_coa_class_buff_cross_class_categories.sql, rev_20260908_05_guardian_completion.sql): the before phase reads +3 from it alone, the after phase learns 560568 and reads +3 (stacked would be +6).",
+      "gate_spell": 560568,
+      "expected_gain": 0,
+      "phase_auras": [
+        [
+          300888,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
