@@ -101,7 +101,8 @@
   },
   {
     "spell": 300886,
-    "clause": "Roar with barbaric fury, increasing the Agilty of nearby party and raid members by $s1 for $d.",
+    "clause": "Roar with barbaric fury, increasing the Agility of nearby party and raid members by $s1 for $d.",
+    "dbc_clause": "Roar with barbaric fury, increasing the Agilty of nearby party and raid members by $s1 for $d.",
     "labels": [
       "300886 behaviour_metric_delta agility"
     ],
@@ -488,7 +489,8 @@
   },
   {
     "spell": 560446,
-    "clause": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
+    "clause": "Damage dealt by Ancestral Strike and Crush now scales with your Strength, adding damage equal to 30% of your Strength.",
+    "dbc_clause": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
     "labels": [],
     "kind": "claim",
     "text_source": {
