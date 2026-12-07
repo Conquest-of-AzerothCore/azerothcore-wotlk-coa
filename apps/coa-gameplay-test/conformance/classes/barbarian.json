@@ -9506,6 +9506,29 @@
       "observe_source": "707764 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT misc 127 (all schools), area aura on enemies (Effect 129), BasePoints 14 + 1 = +15% ($s1; Spell.dbc). The PvP-flagged enemy player (a level 60 mage, regeneration off) has its mana set to 1000 at the start of each phase and casts Arcane Explosion 10202 (instant, TargetA 22 around itself, Arcane, ManaCostPercentage 22): SpellInfo::CalcPowerCost takes 22% of the base mana 1213 (player_class_stats (8, 60); 19% of it is the 230 Fireball cost of the enemy_cost entry) = 266, so the uncast before phase reads 1000 - 266 = 734 mana; after a real cast of the Spirit the cost is int32(266 x 1.15) = 305, read 695 against 1000 - 266 x 1.15 = 694.1 within 1 (the cost truncates)."
     },
     {
+      "spell": 574321,
+      "name": "Spear Thrower (Throw Weapon resets the Spears' cooldown at 30%)",
+      "kind": "cooldown_reset_rate",
+      "label_suffix": "reset_rate",
+      "quote": "Casting Throw Weapon now has a $h% chance to reset the cooldown of your Spears.",
+      "talent": 574321,
+      "trigger_spell": 572614,
+      "reset_spell": 503406,
+      "chance_pct": 30,
+      "control_casts": 36,
+      "casts": 1550,
+      "parts": 9,
+      "cast_wait_ms": 2800,
+      "cast_power": 100,
+      "trial_casts": true,
+      "prime_casts": [
+        503406
+      ],
+      "prime_wait_ms": 1600,
+      "dummy_distance": 10,
+      "observe_source": "$h = 30 (574321 ProcChance 30, Spell.dbc /srv/coa/server-data/dbc). AscensionBarbarian.cpp HandleAscensionBarbarianCast: a non-triggered cast of a SpellFamilyName 18 spell with SpellFamilyFlags[1] 0x00040000 (Throw Weapon 572614: 262144) while the caster has 574321 rolls 30% (SPELLMOD_CHANCE_OF_SUCCESS of 574321 applied) and calls Player::RemoveSpellCooldown(id, true) (one SMSG_CLEAR_COOLDOWN 0x1DE each) for every spell in the cooldown map whose rank chain starts at 804137 (Headhunter's Spear; 503406 is its rank 6, spell_ranks), 500984, 560881 or 804139; a Spear not in the cooldown map is not reset, so each trial primes Headhunter's Spear 503406 (instant, 0 Energy, RecoveryTime 6000 ms, SpellFamilyFlags[1] 4, so it does not roll itself): the harness resets its cooldown (one fixture SMSG_CLEAR_COOLDOWN of 503406, subtracted, exactly one per trial in the control) and the caster casts it at the dummy 1600 ms (GCD 1500, category 133) before Throw Weapon (45 Energy, refilled to 100; 2500 ms cast, so it finishes about 4100 ms after the prime, inside the Spear's 6000 ms cooldown). Trials are completed Throw Weapon casts (trial_casts: the roll is on the cast). Control: 36 casts per part before 574321 is learned; treatment 9 pooled parts x 1550 casts = 13950 >= 13936 trials of the G-20 band at 30%. Dummy at 10 yd (Throw Weapon RangeIndex 54: 5-30 yd)."
+    },
+    {
       "spell": 712467,
       "name": "Spirit of War (the enemy mage's Fire spell critical strike chance -10)",
       "kind": "metric_delta",
