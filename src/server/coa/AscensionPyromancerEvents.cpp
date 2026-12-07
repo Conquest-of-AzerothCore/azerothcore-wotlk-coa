@@ -11,6 +11,7 @@
 namespace
 {
 using namespace AscensionPyromancer;
+constexpr float ShieldedByFlamesSpiritShare = 0.30f;
 class aura_ascension_pyromancer_event : public AuraScript
 {
     PrepareAuraScript(aura_ascension_pyromancer_event);
@@ -205,7 +206,9 @@ class aura_ascension_pyromancer_event : public AuraScript
             Resource(player, HeatAura, urand(1, 3));
             break;
         case 704275:
-            Copy(player, e.GetActionTarget(), 704277, CalculatePct(healing, Amount(id)));
+            Copy(player, e.GetActionTarget(), 704277,
+                 CalculatePct(healing, Amount(id)) +
+                     uint32(ShieldedByFlamesSpiritShare * std::max(0.0f, player->GetStat(STAT_SPIRIT))));
             break;
         case 704800:
             Cast(player, player, 503803);
