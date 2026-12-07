@@ -7215,6 +7215,104 @@
       "fixture": {
         "spell_power": 20000
       }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705646,
+      "quote": "Increases the damage of your",
+      "observe_spell": 567520,
+      "name": "Superconductor 705646 (Arm of Thorim damage +1 percent per Static: 100 Static gives +100 percent)",
+      "variant": "static_100",
+      "label_suffix": "static_100",
+      "expected": 2.0,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705646
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "expected_source": "705646 Effect[0] is turned into a SPELL_AURA_DUMMY of 1 percent per Static by resource_talent_contracts (AscensionResourceTalents.cpp ResourceTalentPercentPerStack = 1; DBC Effect[0] BasePoints 0 + DieSides 1 = $s1 = 1); stormbringer_superconductor (OnSpellCalculatedTarget) multiplies the Arm of Thorim hit by 1 + Static x 1 / 100 (code is no expectation: the tooltip reads +1% per Static depleted, and Arm of Thorim 567520 depletes all Static, AscensionCustomResourceData.h:521). Arm hits at the dummy with Static 100 held (803102 set before each cast), 823764, non-critical, +20000 spell power so the stat part dominates the die, without and with 705646 learned: ratio 2.0.",
+      "parts": 3,
+      "learn": [
+        567520
+      ],
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705646,
+      "quote": "Increases the damage of your",
+      "observe_spell": 567520,
+      "name": "Superconductor 705646 (Arm of Thorim damage +1 percent per Static: 50 Static gives +50 percent)",
+      "variant": "static_50",
+      "label_suffix": "static_50",
+      "expected": 1.5,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            50
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705646
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            50
+          ]
+        ]
+      },
+      "expected_source": "705646 Effect[0] is turned into a SPELL_AURA_DUMMY of 1 percent per Static by resource_talent_contracts (AscensionResourceTalents.cpp ResourceTalentPercentPerStack = 1; DBC Effect[0] BasePoints 0 + DieSides 1 = $s1 = 1); stormbringer_superconductor (OnSpellCalculatedTarget) multiplies the Arm of Thorim hit by 1 + Static x 1 / 100 (code is no expectation: the tooltip reads +1% per Static depleted, and Arm of Thorim 567520 depletes all Static, AscensionCustomResourceData.h:521). Arm hits at the dummy with Static 50 held (803102 set before each cast), 823764, non-critical, +20000 spell power so the stat part dominates the die, without and with 705646 learned: ratio 1.5.",
+      "parts": 5,
+      "learn": [
+        567520
+      ],
+      "fixture": {
+        "spell_power": 20000
+      }
     }
   ],
   "player_observations": [],
