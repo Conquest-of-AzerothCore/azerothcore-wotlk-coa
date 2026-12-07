@@ -144,7 +144,7 @@ struct npc_ascension_pyromancer_summon : public ScriptedAI
         if (!firstShield && length < .0001f)
             return;
         firstShield = false;
-        uint32 maximum = sSpellMgr->GetSpellInfo(706855)->Effects[0].ChainTarget;
+        uint32 maximum = sSpellMgr->GetSpellInfo(706855)->MaxAffectedTargets;
         if (!maximum)
             maximum = 5;
         for (Unit* ally : Allies(player, me, std::sqrt(length) + 3, 40))
