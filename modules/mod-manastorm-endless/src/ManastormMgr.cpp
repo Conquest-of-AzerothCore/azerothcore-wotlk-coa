@@ -3407,6 +3407,7 @@ namespace
     // The roll is owned by OnUnitDeath(), matching the kill-associated
     // trash Heart behavior while boss Hearts remain HP-threshold driven.
     constexpr uint32 HEART_TRASH_CHANCE_PCT = 75;
+    constexpr std::size_t MAX_ACTIVE_HEARTS_PER_RUN = 24;
 
     // A death-triggered trash Heart is launched by a short-lived built-in
     // WORLD_TRIGGER. At the recovered 991507 speed, two seconds is ample
@@ -5921,6 +5922,8 @@ void ManastormMgr::ScheduleStageCreatureActivation(
     if (!map)
         return;
 
+    constexpr std::size_t STAGE_ACTIVATION_IMMEDIATE_CAP = 32;
+
     float const immediateRange = std::max(
         STAGE_ACTIVATION_IMMEDIATE_RANGE,
         map->GetVisibilityRange());
@@ -5936,6 +5939,7 @@ void ManastormMgr::ScheduleStageCreatureActivation(
     {
         ObjectGuid Guid;
         float DistanceSq = 0.0f;
+        bool WithinImmediateRange = false;
     };
 
     std::vector<DeferredActivation> deferred;
@@ -5956,51 +5960,45 @@ void ManastormMgr::ScheduleStageCreatureActivation(
             continue;
         }
 
-        bool isImmediate =
-            !immediateObjectiveGuid.IsEmpty() &&
-            guid == immediateObjectiveGuid;
-
-        float nearestDistSq =
-            std::numeric_limits<float>::max();
-
-        if (!isImmediate)
-        {
-            for (Player const* member : stageMembers)
-            {
-                if (!member)
-                    continue;
-
-                float const dx =
-                    creature->GetPositionX() - member->GetPositionX();
-
-                float const dy =
-                    creature->GetPositionY() - member->GetPositionY();
-
-                float const distSq = (dx * dx) + (dy * dy);
-                nearestDistSq = std::min(nearestDistSq, distSq);
-
-                if (creature->IsWithinDist2d(
-                        member,
-                        immediateRange))
-                {
-                    isImmediate = true;
-                    break;
-                }
-            }
-        }
-
-        if (isImmediate)
+        if (!immediateObjectiveGuid.IsEmpty() &&
+            guid == immediateObjectiveGuid)
         {
             if (ActivateStageCreature(creature, run))
                 ++healthScaledCount;
+            continue;
         }
-        else
+
+        bool withinImmediateRange = false;
+        float nearestDistSq =
+            std::numeric_limits<float>::max();
+
+        for (Player const* member : stageMembers)
         {
-            deferred.push_back(
-                DeferredActivation{
-                    guid,
-                    nearestDistSq});
+            if (!member)
+                continue;
+
+            float const dx =
+                creature->GetPositionX() - member->GetPositionX();
+
+            float const dy =
+                creature->GetPositionY() - member->GetPositionY();
+
+            float const distSq = (dx * dx) + (dy * dy);
+            nearestDistSq = std::min(nearestDistSq, distSq);
+
+            if (creature->IsWithinDist2d(
+                    member,
+                    immediateRange))
+            {
+                withinImmediateRange = true;
+            }
         }
+
+        deferred.push_back(
+            DeferredActivation{
+                guid,
+                nearestDistSq,
+                withinImmediateRange});
     }
 
     std::sort(
@@ -6009,14 +6007,39 @@ void ManastormMgr::ScheduleStageCreatureActivation(
         [](DeferredActivation const& left,
            DeferredActivation const& right)
         {
+            if (left.WithinImmediateRange !=
+                right.WithinImmediateRange)
+            {
+                return left.WithinImmediateRange;
+            }
+
             if (left.DistanceSq != right.DistanceSq)
                 return left.DistanceSq < right.DistanceSq;
 
             return left.Guid < right.Guid;
         });
 
+    std::size_t immediateActivated = 0;
+
     for (DeferredActivation const& entry : deferred)
+    {
+        if (entry.WithinImmediateRange &&
+            immediateActivated < STAGE_ACTIVATION_IMMEDIATE_CAP)
+        {
+            Creature* creature = map->GetCreature(entry.Guid);
+            if (!creature)
+                continue;
+
+            if (ActivateStageCreature(creature, run))
+            {
+                ++healthScaledCount;
+                ++immediateActivated;
+            }
+            continue;
+        }
+
         run.EnqueuePendingActivationCreature(entry.Guid);
+    }
 }
 
 bool ManastormMgr::PrepareStage(
@@ -8203,6 +8226,12 @@ bool ManastormMgr::TrySpawnTrashHeart(
             creature->GetGUID()) ||
         urand(1, 100) >
             HEART_TRASH_CHANCE_PCT)
+    {
+        return false;
+    }
+
+    if (run.GetActiveHeartGuids().size() >=
+        MAX_ACTIVE_HEARTS_PER_RUN)
     {
         return false;
     }
@@ -11644,8 +11673,22 @@ ManastormRun const* ManastormMgr::GetRunForGuid(ObjectGuid::LowType guid) const
     return runItr != _runs.end() ? runItr->second.get() : nullptr;
 }
 
+ManastormRun const* ManastormMgr::FindActiveRunForMap(Map const* map) const
+{
+    if (!map || !map->IsScriptedPrivateInstance())
+        return nullptr;
+
+    return FindStageRun(map->GetId(), map->GetInstanceId());
+}
+
 ManastormRun* ManastormMgr::GetRunForStage(
     uint32 mapId, uint32 instanceId)
+{
+    return FindStageRun(mapId, instanceId);
+}
+
+ManastormRun* ManastormMgr::FindStageRun(
+    uint32 mapId, uint32 instanceId) const
 {
     if (!instanceId || !_activeRunCount.load(std::memory_order_relaxed))
         return nullptr;

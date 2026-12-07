@@ -7,7 +7,7 @@ the step loses its `target`. The entry needs the caster as its target and refuse
 
 The option adds the `item_enchantment` read ({item, slot}: the enchantment id in that slot of the item) as `state`
 evidence, promised by "reinforce", "enchant" or "engrave". It also adds `item_enchantment_duration` ({item, slot}:
-the remaining milliseconds of that enchantment, ADR 1567) as `state` evidence, promised by "hour" or "hr".
+the remaining milliseconds of that enchantment, ADR 1622) as `state` evidence, promised by "hour" or "hr".
 
 Named point: `trigger_cast` (the trigger cast step).
 

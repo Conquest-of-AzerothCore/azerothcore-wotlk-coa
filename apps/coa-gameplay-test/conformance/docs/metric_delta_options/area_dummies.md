@@ -8,7 +8,7 @@ in the same cast; the entry reads one of them through
 
 Named point: `fixtures` (the extra creatures).
 
-`phase_auras` and `after_auras` may set an aura on or by an area dummy (ADR 1569): `on` or `by` is `area1`, `area2`,
+`phase_auras` and `after_auras` may set an aura on or by an area dummy (ADR 1624): `on` or `by` is `area1`, `area2`,
 ... up to the number of area dummies; without `area_dummies` the unit is refused. Surging Slash 705579 (Runemaster
 claim 199) stuns `area1` with Stun 2880 in the after phase to read that 803736 does not chain to a controlled enemy.
 
@@ -52,6 +52,15 @@ metric, works with `area_sum`, and refuses `relocate_before_trigger`, `relocate_
 
 Sun Cleric: Hope 680637 `split_radius` (570187 radius 8 yd, dummy entry 36 reach 1.275 yd, leeway: edge 11.935 yd,
 mentor D-259).
+
+`"center": "dummy"` (ADR 1584, provisional) places the edge around the dummy, for a hit spell a creature casts at the
+dummy's position (a DEST area search centred there): `area1` and `area2` stand beyond the dummy on its line, at the
+dummy's distance plus their planned distance, the dummy's position is read with the others, and the verdict measures
+the 3D distances from the dummy. It needs `fields.caster_entry` (the creature whose hits are read on `area1` and
+`area2`), refuses `leeway`, and lifts the rule that setup casts target the dummy.
+
+Tinker: Molten Grenade Turret 706692 `grenade_radius` (706694 radius 8 yd, cast by the player-controlled Sentry
+Turret 50046 at its focus, dummy entry 36 reach 1.275 yd: edge 9.275 yd from the dummy).
 
 ## Placed form (ADR 1307, provisional)
 

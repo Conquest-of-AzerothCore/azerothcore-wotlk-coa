@@ -1499,7 +1499,13 @@ bool Player::TeleportTo(uint32 mapid, float x, float y, float z, float orientati
 
     // don't let enter battlegrounds without assigned battleground id (for example through areatrigger)...
     if (!InBattleground() && mEntry->IsBattlegroundOrArena())
-        return false;
+    {
+        if (!IsGameMaster())
+            return false;
+
+        if (FindMap() && !FindMap()->IsBattlegroundOrArena())
+            SetEntryPoint();
+    }
 
     // pussywizard: arena spectator, prevent teleporting from arena to instance/etc
     if (GetMapId() != mapid && IsSpectator() && mEntry->Instanceable())
@@ -6292,7 +6298,10 @@ void Player::CheckAreaExploreAndOutdoor()
 
     if (offset >= PLAYER_EXPLORED_ZONES_SIZE)
     {
-        LOG_ERROR("entities.player", "Wrong area flag {} in map data for (X: {} Y: {}) point to field PLAYER_EXPLORED_ZONES_1 + {} ( {} must be < {} ).", areaEntry->flags, GetPositionX(), GetPositionY(), offset, offset, PLAYER_EXPLORED_ZONES_SIZE);
+        LOG_DEBUG("entities.player",
+            "Area {} explore bit {} at (X: {} Y: {}) points to field PLAYER_EXPLORED_ZONES_1 + {} ({} must be < {}).",
+            areaEntry->ID, areaEntry->exploreFlag, GetPositionX(), GetPositionY(),
+            offset, offset, PLAYER_EXPLORED_ZONES_SIZE);
         return;
     }
 

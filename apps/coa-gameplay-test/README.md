@@ -582,6 +582,9 @@ assert stable maximums and final levels when testing damage coefficients.
 | `encounter_start` | Player `actor`, `boss_entry`, optional `radius` (yards, default 100, maximum 200): finds the nearest living creature of that entry in the actor's phase and starts recording its [encounter timeline](#encounter-timelines). It fails at once with `encounter_start found no creature <entry> within <radius> yards` when none is in range. A scenario has at most one; the case runs exclusively because the recorder is process-global. |
 | `leave_group` | Player `actor`: native `CMSG_GROUP_DISBAND` leave request; fails if the player stays grouped. |
 | `ignore` | Player `actor`, player `target`: adds `target` to the actor's ignore list through `PlayerSocial`. |
+| `befriend` | Player `actor`, player `target`: adds `target` to the actor's friend list through `PlayerSocial`. |
+| `add_friend` | Player `actor`, player `target`: sends `CMSG_ADD_FRIEND` with the target's name through the native handler and requires the target on the friend list afterwards. |
+| `remove_friend` | Player `actor`, player `target`: sends `CMSG_DEL_FRIEND` for the target through the native handler. |
 | `die` | Player `actor`: fixture death through self damage equal to current health; the body stays unreleased. `pet: true` kills the actor's current pet the same way. |
 | `release_spirit` | Player `actor`: native `CMSG_REPOP_REQUEST` for an unreleased body; fails if the player is neither a ghost nor alive afterwards. |
 | `cast_charm` | Same fields: native pet-cast handler, with the charmed unit as the default target. `pet: true` casts from the player's pet instead. |
@@ -752,7 +755,11 @@ plain money price, `-1` when the shelves do not hold that item): the honor, aren
 price a client reads from its own ItemExtendedCost.dbc.
 `who_count` counts players in the actor's last native Who response; `who_class` requires a player `target`
 and returns that player's class ID, or zero if absent. These inspect packets from socketless test sessions,
-not client packet delivery. Masks use native Who bits (`1 << classID`, `1 << raceID`), with class 32 in bit zero;
+not client packet delivery. `friend_status` and `friend_area` require another player `target` and return the
+status and zone `SocialMgr::GetFriendInfo` reports to the actor for that friend (`0` when it shows offline).
+`friend_notices` requires `target` and `notice` (`online` or `offline`) and counts the `SMSG_FRIEND_STATUS`
+notices of that kind the actor received about the target.
+Masks use native Who bits (`1 << classID`, `1 << raceID`), with class 32 in bit zero;
 omitted masks mean all. The custom-class scenario expects ordinary player RBAC, including faction separation.
 `player_class` reads the player's current class byte and `cached_class` the class the character cache holds,
 which is what name queries tell other clients. `at_login_flag` requires an `AtLoginFlags` value as `id` and
@@ -1479,6 +1486,7 @@ Each event has a `source_entry` (the creature entry of its source, 0 for players
 | `evade` | A creature entering evade mode, `value` the native evade reason. |
 | `spawn` | A creature added to the world, including summons. |
 | `boss_state` | An instance boss state change, `value` the new `EncounterState`. |
+| `aura_stack` | A changed stack count (`Aura::SetStackAmount`, also through `ModStackAmount`): the aura's caster, the unit carrying it, `value` the new count, `previous` the count before. |
 
 Timeline metrics read the recording on `snapshot` and `assert`; their `actor` is required but not used. Each takes
 `event`, optional `spell`, `source_entry`, `target_actors` and `exclude_target_actors` (lists of scenario actor

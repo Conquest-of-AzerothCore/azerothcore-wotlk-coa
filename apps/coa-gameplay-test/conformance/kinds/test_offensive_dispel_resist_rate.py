@@ -1,9 +1,10 @@
 import unittest
 
 from behaviours import STRIKER, behaviour_scenario
-from kinds.offensive_dispel_resist_rate import (CONTROL, GATE_OFF, TREATMENT, arm_risk, arm_trials,
-                                                clamped_survive_rate, gate_label, offensive_dispel_resist_spec,
-                                                offensive_dispel_resist_verdict, read_label)
+from kinds.offensive_dispel_resist_rate import (CONTROL, GATE_OFF, TREATMENT, TREATMENT_CONTROL, arm_risk,
+                                                arm_trials, clamped_survive_rate, gate_label,
+                                                offensive_dispel_resist_spec, offensive_dispel_resist_verdict,
+                                                read_label)
 from profile import CASTER, DBC_DIR, load_class_file
 import run
 from test_behaviours import FakeRun, base_verdict
@@ -229,6 +230,86 @@ class OffensiveDispelResistRateTests(unittest.TestCase):
                 {**GATED_ENTRY, 'gate_auras': [[500706, False]]}):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 scenario_of(bad)
+
+
+UNDISPELLABLE_ENTRY = {
+    'spell': 502537, 'kind': 'offensive_dispel_resist_rate', 'variant': 'undispellable',
+    'label_suffix': 'undispellable', 'name': 'Nanobot Cleanser', 'quote': "can't be dispelled",
+    'buff_spell': 502537, 'control_buff_spell': 48161, 'target': ALLY}
+
+
+def tinker_scenario_of(entry: dict):
+    return behaviour_scenario(load_class_file(28), entry)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class UndispellableBuffTests(unittest.TestCase):
+    def test_the_control_dispels_the_magic_buff_and_the_treatment_holds_both_buffs_in_each_trial(self):
+        scenario, [expectation] = tinker_scenario_of(UNDISPELLABLE_ENTRY)
+        steps = run.validate(scenario)['steps']
+        model = expectation.model
+        self.assertEqual(model['arms'], [CONTROL, TREATMENT_CONTROL, TREATMENT])
+        self.assertEqual(model['rates'], {CONTROL: 0.0, TREATMENT: 1.0, TREATMENT_CONTROL: 0.0})
+        self.assertEqual(model['control_buff_spell'], 48161)
+        self.assertEqual(expectation.displayed, '1.0000')
+        learn = next(index for index, step in enumerate(steps)
+                     if step['action'] == 'learn' and step.get('spell') == 502537)
+        applied = [(index, step['spell']) for index, step in enumerate(steps)
+                   if step['action'] == 'set_aura' and step.get('stacks') == 1]
+        self.assertEqual({spell for index, spell in applied if index < learn}, {48161})
+        self.assertEqual(sum(spell == 502537 for index, spell in applied if index > learn), model['trials'][TREATMENT])
+        self.assertEqual(sum(spell == 48161 for index, spell in applied if index > learn), model['trials'][TREATMENT])
+        dispels = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['actor'] == STRIKER]
+        self.assertEqual(len(dispels), model['trials'][CONTROL] + model['trials'][TREATMENT])
+        first = next(index for index in dispels if index > learn)
+        self.assertEqual([(step['label'], step['spell']) for step in steps[first + 1:first + 3]],
+                         [(read_label(model['prefix'], TREATMENT, 1), 502537),
+                          (read_label(model['prefix'], TREATMENT_CONTROL, 1), 48161)])
+        self.assertIn('Dispel 0', scenario['contract'])
+
+    def test_a_held_buff_beside_a_dispelled_control_passes(self):
+        _, [expectation] = tinker_scenario_of(UNDISPELLABLE_ENTRY)
+        rates = {CONTROL: 0.0, TREATMENT_CONTROL: 0.0, TREATMENT: 1.0}
+        verdict = offensive_dispel_resist_verdict(base_verdict(expectation),
+                                                  seeded_runs(expectation.model, rates, 2), expectation.model)
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertEqual(verdict.measured, 1.0)
+
+    def test_a_dispelled_buff_or_a_dispel_that_never_lands_alerts(self):
+        _, [expectation] = tinker_scenario_of(UNDISPELLABLE_ENTRY)
+        for rates in ({CONTROL: 0.0, TREATMENT_CONTROL: 0.0, TREATMENT: 0.9},
+                      {CONTROL: 0.0, TREATMENT_CONTROL: 0.0, TREATMENT: 0.0},
+                      {CONTROL: 0.0, TREATMENT_CONTROL: 1.0, TREATMENT: 1.0},
+                      {CONTROL: 1.0, TREATMENT_CONTROL: 0.0, TREATMENT: 1.0}):
+            with self.subTest(rates=rates):
+                verdict = offensive_dispel_resist_verdict(base_verdict(expectation),
+                                                          seeded_runs(expectation.model, rates, 2), expectation.model)
+                self.assertEqual(verdict.status, 'alert', verdict.explanation)
+
+    def test_a_missing_control_read_in_a_treatment_trial_is_unmeasured(self):
+        _, [expectation] = tinker_scenario_of(UNDISPELLABLE_ENTRY)
+        runs = seeded_runs(expectation.model, {CONTROL: 0.0, TREATMENT_CONTROL: 0.0, TREATMENT: 1.0}, 2)
+        runs[1].values.pop(read_label(expectation.model['prefix'], TREATMENT_CONTROL, 3))
+        verdict = offensive_dispel_resist_verdict(base_verdict(expectation), runs, expectation.model)
+        self.assertEqual(verdict.status, 'unmeasured')
+
+    def test_refuses_a_dispellable_buff_a_bad_control_or_a_rate_other_than_held(self):
+        for bad in ({**UNDISPELLABLE_ENTRY, 'buff_spell': 48161, 'control_buff_spell': 1243},
+                    {**UNDISPELLABLE_ENTRY, 'control_buff_spell': 803449},
+                    {**UNDISPELLABLE_ENTRY, 'control_buff_spell': 502537},
+                    {**UNDISPELLABLE_ENTRY, 'treatment_resist_pct': 50},
+                    {**UNDISPELLABLE_ENTRY, 'control_resist_pct': 20},
+                    {**UNDISPELLABLE_ENTRY, 'learn': [520326], 'gate_cast': 520326},
+                    {**{key: value for key, value in UNDISPELLABLE_ENTRY.items() if key != 'control_buff_spell'},
+                     'treatment_resist_pct': 100}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                tinker_scenario_of(bad)
+
+    def test_without_a_control_buff_the_model_keeps_two_arms(self):
+        _, [expectation] = scenario_of(BASE_ENTRY)
+        self.assertEqual(expectation.model['arms'], [CONTROL, TREATMENT])
+        self.assertNotIn('control_buff_spell', expectation.model)
+        self.assertNotIn(TREATMENT_CONTROL, expectation.model['rates'])
 
 
 if __name__ == '__main__':

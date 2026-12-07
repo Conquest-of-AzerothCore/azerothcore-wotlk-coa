@@ -21,7 +21,7 @@ With `leeway: true` (ADR 1190) the edge adds the player caster's area leeway, co
 the base rate 1, the caster's `run_speed_rate` is read with the geometry and the judge recomputes the leeway from it.
 Run mode is required by construction (no movement step; the harness sets no walking flag), and the verdict says so.
 
-With `caster_auras` (a list of distinct spell ids, ADR 1572) each aura is set on the caster (one stack) right before
+With `caster_auras` (a list of distinct spell ids, ADR 1627) each aura is set on the caster (one stack) right before
 every cast of `cast_spell` in both arms, a named precondition fixture of the cast: a form a spell needs (Runeshroud
 500288 for Whisperwind 807823) stays on through both arms, where a `setup_casts` toggle would switch it off again in
 the treatment arm. Without the key the scenario is unchanged.

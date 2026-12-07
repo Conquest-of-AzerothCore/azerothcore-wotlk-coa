@@ -1983,6 +1983,7 @@ class ValueSpellRollTest(unittest.TestCase):
 from test_script_hit_engage import ScriptHitEngageTests  # noqa: E402,F401
 from test_script_hit_relocate import ScriptHitRelocateTests  # noqa: E402,F401
 from test_tooltip_corrections import OnlyInsertedTests, TooltipCorrectionTests  # noqa: E402,F401
+from test_rank_hit_ranged_requirement import ChargeRestoreTests, RangedRequirementTests  # noqa: E402,F401
 
 
 

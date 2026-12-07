@@ -17,7 +17,7 @@ Source key (paths are relative to P unless they start with `docs/`, `src/`, `app
 | BASE | `c1/base/report.md` (the failing Runemaster scenarios classified on `origin/main`) |
 | M-n | `mentor/m<n>-decisions.md` (mentor batches) |
 | COST | `final/cost.json` |
-| ADR n | `docs/adr/conformance/runemaster/n-*.md` (Runemaster) or `docs/adr/n-*.md` (shared, provisional 1560-1573) |
+| ADR n | `docs/adr/conformance/runemaster/n-*.md` (Runemaster) or `docs/adr/n-*.md` (shared, provisional 1615-1628) |
 
 ## 1. Scope
 
@@ -34,7 +34,7 @@ Source key (paths are relative to P unless they start with `docs/`, `src/`, `app
   `src/server/coa/` (four `AscensionRunemaster*`, the shared `AscensionClassMechanics.cpp` and the harness
   `CoAGameplayTest.cpp`), no file of `ENGINE_FILES`, 9 pending SQL files, 20 regression scenarios under
   `apps/coa-gameplay-test/scenarios/`, 40 files under `apps/coa-gameplay-test/conformance`, `run.py` and the
-  gameplay-test README, the Runemaster ADR folder and the shared ADRs 1560 to 1573 (`origin/main` highest is 1558 at
+  gameplay-test README, the Runemaster ADR folder and the shared ADRs 1615 to 1628 (`origin/main` highest is 1558 at
   `91a12e9f5d`, fetched 2026-12-06).
 
 ## 2. Coverage by final evidence
@@ -152,7 +152,7 @@ names differ. Recheck the names at PR time. The files need the `sql-change-autho
 - No file of `ENGINE_FILES` (guide 14.5) is in the diff.
 - `src/server/coa/AscensionClassMechanics.cpp` (shared CoA file, F-6): the removed override applied to the Runeblade
   root 707141 only.
-- `src/server/coa/CoAGameplayTest.cpp` (shared harness file, ADR 1567): the read-only item enchantment duration read, a
+- `src/server/coa/CoAGameplayTest.cpp` (shared harness file, ADR 1622): the read-only item enchantment duration read, a
   G-39 tool extension (mentor M-6-4).
 
 A shared CoA file makes the source stage print the advisory rerun of every finished class (guide 14.5, ADR 1439). The
@@ -203,28 +203,30 @@ Not on the list: the Q-rm-10 text (B chose the server value), the Q-rm-11 text (
 
 ## 5. Tool extensions and gaps
 
-### 5.1 Shared conformance ADRs added during the Runemaster pass (provisional numbers 1560-1573)
+### 5.1 Shared conformance ADRs added during the Runemaster pass (provisional numbers 1615-1628)
 
 All fourteen are `proposed`, with provisional numbers; guide 14.4 renumbers a PR's shared ADRs to the next free numbers
-just before merge. `origin/main` ends at 1558 (fetched 2026-12-06), so 1560-1573 do not collide today; 1559 is unused.
-No renumbering was done.
+just before merge. They were written as 1560-1573 while `origin/main` ended at 1558; when `origin/main` 8c9f01a522
+(ends at 1610) was merged on 2026-12-07 those numbers collided with main's 1560-1573, so they were renumbered to
+1615-1628 (old number + 55), with every reference in the class file, the guide pages and the ADR files. The lane T ADRs
+1611-1614 did not collide.
 
 | ADR | Title |
 |---|---|
-| [1560](../../1560-a-proc-cast-trigger-can-restore-its-charges.md) | A proc cast trigger can restore its charges |
-| [1561](../../1561-critical-proc-trials-can-exclude-echo-casts.md) | Critical proc trials can exclude the echo casts of the trigger |
-| [1562](../../1562-a-school-lockout-with-a-cast-time-is-timed-from-its-onset.md) | A school lockout with a cast time is timed from its onset |
-| [1563](../../1563-an-out-of-combat-condition-engages-after-the-allowed-cast.md) | An out-of-combat condition engages after the allowed cast |
-| [1564](../../1564-a-threat-redirect-can-send-the-casters-threat-to-its-target.md) | A threat redirect can send the caster's threat to its target |
-| [1565](../../1565-a-tick-period-can-count-aura-applications.md) | A tick period can count aura applications |
-| [1566](../../1566-a-dispel-count-can-read-buffs-stolen-from-an-enemy.md) | A dispel count can read buffs stolen from an enemy |
-| [1567](../../1567-an-item-enchantment-can-show-its-remaining-duration.md) | An item enchantment can show its remaining duration |
-| [1568](../../1568-an-internal-cooldown-gate-can-force-its-roll-past-certainty.md) | An internal cooldown gate can force its roll past certainty |
-| [1569](../../1569-a-phase-aura-can-be-set-on-an-area-dummy.md) | A phase aura can be set on an area dummy |
-| [1570](../../1570-a-proc-entry-can-stop-the-native-roll-of-a-held-aura.md) | A proc entry can stop the native roll of a held aura |
-| [1571](../../1571-total-stats-promise-a-stat-read.md) | "Total stats" and "all stats" promise a stat read |
-| [1572](../../1572-a-radius-edge-can-hold-caster-auras-for-each-cast.md) | A radius edge can hold caster auras for each cast |
-| [1573](../../1573-a-debuff-resist-rate-can-hold-treatment-auras.md) | A debuff resist rate can hold treatment auras |
+| [1615](../../1615-a-proc-cast-trigger-can-restore-its-charges.md) | A proc cast trigger can restore its charges |
+| [1616](../../1616-critical-proc-trials-can-exclude-echo-casts.md) | Critical proc trials can exclude the echo casts of the trigger |
+| [1617](../../1617-a-school-lockout-with-a-cast-time-is-timed-from-its-onset.md) | A school lockout with a cast time is timed from its onset |
+| [1618](../../1618-an-out-of-combat-condition-engages-after-the-allowed-cast.md) | An out-of-combat condition engages after the allowed cast |
+| [1619](../../1619-a-threat-redirect-can-send-the-casters-threat-to-its-target.md) | A threat redirect can send the caster's threat to its target |
+| [1620](../../1620-a-tick-period-can-count-aura-applications.md) | A tick period can count aura applications |
+| [1621](../../1621-a-dispel-count-can-read-buffs-stolen-from-an-enemy.md) | A dispel count can read buffs stolen from an enemy |
+| [1622](../../1622-an-item-enchantment-can-show-its-remaining-duration.md) | An item enchantment can show its remaining duration |
+| [1623](../../1623-an-internal-cooldown-gate-can-force-its-roll-past-certainty.md) | An internal cooldown gate can force its roll past certainty |
+| [1624](../../1624-a-phase-aura-can-be-set-on-an-area-dummy.md) | A phase aura can be set on an area dummy |
+| [1625](../../1625-a-proc-entry-can-stop-the-native-roll-of-a-held-aura.md) | A proc entry can stop the native roll of a held aura |
+| [1626](../../1626-total-stats-promise-a-stat-read.md) | "Total stats" and "all stats" promise a stat read |
+| [1627](../../1627-a-radius-edge-can-hold-caster-auras-for-each-cast.md) | A radius edge can hold caster auras for each cast |
+| [1628](../../1628-a-debuff-resist-rate-can-hold-treatment-auras.md) | A debuff resist rate can hold treatment auras |
 
 ### 5.2 Gaps and observations left to the tool lane
 

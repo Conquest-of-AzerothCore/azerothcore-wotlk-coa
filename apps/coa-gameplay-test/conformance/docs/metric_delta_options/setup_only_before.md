@@ -4,8 +4,8 @@
 and the default gate timing), the setup casts are made in the before phase only: the after phase skips them and casts
 the trigger on the state the before phase left. Use it when a setup cast cannot be repeated in the after phase, such as
 a cast refused in combat after the before phase put the caster in combat. Refused with `after_setup_reads`,
-`after_setup_stacks` or `after_setup_auras`, which read the after phase's setup casts. Absent, the scenario is
-unchanged.
+`after_setup_stacks`, `after_setup_auras` or `after_setup_owned_auras`, which read the after phase's setup casts.
+Absent, the scenario is unchanged.
 
 Named point: the after phase's `cast_steps` call (no setup casts with the option); `fixtures` (contract sentence).
 

@@ -71,9 +71,9 @@ an all-rank scaling fix from this inconsistency.
   selected bonuses have one. Normal aura charge storage preserves remaining charges.
 - Gear Grind keeps its four fixed channel ticks and Makeshift charge category. Its temporary spell
   remains known until the active channel finishes, even after the selected proc has been spent.
-- Only one Module kind may be active per caster across recipients. Hidden normally saved dummy aura
-  707495 stores the selected identity; loaded recipients reconcile against their online owner. The
-  duplicate old pet Synergy identity is replaced by the single 707278 route. Other casters stay separate.
+- A recipient holds one Module per caster (spell group 1136, exclusive from the same caster); different
+  Module kinds may sit on different allies (ADR 0010). Casting a Module removes hidden dummy aura 707495.
+  The duplicate old pet Synergy identity is replaced by the single 707278 route. Other casters stay separate.
 - Copied damage/healing uses the resolved source amount and cannot add its coefficient again. Zap's
   Rejuvenating Gas is a noncritical owned HoT with an exact family 34 / 706255 native exception.
   Napalm, Oil Pylon, Drone, Sprocket marks, shields and devices check the originating Tinker GUID.
@@ -85,7 +85,7 @@ an all-rank scaling fix from this inconsistency.
   Retained augmentation and Combustion coefficients are unchanged.
 - The highest recovered Rocket Launcher rank adds 0.45 Fire SP to the child's 0.35 for 0.8 total.
   Other recovered ranks retain 0.35. Crash Site's malformed `AP+.1` term is interpreted as 0.1 AP.
-  Molten Thrower's total 0.15 Fire SP + 0.085 AP is divided across its four periodic ticks.
+  Molten Grenade 706694's total 0.15 Fire SP + 0.085 AP is divided across its three periodic ticks.
 - Device scaling inherits 30% owner Stamina and Intellect; health is 35 per level + 10 per Stamina,
   mana 15 per level + 15 per Intellect, AP 40% RAP + 40% Intellect, armor half the owner's armor,
   and base weapon damage one to 1.5 times level. Refresh preserves health/mana fractions. These are

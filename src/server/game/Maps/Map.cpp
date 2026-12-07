@@ -2439,7 +2439,7 @@ Map::EnterState BattlegroundMap::CannotEnter(Player* player, bool loginCheck)
         return CANNOT_ENTER_ALREADY_IN_MAP;
     }
 
-    if (player->GetBattlegroundId() != GetInstanceId())
+    if (player->GetBattlegroundId() != GetInstanceId() && (m_bg || !player->IsGameMaster()))
         return CANNOT_ENTER_INSTANCE_BIND_MISMATCH;
 
     // pussywizard: no need to check player limit here, invitations are limited by Battleground::GetFreeSlotsForTeam
@@ -2453,9 +2453,18 @@ constexpr uint32 SPELL_ARENA_GEAR_SCALING = 4000000;
 bool BattlegroundMap::AddPlayerToMap(Player* player)
 {
     player->m_InstanceValid = true;
-    if (IsBattleArena())
+    if (!m_bg)
+        m_unloadTimer = 0;
+    else if (IsBattleArena())
         player->CastSpell(player, SPELL_ARENA_GEAR_SCALING, true);
     return Map::AddPlayerToMap(player);
+}
+
+void BattlegroundMap::AfterPlayerUnlinkFromMap()
+{
+    if (!m_bg && !m_unloadTimer && !HavePlayers())
+        m_unloadTimer = std::max(sWorld->getIntConfig(CONFIG_INSTANCE_UNLOAD_DELAY), (uint32)MIN_UNLOAD_DELAY);
+    Map::AfterPlayerUnlinkFromMap();
 }
 
 void BattlegroundMap::RemovePlayerFromMap(Player* player, bool remove)

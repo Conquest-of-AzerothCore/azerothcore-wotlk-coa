@@ -3,7 +3,7 @@
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07
 - **Decided by:** Runemaster mentor ruling M-16-3b (lane T item T-D1); shared tool change under O-12
-- **Extends:** ADR 0171 (`school_lockout`), ADR 1562 (`lockout_from_cast_end`)
+- **Extends:** ADR 0171 (`school_lockout`), ADR 1617 (`lockout_from_cast_end`)
 
 ## Context
 

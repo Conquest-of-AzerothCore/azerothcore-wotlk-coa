@@ -59,6 +59,7 @@ enum UnitHook
     UNITHOOK_MODIFY_MELEE_DAMAGE_RANGE,
     UNITHOOK_ON_UPDATE_RUN_SPEED,
     UNITHOOK_DEAL_DAMAGE,
+    UNITHOOK_ON_AURA_STACK_AMOUNT_CHANGE,
     UNITHOOK_END
 };
 
@@ -136,6 +137,8 @@ public:
     virtual void OnAuraApply(Unit* /*unit*/, Aura* /*aura*/) { }
 
     virtual void OnAuraRemove(Unit* /*unit*/, AuraApplication* /*aurApp*/, AuraRemoveMode /*mode*/) { }
+
+    virtual void OnAuraStackAmountChange(Unit* /*unit*/, Aura* /*aura*/, uint8 /*oldStackAmount*/) { }
 
     // World/map-thread notification before the stock aura packet. A null receiver
     // means the target's visible set; a null application means a full snapshot.

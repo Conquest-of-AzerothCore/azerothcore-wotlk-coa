@@ -904,7 +904,7 @@
       ],
       "base_mana_per_attempt": true,
       "proc_spell_source": "AscensionRunemasterSecondary.cpp:186-197: after a completed Runeblade or Warpdagger cast with 801511 held the handler rolls roll_chance_i(ProcChance of 802661), removes the Smolder cooldown and AddAura(801512) on the caster (no spell cast event)",
-      "handler": "Runemaster secondary cast hook (AscensionRunemasterSecondary.cpp:186-197): Runeblade rolls ProcChance of 802661 (20), Warpdagger rolls ProcChance of 801511 (100); no spell_proc row for either; restore_charges (ADR 1560): Runeblade 573447 has 3 charges (6 s recharge), restored before every cast so no attempt fails SPELL_FAILED_NOT_READY (67); W1 charges of the trigger, W4 chance, W5 one roll per completed cast",
+      "handler": "Runemaster secondary cast hook (AscensionRunemasterSecondary.cpp:186-197): Runeblade rolls ProcChance of 802661 (20), Warpdagger rolls ProcChance of 801511 (100); no spell_proc row for either; restore_charges (ADR 1615): Runeblade 573447 has 3 charges (6 s recharge), restored before every cast so no attempt fails SPELL_FAILED_NOT_READY (67); W1 charges of the trigger, W4 chance, W5 one roll per completed cast",
       "dbc": {
         "801511": {
           "ProcChance": 100,
@@ -947,7 +947,7 @@
       "proc_spell": 547525,
       "events_per_proc": 1,
       "proc_spell_source": "705572 Effect[0] aura 42 PROC_TRIGGER_SPELL, EffectTriggerSpell[0] 547525 (Primordial Echoes Trigger, Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED casting Primordial Blast 502827 at the target): each proc is one cast of 547525 on the target",
-      "handler": "native PROC_TRIGGER_SPELL: spell_proc 705572 ProcFlags 0x10000, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2, Chance 0 so the Spell.dbc ProcChance 40 applies, no Cooldown; each proc casts 547525, whose Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED (SpellEffects.cpp:1076-1115) casts Primordial Blast 502827 again 500 ms later as a triggered cast: that echo hit is a critical landed hit of 502827 that is not a trial (critical_trials exclude_spells, ADR 1561); W4 chance, W2 the echo never rolls again, W7 forced crit",
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 705572 ProcFlags 0x10000, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2, Chance 0 so the Spell.dbc ProcChance 40 applies, no Cooldown; each proc casts 547525, whose Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED (SpellEffects.cpp:1076-1115) casts Primordial Blast 502827 again 500 ms later as a triggered cast: that echo hit is a critical landed hit of 502827 that is not a trial (critical_trials exclude_spells, ADR 1616); W4 chance, W2 the echo never rolls again, W7 forced crit",
       "dbc": {
         "705572": {
           "ProcChance": 40,
@@ -984,7 +984,7 @@
       "proc_spell": 560051,
       "proc_spell_source": "EffectTriggerSpell[0] of 707876 (aura 42 PROC_TRIGGER_SPELL): Power Overwhelming 560051 on the caster (the crit buff); Effect[1] triggers 561055, the Runic Brand cooldown reset",
       "events_per_proc": 1,
-      "handler": "native PROC_TRIGGER_SPELL: spell_proc 707876 ProcFlags 65552, family 38 masks Primordial Blast and Runeblade, Chance 0 so DBC ProcChance 35, no Cooldown. W4 chance, W5 one roll per cast, W1 Runeblade 573447 charges restored before every cast (restore_charges, ADR 1560)",
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 707876 ProcFlags 65552, family 38 masks Primordial Blast and Runeblade, Chance 0 so DBC ProcChance 35, no Cooldown. W4 chance, W5 one roll per cast, W1 Runeblade 573447 charges restored before every cast (restore_charges, ADR 1615)",
       "dbc": {
         "707876": {
           "ProcChance": 35,
@@ -14980,7 +14980,7 @@
       "channel_spell": 12051,
       "lockout_from_cast_end": true,
       "ten_percent_shift": true,
-      "observe_source": "800995 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST, DurationIndex = 2500 ms ($d), CastingTime 500 ms, Range 30 yd (Spell.dbc). The dummy channels Evocation 12051 (Arcane, PreventionType 1); the Arcane lock is polled from the cast end (lockout_from_cast_end, ADR 1562) and judged at 10% (2500 ms leaves no 5% pair from a poll, ADR 1376)."
+      "observe_source": "800995 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST, DurationIndex = 2500 ms ($d), CastingTime 500 ms, Range 30 yd (Spell.dbc). The dummy channels Evocation 12051 (Arcane, PreventionType 1); the Arcane lock is polled from the cast end (lockout_from_cast_end, ADR 1617) and judged at 10% (2500 ms leaves no 5% pair from a poll, ADR 1376)."
     },
     {
       "spell": 560316,
@@ -14991,7 +14991,7 @@
       "condition": "out_of_combat",
       "blocked_result": 1,
       "engage_after_cast": true,
-      "observe_source": "560316 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Attributes 0x10000000) and a 5000 ms cast (Spell.dbc). cast_condition out_of_combat casts it out of combat (cast_failure 0), waits past the end of that cast (engage_after_cast, ADR 1563), engages the dummy (combat 1) and attempts it again expecting SPELL_FAILED_AFFECTING_COMBAT (1). Lot S p08 engaged during the cast: combat read 0."
+      "observe_source": "560316 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Attributes 0x10000000) and a 5000 ms cast (Spell.dbc). cast_condition out_of_combat casts it out of combat (cast_failure 0), waits past the end of that cast (engage_after_cast, ADR 1618), engages the dummy (combat 1) and attempts it again expecting SPELL_FAILED_AFFECTING_COMBAT (1). Lot S p08 engaged during the cast: combat read 0."
     },
     {
       "spell": 561265,
@@ -15000,7 +15000,7 @@
       "variant": "redirect",
       "direction": "to_target",
       "quote": "redirect the threat you generate for $d to the targeted party member.",
-      "observe_source": "561265 Effect[0] 130 SPELL_EFFECT_REDIRECT_THREAT (EffectBasePoints 99 = 100%, TARGET_UNIT_TARGET_PARTY 57), Effect[1] aura 4 on the caster, DurationIndex 30000 ms (Spell.dbc). direction to_target (ADR 1564): the caster melee-attacks the dummy before and after casting 561265 at the grouped ally; the caster's own threat must stay 0 and the ally's must grow."
+      "observe_source": "561265 Effect[0] 130 SPELL_EFFECT_REDIRECT_THREAT (EffectBasePoints 99 = 100%, TARGET_UNIT_TARGET_PARTY 57), Effect[1] aura 4 on the caster, DurationIndex 30000 ms (Spell.dbc). direction to_target (ADR 1619): the caster melee-attacks the dummy before and after casting 561265 at the grouped ally; the caster's own threat must stay 0 and the ally's must grow."
     },
     {
       "spell": 806996,
@@ -15023,7 +15023,7 @@
       ],
       "window_ms": 62000,
       "poll_ms": 500,
-      "observe_source": "806996 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 520822, EffectAmplitude 20000 ms (Spell.dbc); aura_ascension_runemaster_granite_shield (AscensionRunemasterRunicTalents.cpp) prevents the tick without the caster's own Runic Tattoos: Earth 801094. Runic Tattoos: Earth is cast for real; the applications of 520822 on the caster (aura_apply stream, ADR 1565) are polled every 500 ms; the period is read from the first to the last application, so the learn-anchored tick phase does not matter."
+      "observe_source": "806996 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 520822, EffectAmplitude 20000 ms (Spell.dbc); aura_ascension_runemaster_granite_shield (AscensionRunemasterRunicTalents.cpp) prevents the tick without the caster's own Runic Tattoos: Earth 801094. Runic Tattoos: Earth is cast for real; the applications of 520822 on the caster (aura_apply stream, ADR 1620) are polled every 500 ms; the period is read from the first to the last application, so the learn-anchored tick phase does not matter."
     },
     {
       "spell": 806996,
@@ -15114,7 +15114,7 @@
           ]
         }
       ],
-      "observe_source": "Leyfeed 520269 Effect[0] 126 SPELL_EFFECT_STEAL_BENEFICIAL_BUFF (MiscValue 1 magic, EffectBasePoints 1 + EffectDieSides 1 = 2 auras, Spell::EffectStealBeneficialBuff steals that many); Magic Feeder 705546 Effect[0] aura 107 (Spell.dbc) adds one. The dummy carries three of its own magic buffs (Arcane Intellect 1459, Prayer of Fortitude 21562, Mark of the Wild 1126; Dispel 1, 30-60 min); dispel_count target dummy (ADR 1566) reads how many it lost per Leyfeed: 2 without the talent, 3 with it, three casts per arm. Lot S p26 saw both of two buffs go. Leyfeed is a binary spell (Effect 126 with a non-zero value: SPELL_ATTR0_CU_BINARY_SPELL, SpellMgr.cpp), so the dummy's resistance can resist it whole: p11 run 1 lost 0 buffs on one cast of 18. Both cast arms carry spell penetration 823764; the no_cast arm is the control (no buff lost without Leyfeed)."
+      "observe_source": "Leyfeed 520269 Effect[0] 126 SPELL_EFFECT_STEAL_BENEFICIAL_BUFF (MiscValue 1 magic, EffectBasePoints 1 + EffectDieSides 1 = 2 auras, Spell::EffectStealBeneficialBuff steals that many); Magic Feeder 705546 Effect[0] aura 107 (Spell.dbc) adds one. The dummy carries three of its own magic buffs (Arcane Intellect 1459, Prayer of Fortitude 21562, Mark of the Wild 1126; Dispel 1, 30-60 min); dispel_count target dummy (ADR 1621) reads how many it lost per Leyfeed: 2 without the talent, 3 with it, three casts per arm. Lot S p26 saw both of two buffs go. Leyfeed is a binary spell (Effect 126 with a non-zero value: SPELL_ATTR0_CU_BINARY_SPELL, SpellMgr.cpp), so the dummy's resistance can resist it whole: p11 run 1 lost 0 buffs on one cast of 18. Both cast arms carry spell penetration 823764; the no_cast arm is the control (no buff lost without Leyfeed)."
     },
     {
       "spell": 705625,
@@ -16010,7 +16010,7 @@
       "before_expected": 0,
       "expected": 3599000,
       "tolerance": 1000,
-      "observe_source": "653022 Weapon Engraving: Fire: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1000, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 1000: type 3 (equip spell) 653211 Fire Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1567) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
+      "observe_source": "653022 Weapon Engraving: Fire: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1000, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 1000: type 3 (equip spell) 653211 Fire Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1622) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
     },
     {
       "kind": "metric_delta",
@@ -16081,7 +16081,7 @@
       "before_expected": 0,
       "expected": 3599000,
       "tolerance": 1000,
-      "observe_source": "653213 Weapon Engraving: Water: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1001, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 1001: type 3 (equip spell) 653214 Water Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1567) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
+      "observe_source": "653213 Weapon Engraving: Water: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1001, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 1001: type 3 (equip spell) 653214 Water Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1622) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
     },
     {
       "kind": "metric_delta",
@@ -16152,7 +16152,7 @@
       "before_expected": 0,
       "expected": 3599000,
       "tolerance": 1000,
-      "observe_source": "653218 Weapon Engraving: Earth: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1002, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 1002: type 3 (equip spell) 653219 Earth Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1567) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
+      "observe_source": "653218 Weapon Engraving: Earth: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1002, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 1002: type 3 (equip spell) 653219 Earth Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1622) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
     },
     {
       "kind": "metric_delta",
@@ -16223,7 +16223,7 @@
       "before_expected": 0,
       "expected": 3599000,
       "tolerance": 1000,
-      "observe_source": "653222 Weapon Engraving: Air: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 999, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 999: type 3 (equip spell) 653223 Air Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1567) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
+      "observe_source": "653222 Weapon Engraving: Air: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 999, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 999: type 3 (equip spell) 653223 Air Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1622) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
     },
     {
       "kind": "metric_delta",
@@ -16294,7 +16294,7 @@
       "before_expected": 0,
       "expected": 3599000,
       "tolerance": 1000,
-      "observe_source": "653264 Weapon Engraving: Ice: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1004, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 1004: type 3 (equip spell) 653266 Ice Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1567) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
+      "observe_source": "653264 Weapon Engraving: Ice: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1004, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 1004: type 3 (equip spell) 653266 Ice Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1622) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
     },
     {
       "kind": "metric_delta",
@@ -16365,7 +16365,7 @@
       "before_expected": 0,
       "expected": 3599000,
       "tolerance": 1000,
-      "observe_source": "653265 Weapon Engraving: Arcane: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1006, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 1006: type 3 (equip spell) 653267 Arcane Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1567) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
+      "observe_source": "653265 Weapon Engraving: Arcane: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1006, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 1006: type 3 (equip spell) 653267 Arcane Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1622) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
     },
     {
       "spell": 500296,
@@ -16408,7 +16408,7 @@
         "talent": 805743,
         "forced_percent": 2000
       },
-      "observe_source": "805743 Effect[0] aura 42 PROC_TRIGGER_SPELL 803737 Wild Steam, ProcChance 5 (Spell.dbc); spell_proc 805743 family 38 mask1 0x20000 (Weapon Engraving: Earth 653272 SpellFamilyFlags[1] 0x20000), ProcFlags 0x10000, AttributesMask 2, Cooldown 3000 (rev_20260927_91_runemaster_earth_engraving.sql). The roll is forced by +2000% (5% x 21 = 105%, ADR 1568), so every attempt outside the cooldown fires: three casts of 653272 at the dummy 1500 ms then 2000 ms apart; Wild Steam 803737 casts once on the first, none 1500 ms later, once 3500 ms after the first. W3 (ICD) and W4 (chance forced)."
+      "observe_source": "805743 Effect[0] aura 42 PROC_TRIGGER_SPELL 803737 Wild Steam, ProcChance 5 (Spell.dbc); spell_proc 805743 family 38 mask1 0x20000 (Weapon Engraving: Earth 653272 SpellFamilyFlags[1] 0x20000), ProcFlags 0x10000, AttributesMask 2, Cooldown 3000 (rev_20260927_91_runemaster_earth_engraving.sql). The roll is forced by +2000% (5% x 21 = 105%, ADR 1623), so every attempt outside the cooldown fires: three casts of 653272 at the dummy 1500 ms then 2000 ms apart; Wild Steam 803737 casts once on the first, none 1500 ms later, once 3500 ms after the first. W3 (ICD) and W4 (chance forced)."
     },
     {
       "kind": "metric_delta",
@@ -22806,7 +22806,7 @@
       "dummy_reach": 1.275,
       "repeats": 1,
       "settle_ms": 100,
-      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, Templar 1161 aggro_redirect edge run 20261112-053731, the same value the Guardian, Knight of Xoroth and Primalist radius entries cite); the judge reads each reach again and refuses a layout that does not bracket the edge. 807823 Effect[0] and [1] TARGET_UNIT_DEST_AREA_ENEMY with SpellRadius 13 = 10 yd. Runeshroud 500288 (the form Whisperwind needs, Stances form 30) and penetration 823764 are held before every cast (ADR 1572). Whisperwind lasts 2000 ms and the cast step waits 1600 ms, so the aura is read 1700 ms after the cast (settle 100 ms)."
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, Templar 1161 aggro_redirect edge run 20261112-053731, the same value the Guardian, Knight of Xoroth and Primalist radius entries cite); the judge reads each reach again and refuses a layout that does not bracket the edge. 807823 Effect[0] and [1] TARGET_UNIT_DEST_AREA_ENEMY with SpellRadius 13 = 10 yd. Runeshroud 500288 (the form Whisperwind needs, Stances form 30) and penetration 823764 are held before every cast (ADR 1627). Whisperwind lasts 2000 ms and the cast step waits 1600 ms, so the aura is read 1700 ms after the cast (settle 100 ms)."
     },
     {
       "spell": 802630,
@@ -22820,7 +22820,7 @@
       "base_chance_pct": 3.99,
       "added_chance_pct": 20,
       "parts": 16,
-      "observe_source": "802630 Effect[1] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE, MiscValue 7 (MECHANIC_ROOT), BasePoints 19 + 1 = 20 ($s2); Effect[2] the same for MiscValue 11 (snare). Same strike and engine formula as Ranger Dirty Fighter 705044 (Grasping Void 993738, SpellFamilyName 1, no diminishing group): p = 399/10000 = 0.0399, the root resist shares the roll: 0.0399 + 0.20. The tattoo's aura exists only after a real cast of 802630, which a learn does not give: the treatment strikes carry 802630 set on the caster (treatment_auras, ADR 1573), the control strikes run before the learn without it.",
+      "observe_source": "802630 Effect[1] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE, MiscValue 7 (MECHANIC_ROOT), BasePoints 19 + 1 = 20 ($s2); Effect[2] the same for MiscValue 11 (snare). Same strike and engine formula as Ranger Dirty Fighter 705044 (Grasping Void 993738, SpellFamilyName 1, no diminishing group): p = 399/10000 = 0.0399, the root resist shares the roll: 0.0399 + 0.20. The tattoo's aura exists only after a real cast of 802630, which a learn does not give: the treatment strikes carry 802630 set on the caster (treatment_auras, ADR 1628), the control strikes run before the learn without it.",
       "treatment_auras": [
         [
           802630,

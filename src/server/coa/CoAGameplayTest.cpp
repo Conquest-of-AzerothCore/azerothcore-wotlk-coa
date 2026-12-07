@@ -1281,7 +1281,7 @@ uint32 TimelineRecorder::_phaseMask = 0;
 ObjectGuid TimelineRecorder::_boss;
 CoAGameplay::Timeline TimelineRecorder::_timeline;
 
-using TimelineEventNames = std::array<std::pair<char const*, CoAGameplay::TimelineEventKind>, 8>;
+using TimelineEventNames = std::array<std::pair<char const*, CoAGameplay::TimelineEventKind>, 9>;
 
 TimelineEventNames const& TimelineEvents()
 {
@@ -1289,7 +1289,7 @@ TimelineEventNames const& TimelineEvents()
     static TimelineEventNames const names{{
         { "cast", Kind::Cast }, { "aura_applied", Kind::AuraApplied }, { "aura_removed", Kind::AuraRemoved },
         { "death", Kind::Death }, { "enter_combat", Kind::EnterCombat }, { "evade", Kind::Evade },
-        { "spawn", Kind::Spawn }, { "boss_state", Kind::BossState } }};
+        { "spawn", Kind::Spawn }, { "boss_state", Kind::BossState }, { "aura_stack", Kind::AuraStack } }};
     return names;
 }
 
@@ -1494,6 +1494,7 @@ struct Actor
     std::map<uint32, int32> vendorStock;
     uint32 vendorPriceSum = 0;
     uint32 whoResponses = 0;
+    std::map<std::pair<uint64, uint8>, uint32> friendNotices;
     uint32 lootReceived = 0;
     std::array<uint32, 2> meleeAttacksByHand{};
     std::map<ObjectGuid, uint32> meleeAttacksTakenFrom;
@@ -2008,6 +2009,8 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
                     actor.questLogSentAtExtendedState[slot] = value->second;
             }
     }
+    if (packet.GetOpcode() == SMSG_FRIEND_STATUS && packet.size() >= sizeof(uint8) + sizeof(uint64))
+        ++actor.friendNotices[{ packet.read<uint64>(sizeof(uint8)), packet.read<uint8>(0) }];
     if (packet.GetOpcode() == SMSG_CHAR_CREATE && packet.size() == sizeof(uint8))
         actor.charCreateResult = packet.read<uint8>(0);
     if (packet.GetOpcode() == SMSG_STABLE_RESULT && packet.size() == sizeof(uint8))
@@ -3981,6 +3984,8 @@ private:
             entry.put("spell", event.spell);
             entry.put("target", TimelineTargetName(event.target));
             entry.put("value", event.value);
+            if (event.kind == CoAGameplay::TimelineEventKind::AuraStack)
+                entry.put("previous", event.previous);
             events.push_back({ "", entry });
         }
         return events;
@@ -5845,6 +5850,22 @@ private:
                 return actor.whoClasses.size();
             auto found = actor.whoClasses.find(_actors.at(step.get<std::string>("target")).name);
             return found == actor.whoClasses.end() ? 0 : found->second;
+        }
+        if (metric == "friend_notices")
+        {
+            std::string const notice = step.get<std::string>("notice");
+            Require(notice == "online" || notice == "offline", "Friend notice must be online or offline");
+            Actor const& actor = _actors.at(step.get<std::string>("actor"));
+            uint64 const target = GetPlayer(step.get<std::string>("target"))->GetGUID().GetRawValue();
+            uint8 const result = notice == "online" ? FRIEND_ONLINE : FRIEND_OFFLINE;
+            auto const found = actor.friendNotices.find({ target, result });
+            return found == actor.friendNotices.end() ? 0 : found->second;
+        }
+        if (metric == "friend_status" || metric == "friend_area")
+        {
+            FriendInfo info;
+            SocialMgr::GetFriendInfo(player, GetPlayer(step.get<std::string>("target"))->GetGUID(), info);
+            return metric == "friend_status" ? uint32(info.Status) : info.Area;
         }
         if (metric == "cast_speed_multiplier")
             return player->GetFloatValue(UNIT_MOD_CAST_SPEED);
@@ -9261,6 +9282,27 @@ private:
             Require(player->GetSocial()->AddToSocialList(ignored->GetGUID(), SOCIAL_FLAG_IGNORED),
                 "Could not add the player to the ignore list");
         }
+        else if (action == "befriend")
+        {
+            Player* friendPlayer = GetPlayer(step.get<std::string>("target"));
+            Require(friendPlayer != player && player->GetSocial(), "Befriend fixture needs another player");
+            Require(player->GetSocial()->AddToSocialList(friendPlayer->GetGUID(), SOCIAL_FLAG_FRIEND),
+                "Could not add the player to the friend list");
+        }
+        else if (action == "add_friend")
+        {
+            WorldPacket packet(CMSG_ADD_FRIEND, 32);
+            packet << _actors.at(step.get<std::string>("target")).name << std::string();
+            player->GetSession()->HandleAddFriendOpcode(packet);
+            Require(player->GetSocial()->HasFriend(GetPlayer(step.get<std::string>("target"))->GetGUID()),
+                "Add friend request did not add the player");
+        }
+        else if (action == "remove_friend")
+        {
+            WorldPacket packet(CMSG_DEL_FRIEND, 8);
+            packet << GetPlayer(step.get<std::string>("target"))->GetGUID();
+            player->GetSession()->HandleDelFriendOpcode(packet);
+        }
         else if (action == "leave_group")
         {
             Require(player->GetGroup() != nullptr, "Leave request needs a group");
@@ -11434,8 +11476,8 @@ class CoAGameplayTestTimelineUnits final : public UnitScript
 {
 public:
     CoAGameplayTestTimelineUnits() : UnitScript("CoAGameplayTestTimelineUnits", true, { UNITHOOK_ON_AURA_APPLY,
-        UNITHOOK_ON_AURA_REMOVE, UNITHOOK_ON_UNIT_DEATH, UNITHOOK_ON_UNIT_ENTER_COMBAT,
-        UNITHOOK_ON_UNIT_ENTER_EVADE_MODE }) { }
+        UNITHOOK_ON_AURA_REMOVE, UNITHOOK_ON_AURA_STACK_AMOUNT_CHANGE, UNITHOOK_ON_UNIT_DEATH,
+        UNITHOOK_ON_UNIT_ENTER_COMBAT, UNITHOOK_ON_UNIT_ENTER_EVADE_MODE }) { }
 
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
@@ -11457,6 +11499,15 @@ public:
         Aura const* aura = application->GetBase();
         TimelineRecorder::Record(unit, { 0, CoAGameplay::TimelineEventKind::AuraRemoved, aura->GetCasterGUID(),
             unit->GetGUID(), CreatureEntry(aura->GetCaster()), aura->GetId(), uint32(mode) });
+    }
+
+    void OnAuraStackAmountChange(Unit* unit, Aura* aura, uint8 oldStackAmount) override
+    {
+        if (!TimelineRecorder::Active() || !unit || !aura)
+            return;
+        TimelineRecorder::Record(unit, { 0, CoAGameplay::TimelineEventKind::AuraStack, aura->GetCasterGUID(),
+            unit->GetGUID(), CreatureEntry(aura->GetCaster()), aura->GetId(), aura->GetStackAmount(),
+            oldStackAmount });
     }
 
     void OnUnitDeath(Unit* unit, Unit*) override

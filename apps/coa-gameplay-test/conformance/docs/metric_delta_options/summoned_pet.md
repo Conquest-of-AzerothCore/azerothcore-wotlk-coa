@@ -12,18 +12,20 @@
 | `pet_autocast` | `[]` | `[spell, enabled]` pairs set once after the summon (`pet_autocast`) |
 | `pet_attack_ms` | `null` | After a trigger cast (required there, refused under `attack_swings`): the attack time |
 | `pet_attack_in_before` | `true` | After a trigger cast: also send the pet in the control phase |
+| `pet_auras` | `[]` | `[spell, stacks]` pairs (stacks 1..255) set once on the pet after the summon (ADR 1609) |
 
 The summon steps go after the learns that follow the base steps, so the passives an entry learns are known when the pet
-is raised; a gate learned between the phases is not. After the summon the pet is set passive (stance 0) and its
-autocast list applied. In each phase the pet takes `pet_stance`, is sent at the dummy (`attack` with `pet: true`) and
-its `pet_entry` is read (`<spell> summoned_pet engaged before|after`). After a trigger cast the pet attacks for
+is raised; a gate learned between the phases is not. After the summon the pet is set passive (stance 0) and its autocast
+list applied, then each `pet_auras` aura set on it (`set_aura` with `pet: true`; the contract and the expectation model
+name them). In each phase the pet takes `pet_stance`, is sent at the dummy (`attack` with `pet: true`) and its
+`pet_entry` is read (`<spell> summoned_pet engaged before|after`). After a trigger cast the pet attacks for
 `pet_attack_ms` and is set passive; under `attack_swings` it attacks from the start of the phase and is set passive
 after the caster's `stop_attack`.
 
 The judge returns `unmeasured` unless the ready read and every engaged read equal `entry`. Refused: with `tamed_pet`;
-with a setup cast or gate cast of the summon spell (a second summon is refused in game); without the dummy; with
-`pet_attack_ms` under `attack_swings` or without it after a trigger cast; `pet_attack_in_before` true when the
-control phase does not cast the trigger.
+`pet_auras` empty, with stacks outside 1..255, a third item or a repeated spell; with a setup cast or gate cast of the
+summon spell (a second summon is refused in game); without the dummy; with `pet_attack_ms` under `attack_swings` or
+without it after a trigger cast; `pet_attack_in_before` true when the control phase does not cast the trigger.
 
 Knight of Xoroth: Summon: Greater Imp 520661 raises the Greater Imp 510100, which learns Burning Slap 630930 and Imp
 Rush 630931 with autocast on (`AscensionXoroth.cpp:255-270`); the harness `pet_stance`, `attack` with `pet: true`

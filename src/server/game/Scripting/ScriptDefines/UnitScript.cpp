@@ -118,6 +118,12 @@ void ScriptMgr::OnAuraRemove(Unit* unit, AuraApplication* aurApp, AuraRemoveMode
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_AURA_REMOVE, script->OnAuraRemove(unit, aurApp, mode));
 }
 
+void ScriptMgr::OnAuraStackAmountChange(Unit* unit, Aura* aura, uint8 oldStackAmount)
+{
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_AURA_STACK_AMOUNT_CHANGE,
+        script->OnAuraStackAmountChange(unit, aura, oldStackAmount));
+}
+
 void ScriptMgr::OnSendAuraUpdate(Unit* target, Player* receiver, AuraApplication const* application, bool remove)
 {
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_SEND_AURA_UPDATE,
