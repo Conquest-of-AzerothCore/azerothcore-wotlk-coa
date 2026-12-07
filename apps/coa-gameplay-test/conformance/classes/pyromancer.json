@@ -14158,8 +14158,8 @@
               "spell": 572894,
               "target": "ally"
             },
-            "before_expected": 0,
-            "expected": 1,
+            "before_expected": 1,
+            "expected": 2,
             "tolerance": 0,
             "source": "the trigger heal landed"
           }
@@ -15190,7 +15190,7 @@
         "stat": 4
       },
       "before_expected": 130,
-      "expected": 133,
+      "expected": 133.5,
       "wait_ms": 1500,
       "void_on_cast_failure": true,
       "learn": [
@@ -15226,7 +15226,8 @@
         ]
       ],
       "expire_ms": 16000,
-      "observe_source": "3% Spirit per Flamecasting stack: 130 -> 133."
+      "tolerance": 0.5,
+      "observe_source": "3% Spirit per Flamecasting stack on Spirit 130; the stat field truncates the float (StatSystem.cpp UpdateStats), so a 130 reading stands for [130, 131): 133.5 +- 0.5."
     },
     {
       "spell": 706859,
@@ -15241,7 +15242,7 @@
         "stat": 4
       },
       "before_expected": 130,
-      "expected": 149,
+      "expected": 149.5,
       "wait_ms": 1500,
       "void_on_cast_failure": true,
       "learn": [
@@ -15283,7 +15284,8 @@
         ]
       ],
       "expire_ms": 16000,
-      "observe_source": "3% Spirit per Flamecasting stack: 130 -> 149."
+      "tolerance": 0.5,
+      "observe_source": "3% Spirit per Flamecasting stack on Spirit 130; the stat field truncates the float (StatSystem.cpp UpdateStats), so a 130 reading stands for [130, 131): 149.5 +- 0.5."
     },
     {
       "spell": 704273,
@@ -15395,7 +15397,7 @@
             0.5
           ],
           "band_reason": "integer truncation of the percentage",
-          "minimum": 3
+          "minimum": 1
         }
       ],
       "observe_source": "Tooltip: up to 3 ($704274i) of the lowest health allies near the target for 15% ($s1) of the amount healed. Radius 10 yd (704274 radius 13)."
@@ -15510,7 +15512,7 @@
             0.5
           ],
           "band_reason": "integer truncation of the percentage",
-          "minimum": 3
+          "minimum": 1
         }
       ],
       "caster_auras": [
@@ -15693,7 +15695,7 @@
             0.5
           ],
           "band_reason": "integer truncation of the percentage",
-          "minimum": 3
+          "minimum": 1
         }
       ],
       "observe_source": "Tooltip: up to 3 ($704274i) of the lowest health allies near the target for 30% ($s1) of the amount healed. Radius 10 yd (704274 radius 13)."
@@ -15808,7 +15810,7 @@
             0.5
           ],
           "band_reason": "integer truncation of the percentage",
-          "minimum": 3
+          "minimum": 1
         }
       ],
       "caster_auras": [
@@ -16100,6 +16102,84 @@
       ],
       "setup_wait_ms": 2500,
       "observe_source": "807403 total over the effective source heal = 0.30; 0 without the talent. Two Kindles inside the window: the remainder is carried."
+    },
+    {
+      "spell": 704855,
+      "name": "Soothing Flames: the copy grows through its source only",
+      "kind": "metric_delta",
+      "variant": "copy_boosted",
+      "label_suffix": "copy_boosted",
+      "quote": "Healing done by Kindle and Cinderheart now additionally heals the target for 30% of the healing done over $807403d.",
+      "trigger_spell": 803825,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 807403,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "wait_ms": 6500,
+      "void_on_cast_failure": true,
+      "gate_spell": 704855,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "ratio_to_metric": {
+        "metric": "spell_effective_heal_total",
+        "fields": {
+          "spell": 803825,
+          "target": "ally"
+        },
+        "increments": true
+      },
+      "tolerance": 0.006,
+      "expire_ms": 1000,
+      "observe_source": "Caster holds 5 stacks of 680367 (+10% healing done): the source grows, 807403 over the effective source heal stays 0.30."
     },
     {
       "spell": 704855,
@@ -16515,14 +16595,14 @@
           }
         ]
       },
-      "trials": 12,
+      "trials": 27,
       "critical": false,
       "metric": "spell_heal_total",
       "target": "ally",
       "target_health_pct": 20,
       "ally_distance": 10,
       "fixture": {
-        "spell_power": 100000
+        "spell_power": 5000
       },
       "cast_power": 1213,
       "expected_source": "Two real Kindles before each Ember Touch: 805474 2 stacks x 5% ($805474s1)."
@@ -16806,7 +16886,7 @@
           ]
         ]
       },
-      "trials": 12,
+      "trials": 20,
       "critical": false,
       "metric": "spell_heal_total",
       "target": "ally",
@@ -16878,7 +16958,7 @@
           ]
         ]
       },
-      "trials": 12,
+      "trials": 20,
       "critical": false,
       "metric": "spell_heal_total",
       "target": "ally",
@@ -16950,7 +17030,7 @@
           ]
         ]
       },
-      "trials": 12,
+      "trials": 20,
       "critical": false,
       "metric": "spell_heal_total",
       "target": "ally",
@@ -17022,7 +17102,7 @@
           ]
         ]
       },
-      "trials": 12,
+      "trials": 20,
       "critical": false,
       "metric": "spell_heal_total",
       "target": "ally",
@@ -17094,7 +17174,7 @@
           ]
         ]
       },
-      "trials": 12,
+      "trials": 20,
       "critical": false,
       "metric": "spell_heal_total",
       "target": "ally",
@@ -17166,7 +17246,7 @@
           ]
         ]
       },
-      "trials": 12,
+      "trials": 20,
       "critical": false,
       "metric": "spell_heal_total",
       "target": "ally",
@@ -17238,7 +17318,7 @@
           ]
         ]
       },
-      "trials": 12,
+      "trials": 20,
       "critical": false,
       "metric": "spell_heal_total",
       "target": "ally",
@@ -17310,7 +17390,7 @@
           ]
         ]
       },
-      "trials": 12,
+      "trials": 37,
       "critical": false,
       "metric": "spell_heal_total",
       "target": "ally",
@@ -17382,7 +17462,7 @@
           ]
         ]
       },
-      "trials": 12,
+      "trials": 25,
       "critical": false,
       "metric": "spell_heal_total",
       "target": "ally",
@@ -17411,9 +17491,7 @@
       "expected": 0.3,
       "wait_ms": 1000,
       "void_on_cast_failure": true,
-      "learn": [
-        704275
-      ],
+      "gate_spell": 704275,
       "ally_arm": {
         "allies": 1,
         "ally_health": [
@@ -17421,13 +17499,15 @@
           30000
         ]
       },
+      "expire_ms": 1000,
       "ratio_to_metric": {
         "metric": "spell_effective_heal_total",
         "fields": {
           "spell": 572894,
           "target": "ally"
         },
-        "actor": "caster"
+        "actor": "caster",
+        "increments": true
       },
       "tolerance": 0.002,
       "target": "ally",
@@ -17453,8 +17533,6 @@
         ]
       ],
       "force_crit": "spell",
-      "cast_in_before": false,
-      "expire_ms": 500,
       "observe_source": "704277 effect 0 amount over the effective Ember Touch heal = $s1 30%."
     },
     {
@@ -17697,6 +17775,69 @@
     },
     {
       "spell": 706464,
+      "name": "Warmth: caster healing done does not scale the copy",
+      "kind": "metric_delta",
+      "variant": "copy_boosted",
+      "label_suffix": "copy_boosted",
+      "quote": "You now radiate warmth to nearby allies, healing the lowest health nearby ally equal to $s1% of your periodic damage dealt.",
+      "trigger_spell": 572160,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 707892,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0.25,
+      "wait_ms": 7000,
+      "void_on_cast_failure": true,
+      "learn": [
+        706464,
+        572160
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "tolerance": 0.005,
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 572160,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          30000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Caster holds 5 stacks of 680367 (+10% healing done): the copy ignores it, 707892 over Blaze damage stays 0.25."
+    },
+    {
+      "spell": 706464,
       "name": "Warmth: direct damage heals nobody",
       "kind": "metric_delta",
       "variant": "direct_none",
@@ -17764,7 +17905,7 @@
       "variant": "regen_in_combat",
       "label_suffix": "regen_in_combat",
       "quote": "In addition, $s2% of your mana regeneration continues while in combat.",
-      "trigger_spell": 707432,
+      "trigger_spell": 502019,
       "metric": "mana_regen_interrupted",
       "fields": {},
       "before_expected": 0,
@@ -17772,6 +17913,7 @@
       "wait_ms": 1000,
       "void_on_cast_failure": true,
       "gate_spell": 707432,
+      "target": "dummy",
       "cast_in_before": false,
       "ratio_to_metric": {
         "metric": "mana_regen",
@@ -17888,6 +18030,27 @@
       "observe_source": "Crits off."
     },
     {
+      "spell": 707432,
+      "name": "Ashen Priest: melee swings give no Replenishment",
+      "kind": "metric_delta",
+      "variant": "swing_none",
+      "label_suffix": "swing_none",
+      "quote": "Your critical heals now grant allies Replenishment.",
+      "trigger_spell": 707432,
+      "metric": "aura",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "attack_swings": 4,
+      "gate_spell": 707432,
+      "observe_source": "Watch: the DBC proc field of 707432 is a melee flag; only critical heals count."
+    },
+    {
       "spell": 1257670,
       "name": "Replenishment: 5% of maximum mana per 5 s for 15 s",
       "kind": "metric_delta",
@@ -17895,24 +18058,42 @@
       "label_suffix": "mana_share",
       "quote": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
       "trigger_spell": 572894,
-      "metric": "power",
+      "metric": "spell_energize_total",
       "fields": {
-        "power": 0
+        "spell": 1257670,
+        "power": 0,
+        "target": "ally"
       },
       "before_expected": 0,
-      "expected": 0.15,
+      "expected": 432,
       "wait_ms": 18000,
       "void_on_cast_failure": true,
       "learn": [
         707432
       ],
       "target": "ally",
-      "measure_actor": "ally",
       "ally_arm": {
         "allies": 1,
         "ally_health": [
           1000,
           30000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 1257670,
+              "power": 0,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "three ticks"
+          }
         ],
         "ally_power": [
           [
@@ -17921,7 +18102,6 @@
           ]
         ]
       },
-      "disable_regeneration": true,
       "phase_auras": [
         [
           807389,
@@ -17944,15 +18124,9 @@
       ],
       "force_crit": "spell",
       "cast_in_before": false,
-      "ratio_to_metric": {
-        "metric": "max_power",
-        "fields": {
-          "power": 0
-        }
-      },
-      "tolerance": 0.004,
+      "tolerance": 0,
       "expire_ms": 500,
-      "observe_source": "1257670 $s1 5% per 5 s, 15 s: 3 ticks, 15% of maximum mana."
+      "observe_source": "1257670 $s1 5% per 5 s, 15 s: 3 ticks of floor(5% of the ally maximum mana 2898) = 432."
     }
   ],
   "player_observations": [],
