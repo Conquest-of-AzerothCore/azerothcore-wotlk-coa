@@ -2594,6 +2594,13 @@ health against Soul Harvest 573050 hits (`ratio_to_metric` increments).
 A `strike` may set `melee_hit_bonus: true` (ADR 1471): the striker fixture carries `melee_hit_bonus` 100, so its
 melee-class strikes skip the miss roll (`spell_hit_bonus` 100 does not reach a melee spell's miss chance). Agitation
 705969: three strikes at a caster with dodge 100 must all reach the dodge roll.
+A `strike` may set `crit: true` (ADR 1613, provisional; `cost_gate` strikes too): before each block of strikes the
+striker holds aura 34640 with Effect[0] (SPELL_AURA_MOD_WEAPON_CRIT_PERCENT) set to 100000, which
+`Unit::SpellDoneCritChance` adds to a creature's melee or ranged damage class strike, and after the block an assert
+reads no non-critical landed hit of the strike spell by the striker on the caster (cumulative, so a plain landed
+strike fails the scenario). A magic or none damage class strike spell, or one with SPELL_ATTR2_CANT_CRIT, is
+refused, and so is `owned_entry`. A dodged or parried strike is not caught by the assert; pair it with the caster's avoidance where the
+claim needs every strike landed.
 A `strike` may set `triggered: false` (ADR 1536): the striker's casts are untriggered (`TRIGGERED_NONE`) instead of
 the harness default `TRIGGERED_FULL_MASK`. A triggered strike never reaches a taken-damage proc whose `spell_proc`
 row lacks `PROC_ATTR_TRIGGERED_CAN_PROC` and whose aura lacks `SPELL_ATTR3_CAN_PROC_FROM_PROCS`

@@ -1725,10 +1725,55 @@ class MetricDeltaStrike:
     attack_after: bool = False
     melee_hit_bonus: bool = False
     triggered: bool = True
+    crit: bool = False
+
+
+STRIKER_CRIT_AURA = 34640
+STRIKER_CRIT_EFFECT = 0
+STRIKER_CRIT_AMOUNT = 100000
+STRIKER_CRIT_DAMAGE_CLASSES = (2, 3)
+SPELL_ATTR2_CANT_CRIT = 0x20000000
+
+
+def striker_crit_steps(strike: 'MetricDeltaStrike') -> list[dict]:
+    if not strike.crit:
+        return []
+    aura = {'action': 'set_aura', 'actor': CASTER, 'spell': STRIKER_CRIT_AURA, 'stacks': 1, 'target': STRIKER}
+    return [aura, {**aura, 'effect': STRIKER_CRIT_EFFECT, 'amount': STRIKER_CRIT_AMOUNT}]
+
+
+def striker_crit_guard(strike: 'MetricDeltaStrike') -> list[dict]:
+    if not strike.crit:
+        return []
+    return [{'action': 'assert', 'label': f'{strike.spell} SETUP: every landed strike of the striker is critical',
+             'actor': CASTER, 'metric': 'spell_damage_count', 'spell': strike.spell, 'caster': STRIKER,
+             'target': CASTER, 'critical': False, 'max': 0}]
+
+
+def require_striker_crit(records: Records, strike: 'MetricDeltaStrike | None', spell: int) -> None:
+    if strike is None or not strike.crit:
+        return
+    damage_class = int(records.field('Spell', strike.spell, 'DmgClass') or 0)
+    if damage_class not in STRIKER_CRIT_DAMAGE_CLASSES \
+            or int(records.field('Spell', strike.spell, 'AttributesEx2') or 0) & SPELL_ATTR2_CANT_CRIT:
+        raise ValueError(f'{spell} strike crit forces a creature crit through aura {STRIKER_CRIT_AURA} '
+                         f'Effect[{STRIKER_CRIT_EFFECT}] (SPELL_AURA_MOD_WEAPON_CRIT_PERCENT), which '
+                         f'Unit::SpellDoneCritChance reads for a melee or ranged damage class strike that can crit; '
+                         f'{strike.spell} has damage class {damage_class}')
+
+
+def striker_crit_text(strike: 'MetricDeltaStrike | None') -> str:
+    if strike is None or not strike.crit:
+        return ''
+    return (f' Before each block of strikes the striker holds aura {STRIKER_CRIT_AURA} with Effect'
+            f'[{STRIKER_CRIT_EFFECT}] (SPELL_AURA_MOD_WEAPON_CRIT_PERCENT) set to {STRIKER_CRIT_AMOUNT}, so every '
+            f'landed {strike.spell} is a critical strike, and after them an assert reads no non-critical landed '
+            f'{strike.spell} of the striker on the caster (a failed check fails the scenario).')
 
 
 def strike_cast_steps(strike: 'MetricDeltaStrike') -> list[dict]:
     steps = [{'action': 'relocate', 'actor': CASTER, 'dx': strike.dx}] if strike.dx else []
+    steps += striker_crit_steps(strike)
     steps.append({'action': 'set_health', 'actor': CASTER, 'value': strike.health, 'maximum': strike.max_health})
     target = ({'target': CASTER} if strike.owned_entry is None
               else {'target_owner': CASTER, 'target_owned_entry': strike.owned_entry})
@@ -1736,6 +1781,7 @@ def strike_cast_steps(strike: 'MetricDeltaStrike') -> list[dict]:
         steps += [{'action': 'cast', 'actor': STRIKER, 'spell': strike.spell, **target,
                    **({} if strike.triggered else {'triggered': False})},
                   {'action': 'wait', 'label': 'strike', 'ms': strike.wait_ms}]
+    steps += striker_crit_guard(strike)
     if strike.attack_after:
         steps.append({'action': 'creature_attack', 'label': 'the striker melees the caster', 'actor': STRIKER,
                       'target': CASTER})
@@ -1809,7 +1855,7 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
         return None
     unknown = set(raw) - {'spell', 'health', 'max_health', 'count', 'wait_ms', 'dx', 'after_trigger_ms', 'in_before',
                           'owned_entry', 'reaction', 'striker_entry', 'attack_after', 'melee_hit_bonus',
-                          'triggered'}
+                          'triggered', 'crit'}
     if unknown:
         raise ValueError(f'metric_delta strike fields {sorted(unknown)} are unknown')
     strike = MetricDeltaStrike(int(raw['spell']), int(raw['health']), int(raw['max_health']),
@@ -1818,7 +1864,9 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
                                raw.get('in_before', False),
                                None if raw.get('owned_entry') is None else int(raw['owned_entry']),
                                raw.get('reaction'), raw.get('striker_entry'), raw.get('attack_after', False),
-                               raw.get('melee_hit_bonus', False), raw.get('triggered', True))
+                               raw.get('melee_hit_bonus', False), raw.get('triggered', True), raw.get('crit', False))
+    if type(strike.crit) is not bool or (strike.crit and strike.owned_entry is not None):
+        raise ValueError('metric_delta strike crit is a boolean, for strikes at the caster (no owned_entry)')
     if type(strike.melee_hit_bonus) is not bool:
         raise ValueError('metric_delta strike melee_hit_bonus is a boolean')
     if type(strike.triggered) is not bool:
@@ -2057,6 +2105,7 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
     checked_options(spec)
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     require_scripted_crit_probe(records, spec)
+    require_striker_crit(records, spec.strike, spec.spell)
     entry = behaviour_entry(records, spec.spell, spec.name, 'metric_delta', spec.quote,
                             0.0 if spec.expected is None else spec.expected)
     facts = facts_of(records, spec.trigger_spell)
@@ -2384,6 +2433,7 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
     if spec.strike is not None:
         reaction = 1 if spec.strike.reaction is None else spec.strike.reaction
         scenario.setdefault('creatures', []).append(striker_creature(class_file, spec.strike))
+        scenario['contract'] += striker_crit_text(spec.strike)
         if spec.strike.striker_entry is not None:
             scenario['contract'] += f' The striker is creature {spec.strike.striker_entry}.'
         if spec.strike.attack_after:
@@ -4822,6 +4872,7 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
         raise ValueError(f'{spec.spell} cost_gate resource {spec.resource!r} is not one of '
                          f'{sorted(COST_GATE_RESOURCES)}')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
+    require_striker_crit(records, spec.strike, spec.spell)
     class_file = armed_for(class_file, records, spec.gated_spell)
     entry = behaviour_entry(records, spec.spell, spec.name, 'cost_gate', spec.quote, spec.reduction)
     facts = facts_of(records, spec.gated_spell)
@@ -5140,6 +5191,7 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
         scenario['creatures'].append(striker_creature(class_file, spec.strike))
         scenario['contract'] += (f' In every arm, {spec.after_wait_ms} ms after the priming cast, a striker casts '
                                  f'{spec.strike.spell} at the caster{" with " + str(list(spec.strike_victim_auras)) + " set on the caster first" if spec.strike_victim_auras else ""}; the arms differ only by {spec.spell}.')
+        scenario['contract'] += striker_crit_text(spec.strike)
     if spec.shield_after_learn is not None:
         scenario['contract'] += (f' The shield item {spec.shield_after_learn["item"]} is added and equipped after '
                                  f'{list(spec.learn)} are learned, in every arm.')
