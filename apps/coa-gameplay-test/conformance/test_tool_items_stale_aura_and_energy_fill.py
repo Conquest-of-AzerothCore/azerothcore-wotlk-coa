@@ -74,14 +74,19 @@ class EnergyFillBeforeEveryHitCastTest(unittest.TestCase):
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
 class AuraAmountOnlyOnAuraApplyingEffectsTest(unittest.TestCase):
-    def labels(self, spell_id):
+    def labels(self, spell_id, opted_in=True):
         class_file = load_class_file(BARBARIAN_CLASS_ID)
+        class_file = {**class_file, 'aura_amount_requires_aura_effect': opted_in}
         _, expectations, _ = value_scenario(class_file, barbarian_spell(class_file, spell_id), spell_id)
         return {expectation.label for expectation in expectations}
 
     def test_a_stale_aura_name_on_a_non_aura_effect_has_no_aura_amount_read(self):
         labels = self.labels(MAIMING_SPEAR)
         self.assertFalse([label for label in labels if label.startswith(f'{MAIMING_SPEAR} aura_amount e1 ')])
+
+    def test_without_the_opt_in_the_stale_aura_name_keeps_its_aura_amount_read(self):
+        labels = self.labels(MAIMING_SPEAR, opted_in=False)
+        self.assertTrue([label for label in labels if label.startswith(f'{MAIMING_SPEAR} aura_amount e1 ')])
 
     def test_a_real_aura_effect_of_the_same_spell_keeps_its_aura_amount_read(self):
         self.assertTrue([label for label in self.labels(MAIMING_SPEAR)

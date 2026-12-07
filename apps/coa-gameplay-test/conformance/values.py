@@ -34,6 +34,7 @@ VALUE_REAGENTS_KEY = 'value_reagents'
 VALUE_READ_EFFECTS_KEY = 'value_read_effects'
 HONOUR_MIN_RANGE_KEY = 'honour_min_range'
 SKIP_RANKS_ABOVE_LEVEL_KEY = 'skip_ranks_above_level'
+AURA_AMOUNT_REQUIRES_AURA_EFFECT_KEY = 'aura_amount_requires_aura_effect'
 MISSILE_WAIT_AT_MELEE_DISTANCE_KEY = 'missile_wait_at_melee_distance'
 SPELL_ATTR0_COOLDOWN_ON_EVENT = 0x02000000
 COOLDOWN_ON_EVENT_RULE = ('; read after cancelling the rank\'s own aura: SPELL_ATTR0_COOLDOWN_ON_EVENT holds the '
@@ -188,6 +189,10 @@ def class_flag(class_file: dict | None, key: str) -> bool:
     if type(value) is not bool:
         raise ValueError(f'{key} must be a boolean')
     return value
+
+
+def aura_amount_requires_aura_effect(class_file: dict | None) -> bool:
+    return class_flag(class_file, AURA_AMOUNT_REQUIRES_AURA_EFFECT_KEY)
 
 
 def honour_min_range(class_file: dict | None) -> bool:
@@ -959,7 +964,9 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             measured.extend(effect_measurements(label, rank_id, effect))
             expect(label, 'effect_value', effect, shown.text, note_rule(f'read {shown.kind}', note))
             sample_rolled(label, ordinal, shown.text, rank_id, effect)
-            if facts.aura_names[effect] and facts.effects[effect] in AURA_APPLYING_EFFECTS and not facts.passive:
+            if (facts.aura_names[effect] and not facts.passive
+                    and (facts.effects[effect] in AURA_APPLYING_EFFECTS
+                         or not aura_amount_requires_aura_effect(class_file))):
                 aura_label = f'{rank_id} aura_amount e{effect} #{ordinal}'
                 gap = summon_gap(effect, 'aura_amount')
                 if gap:

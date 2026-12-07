@@ -3,6 +3,7 @@
   "name": "Barbarian",
   "race": 1,
   "level": 60,
+  "aura_amount_requires_aura_effect": true,
   "weapon": {
     "item": 2531,
     "slot": 15,
