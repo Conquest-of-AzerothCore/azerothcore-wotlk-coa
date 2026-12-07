@@ -31,6 +31,8 @@ CHANCE_KIND = 'chance_pct'
 ADD_FLAT_MODIFIER = 107
 ADD_PCT_MODIFIER = 108
 SPELLMOD_CHANCE_OF_SUCCESS = 18
+SPELL_AURA_DUMMY = 4
+DUMMY_POINTS_KEYS = frozenset({'spell', 'points_spell', 'effect', 'while_held'})
 SPELLMOD_MAX_AURA_STACKS = 31
 PER_STACK_CHANCE = 'per_stack_chance'
 PERCENT_KIND = 'percent'
@@ -122,7 +124,14 @@ def rate_band(p: float) -> float:
     return max(BAND_RELATIVE * p, BAND_POINTS)
 
 
+def certain_trials(z: float) -> int:
+    band = rate_band(1.0)
+    return math.ceil(z ** 2 * (1 - band) / band)
+
+
 def band_trials_needed(p: float) -> int:
+    if p >= 1:
+        return certain_trials(Z_99)
     return math.ceil(Z_99 ** 2 * p * (1 - p) / (rate_band(p) / 2) ** 2)
 
 
@@ -162,7 +171,7 @@ def residual_sizing(entry: dict, chance_pct: float) -> dict | None:
     if room <= 0:
         raise ValueError(f'Proc {aura} is under-sized: {MIN_DETECTABLE} {detectable:g} points equals the band, so '
                          f'no trial count leaves room for an interval')
-    trials = math.ceil(z ** 2 * p * (1 - p) / room ** 2)
+    trials = certain_trials(z) if p >= 1 else math.ceil(z ** 2 * p * (1 - p) / room ** 2)
     return {'target': float(target), 'z': z, 'confidence': 1 - target / 2, 'min_detectable': shift,
             'trials': trials, 'attempts': math.ceil(trials * EXCLUDED_OUTCOME_MARGIN)}
 
@@ -199,6 +208,8 @@ def proc_measurements(aura: int) -> dict[str, str]:
 
 
 def baseline_attempts(chance_pct: float) -> int:
+    if chance_pct >= 100:
+        return MINION_BASELINE_ATTEMPTS
     return max(MINION_BASELINE_ATTEMPTS, math.ceil(math.log(BASELINE_MISS_RISK) / math.log(1 - chance_pct / 100)))
 
 
@@ -333,7 +344,15 @@ def shares_proc_spell(class_file: dict, entry: dict) -> bool:
               if same_roll(entry, other) and other.get('proc_spell') == entry['proc_spell']) > 1
 
 
+def dummy_points_item(item) -> bool:
+    return isinstance(item, dict) and set(item) == DUMMY_POINTS_KEYS \
+        and all(type(item[key]) is int and item[key] > 0 for key in ('spell', 'points_spell', 'while_held')) \
+        and type(item['effect']) is int and item['effect'] in EFFECTS
+
+
 def chance_modifier_item(item) -> bool:
+    if isinstance(item, dict):
+        return dummy_points_item(item)
     if not isinstance(item, list | tuple):
         return False
     if len(item) == 2:
@@ -342,12 +361,19 @@ def chance_modifier_item(item) -> bool:
         and type(item[2]) is int and item[2] in EFFECTS
 
 
-def chance_modifiers(entry: dict) -> tuple[tuple[int, str | tuple[int, int]], ...]:
+def chance_modifier(item) -> tuple[int, str | tuple[int, ...]]:
+    if isinstance(item, dict):
+        return item['spell'], (item['points_spell'], item['effect'], item['while_held'])
+    return (item[0], item[1]) if len(item) == 2 else (item[0], (item[1], item[2]))
+
+
+def chance_modifiers(entry: dict) -> tuple[tuple[int, str | tuple[int, ...]], ...]:
     raw = entry.get('chance_modifiers', ())
     if not isinstance(raw, list | tuple) or not all(chance_modifier_item(item) for item in raw):
-        raise ValueError(f'Proc {entry["aura"]} chance_modifiers must list [spell, tooltip token] pairs or [held or '
-                         f'learned spell, points spell, effect index] triples')
-    return tuple((item[0], item[1]) if len(item) == 2 else (item[0], (item[1], item[2])) for item in raw)
+        raise ValueError(f'Proc {entry["aura"]} chance_modifiers must list [spell, tooltip token] pairs, [held or '
+                         f'learned spell, points spell, effect index] triples or {{spell, points_spell, effect, '
+                         f'while_held}} dummy points')
+    return tuple(chance_modifier(item) for item in raw)
 
 
 def token_modifiers(entry: dict) -> tuple[tuple[int, str], ...]:
@@ -364,13 +390,21 @@ def learned_modifiers(entry: dict) -> list[int]:
             if isinstance(source, str) or held_modifier_stacks(entry, spell) is None]
 
 
-def dbc_modifier_points(class_file: dict, entry: dict, spell: int, points_spell: int, effect: int) -> dict:
+def dbc_modifier_points(class_file: dict, entry: dict, spell: int, points_spell: int, effect: int,
+                        while_held: int | None = None) -> dict:
     from hits import effect_points
     records = records_of(class_file)
     where = f'Proc {entry["aura"]} chance modifier {spell}: {points_spell} Effect[{effect}]'
     aura = records.field('Spell', points_spell, f'EffectApplyAuraName[{effect}]')
     modifier = records.field('Spell', points_spell, f'EffectMiscValue[{effect}]')
-    if aura != ADD_FLAT_MODIFIER or modifier != SPELLMOD_CHANCE_OF_SUCCESS:
+    if while_held is not None:
+        if aura != SPELL_AURA_DUMMY:
+            raise ValueError(f'{where} is aura {aura}, not the dummy aura {SPELL_AURA_DUMMY} the dummy points form '
+                             f'reads')
+        if held_modifier_stacks(entry, while_held) is None:
+            raise ValueError(f'{where} counts while {while_held} is held, which needs a caster attempt_auras fixture '
+                             f'of {while_held}')
+    elif aura != ADD_FLAT_MODIFIER or modifier != SPELLMOD_CHANCE_OF_SUCCESS:
         raise ValueError(f'{where} is aura {aura} on modifier {modifier}, not a flat SPELLMOD_CHANCE_OF_SUCCESS '
                          f'modifier')
     if records.field('Spell', points_spell, f'EffectRealPointsPerLevel[{effect}]') \
@@ -382,7 +416,8 @@ def dbc_modifier_points(class_file: dict, entry: dict, spell: int, points_spell:
         raise ValueError(f'{where}: the attempt aura holds {spell} at {stacks} stacks, not 1 to its StackAmount')
     points = effect_points(records, points_spell, effect, reference_caster(class_file).level)
     return {'spell': spell, 'points_spell': points_spell, 'effect': effect, 'stacks': stacks or 1,
-            'held': stacks is not None, 'points': points * (stacks or 1)}
+            'held': stacks is not None, 'points': points * (stacks or 1),
+            **({'while_held': while_held} if while_held is not None else {})}
 
 
 def dbc_modifiers(class_file: dict, entry: dict) -> list[dict]:
@@ -495,7 +530,7 @@ def proc_chance(class_file: dict, entry: dict) -> float:
         raise ValueError(f'The tooltip of {shown} shows no chance token {entry["chance_token"]}')
     if reduces_chance(entry):
         return event_chance(chance)
-    chance = chance + modifier_points(class_file, entry) if chance_modifiers(entry) else chance
+    chance = min(100.0, chance + modifier_points(class_file, entry)) if chance_modifiers(entry) else chance
     if per_stack_chance(entry):
         chance = min(100.0, chance + per_stack_points(class_file, entry) * per_stack_count(class_file, entry))
     return chance
@@ -916,6 +951,8 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
         refuse_absorb_fixtures(class_file, entry, 'taken_hit block')
     chance = proc_chance(class_file, entry)
     needed = band_trials_needed(chance / 100) if entry.get('band') else trials_needed(chance / 100)
+    if chance >= 100 and residual_sizing(entry, chance):
+        needed = max(needed, residual_sizing(entry, chance)['trials'])
     from proc_avoided import is_avoided
     avoided = is_avoided(entry)
     if avoided:
