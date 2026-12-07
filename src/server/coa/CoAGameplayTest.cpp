@@ -10307,6 +10307,8 @@ private:
             Require(sSpellMgr->GetSpellInfo(spell) != nullptr, "Unknown cooldown fixture spell");
             player->RemoveSpellCooldown(spell, true);
         }
+        else if (action == "clear_diminishing")
+            player->ClearDiminishings();
         else if (action == "restore_charges")
         {
             uint32 spell = step.get<uint32>("spell");
