@@ -451,9 +451,26 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
             GetEffect(effect->GetEffIndex())->SetPeriodicTimer(next);
     }
 
+    void LetBrutalFormCritBornInBlood(AuraEffect const* effect)
+    {
+        if (GetId() != 560521 || effect->GetEffIndex() != EFFECT_0 ||
+            effect->GetAuraType() != SPELL_AURA_PERIODIC_HEAL)
+            return;
+        Player* caster = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
+        if (!caster || !caster->GetAuraEffect(705235, EFFECT_0))
+            return;
+        SpellInfo const* info = GetSpellInfo();
+        float chance = caster->GetFloatValue(PLAYER_CRIT_PERCENTAGE);
+        caster->ApplySpellMod(info->Id, SPELLMOD_CRITICAL_CHANCE, chance);
+        if (chance > 0.0f)
+            chance = GetTarget()->SpellTakenCritChance(caster, info, info->GetSchoolMask(), chance, BASE_ATTACK, true);
+        GetEffect(EFFECT_0)->SetCritChance(std::max(0.0f, chance));
+    }
+
     void Apply(AuraEffect const* effect, AuraEffectHandleModes mode)
     {
         KeepBornInBloodRhythm(effect, mode);
+        LetBrutalFormCritBornInBlood(effect);
         if (Spirit(GetId()) && GetTarget() == GetCaster())
             if (Player* self = Owner(GetTarget()))
                 for (uint32 spirit : { 707763, 707764, 707775, 712467, 712468 })
