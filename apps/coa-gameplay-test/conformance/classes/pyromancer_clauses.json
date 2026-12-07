@@ -421,9 +421,10 @@
       "301974 behaviour_metric_delta mate_second"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "d2"
+    "source_prove": "p1b",
+    "promise_of": "Increases critical strike chance of all party and raid members by $s1%."
   },
   {
     "spell": 502056,
@@ -561,23 +562,28 @@
     "spell": 503806,
     "clause": "Reduces the cooldown of Circle of Fire by $/1000;s1 sec",
     "labels": [
-      "503806 behaviour_metric_delta cooldown"
+      "503806 behaviour_metric_delta cooldown",
+      "503806 cost_gate 800807 cof_cd without",
+      "503806 cost_gate 800807 cof_cd with",
+      "503806 cost_gate 800807 cof_cd beyond"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a7"
+    "source_prove": "p1a"
   },
   {
     "spell": 503806,
     "clause": "and increases its disorient duration by $/1000;s2 sec.",
     "labels": [
-      "503806 behaviour_metric_delta duration"
+      "503806 behaviour_metric_delta duration",
+      "503806 behaviour_metric_delta disorient_held",
+      "503806 behaviour_metric_delta disorient_gone"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a7"
+    "source_prove": "p1a,p1a2"
   },
   {
     "spell": 503806,
@@ -990,12 +996,13 @@
     "spell": 520218,
     "clause": "and dazing them for $/1000;520868s1 sec.",
     "labels": [
-      "520218 behaviour_metric_delta daze_launch"
+      "520218 behaviour_metric_delta daze_launch",
+      "520218 behaviour_metric_delta daze_launch_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a4"
+    "source_prove": "p1b"
   },
   {
     "spell": 520218,
@@ -1026,12 +1033,13 @@
     "spell": 520218,
     "clause": "and daze them for $/1000;520868s1 sec.",
     "labels": [
-      "520218 behaviour_metric_delta daze_landing"
+      "520218 behaviour_metric_delta daze_landing",
+      "520218 behaviour_metric_delta daze_landing_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a4"
+    "source_prove": "p1b"
   },
   {
     "spell": 520381,
@@ -1349,12 +1357,15 @@
     "spell": 525018,
     "clause": "Reduces the cooldown of Cataclysm by $/1000;s1 sec.",
     "labels": [
-      "525018 behaviour_metric_delta cooldown"
+      "525018 behaviour_metric_delta cooldown",
+      "525018 cost_gate 520218 cataclysm_cd without",
+      "525018 cost_gate 520218 cataclysm_cd with",
+      "525018 cost_gate 520218 cataclysm_cd beyond"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a1"
+    "source_prove": "p2"
   },
   {
     "spell": 525059,
@@ -1371,12 +1382,13 @@
     "spell": 525059,
     "clause": "and increases the pushback resistance provided by Descension of Thaurissan by $s2%.",
     "labels": [
-      "525059 behaviour_metric_delta descension"
+      "525059 behaviour_metric_delta descension",
+      "525059 behaviour_metric_delta descension_learned"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a7"
+    "source_prove": "p2"
   },
   {
     "spell": 538441,
@@ -1414,9 +1426,10 @@
       "560525 behaviour_metric_delta fiery_first"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b6"
+    "source_prove": "p1b",
+    "promise_of": "Increases the spell haste of all party and raid members by $s1%."
   },
   {
     "spell": 560525,
@@ -1674,7 +1687,8 @@
     "clause": "Channel for $d,",
     "labels": [
       "680369 behaviour_metric_delta channel_held",
-      "680369 behaviour_metric_delta channel_over"
+      "680369 behaviour_metric_delta channel_over",
+      "680369 behaviour_metric_delta channel_lasts"
     ],
     "kind": "claim",
     "text_source": {
@@ -1689,7 +1703,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a6"
+    "source_prove": "p1a"
   },
   {
     "spell": 680369,
@@ -2186,11 +2200,34 @@
   {
     "spell": 704275,
     "clause": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
-    "labels": [
-      "704275 effect_value e0 #0",
-      "704275 spell_duration 704277 #1"
-    ],
-    "kind": "claim"
+    "labels": [],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p1b",
+    "claims": [
+      {
+        "claim": "Healing critical strikes now apply an absorption shield to allies",
+        "labels": [
+          "704275 behaviour_metric_delta on_at_7s",
+          "704275 behaviour_metric_delta noncrit_none"
+        ]
+      },
+      {
+        "claim": "equal to $s1% of the healing done",
+        "labels": [
+          "704275 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "for $704277d",
+        "labels": [
+          "704275 behaviour_metric_delta on_at_7s",
+          "704275 behaviour_metric_delta off_at_9s",
+          "704275 spell_duration 704277 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 704278,
@@ -3215,12 +3252,14 @@
     "clause": "and channels 0.5 sec faster.",
     "labels": [
       "706893 behaviour_metric_delta channel_held",
-      "706893 behaviour_metric_delta channel_over"
+      "706893 behaviour_metric_delta channel_over",
+      "706893 behaviour_metric_delta channel_aura_held",
+      "706893 behaviour_metric_delta channel_aura_gone"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a7"
+    "source_prove": "p1a"
   },
   {
     "spell": 706894,
@@ -3252,12 +3291,15 @@
     "spell": 707126,
     "clause": "Reduces the cooldown of Spellburn by $/1000;s1 sec",
     "labels": [
-      "707126 behaviour_metric_delta cooldown"
+      "707126 behaviour_metric_delta cooldown",
+      "707126 cost_gate 800808 spellburn_cd without",
+      "707126 cost_gate 800808 spellburn_cd with",
+      "707126 cost_gate 800808 spellburn_cd beyond"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a1"
+    "source_prove": "p2"
   },
   {
     "spell": 707126,
@@ -5012,14 +5054,33 @@
   {
     "spell": 806148,
     "clause": "Set Ysera's gaze upon an enemy, putting them to sleep for $503229d (8 sec vs players).",
-    "labels": [
-      "806148 behaviour_metric_delta asleep",
-      "806148 behaviour_metric_delta duration"
-    ],
+    "labels": [],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a6"
+    "source_prove": "p1a",
+    "claims": [
+      {
+        "claim": "Set Ysera's gaze upon an enemy, putting them to sleep",
+        "labels": [
+          "806148 behaviour_metric_delta sleep_aura",
+          "806148 behaviour_metric_delta asleep"
+        ]
+      },
+      {
+        "claim": "for $503229d",
+        "labels": [
+          "806148 behaviour_metric_delta sleep_lasts",
+          "806148 behaviour_metric_delta duration"
+        ]
+      },
+      {
+        "claim": "(8 sec vs players)",
+        "labels": [
+          "806148 behaviour_metric_delta sleep_player_lasts"
+        ]
+      }
+    ]
   },
   {
     "spell": 806148,
