@@ -1,0 +1,441 @@
+{
+  "class_id": 16,
+  "name": "Stormbringer",
+  "race": 1,
+  "level": 60,
+  "weapon": {
+    "item": 2535,
+    "slot": 15,
+    "subclass": 10,
+    "min_damage": 84.53,
+    "max_damage": 119.41,
+    "speed_ms": 3300,
+    "inventory_type": 17,
+    "normalized_speed": 3.3,
+    "skill_line": 136
+  },
+  "skill_lines": [
+    61,
+    62,
+    63,
+    136
+  ],
+  "ratings": {
+    "spell_hit_rating": 10000,
+    "melee_hit_rating": 10000,
+    "expertise_rating": 10000
+  },
+  "reference_stats": {
+    "attack_power": 229.0,
+    "ranged_attack_power": 40.0,
+    "spell_power 1": 0.0,
+    "spell_power 2": 0.0,
+    "spell_power 3": 0.0,
+    "spell_power 4": 0.0,
+    "spell_power 5": 0.0,
+    "spell_power 6": 0.0,
+    "stat 0": 79.0,
+    "stat 1": 50.0,
+    "stat 2": 93.0,
+    "stat 3": 101.0,
+    "stat 4": 109.0,
+    "skill 61": 300.0,
+    "skill 62": 300.0,
+    "skill 63": 300.0,
+    "skill 136": 300.0
+  },
+  "log_queries": {},
+  "alternate_weapons": [],
+  "off_hand_weapons": [],
+  "known_auras": [],
+  "probe_auras": [],
+  "extra_spells": [
+    {
+      "spell": 500038,
+      "name": "Invigorating Surge",
+      "citation": "2026-05-17 08:41:25.131, spell 501469 Invigorating Surge, Ascension combat log, private archive"
+    },
+    {
+      "spell": 500040,
+      "name": "Call Lightning",
+      "citation": "2026-07-12 20:58:04.099, spell 501394 Call Lightning, Ascension combat log, private archive"
+    },
+    {
+      "spell": 500923,
+      "name": "Gale Guard",
+      "citation": "ascensionsidekick data.js coaKits Stormbringer Wind kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 500932,
+      "name": "Gust of Wind",
+      "citation": "2026-05-25 01:36:43.239, spell 500932 Gust of Wind, Ascension combat log, private archive"
+    },
+    {
+      "spell": 526362,
+      "name": "Whirlpool",
+      "citation": "2026-05-25 01:36:26.142, spell 526362 Whirlpool, Ascension combat log, private archive"
+    },
+    {
+      "spell": 531512,
+      "name": "Aether Current",
+      "citation": "2026-08-08 20:15:19.224, spell 531512 Aether Current, Ascension combat log, private archive"
+    },
+    {
+      "spell": 562227,
+      "name": "Cloud Watcher",
+      "citation": "2026-08-10 21:19:40.735, spell 562227 Cloud Watcher, Ascension combat log, private archive"
+    },
+    {
+      "spell": 572303,
+      "name": "Calm the Storm",
+      "citation": "2026-08-16 21:38:21.857, spell 572303 Calm the Storm, Ascension combat log, private archive"
+    },
+    {
+      "spell": 572399,
+      "name": "Stabilizing Pressure",
+      "citation": "2026-07-12 20:53:50.054, spell 572399 Stabilizing Pressure, Ascension combat log, private archive"
+    },
+    {
+      "spell": 574356,
+      "name": "Veering Winds",
+      "citation": "2026-07-12 20:59:34.696, spell 574356 Veering Winds, Ascension combat log, private archive"
+    },
+    {
+      "spell": 575843,
+      "name": "Call of the Lightning",
+      "citation": "2026-07-12 20:53:55.285, spell 575844 Call of the Lightning, Ascension combat log, private archive"
+    },
+    {
+      "spell": 575846,
+      "name": "Greater Call of the Lightning",
+      "citation": "2026-08-01 16:23:55.583, spell 575846 Greater Call of the Lightning, Ascension combat log, private archive"
+    },
+    {
+      "spell": 578311,
+      "name": "Call of the Storm",
+      "citation": "ascensionsidekick data.js coaKits Stormbringer Maelstrom kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 578316,
+      "name": "Greater Call of the Storm",
+      "citation": "ascensionsidekick data.js coaKits Stormbringer Maelstrom kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 632621,
+      "name": "Electric Ingenuity",
+      "citation": "ascensionsidekick data.js coaKits Stormbringer Lightning kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 654545,
+      "name": "Call of the Maelstrom",
+      "citation": "ascensionsidekick data.js coaKits Stormbringer Maelstrom kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 680282,
+      "name": "Whirlwind Aegis",
+      "citation": "2026-07-12 23:39:30.523, spell 680593 Whirlwind Aegis, Ascension combat log, private archive"
+    },
+    {
+      "spell": 680291,
+      "name": "Greater Call of the Wind",
+      "citation": "ascensionsidekick data.js coaKits Stormbringer Wind kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 680316,
+      "name": "Shocking Aegis",
+      "citation": "2026-08-10 20:54:40.161, spell 680316 Shocking Aegis, Ascension combat log, private archive"
+    },
+    {
+      "spell": 680334,
+      "name": "Tempest Aegis",
+      "citation": "2026-07-12 20:54:11.841, spell 680334 Tempest Aegis, Ascension combat log, private archive"
+    },
+    {
+      "spell": 705669,
+      "name": "Stormbreaker",
+      "citation": "2026-05-25 01:35:09.994, spell 705669 Stormbreaker, Ascension combat log, private archive"
+    },
+    {
+      "spell": 707044,
+      "name": "Storm Alert",
+      "citation": "2026-07-12 23:43:15.483, spell 707905 Storm Alert, Ascension combat log, private archive"
+    },
+    {
+      "spell": 707365,
+      "name": "Overload Mechanical",
+      "citation": "ascensionsidekick data.js coaKits Stormbringer Lightning kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 800227,
+      "name": "Conjure Storm",
+      "citation": "2026-05-17 06:04:10.089, spell 501415 Conjure Storm, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801844,
+      "name": "Electrocute",
+      "citation": "2026-05-17 08:41:58.985, spell 501421 Electrocute, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803563,
+      "name": "Barometric Pressure",
+      "citation": "2026-05-17 06:04:07.712, spell 803563 Barometric Pressure, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803564,
+      "name": "Crushing Pressure",
+      "citation": "2026-08-16 18:51:42.969, spell 803564 Crushing Pressure, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803565,
+      "name": "Atmospheric Pressure",
+      "citation": "2026-08-16 19:14:17.232, spell 803565 Atmospheric Pressure, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804018,
+      "name": "Call of the Wind",
+      "citation": "2026-05-17 08:42:48.795, spell 804018 Call of the Wind, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804020,
+      "name": "Shock",
+      "citation": "2026-05-17 08:41:28.948, spell 503327 Shock, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804724,
+      "name": "Windride",
+      "citation": "2026-08-10 21:14:54.710, spell 804724 Windride, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804763,
+      "name": "Conjure Thunder Ale",
+      "citation": "2026-07-12 20:54:35.385, spell 808071 Conjure Thunder Ale, Ascension combat log, private archive"
+    },
+    {
+      "spell": 805288,
+      "name": "Discharge",
+      "citation": "2026-05-17 06:04:00.855, spell 807254 Discharge, Ascension combat log, private archive"
+    },
+    {
+      "spell": 806223,
+      "name": "Razorwind",
+      "citation": "ascensionsidekick data.js coaKits Stormbringer Wind kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 807849,
+      "name": "Conjure Thunderkeg",
+      "citation": "2026-07-12 20:54:33.268, spell 807849 Conjure Thunderkeg, Ascension combat log, private archive"
+    }
+  ],
+  "excluded_extra_spells": [
+    {
+      "spell": 560034,
+      "name": "Resilient Constitution",
+      "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline and the level 1 trainer_spell row on all 21 custom classes, the 2026-12-05 successor of 552011 through rev_20261205_02_coa_resilient_constitution_560034.sql, which removes 552011 from every class); no SkillLineAbility row, class-neutral tooltip, SPELL_ATTR0_DO_NOT_LOG set (no log event expected), no Stormbringer kit listing and no Stormbringer code or SQL override; the Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Reaper (mentor ruling M-r1-14), Knight of Xoroth (M-1-A2), Runemaster, Tinker, Starcaller and the other classes did"
+    }
+  ],
+  "disabled_foreign_effects": [],
+  "foreign_aura_grants": [],
+  "effect_overrides": [],
+  "item_armor_subclass_effects": [],
+  "unmodelled_effects": [],
+  "literal_tokens": [],
+  "effect_notes": [],
+  "passive_targets": [],
+  "procs": [],
+  "triggers": [],
+  "talent_modifiers": [],
+  "rotation": [],
+  "stack": [],
+  "behaviours": [],
+  "player_observations": [],
+  "player_tooltip_readings": [],
+  "hit_notes": [],
+  "conditional_spells": [],
+  "weapon_percent_before_flat": [],
+  "self_stack_bonus": [],
+  "dual_target_effects": [],
+  "target_aura_gates": [],
+  "learned_hits": [],
+  "cast_auras": [],
+  "hit_casts": [],
+  "weapon_sets": {
+    "Lightning": {
+      "main_hand": {
+        "item": 2535,
+        "slot": 15,
+        "subclass": 10,
+        "min_damage": 84.53,
+        "max_damage": 119.41,
+        "speed_ms": 3300,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 136
+      },
+      "off_hand": null,
+      "ranged": null
+    },
+    "Wind": {
+      "main_hand": {
+        "item": 2535,
+        "slot": 15,
+        "subclass": 10,
+        "min_damage": 84.53,
+        "max_damage": 119.41,
+        "speed_ms": 3300,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 136
+      },
+      "off_hand": null,
+      "ranged": null
+    },
+    "Maelstrom": {
+      "main_hand": {
+        "item": 2535,
+        "slot": 15,
+        "subclass": 10,
+        "min_damage": 84.53,
+        "max_damage": 119.41,
+        "speed_ms": 3300,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 136
+      },
+      "off_hand": null,
+      "ranged": null
+    }
+  },
+  "default_weapon_set": "Lightning",
+  "spell_weapon_sets": {
+    "92096": "Lightning",
+    "92097": "Wind",
+    "92098": "Maelstrom",
+    "300593": "Lightning",
+    "300597": "Lightning",
+    "300606": "Lightning",
+    "300609": "Lightning",
+    "300610": "Lightning",
+    "300611": "Maelstrom",
+    "300615": "Maelstrom",
+    "300616": "Maelstrom",
+    "300619": "Maelstrom",
+    "300827": "Wind",
+    "300834": "Wind",
+    "300839": "Wind",
+    "300961": "Maelstrom",
+    "301260": "Lightning",
+    "301298": "Lightning",
+    "301318": "Wind",
+    "500039": "Wind",
+    "500042": "Wind",
+    "500069": "Wind",
+    "500580": "Wind",
+    "500928": "Lightning",
+    "504401": "Wind",
+    "504846": "Maelstrom",
+    "520083": "Wind",
+    "520087": "Wind",
+    "524954": "Maelstrom",
+    "532751": "Maelstrom",
+    "560020": "Maelstrom",
+    "560023": "Maelstrom",
+    "560030": "Lightning",
+    "560567": "Wind",
+    "560568": "Lightning",
+    "561228": "Maelstrom",
+    "567555": "Maelstrom",
+    "570057": "Lightning",
+    "570128": "Wind",
+    "570173": "Lightning",
+    "570191": "Lightning",
+    "572310": "Maelstrom",
+    "573436": "Maelstrom",
+    "578299": "Maelstrom",
+    "578300": "Maelstrom",
+    "578302": "Lightning",
+    "704149": "Lightning",
+    "704209": "Wind",
+    "704211": "Wind",
+    "704212": "Wind",
+    "704222": "Wind",
+    "705639": "Lightning",
+    "705643": "Lightning",
+    "705645": "Lightning",
+    "705646": "Lightning",
+    "705650": "Lightning",
+    "705653": "Lightning",
+    "705655": "Lightning",
+    "705662": "Wind",
+    "705663": "Maelstrom",
+    "705666": "Maelstrom",
+    "705667": "Lightning",
+    "705686": "Wind",
+    "705692": "Lightning",
+    "705700": "Wind",
+    "705702": "Wind",
+    "705704": "Wind",
+    "705708": "Wind",
+    "705709": "Wind",
+    "705715": "Wind",
+    "705717": "Wind",
+    "705719": "Wind",
+    "705721": "Wind",
+    "705723": "Maelstrom",
+    "705725": "Maelstrom",
+    "705727": "Maelstrom",
+    "706434": "Maelstrom",
+    "706625": "Wind",
+    "706628": "Wind",
+    "706629": "Wind",
+    "706660": "Maelstrom",
+    "706661": "Maelstrom",
+    "707054": "Lightning",
+    "707055": "Lightning",
+    "707204": "Lightning",
+    "707542": "Maelstrom",
+    "707543": "Wind",
+    "707546": "Wind",
+    "707548": "Wind",
+    "707615": "Wind",
+    "707618": "Lightning",
+    "707719": "Wind",
+    "707792": "Lightning",
+    "707793": "Lightning",
+    "707794": "Lightning",
+    "707795": "Maelstrom",
+    "707796": "Maelstrom",
+    "707797": "Maelstrom",
+    "707798": "Maelstrom",
+    "707799": "Wind",
+    "707800": "Wind",
+    "707801": "Wind",
+    "707859": "Lightning",
+    "712431": "Wind",
+    "800098": "Maelstrom",
+    "800099": "Lightning",
+    "801847": "Lightning",
+    "801851": "Lightning",
+    "801855": "Maelstrom",
+    "801859": "Maelstrom",
+    "801869": "Lightning",
+    "804035": "Wind",
+    "804036": "Wind",
+    "804038": "Wind",
+    "804278": "Lightning",
+    "804827": "Lightning",
+    "804828": "Lightning",
+    "804830": "Wind",
+    "806124": "Wind",
+    "806374": "Maelstrom",
+    "806397": "Maelstrom",
+    "806400": "Maelstrom",
+    "806407": "Maelstrom",
+    "806409": "Maelstrom",
+    "806411": "Maelstrom",
+    "806414": "Maelstrom",
+    "807196": "Maelstrom",
+    "807314": "Lightning",
+    "807657": "Maelstrom",
+    "807884": "Maelstrom"
+  }
+}
