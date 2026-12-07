@@ -106,6 +106,16 @@
       "300886 behaviour_metric_delta agility"
     ],
     "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_02_barbarian_client_texts.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 300886,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "f2a"
@@ -480,7 +490,17 @@
     "spell": 560446,
     "clause": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
     "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_02_barbarian_client_texts.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 560446,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 560450,
