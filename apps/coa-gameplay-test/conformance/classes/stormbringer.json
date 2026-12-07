@@ -253,7 +253,325 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 501395,
+      "name": "Call Lightning (depletes 50 Static)",
+      "kind": "metric_delta",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 50 Static",
+      "trigger_spell": 501395,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 50,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Call Lightning 501395 tooltip 'Depletes 50 Static'. Static 803102 is set to 100 (threshold marker 707050 with it) in each phase; the before phase casts nothing and reads 100, the after phase casts 501395 at the dummy and reads the stacks 300 ms later."
+    },
+    {
+      "spell": 500041,
+      "name": "Body of Lightning (depletes 25 Static)",
+      "kind": "metric_delta",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 25 Static",
+      "trigger_spell": 500041,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Body of Lightning 500041 tooltip 'Depletes 25 Static' (DBC CasterAuraSpell 681126, instant, 90 s cooldown). Static 803102 and its threshold marker 681126 are set in each phase; the before phase casts nothing and reads 100, the after phase casts 500041 on the caster and reads the stacks 500 ms later. Loss expected 25 (M-1-4).",
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 75,
+      "wait_ms": 500
+    },
+    {
+      "spell": 501420,
+      "name": "Conjure Storm (depletes 50 Static)",
+      "kind": "metric_delta",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 50 Static",
+      "trigger_spell": 501420,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Conjure Storm 501420 tooltip 'Depletes 50 Static' (DBC CasterAuraSpell 707050, instant). Static 803102 and marker 707050 set in each phase; before phase uncast reads 100, after phase casts at the dummy and reads 500 ms later. Loss expected 50 (M-1-4).",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 50,
+      "wait_ms": 500
+    },
+    {
+      "spell": 807259,
+      "name": "Discharge (depletes 20 Static)",
+      "kind": "metric_delta",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 20 Static",
+      "trigger_spell": 807259,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Discharge 807259 tooltip 'Depletes 20 Static' (DBC effect 175 MiscValue -20 on 803102, CasterAuraSpell 681016, instant). Static and marker 681016 set in each phase; before phase uncast reads 100, after phase casts at the caster and reads 500 ms later. Loss expected 20.",
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 80,
+      "wait_ms": 500
+    },
+    {
+      "spell": 501428,
+      "name": "Electrocute (generates 20 Static)",
+      "kind": "metric_delta",
+      "variant": "static_gain",
+      "label_suffix": "static_gain",
+      "quote": "Generates 20 Static",
+      "trigger_spell": 501428,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Electrocute 501428 tooltip 'Generates 20 Static' (M-1-4 and W2: exactly +20 per landing cast, not +30). Static 803102 cleared in each phase; the dummy is set to 30% (29% after phase) health at each phase start (TargetAuraState 13); before phase uncast reads 0, after phase casts 501428 at the dummy and reads 500 ms later.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 20,
+      "wait_ms": 500,
+      "phase_target_health_pct": [
+        30,
+        29
+      ]
+    },
+    {
+      "spell": 504634,
+      "name": "Shock (generates 20 Static with Call Lightning)",
+      "kind": "metric_delta",
+      "variant": "static_gain",
+      "label_suffix": "static_gain",
+      "quote": "Generates 20 Static",
+      "trigger_spell": 504634,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Shock 504634 tooltip '$?s500040[Generates 20 Static ][]': +20 only while Call Lightning 500040 is known. Static cleared in each phase; before phase (500040 unknown, control) casts Shock and reads 0, after learning 500040 the same cast reads 20. Call Lightning 500040 is a starting spell of the class (AscensionLiveBaselineData.h:86), so the before phase unlearns it (unlearn_before) and the after phase learns it again (gate_spell).",
+      "target": "dummy",
+      "gate_spell": 500040,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 20,
+      "wait_ms": 2600,
+      "unlearn_before": [
+        500040
+      ]
+    },
+    {
+      "spell": 804826,
+      "name": "Charge (generates 100 Static)",
+      "kind": "metric_delta",
+      "variant": "static_gain",
+      "label_suffix": "static_gain",
+      "quote": "generating 100 Static",
+      "trigger_spell": 804826,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Charge 804826 tooltip 'generating 100 Static' (DBC effect 175 MiscValue 100). Static cleared in each phase; before phase uncast reads 0, after phase casts 804826 at the caster and reads 500 ms later.",
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 100,
+      "wait_ms": 500
+    },
+    {
+      "spell": 300595,
+      "name": "Conjuration Mastery (Conjure Storm refunds 10 Static)",
+      "kind": "metric_delta",
+      "variant": "static_refund",
+      "label_suffix": "static_refund",
+      "quote": "now refunds 10 Static.",
+      "trigger_spell": 501420,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Conjuration Mastery 300595 tooltip '$?s707615[Updraft][Conjure Storm] now refunds 10 Static' (without Tempest Calling 707615 the Conjure Storm text). Static 100 and marker 707050 set in each phase; Conjure Storm costs 50 (before, 300595 unknown: reads 50), after learning 300595 the same cast reads 60.",
+      "target": "dummy",
+      "gate_spell": 300595,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 50,
+      "expected": 60,
+      "wait_ms": 500
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
