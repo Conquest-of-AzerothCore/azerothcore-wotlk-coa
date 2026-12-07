@@ -1,0 +1,620 @@
+{
+  "schema": 1,
+  "name": "Mythic+ release stage 1: a timed +10 keeps its keystone at level 10",
+  "contract": [
+    "MythicPlus.ReleaseStage 1 releases keystones up to level 10. A +10 Scarlet Monastery - Armory key (1233153,",
+    "LFG 2853) finished in time would upgrade the key by up to three levels; at stage 1 the new key stays at level 10",
+    "and the owner is told so. The run is the Armory clear of mythic-plus-overtime-no-cache-7720 without the elapsed time."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "label": "SETUP: release stage 1, keystones up to level 10",
+      "command": "mythic stage 1",
+      "restore": "mythic stage"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "hero",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 1630.3,
+      "y": -333.9,
+      "z": 18.6
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 1233153,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "actor": "hero",
+      "item": 1233153,
+      "spell": 161
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a +10 key opens the socket at stage 1",
+      "actor": "hero",
+      "metric": "server_packets",
+      "opcode": 2310,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "client_packet",
+      "actor": "hero",
+      "opcode": 1319
+    },
+    {
+      "action": "wait",
+      "ms": 10500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the run is under way",
+      "actor": "hero",
+      "metric": "rooted",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_phase",
+      "label": "Join world phase 1, where the Armory trash is spawned",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 1879.8,
+      "y": -388.1,
+      "z": 19.3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4295,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4295,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4295,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4295,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4295,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4295,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4295,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4295,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4295,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4292,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4292,
+      "kill": true
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 1773.4,
+      "y": -411.6,
+      "z": 8.6
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4290,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4290,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4290,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4290,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4290,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4292,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4292,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4292,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4292,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4292,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4292,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4286,
+      "kill": true
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 1700.6,
+      "y": -357.3,
+      "z": 18.6
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4286,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4286,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4286,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4286,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4286,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4286,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4286,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4286,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4289,
+      "kill": true
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 1920.6,
+      "y": -422.0,
+      "z": 18.6
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4295,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4295,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4295,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4290,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 1630.3,
+      "y": -341.4,
+      "z": 18.6
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4286,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4286,
+      "kill": true
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 1641.4,
+      "y": -383.2,
+      "z": 19.3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4286,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4297,
+      "kill": true
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 1747.4,
+      "y": -386.7,
+      "z": 8.6
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4292,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4292,
+      "kill": true
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 1848.5,
+      "y": -430.0,
+      "z": 19.3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4290,
+      "kill": true
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 1895.9,
+      "y": -362.6,
+      "z": 19.3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 4298,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the trash cleared gives the 80 forces the Armory needs",
+      "actor": "hero",
+      "metric": "server_packet_u32",
+      "opcode": 2313,
+      "index": 1,
+      "min": 80,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 3975,
+      "as": "herod",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 3975,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the run finished in time and paid the Mythic 10 Mythical Cache",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 2093997,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the keystone stays at level 10, the highest level at stage 1",
+      "actor": "hero",
+      "metric": "system_message_contains",
+      "text": "stays at level 10, the highest level for now",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no upgrade past level 10",
+      "actor": "hero",
+      "metric": "system_message_contains",
+      "text": "keystone upgraded",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the +10 Armory key was used up",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 1233153,
+      "equals": 0
+    }
+  ]
+}

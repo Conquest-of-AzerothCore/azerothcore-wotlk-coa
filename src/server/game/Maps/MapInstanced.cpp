@@ -23,6 +23,7 @@
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "World.h"
 
 MapInstanced::MapInstanced(uint32 id) : Map(id, 0, DUNGEON_DIFFICULTY_NORMAL)
 {
@@ -147,7 +148,7 @@ Map* MapInstanced::CreateInstanceForPlayer(const uint32 mapId, Player* player)
         // the instance id is set in battlegroundid
         uint32 newInstanceId = player->GetBattlegroundId();
         if (!newInstanceId)
-            return nullptr;
+            return player->IsGameMaster() ? FindOrCreateGameMasterBattleground() : nullptr;
 
         map = sMapMgr->FindMap(mapId, newInstanceId);
         if (!map)
@@ -273,7 +274,8 @@ BattlegroundMap* MapInstanced::CreateBattleground(uint32 InstanceId, Battlegroun
 
     LOG_DEBUG("maps", "MapInstanced::CreateBattleground: map bg {} for {} created.", InstanceId, GetId());
 
-    PvPDifficultyEntry const* bracketEntry = GetBattlegroundBracketByLevel(bg->GetMapId(), bg->GetMinLevel());
+    PvPDifficultyEntry const* bracketEntry =
+        bg ? GetBattlegroundBracketByLevel(bg->GetMapId(), bg->GetMinLevel()) : nullptr;
 
     uint8 spawnMode;
 
@@ -287,11 +289,23 @@ BattlegroundMap* MapInstanced::CreateBattleground(uint32 InstanceId, Battlegroun
     m_InstancedMaps[InstanceId] = map;
 
     map->SetBG(bg);
-    bg->SetBgMap(map);
+    if (bg)
+        bg->SetBgMap(map);
+    else
+        map->SetVisibilityRange(World::GetMaxVisibleDistanceInBGArenas());
 
     map->OnCreateMap();
 
     return map;
+}
+
+BattlegroundMap* MapInstanced::FindOrCreateGameMasterBattleground()
+{
+    if (Map* map = FindInstanceMap(_gameMasterBattlegroundInstanceId))
+        return map->ToBattlegroundMap();
+
+    _gameMasterBattlegroundInstanceId = sMapMgr->GenerateInstanceId();
+    return CreateBattleground(_gameMasterBattlegroundInstanceId, nullptr);
 }
 
 // increments the iterator after erase

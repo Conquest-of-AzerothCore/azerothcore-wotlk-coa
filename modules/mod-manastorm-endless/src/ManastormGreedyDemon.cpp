@@ -1089,12 +1089,13 @@ bool ManastormGreedyDemon::ClaimLoot(
         std::string error;
         gameObject->SetGameObjectFlag(GO_FLAG_NOT_SELECTABLE);
         if (!ManastormRewards::Instance().AwardCoAGreedyReward(player, *run,
-            gameObject->GetGUID().GetRawValue(), quality, goldCopper, error))
+            gameObject->GetGUID(), quality, goldCopper, error))
         {
             gameObject->RemoveGameObjectFlag(GO_FLAG_NOT_SELECTABLE);
-            player->SendSystemMessage(error);
-            return true;
+            if (!error.empty())
+                player->SendSystemMessage(error);
         }
+        return true;
     }
     else if (goldCopper && player->ModifyMoney(int32(goldCopper)))
         CoAEconomyLog::GainedGold(player,

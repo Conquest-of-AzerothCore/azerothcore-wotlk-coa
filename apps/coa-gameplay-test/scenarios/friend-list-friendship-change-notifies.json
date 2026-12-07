@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "A Mercenary adding or removing a friend updates that friend's view of them",
+  "contract": "A player who lists a Mercenary one-way sees them offline. When the Mercenary adds that player through the native add-friend request, the player receives one online notice and sees them online; when the Mercenary removes the player again, the player receives one offline notice and sees them offline.",
+  "players": [
+    { "id": "viewer", "race": 1, "class": 1, "level": 20 },
+    { "id": "merc", "race": 1, "class": 1, "level": 20 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "set_aura", "actor": "merc", "spell": 1004019, "stacks": 1 },
+    { "action": "set_aura", "actor": "merc", "spell": 9930874, "stacks": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "befriend", "actor": "viewer", "target": "merc" },
+    { "action": "assert", "actor": "viewer", "metric": "friend_status", "target": "merc", "equals": 0 },
+    { "action": "add_friend", "actor": "merc", "target": "viewer" },
+    { "action": "assert", "actor": "viewer", "metric": "friend_notices", "target": "merc", "notice": "online", "equals": 1 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_status", "target": "merc", "equals": 1 },
+    { "action": "remove_friend", "actor": "merc", "target": "viewer" },
+    { "action": "assert", "actor": "viewer", "metric": "friend_notices", "target": "merc", "notice": "offline", "equals": 1 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_status", "target": "merc", "equals": 0 }
+  ]
+}

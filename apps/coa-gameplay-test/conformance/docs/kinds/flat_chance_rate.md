@@ -94,6 +94,23 @@ Any refused cast of the charge spell in a part (a native cast failure in the res
 `unmeasured`: a refused spend keeps a charge that the end read would count as restored. Lot S run h08 read one restore
 per cycle without the talent because every second Trueshot was refused with `SPELL_FAILED_TARGET_AURASTATE` (111).
 
+An `aura_stacks` event (`{"metric": "aura_stacks", "spell", "reset"}`, ADR
+[1598](../../../../../docs/adr/1598-flat-chance-gains-per-event.md), provisional) reads the stack count of an aura on the
+caster at every `start` and `end` read, for a chance to gain a stated number of stacks of a resource aura (Cogmaster
+504525: "a 50% chance to generate 3 Scrap", Scrap 801816). `events_per_proc` is the stated gain, so a gain counts as
+one event. `reset` (optional, a whole stack count) has the harness `set_aura` set the aura to that count right before
+every `start` read; generation refuses a reset whose gains per cycle would reach the aura's `StackAmount` cap. Per
+segment the judge alerts when the stacks rise by other than a whole number of gains or by more gains than trials, and
+makes the part `unmeasured` when they fall or the `end` read is at the cap. The event needs `start` and `end` in the
+layout.
+
+`amount_only: true` (ADR 1598, provisional) judges the gain, not the rate, when another entry already proves the
+rate: it takes an `aura_stacks` event, one trial per cycle and a chance below 100%. Each arm then needs
+`ceil(ln 0.001 / ln(1 - chance))` trials (10 at 50%), the count at which the stated chance leaves no gain with
+probability below 0.001; a gain without the talents alerts, no gain with them alerts, and whole gains of the stated
+amount at most one per trial are `ok` (the measured value is the stated amount). Without the key the rate is judged
+as before.
+
 `player_ratings` (a map of the player fixture's rating fields, such as `ranged_crit_rating`, to non-negative integers)
 sets those ratings on the caster for both arms of every part, for a chance that a rating raises; with `streams`,
 every stream's caster carries them, with the class file's `ratings` (ADR
@@ -126,6 +143,24 @@ alerts on any event, the treatment arm (in the combat its own casts keep) is jud
 is named `out_of_combat` and a held control stamps the `condition` contrast instead of `learned`. Code reading, to
 check against a run: a cast at a hostile unit enters combat in `Spell::HandleLaunchPhase` before the
 `OnSpellCast` hook, so a hook that tests `IsInCombat` sees combat for such a cast even right after the stop.
+
+`ally` (`{"source": text}`, ADR
+[1558](../../../../../docs/adr/1558-a-flat-chance-can-count-a-grouped-allys-swings.md), provisional) is for a chance
+that the caster's aura gives its allies ("allies within 10 yds of you have a 5% chance to trigger a Sound of War on any
+damage dealt", Hero's March 801774): every stream adds an ally player with the caster's class, race, level, ratings and
+weapons (`ally`, `ally1`, ...), moved onto its caster's place (asserted within 0.5 yd of the caster and at the dummy
+distance from the own dummy). A layout step `{"do": "ally_attack", "wait_ms": n}` has every ally auto attack its own
+dummy for `n` ms and stop. A read with `"actor": "ally"` is that ally's own count; the trial is then
+`melee_damage_count` (the ally's damaging swings, no other key) or any trial metric, and the event any event metric
+but `aura` and `spell_charges`. The contrast is the group: in the control arm every ally stays outside any group, and
+between the arms each ally joins its own caster's group (harness `group`), so the control is named `ungrouped` and a
+held control stamps the `condition` contrast. `talents` must be empty; `out_of_combat_control`, `charge_slots`,
+`rating_bonus` and `also_spells` are refused, and so is a single stream (the ally rides the stream placement). With
+more than 8 players the scenario takes schema 2. Generation also asserts no damage of the trigger spells by an ally on
+another stream's dummy. The ally option needs the ally's trial and an `ally_attack` step, and neither exists without it;
+an entry without `ally` is unchanged. Guardian Hero's March 801774 `ally_sow_rate`: each 15500 ms cycle casts Hero's
+March, the allies swing from 1000 to 14500 ms after the cast (803524 leaves with 801774 at 15000 ms,
+`AscensionGuardianCompletion.cpp`), 6144 trials per run.
 
 ## Streams
 

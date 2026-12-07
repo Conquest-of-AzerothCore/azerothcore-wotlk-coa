@@ -11,7 +11,7 @@ MIN_ATTACK_MS = 100
 MAX_ATTACK_MS = 30000
 PASSIVE = 0
 KEYS = frozenset({'spell', 'entry', 'summon_wait_ms', 'settle_ms', 'pet_stance', 'pet_autocast', 'pet_attack_ms',
-                  'pet_attack_in_before'})
+                  'pet_attack_in_before', 'pet_auras'})
 PHASES = ('before', 'after')
 
 
@@ -25,6 +25,7 @@ class SummonedPet:
     pet_autocast: tuple[tuple[int, bool], ...] = ()
     pet_attack_ms: int | None = None
     pet_attack_in_before: bool = True
+    pet_auras: tuple[tuple[int, int], ...] = ()
 
 
 def int_in(value, low: int, high: int, field_name: str) -> int:
@@ -44,6 +45,18 @@ def parse_autocast(raw) -> tuple[tuple[int, bool], ...]:
     return tuple((item[0], item[1]) for item in raw)
 
 
+def parse_pet_auras(raw) -> tuple[tuple[int, int], ...]:
+    if raw is None:
+        return ()
+    if not isinstance(raw, list) or not raw or not all(
+            isinstance(item, list) and len(item) == 2 and type(item[0]) is int and item[0] > 0
+            and type(item[1]) is int and 1 <= item[1] <= 255 for item in raw) \
+            or len({item[0] for item in raw}) != len(raw):
+        raise ValueError(f'{NAME} pet_auras must be a non-empty list of [spell > 0, stacks 1..255] with distinct '
+                         f'spells, not {raw!r}')
+    return tuple((item[0], item[1]) for item in raw)
+
+
 def parse(raw) -> SummonedPet:
     if not isinstance(raw, dict) or not {'spell', 'entry', 'pet_stance'} <= set(raw) <= KEYS:
         raise ValueError(f'{NAME} must be an object with spell, entry and pet_stance and keys in {sorted(KEYS)}, not '
@@ -59,7 +72,8 @@ def parse(raw) -> SummonedPet:
                        int_in(raw.get('summon_wait_ms', DEFAULT_SUMMON_WAIT_MS), MIN_SUMMON_WAIT_MS,
                               MAX_SUMMON_WAIT_MS, 'summon_wait_ms'),
                        int_in(raw.get('settle_ms', DEFAULT_SETTLE_MS), 0, MAX_SETTLE_MS, 'settle_ms'),
-                       parse_autocast(raw.get('pet_autocast')), attack_ms, in_before)
+                       parse_autocast(raw.get('pet_autocast')), attack_ms, in_before,
+                       parse_pet_auras(raw.get('pet_auras')))
 
 
 def check(spec, pet: SummonedPet | None):
@@ -104,11 +118,13 @@ def engages(spec, pet: SummonedPet, after: bool) -> bool:
 
 
 def after_trigger_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
+    from metric_delta_options.after_trigger_casts import pet_window_steps
     from profile import CASTER
     if spec.attack_swings or not engages(spec, pet, after):
         return []
-    return engage_steps(spec, pet, after) + [
-        {'action': 'wait', 'label': 'summoned pet attacks target', 'ms': pet.pet_attack_ms},
+    window, waited = pet_window_steps(dict(spec.options).get('after_trigger_casts'), after)
+    return engage_steps(spec, pet, after) + window + [
+        {'action': 'wait', 'label': 'summoned pet attacks target', 'ms': pet.pet_attack_ms - waited},
         {'action': 'pet_stance', 'actor': CASTER, 'stance': PASSIVE}]
 
 
@@ -129,8 +145,10 @@ def summon_steps(class_file: dict, spec, pet: SummonedPet) -> list[dict]:
     if pet.settle_ms:
         steps.append({'action': 'wait', 'label': 'let the summoned pet settle', 'ms': pet.settle_ms})
     steps.append({'action': 'pet_stance', 'actor': CASTER, 'stance': PASSIVE})
-    return steps + [{'action': 'pet_autocast', 'actor': CASTER, 'spell': spell, 'enabled': enabled}
-                    for spell, enabled in pet.pet_autocast]
+    return (steps + [{'action': 'pet_autocast', 'actor': CASTER, 'spell': spell, 'enabled': enabled}
+                     for spell, enabled in pet.pet_autocast]
+            + [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks, 'pet': True}
+               for spell, stacks in pet.pet_auras])
 
 
 def fixtures(class_file: dict, spec, pet: SummonedPet, scenario: dict):
@@ -157,6 +175,8 @@ def fixtures(class_file: dict, spec, pet: SummonedPet, scenario: dict):
     window = 'for the swing window' if spec.attack_swings else f'for {pet.pet_attack_ms} ms after the trigger'
     phases = 'both phases' if spec.attack_swings or pet.pet_attack_in_before else 'the treatment phase'
     autocast = (f', its autocast set to {[list(item) for item in pet.pet_autocast]}' if pet.pet_autocast else '')
+    autocast += (f', the auras {[list(item) for item in pet.pet_auras]} (spell, stacks) set on it'
+                 if pet.pet_auras else '')
     scenario['contract'] += (f' The pet {pet.entry} is summoned once by a real cast of {pet.spell} after the learns '
                              f'and verified (pet_entry == {pet.entry}) before the phases, then set passive'
                              f'{autocast}; in {phases} the same pet takes stance {pet.pet_stance} and is sent at the '
@@ -166,7 +186,8 @@ def fixtures(class_file: dict, spec, pet: SummonedPet, scenario: dict):
 def model(spec, pet: SummonedPet) -> dict:
     return {NAME: {'entry': pet.entry, 'ready_label': ready_label(spec),
                    'engaged_labels': [engaged_label(spec, after) for after in (False, True)
-                                      if engages(spec, pet, after)]}}
+                                      if engages(spec, pet, after)],
+                   **({'pet_auras': [list(item) for item in pet.pet_auras]} if pet.pet_auras else {})}}
 
 
 def verdict(verdict, run, pet: dict):

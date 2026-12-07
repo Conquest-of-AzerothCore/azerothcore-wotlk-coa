@@ -19,6 +19,7 @@ STREAMS = {'spell_damage': 'spell_damage_count', 'spell_heal': 'spell_heal_count
 UNITS = (CASTER, TARGET)
 GAP_EVENTS = 2
 FAILURE_METRIC = 'cast_failure'
+MAX_DUMMY_DISTANCE = 40.0
 
 
 @dataclass(frozen=True)
@@ -37,13 +38,30 @@ class TickPeriodSpec:
     events: int = CAST_PERIOD_MINIMUM_CASTS
     power: int | None = None
     learn: tuple[int, ...] = ()
-    fixtures: tuple[tuple[int, str], ...] = ()
+    fixtures: tuple[tuple, ...] = ()
     force_crit: str | None = None
     setup_casts: tuple[tuple[str, int, str, int], ...] = ()
     control: bool = False
     label_suffix: str = 'tick_period'
     quote_spell: int | None = None
     caster_health: int | None = None
+    dummy_distance: float | None = None
+
+
+def fixture(entry: dict, raw) -> tuple:
+    if not isinstance(raw, (list, tuple)) or len(raw) not in (2, 3) or (
+            len(raw) == 3 and (type(raw[2]) is not int or raw[2] < 1)):
+        raise ValueError(f"{entry['spell']} {KIND} fixture is [aura, unit] or [aura, unit, stacks >= 1], not {raw!r}")
+    return (int(raw[0]), unit(entry, 'fixture unit', raw[1]), *raw[2:])
+
+
+def dummy_distance(entry: dict) -> float | None:
+    distance = entry.get('dummy_distance')
+    if distance is not None and (isinstance(distance, bool) or not isinstance(distance, (int, float))
+                                 or not 0 < distance <= MAX_DUMMY_DISTANCE):
+        raise ValueError(f"{entry['spell']} {KIND} dummy_distance is over 0 and at most {MAX_DUMMY_DISTANCE:g} yd, "
+                         f"not {distance!r}")
+    return distance
 
 
 def flag(entry: dict, name: str) -> bool:
@@ -89,10 +107,10 @@ def tick_period_spec(entry: dict) -> TickPeriodSpec:
         optional_int(entry, 'trigger_spell'), unit(entry, 'trigger_target', entry.get('trigger_target', TARGET)),
         int(entry['window_ms']), int(entry.get('poll_ms', 1)), int(entry.get('events', CAST_PERIOD_MINIMUM_CASTS)),
         power, tuple(int(value) for value in entry.get('learn', ())),
-        tuple((int(aura), unit(entry, 'fixture unit', on_unit)) for aura, on_unit in entry.get('fixtures', ())),
+        tuple(fixture(entry, raw) for raw in entry.get('fixtures', ())),
         force_crit, tuple(setup_cast(raw) for raw in entry.get('setup_casts', ())), flag(entry, 'control'),
         entry.get('label_suffix', 'tick_period'), optional_int(entry, 'quote_spell'),
-        optional_int(entry, 'caster_health'))
+        optional_int(entry, 'caster_health'), dummy_distance(entry))
     if not 0 <= effect <= 2:
         raise ValueError(f'{spec.spell} {KIND} amplitude names effect {effect}, not an effect 0-2')
     if spec.events < GAP_EVENTS:
@@ -147,8 +165,8 @@ def count_step(spec: TickPeriodSpec, label: str) -> dict:
 
 
 def fixture_steps(spec: TickPeriodSpec) -> list[dict]:
-    steps = [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': 1,
-              **({'target': on, 'caster': CASTER} if on != CASTER else {})} for aura, on in spec.fixtures]
+    steps = [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks[0] if stacks else 1,
+              **({'target': on, 'caster': CASTER} if on != CASTER else {})} for aura, on, *stacks in spec.fixtures]
     if spec.caster_health is not None:
         steps.append({'action': 'set_health', 'actor': CASTER, 'value': spec.caster_health,
                       'maximum': spec.caster_health})
@@ -209,7 +227,8 @@ def tick_period_scenario(class_file: dict, spec: TickPeriodSpec) -> tuple[dict, 
                 f'{" control" if spec.control else ""}',
         'contract': contract(spec, period, band),
         'players': [player(class_file, spec)],
-        'creatures': [creature_fixture(class_file)],
+        'creatures': [creature_fixture(class_file) if spec.dummy_distance is None
+                      else creature_fixture(class_file, spec.dummy_distance)],
         'steps': steps}
     model = {'kind': KIND, 'metric': STREAMS[spec.stream], 'quote': entry.quote, 'expected_ms': period,
              'band_ms': band, 'reads': reads, 'control_label': control, 'start_label': start,
@@ -247,6 +266,7 @@ def contract(spec: TickPeriodSpec, period: int, band: float) -> str:
     learned = list(dict.fromkeys([*([spec.trigger_spell] if spec.trigger_spell else []), *spec.learn]))
     return (f'{cause} (learned {learned}, precondition fixtures {[list(fixture) for fixture in spec.fixtures]}'
             + (f', caster health {spec.caster_health}' if spec.caster_health is not None else '')
+            + (f', dummy {spec.dummy_distance:g} yd away' if spec.dummy_distance is not None else '')
             + (f', forced {spec.force_crit} crit rating' if spec.force_crit else '')
             + (f', real setup casts {setup}' if setup else '')
             + f'); the game time and the {events} are read every {spec.poll_ms} ms of wait over {spec.window_ms} ms '

@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "name": "Manastorm Shadowfang Keep: Archmage Arugal stays engaged when his target leaves his lair",
+  "contract": [
+    "Since 2026-12-06 Archmage Arugal (4275) does not reset when his target leaves the lair polygon, on any mode",
+    "(coa_boss_leash.target_modes 0); #12621 had added that reset. Manastorm has no leash for him",
+    "(coa_boss_leash.modes 6 is Heroic and Mythic), so he stays in combat when the player leaves the lair. In",
+    "Manastorm he does not move in combat (mod-manastorm-endless) and reaches the whole lair from his desk. The test",
+    "stays in the lane's own phase and summons Arugal there, so the native Arugal of phase 1 stays out of sight; the",
+    "summon runs the same SmartAI, leash and Manastorm hook as his spawn. p steps 36 yards west and 10 south (still",
+    "inside) and then 18 more west, past the west edge of the lair polygon. The two steps inside move p 5 yards south",
+    "each: Manastorm stops the combat of a player within 8 yards of the stage entrance (game_tele 2115, -109.05,",
+    "2159.22), so p crosses the lair at y 2142, 17 yards from it."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "security": 2,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 25
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 25,
+      "slot": 15
+    },
+    {
+      "action": "command",
+      "actor": "p",
+      "command": ".manastorm segment test 49"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p entered a private Manastorm Shadowfang Keep",
+      "actor": "p",
+      "metric": "private_instance",
+      "within_ms": 10000,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "label": "p walks to Arugal's lair inside the Manastorm instance",
+      "actor": "p",
+      "map": 33,
+      "x": -76.0,
+      "y": 2152.0,
+      "z": 155.8,
+      "o": 3.0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: leaving the preparation bubble clears its safety aura",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 93307,
+      "within_ms": 3000,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "arugal",
+      "entry": 4275,
+      "distance": 3
+    },
+    {
+      "action": "attack",
+      "actor": "p",
+      "target": "arugal"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Arugal is in combat",
+      "actor": "arugal",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "relocate",
+      "label": "p steps 18 yards west and 5 south, staying in combat",
+      "actor": "p",
+      "dx": -18.0,
+      "dy": -5.0
+    },
+    {
+      "action": "relocate",
+      "label": "p steps another 18 yards west and 5 south, across the lair",
+      "actor": "p",
+      "dx": -18.0,
+      "dy": -5.0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Arugal stays in combat while p is inside the lair",
+      "actor": "arugal",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Arugal is visible",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 4275,
+      "equals": 1
+    },
+    {
+      "action": "relocate",
+      "label": "p steps 18 more yards west, out of the lair polygon",
+      "actor": "p",
+      "dx": -18.0
+    },
+    {
+      "action": "wait",
+      "label": "Give the leash time to act",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Arugal is still in combat with p outside the lair",
+      "actor": "arugal",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Arugal did not reset and vanish",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 4275,
+      "equals": 1
+    }
+  ]
+}

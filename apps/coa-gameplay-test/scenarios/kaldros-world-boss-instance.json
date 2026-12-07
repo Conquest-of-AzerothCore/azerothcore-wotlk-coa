@@ -1,14 +1,13 @@
 {
   "schema": 1,
-  "name": "Kaldros Depthbreaker: the shrine takes players to Depthbreaker's Hollow (Normal only), he casts his kit, pays every player and leaves a portal back",
+  "name": "Kaldros Depthbreaker: the shrine takes players to Depthbreaker's Hollow (Normal only), he casts his kit, pays every player and leaves no portal",
   "contract": [
     "The Shrine of Kaldros (978080) on the Feralas shore refuses a heroic raid difficulty and on Normal takes the",
     "player to Depthbreaker's Hollow (884). Kaldros Depthbreaker (978080) has 367258 health per player (11385k for 31",
     "players), counted from 10 to 40, so 3672580 for one player. He casts Tidal Crash (700137) on a random player and",
     "Tidal Rupture (700120), and at 85% health calls a crab (978083) that hits with Carapace Crusher (700139). The Eroding Armor",
     "(700145) debuff of Tidal Crash is dispellable. He drops one of his item level 74 items; every player gets 250 Runes",
-    "of Ascension, 100 to 150 Bazaar Tokens and a Treasures of Azeroth chest; the portal out (978081) opens where he",
-    "falls and takes the player back to Feralas."
+    "of Ascension, 100 to 150 Bazaar Tokens and a Treasures of Azeroth chest; no exit portal opens after the kill."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -132,6 +131,16 @@
       "within_ms": 3000
     },
     {
+      "action": "assert",
+      "label": "He is 2.4 times his model's size",
+      "actor": "raider",
+      "metric": "nearby_creature_scale",
+      "entry": 978080,
+      "min": 2.39,
+      "max": 2.41,
+      "within_ms": 3000
+    },
+    {
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 978080
@@ -153,12 +162,60 @@
     },
     {
       "action": "assert",
+      "label": "Three Naga Witches stand around the arena",
+      "actor": "raider",
+      "metric": "nearby_creature_count",
+      "entry": 978084,
+      "equals": 3,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "A Naga Witch casts Chain Lightning",
+      "actor": "raider",
+      "metric": "spell_go_count",
+      "spell": 700140,
+      "entry": 978084,
+      "min": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "Chain Lightning damages the player",
+      "actor": "raider",
+      "metric": "spell_damage_total",
+      "spell": 700140,
+      "caster_entry": 978084,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
       "label": "He calls his crab at 85% health",
       "actor": "raider",
       "metric": "nearby_creature_count",
       "entry": 978083,
       "min": 1,
       "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "His crab wears the plain crab display 5557",
+      "actor": "raider",
+      "metric": "nearby_creature_display",
+      "entry": 978083,
+      "equals": 5557,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "His crab is of normal size",
+      "actor": "raider",
+      "metric": "nearby_creature_scale",
+      "entry": 978083,
+      "min": 0.99,
+      "max": 1.01,
+      "within_ms": 3000
     },
     {
       "action": "assert",
@@ -271,25 +328,11 @@
     },
     {
       "action": "assert",
-      "label": "The portal out opens where he fell",
+      "label": "No exit portal appears after the kill",
       "actor": "raider",
       "metric": "nearby_gameobject_count",
       "entry": 978081,
-      "min": 1,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_nearby_gameobject",
-      "actor": "raider",
-      "entry": 978081
-    },
-    {
-      "action": "assert",
-      "label": "The portal takes the player back to Feralas",
-      "actor": "raider",
-      "metric": "map_id",
-      "equals": 1,
-      "within_ms": 8000
+      "max": 0
     }
   ]
 }

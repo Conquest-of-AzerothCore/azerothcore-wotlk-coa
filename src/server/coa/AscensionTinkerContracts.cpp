@@ -12,6 +12,7 @@
 #include <cmath>
 namespace AscensionTinker
 {
+constexpr uint32 SpellRangeAnywhere = 13;
 uint32 SummonVulnerability(Player* player, Unit* attacker, Unit* target)
 {
     if (!player || !target || !attacker || !attacker->IsCreature() || !Owned(player,attacker))
@@ -260,7 +261,11 @@ void ApplyContracts(SpellInfo* info)
                 effect.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ALLY);
                 effect.TargetB = SpellImplicitTargetInfo();
             }
+    if (id == 560746)
+        info->RangeEntry = sSpellRangeStore.LookupEntry(SpellRangeAnywhere);
     if (id == 801256 || (id >= 803804 && id <= 803808))
+    {
+        info->RangeEntry = sSpellRangeStore.LookupEntry(SpellRangeAnywhere);
         for (auto& effect : info->Effects)
             if (effect.Effect == SPELL_EFFECT_PERSISTENT_AREA_AURA)
             {
@@ -268,6 +273,7 @@ void ApplyContracts(SpellInfo* info)
                 effect.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ALLY);
                 effect.TargetB = SpellImplicitTargetInfo();
             }
+    }
     if (id == 560709 || id == 560710)
         info->Effects[1].Effect = 0;
     if (id == 561267)
@@ -280,7 +286,8 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[1].Effect = 0;
     if (id == 578335)
         info->Attributes |= SPELL_ATTR0_NO_IMMUNITIES;
-    if (id == 801982 || id == 802477 || id == 500601 || id == 806074 || id == 706648 || id == 802336)
+    if (id == 801982 || id == 802477 || id == 802779 || id == 500601 || id == 806074 || id == 706648 ||
+        id == 802336)
     {
         info->Speed = 0;
         info->Attributes |= SPELL_ATTR0_ALLOW_CAST_WHILE_DEAD;

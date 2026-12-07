@@ -18,6 +18,7 @@ SUMMON = 520661
 IMP_ENTRY = 510100
 BURNING_SLAP = 630930
 TRIGGER = 800168
+HIT_CHANCE = 43689
 OPTION = {'spell': SUMMON, 'entry': IMP_ENTRY, 'pet_stance': 2, 'pet_autocast': [[BURNING_SLAP, True]]}
 
 
@@ -90,6 +91,31 @@ class SummonedPetGenerationTests(unittest.TestCase):
             self.assertEqual(steps[attack + 2]['ms'], 3000)
             self.assertEqual(steps[attack + 3], {'action': 'pet_stance', 'actor': CASTER, 'stance': 0})
 
+    def test_pet_auras_are_set_on_the_pet_once_after_the_summon_and_its_autocast(self):
+        scenario, [expectation] = behaviour_scenario(knight(), cast_entry(**{summoned_pet.NAME: {
+            **OPTION, 'pet_attack_ms': 3000, 'pet_auras': [[HIT_CHANCE, 1]]}}))
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        auras = indices(steps, 'set_aura', spell=HIT_CHANCE)
+        self.assertEqual(len(auras), 1)
+        self.assertEqual(steps[auras[0]], {'action': 'set_aura', 'actor': CASTER, 'spell': HIT_CHANCE, 'stacks': 1,
+                                           'pet': True})
+        self.assertEqual(steps[auras[0] - 1], {'action': 'pet_autocast', 'actor': CASTER, 'spell': BURNING_SLAP,
+                                               'enabled': True})
+        self.assertLess(auras[0], min(indices(steps, 'cast', spell=TRIGGER)))
+        self.assertEqual(expectation.model[summoned_pet.NAME]['pet_auras'], [[HIT_CHANCE, 1]])
+        self.assertIn(f'the auras [[{HIT_CHANCE}, 1]] (spell, stacks) set on it', scenario['contract'])
+
+    def test_pet_auras_only_add_their_set_aura_step(self):
+        plain, [plain_expectation] = behaviour_scenario(knight(), cast_entry())
+        with_auras, _ = behaviour_scenario(knight(), cast_entry(**{summoned_pet.NAME: {
+            **OPTION, 'pet_attack_ms': 3000, 'pet_auras': [[HIT_CHANCE, 1]]}}))
+        self.assertEqual([step for step in with_auras['steps']
+                          if not (step['action'] == 'set_aura' and step.get('pet'))], plain['steps'])
+        self.assertEqual(indices(plain['steps'], 'set_aura', pet=True), [])
+        self.assertNotIn('pet_auras', plain_expectation.model[summoned_pet.NAME])
+        self.assertNotIn('set on it', plain['contract'])
+
     def test_without_the_option_the_scenario_is_unchanged(self):
         entry = slap_entry()
         del entry[summoned_pet.NAME]
@@ -108,6 +134,10 @@ class SummonedPetGenerationTests(unittest.TestCase):
                    cast_entry(cast_in_before=False),
                    slap_entry(gate_spell=SUMMON, gate_cast=True),
                    slap_entry(tamed_pet={}),
+                   slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_auras': []}}),
+                   slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_auras': [[HIT_CHANCE, 0]]}}),
+                   slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_auras': [[HIT_CHANCE, 1, 'caster']]}}),
+                   slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_auras': [[HIT_CHANCE, 1], [HIT_CHANCE, 2]]}}),
                    slap_entry(target='caster', attack_swings=0, **{summoned_pet.NAME: {**OPTION,
                                                                                       'pet_attack_ms': 3000}}))
         for entry in refused:
@@ -135,6 +165,20 @@ class SummonedPetJudgeTests(unittest.TestCase):
 
     def test_mutant_server_where_the_pet_never_engages_alerts(self):
         self.assertEqual(self.judged(0.0).status, 'alert')
+
+    def test_seeded_missed_pet_hit_with_pet_auras_still_alerts(self):
+        _, [expectation] = behaviour_scenario(knight(), slap_entry(**{summoned_pet.NAME: {
+            **OPTION, 'pet_auras': [[HIT_CHANCE, 1]]}}))
+        model = expectation.model
+        option = model[summoned_pet.NAME]
+
+        def judged(after: float) -> str:
+            values = {model['before_label']: 0.0, model['after_label']: after, option['ready_label']: float(IMP_ENTRY)}
+            values.update({label: float(IMP_ENTRY) for label in option['engaged_labels']})
+            return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation).status
+
+        self.assertEqual(judged(4.0), 'ok')
+        self.assertEqual(judged(0.0), 'alert')
 
     def test_a_missing_or_other_pet_in_a_phase_is_unmeasured(self):
         for ready, engaged in ((0, (IMP_ENTRY, IMP_ENTRY)), (IMP_ENTRY, (0, IMP_ENTRY)),

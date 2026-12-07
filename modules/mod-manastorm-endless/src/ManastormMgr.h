@@ -161,6 +161,8 @@ public:
 
     void QueueTransactionCallback(TransactionCallback&& callback);
 
+    ManastormRun const* FindActiveRunForMap(Map const* map) const;
+
 private:
     ManastormMgr() = default;
 
@@ -252,6 +254,10 @@ private:
     ManastormRun* GetRunForStage(
         uint32 mapId,
         uint32 instanceId);
+
+    ManastormRun* FindStageRun(
+        uint32 mapId,
+        uint32 instanceId) const;
 
     uint64 BuildRunSeed(
         uint64 runId,

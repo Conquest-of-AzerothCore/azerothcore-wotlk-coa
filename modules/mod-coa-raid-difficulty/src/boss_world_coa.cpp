@@ -37,7 +37,6 @@
  *                                         2500 in 15 yards, throwing allies away
  *   Fierce Blow             every 8.7s    tank
  *   Capture Soul            on death      a dying player heals him for up to 75,000
- *   Berserk                 at 3 minutes
  *
  * Not in the logs, therefore not here: Azuregos' Warp (it sits in his spell
  * block but never fired).
@@ -160,6 +159,7 @@ namespace
         {
             events.Reset();
             _clock.Reset();
+            _facingLocked = false;
             ApplyWorldHealth(me);
         }
 
@@ -184,7 +184,12 @@ namespace
                 Tick(tick);
 
             if (me->HasUnitState(UNIT_STATE_CASTING))
+            {
+                Unit* victim = me->GetVictim();
+                if (!_facingLocked && victim && !me->HasInArc(float(M_PI) / 3, victim))
+                    me->SetFacingToObject(victim);
                 return;
+            }
 
             while (uint32 eventId = events.ExecuteEvent())
             {
@@ -205,6 +210,7 @@ namespace
     protected:
         EventMap events;
         EventMap _clock;
+        bool _facingLocked = false;
     };
 
     // --------------------------------------------------------------- Azuregos
@@ -298,7 +304,16 @@ namespace
             if (spell->Id == SPELL_FREEZING_BREATH_CAST)
             {
                 _pulses = 6;
+                if (Unit* victim = me->GetVictim())
+                    _breathAngle = me->GetAngle(victim);
+                else
+                    _breathAngle = me->GetOrientation();
+                _facingLocked = true;
+                me->SetFacingTo(_breathAngle);
+                me->SetOrientation(_breathAngle);
                 DoCastVictim(SPELL_FROST_BREATH_CONE, true);
+                for (Player* p : PlayersNear(me, 30.0f))
+                    p->RemoveAurasDueToSpell(SPELL_FROST_BREATH_CONE);
                 _clock.ScheduleEvent(TK_BREATH_PULSE, 0ms);
             }
             else if (spell->Id == SPELL_BLIZZARD_CAST)
@@ -325,7 +340,16 @@ namespace
                 case TK_BREATH_PULSE:
                 {
                     uint32 const slow = sSpellMgr->GetSpellIdForDifficulty(SPELL_FREEZING_BREATH_SLOW, me);
-                    for (Player* p : PlayersNear(me, 30.0f, [&](Player* x) { return me->isInFront(x, CONE_ARC); }))
+                    for (Player* p : PlayersNear(me, 30.0f))
+                        p->RemoveAurasDueToSpell(SPELL_FROST_BREATH_CONE);
+                    auto inCone = [&](Player* x)
+                    {
+                        float diff = std::fabs(Position::NormalizeOrientation(me->GetAngle(x) - _breathAngle));
+                        if (diff > float(M_PI))
+                            diff = 2 * float(M_PI) - diff;
+                        return diff <= CONE_ARC / 2;
+                    };
+                    for (Player* p : PlayersNear(me, 30.0f, inCone))
                     {
                         me->CastSpell(p, SPELL_FREEZING_BREATH_HIT, true);
                         Aura* a = p->GetAura(slow);
@@ -345,6 +369,8 @@ namespace
                     }
                     if (--_pulses)
                         _clock.ScheduleEvent(TK_BREATH_PULSE, 500ms);
+                    else
+                        _facingLocked = false;
                     break;
                 }
                 case TK_ICE_SPIKES:
@@ -370,6 +396,7 @@ namespace
 
     private:
         uint8 _pulses = 0;
+        float _breathAngle = 0.0f;
         Position _blizzardSpot;
         std::vector<Position> _spikes;
     };
@@ -388,12 +415,11 @@ namespace
         SPELL_VOID_BOLT             = 21066,
         SPELL_SHADOW_BOLT_VOLLEY    = 21341,
         SPELL_FIERCE_BLOW           = 975011,
-        SPELL_KAZZAK_BERSERK        = 26662,
     };
 
     enum KazzakEvents
     {
-        EK_THUNDERCLAP = 1, EK_CLEAVE, EK_MARK, EK_VOID_BOLT, EK_VOLLEY, EK_REFLECTION, EK_DOOM, EK_FIERCE, EK_BERSERK,
+        EK_THUNDERCLAP = 1, EK_CLEAVE, EK_MARK, EK_VOID_BOLT, EK_VOLLEY, EK_REFLECTION, EK_DOOM, EK_FIERCE,
         TK_SECOND, TK_DOOM,
     };
 
@@ -422,7 +448,6 @@ namespace
             events.ScheduleEvent(EK_VOLLEY, 11500ms);
             events.ScheduleEvent(EK_REFLECTION, 12s);
             events.ScheduleEvent(EK_FIERCE, 13s);
-            events.ScheduleEvent(EK_BERSERK, 3min);
             _clock.ScheduleEvent(TK_SECOND, 1s);
         }
 
@@ -435,7 +460,6 @@ namespace
                 case EK_VOID_BOLT:   DoCastVictim(SPELL_VOID_BOLT);           events.Repeat(10600ms); break;
                 case EK_VOLLEY:      DoCastAOE(SPELL_SHADOW_BOLT_VOLLEY);     events.Repeat(5100ms);  break;
                 case EK_FIERCE:      DoCastVictim(SPELL_FIERCE_BLOW);         events.Repeat(8700ms);  break;
-                case EK_BERSERK:     DoCastSelf(SPELL_KAZZAK_BERSERK, true);                          break;
                 case EK_MARK:
                     if (Unit* t = RandomNonTank())
                     {

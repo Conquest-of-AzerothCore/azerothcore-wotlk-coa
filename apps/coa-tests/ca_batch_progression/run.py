@@ -51,6 +51,12 @@ def check_invariants(source):
     assert "entry->SpecId != 0 ||" in upload_fn
     assert "SharedPaidEntries().contains(entry->EntryId)" in upload_fn
     assert "ownerItr->second != 1" in upload_fn
+    noop_prefix = ("if (!switching && !activeSpecMissing && changes.empty() && removed.empty()) "
+                   "{ if (player->GetLevel() == 1 || std::none_of(")
+    assert noop_prefix in upload_fn
+    assert "MissingAutomaticTalentSpell(player, *entry, activeSpecialization) != 0;" in upload_fn
+    assert upload_fn.index(noop_prefix) < upload_fn.index(
+        "if (!changes.empty() && (!switching || activeSpecMissing)) StorePurchasedRanks(player);")
     assert "if (!changes.empty() && (!switching || activeSpecMissing)) StorePurchasedRanks(player);" in upload_fn
     assert "batch.CancelProgressionSync();" in upload_fn
     assert "if (deferredCompletion.hasFirstActivationLog)" in upload_fn
@@ -441,6 +447,19 @@ def build_cpp(source):
         "    assert(g_counters.taught == 1);",
         "    assert(g_counters.syncProg == 0);",
         "    assert(service.ActiveBatchFor(&p2) == nullptr);",
+        "",
+        "    g_counters = TestCounters{};",
+        "    {",
+        "        AscensionClassService::ProgressionBatchScope batch(service, &p1, true);",
+        "        batch.CancelProgressionSync();",
+        "        assert(batch.Flush() == 0);",
+        "    }",
+        "    assert(g_counters.syncProg == 0);",
+        "    {",
+        "        AscensionClassService::ProgressionBatchScope batch(service, &p1, true);",
+        "        assert(batch.Flush() == 3);",
+        "    }",
+        "    assert(g_counters.syncProg == 1);",
         "    return 0;",
         "}",
     ])

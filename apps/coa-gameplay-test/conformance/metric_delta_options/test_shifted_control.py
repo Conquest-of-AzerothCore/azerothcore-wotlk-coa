@@ -86,6 +86,50 @@ class ShiftedControlScenarioTests(unittest.TestCase):
         self.assertFalse(re.search(words, 'Increases your Shadow resistance by 60', re.IGNORECASE))
 
 
+TINKER = 28
+HACKING = 705796
+PIERCING_PASSIVE = 653235
+MODIFIED = {**SHIFTED, 'shift': 10, 'shift_spell': [HACKING, 1], 'modified': [PIERCING_PASSIVE, 1]}
+
+
+def modifier_entry(**changes) -> dict:
+    return {'spell': HACKING, 'name': 'Hacking the Enemy (seeded)', 'kind': 'metric_delta', 'variant': 'seeded',
+            'label_suffix': 'seeded', 'quote': 'and grants you $s2 increased spell penetration.',
+            'trigger_spell': 500549, 'learn': [500549, 653234], 'gate_spell': HACKING, 'setup_casts': [653234],
+            'setup_wait_ms': 1700, 'target': 'dummy', 'dummy_distance': 20, 'cast_power': 1740,
+            'measure_actor': 'dummy', 'metric': 'resistance', 'fields': {'school': 5}, 'before_expected': 150,
+            'expected': 150, 'wait_ms': 3200, 'expire_ms': 500,
+            'phase_auras': [[SHADOW_PROTECTION, 1, 'dummy', 'dummy']],
+            'phase_aura_amounts': [[SHADOW_PROTECTION, 0, 150]], 'evidence_metric': 'spell_resist_chance',
+            'shifted_control': MODIFIED, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class ShiftedControlModifierTests(unittest.TestCase):
+    def test_a_flat_modifier_of_the_penetration_effect_states_its_own_points_as_the_shift(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(TINKER), modifier_entry())
+        run.validate(scenario)
+        model = expectation.model['shifted_control']
+        self.assertEqual((model['shift'], model['shifted_expected']), (10, 140))
+        self.assertIn(f'a flat modifier of {PIERCING_PASSIVE} effect 1', scenario['contract'])
+
+    def test_the_modifier_points_are_checked_against_the_dbc(self):
+        with self.assertRaisesRegex(ValueError, 'gives'):
+            behaviour_scenario(load_class_file(TINKER), modifier_entry(shifted_control={**MODIFIED, 'shift': 11}))
+
+    def test_a_shift_spell_that_does_not_modify_the_named_penetration_effect_is_refused(self):
+        for changes in ({'modified': [PIERCING_PASSIVE, 0]}, {'shift_spell': [HACKING, 0]},
+                        {'shift_spell': [PIERCING_PASSIVE, 1]}, {'modified': [976, 0]},
+                        {'modified': [PIERCING_PASSIVE]}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(TINKER), modifier_entry(shifted_control={**MODIFIED, **changes}))
+
+    def test_without_modified_a_flat_modifier_is_not_a_shift_spell(self):
+        unmodified = {key: value for key, value in MODIFIED.items() if key != 'modified'}
+        with self.assertRaisesRegex(ValueError, 'SPELL_AURA_MOD_TARGET_RESISTANCE'):
+            behaviour_scenario(load_class_file(TINKER), modifier_entry(shifted_control=unmodified))
+
+
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class ShiftedControlJudgeTests(unittest.TestCase):
     def judged(self, control=10.0, shifted=7.0, treatment=7.0, resistance=90.0, fixture=150.0):

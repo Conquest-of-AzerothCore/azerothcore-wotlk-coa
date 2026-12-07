@@ -1493,10 +1493,14 @@ def refund_offset(model: dict, run: Run) -> float:
     pool = model.get('charge_pool')
     if not pool:
         return 0.0
-    return run.values[model['measurements']['attempts']] - run.values[pool] * model['part_attempts']
+    spends = model.get('charge_spends') or model['measurements']['attempts']
+    return run.values[spends] - run.values[pool] * model['part_attempts']
 
 
 def event_text(model: dict, event_labels: list[str], trigger: int) -> str:
+    if model.get('charge_spends'):
+        return (f'charges of {model["proc_spell"]} left after each trigger cast from a restored pool less one spent '
+                f'cast of it, plus its completed spending casts, less the pool times the casts')
     if model.get('charge_pool'):
         return (f'charges of {model["proc_spell"]} left after each cast from a restored pool, plus the completed '
                 f'casts, less the pool times the casts')
@@ -1620,7 +1624,7 @@ def proc_part_counts(per_part: list[tuple[dict[str, float], float]], model: dict
     counts = []
     for part_totals, offset in per_part:
         events = offset + sum(part_totals[label] for label in event_labels)
-        excluded = events if reading.get('minus_events') else 0.0
+        excluded = events * reading.get('minus_events_factor', 1) if reading.get('minus_events') else 0.0
         counts.append((events / model['events_per_proc'],
                        sum(part_totals[label] for label in reading['labels']) - excluded))
     return counts
@@ -1825,6 +1829,7 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     readings = proc_readings(model)
     event_labels = model.get('event_labels') or [labels['events']]
     refunds = [model['charge_pool'], labels['attempts']] if model.get('charge_pool') else []
+    refunds += [model['charge_spends']] if model.get('charge_spends') else []
     refunds += [labels['attempts']] if model.get(STACK_EVENTS) else []
     heal_guards = model.get('heal_guards', {})
     balance = model.get('attack_balance')
@@ -1993,7 +1998,7 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     expected = chance / 100
     judged = []
     for reading in readings:
-        excluded = events if reading.get('minus_events') else 0.0
+        excluded = events * reading.get('minus_events_factor', 1) if reading.get('minus_events') else 0.0
         reading_trials = sum(totals[label] for label in reading['labels']) - excluded
         part_rates = proc_part_counts(per_part, model, event_labels, reading)
         residual = model.get('residual')
@@ -5385,6 +5390,7 @@ def behaviour_hit_ratio_verdict(base: Verdict, run: Run | list[Run], model: dict
         totals, counts = [], []
         for part in runs:
             found = (hit_ratio_paired_series(part, second_hit['first_pairs'][arm]) if second_hit
+                     else hit_ratio_paired_series(part, model['gate_pairs'][arm]) if 'gate_pairs' in model
                      else hit_ratio_series(part, model['reads'][arm]))
             if isinstance(found, str):
                 return replace(base, explanation=found)

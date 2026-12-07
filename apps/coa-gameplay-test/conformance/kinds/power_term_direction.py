@@ -28,10 +28,11 @@ COMBAT_RATING_AURA = 189
 DEFENSE_RATING = 1
 DEFENSE_RATING_MASK = 1 << DEFENSE_RATING
 HEALTH_AURAS = frozenset({34, 133})
+BLOCK_VALUE_AURAS = frozenset({150, 158})
 ABSORB_AURA = 69
 ATTACK_POWER = 'attack_power'
 POWER_METRICS = {ATTACK_POWER: 'attack power', 'agility': 'Agility', 'max_health': 'maximum health',
-                 'defense_rating': 'defense rating'}
+                 'defense_rating': 'defense rating', 'block_value': 'block value'}
 ABSORB = 'absorb'
 STRIKE_SETTLE_MS = 500
 ARMS = ('control low', 'control high', 'learned high', 'learned low')
@@ -45,7 +46,7 @@ class PowerTermDirectionSpec:
     spell: int
     name: str
     quote: str
-    talent: int
+    talent: int | None
     cast_spell: int
     power_aura: int
     power_aura_source: str
@@ -63,6 +64,7 @@ class PowerTermDirectionSpec:
     power_companions: tuple[tuple[int, int, str], ...] = ()
     power_settle_ms: int = 0
     restore_charges: bool = False
+    control_spell: int | None = None
 
 
 def power_term_direction_spec(entry: dict) -> PowerTermDirectionSpec:
@@ -93,7 +95,16 @@ def power_term_direction_spec(entry: dict) -> PowerTermDirectionSpec:
     restore_charges = entry.get('restore_charges', False)
     if type(restore_charges) is not bool:
         raise ValueError(f'{spell} {KIND} restore_charges is a boolean')
-    spec = PowerTermDirectionSpec(spell, entry['name'], entry['quote'], int(entry['talent']),
+    if (entry.get('talent') is not None) == (entry.get('control_spell') is not None):
+        raise ValueError(f'{spell} {KIND} contrasts a learned talent or a control spell: it takes exactly one of '
+                         f'talent and control_spell')
+    control_spell = entry.get('control_spell')
+    if control_spell is not None and (isinstance(control_spell, bool) or not isinstance(control_spell, int)
+                                      or entry.get('hit_spell') is not None or entry.get('sample') is not None):
+        raise ValueError(f'{spell} {KIND} control_spell is a spell id cast in the control arms, without hit_spell '
+                         f'or sample')
+    spec = PowerTermDirectionSpec(spell, entry['name'], entry['quote'],
+                                  None if control_spell is not None else int(entry['talent']),
                                   int(entry['cast_spell']), int(entry['power_aura']), entry['power_aura_source'],
                                   int(entry['casts']), int(entry['cast_wait_ms']),
                                   tuple((aura['spell'], aura['stacks']) for aura in auras),
@@ -102,7 +113,7 @@ def power_term_direction_spec(entry: dict) -> PowerTermDirectionSpec:
                                   entry.get('cast_power'), entry.get('sample'), entry.get('strike_spell'),
                                   entry.get('refill_spell'), power_stacks,
                                   tuple((aura['spell'], aura['stacks'], aura['source']) for aura in companions),
-                                  power_settle_ms, restore_charges)
+                                  power_settle_ms, restore_charges, control_spell)
     if spec.power_metric not in POWER_METRICS:
         raise ValueError(f'{spell} {KIND} power_metric is one of {sorted(POWER_METRICS)}')
     if spec.hit_spell is not None and (not isinstance(spec.hit_spell, int) or spec.sample == ABSORB):
@@ -166,6 +177,10 @@ def check_power_aura(records: Records, spec: PowerTermDirectionSpec) -> None:
                    for effect, aura in enumerate(auras)):
             raise ValueError(f'{spec.spell} {KIND} power aura {spec.power_aura} carries no SPELL_AURA_MOD_RATING '
                              f'of defense rating')
+    elif spec.power_metric == 'block_value':
+        if not BLOCK_VALUE_AURAS & set(auras):
+            raise ValueError(f'{spec.spell} {KIND} power aura {spec.power_aura} carries no shield block value aura '
+                             f'{sorted(BLOCK_VALUE_AURAS)}')
     elif not HEALTH_AURAS & set(auras):
         raise ValueError(f'{spec.spell} {KIND} power aura {spec.power_aura} carries no maximum health aura '
                          f'{sorted(HEALTH_AURAS)}')
@@ -217,6 +232,14 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
         mana = base_mana_steps(class_file, facts)
     if not mana and (facts.mana_cost or facts.mana_cost_percentage):
         raise ValueError(f'{spec.spell} {KIND} casts {spec.cast_spell}, whose cost is not a percentage of base mana')
+    control_mana = mana
+    if spec.control_spell is not None:
+        control_facts = facts_of(records, spec.control_spell)
+        if spec.cast_power is None or spec.cast_power < control_facts.mana_cost or control_facts.mana_cost_percentage:
+            raise ValueError(f'{spec.spell} {KIND} control_spell {spec.control_spell} needs a cast_power that pays its '
+                             f'flat cost {control_facts.mana_cost}')
+        control_mana = [{'action': 'set_power', 'actor': CASTER, 'power': control_facts.power_type,
+                         'value': spec.cast_power}]
     power_name = POWER_METRICS[spec.power_metric]
     hit_spell = spec.cast_spell if spec.hit_spell is None else spec.hit_spell
     fixtures = [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks}
@@ -243,12 +266,16 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
     else:
         read_text += ' and each non-critical hit is one sample.'
 
+    def controlled(arm: str) -> bool:
+        return spec.control_spell is not None and arm.startswith('control')
+
     def sample(arm: str, cast: int) -> list[dict]:
         if spec.sample == ABSORB:
             return absorb_reads(spec, reads[arm], cast)
-        return [measurement(reads[arm]['totals'][cast], CASTER, 'spell_damage_total', spell=hit_spell,
+        hit = spec.control_spell if controlled(arm) else hit_spell
+        return [measurement(reads[arm]['totals'][cast], CASTER, 'spell_damage_total', spell=hit,
                             target=TARGET, critical=False),
-                measurement(reads[arm]['counts'][cast], CASTER, 'spell_damage_count', spell=hit_spell,
+                measurement(reads[arm]['counts'][cast], CASTER, 'spell_damage_count', spell=hit,
                             target=TARGET, critical=False)]
 
     def phase(arm: str) -> list[dict]:
@@ -260,10 +287,12 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
             if spec.sample == ABSORB:
                 steps += [*mana, *fixtures, *absorb_cast_steps(spec, reads[arm], cast)]
                 continue
-            reset = ([{'action': 'restore_charges', 'actor': CASTER, 'spell': spec.cast_spell}]
+            cast_spell = spec.control_spell if controlled(arm) else spec.cast_spell
+            reset = ([{'action': 'restore_charges', 'actor': CASTER, 'spell': cast_spell}]
                      if spec.restore_charges else [])
-            steps += [*mana, *fixtures, *reset, {'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.cast_spell},
-                      {'action': 'cast', 'actor': CASTER, 'spell': spec.cast_spell, 'target': TARGET},
+            steps += [*(control_mana if controlled(arm) else mana), *fixtures, *reset,
+                      {'action': 'reset_cooldown', 'actor': CASTER, 'spell': cast_spell},
+                      {'action': 'cast', 'actor': CASTER, 'spell': cast_spell, 'target': TARGET},
                       {'action': 'wait', 'label': f'{arm} cast', 'ms': spec.cast_wait_ms}] + sample(arm, cast)
         if spec.power_metric != ATTACK_POWER:
             steps += [power_read(spec, reads[arm]['power after']),
@@ -277,20 +306,29 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
 
     settle = ([{'action': 'wait', 'label': 'power settle', 'ms': spec.power_settle_ms}]
               if spec.power_settle_ms else [])
-    learned = [spec.cast_spell] + ([spec.refill_spell] if spec.sample == ABSORB else [])
+    learned = ([spec.cast_spell] + ([spec.refill_spell] if spec.sample == ABSORB else [])
+               + ([spec.control_spell] if spec.control_spell is not None else []))
+    talent = ([] if spec.control_spell is not None
+              else [{'action': 'learn', 'actor': CASTER, 'spell': spec.talent}] + settle)
     steps = (base_steps(class_file) + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned]
              + phase('control low') + power(True) + settle + phase('control high')
-             + [{'action': 'learn', 'actor': CASTER, 'spell': spec.talent}] + settle + phase('learned high')
+             + talent + phase('learned high')
              + power(False) + settle + phase('learned low'))
     if len(steps) > MAXIMUM_STEPS:
         raise ValueError(f'{spec.spell} {KIND} needs {len(steps)} steps, more than {MAXIMUM_STEPS}')
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour power term direction',
-        'contract': (f'{spec.cast_spell} is cast {where} {spec.casts} times in each of four arms: without '
-                     f'{spec.talent} at the base {power_name}, without it with the {power_name} aura '
-                     f'{spec.power_aura} ({spec.power_aura_source}), with {spec.talent} learned and the aura, and '
-                     f'with {spec.talent} after the aura is removed. {read_text} The interaction (learned high - '
+        'contract': ((f'{spec.cast_spell} is cast {where} {spec.casts} times in each of four arms: without '
+                      f'{spec.talent} at the base {power_name}, without it with the {power_name} aura '
+                      f'{spec.power_aura} ({spec.power_aura_source}), with {spec.talent} learned and the aura, and '
+                      f'with {spec.talent} after the aura is removed.' if spec.control_spell is None else
+                      f'The control spell {spec.control_spell} is cast {where} {spec.casts} times at the base '
+                      f'{power_name} (control low) and with the {power_name} aura {spec.power_aura} '
+                      f'({spec.power_aura_source}) (control high); then {spec.cast_spell} is cast {spec.casts} times '
+                      f'with the aura (learned high) and after it is removed (learned low); nothing is learned between '
+                      f'the arms, the control spell stands for a damage without the term.')
+                     + f' {read_text} The interaction (learned high - '
                      f'control high) - (learned low - control low) must reach the one-sided '
                      f'{DIRECTION_PROBABILITY:.1%} Student t quantile at its Welch-Satterthwaite degrees of freedom '
                      f'(Welch standard error; z '
@@ -307,8 +345,10 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
                         if spec.cast_power is not None else '')
                      + ''.join(f' Aura {spell} is set at {stacks} stacks with the {power_name} aura in the high arms '
                                f'({source}).' for spell, stacks, source in spec.power_companions)
-                     + (f' Waits {spec.power_settle_ms} ms after toggling the {power_name} aura or learning '
-                        f'{spec.talent} so periodic helper auras refresh.' if spec.power_settle_ms else '')
+                     + ((f' Waits {spec.power_settle_ms} ms after toggling the {power_name} aura or learning '
+                         f'{spec.talent} so periodic helper auras refresh.' if spec.control_spell is None else
+                         f' Waits {spec.power_settle_ms} ms after toggling the {power_name} aura so periodic helper '
+                         f'auras refresh.') if spec.power_settle_ms else '')
                      + (f' Restores charges of {spec.cast_spell} before each cast.' if spec.restore_charges else '')),
         'players': [player_fixture(class_file)],
         'creatures': [creature_fixture(class_file)] + ([
@@ -324,7 +364,11 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
         model['power_name'] = power_name
     if spec.sample == ABSORB:
         model['sample'] = ABSORB
-    expectation = Expectation(mark(spec, '').rstrip(), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.talent, None,
+    if spec.control_spell is not None:
+        model['control_spell'] = spec.control_spell
+        model['cast_spell'] = spec.cast_spell
+    expectation = Expectation(mark(spec, '').rstrip(), BEHAVIOUR_METRIC_DELTA, spec.spell,
+                              spec.spell if spec.talent is None else spec.talent, None,
                               'direction', prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps), MAX_ACCELERATED_SCENARIO_MS), [expectation]
 
@@ -456,12 +500,18 @@ def power_term_direction_verdict(base: Verdict, run: Run, model: dict) -> Verdic
                   'power_after': after}
     measured = interaction.difference
     quantity = 'absorb' if model.get('sample') == ABSORB else 'damage'
+    control_spell = model.get('control_spell')
     if control_alerts(found, control_p):
         return replace(base, status='alert', measured=measured, detail=detail,
-                       explanation=f'without the passive the {quantity} changes with {name}: {stated}')
+                       explanation=(f'without the passive the {quantity} changes with {name}: {stated}'
+                                    if control_spell is None else
+                                    f'the control spell {control_spell}\'s {quantity} changes with {name}: {stated}'))
     if not direction_passes(found, direction_p):
         return replace(base, status='alert', measured=measured, detail=detail,
-                       explanation=f'the passive adds no {quantity} that grows with {name}: {stated}')
+                       explanation=(f'the passive adds no {quantity} that grows with {name}: {stated}'
+                                    if control_spell is None else
+                                    f'{model["cast_spell"]} adds no {quantity} beyond the control spell '
+                                    f'{control_spell}\'s that grows with {name}: {stated}'))
     return replace(base, status='ok', measured=measured, detail=detail, explanation=f'{OK_TEXT}: {stated}')
 
 

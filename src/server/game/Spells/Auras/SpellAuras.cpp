@@ -960,7 +960,17 @@ bool Aura::ModCharges(int32 num, AuraRemoveMode removeMode)
 
 void Aura::SetStackAmount(uint8 stackAmount)
 {
+    uint8 const oldStackAmount = m_stackAmount;
     m_stackAmount = stackAmount;
+    if (oldStackAmount != stackAmount)
+    {
+        std::list<AuraApplication*> changed;
+        GetApplicationList(changed);
+        for (AuraApplication* application : changed)
+            if (!application->GetRemoveMode())
+                sScriptMgr->OnAuraStackAmountChange(application->GetTarget(), this, oldStackAmount);
+    }
+
     Unit* caster = GetCaster();
 
     if (!caster)

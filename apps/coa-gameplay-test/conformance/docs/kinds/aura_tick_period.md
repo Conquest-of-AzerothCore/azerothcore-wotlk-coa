@@ -41,3 +41,8 @@ tooltip pulls (`@s:<id>:`): Wicked Barbs 504402 quotes `every $t1 sec` from Wick
 Venomancer: Wicked Barbs 504402 and Wicked Poison 705982 (705985, 1500 ms), Slimy 705998 and Slimy Stingers 706001
 (Beetle Slime 704347, 2000 ms), Mycelial Ring 805238 (681291, 1000 ms), Ambush Predator 800878 (its Effect[1],
 1000 ms, Burrow cooldown cuts), Ritual Healing 681047 (Shadra's Prayer 502946 Effect[2], 8999 ms, 800874 energizes).
+
+Fixture stacks and dummy distance (ADR 1572, provisional): a `fixtures` item may be `[aura, unit, stacks]` (stacks at
+least 1; `[aura, unit]` keeps one stack), and `dummy_distance` (over 0, at most 40 yd) places the dummy farther than
+the default 3 yd. Tinker: Living Flame 504521 `tick_spacing` (claim 68) sets Scrap 801816 at 100 before the Mechsuit
+801384 (the suit ejects at 0 Scrap) and throws Makeshift Dynamite 572888 at a dummy 20 yd away.

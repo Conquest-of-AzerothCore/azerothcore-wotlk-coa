@@ -69,7 +69,7 @@ SUITES = {
         'paths': ['tools/check_*.py', 'tools/test_*.py', 'tools/comment_policy.py', 'tools/verify_*.py',
                   GAMEPLAY + 'batch.py', GAMEPLAY + 'catalog.py', GAMEPLAY + 'run.py'],
         'commands': [['tools/test_source.py'], ['tools/test_change_boundaries.py'], ['tools/test_registrations.py'],
-                     ['tools/test_comments.py'], ['tools/test_verify_all.py']],
+                     ['tools/test_comments.py'], ['tools/test_verify_all.py'], ['tools/test_check_repository.py']],
     },
     'class-buffs': {
         'paths': ['tools/coa_class_buffs.py', 'tools/test_coa_class_buffs.py',
@@ -143,6 +143,7 @@ SUITES = {
                      [CONFORMANCE + 'test_minions.py'], [CONFORMANCE + 'test_snapshots.py'],
                      [CONFORMANCE + 'test_tally.py'], [CONFORMANCE + 'test_cycle.py'],
                      [CONFORMANCE + 'test_hit_ratio_avoided.py'], [CONFORMANCE + 'test_rerun.py'],
+                     [CONFORMANCE + 'test_hit_cast_auras.py'], [CONFORMANCE + 'test_hit_target_entry.py'],
                      [CONFORMANCE + 'test_short.py'], [CONFORMANCE + 'test_screen.py']],
     },
     'world-content': {

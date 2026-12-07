@@ -90,7 +90,8 @@ A `procs` entry of the class file describes one proc aura:
 | | `spell_cast_count`: shattered state 803211 cleared to 0 so every strike rolls independently) |
 | `applied_by` | `{"spell", "source"}`: the aura is not learned but granted by a cast of `spell` (an Oath), so the |
 | | scenario sets it (`set_aura`, 1 stack) instead of learning it, and the chance is the aura's own `$<aura>s1` |
-| | percent token in the tooltip of `spell`, which `tooltip` then copies (ADR 0151) |
+| | percent token in the tooltip of `spell`, which `tooltip` then copies (ADR 0151), or the aura's own proc chance |
+| | `$<aura>h` there (ADR 1557, provisional; Guardian Jagged Reinforcement 653279, equip aura 653281) |
 | `chance_reduction` | `true` for a `taken_hit` entry whose `chance_token` is the aura's own percent token that |
 | | reduces the chance of an event every trial gives without the aura (Bloodrider 704964 `$s1` = -25: Losing |
 | | Momentum 805746 on every strike): the expected event rate is 100 - \|value\| (75%), sized and judged like any |
@@ -130,7 +131,11 @@ trigger's action, or its spell id for a `cast` trigger) becomes the extra disamb
 different weapon than the class's reference weapon still casts.
 
 When the text leaves open which events are trials, `trial_readings` lists each reading: the triggering hits plus the
-counts in `adds`, less the events when `minus_events` is true. No reading is chosen: the comparison judges each one,
+counts in `adds`, less the events when `minus_events` is true. `"minus_events": "extra_attacks"` (ADR 1544,
+provisional) subtracts k trials per event instead, k being the extra attacks of `proc_spell` read from its only
+`SPELL_EFFECT_ADD_EXTRA_ATTACKS` effect (BasePoints + DieSides, DieSides 0 or 1, no per-level points), never typed;
+it needs one event per proc. Upper Hand 802295 judges its 20% on the primary swings this way (2 per proc).
+No reading is chosen: the comparison judges each one,
 gives their common verdict when they agree and `ambiguous_tooltip` with every reading's numbers when they do not, so
 that the owner can rule. "Direct damage dealt" (Scourgebane) is settled by the owner ruling of 2026-11-11 (ADR 0130):
 the chance applies to weapon hits, 20% per hit, and a Scourgebane strike 801832 never triggers another one, so its
@@ -172,6 +177,10 @@ scenario limit with the 60 s margin of the hit scenarios. Each part learns the a
   again before each cast and measures the charges left after it. A cast leaves the pool less one, or the whole pool
   when it refreshed a charge, and a failed cast leaves the whole pool, so the procs of a part are the summed charges
   plus the completed casts less the pool times the casts.
+  With `charge_spend` (`{"spell": id}`, the `proc_spell`, other than the trigger; ADR 1570, provisional) the pool is
+  another spell's: the part learns it, and each attempt restores its charges, casts it once with no target (its base
+  mana set first) and waits its interval before the trigger cast; the charges read are that spell's, and its
+  completed casts (`<aura> proc charge spends`) replace the trigger casts in the sum.
 
 Each part then measures the event counts, the counts its readings add, and the aura on the character. The `proc_rate`
 expectation of every part has the same label, `<aura> proc_rate`; the comparison sums the trials and the events of the
@@ -421,10 +430,30 @@ trials and events are left out of the rate. Minion entries are keyed by their su
 keep separate labels (`<aura> proc_rate <proc spell> <summon>`). `extra_dummies` places more dummies at the given
 distances from the caster and reads the proc spell on every dummy, with `events_per_proc` the targets per proc.
 
+Minion rig options of the proc_rate kind only (ADR 1563-1566, provisional numbers; the trigger kinds refuse them):
+
+- `caster_auras` (`[{"spell", "stacks", "source"}]`, with `minion_aura_refresh_ms`) sets each aura on the caster by
+  harness `set_aura` at that stack count before the attack and again before every refresh window, in the baseline
+  and the measured arm, for a roll the server gates on the owner's own state (Combat Crafter 807499: Mechsuit 801384
+  and Scrap 801816 at 100, refreshed every 10 s against the suit's drain).
+- `minion_lifetime_ms` (with `minion_lifetime_source`) sizes the parts so that the baseline arm, the attempts, the
+  drain and the reads end 5000 ms before the summoned minion expires (Sentry Turret 50046: 300000 ms), where a part
+  of the full budget would lose the minion before its reads.
+- `event_metric: "owned_creature_total_cast_count"` with `event_actor: "minion"` reads the proc spell's casts by
+  every owned creature of the entry, cumulative and triggered casts included: for a triggered proc spell without a
+  `SpellVisual`, which sends no `SMSG_SPELL_GO` and so never reaches `spell_go_count` (`Spell::IsNeedSendToClient`;
+  I'm The Creator Now 503549, Graftbolts 808008).
+- `event_minion` (`{"spell", "entry", "source", "learn" (optional)}`) on a `cast` trigger with `event_actor:
+  "minion"`: the owned creature `entry` is raised once by `spell` before the baseline arm and the learn (the minion
+  trigger's setup steps and `SETUP` assert), and the events are read on that creature while the caster's casts stay
+  the trials (Graftbolts 560785: effective Repair Shot heals on the ally, Graftbolts 808008 cast by ZIGGI-6K 500481).
+
 `energize_amounts` (`{"power", "expected" or "percent_of_max", "source"}`) adds a `proc_energize_amount <power>`
 expectation per power: the summed `spell_energize_total` of the proc spell must equal its count times the stated
 amount, or times `floor(max_power x percent_of_max / 100)` read in the same part (Overwhelming Force 531128: 20
-Runic Power and 2% of maximum mana).
+Runic Power and 2% of maximum mana). `"recipient": "pet"` (ADR 1600, provisional) reads the energize logs whose caster
+is the current pet (`pet: true`) and its maximum as `pet_max_power` (Graftbolts 560785: ZIGGI-6K casts 808008 on
+itself, 15% of its maximum mana).
 
 `band: true` (ADR 0346) sizes the trials so the 99% half-width is half the G-19 band (the larger of 5% of the chance
 and 2 points) and judges the Wilson interval inside the band: `ok` inside, `alert` when it excludes the chance,

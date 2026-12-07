@@ -58,7 +58,6 @@ namespace
         EVENT_RISING_DAMAGE,
     };
 
-    constexpr float PURSUIT_THREAT = 1000000.0f;
     constexpr int32 RISING_DAMAGE_PER_STACK = 5;
     constexpr int32 RISING_SPEED_PER_STACK = 5;
     // Run speed stops rising at +80% (round-7 tester, 2026-11-14); damage keeps rising.
@@ -111,11 +110,8 @@ namespace
         void StopPursuit()
         {
             if (Unit* hunted = ObjectAccessor::GetUnit(*me, _hunted))
-            {
                 hunted->RemoveAurasDueToSpell(SPELL_PURSUIT);
-                if (me->GetThreatMgr().GetThreat(hunted) >= PURSUIT_THREAT)
-                    me->GetThreatMgr().AddThreat(hunted, -PURSUIT_THREAT);
-            }
+            me->GetThreatMgr().ClearFixate();
             _hunted.Clear();
         }
 
@@ -131,7 +127,7 @@ namespace
 
             _hunted = target->GetGUID();
             me->AddAura(SPELL_PURSUIT, target);
-            me->GetThreatMgr().AddThreat(target, PURSUIT_THREAT);
+            me->GetThreatMgr().FixateTarget(target);
             me->TextEmote("Gri'lek sets his sights on " + target->GetName() + "!", nullptr, true);
         }
 

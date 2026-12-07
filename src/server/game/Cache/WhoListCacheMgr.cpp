@@ -17,6 +17,7 @@
 
 #include "WhoListCacheMgr.h"
 #include "AreaDefines.h"
+#include "AscensionPresencePrivacy.h"
 #include "GuildMgr.h"
 #include "ObjectAccessor.h"
 #include "World.h"
@@ -63,6 +64,7 @@ void WhoListCacheMgr::Update()
         _whoListStorage.emplace_back(player->GetGUID(), player->GetTeamId(), player->GetSession()->GetSecurity(), player->GetLevel(),
             player->getClass(), player->getRace(),
             (player->IsSpectator() ? AREA_DALARAN : player->GetZoneId()), player->getGender(), player->IsVisible(),
-            widePlayerName, wideGuildName, playerName, guildName);
+            widePlayerName, wideGuildName, playerName, guildName, PresencePrivacy::InHighRisk(player),
+            PresencePrivacy::InMercenary(player));
     }
 }

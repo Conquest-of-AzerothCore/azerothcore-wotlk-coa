@@ -2571,6 +2571,17 @@ public:
       if (rank != KnownRank(player, *entry))
         changes.emplace_back(entry, rank);
     }
+    if (!switching && !activeSpecMissing && changes.empty() && removed.empty())
+    {
+      if (player->GetLevel() == 1 || std::none_of(cls->automaticTalents.begin(), cls->automaticTalents.end(),
+          [player, activeSpecialization](AscensionCompatData::CoATalentEntry const* entry)
+          {
+            return MissingAutomaticTalentSpell(player, *entry, activeSpecialization) != 0;
+          }))
+        batch.CancelProgressionSync();
+      finishBatch(false);
+      return true;
+    }
     if (!changes.empty() && (!switching || activeSpecMissing))
       StorePurchasedRanks(player);
     std::stable_sort(changes.begin(), changes.end(),
@@ -3473,6 +3484,16 @@ private:
         return tables;
     }
 
+    static uint32 MissingAutomaticTalentSpell(Player const* player,
+        AscensionCompatData::CoATalentEntry const& entry, uint32 specializationId)
+    {
+        if (!CanGrantAutomaticEntry(player, entry, specializationId))
+            return 0;
+
+        uint32 const spellId = entry.SpellIds[entry.SpellCount - 1];
+        return spellId && !player->HasSpell(spellId) && sSpellMgr->GetSpellInfo(spellId) ? spellId : 0;
+    }
+
     static uint32 SynchronizeAutomaticTalents(Player* player, uint32 specializationId)
     {
         if (player->GetLevel() == 1)
@@ -3487,11 +3508,8 @@ private:
             changed = false;
             for (AscensionCompatData::CoATalentEntry const* entry : cls->automaticTalents)
             {
-                if (!CanGrantAutomaticEntry(player, *entry, specializationId))
-                    continue;
-
-                uint32 spellId = entry->SpellIds[entry->SpellCount - 1];
-                if (!spellId || player->HasSpell(spellId) || !sSpellMgr->GetSpellInfo(spellId))
+                uint32 const spellId = MissingAutomaticTalentSpell(player, *entry, specializationId);
+                if (!spellId)
                     continue;
 
                 player->learnSpell(spellId, false);

@@ -48,3 +48,19 @@ Magic dispel) at `target` (`"caster"` by default, or `"ally"` for a grouped ally
   sized to at most `residual` (default `1e-3`, 0.1%) per counted pair of 2 runs and stated in the contract.
 - The kind refuses any entry whose clamped control and treatment rates are equal, whose combined G-20 bands overlap, or
   whose sample size leaves either the pair false-fail or pair false-pass probability above `residual`.
+
+## Undispellable buff (ADR 1560, provisional)
+
+`control_buff_spell` (a `Dispel = 1` buff) proves a `Dispel = 0` `buff_spell` survives the same dispel that removes a
+Magic buff. `Unit::GetDispellableAuraList` (`Unit.cpp:6834-6873`, called from `Spell::EffectDispel`) keeps only auras
+whose `GetDispelMask()` meets the dispel mask. The treatment rate is `1.0` (`treatment_resist_pct` defaults to `100`)
+and the control rate `0.0`; other rates, `gate_cast`, a dispellable `buff_spell`, a non-Magic control buff or the same
+spell twice are refused.
+
+- `control`: `control_buff_spell` alone before the real learn of `spell`, dispelled in every trial.
+- `treatment`: `buff_spell` and `control_buff_spell` applied together before each dispel; `buff_spell` must survive
+  every trial and `control_buff_spell` must be dispelled in the same trial (model arm `treatment_control`).
+
+Tinker: Nanobot Cleanser 502537 and Nanobot Swarm 803449 `undispellable` (claims 55 and 333; control buff Power Word:
+Fortitude 48161 on a grouped ally): 0 of 50 control survivals, 50 of 50 treatment survivals with 0 of 50 for the
+control buff beside it, in both runs.
