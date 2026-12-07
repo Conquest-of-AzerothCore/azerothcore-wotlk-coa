@@ -58375,6 +58375,5206 @@
       "caster_health_pct": 50,
       "forced_roll": 704800,
       "gate_spell": 704800
+    },
+    {
+      "spell": 800796,
+      "name": "Phoenix Egg heals: 0 after 6000 ms",
+      "kind": "metric_delta",
+      "variant": "none_at_6s",
+      "label_suffix": "none_at_6s",
+      "quote": "Summon a Phoenix at the target location that heals nearby party members for ${$707110m1*$<scalingbp>+$BH*.1} every $712290t1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 6000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "2 s cast, then one 707110 heal every $712290t1 = 5 s."
+    },
+    {
+      "spell": 800796,
+      "name": "Phoenix Egg heals: 1 after 8000 ms",
+      "kind": "metric_delta",
+      "variant": "one_at_8s",
+      "label_suffix": "one_at_8s",
+      "quote": "Summon a Phoenix at the target location that heals nearby party members for ${$707110m1*$<scalingbp>+$BH*.1} every $712290t1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "2 s cast, then one 707110 heal every $712290t1 = 5 s."
+    },
+    {
+      "spell": 800796,
+      "name": "Phoenix Egg heals: 2 after 13000 ms",
+      "kind": "metric_delta",
+      "variant": "two_at_13s",
+      "label_suffix": "two_at_13s",
+      "quote": "Summon a Phoenix at the target location that heals nearby party members for ${$707110m1*$<scalingbp>+$BH*.1} every $712290t1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 13000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "2 s cast, then one 707110 heal every $712290t1 = 5 s."
+    },
+    {
+      "spell": 800796,
+      "name": "Phoenix Egg heal amount_sp0",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "Summon a Phoenix at the target location that heals nearby party members for ${$707110m1*$<scalingbp>+$BH*.1} every $712290t1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 83,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_at_least": 83,
+      "after_at_most": 97,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$707110m1 85..98 x scalingbp(60) 0.98743 + 0.1 x healing power 0: [83, 97]."
+    },
+    {
+      "spell": 800796,
+      "name": "Phoenix Egg heal amount_sp10000",
+      "kind": "metric_delta",
+      "variant": "amount_sp10000",
+      "label_suffix": "amount_sp10000",
+      "quote": "Summon a Phoenix at the target location that heals nearby party members for ${$707110m1*$<scalingbp>+$BH*.1} every $712290t1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1083,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_at_least": 1083,
+      "after_at_most": 1097,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": 10000,
+      "expire_ms": 500,
+      "observe_source": "$707110m1 85..98 x scalingbp(60) 0.98743 + 0.1 x healing power 10000: [1083, 1097]."
+    },
+    {
+      "spell": 800796,
+      "name": "Phoenix Egg summons a Phoenix",
+      "kind": "metric_delta",
+      "variant": "summoned",
+      "label_suffix": "summoned",
+      "quote": "Summon a Phoenix at the target location that heals nearby party members for ${$707110m1*$<scalingbp>+$BH*.1} every $712290t1 sec.",
+      "trigger_spell": 800796,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50258
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "DBC e0 summons creature 50258."
+    },
+    {
+      "spell": 800796,
+      "name": "Phoenix Egg heals a party member 15 yd away",
+      "kind": "metric_delta",
+      "variant": "near_ally",
+      "label_suffix": "near_ally",
+      "quote": "Summon a Phoenix at the target location that heals nearby party members for ${$707110m1*$<scalingbp>+$BH*.1} every $712290t1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 15
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "DBC 707110 radius 20 yd."
+    },
+    {
+      "spell": 800796,
+      "name": "Phoenix Egg does not heal 30 yd away",
+      "kind": "metric_delta",
+      "variant": "far_ally_none",
+      "label_suffix": "far_ally_none",
+      "quote": "Summon a Phoenix at the target location that heals nearby party members for ${$707110m1*$<scalingbp>+$BH*.1} every $712290t1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 30
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "DBC 707110 radius 20 yd."
+    },
+    {
+      "spell": 800796,
+      "name": "Phoenix Egg does not heal an ungrouped player",
+      "kind": "metric_delta",
+      "variant": "stranger_none",
+      "label_suffix": "stranger_none",
+      "quote": "Summon a Phoenix at the target location that heals nearby party members for ${$707110m1*$<scalingbp>+$BH*.1} every $712290t1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"party members\"."
+    },
+    {
+      "spell": 800796,
+      "name": "Phoenix heals are credited to the Phoenix",
+      "kind": "metric_delta",
+      "variant": "attribution_phoenix",
+      "label_suffix": "attribution_phoenix",
+      "quote": "Summon a Phoenix at the target location that heals nearby party members for ${$707110m1*$<scalingbp>+$BH*.1} every $712290t1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally",
+        "caster_entry": 50258
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Live logs: every 707110 SPELL_HEAL has the Phoenix creature as source."
+    },
+    {
+      "spell": 800796,
+      "name": "A second Egg leaves one Phoenix",
+      "kind": "metric_delta",
+      "variant": "one_phoenix",
+      "label_suffix": "one_phoenix",
+      "quote": "You may only have 1 Phoenix active at a time.",
+      "trigger_spell": 800796,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50258
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "after_trigger_casts": [
+        {
+          "spell": 800796,
+          "destination_unit": "caster",
+          "delay_ms": 3000
+        }
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"only 1 Phoenix\"."
+    },
+    {
+      "spell": 800796,
+      "name": "After a second Egg only one Phoenix heals",
+      "kind": "metric_delta",
+      "variant": "one_heal_stream",
+      "label_suffix": "one_heal_stream",
+      "quote": "You may only have 1 Phoenix active at a time.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "after_trigger_casts": [
+        {
+          "spell": 800796,
+          "destination_unit": "caster",
+          "delay_ms": 3000
+        }
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Second cast 3 s after the first: the first Phoenix is gone before its first tick; one heal by 8 s later."
+    },
+    {
+      "spell": 800816,
+      "name": "Kael's Command generates 50 Heat",
+      "kind": "metric_delta",
+      "variant": "heat_gain",
+      "label_suffix": "heat_gain",
+      "quote": "Generates 50 Heat",
+      "trigger_spell": 800816,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"Generates 50 Heat\" (M-1-6)."
+    },
+    {
+      "spell": 800816,
+      "name": "Kael's Command dormant_one_at_3s",
+      "kind": "metric_delta",
+      "variant": "dormant_one_at_3s",
+      "label_suffix": "dormant_one_at_3s",
+      "quote": "Command your Phoenix to go dormant for $707060d.",
+      "trigger_spell": 800816,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706856,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$707060d = 10 s with a 2 s period: five 706856 heals (live: 64 of 71 dormant windows have 5)."
+    },
+    {
+      "spell": 800816,
+      "name": "Kael's Command dormant_four_at_9s",
+      "kind": "metric_delta",
+      "variant": "dormant_four_at_9s",
+      "label_suffix": "dormant_four_at_9s",
+      "quote": "Command your Phoenix to go dormant for $707060d.",
+      "trigger_spell": 800816,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706856,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 9000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$707060d = 10 s with a 2 s period: five 706856 heals (live: 64 of 71 dormant windows have 5)."
+    },
+    {
+      "spell": 800816,
+      "name": "Kael's Command dormant_five_at_13s",
+      "kind": "metric_delta",
+      "variant": "dormant_five_at_13s",
+      "label_suffix": "dormant_five_at_13s",
+      "quote": "Command your Phoenix to go dormant for $707060d.",
+      "trigger_spell": 800816,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706856,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 13000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$707060d = 10 s with a 2 s period: five 706856 heals (live: 64 of 71 dormant windows have 5)."
+    },
+    {
+      "spell": 800816,
+      "name": "Dormant Phoenix: 0 heals after 1500 ms",
+      "kind": "metric_delta",
+      "variant": "none_at_1500ms",
+      "label_suffix": "none_at_1500ms",
+      "quote": "While dormant, it radiates healing to nearby allies for ${$706856m1*$<scalingbp>+($BH*0.728)} every $707060t2 sec.",
+      "trigger_spell": 800816,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706856,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Every $707060t2 = 2 s."
+    },
+    {
+      "spell": 800816,
+      "name": "Dormant Phoenix: 1 heals after 2500 ms",
+      "kind": "metric_delta",
+      "variant": "one_at_2500ms",
+      "label_suffix": "one_at_2500ms",
+      "quote": "While dormant, it radiates healing to nearby allies for ${$706856m1*$<scalingbp>+($BH*0.728)} every $707060t2 sec.",
+      "trigger_spell": 800816,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706856,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Every $707060t2 = 2 s."
+    },
+    {
+      "spell": 800816,
+      "name": "Dormant Phoenix: 2 heals after 4500 ms",
+      "kind": "metric_delta",
+      "variant": "two_at_4500ms",
+      "label_suffix": "two_at_4500ms",
+      "quote": "While dormant, it radiates healing to nearby allies for ${$706856m1*$<scalingbp>+($BH*0.728)} every $707060t2 sec.",
+      "trigger_spell": 800816,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706856,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Every $707060t2 = 2 s."
+    },
+    {
+      "spell": 800816,
+      "name": "Dormant heal amount_sp0",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "While dormant, it radiates healing to nearby allies for ${$706856m1*$<scalingbp>+($BH*0.728)} every $707060t2 sec.",
+      "trigger_spell": 800816,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 706856,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 988,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_at_least": 988,
+      "after_at_most": 1010,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$706856m1 1001..1022 x 0.98743 + 0.728 x healing power 0: [988, 1010]."
+    },
+    {
+      "spell": 800816,
+      "name": "Dormant heal amount_sp10000",
+      "kind": "metric_delta",
+      "variant": "amount_sp10000",
+      "label_suffix": "amount_sp10000",
+      "quote": "While dormant, it radiates healing to nearby allies for ${$706856m1*$<scalingbp>+($BH*0.728)} every $707060t2 sec.",
+      "trigger_spell": 800816,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 706856,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 8268,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_at_least": 8268,
+      "after_at_most": 8290,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": 10000,
+      "expire_ms": 500,
+      "observe_source": "$706856m1 1001..1022 x 0.98743 + 0.728 x healing power 10000: [8268, 8290]."
+    },
+    {
+      "spell": 800816,
+      "name": "Dormant heal reaches 12 yd",
+      "kind": "metric_delta",
+      "variant": "near_ally",
+      "label_suffix": "near_ally",
+      "quote": "While dormant, it radiates healing to nearby allies for ${$706856m1*$<scalingbp>+($BH*0.728)} every $707060t2 sec.",
+      "trigger_spell": 800816,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706856,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 12
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "DBC 706856 radius 15 yd."
+    },
+    {
+      "spell": 800816,
+      "name": "Dormant heal does not reach 22 yd",
+      "kind": "metric_delta",
+      "variant": "far_ally_none",
+      "label_suffix": "far_ally_none",
+      "quote": "While dormant, it radiates healing to nearby allies for ${$706856m1*$<scalingbp>+($BH*0.728)} every $707060t2 sec.",
+      "trigger_spell": 800816,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706856,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 22
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "DBC 706856 radius 15 yd."
+    },
+    {
+      "spell": 706854,
+      "name": "Phoenix Dive consumes 1 Ember of 3",
+      "kind": "metric_delta",
+      "variant": "ember_3_to_2",
+      "label_suffix": "ember_3_to_2",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "trigger_spell": 706854,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "target": "ally",
+      "setup_target": "caster",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"Consumes 1 Ember\"."
+    },
+    {
+      "spell": 706854,
+      "name": "Phoenix Dive consumes the last Ember",
+      "kind": "metric_delta",
+      "variant": "ember_1_to_0",
+      "label_suffix": "ember_1_to_0",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "trigger_spell": 706854,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "target": "ally",
+      "setup_target": "caster",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"Consumes 1 Ember\"."
+    },
+    {
+      "spell": 706854,
+      "name": "Phoenix Dive shields the target and an ally in its path, not one beyond",
+      "kind": "metric_delta",
+      "variant": "path_and_target",
+      "label_suffix": "path_and_target",
+      "quote": "Command your Phoenix to swoop to the target ally, shielding up to $706855x1 allies in its path with fire",
+      "trigger_spell": 706854,
+      "metric": "aura",
+      "fields": {
+        "spell": 706855
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "target": "ally",
+      "setup_target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 3,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 706855
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "in the path"
+          },
+          {
+            "actors": [
+              "ally3"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 706855
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "beyond the target"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 20,
+        "ally2": 10,
+        "ally3": 30
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Target 20 yd away, ally2 at 10 yd in the path, ally3 at 30 yd beyond the target."
+    },
+    {
+      "spell": 706854,
+      "name": "Phoenix Dive shields at most 10 allies",
+      "kind": "metric_delta",
+      "variant": "cap_ten",
+      "label_suffix": "cap_ten",
+      "quote": "Command your Phoenix to swoop to the target ally, shielding up to $706855x1 allies in its path with fire",
+      "trigger_spell": 706854,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 706855
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "target": "ally",
+      "setup_target": "caster",
+      "ally_arm": {
+        "allies": 12,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$706855x1 = 10; 12 allies and the caster in the path."
+    },
+    {
+      "spell": 706854,
+      "name": "At most 10 allies hold the Phoenix Shield",
+      "kind": "metric_delta",
+      "variant": "cap_ten_holders",
+      "label_suffix": "cap_ten_holders",
+      "quote": "Command your Phoenix to swoop to the target ally, shielding up to $706855x1 allies in its path with fire",
+      "trigger_spell": 706854,
+      "metric": "aura",
+      "fields": {
+        "spell": 706855
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "target": "ally",
+      "setup_target": "caster",
+      "ally_arm": {
+        "allies": 12,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "sum_all_players": true,
+        "reach_source": "AscensionPyromancer.cpp Allies() keeps IsInRaidWith units"
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$706855x1 = 10; 12 allies and the caster in the path."
+    },
+    {
+      "spell": 706854,
+      "name": "Phoenix Dive does not shield an ally 45 yd away",
+      "kind": "metric_delta",
+      "variant": "far_beyond_none",
+      "label_suffix": "far_beyond_none",
+      "quote": "Command your Phoenix to swoop to the target ally, shielding up to $706855x1 allies in its path with fire",
+      "trigger_spell": 706854,
+      "metric": "aura",
+      "fields": {
+        "spell": 706855
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "target": "ally",
+      "setup_target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 706855
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "far beyond the target"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 20,
+        "ally2": 45
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Target 20 yd away, ally2 at 45 yd."
+    },
+    {
+      "spell": 706854,
+      "name": "A shield reaches an ally beyond the target without a cast on it",
+      "kind": "metric_delta",
+      "variant": "path_chain_mechanism",
+      "label_suffix": "path_chain_mechanism",
+      "quote": "Command your Phoenix to swoop to the target ally, shielding up to $706855x1 allies in its path with fire",
+      "trigger_spell": 706854,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 706855
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "target": "ally",
+      "setup_target": "caster",
+      "ally_arm": {
+        "allies": 3,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally3"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 706855
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "chain jump beyond the path"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "owned_creature_count",
+            "fields": {
+              "entry": 50258,
+              "spell": 706855
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the Phoenix shields itself, as on live"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 20,
+        "ally2": 10,
+        "ally3": 30
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Code: Allies() adds the Phoenix itself, so four casts (caster, ally2, target, Phoenix); ally3 is no cast target and holds the shield through the DBC chain of 706855."
+    },
+    {
+      "spell": 706854,
+      "name": "Phoenix Shield absorbs 394",
+      "kind": "metric_delta",
+      "variant": "absorb_sp0",
+      "label_suffix": "absorb_sp0",
+      "quote": "and absorbing ${$706855m1*$<scalingbp>+$BH*0.3+$SPI*0.5} damage for $706855d, scaling with your healing spell power and Spirit.",
+      "trigger_spell": 706854,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 392,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "target": "ally",
+      "setup_target": "caster",
+      "ally_arm": {
+        "allies": 1
+      },
+      "after_at_least": 392,
+      "after_at_most": 396,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 4,
+        "wait_ms": 200,
+        "after_trigger_ms": 2000,
+        "reaction": 0,
+        "actors": [
+          "ally"
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "333 x 0.98743 + 0.5 x Spirit 130: 394; four 1100 hits."
+    },
+    {
+      "spell": 706854,
+      "name": "Phoenix Shield absorbs 3394",
+      "kind": "metric_delta",
+      "variant": "absorb_sp10000",
+      "label_suffix": "absorb_sp10000",
+      "quote": "and absorbing ${$706855m1*$<scalingbp>+$BH*0.3+$SPI*0.5} damage for $706855d, scaling with your healing spell power and Spirit.",
+      "trigger_spell": 706854,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 3392,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "target": "ally",
+      "setup_target": "caster",
+      "ally_arm": {
+        "allies": 1
+      },
+      "after_at_least": 3392,
+      "after_at_most": 3396,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": 10000,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 4,
+        "wait_ms": 200,
+        "after_trigger_ms": 2000,
+        "reaction": 0,
+        "actors": [
+          "ally"
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "+0.3 x healing power 10000."
+    },
+    {
+      "spell": 706854,
+      "name": "Phoenix Shield absorbs with Spirit +1000%",
+      "kind": "metric_delta",
+      "variant": "absorb_spirit",
+      "label_suffix": "absorb_spirit",
+      "quote": "and absorbing ${$706855m1*$<scalingbp>+$BH*0.3+$SPI*0.5} damage for $706855d, scaling with your healing spell power and Spirit.",
+      "trigger_spell": 706854,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1042,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "target": "ally",
+      "setup_target": "caster",
+      "ally_arm": {
+        "allies": 1
+      },
+      "after_at_least": 1042,
+      "after_at_most": 1050,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807935,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          807935,
+          0,
+          1000
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 4,
+        "wait_ms": 200,
+        "after_trigger_ms": 2000,
+        "reaction": 0,
+        "actors": [
+          "ally"
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "328.8 + 0.5 x Spirit 1430..1441."
+    },
+    {
+      "spell": 706854,
+      "name": "Phoenix Shield still absorbs after 28 s",
+      "kind": "metric_delta",
+      "variant": "absorb_at_28s",
+      "label_suffix": "absorb_at_28s",
+      "quote": "and absorbing ${$706855m1*$<scalingbp>+$BH*0.3+$SPI*0.5} damage for $706855d, scaling with your healing spell power and Spirit.",
+      "trigger_spell": 706854,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 392,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "target": "ally",
+      "setup_target": "caster",
+      "ally_arm": {
+        "allies": 1
+      },
+      "after_at_least": 392,
+      "after_at_most": 396,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 4,
+        "wait_ms": 200,
+        "after_trigger_ms": 28000,
+        "reaction": 0,
+        "actors": [
+          "ally"
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "$706855d = 30 s."
+    },
+    {
+      "spell": 706854,
+      "name": "Phoenix Shield gone after 31 s",
+      "kind": "metric_delta",
+      "variant": "absorb_gone_at_31s",
+      "label_suffix": "absorb_gone_at_31s",
+      "quote": "and absorbing ${$706855m1*$<scalingbp>+$BH*0.3+$SPI*0.5} damage for $706855d, scaling with your healing spell power and Spirit.",
+      "trigger_spell": 706854,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "target": "ally",
+      "setup_target": "caster",
+      "ally_arm": {
+        "allies": 1
+      },
+      "after_at_least": 0,
+      "after_at_most": 0,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 4,
+        "wait_ms": 200,
+        "after_trigger_ms": 31000,
+        "reaction": 0,
+        "actors": [
+          "ally"
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "$706855d = 30 s."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre consumes 1 Ember of 3",
+      "kind": "metric_delta",
+      "variant": "ember_3_to_2",
+      "label_suffix": "ember_3_to_2",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "trigger_spell": 704278,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"Consumes 1 Ember\"."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre consumes the last Ember",
+      "kind": "metric_delta",
+      "variant": "ember_1_to_0",
+      "label_suffix": "ember_1_to_0",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "trigger_spell": 704278,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"Consumes 1 Ember\"."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre is refused at 0 Embers",
+      "kind": "caster_aura_gate",
+      "variant": "ember_gate",
+      "label_suffix": "ember_gate",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "blocked_reason": 85,
+      "observe_source": "CasterAuraSpell 807533: refused without an Ember (85), accepted with one."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre still there after 19 s",
+      "kind": "metric_delta",
+      "variant": "present_at_19s",
+      "label_suffix": "present_at_19s",
+      "quote": "Conjure a Roaring Pyre at the target location for $d.",
+      "trigger_spell": 704278,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 19000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "$d = 20 s."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre gone after 21 s",
+      "kind": "metric_delta",
+      "variant": "gone_at_21s",
+      "label_suffix": "gone_at_21s",
+      "quote": "Conjure a Roaring Pyre at the target location for $d.",
+      "trigger_spell": 704278,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 21000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "$d = 20 s."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre stands where it is cast",
+      "kind": "metric_delta",
+      "variant": "at_target_location",
+      "label_suffix": "at_target_location",
+      "quote": "Conjure a Roaring Pyre at the target location for $d.",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "destination_unit": "dummy",
+      "target": "dummy",
+      "dummy_distance": 28,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 50
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Cast at a dummy 28 yd away: an ally 50 yd from the caster is 22 yd from the pyre and is healed."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre tick amount_sp0",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "Allies within $704279a1 yds of the bonfire are healed for ${$704279m1+$704279ppl1+$bh*0.1+$SPI*.3},",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 73,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_at_least": 73,
+      "after_at_most": 75,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "$704279m1 29 + ppl 6.3 + 0.1 x healing power + 0.3 x Spirit (130, or 1430 with 807935)."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre tick amount_sp10000",
+      "kind": "metric_delta",
+      "variant": "amount_sp10000",
+      "label_suffix": "amount_sp10000",
+      "quote": "Allies within $704279a1 yds of the bonfire are healed for ${$704279m1+$704279ppl1+$bh*0.1+$SPI*.3},",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 1073,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_at_least": 1073,
+      "after_at_most": 1076,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": 10000,
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "$704279m1 29 + ppl 6.3 + 0.1 x healing power + 0.3 x Spirit (130, or 1430 with 807935)."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre tick amount_spirit",
+      "kind": "metric_delta",
+      "variant": "amount_spirit",
+      "label_suffix": "amount_spirit",
+      "quote": "Allies within $704279a1 yds of the bonfire are healed for ${$704279m1+$704279ppl1+$bh*0.1+$SPI*.3},",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 463,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_at_least": 463,
+      "after_at_most": 468,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807935,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          807935,
+          0,
+          1000
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "$704279m1 29 + ppl 6.3 + 0.1 x healing power + 0.3 x Spirit (130, or 1430 with 807935)."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre heals 27 yd away",
+      "kind": "metric_delta",
+      "variant": "ally_27yd",
+      "label_suffix": "ally_27yd",
+      "quote": "Allies within $704279a1 yds of the bonfire are healed for ${$704279m1+$704279ppl1+$bh*0.1+$SPI*.3},",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 27
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "$704279a1 = 30 yd."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre does not heal 36 yd away",
+      "kind": "metric_delta",
+      "variant": "ally_36yd_none",
+      "label_suffix": "ally_36yd_none",
+      "quote": "Allies within $704279a1 yds of the bonfire are healed for ${$704279m1+$704279ppl1+$bh*0.1+$SPI*.3},",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 36
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "$704279a1 = 30 yd."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre 0 ticks after 1500 ms",
+      "kind": "metric_delta",
+      "variant": "none_at_1500ms",
+      "label_suffix": "none_at_1500ms",
+      "quote": "scaling with your Spirit and healing spell power, every $704279t1 sec",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "$704279t1 = 2 s."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre 1 ticks after 2500 ms",
+      "kind": "metric_delta",
+      "variant": "one_at_2500ms",
+      "label_suffix": "one_at_2500ms",
+      "quote": "scaling with your Spirit and healing spell power, every $704279t1 sec",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "$704279t1 = 2 s."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre 2 ticks after 4500 ms",
+      "kind": "metric_delta",
+      "variant": "two_at_4500ms",
+      "label_suffix": "two_at_4500ms",
+      "quote": "scaling with your Spirit and healing spell power, every $704279t1 sec",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "$704279t1 = 2 s."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre 4 ticks after 8500 ms",
+      "kind": "metric_delta",
+      "variant": "four_at_8500ms",
+      "label_suffix": "four_at_8500ms",
+      "quote": "scaling with your Spirit and healing spell power, every $704279t1 sec",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 8500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "$704279t1 = 2 s."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre raises Spirit by 10% inside",
+      "kind": "metric_delta",
+      "variant": "spirit_inside",
+      "label_suffix": "spirit_inside",
+      "quote": "and their Spirit is increased by $704279s3%.",
+      "trigger_spell": 704278,
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 130,
+      "expected": 143,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "measure_actor": "ally",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "Spirit 130.x -> 143.x ($704279s3 = 10)."
+    },
+    {
+      "spell": 704278,
+      "name": "Roaring Pyre Spirit bonus stops outside",
+      "kind": "metric_delta",
+      "variant": "spirit_outside",
+      "label_suffix": "spirit_outside",
+      "quote": "and their Spirit is increased by $704279s3%.",
+      "trigger_spell": 704278,
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 130,
+      "expected": 130,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 36
+      },
+      "measure_actor": "ally",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "Ally 36 yd away keeps 130."
+    },
+    {
+      "spell": 806747,
+      "name": "Ember Touch on the Pyre erupts",
+      "kind": "metric_delta",
+      "variant": "pyre_erupts",
+      "label_suffix": "pyre_erupts",
+      "quote": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806749,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        704278,
+        572894
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 572894,
+          "delay_ms": 1000,
+          "target_owned_entry": 50359
+        }
+      ],
+      "expire_ms": 500,
+      "observe_source": "Tooltip."
+    },
+    {
+      "spell": 806747,
+      "name": "Ember Touch on the Phoenix erupts",
+      "kind": "metric_delta",
+      "variant": "phoenix_erupts",
+      "label_suffix": "phoenix_erupts",
+      "quote": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806749,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796,
+        572894
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 572894,
+          "delay_ms": 3000,
+          "target_owned_entry": 50258
+        }
+      ],
+      "expire_ms": 500,
+      "observe_source": "Tooltip."
+    },
+    {
+      "spell": 806747,
+      "name": "Without the talent no eruption",
+      "kind": "metric_delta",
+      "variant": "no_talent_none",
+      "label_suffix": "no_talent_none",
+      "quote": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806749,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        704278,
+        572894
+      ],
+      "gate_spell": 807392,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 572894,
+          "delay_ms": 1000,
+          "target_owned_entry": 50359
+        }
+      ],
+      "expire_ms": 500,
+      "observe_source": "Control."
+    },
+    {
+      "spell": 806747,
+      "name": "Ember Touch on an ally erupts nothing",
+      "kind": "metric_delta",
+      "variant": "ally_target_none",
+      "label_suffix": "ally_target_none",
+      "quote": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806749,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        704278,
+        572894
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 572894,
+          "delay_ms": 1000,
+          "target": "ally"
+        }
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Only Pyre or Phoenix."
+    },
+    {
+      "spell": 806747,
+      "name": "Eruption amount_sp0",
+      "kind": "metric_delta",
+      "variant": "amount_sp0",
+      "label_suffix": "amount_sp0",
+      "quote": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806749,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 361,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796,
+        572894
+      ],
+      "after_at_least": 361,
+      "after_at_most": 374,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 572894,
+          "delay_ms": 3000,
+          "target_owned_entry": 50258
+        }
+      ],
+      "expire_ms": 500,
+      "observe_source": "$806749m1 232..243 + 1 x Spirit; no spell power term in the tooltip."
+    },
+    {
+      "spell": 806747,
+      "name": "Eruption amount_sp10000",
+      "kind": "metric_delta",
+      "variant": "amount_sp10000",
+      "label_suffix": "amount_sp10000",
+      "quote": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806749,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 361,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796,
+        572894
+      ],
+      "after_at_least": 361,
+      "after_at_most": 374,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": 10000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 572894,
+          "delay_ms": 3000,
+          "target_owned_entry": 50258
+        }
+      ],
+      "expire_ms": 500,
+      "observe_source": "$806749m1 232..243 + 1 x Spirit; no spell power term in the tooltip."
+    },
+    {
+      "spell": 806747,
+      "name": "Eruption amount_spirit",
+      "kind": "metric_delta",
+      "variant": "amount_spirit",
+      "label_suffix": "amount_spirit",
+      "quote": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806749,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1661,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796,
+        572894
+      ],
+      "after_at_least": 1661,
+      "after_at_most": 1684,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807935,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          807935,
+          0,
+          1000
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 572894,
+          "delay_ms": 3000,
+          "target_owned_entry": 50258
+        }
+      ],
+      "expire_ms": 500,
+      "observe_source": "$806749m1 232..243 + 1 x Spirit; no spell power term in the tooltip."
+    },
+    {
+      "spell": 806747,
+      "name": "Eruption heals 27 yd away",
+      "kind": "metric_delta",
+      "variant": "ally_27yd",
+      "label_suffix": "ally_27yd",
+      "quote": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806749,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        704278,
+        572894
+      ],
+      "ally_offsets": {
+        "ally": 27
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 572894,
+          "delay_ms": 1000,
+          "target_owned_entry": 50359
+        }
+      ],
+      "expire_ms": 500,
+      "observe_source": "$806749a1 = 30 yd."
+    },
+    {
+      "spell": 806747,
+      "name": "Eruption does not heal 36 yd away",
+      "kind": "metric_delta",
+      "variant": "ally_36yd_none",
+      "label_suffix": "ally_36yd_none",
+      "quote": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806749,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        704278,
+        572894
+      ],
+      "ally_offsets": {
+        "ally": 36
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 572894,
+          "delay_ms": 1000,
+          "target_owned_entry": 50359
+        }
+      ],
+      "expire_ms": 500,
+      "observe_source": "$806749a1 = 30 yd."
+    },
+    {
+      "spell": 806747,
+      "name": "Eruption heals 12 allies",
+      "kind": "metric_delta",
+      "variant": "cap_twelve",
+      "label_suffix": "cap_twelve",
+      "quote": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
+      "trigger_spell": 704278,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 806749
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        704278,
+        572894
+      ],
+      "ally_arm": {
+        "allies": 13,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 572894,
+          "delay_ms": 1000,
+          "target_owned_entry": 50359
+        }
+      ],
+      "expire_ms": 500,
+      "observe_source": "$806749i = 12; 13 wounded allies."
+    },
+    {
+      "spell": 806779,
+      "name": "Phoenix death heals its maximum health, spell power 0",
+      "kind": "metric_delta",
+      "variant": "heal_max_health",
+      "label_suffix": "heal_max_health",
+      "quote": "When your Phoenix dies, it now heals all allies within $712482a1 yds equal to its maximum health.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 712482,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "setup_in_before": true,
+      "setup_target": "caster",
+      "learn": [
+        800796,
+        807392
+      ],
+      "tolerance": 0.001,
+      "ratio_to_metric": {
+        "metric": "owned_creature_max_health",
+        "fields": {
+          "entry": 50258
+        },
+        "before_trigger": true
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 500,
+        "reaction": 0,
+        "owned_entry": 50258
+      },
+      "expire_ms": 500,
+      "observe_source": "Heal total over Phoenix maximum health."
+    },
+    {
+      "spell": 806779,
+      "name": "Phoenix death heals its maximum health, spell power 10000",
+      "kind": "metric_delta",
+      "variant": "heal_max_health_sp10000",
+      "label_suffix": "heal_max_health_sp10000",
+      "quote": "When your Phoenix dies, it now heals all allies within $712482a1 yds equal to its maximum health.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 712482,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "setup_in_before": true,
+      "setup_target": "caster",
+      "learn": [
+        800796,
+        807392
+      ],
+      "tolerance": 0.001,
+      "ratio_to_metric": {
+        "metric": "owned_creature_max_health",
+        "fields": {
+          "entry": 50258
+        },
+        "before_trigger": true
+      },
+      "player_spell_power": 10000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 500,
+        "reaction": 0,
+        "owned_entry": 50258
+      },
+      "expire_ms": 500,
+      "observe_source": "Heal total over Phoenix maximum health."
+    },
+    {
+      "spell": 806779,
+      "name": "Phoenix death heals once",
+      "kind": "metric_delta",
+      "variant": "one_heal",
+      "label_suffix": "one_heal",
+      "quote": "When your Phoenix dies, it now heals all allies within $712482a1 yds equal to its maximum health.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 712482,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "setup_in_before": true,
+      "setup_target": "caster",
+      "learn": [
+        800796,
+        807392
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 500,
+        "reaction": 0,
+        "owned_entry": 50258
+      },
+      "expire_ms": 500,
+      "observe_source": "One 712482 on the ally and the Phoenix is dead."
+    },
+    {
+      "spell": 806779,
+      "name": "Phoenix death heals 27 yd away",
+      "kind": "metric_delta",
+      "variant": "ally_27yd",
+      "label_suffix": "ally_27yd",
+      "quote": "When your Phoenix dies, it now heals all allies within $712482a1 yds equal to its maximum health.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 712482,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "setup_in_before": true,
+      "setup_target": "caster",
+      "learn": [
+        800796,
+        807392
+      ],
+      "ally_offsets": {
+        "ally": 27
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 500,
+        "reaction": 0,
+        "owned_entry": 50258
+      },
+      "expire_ms": 500,
+      "observe_source": "$712482a1 = 30 yd."
+    },
+    {
+      "spell": 806779,
+      "name": "Phoenix death does not heal 36 yd away",
+      "kind": "metric_delta",
+      "variant": "ally_36yd_none",
+      "label_suffix": "ally_36yd_none",
+      "quote": "When your Phoenix dies, it now heals all allies within $712482a1 yds equal to its maximum health.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 712482,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "setup_in_before": true,
+      "setup_target": "caster",
+      "learn": [
+        800796,
+        807392
+      ],
+      "ally_offsets": {
+        "ally": 36
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 500,
+        "reaction": 0,
+        "owned_entry": 50258
+      },
+      "expire_ms": 500,
+      "observe_source": "$712482a1 = 30 yd."
+    },
+    {
+      "spell": 806779,
+      "name": "Without the talent no death heal",
+      "kind": "metric_delta",
+      "variant": "no_talent_none",
+      "label_suffix": "no_talent_none",
+      "quote": "When your Phoenix dies, it now heals all allies within $712482a1 yds equal to its maximum health.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 712482,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "setup_in_before": true,
+      "setup_target": "caster",
+      "learn": [
+        800796,
+        807392
+      ],
+      "gate_spell": 807392,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 500,
+        "reaction": 0,
+        "owned_entry": 50258
+      },
+      "expire_ms": 500,
+      "observe_source": "Control."
+    },
+    {
+      "spell": 806779,
+      "name": "A replaced Phoenix does not die",
+      "kind": "metric_delta",
+      "variant": "replaced_none",
+      "label_suffix": "replaced_none",
+      "quote": "When your Phoenix dies, it now heals all allies within $712482a1 yds equal to its maximum health.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 712482,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 800796,
+          "destination_unit": "caster",
+          "delay_ms": 3000
+        }
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Second Egg removes the first: no heal."
+    },
+    {
+      "spell": 300932,
+      "name": "Phoenix heal grants Lucifron's Rage",
+      "kind": "metric_delta",
+      "variant": "buff_on_heal",
+      "label_suffix": "buff_on_heal",
+      "quote": "Effective healing done by your Phoenix now causes allies to deal additional Fire damage with all attacks for $524624d.",
+      "trigger_spell": 800796,
+      "metric": "aura",
+      "fields": {
+        "spell": 524624
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7600,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "measure_actor": "ally",
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Effective heal on the ally."
+    },
+    {
+      "spell": 300932,
+      "name": "Lucifron's Rage lasts 6 s",
+      "kind": "metric_delta",
+      "variant": "buff_duration",
+      "label_suffix": "buff_duration",
+      "quote": "Effective healing done by your Phoenix now causes allies to deal additional Fire damage with all attacks for $524624d.",
+      "trigger_spell": 800796,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 524624
+      },
+      "before_expected": 0,
+      "expected": 5400,
+      "wait_ms": 7600,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "after_at_least": 4800,
+      "after_at_most": 6000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "measure_actor": "ally",
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$524624d = 6 s; the first tick is 7 s after the cast step."
+    },
+    {
+      "spell": 300932,
+      "name": "An overheal grants nothing",
+      "kind": "metric_delta",
+      "variant": "full_health_none",
+      "label_suffix": "full_health_none",
+      "quote": "Effective healing done by your Phoenix now causes allies to deal additional Fire damage with all attacks for $524624d.",
+      "trigger_spell": 800796,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 524624
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 12600,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"Effective healing\"."
+    },
+    {
+      "spell": 300932,
+      "name": "Another Pyromancer's Phoenix grants nothing",
+      "kind": "metric_delta",
+      "variant": "other_phoenix_none",
+      "label_suffix": "other_phoenix_none",
+      "quote": "Effective healing done by your Phoenix now causes allies to deal additional Fire damage with all attacks for $524624d.",
+      "trigger_spell": 807392,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 524624
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_setup_casts": {
+        "spells": [
+          800796
+        ],
+        "settle_ms": 8500
+      },
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "learn": [
+        807392
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"your Phoenix\"."
+    },
+    {
+      "spell": 300932,
+      "name": "Ally's a melee ability deals the extra Fire hit, credited to the ally",
+      "kind": "metric_delta",
+      "variant": "ally_melee_ability",
+      "label_suffix": "ally_melee_ability",
+      "quote": "Effective healing done by your Phoenix now causes allies to deal additional Fire damage with all attacks for $524624d.",
+      "trigger_spell": 807392,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 524623,
+        "caster": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 524623
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "not credited to the Pyromancer"
+          }
+        ],
+        "ally_attacks": [
+          {
+            "spell": 23583,
+            "power": 1000,
+            "source": "a melee ability of the ally at the dummy"
+          }
+        ]
+      },
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 8000,
+      "setup_target": "caster",
+      "learn": [
+        800796,
+        807392
+      ],
+      "select_dummy": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "One 23583 under the buff."
+    },
+    {
+      "spell": 300932,
+      "name": "Ally's a magic spell deals the extra Fire hit, credited to the ally",
+      "kind": "metric_delta",
+      "variant": "ally_magic_spell",
+      "label_suffix": "ally_magic_spell",
+      "quote": "Effective healing done by your Phoenix now causes allies to deal additional Fire damage with all attacks for $524624d.",
+      "trigger_spell": 807392,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 524623,
+        "caster": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 524623
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "not credited to the Pyromancer"
+          }
+        ],
+        "ally_attacks": [
+          {
+            "spell": 41394,
+            "power": 1000,
+            "source": "a magic spell of the ally at the dummy"
+          }
+        ]
+      },
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 8000,
+      "setup_target": "caster",
+      "learn": [
+        800796,
+        807392
+      ],
+      "select_dummy": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "One 41394 under the buff."
+    },
+    {
+      "spell": 300932,
+      "name": "Ally's melee swings deal the extra Fire hit",
+      "kind": "metric_delta",
+      "variant": "ally_swing",
+      "label_suffix": "ally_swing",
+      "quote": "Effective healing done by your Phoenix now causes allies to deal additional Fire damage with all attacks for $524624d.",
+      "trigger_spell": 807392,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 524623,
+        "caster": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "after_at_least": 1,
+      "after_at_most": 4,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "ally_swings": {
+          "ms": 4000,
+          "delay_ms": 0,
+          "source": "ally melee swings at the dummy"
+        }
+      },
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 8000,
+      "setup_target": "caster",
+      "learn": [
+        800796,
+        807392
+      ],
+      "select_dummy": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Swings under the buff (\"all attacks\")."
+    },
+    {
+      "spell": 704863,
+      "name": "One Phoenix heal gives 5 Heat",
+      "kind": "metric_delta",
+      "variant": "heat_one_heal",
+      "label_suffix": "heat_one_heal",
+      "quote": "Healing done by your Phoenix now generates you 5 Heat.",
+      "trigger_spell": 800796,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "M-1-6: +5 per Phoenix heal event."
+    },
+    {
+      "spell": 704863,
+      "name": "Two Phoenix heals give 10 Heat",
+      "kind": "metric_delta",
+      "variant": "heat_two_ticks",
+      "label_suffix": "heat_two_ticks",
+      "quote": "Healing done by your Phoenix now generates you 5 Heat.",
+      "trigger_spell": 800796,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 13000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Two ticks on one wounded ally."
+    },
+    {
+      "spell": 704863,
+      "name": "Two healed allies give 10 Heat",
+      "kind": "metric_delta",
+      "variant": "heat_two_allies",
+      "label_suffix": "heat_two_allies",
+      "quote": "Healing done by your Phoenix now generates you 5 Heat.",
+      "trigger_spell": 800796,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "One tick on two wounded allies."
+    },
+    {
+      "spell": 704863,
+      "name": "Without the talent no Heat",
+      "kind": "metric_delta",
+      "variant": "no_talent_none",
+      "label_suffix": "no_talent_none",
+      "quote": "Healing done by your Phoenix now generates you 5 Heat.",
+      "trigger_spell": 800796,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Control."
+    },
+    {
+      "spell": 704863,
+      "name": "Overheal gives no Heat (recorded)",
+      "kind": "metric_delta",
+      "variant": "overheal_only",
+      "label_suffix": "overheal_only",
+      "quote": "Healing done by your Phoenix now generates you 5 Heat.",
+      "trigger_spell": 800796,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "expire_ms": 500,
+      "observe_source": "Server rule: effective heals only."
+    },
+    {
+      "spell": 704863,
+      "name": "Another Pyromancer's Phoenix gives no Heat",
+      "kind": "metric_delta",
+      "variant": "other_phoenix_none",
+      "label_suffix": "other_phoenix_none",
+      "quote": "Healing done by your Phoenix now generates you 5 Heat.",
+      "trigger_spell": 807392,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_setup_casts": {
+        "spells": [
+          800796
+        ],
+        "settle_ms": 8500
+      },
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "learn": [
+        807392
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "The 807392 trigger itself gives 5; a heal of their Phoenix would add 5."
+    },
+    {
+      "spell": 805378,
+      "name": "Crescendo: no heal before 3 s",
+      "kind": "metric_delta",
+      "variant": "none_at_4s",
+      "label_suffix": "none_at_4s",
+      "quote": "Increases the tick rate of your Phoenix Egg by $/1000;s1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "2 s cast + 3 s period."
+    },
+    {
+      "spell": 805378,
+      "name": "Crescendo: first heal 3 s after the summon",
+      "kind": "metric_delta",
+      "variant": "one_at_6s",
+      "label_suffix": "one_at_6s",
+      "quote": "Increases the tick rate of your Phoenix Egg by $/1000;s1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "5 s - 2 s = 3 s."
+    },
+    {
+      "spell": 805378,
+      "name": "Crescendo: three heals by 11.8 s",
+      "kind": "metric_delta",
+      "variant": "three_at_12s",
+      "label_suffix": "three_at_12s",
+      "quote": "Increases the tick rate of your Phoenix Egg by $/1000;s1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 11800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "3 s period."
+    },
+    {
+      "spell": 805378,
+      "name": "Without the talent one heal by 8.8 s",
+      "kind": "metric_delta",
+      "variant": "no_talent_one_at_8s",
+      "label_suffix": "no_talent_one_at_8s",
+      "quote": "Increases the tick rate of your Phoenix Egg by $/1000;s1 sec.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 8800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "gate_spell": 807392,
+      "expire_ms": 500,
+      "observe_source": "Control: 5 s period."
+    },
+    {
+      "spell": 805378,
+      "name": "Infernus keeps its 3 s period",
+      "kind": "metric_delta",
+      "variant": "infernus_unchanged",
+      "label_suffix": "infernus_unchanged",
+      "quote": "Increases the tick rate of your Phoenix Egg by $/1000;s1 sec.",
+      "trigger_spell": 706874,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 706874,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "dummy",
+      "learn": [
+        706874
+      ],
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "The clause names Phoenix Egg only (#15121)."
     }
   ],
   "player_observations": [],
