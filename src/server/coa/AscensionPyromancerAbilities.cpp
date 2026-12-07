@@ -300,7 +300,7 @@ class pyromancer_spells : public AllSpellScript
                     Cast(player, player, 681362);
                 if (Chance(player, 707651))
                 {
-                    float percent = std::max(0, Amount(707651)) + player->GetStat(STAT_INTELLECT) * .125f;
+                    float percent = std::max(0, Amount(707651)) + player->GetStat(STAT_INTELLECT) * .165f;
                     Copy(player, target, 804103, uint32(std::min<double>(INT32_MAX, double(damage) * percent / 100)));
                     player->ModifyPower(
                         POWER_MANA, -int32(std::min<float>(float(INT32_MAX / 2),
