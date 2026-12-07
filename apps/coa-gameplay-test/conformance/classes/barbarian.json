@@ -15294,11 +15294,11 @@
     {
       "kind": "hit_ratio",
       "spell": 806892,
-      "name": "Maiming Spear (ranged attack power term 0.365)",
+      "name": "Maiming Spear (ranged attack power term 0.2 of the normalized thrown weapon roll)",
       "variant": "rap_slope",
       "label_suffix": "rap_slope",
-      "quote": "Throw your ranged weapon at your enemy's legs, dealing ${$m1+0+$RAP*.365} Physical damage",
-      "expected": 0.365,
+      "quote": "Throw your ranged weapon at your enemy's legs, dealing $s1% Ranged Weapon Damage plus ${$m2}",
+      "expected": 0.21,
       "observe_spell": 806892,
       "learn": [
         806892
@@ -15348,15 +15348,15 @@
       },
       "stat_slope": {
         "stat": "ranged_attack_power",
-        "coefficient": 0.365,
-        "source": "tooltip ${$m1+0+$RAP*.365} of Maiming Spear 806892",
+        "coefficient": 0.21,
+        "source": "Unit.cpp normalized thrown weapon bonus RAP / 14 x 2.8 = 0.2 per ranged attack power point, multiplied by the mean Effect[0] weapon percent of Maiming Spear 806892 (BasePoints 99, DieSides 11: 100 to 110, mean 105%)",
         "held": [
           "attack_power"
         ],
         "done_factor": true,
         "armor": true
       },
-      "expected_source": "Maiming Spear 806892 tooltip ${$m1+0+$RAP*.365} (row 292; c0 readback alert 105.23 against 171.795). Two ranged attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[1] aura 124 set to 1000 (control) and 3000 (treatment), melee attack power held equal (Effect[0] untouched); the per-hit difference of non-critical 806892 hits at the dummy is judged against 0.365 x the read ranged attack power difference x the damage-done factor x the armor factor read before every cast (ADR 1618). Spell penetration 823764 in both arms. Spell.dbc: Effect[0] WEAPON_PERCENT_DAMAGE 100%, Effect[1] NORMALIZED_WEAPON_DMG 120, so a weapon-only server slope would read RAP/14 x 2.8 = 0.2 per point."
+      "expected_source": "Corrected text (owner Q-bb-11 = A, 2026-12-07; client text of ranks 2-7 = rank 1 sentence, no damage change). Spell.dbc (/srv/coa/server-data/dbc) 806892 Effect[0] WEAPON_PERCENT_DAMAGE BasePoints 99 DieSides 11 (100 to 110 percent, mean 1.05), Effect[1] NORMALIZED_WEAPON_DMG BasePoints 119, DmgClass 3, SchoolMask 1; Unit.cpp adds the normalized ranged attack power bonus RAP / 14 x 2.8 = 0.2 per point to the weapon roll before the weapon percent, so the slope is 0.2 x 1.05 = 0.21 per ranged attack power point. Two ranged attack powers (QA Test +1000 and +3000 on 10031 Effect[1] aura 124, difference 2000), melee attack power held equal: the expected per-hit difference is 0.21 x 2000 x done factor 1.06 x armor factor 0.913 = 406.5 (the judge reads both factors before every cast, ADR 1618). TL-A measured +404.4 and +405.4 per hit (prove t1, 40 non-critical hits per arm); the old text coefficient 0.365 (+706) is withdrawn with the corrected text."
     },
     {
       "kind": "hit_ratio",
