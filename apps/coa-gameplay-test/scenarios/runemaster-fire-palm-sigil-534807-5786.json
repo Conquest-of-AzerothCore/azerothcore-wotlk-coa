@@ -6,7 +6,8 @@
     "The active aura percentage is the contract; helper 807012 has stale 100% text shared by all five ranks.",
     "Normal Elemental Burst casts provide the measured triggering hit. Normal Palm casts use the authored Waveforged alternative gate; its aura is explicit fixture setup.",
     "One Fire hit must copy the measured damage, consume the aura, and never recur on a following spell. The rank-5 value exceeds 100% and must not be clamped to 100%.",
-    "Original Fire helper 807012 uses melee damage class. A skilled equipped dagger, hit rating and expertise remove its independent avoidance roll from this copied-amount test; no auto attack is started."
+    "Original Fire helper 807012 uses melee damage class. A skilled equipped dagger, hit rating and expertise remove its independent avoidance roll from this copied-amount test; no auto attack is started.",
+    "Spell penetration 823764 removes the monster resistance roll."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -25,6 +26,8 @@
       "action": "wait",
       "ms": 3000
     },
+    {"action": "set_aura", "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "rm", "spell": 823764, "stacks": 1},
     {
       "action": "learn",
       "actor": "rm",

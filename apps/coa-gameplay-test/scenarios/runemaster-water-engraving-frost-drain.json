@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Water Engraving drains 2% of the caster's maximum mana and deals it as Frost damage",
-  "contract": "Each Weapon Engraving: Water payload (653261) drains up to 2% of the Runemaster's maximum mana from a mana-using target, restores the amount drained and deals that amount as Weapon Engraving: Water Frost damage (712492).",
+  "contract": "Each Weapon Engraving: Water payload (653261) drains up to 2% of the Runemaster's maximum mana from a mana-using target, restores the amount drained and deals that amount as Weapon Engraving: Water Frost damage (712492). Spell penetration 823764 removes the monster resistance roll.",
   "timeout_ms": 120000,
   "location": {
     "map": 0,
@@ -35,6 +35,8 @@
   ],
   "steps": [
     { "action": "wait", "ms": 3000 },
+    {"action": "set_aura", "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "p", "spell": 823764, "stacks": 1},
     { "action": "add_item", "actor": "p", "item": 25 },
     { "action": "equip", "actor": "p", "item": 25, "slot": 15 },
     {

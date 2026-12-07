@@ -516,6 +516,7 @@ public:
         if (info->Id != SPELL_LEY_POWER_STRIKE || info->Effects[EFFECT_0].Effect != SPELL_EFFECT_SCHOOL_DAMAGE)
             return;
         info->AscensionInheritsResolvedAmount = true;
+        info->AscensionInheritsPowerScaling = true;
         info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
     }
 };
