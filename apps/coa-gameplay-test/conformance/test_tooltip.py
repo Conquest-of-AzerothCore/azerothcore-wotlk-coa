@@ -39,6 +39,9 @@ OUTMANEUVER_STACK_AMOUNT = 20
 OUTMANEUVER_BASE_POINTS_3 = 29
 DECOY_STRIKE_BASE_POINTS = 850
 VEILED_IN_DARKNESS = 524854
+ECHO_OF_NOZDORMU_TALENT = 520937
+ECHO_OF_NOZDORMU_RANK_1 = 802174
+ECHO_OF_NOZDORMU_RANK_10 = 567590
 WARBRINGER_TALENT = 570727
 WARBRINGER_RANK_1 = 802581
 WARBRINGER_RANK_6 = 802586
@@ -983,6 +986,16 @@ class WitchHunterExtraTooltipTest(unittest.TestCase):
         self.assertEqual(readout.unreadable, [])
         self.assertEqual(readout.values, [Displayed('$d', -1.0, None, 'duration_ms')])
 
+    def test_lower_case_spirit_reads_the_effective_spirit_like_upper_case(self):
+        with tempfile.TemporaryDirectory() as directory:
+            write_fixture(Path(directory), {
+                10: {'Description[enUS]': 'Deals ${$m1+0+$spi*0.1} and ${$m1+0+$SPI*0.1}.', 'EffectBasePoints[0]': 9,
+                     'EffectDieSides[0]': 1},
+            }, {})
+            readout = read_tooltip(DataSet(Path(directory)), 10, FIXTURE_CASTER)
+            self.assertEqual(readout.unreadable, [])
+            self.assertEqual([value.value for value in readout.values], [10 + 40 * 0.1, 10 + 40 * 0.1])
+
     def test_zero_duration_token_stays_unreadable(self):
         with tempfile.TemporaryDirectory() as directory:
             write_fixture(Path(directory), {
@@ -1009,6 +1022,16 @@ class ReplacementRankTooltipTest(unittest.TestCase):
                          [('$s2', 65.0, WARBRINGER_RANK_6), ('${$m1+0}', 83.0, WARBRINGER_RANK_6)])
         self.assertEqual(self.read(SHIELDGORE_TALENT, ((SHIELDGORE_RANK_1, SHIELDGORE_RANK_7),)),
                          [('${$m2+0+$AP*.35}', 171.0, SHIELDGORE_RANK_7)])
+
+    def test_an_embedded_code_chained_rank_reads_the_rank_reached_at_the_caster_level(self):
+        def damage_source(replacement_ranks):
+            caster = replace(LEVEL_60_TEMPLAR, ap=0.0, replacement_ranks=replacement_ranks)
+            return [entry for entry in read_tooltip(self.dbc, ECHO_OF_NOZDORMU_TALENT, caster).unreadable
+                    if entry.startswith('${$m1+0+$SP*1.05}')]
+
+        self.assertIn(f'of spell {ECHO_OF_NOZDORMU_RANK_1}:', damage_source(())[0])
+        self.assertIn(f'of spell {ECHO_OF_NOZDORMU_RANK_10}:',
+                      damage_source(((ECHO_OF_NOZDORMU_RANK_1, ECHO_OF_NOZDORMU_RANK_10),))[0])
 
     def test_without_a_replacement_chain_the_embedded_rank_one_is_read(self):
         self.assertEqual(self.read(WARBRINGER_TALENT)[:2],

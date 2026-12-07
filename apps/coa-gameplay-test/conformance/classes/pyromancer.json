@@ -47,6 +47,24 @@
     "skill 136": 300.0
   },
   "log_queries": {},
+  "code_rank_chains": [
+    {
+      "first": 802174,
+      "ranks": [
+        802174,
+        803407,
+        803408,
+        803409,
+        803410,
+        578307,
+        578308,
+        578309,
+        567589,
+        567590
+      ],
+      "citation": "AscensionPyromancerData.h:103-104 (PyromancerEchoRanks) and AscensionPyromancer.cpp:415-436 (Refresh): with talent 520937 the server teaches Rank 1 and every Echo of Nozdormu rank whose SpellLevel is at most the player level, and replaces Explode by the highest; ranks ordered by DBC SpellLevel 11/18/24/30/34/40/44/50/56/60 (mentor M-1-7)"
+    }
+  ],
   "alternate_weapons": [],
   "off_hand_weapons": [],
   "known_auras": [],

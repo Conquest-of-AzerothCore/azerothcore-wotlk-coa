@@ -412,7 +412,8 @@
     "spell": 582764,
     "clause": "While active, attackers take ${$m2+0+$spi*0.1} Fire damage each time they deal damage to them.",
     "labels": [
-      "582764 effect_value #2"
+      "582764 effect_value e1 #1",
+      "582764 aura_amount e1 #1"
     ],
     "kind": "claim"
   },
@@ -420,7 +421,7 @@
     "spell": 582764,
     "clause": "Lasts $d.",
     "labels": [
-      "582764 aura_duration_ms #1"
+      "582764 aura_duration_ms #2"
     ],
     "kind": "claim"
   },
@@ -769,7 +770,7 @@
     "spell": 520937,
     "clause": "Obliterate an enemy, dealing ${$m1+0+$SP*1.05} Chromatic Damage",
     "labels": [
-      "520937 effect_value 802174e0 #0"
+      "520937 effect_value 567590e0 #0"
     ],
     "kind": "claim"
   },
