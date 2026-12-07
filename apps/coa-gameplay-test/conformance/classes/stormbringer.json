@@ -302,6 +302,44 @@
           "source": "precondition fixture, not the subject: Call Lightning CasterAuraSpell 707050 (Static threshold marker 50), set with the Static stacks (cast_auras 501395)"
         }
       ]
+    },
+    {
+      "aura": 804833,
+      "name": "Stormcloak (attacks against you generate 10 Static)",
+      "tooltip": "Cover yourself in a barrier of volatile energy for $d, causing all attacks against you to have a $h% chance to deal half damage and generate 10 |cffcc99ffStatic|r.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "trigger_text": "all attacks against you",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 804084,
+      "events_per_proc": 1,
+      "proc_spell_source": "EffectTriggerSpell[1] of 804833 (aura 42 PROC_TRIGGER_SPELL, target caster): Add 10 Static 804084 (Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS, MiscValue 10, TriggerSpell 803102). Each cast of 804084 by the caster is one proc; W4 chance",
+      "handler": "native PROC_TRIGGER_SPELL, no spell_proc row for 804833: DBC ProcFlags 1048576 (taken damage) and ProcChance 50. The half-damage roll is the separate roll of aura_ascension_stormcloak (AscensionStormbringerTalents.cpp:631-657).",
+      "dbc": {
+        "804833": {
+          "ProcChance": 50,
+          "ProcFlags": 1048576,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "804833": {}
+      },
+      "internal_cooldown_ms": 0,
+      "attempt_auras": [
+        {
+          "spell": 804833,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Stormcloak 804833 is a cast barrier (30 s cooldown, Effect[0] SCHOOL_ABSORB), set on the caster before every strike so the barrier is held at each roll; the claim is the 50% chance ($h, ProcChance 50) of its PROC_TRIGGER_SPELL effect"
+        }
+      ]
     }
   ],
   "triggers": [],
