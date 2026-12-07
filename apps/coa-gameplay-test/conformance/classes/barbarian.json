@@ -301,6 +301,29 @@
       "observe_metric": "aura_apply_count",
       "per_trigger": 1,
       "per_trigger_text": "now grants you Born in Blood"
+    },
+    {
+      "aura": 706804,
+      "effect": 1,
+      "kind": "magnitude_ratio",
+      "name": "Legacy of the Amani (extra spear strikes for 40% of the damage dealt)",
+      "tooltip": "Damage dealt by your |cffffffffSpears|r now has a $h% chance to cause you to quickly throw an additional spear that strikes for $s1% of the damage dealt.",
+      "trigger": {
+        "action": "cast",
+        "spell": 560558,
+        "target": "dummy"
+      },
+      "trigger_text": "Damage dealt by your Spears",
+      "trigger_spell_text": "Barbed Spear 560558 (RangeIndex 113, ranged)",
+      "trigger_metric": "spell_damage_total",
+      "observe_spell": 707660,
+      "observe_metric": "spell_damage_total",
+      "expected_ratio": 0.4,
+      "per_trigger_text": "strikes for $s1% of the damage dealt",
+      "trial_attempts_factor": 4,
+      "trial_attempts_reason": "Legacy of the Amani procs on 25% of the Spear hits (ProcChance 25), so about one scheduled cast in four yields a strike to measure",
+      "dummy_distance": 15,
+      "observe_source": "EffectTriggerSpell[0] of 706804 is 707660; the handler casts 707660 at the target with 40% of the event damage (AscensionBarbarianEvents.cpp:305-307); $s1 = 40 (Effect[0] BasePoints of 706804). 707660 ignores armor, crit and modifiers by code (AscensionBarbarianCompletion.cpp:175-181), so its hit is 0.40 of the Spear hit that rolled it."
     }
   ],
   "talent_modifiers": [],
@@ -4925,6 +4948,264 @@
       "parts": 5,
       "dummy_distance": 15,
       "expected_source": "800401 Effect[1] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 127 BasePoints -16 + 1 = -15% ($s2; Spell.dbc), class mask word 1 786436 includes Throw Weapon SpellFamilyFlags[1] 262144. Control: 572614 without the talent; treatment: after learning 800401; spell penetration 823764."
+    },
+    {
+      "spell": 92082,
+      "name": "Headhunter (504916 costs 15 less Energy)",
+      "kind": "cost_gate",
+      "variant": "whirling_advance_cost",
+      "label_suffix": "whirling_advance_cost",
+      "quote": "Reduces the Energy cost of Throw Weapon, Maiming Spear, and Whirling Advance by $706432s2.",
+      "gated_spell": 504916,
+      "resource": "power",
+      "reduction": 15,
+      "target": "dummy",
+      "dummy_distance": 15
+    },
+    {
+      "spell": 503406,
+      "name": "Headhunter's Spear (restores 30% of maximum Energy)",
+      "kind": "metric_delta",
+      "variant": "energy_restore",
+      "label_suffix": "energy_restore",
+      "quote": "and restores $706816s2% of your maximum Energy.",
+      "trigger_spell": 503406,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_in_before": false,
+      "cast_power": 0,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 706816
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "observe_source": "706816 Effect[1] 137 SPELL_EFFECT_ENERGIZE_PCT BasePoints 29 + 1 = 30% ($706816s2) of maximum Energy 100 = 30 (Spell.dbc), caster at 0 Energy before Headhunter's Spear 503406 at 15 yd."
+    },
+    {
+      "spell": 560564,
+      "name": "You Want Axe? (an enraged Spear refreshes 3 charges of Berserker Axe)",
+      "kind": "metric_delta",
+      "variant": "refresh_charges",
+      "label_suffix": "refresh_charges",
+      "quote": "While enraged, casting Spears now refreshes 3 charges of Berserker Axe",
+      "trigger_spell": 560558,
+      "setup_casts": [
+        503413
+      ],
+      "setup_wait_ms": 1500,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 560564,
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 503413
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "503413 has 3 native charges; one Berserker Axe cast (enraged by Unified Rage 705213) leaves 2, an enraged Barbed Spear 560558 leaves 2 without 560564 and restores 3 with it (804341 Effect[0] 187 MiscValue 60, Spell.dbc)."
+    },
+    {
+      "spell": 560564,
+      "name": "You Want Axe? (grants 3 charges of the cheaper casts)",
+      "kind": "metric_delta",
+      "variant": "cheaper_stacks",
+      "label_suffix": "cheaper_stacks",
+      "quote": "and your next 3 casts cost $804341s2% less Energy.",
+      "trigger_spell": 560558,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 560564,
+      "measure_actor": "caster",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 804341
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "804341 ProcCharges 3 (AscensionBarbarianCompletion.cpp contract; Spell.dbc 804341 Effect[1] -51+1 = -50% Energy cost): an enraged Barbed Spear 560558 with 560564 learned leaves 3 stacks of 804341 on the caster, none without."
+    },
+    {
+      "spell": 560564,
+      "name": "You Want Axe? (Berserker Axe costs 50% less)",
+      "kind": "cost_gate",
+      "variant": "axe_cost",
+      "label_suffix": "axe_cost",
+      "quote": "and your next 3 casts cost $804341s2% less Energy.",
+      "gated_spell": 503413,
+      "resource": "power",
+      "reduction": 15,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "talent_aura": 804341,
+      "cast_auras": [
+        {
+          "spell": 503413,
+          "auras": [
+            705213
+          ],
+          "reason": "AURA_STATE_ENRAGE needs a Dispel 9 aura; 705213 Unified Rage applies only a +0 modifier"
+        }
+      ]
+    },
+    {
+      "spell": 807482,
+      "name": "Rapid Throw (Gurubashi Technique 705198: 3 throws)",
+      "kind": "metric_delta",
+      "variant": "three_throws",
+      "label_suffix": "three_throws",
+      "quote": "Throw your ranged weapon 3 times in quick succession,",
+      "trigger_spell": 807482,
+      "gate_spell": 705198,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807236,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "807482 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 807236 every 750 ms (Spell.dbc); aura_ascension_barbarian_volley stops after 3 shots. One Rapid Throw cast at 15 yd lands 3 hits of 807236 on the dummy within 6000 ms."
+    },
+    {
+      "spell": 807482,
+      "name": "Rapid Throw (Gurubashi Technique 705198 grants Born in Blood)",
+      "kind": "metric_delta",
+      "variant": "born_in_blood",
+      "label_suffix": "born_in_blood",
+      "quote": "Grants Born in Blood.",
+      "trigger_spell": 807482,
+      "gate_spell": 705198,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 15,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "807482 cast: the cast script casts Born in Blood 560521 on the caster (AscensionBarbarianCompletion.cpp, id == 807482)."
+    },
+    {
+      "spell": 707584,
+      "name": "Spite (3 Berserker Throws)",
+      "kind": "metric_delta",
+      "variant": "three_throws",
+      "label_suffix": "three_throws",
+      "quote": "Quickly unleash 3 Berserker Throws at your target",
+      "trigger_spell": 707584,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520541,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "observe_source": "707584 periodic trigger: aura_ascension_barbarian_volley casts 520541 three times (AscensionBarbarianAbilities.cpp:213-214); one Spite at 15 yd lands 3 hits of 520541 on the dummy."
+    },
+    {
+      "spell": 806887,
+      "name": "Gutspiller (Guts Spilled every 6 sec)",
+      "kind": "aura_tick_period",
+      "variant": "guts_period",
+      "label_suffix": "guts_period",
+      "quote": "Every $T2 sec the target has their Guts Spilled,",
+      "amplitude": [
+        806887,
+        1
+      ],
+      "stream": "spell_damage",
+      "event_spell": 520577,
+      "on": "dummy",
+      "trigger_spell": 806887,
+      "trigger_target": "dummy",
+      "events": 2,
+      "window_ms": 13000,
+      "poll_ms": 10,
+      "learn": [
+        806887
+      ],
+      "dummy_distance": 15,
+      "observe_source": "806887 Effect[1] aura 227 EffectAmplitude 6000 ms ($T2), EffectTriggerSpell 520577 Guts Spilled; DurationIndex 29 = 12000 ms (Spell.dbc)."
+    },
+    {
+      "spell": 806887,
+      "name": "Gutspiller (bleeds every 2 sec)",
+      "kind": "aura_tick_period",
+      "variant": "bleed_period",
+      "label_suffix": "bleed_period",
+      "quote": "causing them to bleed for $o1 damage over $d.",
+      "amplitude": [
+        806887,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 806887,
+      "on": "dummy",
+      "trigger_spell": 806887,
+      "trigger_target": "dummy",
+      "window_ms": 13000,
+      "poll_ms": 10,
+      "learn": [
+        806887
+      ],
+      "dummy_distance": 15,
+      "observe_source": "806887 Effect[0] aura 3 PERIODIC_DAMAGE EffectAmplitude 2000 ms, DurationIndex 29 = 12000 ms (6 ticks; Spell.dbc)."
     }
   ],
   "player_observations": [],
