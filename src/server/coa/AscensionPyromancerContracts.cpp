@@ -181,13 +181,15 @@ void ApplyContracts(SpellInfo* info)
         info->StackAmount = 5;
     if (id == 803712)
         info->StackAmount = 3;
-    if (id == 707480 || id == 704823)
+    if (id == 707480 || id == 704823 || id == 300956)
     {
         flag96 mask;
         for (uint32 root : {800792, 802174, 801915, 805500, 800818, 520019, 680369, 704278, 706854, 802791})
             if (SpellInfo const* spender = sSpellMgr->GetSpellInfo(root))
                 mask |= spender->SpellFamilyFlags;
         info->Effects[0].SpellClassMask = mask;
+        if (info->Effects[0].MiscValue == SPELLMOD_DAMAGE)
+            mod(1, SPELL_AURA_ADD_PCT_MODIFIER, info->Effects[0].BasePoints + 1, SPELLMOD_DOT, mask);
     }
     if (id == 802173 || id == 520826 || id == 680370 || id == 680371)
     {
