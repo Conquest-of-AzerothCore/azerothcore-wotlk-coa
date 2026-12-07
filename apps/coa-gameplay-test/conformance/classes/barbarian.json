@@ -13758,6 +13758,1056 @@
         "settle_ms": 1500
       },
       "observe_source": "706404 aura 345 BasePoints 165 (c0 m1 165), spell power of the same Share a drink (aura 344 holds the attack power half); a second cast through ally_setup_casts leaves the 165 summed per caster (precedent venomancer 681443 ally_resist); the spell power read carries the words the clause promise needs (\"attack or spell power\" names no plain attack power)"
+    },
+    {
+      "spell": 560563,
+      "name": "560563 reset_three",
+      "kind": "metric_delta",
+      "variant": "reset_three",
+      "label_suffix": "reset_three",
+      "quote": "Hitting at least $s1 targets with Barbaric Whirl resets its cooldown.",
+      "trigger_spell": 500002,
+      "gate_spell": 560563,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 500002
+      },
+      "tolerance": 0,
+      "expire_ms": 500,
+      "area_dummies": [
+        2.5,
+        3.5
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 500002,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "before_expected": 1,
+      "expected": 3,
+      "expected_gain": 2,
+      "wait_ms": 500,
+      "observe_source": "Row 56: 560563 $s1 3 (c0 s1 3); Abilities.cpp:122-128 (_hit >= 3). Expected: Whirl casts: 3 targets reset 1 -> 3; 2 targets 1 -> 2."
+    },
+    {
+      "spell": 560563,
+      "name": "560563 no_reset_two",
+      "kind": "metric_delta",
+      "variant": "no_reset_two",
+      "label_suffix": "no_reset_two",
+      "quote": "Hitting at least $s1 targets with Barbaric Whirl resets its cooldown.",
+      "trigger_spell": 500002,
+      "gate_spell": 560563,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 500002
+      },
+      "tolerance": 0,
+      "expire_ms": 500,
+      "area_dummies": [
+        2.5
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 500002,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "before_expected": 1,
+      "expected": 2,
+      "expected_gain": 1,
+      "wait_ms": 500,
+      "observe_source": "Row 56: 560563 $s1 3 (c0 s1 3); Abilities.cpp:122-128 (_hit >= 3). Expected: Whirl casts: 3 targets reset 1 -> 3; 2 targets 1 -> 2."
+    },
+    {
+      "spell": 560563,
+      "name": "560563 icd_closed",
+      "kind": "metric_delta",
+      "variant": "icd_closed",
+      "label_suffix": "icd_closed",
+      "quote": "This can not occur more than once per 6 seconds",
+      "trigger_spell": 500002,
+      "gate_spell": 560563,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 500002
+      },
+      "tolerance": 0,
+      "expire_ms": 500,
+      "area_dummies": [
+        2.5,
+        3.5
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 500002,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false,
+          "in_before": true
+        },
+        {
+          "spell": 500002,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "before_expected": 1,
+      "expected": 3,
+      "expected_gain": 2,
+      "wait_ms": 500,
+      "observe_source": "Row 57: Abilities.cpp:122-128 AddSpellCooldown 560563 (6 s, clause text). Expected: ICD closed 1 -> 3; ICD open (6500 ms) 2 -> 5."
+    },
+    {
+      "spell": 560563,
+      "name": "560563 icd_open",
+      "kind": "metric_delta",
+      "variant": "icd_open",
+      "label_suffix": "icd_open",
+      "quote": "This can not occur more than once per 6 seconds",
+      "trigger_spell": 500002,
+      "gate_spell": 560563,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 500002
+      },
+      "tolerance": 0,
+      "expire_ms": 500,
+      "area_dummies": [
+        2.5,
+        3.5
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 500002,
+          "target": "dummy",
+          "delay_ms": 6500,
+          "reset_cooldown": false,
+          "in_before": true
+        },
+        {
+          "spell": 500002,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "before_expected": 2,
+      "expected": 5,
+      "expected_gain": 3,
+      "wait_ms": 500,
+      "observe_source": "Row 57: Abilities.cpp:122-128 AddSpellCooldown 560563 (6 s, clause text). Expected: ICD closed 1 -> 3; ICD open (6500 ms) 2 -> 5."
+    },
+    {
+      "spell": 560910,
+      "name": "560910 carnage_held",
+      "kind": "metric_delta",
+      "variant": "carnage_held",
+      "label_suffix": "carnage_held",
+      "quote": "Increases the duration of Maximum Carnage by $/1000;s2 sec",
+      "trigger_spell": 801761,
+      "gate_spell": 560910,
+      "learn": [
+        561359
+      ],
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 560933
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7600,
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7500,
+          7900
+        ],
+        "expired": [
+          8100,
+          8700
+        ]
+      },
+      "observe_source": "Row 75: 560933 duration 6000 (SpellDuration 32); 560910 $s2 1000 ms (c0). Expected: 560933 held to 6500-6900, gone 7100-7700 (6000 + 1000). Correction of the planner expectation: Brutality 561359 carries its own +1000 ms duration mod on 560933 (Effect[1] aura 107 misc 1, BasePoints 999 + 1, class mask word 2 536870912 = SpellFamilyFlags[2] of 560933), learned in both phases: 6000 + 1000 = 7000 ms without 560910, 8000 ms with it, so the contrast reads at 7500-7900 and the end at 8100-8700."
+    },
+    {
+      "spell": 560910,
+      "name": "560910 ud_grant",
+      "kind": "metric_delta",
+      "variant": "ud_grant",
+      "label_suffix": "ud_grant",
+      "quote": "and it now grants Utter Devastation for $560909d.",
+      "trigger_spell": 801761,
+      "gate_spell": 560910,
+      "learn": [
+        561359
+      ],
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 560909
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "Row 76: 560909 DurationIndex 32 = 6000; Completion.cpp:419-420. Expected: 560909 0 -> 1; held 5500-5900, gone 6100-6700 (6000)."
+    },
+    {
+      "spell": 560910,
+      "name": "560910 ud_held",
+      "kind": "metric_delta",
+      "variant": "ud_held",
+      "label_suffix": "ud_held",
+      "quote": "and it now grants Utter Devastation for $560909d.",
+      "trigger_spell": 801761,
+      "gate_spell": 560910,
+      "learn": [
+        561359
+      ],
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 560909
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          5500,
+          5900
+        ],
+        "expired": [
+          6100,
+          6700
+        ]
+      },
+      "observe_source": "Row 76: 560909 DurationIndex 32 = 6000; Completion.cpp:419-420. Expected: 560909 0 -> 1; held 5500-5900, gone 6100-6700 (6000)."
+    },
+    {
+      "spell": 560909,
+      "name": "560909 ud_speed",
+      "kind": "metric_delta",
+      "variant": "ud_speed",
+      "label_suffix": "ud_speed",
+      "quote": "increases your movement speed by $560909s1%",
+      "trigger_spell": 801761,
+      "gate_spell": 560910,
+      "learn": [
+        561359
+      ],
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.25,
+      "tolerance": 0.001,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "Row 77: 560909 E0 MOD_INCREASE_SPEED 25 (c0 560909 s1 25), E1 MECHANIC_IMMUNITY snare. Expected: caster speed 1.0 -> 1.25; 802391 on caster 1 -> 0."
+    },
+    {
+      "spell": 560909,
+      "name": "560909 ud_snare_removed",
+      "kind": "metric_delta",
+      "variant": "ud_snare_removed",
+      "label_suffix": "ud_snare_removed",
+      "quote": "Instantly removes all movement impairing effects",
+      "trigger_spell": 801761,
+      "gate_spell": 560910,
+      "learn": [
+        561359
+      ],
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          802391,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 802391
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "Row 77: 560909 E0 MOD_INCREASE_SPEED 25 (c0 560909 s1 25), E1 MECHANIC_IMMUNITY snare. Expected: caster speed 1.0 -> 1.25; 802391 on caster 1 -> 0."
+    },
+    {
+      "spell": 560909,
+      "name": "560909 ud_crush_crits",
+      "kind": "metric_delta",
+      "variant": "ud_crush_crits",
+      "label_suffix": "ud_crush_crits",
+      "quote": "Can be consumed by Decapitate or Crush to guarantee them to critically strike.",
+      "trigger_spell": 801761,
+      "gate_spell": 560910,
+      "learn": [
+        561359,
+        501009
+      ],
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501009,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 501009,
+          "target": "dummy",
+          "delay_ms": 1600
+        },
+        {
+          "spell": 801761,
+          "target": "caster",
+          "delay_ms": 6600
+        },
+        {
+          "spell": 501009,
+          "target": "dummy",
+          "delay_ms": 1600
+        },
+        {
+          "spell": 801761,
+          "target": "caster",
+          "delay_ms": 6600
+        },
+        {
+          "spell": 501009,
+          "target": "dummy",
+          "delay_ms": 1600
+        },
+        {
+          "spell": 801761,
+          "target": "caster",
+          "delay_ms": 6600
+        },
+        {
+          "spell": 501009,
+          "target": "dummy",
+          "delay_ms": 1600
+        }
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Row 78: 560909 E2 +100 crit on mask word1 2112 = Decapitate 2048 + Crush 64 (Spell.dbc). Expected: 4 critical Crush in 4 Unbridled Rage cycles (0 -> 4)."
+    },
+    {
+      "spell": 560938,
+      "name": "560938 enrage_held",
+      "kind": "metric_delta",
+      "variant": "enrage_held",
+      "label_suffix": "enrage_held",
+      "quote": "Increases the duration of the enrage effect from your Ramhorn Rage by $/1000;s1 sec",
+      "trigger_spell": 805804,
+      "gate_spell": 560938,
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805804
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8600,
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          8500,
+          8900
+        ],
+        "expired": [
+          9100,
+          9700
+        ]
+      },
+      "observe_source": "Row 79: 805804 dur 3000 (SpellDuration 27); 560938 s1 6000 (c0). Expected: 805804 held 8500-8900, gone 9100-9700 (3000 + 6000)."
+    },
+    {
+      "spell": 560938,
+      "name": "560938 enrage_speed",
+      "kind": "metric_delta",
+      "variant": "enrage_speed",
+      "label_suffix": "enrage_speed",
+      "quote": "and causes it to increase your movement speed by $s2% for its duration.",
+      "trigger_spell": 805804,
+      "gate_spell": 560938,
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.4,
+      "tolerance": 0.001,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "Row 80: 560938 s2 40 (c0). Expected: caster speed 1.0 -> 1.4."
+    },
+    {
+      "spell": 560939,
+      "name": "560939 freeze",
+      "kind": "metric_delta",
+      "variant": "freeze",
+      "label_suffix": "freeze",
+      "quote": "Damage dealt by Hodir's Wrath now freezes enemies in place",
+      "trigger_spell": 800152,
+      "gate_spell": 560939,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 560937,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "Row 81: 560937 root 4000 (Spell.dbc); Events.cpp:198/274 casts 560937. Expected: 560937 on dummy 0 -> 1; held 3600 / gone 4400 (4000)."
+    },
+    {
+      "spell": 560939,
+      "name": "560939 freeze_held",
+      "kind": "metric_delta",
+      "variant": "freeze_held",
+      "label_suffix": "freeze_held",
+      "quote": "freezes enemies in place for $/1000;560937d.",
+      "trigger_spell": 800152,
+      "gate_spell": 560939,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 560937,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3550,
+          3750
+        ]
+      },
+      "observe_source": "Row 81: 560937 root 4000 (Spell.dbc); Events.cpp:198/274 casts 560937. Expected: 560937 on dummy 0 -> 1; held 3600 / gone 4400 (4000)."
+    },
+    {
+      "spell": 560939,
+      "name": "560939 freeze_gone",
+      "kind": "metric_delta",
+      "variant": "freeze_gone",
+      "label_suffix": "freeze_gone",
+      "quote": "freezes enemies in place for $/1000;560937d.",
+      "trigger_spell": 800152,
+      "gate_spell": 560939,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 560937,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          4350,
+          4500
+        ]
+      },
+      "observe_source": "Row 81: 560937 root 4000 (Spell.dbc); Events.cpp:198/274 casts 560937. Expected: 560937 on dummy 0 -> 1; held 3600 / gone 4400 (4000)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 561332,
+      "name": "561332 ignore_armor",
+      "variant": "ignore_armor",
+      "label_suffix": "ignore_armor",
+      "quote": "Your Gutspiller now allows your abilities to ignore $561333s1% of the enemy's Armor.",
+      "observe_spell": 572614,
+      "critical": false,
+      "trials": 46,
+      "parts": 6,
+      "expected": 1.11142,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 806887,
+            "target": "dummy"
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 806887,
+            "target": "dummy"
+          }
+        ],
+        "learn": [
+          561332
+        ]
+      },
+      "dummy_distance": 15,
+      "expected_source": "Row 89: 561333 ignore armor 20% (c0 561333 s1 20); armor kept K/(armor+K), K 5500; Events.cpp:215/316. Expected: 11028 / 9922.4 = 1.11142 on Throw Weapon at armor 5528."
+    },
+    {
+      "spell": 681060,
+      "name": "Liquid Courage (5 Fill Level stacks: damage taken x 0.90)",
+      "kind": "taken_hit",
+      "label_suffix": "stacks_five",
+      "variant": "stacks_five",
+      "judge": "damage_ratio",
+      "strike_spell": 92559,
+      "trials": 6,
+      "expected": 0.9,
+      "quote": "Each Fill Level stack now reduces your damage taken by $s1%.",
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            681060
+          ],
+          "auras": [
+            [
+              805813,
+              5
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 681060,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            681060
+          ],
+          "auras": [
+            [
+              805813,
+              5
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 681060,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "Row 112: 681060 e0 -2 per stack (c0); 805813 stack 10. Expected: 0.90 at 5 Fill Level stacks.",
+      "caster_health_pct": 100,
+      "caster_max_health": 100000
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 704240,
+      "name": "704240 stack_damage",
+      "variant": "stack_damage",
+      "label_suffix": "stack_damage",
+      "quote": "increases the damage of its subsequent strikes by $800645s1%",
+      "observe_spell": 800628,
+      "critical": false,
+      "trials": 166,
+      "parts": 5,
+      "expected": 1.04,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800645,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Row 117: 800645 $s1 4, $u 10 (Spell.dbc); Events.cpp 704240 -> cast 800645. Expected: 1.04 at 1 stack, 1.40 at 10 stacks."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 704240,
+      "name": "704240 ten_stack_damage",
+      "variant": "ten_stack_damage",
+      "label_suffix": "ten_stack_damage",
+      "quote": "increases the damage of its subsequent strikes by $800645s1%, stacking $800645u times.",
+      "observe_spell": 800628,
+      "critical": false,
+      "trials": 166,
+      "parts": 5,
+      "expected": 1.4,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800645,
+            10
+          ]
+        ]
+      },
+      "expected_source": "Row 117: 800645 $s1 4, $u 10 (Spell.dbc); Events.cpp 704240 -> cast 800645. Expected: 1.04 at 1 stack, 1.40 at 10 stacks."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705242,
+      "name": "705242 bib_damage",
+      "variant": "bib_damage",
+      "label_suffix": "bib_damage",
+      "quote": "Born in Blood now also increases your damage dealt by $s1%",
+      "observe_spell": 572614,
+      "critical": false,
+      "trials": 65,
+      "parts": 5,
+      "expected": 1.05,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            560521,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            560521,
+            1
+          ]
+        ],
+        "learn": [
+          705242
+        ]
+      },
+      "dummy_distance": 15,
+      "expected_source": "Row 172: 705242 s1 5 (c0). Expected: 1.05 on Throw Weapon."
+    },
+    {
+      "spell": 705242,
+      "name": "705242 bib_held",
+      "kind": "metric_delta",
+      "variant": "bib_held",
+      "label_suffix": "bib_held",
+      "quote": "and its duration is increased by $/1000;s2 sec.",
+      "trigger_spell": 561013,
+      "gate_spell": 705242,
+      "learn": [
+        560205
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560521
+      },
+      "tolerance": 0,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          6500,
+          6900
+        ],
+        "expired": [
+          7100,
+          7700
+        ]
+      },
+      "observe_source": "Row 173: 560521 DurationIndex 35 = 4000; 705242 s2 3000 (c0). Expected: 560521 held 6500-6900, gone 7100-7700 (4000 + 3000)."
+    },
+    {
+      "spell": 803817,
+      "name": "803817 crush_reset_rate",
+      "kind": "swing_reset_rate",
+      "quote": "Melee auto attacks now have a $h% chance to reset the cooldown of Crush.",
+      "label_suffix": "crush_reset_rate",
+      "talent": 803817,
+      "reset_spell": 500915,
+      "chance_pct": 10,
+      "control_ms": 60000,
+      "attack_ms": 6600000,
+      "parts": 6,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "observe_source": "Row 280: 803817 ProcChance 10, ProcFlags 4 -> 807911 reset Crush 500915 (Spell.dbc); precedent felsworn 300480. Expected: Crush 500915 reset rate 10% (6 parts x 6600000 ms)."
+    },
+    {
+      "name": "805893 shard_ratio",
+      "variant": "shard_ratio",
+      "label_suffix": "shard_ratio",
+      "quote": "affected enemies bleed for 100% of the damage dealt",
+      "trigger_spell": 255846,
+      "gate_spell": 805893,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "void_on_cast_failure": true,
+      "kind": "metric_delta",
+      "spell": 805893,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 782801,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 255846,
+          "target": "dummy"
+        },
+        "ratio": 1.0,
+        "tolerance": 0.02,
+        "least": 1,
+        "source": "805893 tooltip: 100% of the damage dealt"
+      },
+      "observe_source": "Row 361: 805893 tooltip 100%; 782801 DurationIndex 27 = 3000; Events.cpp:190/271. Expected: 782801 total = 1.00 x 255846 damage (+-0.02); held 2600 / gone 3400 (3000)."
+    },
+    {
+      "name": "805893 shard_held",
+      "variant": "shard_held",
+      "label_suffix": "shard_held",
+      "quote": "bleed for 100% of the damage dealt over $782801d.",
+      "trigger_spell": 255846,
+      "gate_spell": 805893,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "void_on_cast_failure": true,
+      "kind": "metric_delta",
+      "spell": 805893,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 782801,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2550,
+          2750
+        ]
+      },
+      "observe_source": "Row 361: 805893 tooltip 100%; 782801 DurationIndex 27 = 3000; Events.cpp:190/271. Expected: 782801 total = 1.00 x 255846 damage (+-0.02); held 2600 / gone 3400 (3000)."
+    },
+    {
+      "name": "805893 shard_gone",
+      "variant": "shard_gone",
+      "label_suffix": "shard_gone",
+      "quote": "bleed for 100% of the damage dealt over $782801d.",
+      "trigger_spell": 255846,
+      "gate_spell": 805893,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "void_on_cast_failure": true,
+      "kind": "metric_delta",
+      "spell": 805893,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 782801,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3350,
+          3500
+        ]
+      },
+      "observe_source": "Row 361: 805893 tooltip 100%; 782801 DurationIndex 27 = 3000; Events.cpp:190/271. Expected: 782801 total = 1.00 x 255846 damage (+-0.02); held 2600 / gone 3400 (3000)."
+    },
+    {
+      "spell": 705168,
+      "name": "Ancestor's Fury (Frost critical strike chance +10 points while Unbridled Rage is active)",
+      "kind": "hit_ratio",
+      "variant": "frost_crit",
+      "label_suffix": "frost_crit",
+      "quote": "Unbridled Rage now also increases your Frost damage and critical strike chance by $s1%.",
+      "observe_spell": 802391,
+      "learn": [
+        802391
+      ],
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "parts": 20,
+      "rate": "critical",
+      "expected_points": 10,
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "learn": [
+          705168
+        ]
+      },
+      "expected_source": "705168 Effect[0] aura 107 SPELLMOD_EFFECT3 (misc 23) BasePoints 9 + 1 = +10 on class mask word 0 134217728 = Unbridled Rage 801761 (SpellFamilyFlags[0]): 801761 Effect[2] is aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, misc 16 (Frost), BasePoints -1 + 1 = 0, so the Frost damage done rises from +0% to +10% while Unbridled Rage is active; Effect[1] of 705168 (aura 107 misc 23, mask word 0 2097152 = companion 801762, aura 350 misc 16) carries the critical strike half (Spell.dbc). Critical hits over all hits of Breath of The North 802391 (Frost) with Unbridled Rage held in both arms; the treatment learns 705168: the difference of the critical rates is +10 points."
+    },
+    {
+      "spell": 705168,
+      "name": "Ancestor's Fury probe frost_spell_crit",
+      "kind": "metric_delta",
+      "variant": "frost_spell_crit",
+      "label_suffix": "frost_spell_crit",
+      "quote": "Unbridled Rage now also increases your Frost damage and critical strike chance by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705168,
+      "setup_actor_aura": 801761,
+      "target": "dummy",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 802391,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "probe",
+      "crit_field_refresh": true
+    },
+    {
+      "spell": 705168,
+      "name": "Ancestor's Fury probe frost_spell_crit_caster",
+      "kind": "metric_delta",
+      "variant": "frost_spell_crit_caster",
+      "label_suffix": "frost_spell_crit_caster",
+      "quote": "Unbridled Rage now also increases your Frost damage and critical strike chance by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705168,
+      "setup_actor_aura": 801761,
+      "target": "dummy",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 802391,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "probe",
+      "crit_field_refresh": true
+    },
+    {
+      "spell": 705168,
+      "name": "Ancestor's Fury probe melee_crit",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Unbridled Rage now also increases your Frost damage and critical strike chance by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705168,
+      "setup_actor_aura": 801761,
+      "target": "dummy",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "probe",
+      "crit_field_refresh": true
     }
   ],
   "player_observations": [],
