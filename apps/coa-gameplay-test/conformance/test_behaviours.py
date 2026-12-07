@@ -14610,7 +14610,7 @@ from test_hit_ratio_pooled_pilot import (PooledPilotSizeTests, TreatmentAmountJu
                                          TreatmentAmountReadTests)
 from test_hit_ratio_mean_ratio import MeanRatioGenerationTests, MeanRatioJudgeTests  # noqa: E402,F401
 from test_hit_ratio_stat_slope import (SpellPowerSlopeJudgeTests, SpellPowerSlopeScenarioTests,  # noqa: E402,F401
-                                       StatSlopeJudgeTests, StatSlopeScenarioTests)
+                                       StatSlopeJudgeTests, StatSlopeScenarioTests, RangedAttackPowerSlopeTests)
 from test_restart_auras import RestartAurasTests  # noqa: E402,F401
 
 
