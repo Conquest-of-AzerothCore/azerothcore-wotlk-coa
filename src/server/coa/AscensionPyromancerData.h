@@ -109,4 +109,5 @@ constexpr uint32 PyromancerResourceHelpers[] = {572806, 807390, 807391, 807392, 
 constexpr uint32 PyromancerDraconicDisplay = 142067;
 constexpr uint32 PyromancerEchoRanks[] = {567589, 567590, 578307, 578308, 578309,
                                           802174, 803407, 803408, 803409, 803410};
+constexpr uint32 PyromancerRebornFromAshRanks[] = {804231, 807678, 807679, 807680, 807681};
 #endif
