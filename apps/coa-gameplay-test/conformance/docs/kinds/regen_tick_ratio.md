@@ -15,5 +15,6 @@ differs from the `control` tick is `unmeasured`. `Player::RegenerateHealth` trun
 stands for an amount in `[C, C + 1)`. The treatment tick must lie in `[floor(r x C), ceil(r x (C + 1)) - 1]` for the
 ratio `r`, or the verdict is `alert`. The model metric is `health` (event evidence).
 
-Barbarian: Ramhorn Rage 805804 `regen_ratio`, with 805843 (the aura Ramhorn Rage adds to party members). Ticks were
-13 without it and 27 with it on the probe, inside `[26, 27]`.
+Barbarian: Ramhorn Rage 805804 `regen_ratio`, with 805843 (the aura Ramhorn Rage adds to party members); two runs
+read ticks of 13 without it and 27 with it, inside `[26, 27]`. The grant to a grouped ally is the `metric_delta` aura
+read `ally_regen_aura`.

@@ -12764,6 +12764,50 @@
       "observe_source": "805804 DurationIndex 27 = 3000 ms; 805807 DurationIndex 8 = 15000 ms ($805807d); each melee auto attack extends 805804 by 2000 ms until its start duration plus the extensions reach the 805807 duration (AscensionBarbarianEvents.cpp:120-132 ExtendLimited, :206 auto-attack gate, :296). Attack-speed fixture (row 337, tool item T5, data only): LeCraft Test Spell Haste 6560 Effect[1] aura 192 MOD_MELEE_RANGED_HASTE +200% (Spell.dbc) set on the caster in both phases, so the 3600 ms weapon swings every 1200 ms and each swing adds more than it costs; without it the aura dies near 9 s (3000 + 2000 per 3600 ms swing). End arm: swings continue until about 15200 ms after the cast and the read comes at about 16000 ms: an uncapped aura would still hold; the two arms bracket the cap between 13.6 and 16 s."
     },
     {
+      "spell": 805804,
+      "kind": "metric_delta",
+      "name": "Ramhorn Rage (a grouped ally receives the regeneration aura 805843)",
+      "variant": "ally_regen_aura",
+      "label_suffix": "ally_regen_aura",
+      "quote": "increasing their health regeneration by $805843s3%",
+      "trigger_spell": 805804,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 805843
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805804 Ramhorn Rage Effect[0..2] TargetA 56 (party and raid, caster included), EffectRadiusIndex 14 (Spell.dbc); each 805804 aura applied adds 805843 to its holder (AscensionBarbarianCompletion.cpp:395) and removes it with 805804 (:439). 805843 Effect[2] aura 88 SPELL_AURA_MOD_HEALTH_REGEN_PERCENT BasePoints 99 + 1 = +100% ($805843s3). A grouped ally 3 yd from the caster reads 805843 before and after a real cast of 805804 (cast once, after the before read); the regeneration it gives is judged by regen_ratio."
+    },
+    {
+      "spell": 805804,
+      "kind": "regen_tick_ratio",
+      "name": "Ramhorn Rage (health regeneration tick x2 under 805843)",
+      "variant": "regen_ratio",
+      "label_suffix": "regen_ratio",
+      "quote": "increasing their health regeneration by $805843s3%",
+      "aura": 805843,
+      "aura_source": "the aura each Ramhorn Rage 805804 aura adds to its holder, AscensionBarbarianCompletion.cpp:395; its grant to a grouped ally is read by ally_regen_aura",
+      "expected_ratio": 2.0,
+      "start_health": 500,
+      "reads": 24,
+      "read_ms": 500,
+      "observe_source": "Tooltip $805843s3 = 100 (805843 Effect[2] aura 88 SPELL_AURA_MOD_HEALTH_REGEN_PERCENT BasePoints 99 + 1, Spell.dbc): health regeneration x2. Player::RegenerateHealth adds one truncated amount every 2000 ms out of combat (Player.cpp:1921, 2178: the aura 88 total multiplies the spirit part); the caster's health is set to 500 and read every 500 ms, 24 times, in three arms (without, with, without 805843 set by the harness): each rise is one tick. Reference search 2026-12-07: coa-history spell 805843: 98 SPELL_AURA_APPLIED in 1 log (49 on players, 49 on minions), as many as 805804's 98, so live gave 805843 with each Ramhorn Rage aura; regeneration ticks leave no combat-log event, so the tick size has no live read."
+    },
+    {
       "spell": 804748,
       "kind": "metric_delta",
       "trigger_spell": 804748,
