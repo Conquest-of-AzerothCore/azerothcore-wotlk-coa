@@ -2219,6 +2219,13 @@ Four kinds can set auras around their casts. Without the fields every scenario i
   `school_prohibited` after the cast until it reads 1 (within the cast time + 2000 ms), and the pair is timed from
   that poll (`expiry.expiry_arm`), retried at 10% with `ten_percent_shift`; Ley Lock 800995 (500 ms cast, 2500 ms
   lockout) is locked 2399-2474 ms and free 2574-2699 ms after the poll that saw it begin.
+  Optional `talent_arm` (`{"effect", "source"}`, ADR 1614, provisional): the entry `spell` is a talent (not the cast
+  or interrupt spell) whose `effect` is a flat SPELLMOD_DURATION modifier (aura 107, MiscValue 1) of the interrupt
+  spell (same family, class mask overlaps its family flags, no per-level or dice points). The scenario then runs two
+  arms: `without`, before the talent is learned, judged at the DBC duration; `with`, after the talent is learned, the
+  dummy channelling again and the cast's cooldown reset, judged at the duration plus the effect's DBC points. Each arm
+  keeps its own reads (`<prefix> <arm> channel before cast`, `... lockout before cast`). Not with `tamed_pet`. Ley
+  Lock talent 802669 (Effect[0] +500): 2500 ms without, 3000 ms with.
   Divine Force 806153: 807805 casts
   SPELL_INTERRUPT_NONPLAYER 32747 at a creature target; Evocation 12051's Arcane school is locked 2876 ms after the
   cast and free 3026 ms after it, against 3000 ms. The 6 s stun of the same cast does not change that read.
