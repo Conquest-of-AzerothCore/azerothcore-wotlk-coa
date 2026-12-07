@@ -247,8 +247,8 @@ bool Resource(Player* player, uint32 id, int32 delta)
     after = Count(player, id);
     if (id == EmberAura)
     {
-        if (after > before)
-            Generated(player, after - before);
+        if (delta > 0)
+            Generated(player, uint32(delta));
         if (after < before)
             Spent(player, before - after);
         Refresh(player);
