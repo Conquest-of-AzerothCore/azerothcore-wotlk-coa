@@ -182,6 +182,12 @@ class pyromancer_spells : public AllSpellScript
             Flames(player, 5);
         if (id == 801911)
             StartDash(player);
+        if (id == PyromancerSupernova)
+        {
+            Cast(player, player, PyromancerSupernovaGrip);
+            for (uint32 ward : PyromancerSupernovaWards)
+                Cast(player, player, ward);
+        }
         if (id == 520019 && player->HasAura(704824))
             Cast(player, player, 524707);
         if (Named(info, 805496) && player->HasAura(704807))

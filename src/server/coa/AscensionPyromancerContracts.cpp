@@ -210,6 +210,10 @@ void ApplyContracts(SpellInfo* info)
             hit.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ENEMY);
             hit.TargetB = SpellImplicitTargetInfo();
         }
+    if (id == PyromancerSupernovaGrip || id == PyromancerSupernovaPull ||
+        std::find(std::begin(PyromancerSupernovaWards), std::end(PyromancerSupernovaWards), id) !=
+            std::end(PyromancerSupernovaWards))
+        info->AttributesEx &= ~SPELL_ATTR1_IS_SELF_CHANNELED;
     for (uint32 heal : {707110, 706856, 806742, 806743, 806749, 712482})
         if (id == heal)
         {
@@ -329,6 +333,10 @@ class pyromancer_scaling : public UnitScript
     }
     void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode mode) override
     {
+        if (unit && application && application->GetBase()->GetId() == PyromancerSupernova &&
+            application->GetBase()->GetCasterGUID() == unit->GetGUID())
+            for (uint32 ward : PyromancerSupernovaWards)
+                unit->RemoveAurasDueToSpell(ward, unit->GetGUID());
         if (unit && application && mode == AURA_REMOVE_BY_EXPIRE &&
             application->GetBase()->GetId() == DeathFromAboveSoar &&
             application->GetBase()->GetCasterGUID() == unit->GetGUID())
