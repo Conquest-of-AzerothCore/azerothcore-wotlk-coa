@@ -248,12 +248,1314 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 301219,
+      "name": "Thunder Grip",
+      "tooltip": "Direct damage dealt now has a $h% chance to apply |cffffffffThunder Grip|r to enemies.@s:301220:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 501395
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 301220,
+      "events_per_proc": 1,
+      "proc_spell_source": "EffectTriggerSpell[0] of 301219 (aura 42 PROC_TRIGGER_SPELL, target caster): Thunder Grip 301220 on the enemy (aura 92 PREVENTS_FLEEING, aura 191 USE_NORMAL_MOVEMENT_SPEED)",
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 301219 ProcFlags 65536, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, HitMask 3, Chance 0 so the DBC ProcChance 30, no Cooldown. Trigger: a landed Call Lightning 501395 (Static spender, fixture in cast_auras), one direct damage event and one roll per cast; M-1-5 W4 chance.",
+      "dbc": {
+        "301219": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "301219": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist (monster linear magic resistance, standing fact of the plan)"
+        },
+        {
+          "spell": 803102,
+          "stacks": 100,
+          "source": "precondition fixture, not the subject: Static 803102 at 100: Call Lightning depletes 50 Static and is refused SPELL_FAILED_NO_POWER (85) below it (cast_auras 501395, AscensionCustomResourceData.h:499-530)"
+        },
+        {
+          "spell": 707050,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Call Lightning CasterAuraSpell 707050 (Static threshold marker 50), set with the Static stacks (cast_auras 501395)"
+        }
+      ]
+    },
+    {
+      "aura": 804833,
+      "name": "Stormcloak (attacks against you generate 10 Static)",
+      "tooltip": "Cover yourself in a barrier of volatile energy for $d, causing all attacks against you to have a $h% chance to deal half damage and generate 10 |cffcc99ffStatic|r.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "trigger_text": "all attacks against you",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 804084,
+      "events_per_proc": 1,
+      "proc_spell_source": "EffectTriggerSpell[1] of 804833 (aura 42 PROC_TRIGGER_SPELL, target caster): Add 10 Static 804084 (Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS, MiscValue 10, TriggerSpell 803102). Each cast of 804084 by the caster is one proc; W4 chance",
+      "handler": "native PROC_TRIGGER_SPELL, no spell_proc row for 804833: DBC ProcFlags 1048576 (taken damage) and ProcChance 50. The half-damage roll is the separate roll of aura_ascension_stormcloak (AscensionStormbringerTalents.cpp:631-657).",
+      "dbc": {
+        "804833": {
+          "ProcChance": 50,
+          "ProcFlags": 1048576,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "804833": {}
+      },
+      "internal_cooldown_ms": 0,
+      "attempt_auras": [
+        {
+          "spell": 804833,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Stormcloak 804833 is a cast barrier (30 s cooldown, Effect[0] SCHOOL_ABSORB), set on the caster before every strike so the barrier is held at each roll; the claim is the 50% chance ($h, ProcChance 50) of its PROC_TRIGGER_SPELL effect"
+        }
+      ]
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 501395,
+      "name": "Call Lightning (depletes 50 Static)",
+      "kind": "metric_delta",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 50 Static",
+      "trigger_spell": 501395,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 50,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Call Lightning 501395 tooltip 'Depletes 50 Static'. Static 803102 is set to 100 (threshold marker 707050 with it) in each phase; the before phase casts nothing and reads 100, the after phase casts 501395 at the dummy and reads the stacks 300 ms later."
+    },
+    {
+      "spell": 500041,
+      "name": "Body of Lightning (depletes 25 Static)",
+      "kind": "metric_delta",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 25 Static",
+      "trigger_spell": 500041,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Body of Lightning 500041 tooltip 'Depletes 25 Static' (DBC CasterAuraSpell 681126, instant, 90 s cooldown). Static 803102 and its threshold marker 681126 are set in each phase; the before phase casts nothing and reads 100, the after phase casts 500041 on the caster and reads the stacks 500 ms later. Loss expected 25 (M-1-4).",
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 75,
+      "wait_ms": 500
+    },
+    {
+      "spell": 501420,
+      "name": "Conjure Storm (depletes 50 Static)",
+      "kind": "metric_delta",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 50 Static",
+      "trigger_spell": 501420,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Conjure Storm 501420 tooltip 'Depletes 50 Static' (DBC CasterAuraSpell 707050, instant). Static 803102 and marker 707050 set in each phase; before phase uncast reads 100, after phase casts at the dummy and reads 500 ms later. Loss expected 50 (M-1-4).",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 50,
+      "wait_ms": 500
+    },
+    {
+      "spell": 807259,
+      "name": "Discharge (depletes 20 Static)",
+      "kind": "metric_delta",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 20 Static",
+      "trigger_spell": 807259,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Discharge 807259 tooltip 'Depletes 20 Static' (DBC effect 175 MiscValue -20 on 803102, CasterAuraSpell 681016, instant). Static and marker 681016 set in each phase; before phase uncast reads 100, after phase casts at the caster and reads 500 ms later. Loss expected 20.",
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 80,
+      "wait_ms": 500
+    },
+    {
+      "spell": 501428,
+      "name": "Electrocute (generates 20 Static)",
+      "kind": "metric_delta",
+      "variant": "static_gain",
+      "label_suffix": "static_gain",
+      "quote": "Generates 20 Static",
+      "trigger_spell": 501428,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Electrocute 501428 tooltip 'Generates 20 Static' (M-1-4 and W2: exactly +20 per landing cast, not +30). Static 803102 cleared in each phase; the dummy is set to 30% (29% after phase) health at each phase start (TargetAuraState 13); before phase uncast reads 0, after phase casts 501428 at the dummy and reads 500 ms later.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 20,
+      "wait_ms": 500,
+      "phase_target_health_pct": [
+        30,
+        29
+      ]
+    },
+    {
+      "spell": 504634,
+      "name": "Shock (generates 20 Static with Call Lightning)",
+      "kind": "metric_delta",
+      "variant": "static_gain",
+      "label_suffix": "static_gain",
+      "quote": "Generates 20 Static",
+      "trigger_spell": 504634,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Shock 504634 tooltip '$?s500040[Generates 20 Static ][]': +20 only while Call Lightning 500040 is known. Static cleared in each phase; before phase (500040 unknown, control) casts Shock and reads 0, after learning 500040 the same cast reads 20. Call Lightning 500040 is a starting spell of the class (AscensionLiveBaselineData.h:86), so the before phase unlearns it (unlearn_before) and the after phase learns it again (gate_spell).",
+      "target": "dummy",
+      "gate_spell": 500040,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 20,
+      "wait_ms": 2600,
+      "unlearn_before": [
+        500040
+      ]
+    },
+    {
+      "spell": 804826,
+      "name": "Charge (generates 100 Static)",
+      "kind": "metric_delta",
+      "variant": "static_gain",
+      "label_suffix": "static_gain",
+      "quote": "generating 100 Static",
+      "trigger_spell": 804826,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Charge 804826 tooltip 'generating 100 Static' (DBC effect 175 MiscValue 100). Static cleared in each phase; before phase uncast reads 0, after phase casts 804826 at the caster and reads 500 ms later.",
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 100,
+      "wait_ms": 500
+    },
+    {
+      "spell": 300595,
+      "name": "Conjuration Mastery (Conjure Storm refunds 10 Static)",
+      "kind": "metric_delta",
+      "variant": "static_refund",
+      "label_suffix": "static_refund",
+      "quote": "now refunds 10 Static.",
+      "trigger_spell": 501420,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Conjuration Mastery 300595 tooltip '$?s707615[Updraft][Conjure Storm] now refunds 10 Static' (without Tempest Calling 707615 the Conjure Storm text). Static 100 and marker 707050 set in each phase; Conjure Storm costs 50 (before, 300595 unknown: reads 50), after learning 300595 the same cast reads 60.",
+      "target": "dummy",
+      "gate_spell": 300595,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 50,
+      "expected": 60,
+      "wait_ms": 500
+    },
+    {
+      "spell": 567520,
+      "name": "Arm of Thorim (depletes all Static)",
+      "kind": "metric_delta",
+      "variant": "static_all",
+      "label_suffix": "static_all",
+      "quote": "Depletes All Static",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Arm of Thorim 567520 tooltip 'Depletes All Static' (CasterAuraSpell 803102 itself). Static 100 set in each phase; the before phase casts nothing and reads 100, the after phase casts 567520 at the dummy and reads 4000 ms later (cast time grows with Static, claim 318 under measurement)."
+    },
+    {
+      "spell": 582304,
+      "name": "Forked Lightning (generates 5 Static per enemy struck, 1 enemies)",
+      "kind": "metric_delta",
+      "variant": "static_per_enemy_1",
+      "label_suffix": "static_per_enemy_1",
+      "quote": "Generates 5",
+      "trigger_spell": 582304,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Forked Lightning 582304 tooltip 'Generates 5 Static for each enemy struck' (EffectChainTarget[0] 4, M-1-4: +5 per enemy struck, N dummies give +5N). Static 803102 cleared in the phase; the before phase is uncast and reads 0; the after phase casts 582304 (cast time 2000 ms) at the primary dummy alone and reads 2600 ms later.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 2600
+    },
+    {
+      "spell": 582304,
+      "name": "Forked Lightning (generates 5 Static per enemy struck, 2 enemies)",
+      "kind": "metric_delta",
+      "variant": "static_per_enemy_2",
+      "label_suffix": "static_per_enemy_2",
+      "quote": "Generates 5",
+      "trigger_spell": 582304,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Forked Lightning 582304 tooltip 'Generates 5 Static for each enemy struck' (EffectChainTarget[0] 4, M-1-4: +5 per enemy struck, N dummies give +5N). Static 803102 cleared in the phase; the before phase is uncast and reads 0; the after phase casts 582304 (cast time 2000 ms) at the primary dummy and 1 more dummies within the chain and reads 2600 ms later.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 2600,
+      "area_dummies": [
+        4
+      ]
+    },
+    {
+      "spell": 582304,
+      "name": "Forked Lightning (generates 5 Static per enemy struck, 4 enemies)",
+      "kind": "metric_delta",
+      "variant": "static_per_enemy_4",
+      "label_suffix": "static_per_enemy_4",
+      "quote": "Generates 5",
+      "trigger_spell": 582304,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Forked Lightning 582304 tooltip 'Generates 5 Static for each enemy struck' (EffectChainTarget[0] 4, M-1-4: +5 per enemy struck, N dummies give +5N). Static 803102 cleared in the phase; the before phase is uncast and reads 0; the after phase casts 582304 (cast time 2000 ms) at the primary dummy and 3 more dummies within the chain and reads 2600 ms later.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 20,
+      "wait_ms": 2600,
+      "area_dummies": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "spell": 582304,
+      "name": "Forked Lightning (bounces to up to 4 enemies)",
+      "kind": "metric_delta",
+      "variant": "chain_cap",
+      "label_suffix": "chain_cap",
+      "quote": "bouncing to up to",
+      "trigger_spell": 582304,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582304,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Forked Lightning 582304 tooltip 'bouncing to up to ${$x1} enemies' ($x1 = EffectChainTarget[0] = 4). Five dummies in a line (the primary and four more within the chain): one cast strikes exactly 4 of them, counted as the sum of spell_damage_count of 582304 over the five (area_sum)."
+    },
+    {
+      "spell": 501409,
+      "name": "Volt (generates 2 Static per tick, first tick)",
+      "kind": "metric_delta",
+      "variant": "static_tick",
+      "label_suffix": "static_tick",
+      "quote": "Generates 2",
+      "trigger_spell": 501409,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Volt 501409 tooltip 'Generates 2 Static per tick' (Q-sb-2: lots prove the tooltip value 2; DBC periodic Amplitude 3000 ms, DurationIndex 85 = 18 s). Static 803102 cleared in the phase; before phase uncast reads 0; after phase casts 501409 at the dummy (instant) and reads 3600 ms later: one tick, +2.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 3600
+    },
+    {
+      "spell": 501409,
+      "name": "Volt (generates 2 Static per tick, six ticks over 18 s)",
+      "kind": "metric_delta",
+      "variant": "static_total",
+      "label_suffix": "static_total",
+      "quote": "Generates 2",
+      "trigger_spell": 501409,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Volt 501409 tooltip 'Generates 2 Static per tick', 6 ticks over the 18 s duration (Amplitude 3000 ms). Static cleared in the phase; after phase casts 501409 and reads 18600 ms later (the aura has just ended): exactly 12, no gain on the cast itself and none after the last tick.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 12,
+      "wait_ms": 18600
+    },
+    {
+      "spell": 681110,
+      "name": "Storm Ascendance (damaging spells generate 10 more Static)",
+      "kind": "metric_delta",
+      "variant": "static_gain",
+      "label_suffix": "static_gain",
+      "quote": "generate an additional 10",
+      "trigger_spell": 504634,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Storm Ascendance 681110 tooltip 'In addition, your damaging spells now generate an additional 10 Static. Can only occur once every sec.' (DBC effect 0 PROC_TRIGGER_SPELL 804084 ProcChance 100; spell_proc Cooldown 1000, M-1-4/W3). Static cleared in each phase. The before phase (control) casts Shock 504634 (+20 Static, Call Lightning known) and reads 20; the after phase casts 681110 on the caster first (setup_only_after, 1600 ms later the trigger). The trigger Shock then reads 30.",
+      "target": "dummy",
+      "setup_casts": [
+        681110
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 20,
+      "expected": 30,
+      "wait_ms": 2600
+    },
+    {
+      "spell": 681110,
+      "name": "Storm Ascendance (once every second: four simultaneous hits give one gain)",
+      "kind": "metric_delta",
+      "variant": "static_ics",
+      "label_suffix": "static_ics",
+      "quote": "once every",
+      "trigger_spell": 582304,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Storm Ascendance 681110 tooltip 'In addition, your damaging spells now generate an additional 10 Static. Can only occur once every sec.' (DBC effect 0 PROC_TRIGGER_SPELL 804084 ProcChance 100; spell_proc Cooldown 1000, M-1-4/W3). Static cleared in each phase. The before phase (control) casts Forked Lightning 582304 at four dummies (+5 each = 20) and reads 20; the after phase sets the Storm Ascendance aura 681110 (harness set_aura, a precondition: its proc is effect 0). The after phase reads 30: 20 from the four enemies struck plus one 10 for the four damage events inside the same second (W3; without the cooldown 60).",
+      "target": "dummy",
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 20,
+      "expected": 30,
+      "wait_ms": 2600,
+      "after_auras": [
+        [
+          681110,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 501428,
+      "name": "Electrocute (usable below 35% health)",
+      "kind": "cast_gate",
+      "variant": "health_gate",
+      "label_suffix": "health_gate",
+      "quote": "Only usable on enemies below 35% health.",
+      "dummy_distance": 10,
+      "observe_source": "501428 Electrocute TargetAuraState 13 (AURA_STATE_HEALTHLESS_35_PERCENT, Spell.dbc). cast_gate attempts it at the dummy (10 yd) at full health (refused SPELL_FAILED_TARGET_AURASTATE 111) and with the dummy lowered to the health state 13 needs (goes through)."
+    },
+    {
+      "spell": 500041,
+      "name": "Body of Lightning (mana at 500 ms)",
+      "kind": "metric_delta",
+      "variant": "mana_start",
+      "label_suffix": "mana_start",
+      "quote": "regenerating $s3% of their maximum mana plus $s2% every $t2 sec.",
+      "trigger_spell": 500041,
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Body of Lightning 500041 tooltip 'regenerating $s3% of their maximum mana plus $s2% every $t2 sec' (DBC effect 2 ENERGIZE_PCT BasePoints 14+1 = 15%, effect 1 aura OBS_MOD_POWER 1% each 1000 ms, DurationIndex 29). Mana 0 at each phase start with regeneration disabled; before reads 0 (uncast); after phase casts at the caster and reads power over max_power 500 ms later: 15% at once (before the first 1 s tick).",
+      "phase_power_in_uncast_before": true
+    },
+    {
+      "spell": 504634,
+      "name": "Shock (damage at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Shock an enemy for",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504634,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 15880,
+      "after_at_least": 15616,
+      "after_at_most": 16143,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shock 504634 tooltip ${$cond($gt($spa,$spn),$m1+0+$spa*0.55,$m1+0+$spn*0.55)}: Effect[0] BasePoints 481 DieSides 50 (m1 482..531, no per-level term, SpellLevel 60) plus 0.55 x the higher of Arcane and Nature spell power (spell_bonus_data row 504634 direct 0.55). player_spell_power 20000 raises every school, so the term is 11000: raw 11482..11531, times the class tuning 887004 (+36%: 7 + 1 + int(60 x 0.48) = 36, read as known_aura) = 15616..15682 at exactly 1.36; the band's top is raw x 1.40 = 16143 because every Stormbringer landed-hit mean carries about +2% over the 1.36 model (I-0: 1.0157-1.0226; this prove read 15946 and 15918, 1.383-1.389 of the raw value), recorded as an observation, never as the expectation. 823764 removes the dummy's partial resist and 16255 -100% removes spell crits. A coefficient of 0.50 would read at most 14743 and 0.60 17000+. Control (before) is the uncast read 0; the same cast at spell power 0 is the hit_mean label."
+    },
+    {
+      "spell": 707365,
+      "name": "Overload Mechanical (disorients a Mechanical enemy for 40 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "disorienting them for $d (8 sec vs players).",
+      "expected_ms": 40000,
+      "applied_aura": 707365,
+      "target": "dummy",
+      "cast_spell": 707365,
+      "cast_target": "dummy",
+      "caster_auras": [
+        823764
+      ],
+      "dummy_distance": 8,
+      "observe_source": "707365 Effect[0] aura 5 SPELL_AURA_MOD_CONFUSE, TargetCreatureType 256 (Mechanical), DurationIndex 64 = 40000 ms ($d against creatures; the 8 sec is the player limit of the diminishing returns / player duration). The stock dummy entry 36 (Harvest Golem) is a Mechanical creature (creature_template.type 9). The aura is read on the dummy before and after the stated end, timed from a real cast; Spell penetration 823764 on the caster keeps a resist out of the read. Speed 33 yd/s: the aura lands about 250 ms after the cast at 8 yd, so its readback waits read_after_ms 400.",
+      "read_after_ms": 400
+    },
+    {
+      "spell": 500041,
+      "name": "Body of Lightning (the aura lasts 12 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Infuse an ally with lightning for $d,",
+      "trigger_spell": 500041,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500041
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11300,
+      "expiry_wait_ms": 1300,
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          11000,
+          11600
+        ],
+        "expired": [
+          12400,
+          13000
+        ]
+      },
+      "observe_source": "Body of Lightning 500041 DurationIndex 29 = 12000 ms ($d), SpellDuration.dbc. Cast at the caster (TARGET_UNIT_TARGET_ALLY resolves to self); Static 803102 at 100 and the threshold marker 681126 are set in each phase (cast_auras 500041). The aura 500041 on the caster is read held 11.3 s after the cast and gone 1.3 s later."
+    },
+    {
+      "spell": 501409,
+      "name": "Volt (six ticks over 18 s)",
+      "kind": "metric_delta",
+      "variant": "damage_total",
+      "label_suffix": "damage_total",
+      "quote": "dealing ${($d*1000/$T1)*($m1+0+$spn*.19)} Nature damage over $d",
+      "trigger_spell": 501409,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501409,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1430,
+      "tolerance": 75,
+      "wait_ms": 18600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Volt 501409 Effect[0] SPELL_AURA_PERIODIC_DAMAGE BasePoints 160 + DieSides 15 (rolled once per aura: 161 to 175) plus EffectRealPointsPerLevel 2.73258 x (60 - BaseLevel 58) = +5.47 at the level-60 caster, so a tick of 166.5 to 180.5 before tuning; Amplitude 3000 ms over DurationIndex 85 = 18000 ms (6 ticks); spell power 0 on the reference character (the $spn*.19 term adds 0). Class tuning aura 887004 (+36% PvE damage, I-0 read) multiplies the hand-written expectation, and every Stormbringer hit reads about 2% above raw x 1.36 (I-0 and p10): total 6 x [166.5, 180.5] x 1.36 x [1, 1.02] lies in 1358..1502, expected 1430 +-75. Spell penetration 823764 and crit-off 984954 on the caster; the after phase casts Volt at the dummy and reads the cumulative damage of Volt 18600 ms later (p16 first read 1482 and 1434 before the per-level term was in the expectation)."
+    },
+    {
+      "spell": 501409,
+      "name": "Volt (slows the enemy by 40%)",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "and slowing them by $500936s1%.",
+      "trigger_spell": 501409,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.5,
+      "expected": 0.3,
+      "expected_ratio": 0.6,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "High Voltage 500936 Effect[0] aura MOD_DECREASE_SPEED BasePoints -41 + 1 = -40% ($500936s1), mechanic 11 (snare), applied by Volt 501409 (EffectTriggerSpell[1] 500936). The stock dummy runs at rate 0.5 before the cast (before phase, Volt not cast); the after phase casts Volt at the dummy and reads the run speed rate 500 ms later: 0.5 x (1 - 0.40) = 0.30."
+    },
+    {
+      "spell": 501420,
+      "name": "Conjure Storm (initial hit at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp_initial",
+      "label_suffix": "damage_sp_initial",
+      "quote": "instantly dealing ${$m1+0+$spn*.2} initial Nature damage to enemies.",
+      "trigger_spell": 501420,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501420,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 6460,
+      "after_at_least": 6317,
+      "after_at_most": 6614,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Initial hit read 1500 ms after the cast, before the first 2000 ms tick: Effect[0] BasePoints 638 + DieSides 80 (639..718) + EffectRealPointsPerLevel 3.11 x (60 - BaseLevel 58) = +6.2, plus 0.2 x 20000 = 4000: raw 4645..4724, x1.36 = 6317..6425. Conjure Storm 501420 is cast at the dummy (area, Static 100 and marker 707050 set, cast_auras 501420); spell_bonus_data row 501420 direct 0.2, dot 0.15; player_spell_power 20000 raises every school; class tuning 887004 x1.36 with the ~2% every Stormbringer landed hit carries over that (band top raw x 1.40); 823764 removes the partial resist, 16255 -100% removes crits. Control is the uncast read 0; the same cast at spell power 0 is the hit_mean label."
+    },
+    {
+      "spell": 501420,
+      "name": "Conjure Storm (initial hit plus six ticks at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp_total",
+      "label_suffix": "damage_sp_total",
+      "quote": "Deals an additional ${($d*1000/$T2)*($m2+0+$spn*.15)} Nature damage to the enemies in the area over $d.",
+      "trigger_spell": 501420,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501420,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 33000,
+      "after_at_least": 32200,
+      "after_at_most": 34000,
+      "wait_ms": 12600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Total read 12600 ms after the cast (DurationIndex 29 = 12000 ms, Amplitude 2000 ms = 6 ticks): the initial hit (raw 4645..4724) plus, as the tooltip states, $d*1000/$T2 = 6 ticks of ($m2 + 0.15 x 20000): Effect[1] BasePoints 171 + DieSides 11 (172..182, no per-level term) + 3000 = 3172..3182 per tick, 6 ticks = 19032..19092; total raw 23677..23816, x1.36 = 32200..32390, band top x1.40 = 33342 (limit 34000 kept below any single-coefficient reading). Conjure Storm 501420 is cast at the dummy (area, Static 100 and marker 707050 set, cast_auras 501420); spell_bonus_data row 501420 direct 0.2, dot 0.15; player_spell_power 20000 raises every school; class tuning 887004 x1.36 with the ~2% every Stormbringer landed hit carries over that (band top raw x 1.40); 823764 removes the partial resist, 16255 -100% removes crits. Control is the uncast read 0; the same cast at spell power 0 is the hit_mean label."
+    },
+    {
+      "spell": 501420,
+      "name": "Conjure Storm (initial hit at spell power 0)",
+      "kind": "metric_delta",
+      "variant": "damage_initial",
+      "label_suffix": "damage_initial",
+      "quote": "instantly dealing ${$m1+0+$spn*.2} initial Nature damage to enemies.",
+      "trigger_spell": 501420,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501420,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 930,
+      "after_at_least": 877,
+      "after_at_most": 1005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Initial hit read 1500 ms after the cast, before the first tick, at spell power 0 on the reference character: Effect[0] BasePoints 638 + DieSides 80 (639..718) + EffectRealPointsPerLevel 3.11 x 2 = +6.2 = 645..724, x1.36 (887004, I-0 read) = 877..985, band top x1.02 for the ~2% every Stormbringer landed hit carries (I-0, p10) = 1005. 823764 on the caster removes the partial resist (the I-0 hit_mean read 510 against 819 without it, ratio 0.62). 16255 -100% removes crits."
+    },
+    {
+      "spell": 501420,
+      "name": "Conjure Storm (initial hit plus six ticks at spell power 0)",
+      "kind": "metric_delta",
+      "variant": "damage_total",
+      "label_suffix": "damage_total",
+      "quote": "Deals an additional ${($d*1000/$T2)*($m2+0+$spn*.15)} Nature damage to the enemies in the area over $d.",
+      "trigger_spell": 501420,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501420,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 2400,
+      "after_at_least": 2281,
+      "after_at_most": 2520,
+      "wait_ms": 12600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Total read 12600 ms after the cast: initial hit 645..724 plus 6 ticks of Effect[1] BasePoints 171 + DieSides 11 (172..182, no per-level term) = 1032..1092: raw 1677..1816, x1.36 = 2281..2470, band top x1.02 = 2520. 823764 and 16255 on the caster."
+    },
+    {
+      "spell": 504634,
+      "name": "Shock (the damage over time is 20% of the initial damage)",
+      "kind": "metric_delta",
+      "variant": "dot_share",
+      "label_suffix": "dot_share",
+      "quote": "plus an additional ${($560336d*1000/$560336T1)*($707058m1)}% of the initial damage over $560336d.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560336,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.2,
+      "wait_ms": 3800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shock hidden passive 707058 Effect[0] BasePoints 9 + 1 = 10 ($707058m1, percent of the initial damage per tick); the DoT 560336 lasts DurationIndex 36 = 1000 ms at Amplitude 500 ms: 1000 / 500 = 2 ticks, so the tooltip total is 2 x 10 = 20% of the initial hit. The after phase casts Shock at the dummy (823764 on the caster, 16255 -100% crit so no critical hit scales one of the two) and reads the cumulative damage of 560336 over the cumulative damage of 504634 (increments, share of the damage of one cast), 3800 ms after the start of the cast (2000 ms cast time, the hit at its end, the two ticks 500 ms apart within 1000 ms). Before: no cast, no damage (zero_base_before).",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 504634,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "tolerance": 0.01,
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
