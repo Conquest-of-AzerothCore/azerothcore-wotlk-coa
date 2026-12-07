@@ -1550,6 +1550,266 @@
       "before_expected": 0,
       "expected": 3,
       "observe_source": "Orb Shock 801868 MaxAffectedTargets 3: the orb summoned by 801802 at the dummy strikes its first pulse (SPELL_ATTR5_EXTRA_INITIAL_PERIOD of 801863) against 5 dummies standing 8 to 12 yd from the caster; the damage events of 801868 summed over the 5 dummies are exactly 3."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806411,
+      "name": "Amped Flow (Shock during Stormflow strikes one additional target)",
+      "variant": "shock_chain",
+      "label_suffix": "shock_chain",
+      "quote": "now strikes ${$567556m1-1} additional target",
+      "trigger_spell": 504634,
+      "gate_spell": 806411,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        9
+      ],
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        572866
+      ],
+      "setup_wait_ms": 1500,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504634,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Amped Flow 806411 proc trigger of 567556 (flat modifier 17 targets, 1 + die 1 = 2 chain targets on Shock mask 2048): a Shock 504634 cast 1500 ms into a Stormflow 572866 channel also lands on a second enemy 1 yd behind the primary, none without the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806411,
+      "name": "Amped Flow (the additional Shock hit lands at 75% value)",
+      "variant": "shock_chain_value",
+      "label_suffix": "shock_chain_value",
+      "quote": "now strikes ${$567556m1-1} additional target",
+      "trigger_spell": 504634,
+      "gate_spell": 806411,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        9
+      ],
+      "cast_in_before": true,
+      "tolerance": 0.075,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        572866
+      ],
+      "setup_wait_ms": 1500,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504634,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 0.75,
+      "observe_source": "Shock 504634 EffectDamageMultiplier[0] 0.75 and the 804020f1 token of the tooltip (75%): the chained hit on the second enemy over the primary hit of the same cast (increments of the damage totals, crits off by 16255 effect 0 -100). Tolerance 0.075: Shock 504634 rolls EffectBasePoints 481 + die 1..50 per target (DBC), so one chained hit over one primary hit spreads over about 0.68 to 0.83 around 0.75.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 504634,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 578299,
+      "quote": "is now increased by $s1% while channeling Stormflow.",
+      "observe_spell": 504634,
+      "name": "Unbridled Flow (raises the Shock hit by 15 percent during a Stormflow channel)",
+      "variant": "channel_hit",
+      "label_suffix": "channel_hit",
+      "expected": 1.15,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 30,
+      "parts": 6,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            803102,
+            100
+          ],
+          [
+            681016,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          572866
+        ],
+        "casts_wait_ms": 1700
+      },
+      "treatment": {
+        "learn": [
+          578299
+        ],
+        "auras": [
+          [
+            803102,
+            100
+          ],
+          [
+            681016,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          572866
+        ],
+        "casts_wait_ms": 1700
+      },
+      "expected_source": "Unbridled Flow 578299 Effect[0] aura 107 +14+1 on Stormflow's hidden effect 3 (mask 0x20, M-1-6): a Shock 504634 cast 1700 ms into a Stormflow 572866 channel lands 1.15 times the damage with the talent than without (Static 100 + marker 681016 + 823764, non-critical, six parts of 30 trials)."
+    },
+    {
+      "kind": "crit_rate",
+      "spell": 705666,
+      "variant": "burst_crit_25",
+      "label_suffix": "burst_crit_25",
+      "name": "Undertow 705666 (Drown burst critical strike chance +25 points)",
+      "quote": "Increases the critical strike chance of Drown by $s2%.",
+      "expected": 25,
+      "observe_spell": 806408,
+      "cast_spell": 572764,
+      "cast_power": 1535,
+      "dummy_distance": 8,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "wait_ms": 8300
+      },
+      "treatment": {
+        "learn": [
+          705666
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "wait_ms": 8300
+      },
+      "trials": 200,
+      "parts": 64,
+      "expected_source": "Undertow 705666 Effect[1] aura 107 SPELLMOD 7 (critical chance), BasePoints 24 + die 1 = +25 points, mask 0x100000 = family flag word 0 of the Drown burst 806408 (M-1-6): Drown 572764 at the dummy, the burst 806408 lands one periodic tick (7900 ms) later; both arms 823764, the control share is the caster's own crit chance on the burst, no forced crit."
+    },
+    {
+      "kind": "crit_rate",
+      "spell": 707796,
+      "variant": "burst_crit_50",
+      "label_suffix": "burst_crit_50",
+      "name": "Undertow 707796 (Drown burst critical strike chance +50 points)",
+      "quote": "Increases the critical strike chance of Drown by $s2%.",
+      "expected": 50,
+      "observe_spell": 806408,
+      "cast_spell": 572764,
+      "cast_power": 1535,
+      "dummy_distance": 8,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "wait_ms": 8300
+      },
+      "treatment": {
+        "learn": [
+          707796
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "wait_ms": 8300
+      },
+      "trials": 200,
+      "parts": 64,
+      "expected_source": "Undertow 707796 Effect[1] aura 107 SPELLMOD 7 (critical chance), BasePoints 49 + die 1 = +50 points, mask 0x100000 = family flag word 0 of the Drown burst 806408 (M-1-6): Drown 572764 at the dummy, the burst 806408 lands one periodic tick (7900 ms) later; both arms 823764, the control share is the caster's own crit chance on the burst, no forced crit."
     }
   ],
   "player_observations": [],
