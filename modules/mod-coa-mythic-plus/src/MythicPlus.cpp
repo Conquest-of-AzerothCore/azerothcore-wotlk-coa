@@ -2299,23 +2299,35 @@ namespace
         return player->GetItemByGuid(ObjectGuid::Create<HighGuid::Item>(lowGuid));
     }
 
+    void KeepPermanentEnchant(Player* player, Item* item, uint32 enchant)
+    {
+        if (!item || !enchant)
+            return;
+        player->ApplyEnchantment(item, PERM_ENCHANTMENT_SLOT, false);
+        item->SetEnchantment(PERM_ENCHANTMENT_SLOT, enchant, 0, 0);
+        player->ApplyEnchantment(item, PERM_ENCHANTMENT_SLOT, true);
+    }
+
     // Swaps the item for its next version in the same place.
     void ReplaceItem(Player* player, Item* item, uint32 newEntry)
     {
         uint8 const bag = item->GetBagSlot();
         uint8 const slot = item->GetSlot();
         bool const equipped = item->IsEquipped();
+        uint32 const enchant = item->GetEnchantmentId(PERM_ENCHANTMENT_SLOT);
         CoAEconomyRow const tag = CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::MythicPlus, item->GetEntry(), 1);
         player->DestroyItem(bag, slot, true);
         if (equipped)
         {
-            CoAEconomyLog::Gained(player, tag, player->EquipNewItem(slot, newEntry, true), 1);
+            Item* upgraded = player->EquipNewItem(slot, newEntry, true);
+            KeepPermanentEnchant(player, upgraded, enchant);
+            CoAEconomyLog::Gained(player, tag, upgraded, 1);
             return;
         }
         CoAEconomyLog::GainScope scope(player, tag);
         ItemPosCountVec dest;
         if (player->CanStoreNewItem(bag, slot, dest, newEntry, 1) == EQUIP_ERR_OK)
-            player->StoreNewItem(dest, newEntry, true);
+            KeepPermanentEnchant(player, player->StoreNewItem(dest, newEntry, true), enchant);
         else
             Give(player, newEntry, 1);
     }
