@@ -320,6 +320,49 @@
         "704816": {}
       },
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 706239,
+      "name": "Earthwarder",
+      "tooltip": "Being struck by a melee attack while |cffffffffDraconic Aspect|r is active now has a $h% chance to make your next |cffffffffFlare Bolt|r within $707478d instant cast.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 23583,
+        "striker_entry": 36
+      },
+      "trigger_text": "Being struck by a melee attack",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 707478,
+      "events_per_proc": 1,
+      "proc_spell_source": "aura_ascension_pyromancer_event Proc case 706239 casts 707478 on the caster (AscensionPyromancerEvents.cpp:211-213).",
+      "attempt_auras": [
+        {
+          "spell": 802117,
+          "stacks": 1,
+          "source": "Draconic Aspect held before every strike: the tooltip says \"while Draconic Aspect is active\"."
+        }
+      ],
+      "handler": "aura_ascension_pyromancer_event CheckProc id 706239 (AscensionPyromancerEvents.cpp:45-49) rolls Chance(player, 706239) on a melee hit taken with 802117; spell_proc Chance 100 (rev_20261003_10_coa_script_rolled_proc_chance.sql). Trigger: striker 36 casts 23583 at the caster.",
+      "dbc": {
+        "706239": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "706239": {
+          "ProcFlags": 1048575,
+          "Chance": 100,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [],
@@ -25284,6 +25327,7561 @@
       "tolerance": 0,
       "expire_ms": 500,
       "observe_source": "1257670 $s1 5% per 5 s, 15 s: 3 ticks of floor(5% of the ally maximum mana 2898) = 432."
+    },
+    {
+      "spell": 92128,
+      "name": "Draconic Aspect teaches 802117",
+      "kind": "metric_delta",
+      "variant": "teaches",
+      "label_suffix": "teaches",
+      "quote": "Teaches you Draconic Aspect.",
+      "trigger_spell": 502019,
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 802117
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "observe_source": "knows_spell 802117 is 0 without 92128 and 1 once it is learned."
+    },
+    {
+      "spell": 802117,
+      "name": "Draconic Aspect: spell damage +30% of Intellect 131",
+      "kind": "metric_delta",
+      "variant": "spell_damage_int131",
+      "label_suffix": "spell_damage_int131",
+      "quote": "Unleash your Draconic Aspect, increasing your spell damage by $s3% of your Intellect",
+      "trigger_spell": 802117,
+      "metric": "spell_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 39,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "gate_spell": 92128,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "DBC 802117 e2 aura 174 30% of Intellect (BasePoints 29 + 1): Intellect 131 gives 39 Fire spell damage; 10039 (+100 all stats) moves the Intellect."
+    },
+    {
+      "spell": 802117,
+      "name": "Draconic Aspect: spell damage +30% of Intellect 231",
+      "kind": "metric_delta",
+      "variant": "spell_damage_int231",
+      "label_suffix": "spell_damage_int231",
+      "quote": "Unleash your Draconic Aspect, increasing your spell damage by $s3% of your Intellect",
+      "trigger_spell": 802117,
+      "metric": "spell_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 69,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "gate_spell": 92128,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          10039,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "DBC 802117 e2 aura 174 30% of Intellect (BasePoints 29 + 1): Intellect 231 gives 69 Fire spell damage; 10039 (+100 all stats) moves the Intellect."
+    },
+    {
+      "spell": 802117,
+      "name": "Draconic Aspect: critical Flare Bolt 1.75x instead of 1.5x",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "and your critical damage with spells by $s2%.",
+      "observe_spell": 502019,
+      "expected": 1.16667,
+      "learn": [
+        502019,
+        92128
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            802117,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "critical": true,
+      "cast_power": 1213,
+      "force_crit": "spell",
+      "expected_source": "DBC 802117 e1 aura 163 +50 ($s2) on schools 126: critical hits go from 1.5x to 1.75x (+16.67%)."
+    },
+    {
+      "spell": 802117,
+      "name": "Draconic Aspect: non-critical Flare Bolt unchanged",
+      "kind": "hit_ratio",
+      "variant": "noncrit_unchanged",
+      "label_suffix": "noncrit_unchanged",
+      "quote": "and your critical damage with spells by $s2%.",
+      "observe_spell": 502019,
+      "expected": 1.0,
+      "learn": [
+        502019,
+        92128
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            802117,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "critical": false,
+      "cast_power": 1213,
+      "expected_source": "The bonus is critical damage only; the 39 spell damage from Intellect is 0.04% of the 100000 fixture."
+    },
+    {
+      "spell": 802117,
+      "name": "Draconic Aspect: spell crit chance unchanged",
+      "kind": "metric_delta",
+      "variant": "crit_chance_unchanged",
+      "label_suffix": "crit_chance_unchanged",
+      "quote": "and your critical damage with spells by $s2%.",
+      "trigger_spell": 802117,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "gate_spell": 92128,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected_gain": 0,
+      "observe_source": "The clause gives critical damage, not critical chance: Fire crit chance does not move with the aspect."
+    },
+    {
+      "spell": 802117,
+      "name": "Draconic Aspect: a direct hit inflicts Dragon's Wrath",
+      "kind": "metric_delta",
+      "variant": "direct",
+      "label_suffix": "direct",
+      "quote": "While active, dealing direct damage to an enemy inflicts the target with Dragon's Wrath.",
+      "trigger_spell": 502019,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802173,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92128,
+        802117
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802117
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Flare Bolt without the aspect gives no 802173 hit; after a real cast of 802117 one Flare Bolt gives one."
+    },
+    {
+      "spell": 802117,
+      "name": "Draconic Aspect: Blaze ticks inflict no Dragon's Wrath",
+      "kind": "metric_delta",
+      "variant": "periodic_none",
+      "label_suffix": "periodic_none",
+      "quote": "While active, dealing direct damage to an enemy inflicts the target with Dragon's Wrath.",
+      "trigger_spell": 572160,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802173,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 7000,
+      "void_on_cast_failure": true,
+      "learn": [
+        92128
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572160,
+              "target": "dummy",
+              "periodic": true
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "landed hits of 572160"
+          }
+        ]
+      },
+      "observe_source": "Blaze 572160 deals periodic damage only; with the aspect on, three ticks give no 802173 hit."
+    },
+    {
+      "spell": 802173,
+      "name": "Dragon's Wrath deals 95..97 at 0 added spell power",
+      "kind": "metric_delta",
+      "variant": "wrath_sp0",
+      "label_suffix": "wrath_sp0",
+      "quote": "Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
+      "trigger_spell": 502019,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802173,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 95,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92128
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "after_at_least": 95,
+      "after_at_most": 97,
+      "observe_source": "(109 + 0.3 x Fire spell power) x 0.8 (class aura): spell power 39 from the aspect (Intellect 131) plus 0. Server per-level base 109 (owner Q-py-2 A, text aligned at class end)."
+    },
+    {
+      "spell": 802173,
+      "name": "Dragon's Wrath deals 335..337 at 1000 added spell power",
+      "kind": "metric_delta",
+      "variant": "wrath_sp1000",
+      "label_suffix": "wrath_sp1000",
+      "quote": "Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
+      "trigger_spell": 502019,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802173,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 335,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92128
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "after_at_least": 335,
+      "after_at_most": 337,
+      "observe_source": "(109 + 0.3 x Fire spell power) x 0.8 (class aura): spell power 39 from the aspect (Intellect 131) plus 1000. Server per-level base 109 (owner Q-py-2 A, text aligned at class end)."
+    },
+    {
+      "spell": 802173,
+      "name": "Dragon's Wrath pierces 5000 Fire resistance",
+      "kind": "metric_delta",
+      "variant": "no_resist",
+      "label_suffix": "no_resist",
+      "quote": "Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
+      "trigger_spell": 502019,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802173,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 95,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92128
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681314,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          681314,
+          1,
+          5000
+        ]
+      ],
+      "cast_power": 1213,
+      "after_at_least": 95,
+      "after_at_most": 97,
+      "observe_source": "Dummy given 5000 Fire resistance (681314 e1), caster without spell penetration: the hit keeps its full 96."
+    },
+    {
+      "spell": 802173,
+      "name": "Dragon's Wrath pierces an absorb shield",
+      "kind": "metric_delta",
+      "variant": "no_absorb",
+      "label_suffix": "no_absorb",
+      "quote": "Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
+      "trigger_spell": 802173,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802173,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 95,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92128
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          17,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          17,
+          0,
+          100000
+        ]
+      ],
+      "cast_power": 1213,
+      "after_at_least": 95,
+      "after_at_most": 97,
+      "observe_source": "Dummy shielded by Power Word: Shield 17 raised to 100000: Dragon's Wrath cast directly still deals 96."
+    },
+    {
+      "spell": 300755,
+      "name": "Dragon's Edge: a direct crit gives 20 Heat",
+      "kind": "metric_delta",
+      "variant": "direct_crit",
+      "label_suffix": "direct_crit",
+      "quote": "Direct critical strikes now generate an additional 20 Heat.",
+      "trigger_spell": 570750,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Tooltip \"an additional 20 Heat\": forced-crit Explode (no Heat of its own) gives 0 without the talent, 20 with it."
+    },
+    {
+      "spell": 300755,
+      "name": "Dragon's Edge: a non-critical hit gives no Heat",
+      "kind": "metric_delta",
+      "variant": "noncrit_none",
+      "label_suffix": "noncrit_none",
+      "quote": "Direct critical strikes now generate an additional 20 Heat.",
+      "trigger_spell": 570750,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        300755
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 570750,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "landed hits of 570750"
+          }
+        ]
+      },
+      "observe_source": "Crits off: 0 Heat."
+    },
+    {
+      "spell": 300755,
+      "name": "Dragon's Edge: periodic crits give no Heat",
+      "kind": "metric_delta",
+      "variant": "periodic_crit_none",
+      "label_suffix": "periodic_crit_none",
+      "quote": "Direct critical strikes now generate an additional 20 Heat.",
+      "trigger_spell": 572160,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 7000,
+      "void_on_cast_failure": true,
+      "learn": [
+        300755,
+        520770
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572160,
+              "target": "dummy",
+              "periodic": true,
+              "critical": true
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "landed hits of 572160"
+          }
+        ]
+      },
+      "observe_source": "Blaze ticks forced critical (Aspect of Eternity 520770): three critical ticks, 0 Heat."
+    },
+    {
+      "spell": 300755,
+      "name": "Dragon's Edge: +100 Intellect from 100 critical strike rating",
+      "kind": "metric_delta",
+      "variant": "int_rating100",
+      "label_suffix": "int_rating100",
+      "quote": "You gain Intellect equal to 100% of your critical strike rating.",
+      "trigger_spell": 502019,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 131,
+      "expected": 231,
+      "wait_ms": 2000,
+      "void_on_cast_failure": true,
+      "gate_spell": 300755,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          10036,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "10036 gives 100 critical rating; Intellect 131 without the talent, 231 with it."
+    },
+    {
+      "spell": 300755,
+      "name": "Dragon's Edge: +300 Intellect from 300 critical strike rating",
+      "kind": "metric_delta",
+      "variant": "int_rating300",
+      "label_suffix": "int_rating300",
+      "quote": "You gain Intellect equal to 100% of your critical strike rating.",
+      "trigger_spell": 502019,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 131,
+      "expected": 431,
+      "wait_ms": 2000,
+      "void_on_cast_failure": true,
+      "gate_spell": 300755,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          10036,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "10036 gives 300 critical rating; Intellect 131 without the talent, 431 with it."
+    },
+    {
+      "spell": 504750,
+      "name": "Aspect of Time: the extra cast deals 45% of the damage dealt",
+      "kind": "metric_delta",
+      "variant": "copy_share",
+      "label_suffix": "copy_share",
+      "quote": "Damage dealt by Echo of Nozdormu and Flames of Neltharion now has a $h% chance to cast an additional time for $s1% of the damage dealt.",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 503864,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.45,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        504750
+      ],
+      "forced_roll": 504750,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 572622,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "tolerance": 0.003,
+      "observe_source": "DBC 504750 $s1 = 45: the first 503864 hit is 45% of the Flames of Neltharion hit (class aura applied once, on the source only). Roll forced."
+    },
+    {
+      "spell": 504750,
+      "name": "Aspect of Time: at most 3 additional times after the extra cast",
+      "kind": "metric_delta",
+      "variant": "chain_cap",
+      "label_suffix": "chain_cap",
+      "quote": "Damage dealt in this way can trigger this effect up to 3 additional times.",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503864,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 5000,
+      "void_on_cast_failure": true,
+      "learn": [
+        504750
+      ],
+      "forced_roll": 504750,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Roll forced: one Flames of Neltharion gives the extra cast plus 3 chained ones = 4 hits of 503864, never a fifth."
+    },
+    {
+      "spell": 504750,
+      "name": "Aspect of Time: the copy does not crit",
+      "kind": "metric_delta",
+      "variant": "copy_never_crits",
+      "label_suffix": "copy_never_crits",
+      "quote": "Damage dealt by Echo of Nozdormu and Flames of Neltharion now has a $h% chance to cast an additional time for $s1% of the damage dealt.",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503864,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 5000,
+      "void_on_cast_failure": true,
+      "learn": [
+        504750
+      ],
+      "forced_roll": 504750,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 503864,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "landed hits of 503864"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572622,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "landed hits of 572622"
+          }
+        ]
+      },
+      "observe_source": "Source forced critical, roll forced: no 503864 hit is critical (derived copy)."
+    },
+    {
+      "spell": 707479,
+      "name": "Lifebringer's Blessing: heals 200% of the Aspect of Time damage",
+      "kind": "metric_delta",
+      "variant": "heal_share",
+      "label_suffix": "heal_share",
+      "quote": "Damage dealt by Aspect of Time now heals you equal to $s1% of the damage dealt.",
+      "trigger_spell": 572622,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 707595,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2.0,
+      "wait_ms": 5000,
+      "void_on_cast_failure": true,
+      "learn": [
+        504750,
+        572622
+      ],
+      "gate_spell": 707479,
+      "forced_roll": 504750,
+      "target": "dummy",
+      "cast_in_before": false,
+      "caster_health_pct": 5,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0.02,
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 503864,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "observe_source": "DBC 707479 $s1 = 200: heal 707595 is twice the 503864 damage (roll of 504750 forced)."
+    },
+    {
+      "spell": 707479,
+      "name": "Lifebringer's Blessing: Flames of Neltharion alone heals nothing",
+      "kind": "metric_delta",
+      "variant": "no_aspect_no_heal",
+      "label_suffix": "no_aspect_no_heal",
+      "quote": "Damage dealt by Aspect of Time now heals you equal to $s1% of the damage dealt.",
+      "trigger_spell": 572622,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 707595,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 5000,
+      "void_on_cast_failure": true,
+      "learn": [
+        707479
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "caster_health_pct": 5,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572622,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "landed hits of 572622"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 503864,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "landed hits of 503864"
+          }
+        ]
+      },
+      "observe_source": "Without Aspect of Time there is no 503864 damage: no 707595 heal."
+    },
+    {
+      "spell": 802168,
+      "name": "Aspect's Blessing: the next neltharion crits",
+      "kind": "metric_delta",
+      "variant": "crit_neltharion",
+      "label_suffix": "crit_neltharion",
+      "quote": "Your next Echo of Nozdormu or Flames of Neltharion is guaranteed to critically strike and triggers Aspect of Time, casting an additional time for $504750s1% of the damage dealt.",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572622,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        802168
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802168
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 2000,
+      "observe_source": "Natural crits off: the spell crits only after a real Aspect's Blessing cast."
+    },
+    {
+      "spell": 802168,
+      "name": "Aspect's Blessing: the next neltharion casts an additional time",
+      "kind": "metric_delta",
+      "variant": "copy_neltharion",
+      "label_suffix": "copy_neltharion",
+      "quote": "Your next Echo of Nozdormu or Flames of Neltharion is guaranteed to critically strike and triggers Aspect of Time, casting an additional time for $504750s1% of the damage dealt.",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503864,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        802168
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802168
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 2000,
+      "observe_source": "No Aspect of Time talent: exactly one 503864 hit after the blessing, none without it."
+    },
+    {
+      "spell": 802168,
+      "name": "Aspect's Blessing: the next echo crits",
+      "kind": "metric_delta",
+      "variant": "crit_echo",
+      "label_suffix": "crit_echo",
+      "quote": "Your next Echo of Nozdormu or Flames of Neltharion is guaranteed to critically strike and triggers Aspect of Time, casting an additional time for $504750s1% of the damage dealt.",
+      "trigger_spell": 567590,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 567590,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        802168
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802168
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 2000,
+      "observe_source": "Natural crits off: the spell crits only after a real Aspect's Blessing cast."
+    },
+    {
+      "spell": 802168,
+      "name": "Aspect's Blessing: the next echo casts an additional time",
+      "kind": "metric_delta",
+      "variant": "copy_echo",
+      "label_suffix": "copy_echo",
+      "quote": "Your next Echo of Nozdormu or Flames of Neltharion is guaranteed to critically strike and triggers Aspect of Time, casting an additional time for $504750s1% of the damage dealt.",
+      "trigger_spell": 567590,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503864,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        802168
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802168
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 2000,
+      "observe_source": "No Aspect of Time talent: exactly one 503864 hit after the blessing, none without it."
+    },
+    {
+      "spell": 802168,
+      "name": "Aspect's Blessing: the additional cast deals 45%",
+      "kind": "metric_delta",
+      "variant": "copy_share",
+      "label_suffix": "copy_share",
+      "quote": "Your next Echo of Nozdormu or Flames of Neltharion is guaranteed to critically strike and triggers Aspect of Time, casting an additional time for $504750s1% of the damage dealt.",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 503864,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.45,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        802168
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802168
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 572622,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "tolerance": 0.003,
+      "observe_source": "$504750s1 = 45% of the Flames of Neltharion hit."
+    },
+    {
+      "spell": 802168,
+      "name": "Aspect's Blessing: only the next spell is affected",
+      "kind": "metric_delta",
+      "variant": "next_only",
+      "label_suffix": "next_only",
+      "quote": "Your next Echo of Nozdormu or Flames of Neltharion is guaranteed to critically strike and triggers Aspect of Time, casting an additional time for $504750s1% of the damage dealt.",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572622,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        802168
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802168,
+        572622,
+        572806
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 3500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572622,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "landed hits of 572622"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 503864,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "landed hits of 503864"
+          }
+        ]
+      },
+      "observe_source": "Blessing, then two Flames of Neltharion: one crit, not two."
+    },
+    {
+      "spell": 802168,
+      "name": "Aspect's Blessing: a Flare Bolt does not use it",
+      "kind": "metric_delta",
+      "variant": "kept_by_flare",
+      "label_suffix": "kept_by_flare",
+      "quote": "Your next Echo of Nozdormu or Flames of Neltharion is guaranteed to critically strike and triggers Aspect of Time, casting an additional time for $504750s1% of the damage dealt.",
+      "trigger_spell": 502019,
+      "metric": "aura",
+      "fields": {
+        "spell": 802168
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "learn": [
+        802168
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802168,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "The buff is still on after Flare Bolt."
+    },
+    {
+      "spell": 802168,
+      "name": "Aspect's Blessing on_at_14s",
+      "kind": "metric_delta",
+      "variant": "on_at_14s",
+      "label_suffix": "on_at_14s",
+      "quote": "Lasts $d.",
+      "trigger_spell": 802168,
+      "metric": "aura",
+      "fields": {
+        "spell": 802168
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "DBC DurationIndex 8 = 15000 ms ($d)."
+    },
+    {
+      "spell": 802168,
+      "name": "Aspect's Blessing off_at_16s",
+      "kind": "metric_delta",
+      "variant": "off_at_16s",
+      "label_suffix": "off_at_16s",
+      "quote": "Lasts $d.",
+      "trigger_spell": 802168,
+      "metric": "aura",
+      "fields": {
+        "spell": 802168
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 16000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "DBC DurationIndex 8 = 15000 ms ($d)."
+    },
+    {
+      "spell": 802168,
+      "name": "Aspect's Blessing: the additional cast chains at most 3 more times",
+      "kind": "metric_delta",
+      "variant": "chain_cap",
+      "label_suffix": "chain_cap",
+      "quote": "Damage dealt in this way can trigger up to 3 additional times.",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503864,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 5000,
+      "void_on_cast_failure": true,
+      "learn": [
+        504750,
+        802168
+      ],
+      "forced_roll": 504750,
+      "target": "dummy",
+      "setup_casts": [
+        802168
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Blessing with Aspect of Time forced: 4 hits of 503864 from one Flames of Neltharion (the extra cast + 3)."
+    },
+    {
+      "spell": 520770,
+      "name": "Aspect of Eternity: Blaze ticks can crit",
+      "kind": "metric_delta",
+      "variant": "blaze_crits",
+      "label_suffix": "blaze_crits",
+      "quote": "Allows the periodic damage of Blaze to critically strike.",
+      "trigger_spell": 572160,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572160,
+        "target": "dummy",
+        "periodic": true,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 16000,
+      "observe_source": "Forced critical rating: ticks never crit without the talent, two critical ticks (apply and 3 s) with it."
+    },
+    {
+      "spell": 520770,
+      "name": "Aspect of Eternity buff: the next Blaze crits",
+      "kind": "metric_delta",
+      "variant": "guaranteed_crit",
+      "label_suffix": "guaranteed_crit",
+      "quote": "In addition, damage dealt by Echo of Nozdormu or Aspect of Time now has a $h% chance to guarantee your next Blaze within $520927d to critically strike",
+      "trigger_spell": 572160,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572160,
+        "target": "dummy",
+        "periodic": true,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        520770
+      ],
+      "gate_spell": 502019,
+      "after_auras": [
+        [
+          520927,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 16000,
+      "observe_source": "Natural crits off; the 520927 buff makes both ticks critical."
+    },
+    {
+      "spell": 520770,
+      "name": "Aspect of Eternity buff is used by the next Blaze",
+      "kind": "metric_delta",
+      "variant": "consumed",
+      "label_suffix": "consumed",
+      "quote": "In addition, damage dealt by Echo of Nozdormu or Aspect of Time now has a $h% chance to guarantee your next Blaze within $520927d to critically strike",
+      "trigger_spell": 572160,
+      "metric": "aura",
+      "fields": {
+        "spell": 520927
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        520770
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520927,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "The buff is gone after one Blaze."
+    },
+    {
+      "spell": 520770,
+      "name": "Aspect of Eternity buff survives a Flare Bolt",
+      "kind": "metric_delta",
+      "variant": "kept_by_flare",
+      "label_suffix": "kept_by_flare",
+      "quote": "In addition, damage dealt by Echo of Nozdormu or Aspect of Time now has a $h% chance to guarantee your next Blaze within $520927d to critically strike",
+      "trigger_spell": 502019,
+      "metric": "aura",
+      "fields": {
+        "spell": 520927
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        520770
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520927,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Only a Blaze uses it."
+    },
+    {
+      "spell": 520770,
+      "name": "Aspect of Eternity from Echo: echo_grants_at_7s",
+      "kind": "metric_delta",
+      "variant": "echo_grants_at_7s",
+      "label_suffix": "echo_grants_at_7s",
+      "quote": "In addition, damage dealt by Echo of Nozdormu or Aspect of Time now has a $h% chance to guarantee your next Blaze within $520927d to critically strike",
+      "trigger_spell": 567590,
+      "metric": "aura",
+      "fields": {
+        "spell": 520927
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        520770
+      ],
+      "forced_roll": 520770,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Roll forced: an Echo of Nozdormu hit grants 520927 for 8 s ($520927d, DurationIndex 31)."
+    },
+    {
+      "spell": 520770,
+      "name": "Aspect of Eternity from Echo: echo_gone_at_11s",
+      "kind": "metric_delta",
+      "variant": "echo_gone_at_11s",
+      "label_suffix": "echo_gone_at_11s",
+      "quote": "In addition, damage dealt by Echo of Nozdormu or Aspect of Time now has a $h% chance to guarantee your next Blaze within $520927d to critically strike",
+      "trigger_spell": 567590,
+      "metric": "aura",
+      "fields": {
+        "spell": 520927
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 11000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        520770
+      ],
+      "forced_roll": 520770,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Roll forced: an Echo of Nozdormu hit grants 520927 for 8 s ($520927d, DurationIndex 31)."
+    },
+    {
+      "spell": 520770,
+      "name": "Aspect of Eternity from an Aspect of Time hit",
+      "kind": "metric_delta",
+      "variant": "aspect_of_time_grants",
+      "label_suffix": "aspect_of_time_grants",
+      "quote": "In addition, damage dealt by Echo of Nozdormu or Aspect of Time now has a $h% chance to guarantee your next Blaze within $520927d to critically strike",
+      "trigger_spell": 572622,
+      "metric": "aura",
+      "fields": {
+        "spell": 520927
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        520770,
+        802168
+      ],
+      "forced_roll": 520770,
+      "target": "dummy",
+      "setup_casts": [
+        802168
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 503864,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "landed hits of 503864"
+          }
+        ]
+      },
+      "observe_source": "Roll forced: Flames of Neltharion with Aspect's Blessing casts 503864, whose hit grants 520927."
+    },
+    {
+      "spell": 520770,
+      "name": "Aspect of Eternity: Flames of Neltharion alone grants nothing",
+      "kind": "metric_delta",
+      "variant": "neltharion_alone_none",
+      "label_suffix": "neltharion_alone_none",
+      "quote": "In addition, damage dealt by Echo of Nozdormu or Aspect of Time now has a $h% chance to guarantee your next Blaze within $520927d to critically strike",
+      "trigger_spell": 572622,
+      "metric": "aura",
+      "fields": {
+        "spell": 520927
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        520770
+      ],
+      "forced_roll": 520770,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572622,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "landed hits of 572622"
+          }
+        ]
+      },
+      "observe_source": "Only Echo of Nozdormu or Aspect of Time damage counts: roll forced, no 520927."
+    },
+    {
+      "spell": 520770,
+      "name": "Aspect of Eternity buff: Blaze critical ticks 2.0x",
+      "kind": "metric_delta",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "and increase its critical damage by $520927s2%",
+      "trigger_spell": 572160,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 572160,
+        "target": "dummy",
+        "periodic": true,
+        "critical": true
+      },
+      "before_expected": 414,
+      "expected": 553,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        520770
+      ],
+      "gate_spell": 502019,
+      "after_auras": [
+        [
+          520927,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 16000,
+      "tolerance": 2,
+      "observe_source": "Blaze tick 346 x 0.8; critical 1.5x without the buff (about 415), +100% critical bonus ($520927s2) 2.0x (about 553)."
+    },
+    {
+      "spell": 520770,
+      "name": "Aspect of Eternity buff: Blaze lasts 18.75 s",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and duration by $520927s3%.",
+      "trigger_spell": 572160,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572160,
+        "caster": "caster"
+      },
+      "before_expected": 14000,
+      "expected": 17750,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "learn": [
+        520770
+      ],
+      "gate_spell": 502019,
+      "after_auras": [
+        [
+          520927,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 16000,
+      "tolerance": 150,
+      "observe_source": "DBC Blaze 15000 ms x 1.25 ($520927s3) = 18750."
+    },
+    {
+      "spell": 520770,
+      "name": "Aspect of Eternity buff: one more Blaze tick",
+      "kind": "metric_delta",
+      "variant": "ticks",
+      "label_suffix": "ticks",
+      "quote": "and duration by $520927s3%.",
+      "trigger_spell": 572160,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572160,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 6,
+      "expected": 13,
+      "wait_ms": 20000,
+      "void_on_cast_failure": true,
+      "learn": [
+        520770
+      ],
+      "gate_spell": 502019,
+      "after_auras": [
+        [
+          520927,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 1000,
+      "observe_source": "6 ticks over 15 s (apply, then every 3 s), 7 over 18.75 s: 6 then 6 + 7 = 13 cumulated."
+    },
+    {
+      "spell": 520937,
+      "name": "Echo of Nozdormu replaces Explode",
+      "kind": "metric_delta",
+      "variant": "replaces_explode",
+      "label_suffix": "replaces_explode",
+      "quote": "Transforms your Explode into Echo of Nozdormu.",
+      "trigger_spell": 502019,
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 570750
+      },
+      "before_expected": 570750,
+      "expected": 567590,
+      "wait_ms": 2000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        570750
+      ],
+      "gate_spell": 520937,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "observe_source": "temporary_spell_replacement of Explode 570750 is itself without the talent and the level 60 Echo rank 567590 with it."
+    },
+    {
+      "spell": 567590,
+      "name": "Echo of Nozdormu consumes 1 Ember",
+      "kind": "metric_delta",
+      "variant": "ember_spend",
+      "label_suffix": "ember_spend",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "trigger_spell": 567590,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "3 Embers set, one cast leaves 2."
+    },
+    {
+      "spell": 567590,
+      "name": "Echo of Nozdormu is refused at 0 Embers",
+      "kind": "caster_aura_gate",
+      "variant": "ember_gate",
+      "label_suffix": "ember_gate",
+      "quote": "$?a807533[][]Consumes 1 Ember",
+      "blocked_reason": 85,
+      "gate_auras": [
+        [
+          520937,
+          1
+        ]
+      ],
+      "observe_source": "CasterAuraSpell 807533: refused without an Ember (SPELL_FAILED_NO_POWER 85), accepted with one."
+    },
+    {
+      "spell": 567590,
+      "name": "Echo of Nozdormu damage_sp0: 1037..1186",
+      "kind": "metric_delta",
+      "variant": "damage_sp0",
+      "label_suffix": "damage_sp0",
+      "quote": "Obliterate an enemy, dealing ${$m1+0+$SP*1.05} Chromatic Damage",
+      "trigger_spell": 567590,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567590,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1037,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "after_at_least": 1037,
+      "after_at_most": 1186,
+      "observe_source": "DBC 567590 base 1296, die 186 at level 60, school mask 124; roll 1297..1482 x 0.8."
+    },
+    {
+      "spell": 567590,
+      "name": "Echo of Nozdormu damage_sp1000: 1877..2026",
+      "kind": "metric_delta",
+      "variant": "damage_sp1000",
+      "label_suffix": "damage_sp1000",
+      "quote": "Obliterate an enemy, dealing ${$m1+0+$SP*1.05} Chromatic Damage",
+      "trigger_spell": 567590,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567590,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1877,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "after_at_least": 1877,
+      "after_at_most": 2026,
+      "observe_source": "DBC 567590 base 1296, die 186 at level 60, school mask 124; +1.05 x 1000 spell power."
+    },
+    {
+      "spell": 567590,
+      "name": "Echo of Nozdormu not_fire_only: 1037..1186",
+      "kind": "metric_delta",
+      "variant": "not_fire_only",
+      "label_suffix": "not_fire_only",
+      "quote": "Obliterate an enemy, dealing ${$m1+0+$SP*1.05} Chromatic Damage",
+      "trigger_spell": 567590,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567590,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1037,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681314,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          681314,
+          1,
+          20000
+        ]
+      ],
+      "cast_power": 1213,
+      "after_at_least": 1037,
+      "after_at_most": 1186,
+      "observe_source": "DBC 567590 base 1296, die 186 at level 60, school mask 124; dummy 20000 Fire resistance, penetration removes the other schools: a multi-school (Chromatic) hit is not resisted."
+    },
+    {
+      "spell": 567590,
+      "name": "Echo of Nozdormu cuts the cooldown of 802119",
+      "kind": "metric_delta",
+      "variant": "cut_event_invocation",
+      "label_suffix": "cut_event_invocation",
+      "quote": "and reducing all spell and ability cooldowns by $802804s1%.",
+      "trigger_spell": 567590,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 802119
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        802119
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802119
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "setup_wait_ms": 2000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "One cooldown modification of 802119 per Echo cast, none without it."
+    },
+    {
+      "spell": 567590,
+      "name": "Echo of Nozdormu cuts the cooldown of 802120",
+      "kind": "metric_delta",
+      "variant": "cut_event_malygos",
+      "label_suffix": "cut_event_malygos",
+      "quote": "and reducing all spell and ability cooldowns by $802804s1%.",
+      "trigger_spell": 567590,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 802120
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        802120
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802120
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "setup_wait_ms": 2000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "One cooldown modification of 802120 per Echo cast, none without it."
+    },
+    {
+      "spell": 567590,
+      "name": "Echo of Nozdormu cuts the cooldown of 807619",
+      "kind": "metric_delta",
+      "variant": "cut_event_leap",
+      "label_suffix": "cut_event_leap",
+      "quote": "and reducing all spell and ability cooldowns by $802804s1%.",
+      "trigger_spell": 567590,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 807619
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        807619
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        807619
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "setup_wait_ms": 2000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "One cooldown modification of 807619 per Echo cast, none without it."
+    },
+    {
+      "spell": 567590,
+      "name": "Echo of Nozdormu removes 5% of Draconic Invocation (fresh)",
+      "kind": "metric_delta",
+      "variant": "cut_fresh",
+      "label_suffix": "cut_fresh",
+      "quote": "and reducing all spell and ability cooldowns by $802804s1%.",
+      "trigger_spell": 567590,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 802119
+      },
+      "before_expected": 179000,
+      "expected": 167000,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        802119
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802119
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "setup_wait_ms": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 600,
+      "observe_source": "180000 ms full: read 1 s after the cast without Echo (179000), then 1 s + 3 s with Echo: 180000 - 4000 - 9000."
+    },
+    {
+      "spell": 567590,
+      "name": "Echo of Nozdormu removes 5% of the full cooldown at half time",
+      "kind": "metric_delta",
+      "variant": "cut_half",
+      "label_suffix": "cut_half",
+      "quote": "and reducing all spell and ability cooldowns by $802804s1%.",
+      "trigger_spell": 567590,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 802168
+      },
+      "before_expected": 30000,
+      "expected": 24000,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        802168
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802168
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "setup_wait_ms": 30000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 600,
+      "observe_source": "Aspect's Blessing 60000 ms: 30000 left at 30 s without Echo; 60000 - 33000 - 3000 = 24000 with it (remaining-time reading would give about 25500). Owner Q-py-1 B."
+    },
+    {
+      "spell": 704814,
+      "name": "Expediting Power: Aspect's Blessing extra_cut_fresh",
+      "kind": "metric_delta",
+      "variant": "extra_cut_fresh",
+      "label_suffix": "extra_cut_fresh",
+      "quote": "Your Echo of Nozdormu now reduces the cooldown of Aspect's Blessing by an additional $s1%.",
+      "trigger_spell": 567590,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 802168
+      },
+      "before_expected": 53000,
+      "expected": 50000,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        802168
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802168
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 600,
+      "expire_ms": 2000,
+      "observe_source": "Both phases cast Echo: 5% of 60000 without the talent, 10% with it, share of the full cooldown (Q-py-1 B)."
+    },
+    {
+      "spell": 704814,
+      "name": "Expediting Power: Aspect's Blessing extra_cut_half",
+      "kind": "metric_delta",
+      "variant": "extra_cut_half",
+      "label_suffix": "extra_cut_half",
+      "quote": "Your Echo of Nozdormu now reduces the cooldown of Aspect's Blessing by an additional $s1%.",
+      "trigger_spell": 567590,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 802168
+      },
+      "before_expected": 24000,
+      "expected": 21000,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        802168
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802168
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 30000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 600,
+      "expire_ms": 2000,
+      "observe_source": "Both phases cast Echo: 5% of 60000 without the talent, 10% with it, share of the full cooldown (Q-py-1 B)."
+    },
+    {
+      "spell": 704814,
+      "name": "Expediting Power: Aspect's Blessing ready at 55.5 s",
+      "kind": "metric_delta",
+      "variant": "ready_at_55500",
+      "label_suffix": "ready_at_55500",
+      "quote": "Your Echo of Nozdormu now reduces the cooldown of Aspect's Blessing by an additional $s1%.",
+      "trigger_spell": 567590,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802168
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 2000,
+      "learn": [
+        800792,
+        520937,
+        802168
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802168
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 802168,
+          "target": "caster",
+          "delay_ms": 54500,
+          "reset_cooldown": false
+        }
+      ],
+      "observe_source": "Echo in both phases: ready at 57 s without the talent (recast at 55.5 s refused), at 54 s with it (accepted)."
+    },
+    {
+      "spell": 520381,
+      "name": "Black Magic: a Heat gain cuts the cooldown of 802119",
+      "kind": "metric_delta",
+      "variant": "cut_event_invocation",
+      "label_suffix": "cut_event_invocation",
+      "quote": "Generating Heat now reduces the cooldown of Draconic Invocation and Essence of Malygos by $520824s1%.",
+      "trigger_spell": 807392,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 802119
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "learn": [
+        802119
+      ],
+      "setup_casts": [
+        802119
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 1500,
+      "observe_source": "One cooldown modification per Heat gain with the talent, none without."
+    },
+    {
+      "spell": 520381,
+      "name": "Black Magic: 3% of the full 180000 ms",
+      "kind": "metric_delta",
+      "variant": "cut_amount_invocation",
+      "label_suffix": "cut_amount_invocation",
+      "quote": "Generating Heat now reduces the cooldown of Draconic Invocation and Essence of Malygos by $520824s1%.",
+      "trigger_spell": 807392,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 802119
+      },
+      "before_expected": 178000,
+      "expected": 172600,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "learn": [
+        802119
+      ],
+      "setup_casts": [
+        802119
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 600,
+      "expire_ms": 1500,
+      "observe_source": "$520824s1 = 3: read 2 s after the cast, 178000 without the talent, 172600 with it."
+    },
+    {
+      "spell": 520381,
+      "name": "Black Magic: a Heat gain cuts the cooldown of 802120",
+      "kind": "metric_delta",
+      "variant": "cut_event_malygos",
+      "label_suffix": "cut_event_malygos",
+      "quote": "Generating Heat now reduces the cooldown of Draconic Invocation and Essence of Malygos by $520824s1%.",
+      "trigger_spell": 807392,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 802120
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "learn": [
+        802120
+      ],
+      "setup_casts": [
+        802120
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 1500,
+      "observe_source": "One cooldown modification per Heat gain with the talent, none without."
+    },
+    {
+      "spell": 520381,
+      "name": "Black Magic: 3% of the full 120000 ms",
+      "kind": "metric_delta",
+      "variant": "cut_amount_malygos",
+      "label_suffix": "cut_amount_malygos",
+      "quote": "Generating Heat now reduces the cooldown of Draconic Invocation and Essence of Malygos by $520824s1%.",
+      "trigger_spell": 807392,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 802120
+      },
+      "before_expected": 118000,
+      "expected": 114400,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "learn": [
+        802120
+      ],
+      "setup_casts": [
+        802120
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 600,
+      "expire_ms": 1500,
+      "observe_source": "$520824s1 = 3: read 2 s after the cast, 118000 without the talent, 114400 with it."
+    },
+    {
+      "spell": 520381,
+      "name": "Black Magic: three Heat gains 200 ms apart",
+      "kind": "metric_delta",
+      "variant": "once_inside_1s",
+      "label_suffix": "once_inside_1s",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 807392,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 802119
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        802119
+      ],
+      "gate_spell": 520381,
+      "setup_casts": [
+        802119,
+        807392,
+        807392
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 200,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 1500,
+      "observe_source": "Gains 200 ms apart cut 1 time(s): once per second."
+    },
+    {
+      "spell": 520381,
+      "name": "Black Magic: three Heat gains 1100 ms apart",
+      "kind": "metric_delta",
+      "variant": "again_after_1s",
+      "label_suffix": "again_after_1s",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 807392,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 802119
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        802119
+      ],
+      "gate_spell": 520381,
+      "setup_casts": [
+        802119,
+        807392,
+        807392
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 1100,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 1500,
+      "observe_source": "Gains 1100 ms apart cut 3 time(s): once per second."
+    },
+    {
+      "spell": 573283,
+      "name": "Invoke: the next neltharion is instant",
+      "kind": "metric_delta",
+      "variant": "instant_neltharion",
+      "label_suffix": "instant_neltharion",
+      "quote": "Activating Draconic Invocation now causes your next Echo of Nozdormu or Flames of Neltharion within $573284d to be instant cast.",
+      "trigger_spell": 572622,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 572622
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 400,
+      "void_on_cast_failure": true,
+      "learn": [
+        802119
+      ],
+      "gate_spell": 573283,
+      "target": "dummy",
+      "setup_casts": [
+        802119
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 6000,
+      "observe_source": "After Draconic Invocation the spell has gone 400 ms after the key press only with the talent (the uncut cast of the before phase completes later)."
+    },
+    {
+      "spell": 573283,
+      "name": "Invoke: the next echo is instant",
+      "kind": "metric_delta",
+      "variant": "instant_echo",
+      "label_suffix": "instant_echo",
+      "quote": "Activating Draconic Invocation now causes your next Echo of Nozdormu or Flames of Neltharion within $573284d to be instant cast.",
+      "trigger_spell": 567590,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 567590
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 400,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        802119
+      ],
+      "gate_spell": 573283,
+      "target": "dummy",
+      "setup_casts": [
+        802119
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 6000,
+      "observe_source": "After Draconic Invocation the spell has gone 400 ms after the key press only with the talent (the uncut cast of the before phase completes later)."
+    },
+    {
+      "spell": 573283,
+      "name": "Invoke is consumed once",
+      "kind": "metric_delta",
+      "variant": "consumed",
+      "label_suffix": "consumed",
+      "quote": "Activating Draconic Invocation now causes your next Echo of Nozdormu or Flames of Neltharion within $573284d to be instant cast.",
+      "trigger_spell": 572622,
+      "metric": "aura",
+      "fields": {
+        "spell": 573284
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        573283
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          573284,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "The buff is gone after one Flames of Neltharion."
+    },
+    {
+      "spell": 573283,
+      "name": "Invoke: the second spell has its cast time",
+      "kind": "metric_delta",
+      "variant": "second_not_instant",
+      "label_suffix": "second_not_instant",
+      "quote": "Activating Draconic Invocation now causes your next Echo of Nozdormu or Flames of Neltharion within $573284d to be instant cast.",
+      "trigger_spell": 572622,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 572622
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 400,
+      "void_on_cast_failure": true,
+      "learn": [
+        573283,
+        802119
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802119,
+        572622,
+        572806
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 1600,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Draconic Invocation, one instant Flames of Neltharion, then a second one still casting 400 ms later."
+    },
+    {
+      "spell": 573283,
+      "name": "Invoke survives a Flare Bolt",
+      "kind": "metric_delta",
+      "variant": "kept_by_flare",
+      "label_suffix": "kept_by_flare",
+      "quote": "Activating Draconic Invocation now causes your next Echo of Nozdormu or Flames of Neltharion within $573284d to be instant cast.",
+      "trigger_spell": 502019,
+      "metric": "aura",
+      "fields": {
+        "spell": 573284
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        573283
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          573284,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Only Echo or Flames of Neltharion use it."
+    },
+    {
+      "spell": 573283,
+      "name": "Invoke buff on_at_9s",
+      "kind": "metric_delta",
+      "variant": "on_at_9s",
+      "label_suffix": "on_at_9s",
+      "quote": "Activating Draconic Invocation now causes your next Echo of Nozdormu or Flames of Neltharion within $573284d to be instant cast.",
+      "trigger_spell": 802119,
+      "metric": "aura",
+      "fields": {
+        "spell": 573284
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9000,
+      "void_on_cast_failure": true,
+      "gate_spell": 573283,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 1000,
+      "observe_source": "$573284d = 10000 ms after a real Draconic Invocation."
+    },
+    {
+      "spell": 573283,
+      "name": "Invoke buff off_at_11s",
+      "kind": "metric_delta",
+      "variant": "off_at_11s",
+      "label_suffix": "off_at_11s",
+      "quote": "Activating Draconic Invocation now causes your next Echo of Nozdormu or Flames of Neltharion within $573284d to be instant cast.",
+      "trigger_spell": 802119,
+      "metric": "aura",
+      "fields": {
+        "spell": 573284
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 11000,
+      "void_on_cast_failure": true,
+      "gate_spell": 573283,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 1000,
+      "observe_source": "$573284d = 10000 ms after a real Draconic Invocation."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic: a Dragon's Wrath hit grants the Intellect buff",
+      "kind": "metric_delta",
+      "variant": "wrath_stack",
+      "label_suffix": "wrath_stack",
+      "quote": "Damage dealt by Dragon's Wrath now increases your Intellect by $681362s1% for $681362d,",
+      "trigger_spell": 802173,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 681362
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681362,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "One 802173 hit: 0 stacks without the talent, 1 with it."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic: +3% Intellect",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Damage dealt by Dragon's Wrath now increases your Intellect by $681362s1% for $681362d,",
+      "trigger_spell": 802173,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 131,
+      "expected": 134,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681362,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Intellect 131 -> 134 ($681362s1 = 3, truncated)."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic Intellect int_on_at_18s",
+      "kind": "metric_delta",
+      "variant": "int_on_at_18s",
+      "label_suffix": "int_on_at_18s",
+      "quote": "Damage dealt by Dragon's Wrath now increases your Intellect by $681362s1% for $681362d,",
+      "trigger_spell": 802173,
+      "metric": "aura",
+      "fields": {
+        "spell": 681362
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 18500,
+      "void_on_cast_failure": true,
+      "learn": [
+        681334
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681362,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "$681362d = 20000 ms."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic Intellect int_off_at_21s",
+      "kind": "metric_delta",
+      "variant": "int_off_at_21s",
+      "label_suffix": "int_off_at_21s",
+      "quote": "Damage dealt by Dragon's Wrath now increases your Intellect by $681362s1% for $681362d,",
+      "trigger_spell": 802173,
+      "metric": "aura",
+      "fields": {
+        "spell": 681362
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 21000,
+      "void_on_cast_failure": true,
+      "learn": [
+        681334
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681362,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "$681362d = 20000 ms."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic Intellect stacks 9 -> 10",
+      "kind": "metric_delta",
+      "variant": "int_cap_from_9",
+      "label_suffix": "int_cap_from_9",
+      "quote": "stacking $681362u times.",
+      "trigger_spell": 802173,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 681362
+      },
+      "before_expected": 9,
+      "expected": 10,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        681334
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681362,
+          9,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "$681362u = 10."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic Intellect stacks 10 -> 10",
+      "kind": "metric_delta",
+      "variant": "int_cap_holds_10",
+      "label_suffix": "int_cap_holds_10",
+      "quote": "stacking $681362u times.",
+      "trigger_spell": 802173,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 681362
+      },
+      "before_expected": 10,
+      "expected": 10,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        681334
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681362,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "$681362u = 10."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic: consuming an Ember grants the critical buff",
+      "kind": "metric_delta",
+      "variant": "ember_stack",
+      "label_suffix": "ember_stack",
+      "quote": "Consuming an Ember now increases your critical strike chance by $681517s1%",
+      "trigger_spell": 807536,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 681517
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          681517,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "One Ember spent: 0 stacks of 681517 without the talent, 1 with it."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic: +2% critical strike chance",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "Consuming an Ember now increases your critical strike chance by $681517s1%",
+      "trigger_spell": 807536,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "expected_gain": 2,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          681517,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "$681517s1 = 2 points of Fire crit."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic: 5 stacks make criticals 1.6x",
+      "kind": "hit_ratio",
+      "variant": "crit_damage_5_stacks",
+      "label_suffix": "crit_damage_5_stacks",
+      "quote": "and your critical damage by $681517s2% for $681517d,",
+      "observe_spell": 502019,
+      "expected": 1.06667,
+      "learn": [
+        502019
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            681517,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            681517,
+            5
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "critical": true,
+      "cast_power": 1213,
+      "force_crit": "spell",
+      "expected_source": "$681517s2 = 4 per stack on the 50% critical bonus: 5 stacks 1.5x -> 1.6x (+6.67%)."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic critical buff crit_on_at_18s",
+      "kind": "metric_delta",
+      "variant": "crit_on_at_18s",
+      "label_suffix": "crit_on_at_18s",
+      "quote": "and your critical damage by $681517s2% for $681517d,",
+      "trigger_spell": 807536,
+      "metric": "aura",
+      "fields": {
+        "spell": 681517
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 18500,
+      "void_on_cast_failure": true,
+      "learn": [
+        681334
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          681517,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "$681517d = 20000 ms."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic critical buff crit_off_at_21s",
+      "kind": "metric_delta",
+      "variant": "crit_off_at_21s",
+      "label_suffix": "crit_off_at_21s",
+      "quote": "and your critical damage by $681517s2% for $681517d,",
+      "trigger_spell": 807536,
+      "metric": "aura",
+      "fields": {
+        "spell": 681517
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 21000,
+      "void_on_cast_failure": true,
+      "learn": [
+        681334
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          681517,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "$681517d = 20000 ms."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic critical stacks 4 -> 5",
+      "kind": "metric_delta",
+      "variant": "crit_cap_from_4",
+      "label_suffix": "crit_cap_from_4",
+      "quote": "stacking $681517u times.",
+      "trigger_spell": 807536,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 681517
+      },
+      "before_expected": 4,
+      "expected": 5,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        681334
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          681517,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "$681517u = 5."
+    },
+    {
+      "spell": 681334,
+      "name": "Aspect of Magic critical stacks 5 -> 5",
+      "kind": "metric_delta",
+      "variant": "crit_cap_holds_5",
+      "label_suffix": "crit_cap_holds_5",
+      "quote": "stacking $681517u times.",
+      "trigger_spell": 807536,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 681517
+      },
+      "before_expected": 5,
+      "expected": 5,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        681334
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          681517,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "$681517u = 5."
+    },
+    {
+      "spell": 705559,
+      "name": "Wild Magic: extra Magic damage at Intellect 131",
+      "kind": "metric_delta",
+      "variant": "damage_int131",
+      "label_suffix": "damage_int131",
+      "quote": "dealing ${$707651m1+$707651ppl1+$INT*0.165}% additional damage as Magic damage,",
+      "trigger_spell": 802173,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804103,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 62,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        705559,
+        707651
+      ],
+      "forced_roll": 707651,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707651,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 1,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "fields": {
+              "spell": 802173,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 87,
+            "tolerance": 0,
+            "source": "109 x 0.8"
+          }
+        ]
+      },
+      "observe_source": "Tooltip $707651m1 + $INT*0.165 = 71.6% of the 87 Dragon's Wrath hit = 62 (roll of 707651 forced)."
+    },
+    {
+      "spell": 705559,
+      "name": "Wild Magic: mana burned at Intellect 131",
+      "kind": "metric_delta",
+      "variant": "mana_int131",
+      "label_suffix": "mana_int131",
+      "quote": "but burning ${$707651m2+$707651ppl2+$INT*.4} mana.",
+      "trigger_spell": 802173,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2898,
+      "expected": 1076,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        705559,
+        707651
+      ],
+      "forced_roll": 707651,
+      "target": "dummy",
+      "cast_in_before": false,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707651,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 1,
+      "observe_source": "$707651m2 + $INT*.4 = 137.4 mana burned from the caster (800957 effect 62 targets self)."
+    },
+    {
+      "spell": 705559,
+      "name": "Wild Magic: extra Magic damage at Intellect 1131",
+      "kind": "metric_delta",
+      "variant": "damage_int1131",
+      "label_suffix": "damage_int1131",
+      "quote": "dealing ${$707651m1+$707651ppl1+$INT*0.165}% additional damage as Magic damage,",
+      "trigger_spell": 802173,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804103,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 205,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        705559,
+        707651
+      ],
+      "forced_roll": 707651,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707651,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10039,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 1,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "fields": {
+              "spell": 802173,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 87,
+            "tolerance": 0,
+            "source": "109 x 0.8"
+          }
+        ]
+      },
+      "observe_source": "Tooltip $707651m1 + $INT*0.165 = 236.6% of the 87 Dragon's Wrath hit = 205 (roll of 707651 forced)."
+    },
+    {
+      "spell": 705559,
+      "name": "Wild Magic: mana burned at Intellect 1131",
+      "kind": "metric_delta",
+      "variant": "mana_int1131",
+      "label_suffix": "mana_int1131",
+      "quote": "but burning ${$707651m2+$707651ppl2+$INT*.4} mana.",
+      "trigger_spell": 802173,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2898,
+      "expected": 676,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        705559,
+        707651
+      ],
+      "forced_roll": 707651,
+      "target": "dummy",
+      "cast_in_before": false,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707651,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10039,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 1,
+      "observe_source": "$707651m2 + $INT*.4 = 537.4 mana burned from the caster (800957 effect 62 targets self)."
+    },
+    {
+      "spell": 705559,
+      "name": "Wild Magic: extra damage grows with Intellect (int131)",
+      "kind": "metric_delta",
+      "variant": "scales_int131",
+      "label_suffix": "scales_int131",
+      "quote": "Both the damage dealt and mana burned scale with your Intellect.",
+      "trigger_spell": 802173,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804103,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 55,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        705559,
+        707651
+      ],
+      "forced_roll": 707651,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707651,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 55,
+      "after_at_most": 64,
+      "observe_source": "Direction only: 55..64 on the 87 Dragon's Wrath hit; the two ranges do not overlap."
+    },
+    {
+      "spell": 705559,
+      "name": "Wild Magic: extra damage grows with Intellect (int1131)",
+      "kind": "metric_delta",
+      "variant": "scales_int1131",
+      "label_suffix": "scales_int1131",
+      "quote": "Both the damage dealt and mana burned scale with your Intellect.",
+      "trigger_spell": 802173,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804103,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 150,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        705559,
+        707651
+      ],
+      "forced_roll": 707651,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707651,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10039,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 150,
+      "after_at_most": 210,
+      "observe_source": "Direction only: 150..210 on the 87 Dragon's Wrath hit; the two ranges do not overlap."
+    },
+    {
+      "spell": 706239,
+      "name": "Earthwarder: a melee hit with the aspect grants the buff",
+      "kind": "metric_delta",
+      "variant": "melee_grants",
+      "label_suffix": "melee_grants",
+      "quote": "Being struck by a melee attack while Draconic Aspect is active now has a $h% chance to make your next Flare Bolt within $707478d instant cast.",
+      "trigger_spell": 502019,
+      "metric": "aura",
+      "fields": {
+        "spell": 707478
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92128
+      ],
+      "forced_roll": 706239,
+      "target": "dummy",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707478,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Roll forced; a melee hit with the aspect grants the buff."
+    },
+    {
+      "spell": 706239,
+      "name": "Earthwarder: a melee hit without the aspect grants nothing",
+      "kind": "metric_delta",
+      "variant": "no_aspect_none",
+      "label_suffix": "no_aspect_none",
+      "quote": "Being struck by a melee attack while Draconic Aspect is active now has a $h% chance to make your next Flare Bolt within $707478d instant cast.",
+      "trigger_spell": 502019,
+      "metric": "aura",
+      "fields": {
+        "spell": 707478
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92128
+      ],
+      "forced_roll": 706239,
+      "target": "dummy",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707478,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Roll forced; a melee hit without the aspect grants nothing."
+    },
+    {
+      "spell": 706239,
+      "name": "Earthwarder: a spell hit grants nothing",
+      "kind": "metric_delta",
+      "variant": "spell_hit_none",
+      "label_suffix": "spell_hit_none",
+      "quote": "Being struck by a melee attack while Draconic Aspect is active now has a $h% chance to make your next Flare Bolt within $707478d instant cast.",
+      "trigger_spell": 502019,
+      "metric": "aura",
+      "fields": {
+        "spell": 707478
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92128
+      ],
+      "forced_roll": 706239,
+      "target": "dummy",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707478,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Roll forced; a spell hit grants nothing."
+    },
+    {
+      "spell": 706239,
+      "name": "Earthwarder: the next Flare Bolt is instant",
+      "kind": "metric_delta",
+      "variant": "instant_flare",
+      "label_suffix": "instant_flare",
+      "quote": "Being struck by a melee attack while Draconic Aspect is active now has a $h% chance to make your next Flare Bolt within $707478d instant cast.",
+      "trigger_spell": 502019,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 502019
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 400,
+      "void_on_cast_failure": true,
+      "learn": [
+        706239
+      ],
+      "gate_spell": 502052,
+      "after_auras": [
+        [
+          707478,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 5000,
+      "observe_source": "With 707478 the Flare Bolt has gone 400 ms after the key press (the uncut cast of the before phase completes later)."
+    },
+    {
+      "spell": 706239,
+      "name": "Earthwarder buff is used by one Flare Bolt",
+      "kind": "metric_delta",
+      "variant": "consumed",
+      "label_suffix": "consumed",
+      "quote": "Being struck by a melee attack while Draconic Aspect is active now has a $h% chance to make your next Flare Bolt within $707478d instant cast.",
+      "trigger_spell": 502019,
+      "metric": "aura",
+      "fields": {
+        "spell": 707478
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        706239
+      ],
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707478,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "The buff is gone after the cast."
+    },
+    {
+      "spell": 706239,
+      "name": "Earthwarder buff on_at_7s",
+      "kind": "metric_delta",
+      "variant": "on_at_7s",
+      "label_suffix": "on_at_7s",
+      "quote": "Being struck by a melee attack while Draconic Aspect is active now has a $h% chance to make your next Flare Bolt within $707478d instant cast.",
+      "trigger_spell": 807392,
+      "metric": "aura",
+      "fields": {
+        "spell": 707478
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 6000,
+      "void_on_cast_failure": true,
+      "learn": [
+        92128
+      ],
+      "forced_roll": 706239,
+      "target": "caster",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707478,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "$707478d = 8000 ms from the strike (1 s into the read)."
+    },
+    {
+      "spell": 706239,
+      "name": "Earthwarder buff off_at_9s",
+      "kind": "metric_delta",
+      "variant": "off_at_9s",
+      "label_suffix": "off_at_9s",
+      "quote": "Being struck by a melee attack while Draconic Aspect is active now has a $h% chance to make your next Flare Bolt within $707478d instant cast.",
+      "trigger_spell": 807392,
+      "metric": "aura",
+      "fields": {
+        "spell": 707478
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 8500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92128
+      ],
+      "forced_roll": 706239,
+      "target": "caster",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 1000,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707478,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "$707478d = 8000 ms from the strike (1 s into the read)."
+    },
+    {
+      "spell": 707325,
+      "name": "Flames of Fate: three Echo casts are affected",
+      "kind": "metric_delta",
+      "variant": "three_echo_crits",
+      "label_suffix": "three_echo_crits",
+      "quote": "Your Aspect's Blessing now affects $s1 additional casts of Echo of Nozdormu,",
+      "trigger_spell": 567590,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 567590,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        802168
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802168,
+        567590,
+        567590,
+        572806
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 2500,
+      "expire_ms": 2000,
+      "observe_source": "Natural crits off: one critical Echo after the blessing without the talent, three with it (1 + 3 cumulated)."
+    },
+    {
+      "spell": 707325,
+      "name": "Flames of Fate: the fourth Echo is not affected",
+      "kind": "metric_delta",
+      "variant": "fourth_unaffected",
+      "label_suffix": "fourth_unaffected",
+      "quote": "Your Aspect's Blessing now affects $s1 additional casts of Echo of Nozdormu,",
+      "trigger_spell": 567590,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 567590,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        802168,
+        707325
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        802168,
+        567590,
+        567590,
+        567590,
+        572806
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy",
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 3500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 2500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 567590,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "landed hits of 567590"
+          }
+        ]
+      },
+      "observe_source": "Four Echo casts after the blessing with the talent: three critical, the fourth is not."
+    },
+    {
+      "spell": 707325,
+      "name": "Flames of Fate: Aspect's Blessing cooldown doubled",
+      "kind": "metric_delta",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "but its cooldown is doubled, and its mana cost is increased by $s3%.",
+      "trigger_spell": 802168,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 802168
+      },
+      "before_expected": 59000,
+      "expected": 119000,
+      "wait_ms": 1000,
+      "void_on_cast_failure": true,
+      "gate_spell": 707325,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 600,
+      "observe_source": "60000 -> 120000 (DBC +60000)."
+    },
+    {
+      "spell": 707325,
+      "name": "Flames of Fate: recast refused at 61 s",
+      "kind": "metric_delta",
+      "variant": "not_ready_at_61s",
+      "label_suffix": "not_ready_at_61s",
+      "quote": "but its cooldown is doubled, and its mana cost is increased by $s3%.",
+      "trigger_spell": 802168,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802168
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "wait_ms": 1000,
+      "gate_spell": 707325,
+      "setup_casts": [
+        802168
+      ],
+      "setup_wait_ms": 61000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 62000,
+      "observe_source": "Without the talent the second cast at 61 s lands (2 casts); with it it is refused (3 cumulated)."
+    },
+    {
+      "spell": 707325,
+      "name": "Flames of Fate: mana cost +50%",
+      "kind": "metric_delta",
+      "variant": "mana_cost",
+      "label_suffix": "mana_cost",
+      "quote": "but its cooldown is doubled, and its mana cost is increased by $s3%.",
+      "trigger_spell": 802168,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1032,
+      "expected": 941,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_spell": 707325,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 2,
+      "expire_ms": 1000,
+      "observe_source": "15% of base mana 1213 = 181 without the talent, +50% with it."
+    },
+    {
+      "spell": 802164,
+      "name": "Draconic Rage: Dragon's Wrath on every enemy with Blaze",
+      "kind": "metric_delta",
+      "variant": "blazed_enemies",
+      "label_suffix": "blazed_enemies",
+      "quote": "Consuming Embers now has a $h% chance to trigger Dragon's Wrath on all enemies affected by Blaze.",
+      "trigger_spell": 807536,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802173,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "area_sum": true,
+      "learn": [
+        704813,
+        503237
+      ],
+      "gate_spell": 802164,
+      "forced_roll": 802164,
+      "area_dummies": [
+        5.0,
+        30.0
+      ],
+      "setup_casts": [
+        503237
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "target": "dummy",
+      "setup_wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "expire_ms": 20000,
+      "observe_source": "Blaze held by the primary and spread to the 5 yd enemy by Lava Shard with Overwhelming Flames 704813; the 30 yd enemy has none. No Ember is consumed by the setup. Roll forced. One Ember consumed: one 802173 hit on each of the two Blazed enemies, 2 over the three enemies."
+    },
+    {
+      "spell": 802164,
+      "name": "Draconic Rage: the second Blazed enemy is hit",
+      "kind": "metric_delta",
+      "variant": "blazed_second",
+      "label_suffix": "blazed_second",
+      "quote": "Consuming Embers now has a $h% chance to trigger Dragon's Wrath on all enemies affected by Blaze.",
+      "trigger_spell": 807536,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802173,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        704813,
+        503237
+      ],
+      "gate_spell": 802164,
+      "forced_roll": 802164,
+      "area_dummies": [
+        5.0,
+        30.0
+      ],
+      "setup_casts": [
+        503237
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "target": "dummy",
+      "setup_wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "expire_ms": 20000,
+      "observe_source": "Blaze held by the primary and spread to the 5 yd enemy by Lava Shard with Overwhelming Flames 704813; the 30 yd enemy has none. No Ember is consumed by the setup. Roll forced. One Ember consumed: 1 hit on the 5 yd enemy."
+    },
+    {
+      "spell": 802164,
+      "name": "Draconic Rage: the enemy without Blaze is not hit",
+      "kind": "metric_delta",
+      "variant": "unblazed_spared",
+      "label_suffix": "unblazed_spared",
+      "quote": "Consuming Embers now has a $h% chance to trigger Dragon's Wrath on all enemies affected by Blaze.",
+      "trigger_spell": 807536,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802173,
+        "target": "area2"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        704813,
+        503237
+      ],
+      "gate_spell": 802164,
+      "forced_roll": 802164,
+      "area_dummies": [
+        5.0,
+        30.0
+      ],
+      "setup_casts": [
+        503237
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "target": "dummy",
+      "setup_wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "expire_ms": 20000,
+      "observe_source": "Blaze held by the primary and spread to the 5 yd enemy by Lava Shard with Overwhelming Flames 704813; the 30 yd enemy has none. No Ember is consumed by the setup. Roll forced. One Ember consumed: 0 hit on the 30 yd enemy."
+    },
+    {
+      "spell": 802164,
+      "name": "Draconic Rage: no Ember consumed, no Dragon's Wrath",
+      "kind": "metric_delta",
+      "variant": "blazed_setup_only",
+      "label_suffix": "blazed_setup_only",
+      "quote": "Consuming Embers now has a $h% chance to trigger Dragon's Wrath on all enemies affected by Blaze.",
+      "trigger_spell": 807392,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802173,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "area_sum": true,
+      "learn": [
+        704813,
+        503237
+      ],
+      "gate_spell": 802164,
+      "forced_roll": 802164,
+      "area_dummies": [
+        5.0,
+        30.0
+      ],
+      "setup_casts": [
+        503237
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "target": "dummy",
+      "setup_wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "expire_ms": 20000,
+      "observe_source": "Blaze held by the primary and spread to the 5 yd enemy by Lava Shard with Overwhelming Flames 704813; the 30 yd enemy has none. No Ember is consumed by the setup. Roll forced. The read cast generates instead of consuming: 0."
+    },
+    {
+      "spell": 802164,
+      "name": "Draconic Rage: no Blaze, no Dragon's Wrath",
+      "kind": "metric_delta",
+      "variant": "no_blaze_none",
+      "label_suffix": "no_blaze_none",
+      "quote": "Consuming Embers now has a $h% chance to trigger Dragon's Wrath on all enemies affected by Blaze.",
+      "trigger_spell": 807536,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802173,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        802164
+      ],
+      "forced_roll": 802164,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Roll forced, enemy without Blaze: 0."
+    },
+    {
+      "spell": 802780,
+      "name": "Aspect of Earth: the third combined cast grants it",
+      "kind": "metric_delta",
+      "variant": "third_cast",
+      "label_suffix": "third_cast",
+      "quote": "Every 3rd combined cast of Flames of Neltharion or Echo of Nozdormu now grants Aspect of Earth for $807400d.",
+      "trigger_spell": 567590,
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 807400
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        572622
+      ],
+      "gate_spell": 802780,
+      "target": "dummy",
+      "setup_casts": [
+        572622,
+        572622,
+        572806
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 3500,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          803712,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2500,
+      "expire_ms": 16000,
+      "observe_source": "Two Flames of Neltharion then one Echo of Nozdormu: 807400 applied once with the talent, never without."
+    },
+    {
+      "spell": 802780,
+      "name": "Aspect of Earth: two casts grant nothing",
+      "kind": "metric_delta",
+      "variant": "two_casts_none",
+      "label_suffix": "two_casts_none",
+      "quote": "Every 3rd combined cast of Flames of Neltharion or Echo of Nozdormu now grants Aspect of Earth for $807400d.",
+      "trigger_spell": 572622,
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 807400
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        802780
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        567590,
+        572806
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 3500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          803712,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572622,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "landed hits of 572622"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 567590,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "landed hits of 567590"
+          }
+        ]
+      },
+      "observe_source": "Two combined casts: no 807400."
+    },
+    {
+      "spell": 802780,
+      "name": "Aspect of Earth: the real third cast leads to a volcano",
+      "kind": "metric_delta",
+      "variant": "real_volcano",
+      "label_suffix": "real_volcano",
+      "quote": "Every 3rd combined cast of Flames of Neltharion or Echo of Nozdormu now grants Aspect of Earth for $807400d.",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807540,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 9000,
+      "void_on_cast_failure": true,
+      "learn": [
+        572622,
+        802780
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        572622,
+        572622,
+        572622,
+        572806
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 3500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          803712,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2500,
+      "observe_source": "Three real casts then a fourth Flames of Neltharion: 807540 deals damage under the target."
+    },
+    {
+      "spell": 807400,
+      "name": "Volcano min tick at 0 spell power in 234..237",
+      "kind": "metric_delta",
+      "variant": "tick_sp0_min",
+      "label_suffix": "tick_sp0_min",
+      "quote": "Creates a volcano beneath the primary target that erupts dealing ${$807540m1+$SP*.11} Fire Damage,",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 807540,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 234,
+      "wait_ms": 9000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807400,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 234,
+      "after_at_most": 237,
+      "gate_spell": 802780,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "observe_source": "DBC 807540 roll 293..297 at level 60 (base 291 + 1 level point, die 5) + 0.11 x 0, x 0.8."
+    },
+    {
+      "spell": 807400,
+      "name": "Volcano max tick at 0 spell power in 234..237",
+      "kind": "metric_delta",
+      "variant": "tick_sp0_max",
+      "label_suffix": "tick_sp0_max",
+      "quote": "Creates a volcano beneath the primary target that erupts dealing ${$807540m1+$SP*.11} Fire Damage,",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 807540,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 234,
+      "wait_ms": 9000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807400,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 234,
+      "after_at_most": 237,
+      "gate_spell": 802780,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "observe_source": "DBC 807540 roll 293..297 at level 60 (base 291 + 1 level point, die 5) + 0.11 x 0, x 0.8."
+    },
+    {
+      "spell": 807400,
+      "name": "Volcano min tick at 1000 spell power in 322..325",
+      "kind": "metric_delta",
+      "variant": "tick_sp1000_min",
+      "label_suffix": "tick_sp1000_min",
+      "quote": "Creates a volcano beneath the primary target that erupts dealing ${$807540m1+$SP*.11} Fire Damage,",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 807540,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 322,
+      "wait_ms": 9000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807400,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 322,
+      "after_at_most": 325,
+      "gate_spell": 802780,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "observe_source": "DBC 807540 roll 293..297 at level 60 (base 291 + 1 level point, die 5) + 0.11 x 1000, x 0.8."
+    },
+    {
+      "spell": 807400,
+      "name": "Volcano max tick at 1000 spell power in 322..325",
+      "kind": "metric_delta",
+      "variant": "tick_sp1000_max",
+      "label_suffix": "tick_sp1000_max",
+      "quote": "Creates a volcano beneath the primary target that erupts dealing ${$807540m1+$SP*.11} Fire Damage,",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 807540,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 322,
+      "wait_ms": 9000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807400,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 322,
+      "after_at_most": 325,
+      "gate_spell": 802780,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "observe_source": "DBC 807540 roll 293..297 at level 60 (base 291 + 1 level point, die 5) + 0.11 x 1000, x 0.8."
+    },
+    {
+      "spell": 807400,
+      "name": "Volcano: 5 eruptions over 6 s",
+      "kind": "metric_delta",
+      "variant": "ticks",
+      "label_suffix": "ticks",
+      "quote": "repeating every $807540t1 sec for $807540d.",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807540,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 12000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807400,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 802780,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "observe_source": "$807540d 6 s, period 1.5 s with the initial tick (AttributesEx5 0x200): 5 hits."
+    },
+    {
+      "spell": 807400,
+      "name": "Volcano: one eruption every 1.5 s",
+      "kind": "metric_delta",
+      "variant": "period",
+      "label_suffix": "period",
+      "quote": "repeating every $807540t1 sec for $807540d.",
+      "trigger_spell": 572622,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807540,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 4200,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807400,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 802780,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "observe_source": "Two ticks at 2.2 s after the cast started (cast 2 s, then tick at apply and 1.5 s later is not yet due)."
+    },
+    {
+      "spell": 807400,
+      "name": "Volcano: 1 Heat per damage event",
+      "kind": "metric_delta",
+      "variant": "heat_per_tick",
+      "label_suffix": "heat_per_tick",
+      "quote": "Damage dealt by the volcano generates 1 Heat",
+      "trigger_spell": 572622,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 12000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807400,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 802780,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "observe_source": "One enemy, 5 eruptions: 5 Heat."
+    },
+    {
+      "spell": 807400,
+      "name": "Volcano: 1 Heat per damage event, two enemies",
+      "kind": "metric_delta",
+      "variant": "heat_two_targets",
+      "label_suffix": "heat_two_targets",
+      "quote": "Damage dealt by the volcano generates 1 Heat",
+      "trigger_spell": 572622,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 12000,
+      "void_on_cast_failure": true,
+      "area_dummies": [
+        4.0
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807400,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 807540,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 5,
+            "tolerance": 0,
+            "source": "landed hits of 807540"
+          }
+        ]
+      },
+      "gate_spell": 802780,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "observe_source": "Two enemies inside the volcano, 5 eruptions each: 10 Heat."
+    },
+    {
+      "spell": 807400,
+      "name": "Volcano: one mana gain per damage event",
+      "kind": "metric_delta",
+      "variant": "mana_ticks",
+      "label_suffix": "mana_ticks",
+      "quote": "and $807402s2% of your missing mana.",
+      "trigger_spell": 572622,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 807402,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 12000,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807400,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 802780,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "observe_source": "5 eruptions: 5 energizes of 807402."
+    },
+    {
+      "spell": 504750,
+      "name": "Aspect of Time: 33% on Flames of Neltharion damage",
+      "kind": "flat_chance_rate",
+      "variant": "rate_neltharion",
+      "label_suffix": "rate_neltharion",
+      "quote": "Damage dealt by Echo of Nozdormu and Flames of Neltharion now has a $h% chance to cast an additional time for $s1% of the damage dealt.",
+      "chance_pct": 33,
+      "talents": [
+        504750
+      ],
+      "trigger_spell": 572622,
+      "trigger_target": "dummy",
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 2100
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 572622,
+        "target": "dummy",
+        "also_spells": [
+          503864
+        ]
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 503864
+      },
+      "cycles": 195,
+      "unlearned_cycles": 16,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "single-target casts at the own dummy of each stream",
+        "wards": []
+      },
+      "attempt_auras": [
+        {
+          "spell": 807533,
+          "stacks": 3,
+          "source": "fixture reset before every attempt"
+        },
+        {
+          "spell": 573284,
+          "stacks": 1,
+          "source": "fixture reset before every attempt"
+        }
+      ],
+      "cast_power": 1213,
+      "observe_source": "DBC 504750 ProcChance 33 ($h): trials are the Flames of Neltharion and 503864 hits (a copy rolls again, the fourth does not: 0.8% of trials). Invoke 573284 makes each cast instant."
+    },
+    {
+      "spell": 504750,
+      "name": "Aspect of Time: Echo of Nozdormu damage triggers the extra cast",
+      "kind": "metric_delta",
+      "variant": "echo_triggers",
+      "label_suffix": "echo_triggers",
+      "quote": "Damage dealt by Echo of Nozdormu and Flames of Neltharion now has a $h% chance to cast an additional time for $s1% of the damage dealt.",
+      "trigger_spell": 567590,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503864,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 6000,
+      "void_on_cast_failure": true,
+      "learn": [
+        800792,
+        520937,
+        504750
+      ],
+      "forced_roll": 504750,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "observe_source": "Roll forced: an Echo of Nozdormu hit casts 503864 (4 hits with the chain)."
+    },
+    {
+      "spell": 520770,
+      "name": "Aspect of Eternity: 20% on Aspect of Time damage",
+      "kind": "flat_chance_rate",
+      "variant": "rate",
+      "label_suffix": "rate",
+      "quote": "In addition, damage dealt by Echo of Nozdormu or Aspect of Time now has a $h% chance to guarantee your next Blaze within $520927d to critically strike",
+      "chance_pct": 20,
+      "talents": [
+        520770
+      ],
+      "trigger_spell": 503864,
+      "trigger_target": "dummy",
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 150
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 503864,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 520927
+      },
+      "cycles": 145,
+      "unlearned_cycles": 16,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "single-target casts at the own dummy of each stream",
+        "wards": []
+      },
+      "attempt_auras": [
+        {
+          "spell": 520927,
+          "stacks": 0,
+          "source": "fixture reset before every attempt"
+        }
+      ],
+      "observe_source": "DBC 520770 ProcChance 20 ($h): one 503864 hit (cast by id) is a trial, a cast of 520927 the event."
+    },
+    {
+      "spell": 705559,
+      "name": "Wild Magic: 50% on Dragon's Wrath damage",
+      "kind": "flat_chance_rate",
+      "variant": "rate",
+      "label_suffix": "rate",
+      "quote": "Damage dealt by Dragon's Wrath now has a $707651h% chance to become unstable,",
+      "chance_pct": 50,
+      "talents": [
+        705559
+      ],
+      "trigger_spell": 802173,
+      "trigger_target": "dummy",
+      "layout": [
+        {
+          "do": "setup",
+          "wait_ms": 6500
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 150
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 802173,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 804103
+      },
+      "cycles": 145,
+      "unlearned_cycles": 16,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "single-target casts at the own dummy of each stream",
+        "wards": []
+      },
+      "attempt_auras": [],
+      "setup": {
+        "spell": 572806,
+        "target": "caster",
+        "every": 1000
+      },
+      "observe_source": "DBC 707651 ProcChance 50 ($707651h): one Dragon's Wrath hit is a trial, a cast of 804103 the event. The talent applies 707651 on its 5 s period: one 6.5 s wait before the first cast."
+    },
+    {
+      "spell": 802164,
+      "name": "Draconic Rage: 25% on consuming an Ember",
+      "kind": "flat_chance_rate",
+      "variant": "rate",
+      "label_suffix": "rate",
+      "quote": "Consuming Embers now has a $h% chance to trigger Dragon's Wrath on all enemies affected by Blaze.",
+      "chance_pct": 25,
+      "talents": [
+        802164
+      ],
+      "trigger_spell": 807536,
+      "trigger_target": "caster",
+      "layout": [
+        {
+          "do": "setup",
+          "wait_ms": 1600
+        },
+        {
+          "do": "start"
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 150
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 807536
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 802173
+      },
+      "cycles": 84,
+      "unlearned_cycles": 16,
+      "trials_per_cycle": 1,
+      "parts": 32,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "single-target casts at the own dummy of each stream",
+        "wards": []
+      },
+      "attempt_auras": [
+        {
+          "spell": 807533,
+          "stacks": 3,
+          "source": "fixture reset before every attempt"
+        }
+      ],
+      "learn": [
+        572160
+      ],
+      "setup": {
+        "spell": 572160,
+        "target": "dummy",
+        "every": 1,
+        "power": 1213,
+        "verify_aura": true,
+        "auras": [
+          {
+            "spell": 807533,
+            "stacks": 3,
+            "source": "Blaze needs an Ember"
+          }
+        ]
+      },
+      "observe_source": "DBC 802164 ProcChance 25 ($h): one Ember consumed (807536 through Resource()) is a trial; the Blaze on the dummy makes a proc one cast of 802173."
     }
   ],
   "player_observations": [],
