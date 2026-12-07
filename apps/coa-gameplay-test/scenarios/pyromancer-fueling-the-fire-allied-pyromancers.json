@@ -1,0 +1,414 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: allied Pyromancers fuel the holder's Roaring Pyre and Phoenix (Fueling the Fire, claim 375)",
+  "contract": [
+    "Fueling the Fire 806747 reads 'Allied Pyromancers can also fuel the fire with your Roaring Pyre and Phoenix.'",
+    "Server DBC 806747 effect 190 puts the proc aura (trigger 806749) on the talent holder's summons, so the talent",
+    "belongs to the summon's owner. Lot G1 measured twice that the server asked the Ember Touch caster for the",
+    "talent: a grouped Pyromancer without it fuelled nothing on the holder's Phoenix 50258 or Roaring Pyre 50359,",
+    "and a holder fuelled a non-holder's creature (mentor M-2g-12, fix F34). The class hook now asks the creature's",
+    "owner for 806747 and casts 806749 as that owner. Two grouped level 60 Pyromancers at the shared spawn:",
+    "'holder' learns 806747, 'ally' does not. The holder summons a Phoenix and a Roaring Pyre (with 3 Embers), the",
+    "ally its own Phoenix; before every cast the caster's mana is set to its level 60 base mana 1213",
+    "(player_class_stats). Before every Ember Touch 572894 the caster gets 3 Embers 807533 and the ally is set to",
+    "1000/100000 health; each cast's SPELL_GO is asserted. 806749 heals the holder's raid around the creature (cap",
+    "12), so every eruption cast by the holder logs exactly one heal on the ally. Arm a: the ally casts Ember Touch",
+    "on the holder's Phoenix, then on the holder's Pyre: one holder heal on the ally each (1 then 2), none cast by",
+    "the ally. Arm b: the holder casts it on the ally's Phoenix: the holder's count stays 2 and the ally casts",
+    "none. Control: the holder on its own Phoenix: 3."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "holder",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "label": "The ally Pyromancer joins the holder's group",
+      "actor": "holder",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "holder",
+      "spell": 806747
+    },
+    {
+      "action": "learn",
+      "actor": "holder",
+      "spell": 800796
+    },
+    {
+      "action": "learn",
+      "actor": "holder",
+      "spell": 704278
+    },
+    {
+      "action": "learn",
+      "actor": "holder",
+      "spell": 572894
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 800796
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 572894
+    },
+    {
+      "action": "set_power",
+      "actor": "holder",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "The holder summons its Phoenix",
+      "actor": "holder",
+      "spell": 800796,
+      "target": "holder"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the holder owns one Phoenix",
+      "actor": "holder",
+      "metric": "owned_creature_count",
+      "entry": 50258,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "holder",
+      "spell": 704278
+    },
+    {
+      "action": "set_aura",
+      "label": "Roaring Pyre needs an Ember 807533",
+      "actor": "holder",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_power",
+      "actor": "holder",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "The holder raises its Roaring Pyre at its feet",
+      "actor": "holder",
+      "spell": 704278,
+      "destination_unit": "holder"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the holder owns one Roaring Pyre",
+      "actor": "holder",
+      "metric": "owned_creature_count",
+      "entry": 50359,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "The ally summons its own Phoenix",
+      "actor": "ally",
+      "spell": 800796,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ally owns one Phoenix",
+      "actor": "ally",
+      "metric": "owned_creature_count",
+      "entry": 50258,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "The creatures settle beside their owners",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Before any Ember Touch the holder has cast no eruption on the ally",
+      "actor": "holder",
+      "metric": "spell_heal_count",
+      "spell": 806749,
+      "target": "ally",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Before any Ember Touch the ally has cast no eruption",
+      "actor": "ally",
+      "metric": "spell_heal_count",
+      "spell": 806749,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ally",
+      "spell": 572894
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "Arm a: the ally without the talent casts Ember Touch on the holder's Phoenix",
+      "actor": "ally",
+      "spell": 572894,
+      "target_owner": "holder",
+      "target_owned_entry": 50258
+    },
+    {
+      "action": "wait",
+      "label": "Ember Touch and any eruption settle",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ally's Ember Touch reached the holder's Phoenix",
+      "actor": "ally",
+      "metric": "spell_go_count",
+      "spell": 572894,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "THE FIX arm a: the holder's Phoenix erupts for its owner and heals the ally",
+      "actor": "holder",
+      "metric": "spell_heal_count",
+      "spell": 806749,
+      "target": "ally",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "THE FIX arm a: the eruption is the owner's, the ally casts none",
+      "actor": "ally",
+      "metric": "spell_heal_count",
+      "spell": 806749,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ally",
+      "spell": 572894
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "Arm a: the ally without the talent casts Ember Touch on the holder's Roaring Pyre",
+      "actor": "ally",
+      "spell": 572894,
+      "target_owner": "holder",
+      "target_owned_entry": 50359
+    },
+    {
+      "action": "wait",
+      "label": "Ember Touch and any eruption settle",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ally's Ember Touch reached the holder's Roaring Pyre",
+      "actor": "ally",
+      "metric": "spell_go_count",
+      "spell": 572894,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "THE FIX arm a: the holder's Roaring Pyre erupts for its owner and heals the ally",
+      "actor": "holder",
+      "metric": "spell_heal_count",
+      "spell": 806749,
+      "target": "ally",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "THE FIX arm a: the ally still casts no eruption",
+      "actor": "ally",
+      "metric": "spell_heal_count",
+      "spell": 806749,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "holder",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "holder",
+      "spell": 572894
+    },
+    {
+      "action": "set_power",
+      "actor": "holder",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "Arm b: the holder casts Ember Touch on the ally's Phoenix",
+      "actor": "holder",
+      "spell": 572894,
+      "target_owner": "ally",
+      "target_owned_entry": 50258
+    },
+    {
+      "action": "wait",
+      "label": "Ember Touch and any eruption settle",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the holder's Ember Touch reached the ally's Phoenix",
+      "actor": "holder",
+      "metric": "spell_go_count",
+      "spell": 572894,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "THE FIX arm b: a Phoenix whose owner lacks the talent gives the holder no eruption",
+      "actor": "holder",
+      "metric": "spell_heal_count",
+      "spell": 806749,
+      "target": "ally",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "THE FIX arm b: nor its owner",
+      "actor": "ally",
+      "metric": "spell_heal_count",
+      "spell": 806749,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "holder",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "holder",
+      "spell": 572894
+    },
+    {
+      "action": "set_power",
+      "actor": "holder",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "Control: the holder casts Ember Touch on its own Phoenix",
+      "actor": "holder",
+      "spell": 572894,
+      "target_owner": "holder",
+      "target_owned_entry": 50258
+    },
+    {
+      "action": "wait",
+      "label": "Ember Touch and any eruption settle",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the holder's Ember Touch reached its own Phoenix",
+      "actor": "holder",
+      "metric": "spell_go_count",
+      "spell": 572894,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the holder's own Phoenix still erupts",
+      "actor": "holder",
+      "metric": "spell_heal_count",
+      "spell": 806749,
+      "target": "ally",
+      "equals": 3
+    }
+  ]
+}

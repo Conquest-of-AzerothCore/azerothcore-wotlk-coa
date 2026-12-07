@@ -495,11 +495,9 @@ void Refresh(Player* player)
 void StartDash(Player* player)
 {
     auto& state = State(player);
-    state.dashPrevious = player->GetPosition();
-    state.dashMs = 2000;
-    state.dashHits.clear();
     player->RemoveMovementImpairingAuras(true);
     player->RemoveAurasByType(SPELL_AURA_MOD_STUN);
+    Cast(player, player, 803459);
     float forward = player->HasUnitMovementFlag(MOVEMENTFLAG_BACKWARD)  ? -1
                     : player->HasUnitMovementFlag(MOVEMENTFLAG_FORWARD) ? 1
                                                                         : 0;
@@ -538,27 +536,6 @@ void UpdateDash(Player* player, uint32 diff)
         if (!state.surgeMs)
             player->UpdateSpeed(MOVE_RUN, true);
     }
-    if (!state.dashMs)
-        return;
-    float dx = player->GetPositionX() - state.dashPrevious.GetPositionX();
-    float dy = player->GetPositionY() - state.dashPrevious.GetPositionY();
-    float length = dx * dx + dy * dy;
-    if (player->IsAlive() && length > .0001f && length < 2500)
-        for (Unit* target : Nearby(player, std::sqrt(length) + 3))
-        {
-            float t = length ? std::clamp(((target->GetPositionX() - state.dashPrevious.GetPositionX()) * dx +
-                                           (target->GetPositionY() - state.dashPrevious.GetPositionY()) * dy) /
-                                              length,
-                                          0.0f, 1.0f)
-                             : 0;
-            if (target->GetExactDist2d(state.dashPrevious.GetPositionX() + dx * t,
-                                       state.dashPrevious.GetPositionY() + dy * t) <= 2 &&
-                std::abs(target->GetPositionZ() - player->GetPositionZ()) < 4 && player->IsValidAttackTarget(target) &&
-                player->IsWithinLOSInMap(target) && state.dashHits.insert(target->GetGUID()).second)
-                Cast(player, target, 803459);
-        }
-    state.dashPrevious = player->GetPosition();
-    state.dashMs = state.dashMs > diff && player->IsAlive() ? state.dashMs - diff : 0;
 }
 }
 namespace

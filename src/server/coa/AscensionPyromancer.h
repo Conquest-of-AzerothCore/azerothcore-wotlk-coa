@@ -29,11 +29,8 @@ struct PyromancerState
     ObjectGuid phoenix, pyre;
     uint64 sequence = 0;
     uint32 aspectRemaining = 0, earth = 0, ignis = 0;
-    uint32 dashMs = 0;
     uint32 surgeMs = 0;
     float surgeRate = 0.0f;
-    Position dashPrevious;
-    std::set<ObjectGuid> dashHits;
     bool event = false, refreshing = false;
 };
 Player* Owner(Unit const* unit);

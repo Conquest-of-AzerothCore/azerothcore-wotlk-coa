@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Pyromancer: Shielded by Flames counts the whole critical heal, overheal included",
-  "contract": "Shielded by Flames 704275 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): 'Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.' ($s1 = 30). 704277 effect 0 is SPELL_AURA_SCHOOL_ABSORB with BasePoints -1, DieSides 1, RealPointsPerLevel 1.5, BaseLevel 29: its own level term is 46 at level 60 and stays (ruling Q-py-2 A, G-44); the scenario reads it from a fixture 704277 applied without a heal. Live logs (M-2c-5: 4,844 single-hit broken shields, 2,334 of them after a critical heal that was entirely overheal) size the shield on the whole logged heal. The caster has 100000 spell critical strike rating; the second healer carries 705109 at -100 so its heal cannot crit. All three players are grouped. Arm 1: a critical Ember Touch 572894 on the full-health ally (effective heal 0) applies 704277 with (absorb - 46) / heal between 0.298 and 0.3001, i.e. 30% of the whole heal within 1. Arm 2: the same on the damaged ally gives the same ratio. Arm 3: a non-critical heal on the damaged ally gives no shield. Before the fix the class sized the proc on the effective heal, so arm 1 gave no shield.",
+  "contract": "Shielded by Flames 704275 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): 'Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.' ($s1 = 30). 704277 effect 0 is SPELL_AURA_SCHOOL_ABSORB with BasePoints -1, DieSides 1, RealPointsPerLevel 1.5, BaseLevel 29: its own level term is 46 at level 60 and stays (ruling Q-py-2 A, G-44); the scenario reads it from a fixture 704277 applied without a heal. Owner answer Q-py-7 A (ADR 0038) adds int(0.30 x caster total Spirit): the caster's Spirit is pinned at 130.x by controls, so the share is 39 and the fixture is then set to 46 + 39 = 85 as the reference. Live logs (M-2c-5: 4,844 single-hit broken shields, 2,334 of them after a critical heal that was entirely overheal) size the shield on the whole logged heal. The caster has 100000 spell critical strike rating; the second healer carries 705109 at -100 so its heal cannot crit. All three players are grouped. Arm 1: a critical Ember Touch 572894 on the full-health ally (effective heal 0) applies 704277 with (absorb - 85) / heal between 0.298 and 0.3001, i.e. 30% of the whole heal within 1. Arm 2: the same on the damaged ally gives the same ratio. Arm 3: a non-critical heal on the damaged ally gives no shield. Before the fix the class sized the proc on the effective heal, so arm 1 gave no shield.",
   "timeout_ms": 60000,
   "players": [
     {
@@ -51,6 +51,23 @@
       "spell": 704275
     },
     {
+      "action": "assert",
+      "label": "CONTROL: the caster's Spirit is 130",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 4,
+      "equals": 130
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster's exact Spirit lies in [130, 130.99], so int(0.30 x Spirit) is 39",
+      "actor": "caster",
+      "metric": "stat_exact",
+      "stat": 4,
+      "min": 130,
+      "max": 130.99
+    },
+    {
       "action": "learn",
       "actor": "healer",
       "spell": 572894
@@ -81,15 +98,6 @@
       "stacks": 1
     },
     {
-      "action": "snapshot",
-      "label": "level_term",
-      "actor": "healer",
-      "metric": "aura_amount",
-      "spell": 704277,
-      "effect": 0,
-      "save_as": "level_term"
-    },
-    {
       "action": "assert",
       "label": "CONTROL: 704277 applied without a heal holds its own level term, 46 at level 60 (BasePoints -1, DieSides 1, 1.5 per level from 29)",
       "actor": "healer",
@@ -97,6 +105,24 @@
       "spell": 704277,
       "effect": 0,
       "equals": 46
+    },
+    {
+      "action": "set_aura",
+      "label": "Reference: level term 46 + int(0.30 x 130.x Spirit) = 46 + 39",
+      "actor": "healer",
+      "spell": 704277,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 85
+    },
+    {
+      "action": "snapshot",
+      "label": "level_and_spirit",
+      "actor": "healer",
+      "metric": "aura_amount",
+      "spell": 704277,
+      "effect": 0,
+      "save_as": "level_and_spirit"
     },
     {
       "action": "set_aura",
@@ -176,12 +202,12 @@
     },
     {
       "action": "assert",
-      "label": "The shield is 30% of the whole heal plus the level term (within 1)",
+      "label": "The shield is 30% of the whole heal plus the level term and 30% of the caster's Spirit (within 1)",
       "actor": "ally",
       "metric": "aura_amount",
       "spell": 704277,
       "effect": 0,
-      "relative_to": "level_term",
+      "relative_to": "level_and_spirit",
       "ratio_to": "heal_full",
       "min": 0.298,
       "max": 0.3001
@@ -258,12 +284,12 @@
     },
     {
       "action": "assert",
-      "label": "The same heal on a damaged ally gives the same shield: 30% of the heal plus the level term",
+      "label": "The same heal on a damaged ally gives the same shield: 30% of the heal plus the level term and 30% of the caster's Spirit",
       "actor": "ally",
       "metric": "aura_amount",
       "spell": 704277,
       "effect": 0,
-      "relative_to": "level_term",
+      "relative_to": "level_and_spirit",
       "ratio_to": "heal_damaged",
       "min": 0.298,
       "max": 0.3001
