@@ -1,35 +1,35 @@
 {
   "schema": 1,
   "name": "Pyromancer percent cooldown cuts take a share of the full cooldown (owner ruling Q-py-1 B)",
-  "contract": "Owner ruling Q-py-1 B: a percent cooldown cut removes that percentage of the spell's full cooldown, not of the time left. Draconic Invocation 802119 has RecoveryTime 180000. Echo of Nozdormu 802174 cuts every learned spell by 5% ($802804s1, the ability loop in AscensionPyromancerAbilities.cpp); Black Magic 520381 cuts Draconic Invocation by $520824s1 = 3% on a Heat gain, once per second (ReducePercent in AscensionPyromancer.cpp), driven here by the class helper Generate 5 Heat 807392. Four Pyromancers start the cooldown together; the control never cuts it, so each reading relative to the control removes the natural decay. One Echo right after the start and one at about half time each remove 9000 ms; one Black Magic cut at the start and two at half time remove 3 x 5400 ms. Under the old remaining-time reading the half-time Echo removes about 4500 ms and the Black Magic series about 10600 ms.",
+  "contract": "Owner ruling Q-py-1 B: a percent cooldown cut removes that percentage of the spell's full cooldown, not of the time left. Draconic Invocation 802119 has RecoveryTime 180000. Echo of Nozdormu (talent 520937 turns Explode 800792 into the level 60 rank 567590) cuts every learned spell by 5% ($802804s1, the ability loop in AscensionPyromancerAbilities.cpp); Black Magic 520381 cuts Draconic Invocation by $520824s1 = 3% on a Heat gain, once per second (ReducePercent in AscensionPyromancer.cpp), driven here by the class helper Generate 5 Heat 807392. Four Pyromancers start the cooldown together; the control never cuts it, so each reading relative to the control removes the natural decay. One Echo right after the start and one at about half time each remove 9000 ms; one Black Magic cut at the start and two at half time remove 3 x 5400 ms. Under the old remaining-time reading the half-time Echo removes about 4500 ms and the Black Magic series about 10600 ms.",
   "timeout_ms": 150000,
   "players": [
     {
       "id": "control",
       "race": 1,
       "class": 24,
-      "level": 80,
+      "level": 60,
       "spell_hit_rating": 10000
     },
     {
       "id": "echo_early",
       "race": 1,
       "class": 24,
-      "level": 80,
+      "level": 60,
       "spell_hit_rating": 10000
     },
     {
       "id": "echo_late",
       "race": 1,
       "class": 24,
-      "level": 80,
+      "level": 60,
       "spell_hit_rating": 10000
     },
     {
       "id": "black_magic",
       "race": 1,
       "class": 24,
-      "level": 80,
+      "level": 60,
       "spell_hit_rating": 10000
     }
   ],
@@ -38,7 +38,7 @@
       "id": "echo_early_dummy",
       "owner": "echo_early",
       "entry": 36,
-      "level": 80,
+      "level": 60,
       "health": 1000000,
       "distance": 10
     },
@@ -46,7 +46,7 @@
       "id": "echo_late_dummy",
       "owner": "echo_late",
       "entry": 36,
-      "level": 80,
+      "level": 60,
       "health": 1000000,
       "distance": 10
     }
@@ -80,12 +80,40 @@
     {
       "action": "learn",
       "actor": "echo_early",
-      "spell": 802174
+      "spell": 800792
+    },
+    {
+      "action": "learn",
+      "actor": "echo_early",
+      "spell": 520937
+    },
+    {
+      "action": "assert",
+      "label": "echo_early: Echo of Nozdormu level 60 rank replaces Explode",
+      "actor": "echo_early",
+      "metric": "temporary_spell_replacement",
+      "spell": 800792,
+      "equals": 567590,
+      "within_ms": 3000
     },
     {
       "action": "learn",
       "actor": "echo_late",
-      "spell": 802174
+      "spell": 800792
+    },
+    {
+      "action": "learn",
+      "actor": "echo_late",
+      "spell": 520937
+    },
+    {
+      "action": "assert",
+      "label": "echo_late: Echo of Nozdormu level 60 rank replaces Explode",
+      "actor": "echo_late",
+      "metric": "temporary_spell_replacement",
+      "spell": 800792,
+      "equals": 567590,
+      "within_ms": 3000
     },
     {
       "action": "learn",
@@ -173,7 +201,7 @@
       "action": "cast",
       "label": "Echo of Nozdormu right after the cooldown starts",
       "actor": "echo_early",
-      "spell": 802174,
+      "spell": 567590,
       "target": "echo_early_dummy"
     },
     {
@@ -191,12 +219,12 @@
     },
     {
       "action": "assert",
-      "label": "Early Echo of Nozdormu cast succeeded",
+      "label": "Early Echo of Nozdormu was cast",
       "actor": "echo_early",
-      "metric": "cast_failure",
-      "spell": 802174,
-      "equals": 0,
-      "within_ms": 5000
+      "metric": "spell_cast_count",
+      "spell": 567590,
+      "within_ms": 5000,
+      "min": 1
     },
     {
       "action": "wait",
@@ -264,7 +292,7 @@
       "action": "cast",
       "label": "Echo of Nozdormu at half time",
       "actor": "echo_late",
-      "spell": 802174,
+      "spell": 567590,
       "target": "echo_late_dummy"
     },
     {
@@ -282,12 +310,12 @@
     },
     {
       "action": "assert",
-      "label": "Late Echo of Nozdormu cast succeeded",
+      "label": "Late Echo of Nozdormu was cast",
       "actor": "echo_late",
-      "metric": "cast_failure",
-      "spell": 802174,
-      "equals": 0,
-      "within_ms": 5000
+      "metric": "spell_cast_count",
+      "spell": 567590,
+      "within_ms": 5000,
+      "min": 1
     },
     {
       "action": "wait",

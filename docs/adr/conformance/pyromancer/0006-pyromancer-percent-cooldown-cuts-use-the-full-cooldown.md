@@ -45,12 +45,12 @@ casts (Aspect of Time echoes, #13859) are unchanged.
 Limit: a cooldown restored at login is stored with the time left at logout as its `maxduration`, so after a relog a
 cut takes the share of that time until the spell is cast again.
 
-Regression: `scenarios/pyromancer-percent-cooldown-cuts-full-cooldown.json`, level 80. Four Pyromancers start
-Draconic Invocation (180 s) together; a control never cuts it. Echo right after the start and Echo at about half
-time each remove 9000 ms; one Black Magic cut at the start and two at half time remove 3 x 5400 ms. The old reading
-gives about 4500 ms and 10600 ms at half time. The contracts of `pyromancer-fix-1390-expediting-power.json`,
-`pyromancer-echo-of-nozdormu-single-cut.json` and `pyromancer-5555-echo-of-nozdormu-cooldown.json` now describe the
-full cooldown; their bounds hold under both readings.
+Regression: `scenarios/pyromancer-percent-cooldown-cuts-full-cooldown.json`, level 60 (Echo cast as rank 567590 through
+talent 520937). Four Pyromancers start Draconic Invocation (180 s) together; a control never cuts it. Echo right after
+the start and Echo at about half time each remove 9000 ms; one Black Magic cut at the start and two at half time remove
+3 x 5400 ms. The old reading gives about 4500 ms and 10600 ms at half time. The contracts of
+`pyromancer-fix-1390-expediting-power.json`, `pyromancer-echo-of-nozdormu-single-cut.json` and
+`pyromancer-5555-echo-of-nozdormu-cooldown.json` now describe the full cooldown; their bounds hold under both readings.
 
 ## Consequences
 
