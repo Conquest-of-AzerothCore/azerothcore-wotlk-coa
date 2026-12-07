@@ -480,6 +480,54 @@
         }
       ],
       "proc_spell": 706434
+    },
+    {
+      "aura": 804828,
+      "name": "Never Strikes Twice?",
+      "tooltip": "Your |cFFFFFFFFElectrocute|r now has a $h% chance to strike again.",
+      "chance_token": "$h",
+      "baseline": true,
+      "band": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 501428
+      },
+      "trigger_text": "Your Electrocute",
+      "event_metric": "spell_cast_count",
+      "events_exclude_trigger_casts": true,
+      "proc_spell": 501428,
+      "events_per_proc": 1,
+      "trial_readings": [
+        {
+          "name": "triggering hits only",
+          "minus_events": true
+        }
+      ],
+      "base_mana_per_attempt": true,
+      "proc_spell_source": "Electrocute 501428 (instant, DmgClass 1): the script (AscensionStormbringerTalents.cpp:292-295) recasts the spell that hit with the triggered flag when the caster knows 804828, so the proc spell is Electrocute itself and the events are its casts less the completed player casts of the trigger. A triggered recast is excluded from the roll (spell->IsTriggered()), so a recast never rolls and never chains (M-1-5 W2 loops, W4 chance, W5 once per cast). Electrocute has TargetAuraState 13 (below 35% health) and no Electrocutioner is held: target_state_before_trials holds the dummy at 30% so the triggered recast is accepted (M-6-3 design 1).",
+      "handler": "AscensionStormbringerTalents.cpp:292-295: a landed non-triggered Electrocute (first rank of the chain 501428) with damage, caster knowing 804828, roll_chance_i(TalentProcChance(804828)) = the DBC ProcChance 25 (no spell_proc row, ProcFlags 0: the PROC_TRIGGER_SPELL effect never procs natively); CastSpell(target, same spell, triggered).",
+      "dbc": {
+        "804828": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "804828": {}
+      },
+      "internal_cooldown_ms": 0,
+      "min_parts": 24,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist"
+        }
+      ],
+      "target_state_before_trials": {
+        "wait_ms": 1000
+      }
     }
   ],
   "triggers": [],
@@ -11513,6 +11561,298 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Lightning Cage 560030 Effect[2] aura 107 op 5 (SPELLMOD_RANGE) BasePoints 34 + DieSides 1 = +35 on Shock word 0 2048 ('their range is doubled'). Brine 807111 RangeIndex 35 = 35 yd (SpellRange.dbc RangeMax 35): 35 yd before the cage, 70 yd right after casting 560030 (spell_max_range, use-time read)."
+    },
+    {
+      "spell": 704149,
+      "name": "Electrical Charge 704149 (three natural charges raise spell haste by 3 percent)",
+      "kind": "metric_delta",
+      "variant": "ec_haste_nat",
+      "label_suffix": "ec_haste_nat",
+      "quote": "Standing still grants you",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.970874,
+      "tolerance": 0.0005,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Electrical Charge 704149 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL amplitude 1000 ms; the script (aura_ascension_electrical_charge, AscensionStormbringerTalents.cpp:508-518) casts 800299 on each tick while the owner is not moving. 800299 Effect[0] aura 216 SPELL_AURA_HASTE_SPELLS BasePoints 0 + DieSides 1 = +1% per stack ($800299s1 = 1). Natural accumulation (ec_stacks proves exactly 3 charges 3300 ms after the learn): the cast speed multiplier reads 1 / 1.03 = 0.970874 against 1.0 before the learn; 4 charges would read 0.961538.",
+      "gate_spell": 704149
+    },
+    {
+      "spell": 570722,
+      "name": "Concentrated Static 570722 (Ride the Lightning restores 5 percent of maximum mana through the Discharge modifier)",
+      "kind": "metric_delta",
+      "variant": "ride_mana",
+      "label_suffix": "ride_mana",
+      "quote": "Casting Discharge now restores",
+      "trigger_spell": 800099,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 800099
+      },
+      "before_expected": 0.0,
+      "expected": 0.05,
+      "tolerance": 0.004,
+      "wait_ms": 500,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "gate_spell": 570722,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        0,
+        800,
+        800
+      ],
+      "disable_regeneration": true,
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "observe_source": "Ride the Lightning 800099 SpellFamilyFlags[1] = 4096 like Discharge ('Scales with modifiers to Discharge'); Effect[1] ENERGIZE_PCT BasePoints -1 + 1 = 0 percent of maximum mana; Concentrated Static 570722 Effect[0] ADD_FLAT_MODIFIER SPELLMOD_EFFECT2 +5 on that mask: 5 percent with the passive. Mana set to 800 before each cast (Ride costs ManaCostPercentage 30 of base mana 1535 = 460), regeneration off."
+    },
+    {
+      "spell": 705655,
+      "name": "Stormy Days 705655 (Conjure Storm periodic damage ticks 8 times in 12 seconds instead of 6)",
+      "kind": "metric_delta",
+      "variant": "storm_ticks",
+      "label_suffix": "storm_ticks",
+      "quote": "Increases the tick rate of",
+      "trigger_spell": 501420,
+      "target": "dummy",
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501420,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 7,
+      "expected": 16,
+      "wait_ms": 12600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Stormy Days 705655 Effect[0] ADD_PCT_MODIFIER misc 19 (SPELLMOD_ACTIVATION_TIME) BasePoints -26 + 1 = -25 percent on SpellFamilyFlags[2] 16 (Conjure Storm 501420 SpellFamilyFlags[2] = 48): the periodic damage amplitude of Effect[1] goes 2000 -> 1500 ms. Landed hits of 501420 on a dummy inside the area (spell_damage_count, 16255 -100% so none is critical) over the whole storm read 12600 ms after the cast (DurationIndex 29 = 12 s): the initial hit + 6 ticks = 7 without the passive, 1 + 8 ticks = 9 with it; the metric is cumulative over the scenario, so 7 before and 16 after the learn. M-5-3 design 1.",
+      "gate_spell": 705655,
+      "tolerance": 0,
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "spell": 707055,
+      "name": "Fulmination 707055 (Rank 1: Call Lightning critical chance +15 points against a Volt target)",
+      "kind": "metric_delta",
+      "variant": "crit_call",
+      "label_suffix": "crit_call",
+      "quote": "Increases the critical strike chance of",
+      "trigger_spell": 501409,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 501395,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "707055 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2), BasePoints 14 + 1 = +15, SpellClassMask word 0 134217728 = the family flags of Volt 501409, whose Effect[1] is aura 308 MOD_CRIT_CHANCE_FOR_CASTER BasePoints -1: the modifier raises that effect when Volt is applied. Critical chance of the caster (Player::SpellDoneCritChance then Unit::SpellTakenCritChance of the dummy, which adds aura 308 of Volt; metric spell_taken_crit_chance, M-5-4) for Call Lightning 501395 at the dummy after a real Volt cast, before and after a real learn of the passive.",
+      "gate_spell": 707055,
+      "expected_gain": 15
+    },
+    {
+      "spell": 707055,
+      "name": "Fulmination 707055 (Rank 1: Arm of Thorim critical chance +15 points against a Volt target)",
+      "kind": "metric_delta",
+      "variant": "crit_arm",
+      "label_suffix": "crit_arm",
+      "quote": "Increases the critical strike chance of",
+      "trigger_spell": 501409,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 567520,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "707055 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2), BasePoints 14 + 1 = +15, SpellClassMask word 0 134217728 = the family flags of Volt 501409, whose Effect[1] is aura 308 MOD_CRIT_CHANCE_FOR_CASTER BasePoints -1: the modifier raises that effect when Volt is applied. Critical chance of the caster (Player::SpellDoneCritChance then Unit::SpellTakenCritChance of the dummy, which adds aura 308 of Volt; metric spell_taken_crit_chance, M-5-4) for Arm of Thorim 567520 at the dummy after a real Volt cast, before and after a real learn of the passive.",
+      "gate_spell": 707055,
+      "expected_gain": 15
+    },
+    {
+      "spell": 707792,
+      "name": "Fulmination 707792 (Rank 2: Call Lightning critical chance +30 points against a Volt target)",
+      "kind": "metric_delta",
+      "variant": "crit_call",
+      "label_suffix": "crit_call",
+      "quote": "Increases the critical strike chance of",
+      "trigger_spell": 501409,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 501395,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "707792 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2), BasePoints 29 + 1 = +30, SpellClassMask word 0 134217728 = the family flags of Volt 501409, whose Effect[1] is aura 308 MOD_CRIT_CHANCE_FOR_CASTER BasePoints -1: the modifier raises that effect when Volt is applied. Critical chance of the caster (Player::SpellDoneCritChance then Unit::SpellTakenCritChance of the dummy, which adds aura 308 of Volt; metric spell_taken_crit_chance, M-5-4) for Call Lightning 501395 at the dummy after a real Volt cast, before and after a real learn of the passive.",
+      "gate_spell": 707792,
+      "expected_gain": 30
+    },
+    {
+      "spell": 707792,
+      "name": "Fulmination 707792 (Rank 2: Arm of Thorim critical chance +30 points against a Volt target)",
+      "kind": "metric_delta",
+      "variant": "crit_arm",
+      "label_suffix": "crit_arm",
+      "quote": "Increases the critical strike chance of",
+      "trigger_spell": 501409,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 567520,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "707792 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2), BasePoints 29 + 1 = +30, SpellClassMask word 0 134217728 = the family flags of Volt 501409, whose Effect[1] is aura 308 MOD_CRIT_CHANCE_FOR_CASTER BasePoints -1: the modifier raises that effect when Volt is applied. Critical chance of the caster (Player::SpellDoneCritChance then Unit::SpellTakenCritChance of the dummy, which adds aura 308 of Volt; metric spell_taken_crit_chance, M-5-4) for Arm of Thorim 567520 at the dummy after a real Volt cast, before and after a real learn of the passive.",
+      "gate_spell": 707792,
+      "expected_gain": 30
+    },
+    {
+      "spell": 707055,
+      "name": "Fulmination 707055 (control: Call Lightning critical chance unchanged against a target without Volt)",
+      "kind": "metric_delta",
+      "variant": "ctl_no_volt",
+      "label_suffix": "ctl_no_volt",
+      "quote": "Increases the critical strike chance of",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 501395,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of crit_call: the dummy is struck by a real Shock 504634 instead of Volt 501409, so no aura 308 of the caster is on it: the Call Lightning critical chance gains +0 with the passive.",
+      "gate_spell": 707055,
+      "expected_gain": 0
+    },
+    {
+      "spell": 707055,
+      "name": "Fulmination 707055 (control: Shock critical chance unchanged against a Volt target)",
+      "kind": "metric_delta",
+      "variant": "ctl_shock",
+      "label_suffix": "ctl_shock",
+      "quote": "Increases the critical strike chance of",
+      "trigger_spell": 501409,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 504634,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of crit_call: Shock 504634 is not in Fulmination's spell list (Call Lightning and Arm of Thorim): its critical chance at a Volt target gains +0 with the passive.",
+      "gate_spell": 707055,
+      "expected_gain": 0
     }
   ],
   "player_observations": [],
