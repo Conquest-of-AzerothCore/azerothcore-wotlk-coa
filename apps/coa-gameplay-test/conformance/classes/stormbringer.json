@@ -3155,6 +3155,100 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 705690,
+      "name": "Aethermancy Rank 1 (Invigorating Surge critical chance +20 points)",
+      "kind": "metric_delta",
+      "variant": "surge_crit",
+      "label_suffix": "surge_crit",
+      "quote": "Increases the critical strike chance of your Invigorating Surge by $s1%.",
+      "trigger_spell": 501475,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 501475,
+        "target": "caster"
+      },
+      "before_expected": 10.6051,
+      "expected": 30.6051,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "705690 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 19 + 1 = +20 on the family mask of Invigorating Surge 501475 (SpellFamilyFlags word 1 0x40000000). The engine critical chance of the caster for 501475 (Unit::SpellDoneCritChance, including spell modifiers) read before and after a real learn of the passive, around a real self cast of Surge (Static 100 and marker 681126 as fixtures, Moonkin Aura 24907 +5% spell crit as the base fixture): the gain is 20 points.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          24907,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705690,
+      "caster_health_pct": 50,
+      "expected_gain": 20
+    },
+    {
+      "spell": 705691,
+      "name": "Aethermancy Rank 2 (Invigorating Surge critical chance +40%)",
+      "kind": "metric_delta",
+      "variant": "surge_crit",
+      "label_suffix": "surge_crit",
+      "quote": "Increases the critical strike chance of your Invigorating Surge by $s1%.",
+      "trigger_spell": 501475,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 501475,
+        "target": "caster"
+      },
+      "before_expected": 10.6051,
+      "expected": 50.6051,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "705691 Effect[0] aura 108 ADD_PCT_MODIFIER misc 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 39 + 1 = +40% on the Invigorating Surge family mask (word 1 0xC0000000 includes 0x40000000). The engine critical chance of the caster for 501475 read before and after a real learn of Rank 2 alone around a real self cast of Surge: the engine adds the 40 points (measured 5.6051 -> 45.6051 in p47, not the x1.4 of a multiplicative reading), the tooltip number $s1 = 40; the base reading is the learn-contrast arm. Moonkin Aura 24907 (+5% spell crit, aura 57) is held as a fixture so the base reading reaches the 10% floor of the gain check.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          24907,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705691,
+      "caster_health_pct": 50,
+      "expected_gain": 40
     }
   ],
   "player_observations": [],
