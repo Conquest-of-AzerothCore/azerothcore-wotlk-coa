@@ -15072,6 +15072,219 @@
       "learn_after_specialization": [
         804136
       ]
+    },
+    {
+      "spell": 300879,
+      "name": "Manhunter (party critical strike chance +3%)",
+      "kind": "party_stat_ratio",
+      "variant": "party_crit",
+      "label_suffix": "party_crit",
+      "quote": "Increases critical strike chance of all party and raid members by $s1%.",
+      "expected": 3,
+      "relation": "additive",
+      "metric": "melee_crit_chance_refreshed",
+      "radius_reason": "300879 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 2 + 1 = 3 ($s1), EffectRadiusIndex 12 (Spell.dbc); the grouped ally's melee crit percentage rises by 3 points when the caster learns 300879 (Chilling Presence 300958 shape)."
+    },
+    {
+      "spell": 300879,
+      "name": "Manhunter (damage dealt against Humanoids +10%)",
+      "kind": "hit_ratio",
+      "variant": "humanoid",
+      "label_suffix": "humanoid",
+      "quote": "In addition, increases your damage dealt by $s2% against Humanoids.",
+      "expected": 1.1,
+      "observe_spell": 501034,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          300879
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "expected_source": "300879 Effect[1] aura 168 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS MiscValue 64 (Humanoid) BasePoints 9 + 1 = 10% ($s2) (Spell.dbc). Non-critical Smash 501034 hits at Kobold Vermin (entry 6, Humanoid) without and with 300879; 705213 keeps Smash castable (Requires Enraged).",
+      "target_entry": 6,
+      "fixture": {
+        "attack_power": 20000
+      }
+    },
+    {
+      "spell": 573256,
+      "name": "Frozen Blades (+5% party and raid crit chance after a critical strike)",
+      "kind": "metric_delta",
+      "variant": "raid_crit",
+      "label_suffix": "raid_crit",
+      "quote": "Critical strikes now grant party and raid members $560821s1% critical strike chance for $560821d.",
+      "trigger_spell": 560558,
+      "gate_spell": 573256,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "measure_actor": "ally",
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 560821
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "560821 raid area aura (Effect[0] 65, RadiusIndex 12) absent on the grouped ally before the learn, present after a forced-crit Barbed Spear"
+          }
+        ]
+      },
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "560821 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 290 MOD_CRIT_PCT BasePoints 4 + 1 = +5% ($560821s1), DurationIndex 31 = 8000 ms (Spell.dbc); AscensionBarbarianEvents.cpp:194-196 passes an outgoing damaging critical hit for 573256 and :284 casts 560821. Bloodmage Fleshbending 680684 raid_crit shape."
+    },
+    {
+      "spell": 573256,
+      "name": "Frozen Blades (560821 lasts 8000 ms)",
+      "kind": "last_application_expiry",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Critical strikes now grant party and raid members $560821s1% critical strike chance for $560821d.",
+      "gate_spell": 573256,
+      "trigger_spell": 802450,
+      "trigger_power": 100,
+      "aura": 560821,
+      "caster": true,
+      "force_crit": "melee",
+      "expected_ms": 8000,
+      "control_window_ms": 500,
+      "window_ms": 10000,
+      "poll_ms": 50,
+      "poll_before_cast": true,
+      "observe_source": "$560821d = 8000 ms (Spell.dbc 560821 DurationIndex 31). A forced melee crit Ancestral Strike 802450 (the dummy stands at 3 yd, inside the Barbed Spear minimum range, cast refused 128; Smash is refused 22 without Enraged in this kind) applies 560821 when 573256 is learned (none in control); expiry polled every 50 ms inside the G-19 band. Bloodmage 680684 duration shape."
+    },
+    {
+      "spell": 573256,
+      "name": "Frozen Blades (does not stack with Chilling Presence 300958)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 560558,
+      "gate_spell": 573256,
+      "learn": [
+        300958
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "measure_actor": "ally",
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 560821
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "560821 applied to the ally in the treatment phase"
+          }
+        ]
+      },
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 3,
+      "expected": 5,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "560821 (+5%, aura 290) is in spell_group 2000181 (rev_20260908_06_barbarian_completion.sql:310-311) with Chilling Presence 300958 (+3%, aura 290; rev_20260908_05_guardian_completion.sql:319), stack_rule 3 (rev_20260908_05_guardian_completion.sql:330-331). With 300958 learned up front the ally reads base+3; after 560821 lands, max(3, 5) = base+5 (gain +2; stacking would give +5)."
+    },
+    {
+      "spell": 804730,
+      "name": "Symbol of the Warspear (group stack cap with Unleashed Rage)",
+      "kind": "group_stack_cap",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 30802,
+      "partner_effect": 1,
+      "metric": "attack_power",
+      "fields": {},
+      "observe_source": "804730 Effect[0] aura 166 +10% attack power; spell_group 2000180 (rev_20260908_05_guardian_completion.sql:305, rule 3 at :306-307) and 2113002 (rev_20261122_01_coa_class_buff_cross_class_categories.sql:95); partner 30802 effect 1 read equal (STACKED_SAME)."
+    },
+    {
+      "spell": 806892,
+      "name": "Maiming Spear (slows the dummy by 50%)",
+      "kind": "metric_delta",
+      "variant": "move_slow",
+      "label_suffix": "move_slow",
+      "quote": "and slowing their movement speed by $s3% for $d.",
+      "trigger_spell": 806892,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 15,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.5,
+      "expected_ratio": 0.5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806892 Effect[2] movement slow -50% ($s3, Spell.dbc): dummy run_speed_rate 0.50 after the hit."
     }
   ],
   "player_observations": [],
