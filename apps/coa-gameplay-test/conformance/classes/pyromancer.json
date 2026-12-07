@@ -15374,7 +15374,7 @@
             "stranger",
             "far"
           ],
-          "reference": "primary",
+          "reference": "low1",
           "minimum": 1
         },
         {
@@ -15489,7 +15489,7 @@
             "stranger",
             "far"
           ],
-          "reference": "primary",
+          "reference": "low1",
           "minimum": 1
         },
         {
@@ -15672,7 +15672,7 @@
             "stranger",
             "far"
           ],
-          "reference": "primary",
+          "reference": "low1",
           "minimum": 1
         },
         {
@@ -15787,7 +15787,7 @@
             "stranger",
             "far"
           ],
-          "reference": "primary",
+          "reference": "low1",
           "minimum": 1
         },
         {
@@ -16300,9 +16300,9 @@
               "spell": 805474
             },
             "before_expected": 0,
-            "expected": 0,
+            "expected": 1,
             "tolerance": 0,
-            "source": "an ally never healed carries no stack"
+            "source": "its own single stack"
           }
         ]
       },
@@ -16333,8 +16333,15 @@
       "setup_wait_ms": 2500,
       "setup_in_before": false,
       "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 803825,
+          "delay_ms": 2500,
+          "target": "ally2"
+        }
+      ],
       "expire_ms": 500,
-      "observe_source": "Two Kindles on ally, one on ally2: 2 and 1."
+      "observe_source": "Two Kindles on ally then one on ally2: 2 stacks and 1."
     },
     {
       "spell": 805448,
