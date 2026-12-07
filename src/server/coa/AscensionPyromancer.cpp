@@ -121,12 +121,21 @@ void Reduce(Player* player, uint32 root, int32 milliseconds)
                 player->ModifySpellCooldown(pair.first, -milliseconds);
         }
 }
+void ReduceShareOfFullCooldown(Player* player, uint32 spell, uint32 percent)
+{
+    SpellCooldowns const& cooldowns = player->GetSpellCooldownMap();
+    auto const cooldown = cooldowns.find(spell);
+    if (cooldown == cooldowns.end())
+        return;
+    uint32 const share = CalculatePct(cooldown->second.maxduration, percent);
+    if (share)
+        player->ModifySpellCooldown(spell, -int32(std::min<uint32>(share, INT32_MAX)));
+}
 void ReducePercent(Player* player, uint32 root, uint32 percent)
 {
     for (auto const& pair : player->GetSpellMap())
         if (player->HasSpell(pair.first) && Named(sSpellMgr->GetSpellInfo(pair.first), root))
-            player->ModifySpellCooldown(pair.first,
-                                        -int32(CalculatePct(player->GetSpellCooldownDelay(pair.first), percent)));
+            ReduceShareOfFullCooldown(player, pair.first, percent);
 }
 uint32 Highest(Player* player, uint32 root)
 {

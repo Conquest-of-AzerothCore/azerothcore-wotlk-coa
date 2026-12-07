@@ -152,6 +152,14 @@ void ApplyContracts(SpellInfo* info)
         dummy(1);
     if (id == 560749)
         info->Effects[EFFECT_0].BasePoints = 1;
+    if (std::find(std::begin(PyromancerRebornFromAshRanks), std::end(PyromancerRebornFromAshRanks), id) !=
+            std::end(PyromancerRebornFromAshRanks) &&
+        info->Effects[EFFECT_1].Effect == SPELL_EFFECT_SELF_RESURRECT && info->Effects[EFFECT_1].BasePoints >= 0)
+    {
+        auto& self = info->Effects[EFFECT_1];
+        self.BasePoints = -(self.BasePoints + self.DieSides);
+        self.DieSides = 0;
+    }
     if (id == 807944)
         for (uint8 i = 0; i < 2; ++i)
         {
