@@ -1318,6 +1318,120 @@
           1
         ]
       ]
+    },
+    {
+      "aura": 653211,
+      "name": "Fire Engraving (Firebrand) with Zenith 712389 held",
+      "tooltip": "Your direct damage has a $h% chance to proc: Firebrand 653210 applied to the target.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 801179
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653210,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653211 (aura 42 PROC_TRIGGER_SPELL): 653210; Firebrand 653210 applied to the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653211 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 30, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653211 (roller 653211): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653211": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653211": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653211,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653211 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        },
+        {
+          "spell": 712389,
+          "stacks": 1,
+          "source": "precondition fixture, the subject of claim 81 is its +100 points: Zenith 712389 (the Echoes of Eternity charge variant, Effect[0] SPELLMOD_CHANCE_OF_SUCCESS +100 on the Weapon Engraving mask), held by the harness before every Elemental Burst; the real Zenith cast that leaves it is the lot E zenith_held entry (claim 80)"
+        }
+      ],
+      "chance_modifiers": [
+        [
+          712389,
+          712389,
+          0
+        ]
+      ]
+    },
+    {
+      "aura": 653211,
+      "name": "Fire Engraving (Firebrand) with Expansive Engraver while Air Engraving is held",
+      "tooltip": "Your direct damage has a $h% chance to proc: Firebrand 653210 applied to the target.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 801179
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653210,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653211 (aura 42 PROC_TRIGGER_SPELL): 653210; Firebrand 653210 applied to the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653211 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 30, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653211 (roller 653211): the engraving enchant cast waits for ADR 1541. Expansive Engraver 807496 Effect[0] aura 4 (DUMMY), BasePoints 29 + 1 = 30 points ($s1): the Fire Engraving script (aura_ascension_runemaster_fire_engraving DoCheckProc, AscensionRunemasterSecondary.cpp) adds the amount of that effect to the roll while the caster holds its own Air Engraving 653223, so the roll of 30 reads 60. The plain entry (30%) of the same prove is the arm without 807496.",
+      "dbc": {
+        "653211": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653211": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653211,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653211 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        },
+        {
+          "spell": 653223,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653223 the Air weapon engraving would grant (the enchant cast needs ADR 1541), the \"While Air Engraving is active\" condition of the 807496 Fire clause, set by the harness before every Elemental Burst"
+        }
+      ],
+      "sized_attempts": 19386,
+      "chance_modifiers": [
+        {
+          "spell": 807496,
+          "points_spell": 807496,
+          "effect": 0,
+          "while_held": 653223
+        }
+      ]
     }
   ],
   "triggers": [
@@ -25736,6 +25850,55 @@
       "fixture": {
         "attack_power": 5000
       }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705618,
+      "name": "Elemental Carvings 705618 (Fire Carving armor penetration 15% on main hand swings against a dummy armored by 5500)",
+      "variant": "armor_pen_armored_swing",
+      "label_suffix": "armor_pen_armored_swing",
+      "quote": "Fire Carving: Increases your Armor penetration by $706520s1% for $706520d.",
+      "expected": 1.052632,
+      "band_points": 0.73,
+      "metric": "melee_damage_total",
+      "swing_hand": 0,
+      "observe_spell": 0,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5500
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706520
+        ],
+        "casts": [
+          {
+            "spell": 706520,
+            "target": "caster"
+          }
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5500
+          ]
+        ]
+      },
+      "armor_probe_spell": 78,
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "706520 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 14 + 1 = 15% ($706520s1), EquippedItemClass -1, no MiscValue, no class mask: the player branch of Unit::CalcArmorReducedDamage counts it for every physical hit, white swings included (spellInfo null). Formula (Unit.cpp 2517-2650), with C = ClassicPlusCombat::ArmorConstant(60) = 85 x 60 + 400 = 5500 for the level 60 caster and the level 60 dummy and A the armor the caster meets: maxArmorPen = min((A + C) / 3, A), the ignored armor is 15% of maxArmorPen, and the hit is multiplied by 1 / (1 + armor / C), rounded up to an integer. The stock dummy armor (reference 528; pass 2 measured +0.04% on it where 528 would give +1.33%, its armor as the caster meets it unread) is too low to show the effect, so Lesser Armor 673 (Effect[0] aura 22 MOD_RESISTANCE on armor, a flat total modifier that the per-viewer armor of LocalLevelScaling::ViewArmorFor keeps) is set on the dummy at 5500 in BOTH arms: A lies between 5500 and 5500 + 528 = 6028, above C / 2 = 2750, so maxArmorPen = (A + C) / 3 and the ignored armor is 15% x (A + C) / 3 = 0.05 x (A + C). Steps: control factor C / (C + A); treatment armor A - 0.05 x (A + C), factor C / (0.95 x (C + A)); ratio 1 / 0.95 = 1.052632 (+5.2632%), the same for every A from 2750 to 16500 (below the 75% reduction cap), so the exact armor read does not move it. Integer steps: each hit is rounded up (ceil), under 0.06% of an about 1700 damage hit at the 20000 attack power fixture, and it cancels in the mean of the two arms. Band: G-19 on the stated 15% (the larger of 5% and 2 points: 13% to 17%) through the same steps, 1 / (1 - 0.13 / 3) = 1.045296 to 1 / (1 - 0.17 / 3) = 1.060071; band_points 0.73 is the narrower side. A missing effect reads +0%; 15% of the whole armor without the (A + C) / 3 cap would read about +8.1% at A = 5510, outside the band. Diagnostics of each arm in the verdict: the armor read of the dummy (Unit::GetArmor) and armor_reduced_damage of Heroic Strike 78 per 1000 from the caster, expected ceil(1000 x 5500 / (5500 + A)) in the control arm (500 at A = 5510, 478 at A = 6028) and 1 / 0.95 times that in the treatment arm (526 to 503). Fire Carving 706520 lasts 6 s (DurationIndex 32, SpellDuration 6000 ms) and an arm of 60 swing intervals of 2300 ms lasts over 144 s, so the treatment arm learns 706520 and casts it for real on the caster before every swing interval (a cast by the same caster refreshes the aura; cast wait plus one interval is about 3.9 s, under the 6 s). Earlier designs, kept as the record of two test errors: the pass 2 entry and pass 3 run z01 set the aura once by the harness, it expired after the first swings, and they read +0.04% / +0.02% at armor 528 and +0.12% / +0.15% at armor 6028 with the end-of-arm probe at 478 in both arms; run z02 set it again before every swing (refresh), but the harness set_aura keeps a held aura without renewing its duration (CoAGameplayTest.cpp set_aura: GetAura, AddAura only when absent), and it read +4.39% / +4.44% with the probe at 478 and 503, 0.834 of +5.2632%: in the recorded per-interval reads of z02, 66 of the 399 single-hit treatment intervals (16.5%) hit at the control damage level (about 1773 against about 1866), mostly every third interval, after the 6 s expiry. Non-critical, non-glancing main hand swing hits without and with Fire Carving 706520 on the caster."
     }
   ],
   "player_observations": [],
