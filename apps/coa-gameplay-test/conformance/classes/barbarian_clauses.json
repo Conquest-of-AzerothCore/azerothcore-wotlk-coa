@@ -92,11 +92,12 @@
     "spell": 300886,
     "clause": "Roar with barbaric fury, increasing the Agilty of nearby party and raid members by $s1 for $d.",
     "labels": [
-      "300886 effect_value e0 #0",
-      "300886 aura_amount e0 #0",
-      "300886 aura_duration_ms #1"
+      "300886 behaviour_metric_delta agility"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 300879,
@@ -109,8 +110,13 @@
   {
     "spell": 300879,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300879 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/barbarian-conformance/c1/lot-h2/verdicts/h2final"
   },
   {
     "spell": 300879,
@@ -173,8 +179,13 @@
   {
     "spell": 501062,
     "clause": "Requires Enraged",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "501062 behaviour_metric_delta requires_enraged"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 501062,
@@ -205,7 +216,9 @@
   {
     "spell": 504916,
     "clause": "Not usable while rooted.",
-    "labels": [],
+    "labels": [
+      "504916 behaviour_metric_delta rooted"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -216,12 +229,17 @@
       "ruling": null,
       "spell": 504916,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 504916,
     "clause": "2 charges.",
-    "labels": [],
+    "labels": [
+      "504916 behaviour_charge_recharge"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -232,12 +250,17 @@
       "ruling": null,
       "spell": 504916,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 504916,
     "clause": "6 sec recharge.",
-    "labels": [],
+    "labels": [
+      "504916 behaviour_charge_recharge"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -248,7 +271,10 @@
       "ruling": null,
       "spell": 504916,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 503092,
@@ -330,9 +356,13 @@
     "spell": 520711,
     "clause": "knocking them down briefly and then stunning them for $d.",
     "labels": [
-      "520711 aura_duration_ms #1"
+      "520711 behaviour_metric_delta stun_held",
+      "520711 behaviour_metric_delta stun_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2b"
   },
   {
     "spell": 520539,
@@ -354,8 +384,13 @@
   {
     "spell": 560205,
     "clause": "Casting Berserker Rush now grants you Born in Blood.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560205 trigger_count"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/barbarian-conformance/c1/lot-h2/verdicts/h2final"
   },
   {
     "spell": 560205,
@@ -369,27 +404,37 @@
     "spell": 560205,
     "clause": "and $o2 Energy over $d.",
     "labels": [
-      "560205 effect_value #1",
-      "560205 spell_duration 560521 #2"
+      "560521 behaviour_metric_delta zuljin_energy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/barbarian-conformance/c1/lot-h2/verdicts/h2final"
   },
   {
     "spell": 560364,
     "clause": "Taking direct damage now increases your chance to dodge by $561312s1% for $561312d,",
     "labels": [
-      "560364 effect_value 561312e0 #0",
-      "560364 spell_duration 561312 #1"
+      "560364 behaviour_taken_hit stacks_one",
+      "560364 behaviour_taken_hit stacks_three",
+      "560364 behaviour_taken_hit held_4500",
+      "560364 behaviour_taken_hit gone_5500"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2b"
   },
   {
     "spell": 560364,
     "clause": "stacking $561312u times.",
     "labels": [
-      "560364 max_stacks 561312 #2"
+      "560364 behaviour_taken_hit stacks_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2b"
   },
   {
     "spell": 560441,
@@ -429,17 +474,23 @@
     "spell": 560452,
     "clause": "Increases your critical strike chance by $s1%.",
     "labels": [
-      "560452 effect_value e0 #0"
+      "560452 behaviour_metric_delta melee_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 560456,
     "clause": "Increases your Energy regeneration by $s1%.",
     "labels": [
-      "560456 effect_value e0 #0"
+      "560456 behaviour_metric_delta regen"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 560517,
@@ -610,17 +661,23 @@
     "spell": 560883,
     "clause": "Bring all nearby allies into the warband for $d,",
     "labels": [
-      "560883 aura_duration_ms #0"
+      "560883 behaviour_metric_delta expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 560883,
     "clause": "granting them Born in Blood, repeating every $t1 sec.",
     "labels": [
-      "560883 aura_amplitude_ms #1"
+      "560883 behaviour_metric_delta born_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 560883,
@@ -643,25 +700,35 @@
     "spell": 560886,
     "clause": "Increases your Agility by $s1%.",
     "labels": [
-      "560886 effect_value e0 #0"
+      "560886 behaviour_metric_delta agility"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 560889,
     "clause": "Increases your critical strike chance by $s1%.",
     "labels": [
-      "560889 effect_value e0 #0"
+      "560889 behaviour_metric_delta melee_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 560906,
     "clause": "Increases all damage dealt to enemies above 80% health by $s1%.",
     "labels": [
-      "560906 effect_value e0 #0"
+      "560906 behaviour_hit_ratio above_80",
+      "560906 behaviour_hit_ratio below_80"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 560910,
@@ -745,25 +812,34 @@
     "spell": 561321,
     "clause": "Increases the critical strike chance of Whirling Advance by $s2%.",
     "labels": [
-      "561321 effect_value e1 #0"
+      "561321 behaviour_metric_delta wa_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 561322,
     "clause": "Increases the effectiveness of your Shouts by $s1%.",
     "labels": [
-      "561322 effect_value e0 #0"
+      "561322 behaviour_metric_delta brutal_shout"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 561323,
     "clause": "Increases your Agility by $s1%.",
     "labels": [
-      "561323 effect_value e0 #0"
+      "561323 behaviour_metric_delta agility"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 561326,
@@ -812,8 +888,15 @@
   {
     "spell": 561360,
     "clause": "Critical strikes on enemies above 80% or below 20% health now challenges them to a Mak'Gora.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "561360 behaviour_metric_delta challenge_high",
+      "561360 behaviour_metric_delta challenge_low",
+      "561360 behaviour_metric_delta challenge_mid"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 561360,
@@ -848,20 +931,36 @@
   {
     "spell": 561394,
     "clause": "Removes the Energy cost from Skull Smash.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "561394 cost_gate 560532 skull_smash_cost without",
+      "561394 cost_gate 560532 skull_smash_cost with"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 561397,
     "clause": "While enraged, your ranged critical strikes now grant you Berserker.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "561397 behaviour_metric_delta enraged_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/barbarian-conformance/c1/lot-h2/verdicts/h2final"
   },
   {
     "spell": 561397,
     "clause": "Once applied it cannot be applied again.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "561397 behaviour_metric_delta applied_once"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/barbarian-conformance/c1/lot-h2/verdicts/h2final"
   },
   {
     "spell": 561397,
@@ -898,8 +997,13 @@
   {
     "spell": 570122,
     "clause": "Target a locked chest or item to smash them open!",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "570122 behaviour_metric_delta smash_lock"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 570235,
@@ -911,8 +1015,13 @@
   {
     "spell": 570235,
     "clause": "Born in Blood now stacks 1 additional time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "570235 behaviour_metric_delta born_in_blood_stacks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/barbarian-conformance/c1/lot-h2/verdicts/h2final"
   },
   {
     "spell": 570236,
@@ -981,11 +1090,12 @@
     "spell": 681441,
     "clause": "Roar with enduring fury, increasing the Stamina of nearby allies by $s1 for $d.",
     "labels": [
-      "681441 effect_value e0 #0",
-      "681441 aura_amount e0 #0",
-      "681441 aura_duration_ms #1"
+      "681441 behaviour_metric_delta stamina"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 681060,
@@ -1172,17 +1282,26 @@
     "spell": 705169,
     "clause": "Increases your Physical damage dealt and taken by $s1%.",
     "labels": [
-      "705169 effect_value e0 #0"
+      "705169 behaviour_hit_ratio damage_dealt",
+      "705169 behaviour_metric_delta damage_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 705171,
     "clause": "Your Onslaught's effect now occurs $s1% faster.",
     "labels": [
-      "705171 effect_value e0 #0"
+      "705171 behaviour_metric_delta onslaught_period",
+      "705171 behaviour_metric_delta onslaught_duration_same",
+      "705171 behaviour_metric_delta energy_faster"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 705173,
@@ -1234,10 +1353,16 @@
     "spell": 705196,
     "clause": "Successfully interrupting a target with Jawbreaker now increases your haste by $804862m1% for $804862d and refunds half its Energy cost.",
     "labels": [
-      "705196 effect_value 804862e0 #0",
-      "705196 spell_duration 804862 #1"
+      "705196 behaviour_metric_delta haste",
+      "705196 behaviour_metric_delta haste_ends",
+      "705196 behaviour_metric_delta refund",
+      "705196 behaviour_metric_delta no_interrupt_haste",
+      "705196 behaviour_metric_delta no_interrupt_refund"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2b"
   },
   {
     "spell": 705198,
@@ -1288,8 +1413,13 @@
   {
     "spell": 705202,
     "clause": "Casting Unbridled Rage now grants you Born in Blood.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705202 behaviour_metric_delta born_aura"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 705202,
@@ -1303,10 +1433,12 @@
     "spell": 705202,
     "clause": "and $o2 Energy over $d.",
     "labels": [
-      "705202 effect_value #1",
-      "705202 spell_duration 560521 #2"
+      "705202 behaviour_metric_delta born_energy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 705204,
@@ -1324,9 +1456,12 @@
     "spell": 705206,
     "clause": "Increases your healing received by $s1%.",
     "labels": [
-      "705206 effect_value e0 #0"
+      "705206 behaviour_metric_delta healing_received"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 705208,
@@ -1497,17 +1632,24 @@
     "spell": 706353,
     "clause": "Increases the duration of Unbridled Rage by $/1000;s1 sec.",
     "labels": [
-      "706353 effect_value e0 #0"
+      "706353 behaviour_metric_delta rage_expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 706354,
     "clause": "Your ability critical strikes now reduce the cooldown of your Battle Vigor and Thick Skull by $/1000;562323s1 sec.",
     "labels": [
-      "706354 effect_value 562323e0 #0"
+      "706354 behaviour_metric_delta vigor_cooldown",
+      "706354 behaviour_metric_delta skull_cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 706481,
@@ -1580,15 +1722,23 @@
     "spell": 707207,
     "clause": "Increases the range of your Whirling Advance by $s1 yds.",
     "labels": [
-      "707207 effect_value e0 #0"
+      "707207 behaviour_metric_delta charge_range"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2b"
   },
   {
     "spell": 707389,
     "clause": "Critical strikes with Barbed Spear now grants Born in Blood.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707389 behaviour_metric_delta grants_born_in_blood"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/barbarian-conformance/c1/lot-h2/verdicts/h2final"
   },
   {
     "spell": 707389,
@@ -1602,10 +1752,12 @@
     "spell": 707389,
     "clause": "and $o2 Energy over $d.",
     "labels": [
-      "707389 effect_value #1",
-      "707389 spell_duration 560521 #2"
+      "560521 behaviour_metric_delta furious_energy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/barbarian-conformance/c1/lot-h2/verdicts/h2final"
   },
   {
     "spell": 707410,
@@ -1633,9 +1785,12 @@
     "spell": 707583,
     "clause": "Increases the duration of Onslaught by $/1000;s2 sec.",
     "labels": [
-      "707583 effect_value e1 #0"
+      "707583 behaviour_metric_delta onslaught_expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 707584,
@@ -1735,18 +1890,23 @@
     "spell": 707763,
     "clause": "Your hunting instincts unsettle nearby enemies, reducing their movement speed by $s1% and allowing them to be seen even when stealthed or invisible.",
     "labels": [
-      "707763 effect_value e0 #0",
-      "707763 aura_amount e0 #0"
+      "707763 behaviour_metric_delta enemy_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 707763,
     "clause": "@ext: You may only have 1 Spirit spell active at a time.:ext@",
     "labels": [
-      "707763 effect_value #1"
+      "707763 behaviour_exclusivity"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 707764,
@@ -1767,9 +1927,12 @@
     "spell": 707764,
     "clause": "@ext: You may only have 1 Spirit spell active at a time.:ext@",
     "labels": [
-      "707764 effect_value #1"
+      "707764 behaviour_exclusivity"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 707765,
@@ -1799,18 +1962,23 @@
     "spell": 707775,
     "clause": "Your brutal fighting spirit weakens nearby enemies, reducing their attack power by ${-($m1)}.",
     "labels": [
-      "707775 effect_value e0 #0",
-      "707775 aura_amount e0 #0"
+      "707775 behaviour_metric_delta enemy_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 707775,
     "clause": "@ext: You may only have 1 Spirit spell active at a time.:ext@",
     "labels": [
-      "707775 effect_value #1"
+      "707775 behaviour_exclusivity"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 707778,
@@ -1870,9 +2038,12 @@
     "spell": 712467,
     "clause": "@ext: You may only have 1 Spirit spell active at a time.:ext@",
     "labels": [
-      "712467 effect_value #2"
+      "712467 behaviour_exclusivity"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 712468,
@@ -1903,9 +2074,12 @@
     "spell": 712468,
     "clause": "@ext: You may only have 1 Spirit spell active at a time.:ext@",
     "labels": [
-      "712468 effect_value #4"
+      "712468 behaviour_exclusivity"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 712673,
@@ -1977,17 +2151,24 @@
     "spell": 800152,
     "clause": "and restoring $s1% of your maximum Energy.",
     "labels": [
-      "800152 effect_value e0 #1"
+      "800152 behaviour_metric_delta energy_pct"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 800193,
     "clause": "Critical strikes with abilities now generate $800951s1 Energy.",
     "labels": [
-      "800193 effect_value 800951e0 #0"
+      "800193 behaviour_metric_delta crit_energy",
+      "800193 behaviour_metric_delta crit_energy_twice"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 800401,
@@ -2075,15 +2256,26 @@
     "spell": 801549,
     "clause": "Your thick skull makes you immune to all stun and horrify effects for $d and while active taking direct damage grants you Born in Blood.",
     "labels": [
-      "801549 aura_duration_ms #0"
+      "801549 behaviour_metric_delta expiry",
+      "801549 behaviour_metric_delta born_on_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801549,
     "clause": "Usable while stunned.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801549 cast_state control",
+      "801549 cast_state state",
+      "801549 cast_state allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801549,
@@ -2097,10 +2289,12 @@
     "spell": 801549,
     "clause": "and $o2 Energy over $d.",
     "labels": [
-      "801549 effect_value #2",
-      "801549 spell_duration 560521 #3"
+      "801549 behaviour_metric_delta born_energy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 802450,
@@ -2119,8 +2313,13 @@
   {
     "spell": 501034,
     "clause": "Requires Enraged",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "501034 behaviour_metric_delta requires_enraged"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 501034,
@@ -2141,53 +2340,71 @@
   {
     "spell": 801758,
     "clause": "Enrage Effect",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801758 behaviour_metric_delta enrage_state"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801758,
     "clause": "Become enraged, instantly generating $s2 Energy plus an additional $s1 Energy every $t1 sec for $d.",
     "labels": [
-      "801758 effect_value e1 #0",
-      "801758 effect_value e0 #1",
-      "801758 aura_amount e0 #1",
-      "801758 aura_amplitude_ms #2",
-      "801758 aura_duration_ms #3"
+      "801758 behaviour_metric_delta energy_total",
+      "801758 behaviour_metric_delta energy_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801759,
     "clause": "Requires Enraged",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801759 behaviour_metric_delta requires_enraged"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801759,
     "clause": "Increases your haste and critical strike chance by $s3%,",
     "labels": [
-      "801759 effect_value e2 #0",
-      "801759 aura_amount e2 #0"
+      "801759 behaviour_metric_delta haste",
+      "801759 behaviour_metric_delta crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801759,
     "clause": "but increases your damage taken by $s2% for $d.",
     "labels": [
-      "801759 effect_value e1 #1",
-      "801759 aura_amount e1 #1",
-      "801759 aura_duration_ms #2"
+      "801759 behaviour_metric_delta taken",
+      "801759 behaviour_metric_delta expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801759,
     "clause": "Physical critical strikes extend this effect by $/1000;560016s1 sec,",
     "labels": [
-      "801759 effect_value 560016e0 #3"
+      "801759 behaviour_metric_delta extend_one"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801759,
@@ -2198,57 +2415,84 @@
   {
     "spell": 801761,
     "clause": "Enrage Effect",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801761 behaviour_metric_delta enrage_state"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801761,
     "clause": "Become enraged, increasing your Physical damage by $s1% for $d.",
     "labels": [
-      "801761 effect_value e0 #0",
-      "801761 aura_amount e0 #0",
-      "801761 aura_duration_ms #1"
+      "801761 behaviour_hit_ratio damage_pct",
+      "801761 behaviour_metric_delta expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801767,
     "clause": "Reduces the cooldown of your Warband by $/1000;s1 sec",
     "labels": [
-      "801767 effect_value e0 #0"
+      "801767 cost_gate 560883 warband_cooldown without",
+      "801767 cost_gate 560883 warband_cooldown with",
+      "801767 cost_gate 560883 warband_cooldown beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801767,
     "clause": "and Ancestral Roar by $/1000;s2 sec.",
     "labels": [
-      "801767 effect_value e1 #1"
+      "801767 cost_gate 501062 roar_cooldown without",
+      "801767 cost_gate 501062 roar_cooldown with",
+      "801767 cost_gate 501062 roar_cooldown beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801768,
     "clause": "Enrage Effect",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801768 behaviour_metric_delta enrage_state"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801768,
     "clause": "Enrage for $d,",
     "labels": [
-      "801768 aura_duration_ms #0"
+      "801768 behaviour_metric_delta expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801768,
     "clause": "gaining $s3% increased maximum health.",
     "labels": [
-      "801768 effect_value e2 #1",
-      "801768 aura_amount e2 #1"
+      "801768 behaviour_metric_delta max_health"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 801768,
@@ -2268,9 +2512,14 @@
     "spell": 802792,
     "clause": "Attempt to break an enemy's jaw, interrupting them and preventing any spell from that school from being cast for $d.",
     "labels": [
-      "802792 aura_duration_ms #0"
+      "802792 behaviour_metric_delta interrupt",
+      "802792 behaviour_metric_delta lockout_held",
+      "802792 behaviour_metric_delta lockout_free"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2b"
   },
   {
     "spell": 802792,
@@ -2315,10 +2564,14 @@
     "spell": 803814,
     "clause": "You prepare yourself to dominate your foes, reducing your Energy costs by $s1%",
     "labels": [
-      "803814 effect_value e0 #0",
-      "803814 aura_amount e0 #0"
+      "803814 cost_gate 500453 whirl_cost without",
+      "803814 cost_gate 500453 whirl_cost with",
+      "803814 cost_gate 500453 whirl_cost beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 803814,
@@ -2513,9 +2766,12 @@
     "spell": 804728,
     "clause": "You have a firm grip on your weapon, increasing your Strength by $s2",
     "labels": [
-      "804728 effect_value e1 #0"
+      "804728 behaviour_metric_delta strength"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2a"
   },
   {
     "spell": 804728,
@@ -2672,9 +2928,14 @@
     "spell": 804746,
     "clause": "Dealing damage with Whirling Advance now dispels 1 movement slowing effect from you and refunds $560916s1 Energy.",
     "labels": [
-      "804746 effect_value 560916e0 #0"
+      "804746 behaviour_metric_delta refund",
+      "804746 behaviour_metric_delta refund_count",
+      "804746 behaviour_metric_delta slow_dispelled"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2b"
   },
   {
     "spell": 804748,
@@ -2939,9 +3200,13 @@
     "spell": 805821,
     "clause": "Taking damage while at or below 35% maximum health now grants you $805822s2% increased healing received",
     "labels": [
-      "805821 effect_value 805822e1 #0"
+      "805821 behaviour_metric_delta glory_low",
+      "805821 behaviour_metric_delta glory_high"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 805821,
@@ -3025,9 +3290,12 @@
     "spell": 806228,
     "clause": "Attempt to defy death, reducing all damage taken by 30% to 80% based on your current missing health for $d.",
     "labels": [
-      "806228 aura_duration_ms #0"
+      "806228 behaviour_metric_delta expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 806229,
@@ -3074,9 +3342,12 @@
     "spell": 807861,
     "clause": "Direct critical strikes now extend the duration of your Unbridled Rage by $/1000;577977S1 sec.",
     "labels": [
-      "807861 effect_value 577977e0 #0"
+      "807861 behaviour_metric_delta crit_extend"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 807861,
