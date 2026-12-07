@@ -1144,6 +1144,178 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 706353,
+      "name": "Unstoppable Rage (Unbridled Rage 8000 -> 10000 ms)",
+      "kind": "metric_delta",
+      "variant": "rage_duration",
+      "label_suffix": "rage_duration",
+      "quote": "Increases the duration of Unbridled Rage by $/1000;s1 sec.",
+      "trigger_spell": 801761,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801761
+      },
+      "before_expected": 8000,
+      "expected": 10000,
+      "tolerance": 150,
+      "wait_ms": 100,
+      "expire_ms": 100,
+      "observe_source": "706353 Effect[0] aura 107 SPELLMOD_DURATION (misc 1) BasePoints 1999 + 1 = +2000 ms on Unbridled Rage 801761 mask word 0 134217728; Unbridled Rage DurationIndex 31 = 8000 ms (SpellDuration.dbc). Real cast of 801761 before and after a real learn.",
+      "gate_spell": 706353,
+      "expected_gain": 2000
+    },
+    {
+      "spell": 707583,
+      "name": "Bloody Onslaught (Onslaught 10000 -> 16000 ms)",
+      "kind": "metric_delta",
+      "variant": "onslaught_duration",
+      "label_suffix": "onslaught_duration",
+      "quote": "Increases the duration of Onslaught by $/1000;s2 sec.",
+      "trigger_spell": 801758,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801758
+      },
+      "before_expected": 10000,
+      "expected": 16000,
+      "tolerance": 150,
+      "wait_ms": 100,
+      "expire_ms": 100,
+      "observe_source": "707583 Effect[1] aura 107 SPELLMOD_DURATION (misc 1) BasePoints 5999 + 1 = +6000 ms on Onslaught 801758 (mask word 5 16384 = Onslaught SpellFamilyFlags[2] 16384); Onslaught DurationIndex 1 = 10000 ms.",
+      "gate_spell": 707583,
+      "expected_gain": 6000
+    },
+    {
+      "spell": 705171,
+      "name": "Rapid Recovery (Onslaught pulse 2000 -> 1000 ms)",
+      "kind": "metric_delta",
+      "variant": "onslaught_period",
+      "label_suffix": "onslaught_period",
+      "quote": "Your Onslaught's effect now occurs $s1% faster.",
+      "trigger_spell": 801758,
+      "target": "caster",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 801758,
+        "effect": 0
+      },
+      "before_expected": 2000,
+      "expected": 1000,
+      "tolerance": 0.01,
+      "wait_ms": 100,
+      "expire_ms": 100,
+      "observe_source": "705171 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME (misc 19) BasePoints -51 + 1 = -50% on Onslaught 801758; Onslaught Effect[0] aura 24 amplitude 2000 ms (Spell.dbc).",
+      "gate_spell": 705171,
+      "expected_gain": -1000
+    },
+    {
+      "spell": 705171,
+      "name": "Rapid Recovery (Onslaught keeps its 10000 ms duration)",
+      "kind": "metric_delta",
+      "variant": "onslaught_duration_same",
+      "label_suffix": "onslaught_duration_same",
+      "quote": "Your Onslaught's effect now occurs $s1% faster.",
+      "trigger_spell": 801758,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801758
+      },
+      "before_expected": 10000,
+      "expected": 10000,
+      "tolerance": 150,
+      "wait_ms": 100,
+      "expire_ms": 100,
+      "observe_source": "705171 Effect[2] (aura 107 duration +5000 ms) is disabled by AscensionBarbarianCompletion.cpp:99-100; the DBC does not state a longer duration in the tooltip: Onslaught lasts 10000 ms (DurationIndex 1) with or without the talent.",
+      "gate_spell": 705171
+    },
+    {
+      "spell": 801758,
+      "name": "Onslaught (Smash is castable after the cast, refused before)",
+      "kind": "metric_delta",
+      "variant": "enrage_state",
+      "label_suffix": "enrage_state",
+      "quote": "Enrage Effect",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501034
+      },
+      "before_expected": 22,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801758 description 'Enrage Effect': Smash 501034 has CasterAuraState 17 (AURA_STATE_ENRAGE, SharedDefines.h:1410) and is refused with SPELL_FAILED_CASTER_AURASTATE 22 without it; after a real cast of 801758 the Smash cast reads 0.",
+      "expected_gain": -22,
+      "setup_casts": [
+        801758
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_in_before": true
+    },
+    {
+      "spell": 801761,
+      "name": "Unbridled Rage (Smash is castable after the cast, refused before)",
+      "kind": "metric_delta",
+      "variant": "enrage_state",
+      "label_suffix": "enrage_state",
+      "quote": "Enrage Effect",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501034
+      },
+      "before_expected": 22,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801761 description 'Enrage Effect': Smash 501034 has CasterAuraState 17 (AURA_STATE_ENRAGE, SharedDefines.h:1410) and is refused with SPELL_FAILED_CASTER_AURASTATE 22 without it; after a real cast of 801761 the Smash cast reads 0.",
+      "expected_gain": -22,
+      "setup_casts": [
+        801761
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_in_before": true
+    },
+    {
+      "spell": 801768,
+      "name": "Battle Vigor (Smash is castable after the cast, refused before)",
+      "kind": "metric_delta",
+      "variant": "enrage_state",
+      "label_suffix": "enrage_state",
+      "quote": "Enrage Effect",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501034
+      },
+      "before_expected": 22,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801768 description 'Enrage Effect': Smash 501034 has CasterAuraState 17 (AURA_STATE_ENRAGE, SharedDefines.h:1410) and is refused with SPELL_FAILED_CASTER_AURASTATE 22 without it; after a real cast of 801768 the Smash cast reads 0.",
+      "expected_gain": -22,
+      "setup_casts": [
+        801768
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_in_before": true
     }
   ],
   "player_observations": [],
