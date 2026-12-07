@@ -17422,7 +17422,7 @@
       "fields": {
         "power": 0
       },
-      "before_expected": 1213,
+      "before_expected": 2898,
       "expected": 1076,
       "wait_ms": 1500,
       "void_on_cast_failure": true,
@@ -17579,7 +17579,7 @@
       "fields": {
         "power": 0
       },
-      "before_expected": 1213,
+      "before_expected": 2898,
       "expected": 676,
       "wait_ms": 1500,
       "void_on_cast_failure": true,
@@ -17634,6 +17634,158 @@
       "observe_source": "$707651m2 + $INT*.4 = 537.4 mana burned from the caster (800957 effect 62 targets self)."
     },
     {
+      "spell": 705559,
+      "name": "Wild Magic: extra damage grows with Intellect (int131)",
+      "kind": "metric_delta",
+      "variant": "scales_int131",
+      "label_suffix": "scales_int131",
+      "quote": "Both the damage dealt and mana burned scale with your Intellect.",
+      "trigger_spell": 802173,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804103,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 55,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        705559,
+        707651
+      ],
+      "forced_roll": 707651,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707651,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 55,
+      "after_at_most": 64,
+      "observe_source": "Direction only: 55..64 on the 87 Dragon's Wrath hit; the two ranges do not overlap."
+    },
+    {
+      "spell": 705559,
+      "name": "Wild Magic: extra damage grows with Intellect (int1131)",
+      "kind": "metric_delta",
+      "variant": "scales_int1131",
+      "label_suffix": "scales_int1131",
+      "quote": "Both the damage dealt and mana burned scale with your Intellect.",
+      "trigger_spell": 802173,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804103,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 150,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "learn": [
+        705559,
+        707651
+      ],
+      "forced_roll": 707651,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707651,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10039,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 150,
+      "after_at_most": 210,
+      "observe_source": "Direction only: 150..210 on the 87 Dragon's Wrath hit; the two ranges do not overlap."
+    },
+    {
       "spell": 706239,
       "name": "Earthwarder: a melee hit with the aspect grants the buff",
       "kind": "metric_delta",
@@ -17650,8 +17802,7 @@
       "wait_ms": 500,
       "void_on_cast_failure": true,
       "learn": [
-        92128,
-        706239
+        92128
       ],
       "forced_roll": 706239,
       "target": "dummy",
@@ -17724,8 +17875,7 @@
       "wait_ms": 500,
       "void_on_cast_failure": true,
       "learn": [
-        92128,
-        706239
+        92128
       ],
       "forced_roll": 706239,
       "target": "dummy",
@@ -17798,8 +17948,7 @@
       "wait_ms": 500,
       "void_on_cast_failure": true,
       "learn": [
-        92128,
-        706239
+        92128
       ],
       "forced_roll": 706239,
       "target": "dummy",
@@ -17976,7 +18125,7 @@
       "variant": "on_at_7s",
       "label_suffix": "on_at_7s",
       "quote": "Being struck by a melee attack while Draconic Aspect is active now has a $h% chance to make your next Flare Bolt within $707478d instant cast.",
-      "trigger_spell": 502019,
+      "trigger_spell": 807392,
       "metric": "aura",
       "fields": {
         "spell": 707478
@@ -17986,11 +18135,10 @@
       "wait_ms": 6000,
       "void_on_cast_failure": true,
       "learn": [
-        92128,
-        706239
+        92128
       ],
       "forced_roll": 706239,
-      "target": "dummy",
+      "target": "caster",
       "cast_in_before": false,
       "strike": {
         "spell": 23583,
@@ -18040,7 +18188,6 @@
           "caster"
         ]
       ],
-      "cast_power": 1213,
       "observe_source": "$707478d = 8000 ms from the strike (1 s into the read)."
     },
     {
@@ -18050,7 +18197,7 @@
       "variant": "off_at_9s",
       "label_suffix": "off_at_9s",
       "quote": "Being struck by a melee attack while Draconic Aspect is active now has a $h% chance to make your next Flare Bolt within $707478d instant cast.",
-      "trigger_spell": 502019,
+      "trigger_spell": 807392,
       "metric": "aura",
       "fields": {
         "spell": 707478
@@ -18060,11 +18207,10 @@
       "wait_ms": 8500,
       "void_on_cast_failure": true,
       "learn": [
-        92128,
-        706239
+        92128
       ],
       "forced_roll": 706239,
-      "target": "dummy",
+      "target": "caster",
       "cast_in_before": false,
       "strike": {
         "spell": 23583,
@@ -18114,7 +18260,6 @@
           "caster"
         ]
       ],
-      "cast_power": 1213,
       "observe_source": "$707478d = 8000 ms from the strike (1 s into the read)."
     },
     {
@@ -19543,11 +19688,15 @@
       "quote": "Damage dealt by Dragon's Wrath now has a $707651h% chance to become unstable,",
       "chance_pct": 50,
       "talents": [
-        707651
+        705559
       ],
       "trigger_spell": 802173,
       "trigger_target": "dummy",
       "layout": [
+        {
+          "do": "setup",
+          "wait_ms": 6500
+        },
         {
           "do": "trigger",
           "wait_ms": 150
@@ -19573,7 +19722,12 @@
         "wards": []
       },
       "attempt_auras": [],
-      "observe_source": "DBC 707651 ProcChance 50 ($707651h): one Dragon's Wrath hit is a trial, a cast of 804103 the event."
+      "setup": {
+        "spell": 572806,
+        "target": "caster",
+        "every": 1000
+      },
+      "observe_source": "DBC 707651 ProcChance 50 ($707651h): one Dragon's Wrath hit is a trial, a cast of 804103 the event. The talent applies 707651 on its 5 s period: one 6.5 s wait before the first cast."
     },
     {
       "spell": 802164,
