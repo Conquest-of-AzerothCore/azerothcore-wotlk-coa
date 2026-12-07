@@ -24887,22 +24887,17 @@
       "variant": "brand_zenith",
       "label_suffix": "brand_zenith",
       "quote": "and increase the damage dealt by your Runic Brand and Weapon Engravings by $807379s2%",
-      "trigger_spell": 712325,
-      "target": "caster",
+      "trigger_spell": 712307,
+      "target": "dummy",
       "measure_actor": "caster",
-      "gate_spell": 806984,
-      "learn": [
-        712307
+      "setup_casts": [
+        712325
       ],
-      "restore_charges": true,
-      "after_trigger_casts": [
-        {
-          "spell": 712307,
-          "delay_ms": 800,
-          "target": "dummy",
-          "in_before": true
-        }
+      "setup_cast_targets": [
+        "caster"
       ],
+      "setup_only_after": true,
+      "setup_wait_ms": 800,
       "cast_power": 1480,
       "dummy_distance": 5,
       "phase_auras": [
@@ -24941,7 +24936,7 @@
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "806984 Effect[0] procs Runelord 807379 (SPELLMOD_DAMAGE pct BasePoints 29 + 1 = +30% on the Runeblade, Brand and Engraving families) when Zenith 712325 is activated (AscensionRunemasterZenith.cpp). Zenith is cast at the caster before the Runic Brand 712307 in both phases, 806984 learned between them; the landed Runic Brand weapon hit 712322 (no crits, no resists, 20000 spell power) is read cumulatively: the after reading over the before reading is 1 + 1.3 = 2.3."
+      "observe_source": "806984 Effect[0] procs Runelord 807379 (SPELLMOD_DAMAGE pct BasePoints 29 + 1 = +30% on the Runeblade, Brand and Engraving families) when Zenith 712325 is activated (AscensionRunemasterZenith.cpp). 806984 is learned at the start; Zenith 712325 is cast at the caster in the after phase only, before the Runic Brand 712307 (Zenith itself changes neither damage nor Runic Brand); the landed Runic Brand weapon hit 712322 (no crits, no resists, 20000 spell power) is read cumulatively: the after reading over the before reading is 1 + 1.3 = 2.3."
     },
     {
       "kind": "taken_hit",
