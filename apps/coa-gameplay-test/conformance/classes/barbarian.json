@@ -190,7 +190,762 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 705173,
+      "name": "Pure Power R1 (Smash +15%)",
+      "kind": "hit_ratio",
+      "variant": "smash_damage",
+      "label_suffix": "smash_damage",
+      "quote": "Increases the damage of Smash by $s1%",
+      "expected": 1.15,
+      "observe_spell": 501034,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          705173
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "expected_source": "705173 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 14 + 1 = 15% ($s1), class mask word 0 268435456 = SpellFamilyFlags[0] of Smash 501034 (Spell.dbc). Control: Smash 501034 without the talent; treatment: after learning 705173; Enrage state from 705213, spell penetration 823764."
+    },
+    {
+      "spell": 705173,
+      "name": "Pure Power R1 (expertise +5)",
+      "kind": "metric_delta",
+      "variant": "expertise",
+      "label_suffix": "expertise",
+      "quote": "and your expertise by $s2.",
+      "trigger_spell": 60235,
+      "gate_spell": 705173,
+      "target": "caster",
+      "metric": "expertise",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "player_ratings": {
+        "expertise_rating": 0
+      },
+      "observe_source": "705173 Effect[1] aura 240 SPELL_AURA_MOD_EXPERTISE BasePoints 4 + 1 = 5 ($s2; Spell.dbc). The caster's expertise before and after a real learn of 705173, with expertise rating 0 as scenario fixture."
+    },
+    {
+      "spell": 707761,
+      "name": "Pure Power R2 (Smash +30%)",
+      "kind": "hit_ratio",
+      "variant": "smash_damage",
+      "label_suffix": "smash_damage",
+      "quote": "Increases the damage of Smash by $s1%",
+      "expected": 1.3,
+      "observe_spell": 501034,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          707761
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "expected_source": "707761 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 29 + 1 = 30% ($s1), class mask word 0 268435456 = Smash 501034 (Spell.dbc)."
+    },
+    {
+      "spell": 707761,
+      "name": "Pure Power R2 (expertise +10)",
+      "kind": "metric_delta",
+      "variant": "expertise",
+      "label_suffix": "expertise",
+      "quote": "and your expertise by $s2.",
+      "trigger_spell": 60235,
+      "gate_spell": 707761,
+      "target": "caster",
+      "metric": "expertise",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707761 Effect[1] aura 240 SPELL_AURA_MOD_EXPERTISE BasePoints 9 + 1 = 10 ($s2; Spell.dbc). Expertise before and after a real learn, rating 0 fixture.",
+      "player_ratings": {
+        "expertise_rating": 0
+      }
+    },
+    {
+      "spell": 705204,
+      "name": "Reckless Movements (Ancestral Strike +20%)",
+      "kind": "hit_ratio",
+      "variant": "ancestral_strike",
+      "label_suffix": "ancestral_strike",
+      "quote": "Increases the damage of Ancestral Strike and Barbaric Whirl by $s1%",
+      "expected": 1.2,
+      "observe_spell": 802450,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705204
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "expected_source": "705204 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 19 + 1 = 20% ($s1), class mask word 1 1048576 = Ancestral Strike 802450 SpellFamilyFlags[1] (Spell.dbc).",
+      "cast_power": 100
+    },
+    {
+      "spell": 705204,
+      "name": "Reckless Movements (Barbaric Whirl +20%)",
+      "kind": "hit_ratio",
+      "variant": "barbaric_whirl",
+      "label_suffix": "barbaric_whirl",
+      "quote": "Increases the damage of Ancestral Strike and Barbaric Whirl by $s1%",
+      "expected": 1.2,
+      "observe_spell": 500453,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705204
+        ]
+      },
+      "critical": false,
+      "trials": 160,
+      "parts": 4,
+      "expected_source": "705204 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 19 + 1 = 20% ($s1), class mask word 2 8 = Barbaric Whirl 500453 SpellFamilyFlags[2] (Spell.dbc).",
+      "cast_power": 100
+    },
+    {
+      "spell": 803085,
+      "name": "Efficient Killer (Barbaric Whirl cost 30 -> 27)",
+      "kind": "cost_gate",
+      "variant": "whirl_cost",
+      "label_suffix": "whirl_cost",
+      "quote": "Reduces the Energy cost of your spells and abilities by $s1%.",
+      "gated_spell": 500453,
+      "resource": "power",
+      "reduction": 3,
+      "target": "dummy"
+    },
+    {
+      "spell": 92081,
+      "name": "Excessive Power (max Energy 100 -> 200)",
+      "kind": "metric_delta",
+      "variant": "max_energy",
+      "label_suffix": "max_energy",
+      "quote": "Increases your maximum Energy by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 92081,
+      "target": "caster",
+      "metric": "max_power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 100,
+      "expected": 200,
+      "expected_gain": 100,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "92081 Effect[0] aura 132 SPELL_AURA_MOD_INCREASE_ENERGY_PERCENT BasePoints 99 + 1 = +100% ($s1; Spell.dbc). Max Energy (base 100, Unit.cpp GetCreatePowers) before and after a real learn."
+    },
+    {
+      "spell": 807047,
+      "name": "Hail of Hammers (Crush cast time 2000 -> 1000 ms)",
+      "kind": "metric_delta",
+      "variant": "crush_cast_time",
+      "label_suffix": "crush_cast_time",
+      "quote": "Reduces the cast time of Crush by 1 sec",
+      "trigger_spell": 60235,
+      "gate_spell": 807047,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 501009
+      },
+      "before_expected": 2000,
+      "expected": 1000,
+      "expected_gain": -1000,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807047 Effect[0] aura 107 SPELLMOD_CASTING_TIME (misc 10) BasePoints -1001 + 1 = -1000 ms on Crush class mask word 1 64; Crush CastingTimeIndex 5 = 2000 ms (SpellCastTimes.dbc)."
+    },
+    {
+      "spell": 807183,
+      "name": "Crusher (Crush cast time removed)",
+      "kind": "metric_delta",
+      "variant": "crush_cast_time",
+      "label_suffix": "crush_cast_time",
+      "quote": "Removes the cast time of Crush, but its damage is reduced by $s1% and it no longer stuns the enemy.",
+      "trigger_spell": 60235,
+      "gate_spell": 807183,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 501009
+      },
+      "before_expected": 2000,
+      "expected": 0,
+      "expected_gain": -2000,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807183 Effect[1] aura 108 SPELLMOD_CASTING_TIME(misc 10) BasePoints -101 + 1 = -100% on Crush mask word 1 1048640; Crush CastingTimeIndex 5 = 2000 ms (SpellCastTimes.dbc)."
+    },
+    {
+      "spell": 807047,
+      "name": "Hail of Hammers (Crush +15% vs monsters)",
+      "kind": "hit_ratio",
+      "variant": "crush_monsters",
+      "label_suffix": "crush_monsters",
+      "quote": "and increases its damage against monsters by $s2%.",
+      "expected": 1.15,
+      "observe_spell": 501009,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          807047
+        ]
+      },
+      "critical": false,
+      "trials": 43,
+      "parts": 5,
+      "expected_source": "807047 Effect[1] aura 108 SPELLMOD_DAMAGE-class modifier (misc 38) BasePoints 14 + 1 = 15% ($s2) on Crush mask word 1 64 (Spell.dbc); the dummy is a creature (monster).",
+      "cast_power": 100,
+      "cast_wait_ms": 2600
+    },
+    {
+      "spell": 807183,
+      "name": "Crusher (Crush damage -15%)",
+      "kind": "hit_ratio",
+      "variant": "crush_damage",
+      "label_suffix": "crush_damage",
+      "quote": "Removes the cast time of Crush, but its damage is reduced by $s1% and it no longer stuns the enemy.",
+      "expected": 0.85,
+      "observe_spell": 501009,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          807183
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "expected_source": "807183 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints -16 + 1 = -15% ($s1) on Crush mask word 1 1048640 (Spell.dbc).",
+      "cast_power": 100,
+      "cast_wait_ms": 2600
+    },
+    {
+      "spell": 707762,
+      "name": "Power Swings (Crush cooldown 25000 -> 20000 ms)",
+      "kind": "cost_gate",
+      "variant": "crush_cooldown",
+      "label_suffix": "crush_cooldown",
+      "quote": "Reduces the cooldown of Crush by $/1000;s1 sec.",
+      "gated_spell": 501009,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "target": "dummy",
+      "margin_ms": 3000
+    },
+    {
+      "spell": 804750,
+      "name": "Steelslinger (Barbaric Whirl +100% below 35% health)",
+      "kind": "hit_ratio",
+      "variant": "whirl_low_health",
+      "label_suffix": "whirl_low_health",
+      "quote": "and increases its damage dealt by $s2% on enemies below 35% health.",
+      "expected": 2.0,
+      "observe_spell": 500453,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 30
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          804750
+        ],
+        "target_health_pct": 30
+      },
+      "critical": false,
+      "trials": 160,
+      "parts": 4,
+      "expected_source": "804750 Effect[1] aura 112 (misc 20007) BasePoints 99 + 1 = +100% ($s2) on Barbaric Whirl mask word 2 8, enemies below 35% health (Spell.dbc). Both arms hold the dummy at 30% health.",
+      "cast_power": 100
+    },
+    {
+      "spell": 804750,
+      "name": "Steelslinger (Barbaric Whirl cooldown 6000 -> 4000 ms)",
+      "kind": "cost_gate",
+      "variant": "whirl_cooldown",
+      "label_suffix": "whirl_cooldown",
+      "quote": "Reduces the cooldown of Barbaric Whirl by $/1000;s1 sec",
+      "gated_spell": 500453,
+      "resource": "cooldown",
+      "reduction": 2000,
+      "target": "dummy"
+    },
+    {
+      "spell": 804730,
+      "name": "Symbol of the Warspear (Headhunter's Spear cooldown 6000 -> 4000 ms)",
+      "kind": "cost_gate",
+      "variant": "headhunter_cooldown",
+      "label_suffix": "headhunter_cooldown",
+      "quote": "In addition, reduces the cooldown of Spears by $/1000;s3 sec.",
+      "gated_spell": 503406,
+      "resource": "cooldown",
+      "reduction": 2000,
+      "target": "dummy"
+    },
+    {
+      "spell": 805927,
+      "name": "Mounting Fury (Born in Blood 4000 -> 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "born_duration",
+      "label_suffix": "born_duration",
+      "quote": "Increases the duration of Born in Blood by $/1000;s1 sec.",
+      "trigger_spell": 560521,
+      "gate_spell": 805927,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 4000,
+      "expected": 6000,
+      "expected_gain": 2000,
+      "tolerance": 150,
+      "wait_ms": 100,
+      "expire_ms": 100,
+      "observe_source": "805927 Effect[0] aura 107 SPELLMOD_DURATION (misc 1) BasePoints 1999 + 1 = +2000 ms on Born in Blood mask word 2 65536; Born in Blood 560521 DurationIndex 35 = 4000 ms (SpellDuration.dbc). The aura is applied by set_aura as a precondition fixture in both phases."
+    },
+    {
+      "spell": 561160,
+      "name": "Ogre's Strength (Strength +25%)",
+      "kind": "metric_delta",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Increases your Strength by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 561160,
+      "target": "caster",
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 86,
+      "expected": 107.5,
+      "expected_gain": 21.5,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561160 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE BasePoints 24 + 1 = +25% ($s1; Spell.dbc). Strength read before and after a real learn."
+    },
+    {
+      "spell": 804730,
+      "name": "Symbol of the Warspear (Maiming Spear cooldown 6000 -> 4000 ms)",
+      "kind": "cost_gate",
+      "variant": "maiming_cooldown",
+      "label_suffix": "maiming_cooldown",
+      "quote": "In addition, reduces the cooldown of Spears by $/1000;s3 sec.",
+      "gated_spell": 806892,
+      "resource": "cooldown",
+      "reduction": 2000,
+      "target": "dummy"
+    },
+    {
+      "spell": 560444,
+      "name": "Overkill (Decapitate crit +30 below 20% health)",
+      "kind": "hit_ratio",
+      "variant": "decapitate_low_health",
+      "label_suffix": "decapitate_low_health",
+      "quote": "Increases the critical strike chance of Decapitate and Headhunter's Spear by $s1% against targets below 20% health.",
+      "observe_spell": 573228,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          560444
+        ],
+        "target_health_pct": 15
+      },
+      "trials": 166,
+      "expected_source": "560444 Effect[0] aura 112 (misc 20000) BasePoints 29 + 1 = +30% crit chance on class mask word 1 2052 (Decapitate 573228 SpellFamilyFlags[1] 2048, Headhunter's Spear 4) against targets below 20% health (Spell.dbc). Both arms hold the dummy at 15% health, Energy set to Decapitate's cost 45.",
+      "cast_power": 45,
+      "rate": "critical",
+      "expected_points": 30,
+      "expected": 1.0,
+      "parts": 76
+    },
+    {
+      "spell": 560444,
+      "name": "Overkill (Headhunter's Spear crit +30 below 20% health)",
+      "kind": "hit_ratio",
+      "variant": "spear_low_health",
+      "label_suffix": "spear_low_health",
+      "quote": "Increases the critical strike chance of Decapitate and Headhunter's Spear by $s1% against targets below 20% health.",
+      "observe_spell": 503406,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          560444
+        ],
+        "target_health_pct": 15
+      },
+      "trials": 166,
+      "expected_source": "560444 Effect[0] aura 112 (misc 20000) BasePoints 29 + 1 = +30% crit chance on Headhunter's Spear 503406 SpellFamilyFlags[1] 4 against targets below 20% health (Spell.dbc). Both arms hold the dummy at 15% health.",
+      "dummy_distance": 20,
+      "rate": "critical",
+      "expected_points": 30,
+      "expected": 1.0,
+      "parts": 76
+    },
+    {
+      "spell": 705167,
+      "name": "Bloody Fighter R1 (Smash crit +5)",
+      "kind": "hit_ratio",
+      "variant": "smash_crit",
+      "label_suffix": "smash_crit",
+      "quote": "Increases the critical strike chance of Brutal Swing and Smash by $s1%.",
+      "observe_spell": 501034,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          705167
+        ]
+      },
+      "trials": 166,
+      "expected_source": "705167 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE (misc 7) BasePoints 4 + 1 = +5% on class mask word 1 2 (Brutal Swing), word 0 268435456 (Smash 501034) (Spell.dbc).",
+      "parts": 76,
+      "rate": "critical",
+      "expected_points": 5,
+      "expected": 1.0
+    },
+    {
+      "spell": 707760,
+      "name": "Bloody Fighter R2 (Smash crit +10)",
+      "kind": "hit_ratio",
+      "variant": "smash_crit",
+      "label_suffix": "smash_crit",
+      "quote": "Increases the critical strike chance of Brutal Swing and Smash by $s1%.",
+      "observe_spell": 501034,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          707760
+        ]
+      },
+      "trials": 166,
+      "expected_source": "707760 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE (misc 7) BasePoints 9 + 1 = +10% on Brutal Swing and Smash 501034 (Spell.dbc).",
+      "parts": 76,
+      "rate": "critical",
+      "expected_points": 10,
+      "expected": 1.0
+    },
+    {
+      "spell": 807047,
+      "name": "Hail of Hammers (Crush still casting at 910 ms)",
+      "kind": "metric_delta",
+      "variant": "cast_held",
+      "label_suffix": "cast_held",
+      "quote": "Reduces the cast time of Crush by 1 sec",
+      "trigger_spell": 501009,
+      "gate_spell": 807047,
+      "target": "dummy",
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 910,
+      "expire_ms": 2500,
+      "observe_source": "Crush CastingTimeIndex 5 = 2000 ms; 807047 SPELLMOD_CASTING_TIME -1000 ms: the cast lasts 1000 ms, so at 910 ms it is still casting (excludes a reduction above 1090 ms).",
+      "game_time": {
+        "after": [
+          905,
+          990
+        ]
+      },
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807047,
+      "name": "Hail of Hammers (Crush finished by 1100 ms)",
+      "kind": "metric_delta",
+      "variant": "cast_ended",
+      "label_suffix": "cast_ended",
+      "quote": "Reduces the cast time of Crush by 1 sec",
+      "trigger_spell": 501009,
+      "gate_spell": 807047,
+      "target": "dummy",
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1100,
+      "expire_ms": 2500,
+      "observe_source": "Crush CastingTimeIndex 5 = 2000 ms; 807047 SPELLMOD_CASTING_TIME -1000 ms: the cast lasts 1000 ms, so at 1100 ms it is finished while the base 2000 ms cast is still running (control).",
+      "game_time": {
+        "after": [
+          1090,
+          1180
+        ]
+      },
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807183,
+      "name": "Crusher (Crush finished by 300 ms, no cast time)",
+      "kind": "metric_delta",
+      "variant": "cast_ended",
+      "label_suffix": "cast_ended",
+      "quote": "Removes the cast time of Crush, but its damage is reduced by $s1% and it no longer stuns the enemy.",
+      "trigger_spell": 501009,
+      "gate_spell": 807183,
+      "target": "dummy",
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "observe_source": "Crush CastingTimeIndex 5 = 2000 ms; 807183 SPELLMOD_CASTING_TIME -100%: the cast is instant, at 300 ms it is not casting while the base cast is still running (control).",
+      "game_time": {
+        "after": [
+          290,
+          380
+        ]
+      },
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 805927,
+      "name": "Mounting Fury (Born in Blood lasts 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "born_expiry",
+      "label_suffix": "born_expiry",
+      "quote": "Increases the duration of Born in Blood by $/1000;s1 sec.",
+      "trigger_spell": 560521,
+      "gate_spell": 805927,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "observe_source": "Born in Blood 560521 DurationIndex 35 = 4000 ms; 805927 SPELLMOD_DURATION +2000 ms: the aura is held at about 5.7 s (the control has already expired at 4 s) and gone by about 6.4 s.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          5500,
+          5900
+        ],
+        "expired": [
+          6100,
+          6700
+        ]
+      },
+      "void_on_cast_failure": true
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
