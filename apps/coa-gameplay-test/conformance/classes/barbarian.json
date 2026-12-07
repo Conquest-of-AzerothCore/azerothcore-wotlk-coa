@@ -12808,6 +12808,76 @@
       "observe_source": "Tooltip $805843s3 = 100 (805843 Effect[2] aura 88 SPELL_AURA_MOD_HEALTH_REGEN_PERCENT BasePoints 99 + 1, Spell.dbc): health regeneration x2. Player::RegenerateHealth adds one truncated amount every 2000 ms out of combat (Player.cpp:1921, 2178: the aura 88 total multiplies the spirit part); the caster's health is set to 500 and read every 500 ms, 24 times, in three arms (without, with, without 805843 set by the harness): each rise is one tick. Reference search 2026-12-07: coa-history spell 805843: 98 SPELL_AURA_APPLIED in 1 log (49 on players, 49 on minions), as many as 805804's 98, so live gave 805843 with each Ramhorn Rage aura; regeneration ticks leave no combat-log event, so the tick size has no live read."
     },
     {
+      "spell": 572799,
+      "name": "Drunken Frenzy (Unbridled Rage: Honored Ancestor Physical damage +15%)",
+      "kind": "hit_ratio",
+      "variant": "ancestor_physical",
+      "label_suffix": "ancestor_physical",
+      "quote": "Unbridled Rage now increases your Honored Ancestor's Physical damage by $804771s1% for $804771d.",
+      "expected": 1.15,
+      "observe_spell": 804756,
+      "caster_entry": 51265,
+      "cast_spell": 500453,
+      "cast_power": 100,
+      "cast_wait_ms": 1500,
+      "learn": [
+        500453,
+        801761,
+        804834,
+        2641
+      ],
+      "warmup": [
+        804834
+      ],
+      "control": {
+        "casts": [
+          {
+            "spell": 801761,
+            "target": "caster",
+            "power": 100
+          }
+        ]
+      },
+      "treatment": {
+        "learn": [
+          572799
+        ],
+        "casts": [
+          {
+            "spell": 801761,
+            "target": "caster",
+            "power": 100
+          }
+        ],
+        "gate": {
+          "casts": [
+            801761
+          ],
+          "aura": 804771,
+          "entry": 51265,
+          "within_ms": 2000
+        },
+        "retire": {
+          "casts": [
+            2641
+          ],
+          "entry": 51265,
+          "within_ms": 3000
+        }
+      },
+      "critical": false,
+      "trials": 12,
+      "void_on_cast_failure": true,
+      "expected_source": "Tooltip $804771s1 = 15 (804771 Drunken Frenzy Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 1 Physical, BasePoints 14 + 1; DurationIndex 1, $804771d; Spell.dbc): x1.15 on the Honored Ancestor's Physical damage. With 572799 known, a cast of Unbridled Rage 801761 casts 804771 on the Honored Ancestor 51265 (AscensionBarbarianCompletion.cpp:553-555). Observed hit: Ancestral Whirl 804756 (Effect[0] SCHOOL_DAMAGE BasePoints 14 + 1, DieSides 1, DmgClass 2 melee, SchoolMask 1 Physical), which the Ancestor casts at itself after each non-triggered Barbaric Whirl 500453 (AscensionBarbarianAbilities.cpp:150-152). Both arms cast Unbridled Rage before every Whirl; the treatment arm learns 572799, first asserts the Ancestor holds 804771 after a real Unbridled Rage (gate), and the Ancestor is dismissed (Dismiss Pet 2641, retire) and called again by the treatment warmup. Magnitude fixture: Increase Damage 37643 (Effect[0] aura 79 MiscValue 127, BasePoints 499 + 1 = +500%, Spell.dbc) is set on the Ancestor before every observed cast in both arms, so its 15-point hit reads near 84 and one truncated point is about 1% (without it two runs read 14 and 16, where a point is 7% and the stated 15% could not be told from 10%); aura 79 totals multiply (Unit::GetTotalAuraMultiplier, Unit.cpp:11700), so the ratio of the arms stays 1.15.",
+      "owned_auras": [
+        [
+          37643,
+          1,
+          51265
+        ]
+      ]
+    },
+    {
       "spell": 804748,
       "kind": "metric_delta",
       "trigger_spell": 804748,
