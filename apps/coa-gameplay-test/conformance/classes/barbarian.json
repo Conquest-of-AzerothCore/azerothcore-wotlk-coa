@@ -12859,6 +12859,36 @@
       "expected": 0,
       "expected_gain": 0,
       "observe_source": "705234 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS BasePoints 7 + 1 = 8 ($s1), MiscValueB 18 (bleeding state); AscensionBarbarianCompletion.cpp:105-108 sets ASCENSION_STATE_MASKED_CRIT and the class mask word0 5120 (Javelin Toss 504217 SpellFamilyFlags[0] 1024). The conditional modifier is added in Unit::SpellTakenCritChance (Unit.cpp, ASCENSION_CONDITIONAL_CRIT_CHANCE), which spell_taken_crit_chance reads after Player::SpellDoneCritChance; the gain does not depend on the attack type of the done part. Spear Shards 782801 (Mechanic 15 bleed, aura 3, 3000 ms; Spell.dbc) set on the dummy by the caster makes it a bleeding target. Control: no bleed on the dummy in either phase; the same read gains 0."
+    },
+    {
+      "spell": 705235,
+      "name": "Brutal Form (Born in Blood Agility term direction)",
+      "kind": "power_term_direction",
+      "quote": "allows its healing to scale with your Agility",
+      "talent": 705235,
+      "cast_spell": 560521,
+      "sample": "heal",
+      "power_metric": "agility",
+      "power_aura": 300111,
+      "power_stacks": 3,
+      "power_aura_source": "QA Test +100 Agility 300111: Effect[0] aura 29 SPELL_AURA_MOD_STAT, MiscValue 1 (Agility), EffectBasePoints[0] 99 (+100 per stack), StackAmount 500; 3 stacks = +300 Agility",
+      "power_companions": [
+        {
+          "spell": 530003,
+          "stacks": 1,
+          "source": "Raid Debuff 3 (70) 530003: Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER, EffectBasePoints[0] -313 (-312); with 9141 it cancels the +300 attack power that +300 Agility gives a Barbarian (melee attack power 3 x level + Strength + Agility - 20, StatSystem.cpp:523-525; the reference_stats 379 = 180 + 86 + 133 - 20), so the attack power read stays equal in every arm and the 0.05 attack power term of Born in Blood (AscensionBarbarianCompletion.cpp:316-317) does not move the control arms"
+        },
+        {
+          "spell": 9141,
+          "stacks": 1,
+          "source": "Attack Power 12 9141: Effect[0] aura 99, Effect[1] aura 124, EffectBasePoints 11 (+12): -312 + 12 = -300 attack power"
+        }
+      ],
+      "casts": 12,
+      "cast_wait_ms": 4300,
+      "label_suffix": "agility_heal",
+      "variant": "agility_heal",
+      "observe_source": "The server adds Agility x 0.1 to effect 0 of Born in Blood 560521 while 705235 is known (AscensionBarbarianCompletion.cpp:314-315), a value with no tooltip source, not judged. Born in Blood 560521: instant self cast, no cost, Effect[0] aura 8 PERIODIC_HEAL amplitude 1000 ms, Effect[1] aura 24 PERIODIC_ENERGIZE, 4000 ms (Spell.dbc); 705235 raises the tick rate by 25% (AscensionBarbarianCompletion.cpp:476-481) and lets the heals crit (Effect[0] aura 286), so the sample of a cast is its mean non-critical heal (sample heal, ADR 1620), not its total. cast_wait_ms 4300 lets each 4000 ms aura end before the next cast. Agility fixture: +300 Agility with the attack power held equal (power_companions); the Agility and the attack power are read before and after each arm, and a fixture that moves inside an arm voids the run. Reference search 2026-12-07: coa-history spell 560521: 102721 SPELL_PERIODIC_HEAL events in 43 logs, 0 crits, mean 111; 705235: 0 events in 279 logs (passive). Direction only (no figure judged), the Felsworn 574145 shape (mentor D-94, B-PTD)."
     }
   ],
   "player_observations": [],
