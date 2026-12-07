@@ -1422,6 +1422,118 @@
           "$s1"
         ]
       ]
+    },
+    {
+      "aura": 653211,
+      "name": "Fire Engraving (Firebrand) with Burned Etching",
+      "tooltip": "Your direct damage has a $h% chance to proc: Firebrand 653210 applied to the target.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 801179
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653210,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653211 (aura 42 PROC_TRIGGER_SPELL): 653210; Firebrand 653210 applied to the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653211 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 30, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653211 (roller 653211): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653211": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653211": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653211,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653211 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ],
+      "chance_modifiers": [
+        [
+          500476,
+          500475,
+          1
+        ]
+      ]
+    },
+    {
+      "aura": 653219,
+      "name": "Earth Engraving (Nature burst) with Earthen Fists held",
+      "tooltip": "Your direct damage has a $653221h% chance to proc: Earth burst 653272 cast at the target.",
+      "chance_token": "$653221h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653272,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653219 (aura 42 PROC_TRIGGER_SPELL): 653272; Earth burst 653272 cast at the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653219 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 15, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653219 (roller 653221): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653219": {
+          "ProcChance": 100,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "653221": {
+          "ProcChance": 15,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653221": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653219,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653219 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        },
+        {
+          "spell": 806982,
+          "stacks": 1,
+          "source": "precondition fixture: Earthen Fists 806982 (Effect[1] SPELLMOD_CHANCE_OF_SUCCESS +10 per stack on the Earth Engraving), held by the harness before every Elemental Burst; the claim is that the held aura raises the Earth roll"
+        }
+      ],
+      "chance_modifiers": [
+        [
+          806982,
+          806982,
+          1
+        ]
+      ]
     }
   ],
   "triggers": [
@@ -26233,6 +26345,2302 @@
       "dummy_distance": 10,
       "fixture": {
         "attack_power": 5000
+      }
+    },
+    {
+      "spell": 705564,
+      "name": "Focusing Crystals Rank 1 (Elemental Burst landed hits +3%)",
+      "kind": "hit_ratio",
+      "variant": "magic_hit",
+      "label_suffix": "magic_hit",
+      "quote": "Increases your Magic Damage dealt by $s1%",
+      "expected": 1.03,
+      "observe_spell": 502834,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705564
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "705564 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 2 + 1 = +3% ($s1). Non-critical Elemental Burst 502834 hits on the dummy at 20000 spell power with spell penetration 823764, without and with 705564 learned: expected ratio 1.03."
+    },
+    {
+      "spell": 707879,
+      "name": "Focusing Crystals Rank 2 (Elemental Burst landed hits +6%)",
+      "kind": "hit_ratio",
+      "variant": "magic_hit",
+      "label_suffix": "magic_hit",
+      "quote": "Increases your Magic Damage dealt by $s1%",
+      "expected": 1.06,
+      "observe_spell": 502834,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707879
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "707879 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 5 + 1 = +6% ($s1). Non-critical Elemental Burst 502834 hits on the dummy at 20000 spell power with spell penetration 823764, without and with 707879 learned: expected ratio 1.06."
+    },
+    {
+      "spell": 807172,
+      "name": "Tempo (Runeblade landed hits +20%)",
+      "kind": "hit_ratio",
+      "variant": "runeblade_hit",
+      "label_suffix": "runeblade_hit",
+      "quote": "Increases the damage of Runeblade and Runic Brand by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 573447,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          807172
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "807172 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 19 + 1 = +20% ($s1). Non-critical Runeblade 573447 hits on the dummy at 20000 spell power with spell penetration 823764, without and with 807172 learned: expected ratio 1.2.",
+      "restore_charges": true
+    },
+    {
+      "spell": 807172,
+      "name": "Tempo (Runic Brand weapon hits +20%)",
+      "kind": "hit_ratio",
+      "variant": "brand_hit",
+      "label_suffix": "brand_hit",
+      "quote": "Increases the damage of Runeblade and Runic Brand by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 712322,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          807172
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "807172 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 19 + 1 = +20% ($s1). Non-critical Runic Brand hits 712322 (cast through 712307) on the dummy at 20000 spell power with spell penetration 823764, without and with 807172 learned: expected ratio 1.2.",
+      "cast_spell": 712307,
+      "cast_wait_ms": 1500
+    },
+    {
+      "spell": 705613,
+      "name": "Symbols of Power (Fist of the Ancients +15% with Weapon Engraving: Fire)",
+      "kind": "hit_ratio",
+      "variant": "fota_fire",
+      "label_suffix": "fota_fire",
+      "quote": "Increases the damage of Fist of the Ancients while you have Weapon Engraving: Fire active by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 712334,
+      "cast_power": 1480,
+      "weapon_set": "Engravement",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653211,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705613
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653211,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "705613 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) BasePoints 14 + 1 = +15% ($s1) on Fire Engraving 653211's SPELLMOD_DAMAGE effect (issue 2754 scenario). Non-critical Fist of the Ancients 712334 hits on the dummy at 20000 spell power with 653211 held, spell penetration 823764, without and with 705613 learned: expected ratio 1.15."
+    },
+    {
+      "spell": 705614,
+      "name": "Symbols of Power (Fist of the Ancients +30% with Weapon Engraving: Fire)",
+      "kind": "hit_ratio",
+      "variant": "fota_fire",
+      "label_suffix": "fota_fire",
+      "quote": "Increases the damage of Fist of the Ancients while you have Weapon Engraving: Fire active by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 712334,
+      "cast_power": 1480,
+      "weapon_set": "Engravement",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653211,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705614
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653211,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "705614 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) BasePoints 29 + 1 = +30% ($s1) on Fire Engraving 653211's SPELLMOD_DAMAGE effect (issue 2754 scenario). Non-critical Fist of the Ancients 712334 hits on the dummy at 20000 spell power with 653211 held, spell penetration 823764, without and with 705614 learned: expected ratio 1.3."
+    },
+    {
+      "spell": 800758,
+      "name": "Glyphic Destruction (Glyphic Ruin +100% against Frozen targets)",
+      "kind": "hit_ratio",
+      "variant": "ruin_frozen",
+      "label_suffix": "ruin_frozen",
+      "quote": "Increases the damage of Glyphic Ruin by $s1% against Frozen targets.",
+      "expected": 2.0,
+      "observe_spell": 572120,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "learn": [
+          800758
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          800758
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            122,
+            1,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "800758 Effect[0] aura 112 OVERRIDE_CLASS_SCRIPTS MiscValue 20007 MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 99 + 1 = +100% ($s1). Non-critical Glyphic Ruin 572120 hits on the dummy at 20000 spell power with spell penetration 823764 and 800758 learned in both arms, against an unfrozen dummy and against a dummy held by Frost Nova 122: expected ratio 2.0."
+    },
+    {
+      "spell": 300584,
+      "name": "Bursting Pulses (Primordial Pulse ticks +15% per Earth-engraved weapon)",
+      "kind": "hit_ratio",
+      "variant": "pulse_hit",
+      "label_suffix": "pulse_hit",
+      "quote": "and increases it's damage by $s2%.",
+      "expected": 1.15,
+      "observe_spell": 520111,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653221,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300584
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653221,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "300584 Effect[1] aura 107 ADD_FLAT_MODIFIER MiscValue 23, BasePoints 14 + 1 = +15% ($s2) per engraved weapon; it acts through Earth Engraving 653221 (issue 10467 scenario: one engraved weapon gives one 15% bonus). Non-critical Primordial Pulse ticks 520111 (cast through 563206) on the dummy at 20000 spell power with 653221 held and spell penetration 823764, without and with 300584 learned: expected ratio 1.15.",
+      "cast_spell": 563206,
+      "cast_wait_ms": 2500,
+      "dummy_distance": 3
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 520229,
+      "name": "Granite Resolve 520229 (Physical damage taken -30%)",
+      "variant": "physical_taken",
+      "label_suffix": "physical_taken",
+      "judge": "damage_ratio",
+      "expected": 0.7,
+      "quote": "Become hard as stone, reducing your Physical damage taken by $s1% for $d.",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            705636
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 705636,
+              "equals": 0
+            }
+          ],
+          "auras": []
+        },
+        {
+          "name": "treatment",
+          "unlearn": [
+            705636
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 705636,
+              "equals": 0
+            }
+          ],
+          "auras": [
+            [
+              520229,
+              1
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "expected_source": "520229 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 1 (Physical), BasePoints -31 + 1 = -30% ($s1): Void Zone 92559 (1000 Physical, DmgClass 0) at the caster without and with Granite Resolve 520229 held, Primal Rune 705636 unlearned in both arms: expected ratio 0.7."
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 500464,
+      "name": "Guarding Rune 500464 (Magic damage taken -40% inside it)",
+      "variant": "magic_taken",
+      "label_suffix": "magic_taken",
+      "judge": "damage_ratio",
+      "expected": 0.6,
+      "quote": "summoning a barrier that causes allies within the radius to take $s1% reduced Magic damage.",
+      "strike_spell": 101423,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "cast_power": 1480,
+      "striker_spell_hit": true,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "opening_casts": [
+            [
+              500464,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 2000
+        }
+      ],
+      "expected_source": "500464 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (all schools), BasePoints -41 + 1 = -40% ($s1), a persistent area aura at the caster. Arcane Volley 101423 (999 Arcane, DmgClass magic) at the caster standing outside and inside a real Guarding Rune: expected ratio 0.6."
+    },
+    {
+      "spell": 800736,
+      "name": "Runic Tattoos 800736 (resource costs -10%, read on a real Elemental Burst)",
+      "kind": "metric_delta",
+      "variant": "cost_cast",
+      "label_suffix": "cost_cast",
+      "quote": "Reduces the resource costs of your spells and abilities by $s3%.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        502834
+      ],
+      "disable_regeneration": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1303,
+      "expected": 1320.5,
+      "after_at_least": 1320,
+      "after_at_most": 1321,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "gate_spell": 800736,
+      "observe_source": "800736 Effect[2] -10%. Elemental Burst 502834 costs 12% of the 1480 create mana (177.6); before the learn the cast leaves 1480-177 = 1303; with the 10% cut 159.8 leaves 1320 or 1321."
+    },
+    {
+      "spell": 803785,
+      "name": "Runic Tattoos: Water 803785 (resource costs -20%, read on a real Elemental Burst)",
+      "kind": "metric_delta",
+      "variant": "cost_cast",
+      "label_suffix": "cost_cast",
+      "quote": "and reduces the mana cost of your spells and abilities by $s2%",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        502834
+      ],
+      "disable_regeneration": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1303,
+      "expected": 1339.0,
+      "after_at_least": 1339,
+      "after_at_most": 1339,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "after_auras": [
+        [
+          803785,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "803785 Effect[1] aura 72 MOD_POWER_COST_SCHOOL_PCT -20%. Elemental Burst 502834 costs 177.6; the Water tattoo set after the first cast leaves 1480-141 = 1339 (177 floored first, x0.8 = 141.6 floored)."
+    },
+    {
+      "spell": 804561,
+      "name": "Unleashed Tattoos 804561 (Glyphic Ruin cost -50% with Runic Tattoos: Water)",
+      "kind": "metric_delta",
+      "variant": "cost_cast",
+      "label_suffix": "cost_cast",
+      "quote": "While Runic Tattoos: Water is active, the cost of your Glyphic Ruin is now reduced by $807378s1%.",
+      "trigger_spell": 572120,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        572120
+      ],
+      "disable_regeneration": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1362,
+      "expected": 1421.0,
+      "after_at_least": 1420,
+      "after_at_most": 1422,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "gate_spell": 804561,
+      "setup_actor_aura": 803785,
+      "weapon_set": "Glyphic",
+      "observe_source": "Glyphic Ruin 572120 costs 10% of the 1480 create mana (148); Runic Tattoos: Water 803785 (-20%, set in both phases) leaves 1480-118 = 1362 before the learn; 804561 applies 807378 (SPELLMOD_COST pct -50 for Glyphic Ruin), 148 x 0.5 x 0.8 = 59.2 leaves 1421 (+-1)."
+    },
+    {
+      "spell": 803752,
+      "name": "Runic Tattoos: Fire 803752 (Smolder critical hits +15% of the critical bonus)",
+      "kind": "hit_ratio",
+      "variant": "crit_hit_smolder",
+      "label_suffix": "crit_hit_smolder",
+      "quote": "and your critical damage by $s2%.",
+      "expected": 1.075,
+      "observe_spell": 502628,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "803752 Effect[1] aura 163 MOD_CRIT_DAMAGE_BONUS MiscValue 127, BasePoints 14 + 1 = +15% ($s2). Smolder 502628 is DmgClass 2 (melee): Unit::SpellCriticalDamageBonus gives a crit bonus of 100% of the damage, x1.15 with the aura: 2.15 against 2.0, ratio 1.075 (as Elements, Heed My Call! 706670). Forced critical Smolder hits on the dummy with spell penetration 823764, without and with 803752 held: expected ratio 1.075.",
+      "force_crit": "melee"
+    },
+    {
+      "spell": 521219,
+      "name": "Explosive Runes 521219 (Fire Engraving explosion critical hits +10% of the critical bonus)",
+      "kind": "hit_ratio",
+      "variant": "explosion_crit",
+      "label_suffix": "explosion_crit",
+      "quote": "and its critical damage is increased by $s2%.",
+      "expected": 1.0333,
+      "observe_spell": 653210,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500462,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          521219
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500462,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "521219 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 9 + 1 = +10% ($s2) on the Fire Engraving explosion 653212 (family 38 mask 16). 653212 is DmgClass 1 (magic): the crit bonus is 50% of the damage (Unit::SpellCriticalDamageBonus), x1.1 with the modifier: 1.55 against 1.5, ratio 1.0333. Forced critical explosions of Weapon Engraving: Fire 653210 cast at the dummy at 20000 spell power with spell penetration 823764, without and with 521219 learned: expected ratio 1.0333.",
+      "force_crit": "spell",
+      "cast_wait_ms": 3600
+    },
+    {
+      "spell": 804561,
+      "name": "Unleashed Tattoos 804561 (Glyphic Ruin critical damage +30% with Runic Tattoos: Fire)",
+      "kind": "hit_ratio",
+      "variant": "ruin_crit",
+      "label_suffix": "ruin_crit",
+      "quote": "While Runic Tattoos: Fire is active, your Glyphic Ruin now has $807377s1% increased critical damage.",
+      "expected": 1.1095,
+      "observe_spell": 572120,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          804561
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "807377 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS) BasePoints 29 + 1 = +30% on Glyphic Ruin, applied by 804561 while Runic Tattoos: Fire is held (SyncUnleashed). Glyphic Ruin 572120 is DmgClass 1: crit bonus 0.5 x1.15 (803752 e1) = 0.575, x1.3 with the modifier = 0.7475: total 1.7475 against 1.575, ratio 1.1095. Forced critical Glyphic Ruin hits at 20000 spell power with 803752 held and spell penetration 823764, without and with 804561 learned: expected ratio 1.1095.",
+      "force_crit": "spell"
+    },
+    {
+      "spell": 560050,
+      "name": "Mark of Strength 560050 (Primordial Blast spell power scaling +30%)",
+      "kind": "hit_ratio",
+      "variant": "sp_hit",
+      "label_suffix": "sp_hit",
+      "quote": "Increases the spell power scaling of Primordial Blast by $s1%.",
+      "expected": 1.2865,
+      "observe_spell": 502827,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560050
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "560050 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 24 (SPELLMOD_BONUS_MULTIPLIER), BasePoints 29 + 1 = +30% ($s1) of the 0.66 spell power coefficient. Primordial Blast 502827 landed hit at 20000 spell power is (622 + 0.66 x 20000) x 1.11 = 15342.5 (the sp_hit entry, 622 = m1 + 0.22 x attack power); with the modifier (622 + 0.858 x 20000) x 1.11: ratio 1.2865. Non-critical hits with penetration 823764, without and with 560050 learned."
+    },
+    {
+      "spell": 707654,
+      "name": "Frigid Elements 707654 (Frigid Blast spell power scaling +50%)",
+      "kind": "hit_ratio",
+      "variant": "sp_hit",
+      "label_suffix": "sp_hit",
+      "quote": "Increases the spell power scaling of Frigid Blast by $s2%,",
+      "expected": 1.483,
+      "observe_spell": 502858,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707654
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "707654 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 24 (SPELLMOD_BONUS_MULTIPLIER), BasePoints 49 + 1 = +50% ($s2) of the 0.65 spell power coefficient (M-13 text item). Frigid Blast 502858 landed hit at 20000 spell power is (459 + 0.65 x 20000) x 1.11 = 14939.5 (the sp_hit entry); with the modifier (459 + 0.975 x 20000) x 1.11: ratio 1.483. Non-critical hits with penetration 823764, without and with 707654 learned."
+    },
+    {
+      "spell": 92153,
+      "name": "Fists of Power 92153 (the extra Runeblade strike deals 50% of the Runeblade hit)",
+      "kind": "metric_delta",
+      "variant": "extra_strike",
+      "label_suffix": "extra_strike",
+      "quote": "Runeblade now strikes your target an additional time for $500462s1% of the damage dealt with your offhand weapon.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Engravement",
+      "learn": [
+        573447
+      ],
+      "cast_power": 1400,
+      "cast_in_before": false,
+      "restore_charges": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          92153,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712298,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 573447,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.005,
+      "wait_ms": 1700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500462 Effect[0] aura 354 BasePoints 49 + 1 = 50 ($500462s1); AscensionRunemasterSecondary.cpp OnSpellHitResult casts Runeblade (Off-Hand) 712298 with base points floor(damage x 50 / 100) of the landed Runeblade hit when an off-hand weapon is worn and 92153 is held. Runeblade 573447 cast once at the dummy with the Engravement weapon set (dual wield) and no crits or resists: the damage of 712298 over the damage of 573447 is 0.5; 0 before the aura is set."
+    },
+    {
+      "spell": 500476,
+      "name": "Burned Etching 500476 (Elemental Burst deals 10% additional Fire damage with Weapon Engraving: Fire)",
+      "kind": "metric_delta",
+      "variant": "fire_part",
+      "label_suffix": "fire_part",
+      "quote": "While Weapon Engraving: Fire is active, your Elemental Burst now deals $s1% increased damage as Fire damage",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Glyphic",
+      "gate_spell": 500476,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653211,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500474,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502834,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 0.1,
+      "tolerance": 0.005,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "observe_source": "500475 Effect[0] aura 354 BasePoints 9 + 1 = 10 ($500475s2... the tooltip's $s1); AscensionRunemasterBurnedEtching.cpp casts Burned Etching 500474 for floor(damage x 10 / 100) of the Elemental Burst hit while Fire Engraving 653211 and 500476 are held. Elemental Burst 502834 with 653211 set, before and after learning 500476: 0 before; the damage of 500474 over the damage of the Elemental Burst is 0.1 after."
+    },
+    {
+      "spell": 534807,
+      "name": "Palm Sigil: Fire 534807 (the next direct Magic hit deals 120% of its damage as Fire)",
+      "kind": "metric_delta",
+      "variant": "fire_bonus",
+      "label_suffix": "fire_bonus",
+      "quote": "Engrave a fire rune into your palm, your next direct damaging spell deals $s1% bonus damage as Fire.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Glyphic",
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807012,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502838,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 1.2,
+      "tolerance": 0.01,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "setup_casts": [
+        534807
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "observe_source": "534807 Effect[0] aura 354 BasePoints 119 + 1 = 120 ($s1) with the helper 807012 (SCHOOL_DAMAGE, BasePoints 0, amount from the proc). The sigil is cast for real in the after phase only (marker 808089, penetration 823764, crits off); the next Elemental Burst 502838 hit is followed by Palm Sigil: Fire 807012 for 120% of its damage: ratio 1.2 (the 807012 description says 100%: a disagreement the measure settles)."
+    },
+    {
+      "spell": 806993,
+      "name": "Devastating Flames 806993 (Weapon Engraving: Fire periodic damage +20%)",
+      "kind": "hit_ratio",
+      "variant": "tick_hit",
+      "label_suffix": "tick_hit",
+      "quote": "Increases the damage dealt of Weapon Engraving: Fire by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 653210,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          806993
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "806993 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 22 (SPELLMOD_DOT) BasePoints 19 + 1 = +20% ($s1) on Weapon Engraving: Fire 653210 (family 38 mask 4096). Non-critical periodic ticks of Firebrand 653210 cast at the dummy at 20000 spell power (read before its explosion), with spell penetration 823764, without and with 806993 learned: expected ratio 1.2.",
+      "cast_wait_ms": 2200,
+      "dummy_distance": 10
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 712307,
+      "quote": "Brand an enemy, dealing ${$m1+0+$AP*.28+$SP*0.15} Fire damage with each weapon",
+      "observe_spell": 712322,
+      "cast_spell": 712307,
+      "cast_wait_ms": 1500,
+      "cast_power": 1480,
+      "learn": [
+        712307
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Runic Brand 712307 (spell power term of the weapon hit)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.15,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "coefficient": 0.15,
+        "source": "tooltip ${$m1+0+$AP*.28+$SP*0.15} of Runic Brand 712307",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 712307,
+      "quote": "Brand an enemy, dealing ${$m1+0+$AP*.28+$SP*0.15} Fire damage with each weapon",
+      "observe_spell": 712322,
+      "cast_spell": 712307,
+      "cast_wait_ms": 1500,
+      "cast_power": 1480,
+      "learn": [
+        712307
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Runic Brand 712307 (attack power term of the weapon hit)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.28,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.28,
+        "source": "tooltip ${$m1+0+$AP*.28+$SP*0.15} of Runic Brand 712307",
+        "held": [
+          "spell_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      }
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 561263,
+      "name": "Inscription: Leyline 561263 (spell damage taken +75)",
+      "variant": "spell_taken",
+      "label_suffix": "spell_taken",
+      "judge": "damage_ratio",
+      "expected": 1.075,
+      "quote": "Attunes an ally to the leylines, increasing damage taken from spells by up to $s1",
+      "strike_spell": 101423,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "cast_power": 1480,
+      "striker_spell_hit": true,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "opening_casts": [
+            [
+              561263,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500
+        }
+      ],
+      "expected_source": "561263 Effect[0] aura 14 MOD_DAMAGE_TAKEN MiscValue 126, BasePoints 74 + 1 = +75 flat ($s1). Arcane Volley 101423 (1000 Arcane) at the caster without and with a real Inscription: Leyline on it: (1000 + 75) / 1000 = 1.075."
+    },
+    {
+      "spell": 705619,
+      "name": "Alteration 705619 (Runic Tattoos: Fire critical damage bonus +25% of 15%)",
+      "kind": "hit_ratio",
+      "variant": "tattoo_crit",
+      "label_suffix": "tattoo_crit",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "expected": 1.01395,
+      "observe_spell": 502628,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
+        ],
+        "learn": [
+          705619
+        ]
+      },
+      "critical": true,
+      "trials": 60,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "705619 SPELLMOD_ALL_EFFECTS pct +25% scales the amount of Runic Tattoos: Fire 803752 Effect[1] (MOD_CRIT_DAMAGE_BONUS 15) to 18 (18.75 truncated). Smolder 502628 is DmgClass 2 (melee): crit bonus 100% of the damage x(1 + amount): 2.18 against 2.15, ratio 1.01395. Forced critical Smolder hits at 20000 spell power with 803752 set in both arms, without and with 705619 learned.",
+      "force_crit": "melee",
+      "control_excluded": {
+        "residual": 0.0001
+      }
+    },
+    {
+      "spell": 707875,
+      "name": "Alteration 707875 (Runic Tattoos: Fire critical damage bonus +50% of 15%)",
+      "kind": "hit_ratio",
+      "variant": "tattoo_crit",
+      "label_suffix": "tattoo_crit",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "expected": 1.03256,
+      "observe_spell": 502628,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
+        ],
+        "learn": [
+          707875
+        ]
+      },
+      "critical": true,
+      "trials": 60,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "707875 SPELLMOD_ALL_EFFECTS pct +50% scales 803752 Effect[1] to 22 (22.5 truncated): 2.22 against 2.15, ratio 1.03256. Forced critical Smolder hits at 20000 spell power with 803752 set in both arms, without and with 707875 learned.",
+      "force_crit": "melee"
+    },
+    {
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (Runic Tattoos: Fire critical damage bonus +100% of 15%)",
+      "kind": "hit_ratio",
+      "variant": "tattoo_crit",
+      "label_suffix": "tattoo_crit",
+      "quote": "For the duration, your Runic Tattoos have $s1% increased effectiveness.",
+      "expected": 1.06977,
+      "observe_spell": 502628,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803752,
+            1
+          ],
+          [
+            806543,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "trials": 60,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "806543 Effect[0] SPELLMOD_ALL_EFFECTS pct +100% scales 803752 Effect[1] to 30: 2.30 against 2.15, ratio 1.06977. Forced critical Smolder hits at 20000 spell power with 803752 set in both arms and Primordial Fury 806543 set in the treatment arm.",
+      "force_crit": "melee"
+    },
+    {
+      "spell": 500296,
+      "name": "Power Engraving 500296 (one Elemental Burst hit inside it lands 20% higher)",
+      "kind": "metric_delta",
+      "variant": "magic_hit_single",
+      "label_suffix": "magic_hit_single",
+      "quote": "granting $s1% increased Magic Damage dealt",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Glyphic",
+      "cast_in_before": false,
+      "setup_casts": [
+        500296
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502834,
+        "target": "dummy"
+      },
+      "before_expected": 12000,
+      "expected_ratio": 2.2,
+      "expected": 26400.0,
+      "tolerance": 0.02,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500296 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 19 + 1 = +20% ($s1). One landed non-critical Elemental Burst 502834 at 20000 spell power is 12680.6 (the sp_hit entry, window 12652.6 to 12708.6); cast after one real Power Engraving (setup cast in the after phase only, the caster standing in it) it is 12680.6 x 1.2 = 15216.7; the entry judges the cumulative after reading over the before reading, 1 + 1.2 = 2.2 (both phases cast the Elemental Burst). A single rune cast: the per-trial recasts of the hit_ratio entry stack overlapping runes (p d03: x1.71 = 1.2^3)."
+    },
+    {
+      "spell": 707654,
+      "name": "Frigid Elements 707654 (Frigid Fusion releases 30% of the damage dealt instead of 20%)",
+      "kind": "metric_delta",
+      "variant": "fusion_release",
+      "label_suffix": "fusion_release",
+      "quote": "Additionally, Frigid Fusion now accumulates $s3% more damage on the target.",
+      "trigger_spell": 502858,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572338,
+        "target": "dummy"
+      },
+      "before_expected": 0.2,
+      "expected": 0.3,
+      "tolerance": 0.02,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 10,
+      "observe_source": "803225 Description: Accumulate $?s707654[30%][20%] of your damage dealt to the target over $d, then deal it as Frost damage; AscensionRunemasterBrand.cpp Release: percent = Effects[1].MiscValueB (20) + 707654 Effect[2] amount (10). One real Frigid Blast 502858 at the dummy before and after learning 707654: the released Frost damage 572338 over the damage of the Frigid Blast is 0.2, then 0.3.",
+      "gate_spell": 707654,
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502834,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "learn": [
+        502834
+      ],
+      "weapon_set": "Glyphic",
+      "after_trigger_casts": [
+        {
+          "spell": 502834,
+          "delay_ms": 4000,
+          "target": "dummy",
+          "in_before": true
+        }
+      ]
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power 801096 (1 enemy in the radius: the Arcane bonus is 10% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "arcane_bonus_one",
+      "label_suffix": "arcane_bonus_one",
+      "quote": "For each enemy in the radius, your damage dealt deals an additional $803258s1% of the damage as Arcane damage",
+      "trigger_spell": 801096,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803282,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.1,
+      "tolerance": 0.01,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 10,
+      "observe_source": "803258 Effect[0] aura 354 BasePoints 9 + 1 = 10 per stack ($803258s1), one stack per enemy in the radius (the cap_stacks entry). Ley Power 801096 cast, then one Elemental Burst 502834 at the dummy 1500 ms later with 1 enemy in the 10 yd radius: the Arcane bonus 803282 over the Elemental Burst damage is 0.1.",
+      "learn": [
+        502834
+      ],
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 502834,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "weapon_set": "Glyphic",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502834,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power 801096 (2 enemy in the radius: the Arcane bonus is 20% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "arcane_bonus_two",
+      "label_suffix": "arcane_bonus_two",
+      "quote": "For each enemy in the radius, your damage dealt deals an additional $803258s1% of the damage as Arcane damage",
+      "trigger_spell": 801096,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803282,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.2,
+      "tolerance": 0.01,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 10,
+      "observe_source": "803258 Effect[0] aura 354 BasePoints 9 + 1 = 10 per stack ($803258s1), one stack per enemy in the radius (the cap_stacks entry). Ley Power 801096 cast, then one Elemental Burst 502834 at the dummy 1500 ms later with 2 enemy in the 10 yd radius: the Arcane bonus 803282 over the Elemental Burst damage is 0.2.",
+      "learn": [
+        502834
+      ],
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 502834,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "weapon_set": "Glyphic",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502834,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "area_dummies": [
+        14.0
+      ]
+    },
+    {
+      "spell": 802204,
+      "name": "Scroll of Magic 802204 (Unleashed Flame Glyph hit +5% after an unleash)",
+      "kind": "hit_ratio",
+      "variant": "scroll_hit",
+      "label_suffix": "scroll_hit",
+      "quote": "Unleashing a Glyph increases the damage of your Unleashed Glyphs by $520077s1% for $520077d, stacking $520077u times.",
+      "expected": 1.05,
+      "observe_spell": 520097,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            520090,
+            1
+          ],
+          [
+            520091,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          802204
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            520090,
+            1
+          ],
+          [
+            520091,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "520077 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 0 BasePoints 4 + 1 = +5% on the Unleashed Glyph spells (mask 65536). The glyph releaser casts the Frost helper, then (802204 held) Scroll of Magic 520077, then the Flame helper (AscensionRunemasterGlyphs.cpp AfterSuccessfulHit), so the Flame direct hit of the same Thaumaturgy 804550 carries one stack. Non-critical Unleashed Flame Glyph 520097 direct hits at 20000 spell power with penetration 823764, Frost and Flame glyphs set, without and with 802204 learned: expected ratio 1.05.",
+      "cast_spell": 804550,
+      "cast_wait_ms": 1100
+    },
+    {
+      "spell": 520091,
+      "name": "Flame Glyph 520091 (the periodic damage totals 5 ticks of 2493 at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "dot_total",
+      "label_suffix": "dot_total",
+      "quote": "and an additional ${($520097d*1000/$520097T2)*($520097m1*$<scalingbp>+$SP*.1)} Fire Damage over $520097d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520097,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 12465,
+      "tolerance": 40,
+      "wait_ms": 11500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 10,
+      "observe_source": "520097 Effect[1] aura 3 PERIODIC_DAMAGE, DurationIndex 1 (10000 ms) and amplitude 2000 ms: 5 ticks of the per-tick amount 2493 at 20000 spell power (the dot_tick_sp entry, aura amount read at the dummy). Flame Glyph 520091 set, one Thaumaturgy 804550 at the dummy: the landed periodic damage of 520097 totals 5 x 2493 = 12465.",
+      "weapon_set": "Glyphic",
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 520091,
+      "name": "Flame Glyph 520091 (the periodic damage stacks stop at 3: a fourth unleash leaves 3)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "The periodic damage stacks up to $520097u times.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520097
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 10,
+      "observe_source": "520097 StackAmount 3. Flame Glyph set, one Thaumaturgy 804550 (stack 1), then the fixture sets 520097 to 3 stacks on the dummy and the Flame Glyph again, and a second Thaumaturgy unleashes a real Flame helper: the stacks read 3, not 4.",
+      "weapon_set": "Glyphic",
+      "cast_in_before": false,
+      "setup_casts": [
+        804550
+      ],
+      "setup_wait_ms": 1500,
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            520091,
+            1,
+            "caster",
+            "caster"
+          ],
+          [
+            520097,
+            3,
+            "dummy",
+            "caster"
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 806984,
+      "name": "Runelord 806984 (Runic Brand weapon hits +30% after Zenith)",
+      "kind": "metric_delta",
+      "variant": "brand_zenith",
+      "label_suffix": "brand_zenith",
+      "quote": "and increase the damage dealt by your Runic Brand and Weapon Engravings by $807379s2%",
+      "trigger_spell": 712307,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        712325
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 800,
+      "cast_power": 1480,
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712322,
+        "target": "dummy"
+      },
+      "before_expected": 6000,
+      "expected_ratio": 2.3,
+      "expected": 13800.0,
+      "tolerance": 0.02,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806984 Effect[0] procs Runelord 807379 (SPELLMOD_DAMAGE pct BasePoints 29 + 1 = +30% on the Runeblade, Brand and Engraving families) when Zenith 712325 is activated (AscensionRunemasterZenith.cpp). 806984 is learned at the start; Zenith 712325 is cast at the caster in the after phase only, before the Runic Brand 712307 (Zenith itself changes neither damage nor Runic Brand); the landed Runic Brand weapon hit 712322 (no crits, no resists, 20000 spell power) is read cumulatively: the after reading over the before reading is 1 + 1.3 = 2.3."
+    },
+    {
+      "spell": 807504,
+      "name": "Unleashed Power 807504 (Primordial Blast +10% after an Elemental Burst hit)",
+      "kind": "hit_ratio",
+      "variant": "ley_mark",
+      "label_suffix": "ley_mark",
+      "quote": "In addition, dealing damage with Elemental Burst now increases the target's spell damage taken by $504844s1% for $504844d.",
+      "expected": 1.1,
+      "observe_spell": 502827,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502834,
+            "target": "dummy"
+          }
+        ],
+        "casts_wait_ms": 2500
+      },
+      "treatment": {
+        "learn": [
+          807504
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502834,
+            "target": "dummy"
+          }
+        ],
+        "casts_wait_ms": 2500
+      },
+      "critical": false,
+      "trials": 30,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "504844 Ley Mark Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 126, BasePoints 9 + 1 = +10%, applied by 807504 Effect[1] on an Elemental Burst hit. Non-critical Primordial Blast 502827 hits at 20000 spell power with penetration 823764 after a real Elemental Burst 502834 in both arms, without and with 807504 learned: expected ratio 1.1."
+    },
+    {
+      "spell": 803785,
+      "name": "Runic Tattoos: Water 803785 (regeneration amount 185) amount read",
+      "kind": "metric_delta",
+      "variant": "regen_amount",
+      "label_suffix": "regen_amount",
+      "quote": "Attune yourself with water, restoring ${$m1} mana every 5 seconds",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803785,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 185,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "observe_source": "Diagnostic read of the tattoo's own aura amount: Runic Tattoos: Water 803785 Effect[0] (185 at level 60) after one real cast (the aura absent before it). "
+    },
+    {
+      "spell": 524697,
+      "name": "Flowing Rivers 524697 (Runic Tattoos: Water regenerates 231 per 5 s instead of 185) read as regeneration gain",
+      "kind": "metric_delta",
+      "variant": "regen_gain",
+      "label_suffix": "regen_gain",
+      "quote": "and the mana restored by Runic Tattoos: Water by $s2%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1400,
+      "expected": 1492,
+      "expected_gain": 92,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          803785,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_start_reads": [
+        {
+          "spell": 803785,
+          "expected": 0
+        }
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN, 185 per 5 seconds at level 60; Player::UpdateManaRegen adds amount / 5 per second, applied on every 2000 ms tick, 5 ticks in a 10000 ms window. Both phases cast the tattoo for real at mana 1480 (cost 444, the same 5 second rule for the caster's own regeneration in both reads); the tattoo aura left by the first phase is removed at the start of the after phase (so that the cast meets no aura, as in the first phase), the passive is learned between the phases, so the gain after - before is 10 s of the modified regeneration minus 10 s of the plain one: 2 x (231 - 185) = 92. 524697 Effect[1] aura 108 SPELLMOD_EFFECT1 +25% on 803785 Effect[0]: 185 x 1.25 = 231 (the modifier truncates 231.25).",
+      "gate_spell": 524697
+    },
+    {
+      "spell": 524697,
+      "name": "Flowing Rivers 524697 (Runic Tattoos: Water regenerates 231 per 5 s instead of 185) amount read",
+      "kind": "metric_delta",
+      "variant": "regen_amount",
+      "label_suffix": "regen_amount",
+      "quote": "and the mana restored by Runic Tattoos: Water by $s2%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803785,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 231,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "observe_source": "Diagnostic read of the tattoo's own aura amount: Runic Tattoos: Water 803785 Effect[0] (185 at level 60) after one real cast (the aura absent before it). 524697 Effect[1] aura 108 SPELLMOD_EFFECT1 +25% on 803785 Effect[0]: 185 x 1.25 = 231 (the modifier truncates 231.25).",
+      "gate_spell": 524697
+    },
+    {
+      "spell": 705619,
+      "name": "Alteration 705619 (Runic Tattoos: Water regenerates 231 per 5 s instead of 185) read as regeneration gain",
+      "kind": "metric_delta",
+      "variant": "regen_gain",
+      "label_suffix": "regen_gain",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1400,
+      "expected": 1492,
+      "expected_gain": 92,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          803785,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_start_reads": [
+        {
+          "spell": 803785,
+          "expected": 0
+        }
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN, 185 per 5 seconds at level 60; Player::UpdateManaRegen adds amount / 5 per second, applied on every 2000 ms tick, 5 ticks in a 10000 ms window. Both phases cast the tattoo for real at mana 1480 (cost 444, the same 5 second rule for the caster's own regeneration in both reads); the tattoo aura left by the first phase is removed at the start of the after phase (so that the cast meets no aura, as in the first phase), the passive is learned between the phases, so the gain after - before is 10 s of the modified regeneration minus 10 s of the plain one: 2 x (231 - 185) = 92. 705619 SPELLMOD_ALL_EFFECTS +25%: 231.",
+      "gate_spell": 705619
+    },
+    {
+      "spell": 705619,
+      "name": "Alteration 705619 (Runic Tattoos: Water regenerates 231 per 5 s instead of 185) amount read",
+      "kind": "metric_delta",
+      "variant": "regen_amount",
+      "label_suffix": "regen_amount",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803785,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 231,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "observe_source": "Diagnostic read of the tattoo's own aura amount: Runic Tattoos: Water 803785 Effect[0] (185 at level 60) after one real cast (the aura absent before it). 705619 SPELLMOD_ALL_EFFECTS +25%: 231.",
+      "gate_spell": 705619
+    },
+    {
+      "spell": 707875,
+      "name": "Alteration 707875 (Runic Tattoos: Water regenerates 277 per 5 s instead of 185) read as regeneration gain",
+      "kind": "metric_delta",
+      "variant": "regen_gain",
+      "label_suffix": "regen_gain",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1400,
+      "expected": 1584,
+      "expected_gain": 184,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          803785,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_start_reads": [
+        {
+          "spell": 803785,
+          "expected": 0
+        }
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN, 185 per 5 seconds at level 60; Player::UpdateManaRegen adds amount / 5 per second, applied on every 2000 ms tick, 5 ticks in a 10000 ms window. Both phases cast the tattoo for real at mana 1480 (cost 444, the same 5 second rule for the caster's own regeneration in both reads); the tattoo aura left by the first phase is removed at the start of the after phase (so that the cast meets no aura, as in the first phase), the passive is learned between the phases, so the gain after - before is 10 s of the modified regeneration minus 10 s of the plain one: 2 x (277 - 185) = 184. 707875 SPELLMOD_ALL_EFFECTS +50%: 185 x 1.5 = 277.5, truncated to 277.",
+      "gate_spell": 707875
+    },
+    {
+      "spell": 707875,
+      "name": "Alteration 707875 (Runic Tattoos: Water regenerates 277 per 5 s instead of 185) amount read",
+      "kind": "metric_delta",
+      "variant": "regen_amount",
+      "label_suffix": "regen_amount",
+      "quote": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803785,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 277,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "observe_source": "Diagnostic read of the tattoo's own aura amount: Runic Tattoos: Water 803785 Effect[0] (185 at level 60) after one real cast (the aura absent before it). 707875 SPELLMOD_ALL_EFFECTS +50%: 185 x 1.5 = 277.5, truncated to 277.",
+      "gate_spell": 707875
+    },
+    {
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (Runic Tattoos: Water regenerates 370 per 5 s instead of 185) read as regeneration gain",
+      "kind": "metric_delta",
+      "variant": "regen_gain",
+      "label_suffix": "regen_gain",
+      "quote": "For the duration, your Runic Tattoos have $s1% increased effectiveness.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1400,
+      "expected": 1770,
+      "expected_gain": 370,
+      "tolerance": 4,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          803785,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          806543,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_start_reads": [
+        {
+          "spell": 803785,
+          "expected": 0
+        }
+      ],
+      "observe_source": "Runic Tattoos: Water 803785 Effect[0] aura 85 MOD_POWER_REGEN, 185 per 5 seconds at level 60; Player::UpdateManaRegen adds amount / 5 per second, applied on every 2000 ms tick, 5 ticks in a 10000 ms window. Both phases cast the tattoo for real at mana 1480 (cost 444, the same 5 second rule for the caster's own regeneration in both reads); the tattoo aura left by the first phase is removed at the start of the after phase (so that the cast meets no aura, as in the first phase), the passive is learned between the phases, so the gain after - before is 10 s of the modified regeneration minus 10 s of the plain one: 2 x (370 - 185) = 370. 806543 SPELLMOD_ALL_EFFECTS +100% while its aura is held: 370."
+    },
+    {
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (Runic Tattoos: Water regenerates 370 per 5 s instead of 185) amount read",
+      "kind": "metric_delta",
+      "variant": "regen_amount",
+      "label_suffix": "regen_amount",
+      "quote": "For the duration, your Runic Tattoos have $s1% increased effectiveness.",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803785,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 370,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "observe_source": "Diagnostic read of the tattoo's own aura amount: Runic Tattoos: Water 803785 Effect[0] (185 at level 60) after one real cast (the aura absent before it). 806543 SPELLMOD_ALL_EFFECTS +100% while its aura is held: 370.",
+      "after_auras": [
+        [
+          806543,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 712308,
+      "name": "Leyfrost (the next spell window lasts 15 sec after the last critical Hoarfrost tick)",
+      "kind": "metric_delta",
+      "variant": "window_last_tick",
+      "label_suffix": "window_last_tick",
+      "quote": "Critical strikes with Hoarfrost now cause your next spell within $712464d to cast as if the target were Frozen.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 712464,
+        "caster": "caster"
+      },
+      "wait_ms": 35700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712464 DurationIndex 8 = 15000 ms ($712464d), applied by every critical Hoarfrost tick with Leyfrost 712308 learned (forced melee crit, Runic Invocation 807204 lets ticks crit) and refreshed by each one. Hoarfrost 572737 lasts 21000 ms (DurationIndex 86) with a 3000 ms periodic damage effect and SPELL_ATTR5_EXTRA_INITIAL_PERIOD: ticks at 0, 3000, ... 21000 ms, the last at the end of the aura. The window therefore ends 21000 + 15000 = 36000 ms after the cast: the aura 712464 on the caster is read present at 35700 ms and gone 600 ms later (0 in the phase without the talent, no cast).",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        572737,
+        807204
+      ],
+      "force_crit": "melee",
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          35450,
+          35900
+        ],
+        "expired": [
+          36100,
+          36550
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 802669,
+      "name": "Mind Over Matter 802669 (Ley Lock lockout lasts 0.5 sec longer)",
+      "kind": "school_lockout",
+      "variant": "lockout_talent",
+      "label_suffix": "lockout_talent",
+      "quote": "Increases the duration of Ley Lock by $/1000;S1 sec.",
+      "interrupt_spell": 800995,
+      "cast_spell": 800995,
+      "channel_spell": 12051,
+      "lockout_from_cast_end": true,
+      "ten_percent_shift": true,
+      "observe_source": "Ley Lock 800995 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST, DurationIndex 66 = 2500 ms ($d). The dummy channels Evocation 12051 (Arcane, PreventionType 1): the Arcane lock from the first cast is polled from the cast end and judged at 2500 ms; Mind Over Matter 802669 is then learned and a second real cast locks for 2500 + 500 = 3000 ms (ADR 1614 talent arm, lockout_from_cast_end, judged at 10%).",
+      "talent_arm": {
+        "effect": 0,
+        "source": "802669 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION), BasePoints 499 + 1 = +500 ms on the Ley Lock class mask"
       }
     }
   ],
