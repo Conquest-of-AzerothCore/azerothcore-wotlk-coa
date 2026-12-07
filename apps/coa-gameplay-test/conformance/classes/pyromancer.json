@@ -12375,7 +12375,7 @@
           [
             705109,
             0,
-            -100
+            -5
           ]
         ]
       },
@@ -12398,7 +12398,7 @@
           [
             705109,
             0,
-            -100
+            -5
           ]
         ],
         "target_aura_amounts": [
@@ -12409,7 +12409,13 @@
           ]
         ]
       },
-      "expected_source": "706877 BasePoints 5 + 1 = 6 ($s1). Artificial precondition (M-2a-5): no real cast puts Blaze on a friendly, so the treatment arm sets the caster's Blaze 572160 (tick set to 1) on the grouped ally before each Cinderheart; the control ally has no aura. Both arms learn the talent, natural crit is 0 (705109 at -100), the ally is refilled to 30% health before each cast."
+      "expected_source": "706877 BasePoints 5 + 1 = 6 ($s1). Artificial precondition (M-2a-5): no real cast puts Blaze on a friendly, so the treatment arm sets the caster's Blaze 572160 (tick set to 1) on the grouped ally before each Cinderheart; the control ally has no aura. Both arms learn the talent. Cinderheart is Fire: the player's spell crit field has no floor, so -100 would hide the bonus; 705109 at -5 leaves 0.8781 of the measured reference 5.8781 in both arms. The ally is refilled to 30% health before each cast. set_aura does not refresh an aura already there (Blaze lasts 15 s), so the ally's Blaze is removed before every trial and applied fresh in the treatment arm.",
+      "target_auras": [
+        [
+          572160,
+          0
+        ]
+      ]
     }
   ],
   "player_observations": [],
