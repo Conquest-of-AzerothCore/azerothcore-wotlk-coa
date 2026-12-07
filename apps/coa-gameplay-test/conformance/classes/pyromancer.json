@@ -12434,11 +12434,6 @@
           "spell": 572806,
           "target": "caster",
           "wait_ms": 200
-        },
-        {
-          "spell": 807536,
-          "target": "caster",
-          "wait_ms": 200
         }
       ],
       "repeats": 3,
@@ -12454,61 +12449,109 @@
         ]
       ],
       "cast_power": 1213,
-      "expected_source": "DBC 300751 e0 BasePoints -9 + 1 = -8 ($s1) per Ember; 1 Ember(s) gained through the class resource helpers, no Fired Up. Explode 2500 ms."
+      "expected_source": "DBC 300751 e0 BasePoints -9 + 1 = -8 ($s1) per Ember; one Ember gained through the class resource helper, no Fired Up. Explode 2500 ms."
     },
     {
       "spell": 300751,
-      "name": "Residual Power: Explode cast time -40% at 5 Ember",
-      "kind": "cast_time_cut",
-      "variant": "cast_5",
-      "label_suffix": "cast_5",
+      "name": "Residual Power at 5 Embers: five_casting_1300",
+      "kind": "metric_delta",
+      "variant": "five_casting_1300",
+      "label_suffix": "five_casting_1300",
       "quote": "Each active Ember now reduces the cast time of Explode by $s1%.",
-      "cast_spell": 570750,
-      "cast_target": "dummy",
-      "treatment_learn": [
-        300751
+      "trigger_spell": 570750,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "Four Embers gained on top of one (5 at the cast): 40% of 2500 ms leaves 1500 ms. Still casting at 1300 ms; at 1900 ms done with the talent and still casting without it.",
+      "target": "dummy",
+      "setup_casts": [
+        572806,
+        572806,
+        572806,
+        572806
       ],
-      "treatment_casts": [
-        {
-          "spell": 572806,
-          "target": "caster",
-          "wait_ms": 200
-        },
-        {
-          "spell": 572806,
-          "target": "caster",
-          "wait_ms": 200
-        },
-        {
-          "spell": 572806,
-          "target": "caster",
-          "wait_ms": 200
-        },
-        {
-          "spell": 572806,
-          "target": "caster",
-          "wait_ms": 200
-        },
-        {
-          "spell": 572806,
-          "target": "caster",
-          "wait_ms": 200
-        }
-      ],
-      "repeats": 3,
-      "expected_pct": 40,
-      "windows": [
+      "setup_wait_ms": 100,
+      "wait_ms": 1300,
+      "cast_power": 1213,
+      "phase_auras": [
         [
-          2350,
-          2650
+          807389,
+          0,
+          "caster",
+          "caster"
         ],
         [
-          1350,
-          1650
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
         ]
       ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 300751,
+      "name": "Residual Power at 5 Embers: five_done_1900",
+      "kind": "metric_delta",
+      "variant": "five_done_1900",
+      "label_suffix": "five_done_1900",
+      "quote": "Each active Ember now reduces the cast time of Explode by $s1%.",
+      "trigger_spell": 570750,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Four Embers gained on top of one (5 at the cast): 40% of 2500 ms leaves 1500 ms. Still casting at 1300 ms; at 1900 ms done with the talent and still casting without it.",
+      "target": "dummy",
+      "setup_casts": [
+        572806,
+        572806,
+        572806,
+        572806
+      ],
+      "setup_wait_ms": 100,
+      "wait_ms": 1900,
       "cast_power": 1213,
-      "expected_source": "DBC 300751 e0 BasePoints -9 + 1 = -8 ($s1) per Ember; 5 Ember(s) gained through the class resource helpers, no Fired Up. Explode 2500 ms."
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
     },
     {
       "spell": 300751,
@@ -12517,7 +12560,7 @@
       "variant": "no_ember",
       "label_suffix": "no_ember",
       "quote": "Each active Ember now reduces the cast time of Explode by $s1%.",
-      "trigger_spell": 570750,
+      "trigger_spell": 807392,
       "metric": "spell_cast_time_ms",
       "fields": {
         "spell": 570750
@@ -15482,19 +15525,19 @@
     },
     {
       "spell": 524875,
-      "name": "Pyroclastic Flow: seven Explodes stop at 5 stacks",
+      "name": "Pyroclastic Flow: six Explodes stop at 5 stacks",
       "kind": "metric_delta",
       "variant": "spender_cap",
       "label_suffix": "spender_cap",
       "quote": "stacking $572625u times.",
-      "trigger_spell": 570750,
+      "trigger_spell": 503237,
       "metric": "aura_stacks",
       "fields": {
         "spell": 572625
       },
       "before_expected": 0,
       "expected": 5,
-      "observe_source": "572625 StackAmount 5 ($572625u): seven real Explodes.",
+      "observe_source": "572625 StackAmount 5 ($572625u): six real Explodes, read after an unrelated Lava Shard.",
       "target": "dummy",
       "setup_casts": [
         570750,
@@ -15505,7 +15548,7 @@
         570750
       ],
       "setup_wait_ms": 2700,
-      "wait_ms": 3500,
+      "wait_ms": 1000,
       "cast_power": 1213,
       "phase_auras": [
         [
@@ -15685,7 +15728,8 @@
       ],
       "area_sum": true,
       "setup_casts": [
-        572160
+        572160,
+        572806
       ],
       "setup_wait_ms": 2000,
       "learn": [
@@ -15762,7 +15806,8 @@
       ],
       "area_sum": true,
       "setup_casts": [
-        502029
+        502029,
+        572806
       ],
       "setup_wait_ms": 2000,
       "learn": [
@@ -15839,7 +15884,8 @@
       ],
       "area_sum": true,
       "setup_casts": [
-        572160
+        572160,
+        572806
       ],
       "setup_wait_ms": 2000,
       "learn": [
@@ -15916,7 +15962,8 @@
       ],
       "area_sum": true,
       "setup_casts": [
-        572160
+        572160,
+        572806
       ],
       "setup_wait_ms": 2000,
       "learn": [
@@ -15993,7 +16040,8 @@
       ],
       "area_sum": true,
       "setup_casts": [
-        572160
+        572160,
+        572806
       ],
       "setup_wait_ms": 2000,
       "learn": [
@@ -16072,7 +16120,8 @@
       ],
       "area_sum": true,
       "setup_casts": [
-        572160
+        572160,
+        572806
       ],
       "setup_wait_ms": 2000,
       "learn": [
@@ -16151,7 +16200,8 @@
       ],
       "area_sum": true,
       "setup_casts": [
-        572160
+        572160,
+        572806
       ],
       "setup_wait_ms": 2000,
       "learn": [
@@ -16461,11 +16511,11 @@
         ],
         "casts_wait_ms": 600
       },
-      "trials": 30,
+      "trials": 40,
       "expected_source": "680970 e0 adds 40 ($s1) to Meteor Slam 300985 effect 1, aura 271 on Explode and Lava Shard. A real Meteor before each hit in both arms.",
       "critical": false,
       "cast_power": 1213,
-      "second_hit_expected": 1.0
+      "parts": 4
     },
     {
       "spell": 680970,
@@ -16540,10 +16590,11 @@
         ],
         "casts_wait_ms": 600
       },
-      "trials": 30,
+      "trials": 40,
       "expected_source": "680970 e0 adds 40 ($s1) to Meteor Slam 300985 effect 1, aura 271 on Explode and Lava Shard. A real Meteor before each hit in both arms.",
       "critical": false,
-      "cast_power": 1213
+      "cast_power": 1213,
+      "parts": 4
     },
     {
       "spell": 680970,
@@ -16610,10 +16661,82 @@
         ],
         "casts_wait_ms": 600
       },
-      "trials": 30,
+      "trials": 40,
       "expected_source": "680970 e0 adds 40 ($s1) to Meteor Slam 300985 effect 1, aura 271 on Explode and Lava Shard. A real Meteor before each hit in both arms.",
       "critical": false,
-      "cast_power": 1213
+      "cast_power": 1213,
+      "parts": 5
+    },
+    {
+      "spell": 680970,
+      "name": "Dark Iron Legacy: only the next Lava Shard is amplified",
+      "kind": "hit_ratio",
+      "variant": "lava_next",
+      "label_suffix": "lava_next",
+      "quote": "Targets affected by the disorient from Meteor take an additional $s1% increased damage from the next Explode or Lava Shard.",
+      "observe_spell": 503237,
+      "expected": 1.4,
+      "learn": [
+        503237,
+        502056
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ],
+        "casts": [
+          502056
+        ],
+        "casts_wait_ms": 600
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            680970,
+            1
+          ]
+        ],
+        "casts": [
+          502056
+        ],
+        "casts_wait_ms": 600
+      },
+      "trials": 40,
+      "expected_source": "680970 e0 adds 40 ($s1) to Meteor Slam 300985 effect 1, aura 271 on Explode and Lava Shard. A real Meteor before each hit in both arms.",
+      "critical": false,
+      "cast_power": 1213,
+      "second_hit_expected": 1.0
     },
     {
       "spell": 680977,
@@ -16630,10 +16753,6 @@
       "before_expected": 5,
       "expected": 6,
       "observe_source": "Emberheart 680378 grants 5 Flamecasting; a second one reads 5 without the talent and 6 with it (cap 5 + $s1).",
-      "setup_casts": [
-        680378
-      ],
-      "setup_wait_ms": 1600,
       "learn": [
         680378
       ],
@@ -17528,6 +17647,12 @@
           0,
           "caster",
           "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
         ]
       ],
       "void_on_cast_failure": true
@@ -17546,18 +17671,44 @@
       },
       "before_expected": 1,
       "expected": 5,
-      "observe_source": "Pyroclasm then five Lava Shards 1.6 s apart: one lands without the talent; with it three have no cooldown, the fourth is cast and starts it, the fifth is refused.",
+      "observe_source": "Pyroclasm then five Lava Shards 1.6 s apart, no cooldown reset: one is cast without the talent; with it three have no cooldown, the fourth is cast and starts it, the fifth is refused.",
+      "after_trigger_casts": [
+        {
+          "spell": 503237,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "reset_cooldown": false,
+          "in_before": true
+        },
+        {
+          "spell": 503237,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "reset_cooldown": false,
+          "in_before": true
+        },
+        {
+          "spell": 503237,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "reset_cooldown": false,
+          "in_before": true
+        },
+        {
+          "spell": 503237,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "cast_power": 2800,
       "target": "dummy",
       "setup_casts": [
-        520019,
-        503237,
-        503237,
-        503237,
-        503237
+        520019
       ],
       "setup_wait_ms": 1600,
       "wait_ms": 1500,
-      "cast_power": 2800,
       "learn": [
         520019,
         503237
@@ -17590,6 +17741,12 @@
         [
           524707,
           0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
           "caster",
           "caster"
         ]
@@ -17610,16 +17767,30 @@
       "before_expected": 727,
       "expected": 971,
       "observe_source": "Mana 1213, regeneration off: Pyroclasm costs 242; without the talent one Lava Shard (244) is paid and the next two are on cooldown; with it all three are free.",
+      "after_trigger_casts": [
+        {
+          "spell": 503237,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "reset_cooldown": false,
+          "in_before": true
+        },
+        {
+          "spell": 503237,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "cast_power": 1213,
+      "disable_regeneration": true,
       "target": "dummy",
       "setup_casts": [
-        520019,
-        503237,
-        503237
+        520019
       ],
       "setup_wait_ms": 1600,
       "wait_ms": 1500,
-      "cast_power": 1213,
-      "disable_regeneration": true,
       "learn": [
         520019,
         503237
@@ -17652,6 +17823,12 @@
         [
           524707,
           0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
           "caster",
           "caster"
         ]
@@ -17672,20 +17849,34 @@
       "before_expected": 0,
       "expected": 0,
       "observe_source": "Pyroclasm and three Lava Shards: no buff left.",
+      "after_trigger_casts": [
+        {
+          "spell": 503237,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "reset_cooldown": false,
+          "in_before": true
+        },
+        {
+          "spell": 503237,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "cast_power": 2800,
+      "gate_timing": "start",
       "target": "dummy",
       "setup_casts": [
-        520019,
-        503237,
-        503237
+        520019
       ],
       "setup_wait_ms": 1600,
       "wait_ms": 1500,
-      "cast_power": 2800,
       "learn": [
         520019,
         503237
       ],
-      "gate_timing": "start",
       "phase_auras": [
         [
           807389,
@@ -17714,6 +17905,12 @@
         [
           524707,
           0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
           "caster",
           "caster"
         ]
@@ -17734,14 +17931,22 @@
       "before_expected": 0,
       "expected": 1,
       "observe_source": "Pyroclasm and two Lava Shards: the buff remains for the third.",
+      "after_trigger_casts": [
+        {
+          "spell": 503237,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "cast_power": 2800,
       "target": "dummy",
       "setup_casts": [
-        520019,
-        503237
+        520019
       ],
       "setup_wait_ms": 1600,
       "wait_ms": 1500,
-      "cast_power": 2800,
       "learn": [
         520019,
         503237
@@ -17774,6 +17979,142 @@
         [
           524707,
           0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704824,
+      "name": "Legacy of Ragnaros: two charges left after one Lava Shard",
+      "kind": "metric_delta",
+      "variant": "two_charges_left",
+      "label_suffix": "two_charges_left",
+      "quote": "Pyroclasm now causes your next 3 Lava Shards within $524707d to trigger no cooldown and be free of cost.",
+      "trigger_spell": 503237,
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 524707
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "Pyroclasm and one Lava Shard: 3 uses less 1.",
+      "cast_power": 2800,
+      "target": "dummy",
+      "setup_casts": [
+        520019
+      ],
+      "setup_wait_ms": 1600,
+      "wait_ms": 1500,
+      "learn": [
+        520019,
+        503237
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524707,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704824,
+      "name": "Legacy of Ragnaros: still there after one Lava Shard",
+      "kind": "metric_delta",
+      "variant": "one_left_present",
+      "label_suffix": "one_left_present",
+      "quote": "Pyroclasm now causes your next 3 Lava Shards within $524707d to trigger no cooldown and be free of cost.",
+      "trigger_spell": 503237,
+      "metric": "aura",
+      "fields": {
+        "spell": 524707
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Pyroclasm and one Lava Shard: two uses remain.",
+      "cast_power": 2800,
+      "target": "dummy",
+      "setup_casts": [
+        520019
+      ],
+      "setup_wait_ms": 1600,
+      "wait_ms": 1500,
+      "learn": [
+        520019,
+        503237
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          524707,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
           "caster",
           "caster"
         ]
@@ -17836,6 +18177,12 @@
           0,
           "caster",
           "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
         ]
       ],
       "void_on_cast_failure": true
@@ -17893,6 +18240,12 @@
           0,
           "caster",
           "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
         ]
       ],
       "void_on_cast_failure": true
@@ -17948,6 +18301,12 @@
         [
           524707,
           0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
           "caster",
           "caster"
         ]
@@ -18405,10 +18764,11 @@
       "target": "dummy",
       "setup_casts": [
         704823,
-        570750
+        570750,
+        572806
       ],
       "setup_wait_ms": 1500,
-      "wait_ms": 12500,
+      "wait_ms": 11000,
       "cast_power": 2800,
       "learn": [
         704823,
@@ -18480,10 +18840,11 @@
       "target": "dummy",
       "setup_casts": [
         704823,
-        572622
+        572622,
+        572806
       ],
       "setup_wait_ms": 1500,
-      "wait_ms": 12500,
+      "wait_ms": 11000,
       "cast_power": 2800,
       "learn": [
         704823,
@@ -18555,10 +18916,11 @@
       "target": "dummy",
       "setup_casts": [
         704823,
-        570750
+        570750,
+        572806
       ],
       "setup_wait_ms": 1500,
-      "wait_ms": 12500,
+      "wait_ms": 11000,
       "cast_power": 2800,
       "learn": [
         704823,
