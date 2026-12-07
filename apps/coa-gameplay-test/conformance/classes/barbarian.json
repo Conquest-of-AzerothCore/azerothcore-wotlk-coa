@@ -8204,6 +8204,86 @@
       "expire_ms": 2000,
       "observe_source": "804337 Barbaric Rage Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 21 (SPELLMOD_GLOBAL_COOLDOWN) BasePoints -501 + 1 = -500 ms flat on the Barbarian class mask, CasterAuraState 17 (Spell.dbc). Ancestral Strike 802450 and Disembowel 520716 are instant, StartRecoveryTime 1500 ms, no cooldown. Setup cast of 802450 at the dummy, then 520716 attempted 1150 ms later; the refusal code is the one the first read gives for a global cooldown not yet over. Calibration: no enrage aura, 804337 learned between the phases, 1150 ms wait: accepted in both phases (the 1500 ms global cooldown is over); with gcd_base_holds it brackets the offset between the harness wait and the global cooldown.",
       "variant": "gcd_base_ends"
+    },
+    {
+      "spell": 707764,
+      "kind": "metric_delta",
+      "trigger_spell": 707764,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 40,
+      "disable_regeneration": true,
+      "select_dummy": true,
+      "caster_health": [
+        20000,
+        20000
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "quote": "and giving direct damage taken a chance to restore 10 Energy.",
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 20,
+        "gap_ms": 1000,
+        "lead_ms": 500,
+        "hit": true
+      },
+      "name": "Spirit of Conflict (direct damage taken can restore Energy)",
+      "label_suffix": "conflict_gain",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 525010
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "observe_source": "707764 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 525010 (Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 3 Energy, BasePoints 9 + 1 = 10), DBC ProcChance 30 (Spell.dbc); no rate is stated in the tooltip. Fixture: Damage 100 (TEST) 2653 (Fire, direct, 100) cast 20 times, 1000 ms apart, by the dummy at the caster as an ordinary cast whose hit cannot miss (dummy_casts_at_caster, hit); Spirit of Conflict really cast on the caster in the after phase only. Energy of the caster is 10 after the Spirit's 30 Energy cost (set to 40 before the cast, regeneration off), so a gain of 10 is never capped. At the server's 30% a correct server reads 0 energizes of 525010 in 20 hits with probability 0.7^20 = 0.08%; without the Spirit (before phase) 0.",
+      "variant": "conflict_gain"
+    },
+    {
+      "spell": 707764,
+      "kind": "metric_delta",
+      "trigger_spell": 707764,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 40,
+      "disable_regeneration": true,
+      "select_dummy": true,
+      "caster_health": [
+        20000,
+        20000
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "quote": "and giving direct damage taken a chance to restore 10 Energy.",
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 20,
+        "gap_ms": 1000,
+        "lead_ms": 500,
+        "hit": true
+      },
+      "name": "Spirit of Conflict (each Energy gain is 10)",
+      "label_suffix": "conflict_amount",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 525010
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "after_at_least": 10,
+      "same_arm_ratio": {
+        "metric": "spell_energize_count",
+        "fields": {
+          "spell": 525010
+        },
+        "ratio": 10,
+        "tolerance": 0,
+        "least": 1,
+        "source": "restore 10 Energy (707764 tooltip; 525010 Effect[0] BasePoints 9 + 1 = 10)"
+      },
+      "observe_source": "707764 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 525010 (Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 3 Energy, BasePoints 9 + 1 = 10), DBC ProcChance 30 (Spell.dbc); no rate is stated in the tooltip. Fixture: Damage 100 (TEST) 2653 (Fire, direct, 100) cast 20 times, 1000 ms apart, by the dummy at the caster as an ordinary cast whose hit cannot miss (dummy_casts_at_caster, hit); Spirit of Conflict really cast on the caster in the after phase only. The total Energy of 525010 energizes over their count in the after phase is exactly 10 per gain; fewer than one gain in 20 hits is unmeasured (0.08% at 30%).",
+      "variant": "conflict_amount"
     }
   ],
   "player_observations": [],
