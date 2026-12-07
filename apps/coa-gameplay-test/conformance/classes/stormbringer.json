@@ -5888,6 +5888,1156 @@
         "ally": 39,
         "ally2": 45
       }
+    },
+    {
+      "spell": 500041,
+      "name": "Body of Lightning (15% at once plus ten ticks of 1% of maximum mana over 10.5 s)",
+      "kind": "metric_delta",
+      "variant": "tick_total",
+      "label_suffix": "tick_total",
+      "quote": "regenerating $s3% of their maximum mana plus $s2% every $t2 sec.",
+      "trigger_spell": 500041,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 500041
+      },
+      "before_expected": 0,
+      "expected": 0.25,
+      "tolerance": 0.006,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "observe_source": "Body of Lightning 500041 Effect[1] aura OBS_MOD_POWER 1% of maximum mana each 1000 ms ($s2, $t2) and Effect[2] ENERGIZE_PCT 15% ($s3). The caster is the ally (self cast). The harness records the periodic OBS_MOD_POWER log and the energize log as spell_energize events of the spell; the sum read 10500 ms after the cast over the maximum mana = 15% + 10 x 1% = 0.25 (the tick amount truncates to whole mana). M-2-12 design 1."
+    },
+    {
+      "spell": 500041,
+      "name": "Body of Lightning (eleven energize events in 10.5 s: the cast and ten ticks)",
+      "kind": "metric_delta",
+      "variant": "tick_count",
+      "label_suffix": "tick_count",
+      "quote": "regenerating $s3% of their maximum mana plus $s2% every $t2 sec.",
+      "trigger_spell": 500041,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 500041
+      },
+      "before_expected": 0,
+      "expected": 11,
+      "tolerance": 0,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "observe_source": "Same cast as tick_total: one energize at once (ENERGIZE_PCT) and one OBS_MOD_POWER log per 1000 ms for 10 ticks inside 10500 ms: 11 events."
+    },
+    {
+      "spell": 300596,
+      "name": "Surge Overload (Body of Lightning regenerates 1% more per tick: 15% at once plus ten ticks of 2%)",
+      "kind": "metric_delta",
+      "variant": "surge_tick",
+      "label_suffix": "surge_tick",
+      "quote": "Your Body of Lightning now regenerates $s1% additional maximum mana per tick.",
+      "trigger_spell": 500041,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 500041
+      },
+      "before_expected": 0,
+      "expected": 0.35,
+      "tolerance": 0.006,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_spell": 300596,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "observe_source": "Surge Overload 300596 Effect[0] ADD_FLAT_MODIFIER misc 12 (SPELLMOD_EFFECT2, Body of Lightning family flag) base 0 + 1 = +1 on the tick percent: after learning 300596 the same cast as tick_total (0.2473 = 15% + 10 ticks of 27 of 2770 mana without the talent, the contrast) reads 15% + 10 x 2% = 0.35 of the maximum mana (415 + 10 x 55 of 2770 = 0.3484). A first design with the cast in both phases read the first aura's leftover ticks in the cumulative second read (0.6152 = 0.2473 + 2 ticks of 1% + 0.3484), so the first phase is uncast here."
+    },
+    {
+      "spell": 680316,
+      "name": "Shocking Aegis (only 1 Aegis: Whirlwind Aegis replaced)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Can only have 1 Aegis up at a time.",
+      "trigger_spell": 680316,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 680594
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        680594
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "observe_source": "Shocking Aegis 680316 cast for real with Whirlwind Aegis 680594 cast first (setup cast kept in the uncast before phase): the other aura is on the caster before (1) and gone after the new cast (0). Mirror of lot U's 680594 only_one."
+    },
+    {
+      "spell": 680316,
+      "name": "Shocking Aegis (spell critical strike chance +5%)",
+      "kind": "metric_delta",
+      "variant": "crit_gain",
+      "label_suffix": "crit_gain",
+      "quote": "Increases your chance to critically strike",
+      "trigger_spell": 680316,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected_gain": 5,
+      "cast_power": 1535,
+      "observe_source": "Shocking Aegis 680316 Effect[0] aura 290 MOD_CRIT_PCT BasePoints 4 + 1 = 5 ($s1): Nature spell crit chance read before and 500 ms after a real self cast: gain 5."
+    },
+    {
+      "spell": 680316,
+      "name": "Shocking Aegis (chance to be critically struck, $s1% of Effect[1] aura 197)",
+      "kind": "metric_delta",
+      "variant": "taken_crit",
+      "label_suffix": "taken_crit",
+      "quote": "and reduces your chance to be critically struck by $s1%.",
+      "trigger_spell": 680316,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "melee_crit_taken_chance",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected_gain": 5,
+      "cast_power": 1535,
+      "observe_source": "Effect[1] aura 197 MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE BasePoints 4 + 1 = +5: the dummy's critical chance against the caster read before and after the cast. The DBC value is +5 (the text says reduces): the number read is recorded; a rise is a text/DBC divergence (DBC before text)."
+    },
+    {
+      "spell": 680316,
+      "name": "Shocking Aegis (lasts 30 min)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 680316,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 680316
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1799300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expiry_wait_ms": 1300,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          1799000,
+          1799600
+        ],
+        "expired": [
+          1800300,
+          1801300
+        ]
+      },
+      "cast_power": 1535,
+      "observe_source": "Shocking Aegis 680316 DurationIndex 30 = 1800000 ms. Expiry read on the caster."
+    },
+    {
+      "spell": 575845,
+      "name": "Call of the Lightning (Nature resistance +20)",
+      "kind": "metric_delta",
+      "variant": "resist_gain",
+      "label_suffix": "resist_gain",
+      "quote": "increasing their resistances by $s3",
+      "trigger_spell": 575845,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected_gain": 20,
+      "cast_power": 1535,
+      "observe_source": "Call of the Lightning 575845 Effect[2] aura 143 MOD_RESISTANCE_EXCLUSIVE misc 126, BasePoints 19 + 1 = 20 ($s3): Nature resistance read before and 500 ms after a real cast on the caster (the ally target / caster's raid include the caster)."
+    },
+    {
+      "spell": 575845,
+      "name": "Call of the Lightning (lasts 30 min)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d.",
+      "trigger_spell": 575845,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 575845
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1799300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expiry_wait_ms": 1300,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          1799000,
+          1799600
+        ],
+        "expired": [
+          1800300,
+          1801300
+        ]
+      },
+      "cast_power": 1535,
+      "observe_source": "Call of the Lightning 575845 DurationIndex 30 = 1800000 ms. Expiry read on the caster."
+    },
+    {
+      "spell": 575846,
+      "name": "Greater Call of the Lightning (Nature resistance +20)",
+      "kind": "metric_delta",
+      "variant": "resist_gain",
+      "label_suffix": "resist_gain",
+      "quote": "increasing their resistances by $s3",
+      "trigger_spell": 575846,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected_gain": 20,
+      "cast_power": 1535,
+      "observe_source": "Greater Call of the Lightning 575846 Effect[2] aura 143 MOD_RESISTANCE_EXCLUSIVE misc 126, BasePoints 19 + 1 = 20 ($s3): Nature resistance read before and 500 ms after a real cast on the caster (the ally target / caster's raid include the caster)."
+    },
+    {
+      "spell": 575846,
+      "name": "Greater Call of the Lightning (lasts 30 min)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d.",
+      "trigger_spell": 575846,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 575846
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1799300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expiry_wait_ms": 1300,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          1799000,
+          1799600
+        ],
+        "expired": [
+          1800300,
+          1801300
+        ]
+      },
+      "cast_power": 1535,
+      "observe_source": "Greater Call of the Lightning 575846 DurationIndex 30 = 1800000 ms. Expiry read on the caster."
+    },
+    {
+      "spell": 632621,
+      "name": "Electric Ingenuity (Enchanting skill +15)",
+      "kind": "metric_delta",
+      "variant": "skill_gain",
+      "label_suffix": "skill_gain",
+      "quote": "Enchanting skill increased by $s1.",
+      "trigger_spell": 804826,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "skill_bonus",
+      "fields": {
+        "skill": 333
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "unlearn_before": [
+        632621
+      ],
+      "cast_power": 1535,
+      "skill_line": {
+        "skill": 333,
+        "value": 1,
+        "maximum": 300
+      },
+      "observe_source": "Electric Ingenuity 632621 Effect[0] aura 98 MOD_SKILL_TALENT misc 333 (Enchanting), BasePoints 14 + 1 = 15: skill bonus before and after learning 632621 (Charge 804826 is only the harmless trigger of the phases). Pattern of Witch Doctor 536213."
+    },
+    {
+      "spell": 681110,
+      "name": "Storm Ascendance (Magic damage taken -50%)",
+      "kind": "taken_hit",
+      "variant": "magic_taken",
+      "label_suffix": "magic_taken",
+      "judge": "damage_ratio",
+      "expected": 0.5,
+      "quote": "reducing your Magic damage taken by $681187s2%.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 20,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              681187,
+              1
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "observe_source": "Storm Ascendance transform aura 681187 Effect[1] aura 87 MOD_DAMAGE_PERCENT_TAKEN misc 126, BasePoints -51 + 1 = -50 ($681187s2). Light of the Naaru 41394 (Holy, a magic school) strikes the caster, control (no aura) against treatment (681187 set): mean damage taken ratio 0.5."
+    },
+    {
+      "spell": 681110,
+      "name": "Storm Ascendance (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d",
+      "trigger_spell": 681110,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 681110
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expiry_wait_ms": 1300,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          14000,
+          14600
+        ],
+        "expired": [
+          15300,
+          16300
+        ]
+      },
+      "cast_power": 1535,
+      "observe_source": "Storm Ascendance 681110 DurationIndex 8 = 15000 ms. Expiry read of the aura 681110 on the caster."
+    },
+    {
+      "spell": 804605,
+      "name": "Residual Power (Magic damage taken -10%)",
+      "kind": "taken_hit",
+      "variant": "magic_taken",
+      "label_suffix": "magic_taken",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "Reduces your Magic damage taken by $s1%.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 20,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            804605
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            804605
+          ]
+        }
+      ],
+      "observe_source": "Residual Power 804605 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN misc 126, BasePoints -11 + 1 = -10 ($s1). Light of the Naaru 41394 (Holy) strikes the caster: control without 804605, treatment having learned it: mean damage taken ratio 0.9."
+    },
+    {
+      "spell": 804826,
+      "name": "Charge (spell haste +30%)",
+      "kind": "metric_delta",
+      "variant": "haste_next",
+      "label_suffix": "haste_next",
+      "quote": "and increasing your spell haste by $s3% for your next cast.",
+      "trigger_spell": 804826,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.769231,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1535,
+      "observe_source": "Charge 804826 Effect[2] aura 216 HASTE_SPELLS BasePoints 29 + 1 = 30 ($s3): cast speed multiplier 1 before, 1 / 1.3 = 0.769231 500 ms after the cast."
+    },
+    {
+      "spell": 804826,
+      "name": "Charge (lasts 10 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 804826,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804826
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expiry_wait_ms": 1300,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          9000,
+          9600
+        ],
+        "expired": [
+          10300,
+          11300
+        ]
+      },
+      "cast_power": 1535,
+      "observe_source": "Charge 804826 DurationIndex 1 = 10000 ms. Expiry read of the aura on the caster."
+    },
+    {
+      "spell": 567520,
+      "name": "Arm of Thorim (stuns the enemy for 1 sec)",
+      "kind": "metric_delta",
+      "variant": "stun",
+      "label_suffix": "stun",
+      "quote": "and stunning them for $570339d.",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          1400,
+          1800
+        ],
+        "expired": [
+          2400,
+          2900
+        ]
+      },
+      "observe_source": "Arm of Thorim 567520 Effect[0] aura 12 MOD_STUN, DurationIndex 36 = 1000 ms ($570339d): the cast lasts about 1 s, the stunned state of the dummy is read at 1.6 s (inside the stun) and at 2.6 s (after it)."
+    },
+    {
+      "spell": 804833,
+      "name": "Stormcloak (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d,",
+      "trigger_spell": 804833,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804833
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expiry_wait_ms": 1300,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          14000,
+          14600
+        ],
+        "expired": [
+          15300,
+          16300
+        ]
+      },
+      "cast_power": 1535,
+      "observe_source": "Stormcloak 804833 DurationIndex 8 = 15000 ms. Expiry read of the aura on the caster."
+    },
+    {
+      "spell": 705659,
+      "name": "Spellstorm Mastery (Aegis effectiveness +15%: Whirlwind Aegis armor 560 -> 644)",
+      "kind": "metric_delta",
+      "variant": "aegis_armor",
+      "label_suffix": "aegis_armor",
+      "quote": "Increases the effectiveness of your Aegis spells by $s1%.",
+      "trigger_spell": 680594,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 644,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected_gain": 644,
+      "gate_spell": 705659,
+      "cast_power": 1535,
+      "observe_source": "Spellstorm Mastery 705659 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) BasePoints 14 + 1 = +15% on the Aegis family (flag 8, also Whirlwind Aegis 680594: Effect[0] aura 22 MOD_RESISTANCE armor, BasePoints 559 + 1 = 560 = $m1): the armor gain 500 ms after a real cast with the talent learned is 560 x 1.15 = 644. Observed with Shocking Aegis (680316 crit +5, p24): the same talents read gains of 5 and 6, the pct modifier truncated to a whole number (5.75, 6.5), so the Shocking Aegis crit cannot show them."
+    },
+    {
+      "spell": 705660,
+      "name": "Spellstorm Mastery (Aegis effectiveness +30%: Whirlwind Aegis armor 560 -> 728)",
+      "kind": "metric_delta",
+      "variant": "aegis_armor",
+      "label_suffix": "aegis_armor",
+      "quote": "Increases the effectiveness of your Aegis spells by $s1%.",
+      "trigger_spell": 680594,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 728,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected_gain": 728,
+      "gate_spell": 705660,
+      "cast_power": 1535,
+      "observe_source": "Spellstorm Mastery 705660 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) BasePoints 29 + 1 = +30% on the Aegis family (flag 8, also Whirlwind Aegis 680594: Effect[0] aura 22 MOD_RESISTANCE armor, BasePoints 559 + 1 = 560 = $m1): the armor gain 500 ms after a real cast with the talent learned is 560 x 1.3 = 728. Observed with Shocking Aegis (680316 crit +5, p24): the same talents read gains of 5 and 6, the pct modifier truncated to a whole number (5.75, 6.5), so the Shocking Aegis crit cannot show them."
+    },
+    {
+      "spell": 504634,
+      "name": "Shock (Arcane spell power 20000 only)",
+      "kind": "metric_delta",
+      "variant": "school_arcane",
+      "label_suffix": "school_arcane",
+      "quote": "Shock an enemy for",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          13590,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          13590,
+          0,
+          20000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504634,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 15880,
+      "after_at_least": 15616,
+      "after_at_most": 16143,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shock 504634 tooltip $cond($gt($spa,$spn),$m1+0+$spa*0.55,$m1+0+$spn*0.55): raw 482..531 + 0.55 x the higher of the Arcane and the Nature spell power (11000 at 20000), x 887004 (1.36) = 15616..15682, band top raw x 1.40 as in damage_sp (M-2-9). Stock passives 13590 (aura 13 MOD_DAMAGE_DONE misc 64, Arcane) and 7690 (misc 8, Nature) carry the school spell power through phase_aura_amounts (M-2-13). Arm A: Arcane 20000, Nature 0: the higher is Arcane, the damage reads as with 20000."
+    },
+    {
+      "spell": 504634,
+      "name": "Shock (Nature spell power 20000 only)",
+      "kind": "metric_delta",
+      "variant": "school_nature",
+      "label_suffix": "school_nature",
+      "quote": "Shock an enemy for",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          7690,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          7690,
+          0,
+          20000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504634,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 15880,
+      "after_at_least": 15616,
+      "after_at_most": 16143,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shock 504634 tooltip $cond($gt($spa,$spn),$m1+0+$spa*0.55,$m1+0+$spn*0.55): raw 482..531 + 0.55 x the higher of the Arcane and the Nature spell power (11000 at 20000), x 887004 (1.36) = 15616..15682, band top raw x 1.40 as in damage_sp (M-2-9). Stock passives 13590 (aura 13 MOD_DAMAGE_DONE misc 64, Arcane) and 7690 (misc 8, Nature) carry the school spell power through phase_aura_amounts (M-2-13). Arm B: Nature 20000, Arcane 0."
+    },
+    {
+      "spell": 504634,
+      "name": "Shock (Arcane 20000 and Nature 10000: the higher, not the sum)",
+      "kind": "metric_delta",
+      "variant": "school_both",
+      "label_suffix": "school_both",
+      "quote": "Shock an enemy for",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          13590,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          7690,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          13590,
+          0,
+          20000
+        ],
+        [
+          7690,
+          0,
+          10000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504634,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 15880,
+      "after_at_least": 15616,
+      "after_at_most": 16143,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shock 504634 tooltip $cond($gt($spa,$spn),$m1+0+$spa*0.55,$m1+0+$spn*0.55): raw 482..531 + 0.55 x the higher of the Arcane and the Nature spell power (11000 at 20000), x 887004 (1.36) = 15616..15682, band top raw x 1.40 as in damage_sp (M-2-9). Stock passives 13590 (aura 13 MOD_DAMAGE_DONE misc 64, Arcane) and 7690 (misc 8, Nature) carry the school spell power through phase_aura_amounts (M-2-13). Arm C: Arcane 20000 + Nature 10000: the higher (20000), never the sum (30000 would read 22000+ raw)."
+    },
+    {
+      "spell": 807259,
+      "name": "Discharge (restores 15% of maximum mana)",
+      "kind": "metric_delta",
+      "variant": "mana_restored",
+      "label_suffix": "mana_restored",
+      "quote": "Discharge electricity, restoring $s2% of your maximum mana",
+      "trigger_spell": 807259,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.004,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "observe_source": "Discharge 807259 Effect[1] ENERGIZE_PCT BasePoints 14 + 1 = 15 ($s2): mana 0 before, power over maximum power 500 ms after the cast = 0.15 (regeneration adds about 0.003)."
+    },
+    {
+      "spell": 570722,
+      "name": "Concentrated Static (Discharge restores 5% more mana)",
+      "kind": "metric_delta",
+      "variant": "mana_more",
+      "label_suffix": "mana_more",
+      "quote": "Casting Discharge now restores $s1% more mana.",
+      "trigger_spell": 807259,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0.15,
+      "expected": 0.2,
+      "tolerance": 0.004,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "gate_spell": 570722,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "observe_source": "Concentrated Static 570722 Effect[0] ADD_FLAT_MODIFIER misc 12 (SPELLMOD_EFFECT2) BasePoints 4 + 1 = +5 on Discharge's ENERGIZE_PCT (Effect[1], family flag 4096): the same Discharge restores 0.15 before learning 570722 and 0.20 after."
+    },
+    {
+      "spell": 707053,
+      "name": "Altered Course (Discharge raises movement speed by 20%)",
+      "kind": "metric_delta",
+      "variant": "speed_gain",
+      "label_suffix": "speed_gain",
+      "quote": "Casting Discharge now increases your movement speed by $707219s1%",
+      "trigger_spell": 807259,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "expected_ratio": 1.2,
+      "gate_spell": 707053,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Altered Course 707053 Effect[0] PROC_TRIGGER_SPELL 707219; 707219 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 19 + 1 = 20 ($707219s1), DurationIndex 32 = 6000 ms: caster run speed rate before (Discharge without the talent) and 500 ms after Discharge with it. expire_ms 6500 lets the aura of a previous phase end."
+    },
+    {
+      "spell": 301220,
+      "name": "Thunder Grip (an enemy cannot move above normal movement speed)",
+      "kind": "metric_delta",
+      "variant": "speed_cap",
+      "label_suffix": "speed_cap",
+      "quote": "Prevents enemies from mounting, fleeing, and increasing their movement speed above normal movement speed",
+      "trigger_spell": 804826,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.714286,
+      "expected": 1.0,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1535,
+      "phase_auras": [
+        [
+          2983,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "after_auras": [
+        [
+          301220,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "observe_source": "Thunder Grip 301220 Effect[1] aura 191 USE_NORMAL_MOVEMENT_SPEED: the dummy used here reads run_speed_rate 8/7 = 1.142857 (prove p22); Sprint 2983 (aura 31 MOD_INCREASE_SPEED +50%) on it reads 1.714286; with 301220 added the rate is 1.0, the normal speed (the aura sets the speed to the unmodified base rate). Charge 804826 is only the harmless trigger of the phases."
+    },
+    {
+      "spell": 500041,
+      "name": "Body of Lightning (damage dealt deals additional Nature damage 800406)",
+      "kind": "metric_delta",
+      "variant": "extra_damage",
+      "label_suffix": "extra_damage",
+      "quote": "damage dealt deals an additional ${$800406m1*$<scalingbp>+$spn*.15} Nature damage",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800406,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 102,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_at_least": 92,
+      "after_at_most": 215,
+      "setup_casts": [
+        500041
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 600,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Body of Lightning 500041 with Shock 504634 as the damaging cast: before (no Body of Lightning) the extra spell 800406 deals nothing (0); after the self cast of 500041 the Shock hit adds 800406 (Effect[0] BasePoints 74 + 1 = 75, chain 4). Per proc 75 x 1.36 = 102 (measured 101); the read at 2300 ms counts one proc (101: p22, p23, one run of p24) or two (202: p24 run 1, p25 both runs; the second event is not traced), so the band takes one or two procs, 92..215, against 0 without the cast."
     }
   ],
   "player_observations": [],
