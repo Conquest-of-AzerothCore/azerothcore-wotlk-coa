@@ -9431,6 +9431,8 @@ private:
         }
         else if (action == "set_money")
             player->SetMoney(step.get<uint32>("value"));
+        else if (action == "set_honor")
+            player->SetHonorPoints(step.get<uint32>("value"));
         else if (action == "add_at_login_flag")
         {
             uint32 const flag = step.get<uint32>("id");
