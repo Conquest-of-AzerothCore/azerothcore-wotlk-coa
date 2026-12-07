@@ -7741,6 +7741,53 @@
       "wait_ms": 1650,
       "expire_ms": 3000,
       "observe_source": "Call Lightning 501395 CastingTimeIndex 5 (2000 ms); Storm Chaser 300915 aura 108 pct cast time, base points -16 (-15% per stack), StackAmount 2: 2 stacks -30% = 1400 ms. Cumulative read: the first (unmodified) cast lands in the 3000 ms gap (1), the second with two stacks lands before 1650 ms (2)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 654545,
+      "trigger_spell": 654545,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "name": "Call of the Maelstrom (an elemental is banished for 40 sec), end bracket",
+      "variant": "elemental_ends",
+      "label_suffix": "elemental_ends",
+      "quote": "Banish the target hostile elemental for up to $d (8 sec vs players), making it immune to all Physical Damage.",
+      "target": "dummy",
+      "target_entry": 5889,
+      "dummy_distance": 8,
+      "measure_actor": "dummy",
+      "fields": {
+        "spell": 654545,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 41500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          41000,
+          42000
+        ],
+        "expired": [
+          42000,
+          43000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
     }
   ],
   "player_observations": [],
