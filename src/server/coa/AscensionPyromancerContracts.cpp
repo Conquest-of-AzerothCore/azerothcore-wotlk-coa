@@ -177,8 +177,6 @@ void ApplyContracts(SpellInfo* info)
                 mask |= spender->SpellFamilyFlags;
         info->Effects[0].SpellClassMask = mask;
     }
-    if (id == 704277)
-        info->DurationEntry = sSpellDurationStore.LookupEntry(1);
     if (id == 802173 || id == 520826 || id == 680370 || id == 680371)
     {
         info->AscensionIgnoreAbsorbAndResistance = true;
