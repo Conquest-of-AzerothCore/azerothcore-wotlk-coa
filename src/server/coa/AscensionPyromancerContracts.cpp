@@ -207,6 +207,8 @@ void ApplyContracts(SpellInfo* info)
             hit.BasePoints = step->Effects[EFFECT_1].BasePoints;
             hit.DieSides = step->Effects[EFFECT_1].DieSides;
             hit.RealPointsPerLevel = step->Effects[EFFECT_1].RealPointsPerLevel;
+            hit.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ENEMY);
+            hit.TargetB = SpellImplicitTargetInfo();
         }
     for (uint32 heal : {707110, 706856, 806742, 806743, 806749, 712482})
         if (id == heal)

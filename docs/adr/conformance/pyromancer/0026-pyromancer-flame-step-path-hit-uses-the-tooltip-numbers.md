@@ -28,6 +28,12 @@ amounts do not separate the two formulas under unknown spell power.
 The second option. `ApplyContracts` copies BasePoints, DieSides and RealPointsPerLevel of 801929 effect 1 to 803459
 effect 0. The dash code and the hit's spell id are unchanged.
 
+803459 effect 0 also targets a cone of enemies (`TARGET_UNIT_CONE_ENEMY_24`), while the dash code already picks each
+enemy in the path and casts 803459 on it: an enemy further along the path took one hit from its own cast and one from
+the cone of the nearer enemy's cast (the first run of the regression measured 2 hits on the far dummy). The contract
+gives 803459 effect 0 `TARGET_UNIT_TARGET_ENEMY`, so each enemy in the path takes one hit per dash, as the text's
+"enemies in your path" and the dash code's one-hit-per-target set intend.
+
 Regression: `scenarios/pyromancer-flame-step-path-damage.json`, level 60, crits off. Two dummies 5 and 12 yd ahead
 take one 803459 hit each per dash, 127 at 0 spell power (band 126 to 129; the old numbers give 93) and 447 after
 QA Test +1000 SP 10030 (band 446 to 449; the old numbers give 413); a dummy 6 yd off the path takes none.
