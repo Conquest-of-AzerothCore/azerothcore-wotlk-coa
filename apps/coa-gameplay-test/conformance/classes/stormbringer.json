@@ -1261,6 +1261,246 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "High Voltage 500936 Effect[0] aura MOD_DECREASE_SPEED BasePoints -41 + 1 = -40% ($500936s1), mechanic 11 (snare), applied by Volt 501409 (EffectTriggerSpell[1] 500936). The stock dummy runs at rate 0.5 before the cast (before phase, Volt not cast); the after phase casts Volt at the dummy and reads the run speed rate 500 ms later: 0.5 x (1 - 0.40) = 0.30."
+    },
+    {
+      "spell": 501420,
+      "name": "Conjure Storm (initial hit at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp_initial",
+      "label_suffix": "damage_sp_initial",
+      "quote": "instantly dealing ${$m1+0+$spn*.2} initial Nature damage to enemies.",
+      "trigger_spell": 501420,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501420,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 6460,
+      "after_at_least": 6317,
+      "after_at_most": 6614,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Initial hit read 1500 ms after the cast, before the first 2000 ms tick: Effect[0] BasePoints 638 + DieSides 80 (639..718) + EffectRealPointsPerLevel 3.11 x (60 - BaseLevel 58) = +6.2, plus 0.2 x 20000 = 4000: raw 4645..4724, x1.36 = 6317..6425. Conjure Storm 501420 is cast at the dummy (area, Static 100 and marker 707050 set, cast_auras 501420); spell_bonus_data row 501420 direct 0.2, dot 0.15; player_spell_power 20000 raises every school; class tuning 887004 x1.36 with the ~2% every Stormbringer landed hit carries over that (band top raw x 1.40); 823764 removes the partial resist, 16255 -100% removes crits. Control is the uncast read 0; the same cast at spell power 0 is the hit_mean label."
+    },
+    {
+      "spell": 501420,
+      "name": "Conjure Storm (initial hit plus six ticks at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp_total",
+      "label_suffix": "damage_sp_total",
+      "quote": "Deals an additional ${($d*1000/$T2)*($m2+0+$spn*.15)} Nature damage to the enemies in the area over $d.",
+      "trigger_spell": 501420,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501420,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 33000,
+      "after_at_least": 32200,
+      "after_at_most": 34000,
+      "wait_ms": 12600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Total read 12600 ms after the cast (DurationIndex 29 = 12000 ms, Amplitude 2000 ms = 6 ticks): the initial hit (raw 4645..4724) plus, as the tooltip states, $d*1000/$T2 = 6 ticks of ($m2 + 0.15 x 20000): Effect[1] BasePoints 171 + DieSides 11 (172..182, no per-level term) + 3000 = 3172..3182 per tick, 6 ticks = 19032..19092; total raw 23677..23816, x1.36 = 32200..32390, band top x1.40 = 33342 (limit 34000 kept below any single-coefficient reading). Conjure Storm 501420 is cast at the dummy (area, Static 100 and marker 707050 set, cast_auras 501420); spell_bonus_data row 501420 direct 0.2, dot 0.15; player_spell_power 20000 raises every school; class tuning 887004 x1.36 with the ~2% every Stormbringer landed hit carries over that (band top raw x 1.40); 823764 removes the partial resist, 16255 -100% removes crits. Control is the uncast read 0; the same cast at spell power 0 is the hit_mean label."
+    },
+    {
+      "spell": 501420,
+      "name": "Conjure Storm (initial hit at spell power 0)",
+      "kind": "metric_delta",
+      "variant": "damage_initial",
+      "label_suffix": "damage_initial",
+      "quote": "instantly dealing ${$m1+0+$spn*.2} initial Nature damage to enemies.",
+      "trigger_spell": 501420,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501420,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 930,
+      "after_at_least": 877,
+      "after_at_most": 1005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Initial hit read 1500 ms after the cast, before the first tick, at spell power 0 on the reference character: Effect[0] BasePoints 638 + DieSides 80 (639..718) + EffectRealPointsPerLevel 3.11 x 2 = +6.2 = 645..724, x1.36 (887004, I-0 read) = 877..985, band top x1.02 for the ~2% every Stormbringer landed hit carries (I-0, p10) = 1005. 823764 on the caster removes the partial resist (the I-0 hit_mean read 510 against 819 without it, ratio 0.62). 16255 -100% removes crits."
+    },
+    {
+      "spell": 501420,
+      "name": "Conjure Storm (initial hit plus six ticks at spell power 0)",
+      "kind": "metric_delta",
+      "variant": "damage_total",
+      "label_suffix": "damage_total",
+      "quote": "Deals an additional ${($d*1000/$T2)*($m2+0+$spn*.15)} Nature damage to the enemies in the area over $d.",
+      "trigger_spell": 501420,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501420,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 2400,
+      "after_at_least": 2281,
+      "after_at_most": 2520,
+      "wait_ms": 12600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Total read 12600 ms after the cast: initial hit 645..724 plus 6 ticks of Effect[1] BasePoints 171 + DieSides 11 (172..182, no per-level term) = 1032..1092: raw 1677..1816, x1.36 = 2281..2470, band top x1.02 = 2520. 823764 and 16255 on the caster."
     }
   ],
   "player_observations": [],
