@@ -33263,6 +33263,7086 @@
         ]
       },
       "observe_source": "DBC 802164 ProcChance 25 ($h): one Ember consumed (807536 through Resource()) is a trial; the Blaze on the dummy makes a proc one cast of 802173."
+    },
+    {
+      "spell": 92126,
+      "name": "Spirit of the Phoenix: a lethal hit transforms instead of killing",
+      "kind": "metric_delta",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Upon taking damage that would otherwise kill you, you are instead transformed into the Spirit of the Phoenix for $573220d.",
+      "trigger_spell": 807392,
+      "metric": "aura",
+      "fields": {
+        "spell": 573220
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 10,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          573230,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          573220,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "alive",
+            "fields": {},
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the caster is not dead"
+          }
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "DBC 92126 triggers 573220 on lethal damage."
+    },
+    {
+      "spell": 92126,
+      "name": "Spirit of the Phoenix still transformed at 13 s",
+      "kind": "metric_delta",
+      "variant": "transform_at_13s",
+      "label_suffix": "transform_at_13s",
+      "quote": "Upon taking damage that would otherwise kill you, you are instead transformed into the Spirit of the Phoenix for $573220d.",
+      "trigger_spell": 807392,
+      "metric": "aura",
+      "fields": {
+        "spell": 573220
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 13000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 10,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          573230,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          573220,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$573220d = 15 s (DurationIndex 8)."
+    },
+    {
+      "spell": 92126,
+      "name": "Spirit of the Phoenix over at 16 s",
+      "kind": "metric_delta",
+      "variant": "transform_over_at_16s",
+      "label_suffix": "transform_over_at_16s",
+      "quote": "Upon taking damage that would otherwise kill you, you are instead transformed into the Spirit of the Phoenix for $573220d.",
+      "trigger_spell": 807392,
+      "metric": "aura",
+      "fields": {
+        "spell": 573220
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 16000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 10,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          573230,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          573220,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$573220d = 15 s."
+    },
+    {
+      "spell": 92126,
+      "name": "Without the talent the same hit kills",
+      "kind": "metric_delta",
+      "variant": "no_talent_dies",
+      "label_suffix": "no_talent_dies",
+      "quote": "Upon taking damage that would otherwise kill you, you are instead transformed into the Spirit of the Phoenix for $573220d.",
+      "trigger_spell": 807392,
+      "metric": "alive",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 10,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "gate_spell": 807392,
+      "phase_auras": [
+        [
+          573230,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Control: gate learns an unrelated helper instead of 92126."
+    },
+    {
+      "spell": 92126,
+      "name": "Spirit of the Phoenix: Spirit +100%",
+      "kind": "metric_delta",
+      "variant": "spirit",
+      "label_suffix": "spirit",
+      "quote": "While transformed, your spells have no mana cost and your Spirit is increased by $573220s1%.",
+      "trigger_spell": 807392,
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 130,
+      "expected": 261,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 10,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          573230,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          573220,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 1,
+      "expire_ms": 500,
+      "observe_source": "DBC 573220 e0 aura 137 stat 4 +100% ($s1): Spirit 130.x doubles to 261 (the field truncates)."
+    },
+    {
+      "spell": 92126,
+      "name": "Spirit of the Phoenix: 502052 costs no mana",
+      "kind": "metric_delta",
+      "variant": "free_cinderheart",
+      "label_suffix": "free_cinderheart",
+      "quote": "While transformed, your spells have no mana cost and your Spirit is increased by $573220s1%.",
+      "trigger_spell": 502052,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 815,
+      "expected": 1213,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": true,
+      "expire_ms": 4000,
+      "after_auras": [
+        [
+          573220,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "disable_regeneration": true,
+      "tolerance": 2,
+      "gate_spell": 807392,
+      "learn": [
+        502052
+      ],
+      "observe_source": "Control phase: a real cast of 502052 leaves 1213 - cost = 815. Treatment: transformed (573220 set by fixture), the same cast leaves 1213."
+    },
+    {
+      "spell": 92126,
+      "name": "Spirit of the Phoenix: 803825 costs no mana",
+      "kind": "metric_delta",
+      "variant": "free_kindle",
+      "label_suffix": "free_kindle",
+      "quote": "While transformed, your spells have no mana cost and your Spirit is increased by $573220s1%.",
+      "trigger_spell": 803825,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1065,
+      "expected": 1213,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": true,
+      "expire_ms": 4000,
+      "after_auras": [
+        [
+          573220,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "disable_regeneration": true,
+      "tolerance": 2,
+      "gate_spell": 807392,
+      "learn": [
+        803825
+      ],
+      "observe_source": "Control phase: a real cast of 803825 leaves 1213 - cost = 1065. Treatment: transformed (573220 set by fixture), the same cast leaves 1213."
+    },
+    {
+      "spell": 92126,
+      "name": "Spirit of the Phoenix: reborn at the end with half health",
+      "kind": "metric_delta",
+      "variant": "reborn_health",
+      "label_suffix": "reborn_health",
+      "quote": "At the end of the duration, you will be reborn.",
+      "trigger_spell": 807392,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 100000,
+      "expected": 50001,
+      "wait_ms": 17000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 10,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          573230,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          573220,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "disable_regeneration": true,
+      "tolerance": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "alive",
+            "fields": {},
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "alive after the rebirth"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 573220
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the transformation is over"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 573231
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "one rebirth heal"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 573231
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "one rebirth cast"
+          }
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "573231 e0 heal 50% of maximum health on top of the 1 health left: 50001 of 100000."
+    },
+    {
+      "spell": 92126,
+      "name": "Rebirth when the transformation expires without a lethal hit before it",
+      "kind": "metric_delta",
+      "variant": "reborn_from_aura",
+      "label_suffix": "reborn_from_aura",
+      "quote": "At the end of the duration, you will be reborn.",
+      "trigger_spell": 807392,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 1000,
+      "expected": 51000,
+      "wait_ms": 17000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          573220,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "disable_regeneration": true,
+      "tolerance": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 573231
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "one rebirth cast"
+          }
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "573220 set by fixture at 1000 health, expires after 15 s."
+    },
+    {
+      "spell": 92126,
+      "name": "Spirit of the Phoenix: 10 min lockout marker",
+      "kind": "metric_delta",
+      "variant": "marker_duration",
+      "label_suffix": "marker_duration",
+      "quote": "Can only occur once every 10 min.",
+      "trigger_spell": 807392,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 573230
+      },
+      "before_expected": 0,
+      "expected": 598500,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 10,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          573230,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          573220,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 1000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 573230
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the lockout is applied by the transformation"
+          }
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "The script sets 573230 \"Recently rebirthed\" (DurationIndex 6 = 600 s)."
+    },
+    {
+      "spell": 92126,
+      "name": "A second lethal hit under the lockout kills",
+      "kind": "metric_delta",
+      "variant": "second_hit_kills",
+      "label_suffix": "second_hit_kills",
+      "quote": "Can only occur once every 10 min.",
+      "trigger_spell": 807392,
+      "metric": "alive",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 10,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          573230,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 573220
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "no transformation"
+          }
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "With 573230 present the lethal hit is not absorbed."
+    },
+    {
+      "spell": 92126,
+      "name": "Under the lockout the lethal hit takes all health",
+      "kind": "metric_delta",
+      "variant": "second_hit_health_zero",
+      "label_suffix": "second_hit_health_zero",
+      "quote": "Can only occur once every 10 min.",
+      "trigger_spell": 807392,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 100000,
+      "expected": 0,
+      "wait_ms": 1500,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 10,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0
+      },
+      "phase_auras": [
+        [
+          573230,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "With 573230 present nothing absorbs the lethal hit."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier on caster: 30 Heat",
+      "kind": "metric_delta",
+      "variant": "heat_self",
+      "label_suffix": "heat_self",
+      "quote": "Generates 30 Heat",
+      "trigger_spell": 582764,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "caster",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"Generates 30 Heat\" (M-1-6)."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier on ally: 30 Heat",
+      "kind": "metric_delta",
+      "variant": "heat_ally",
+      "label_suffix": "heat_ally",
+      "quote": "Generates 30 Heat",
+      "trigger_spell": 582764,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Tooltip \"Generates 30 Heat\" (M-1-6)."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier absorbs 710 + 0.55 x spell power",
+      "kind": "taken_hit",
+      "variant": "absorb_self",
+      "label_suffix": "absorb_self",
+      "quote": "Shield an ally with molten lava, absorbing ${$SPFI*0.55+$m1+0} damage.",
+      "judge": "absorb",
+      "strike_spell": 101350,
+      "strikes": 3,
+      "trials": 3,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "absorb_constant": 710,
+      "absorb_terms": [
+        {
+          "coefficient": 0.55,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              582764,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        },
+        {
+          "name": "spell_power",
+          "auras": [
+            [
+              10030,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              582764,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "learn": [],
+      "cast_power": 1213,
+      "observe_source": "DBC e0 $m1 = 710; $SPFI*0.55 (spell power from helper 10030)."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier on an ally absorbs 710 + 0.55 x spell power",
+      "kind": "taken_hit",
+      "variant": "absorb_ally",
+      "label_suffix": "absorb_ally",
+      "quote": "Shield an ally with molten lava, absorbing ${$SPFI*0.55+$m1+0} damage.",
+      "judge": "absorb",
+      "strike_spell": 41394,
+      "strikes": 3,
+      "trials": 3,
+      "absorb_constant": 710,
+      "absorb_terms": [
+        {
+          "coefficient": 0.55,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              582764,
+              "ally"
+            ]
+          ],
+          "absorb": "formula"
+        },
+        {
+          "name": "spell_power",
+          "auras": [
+            [
+              10030,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              582764,
+              "ally"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "learn": [],
+      "cast_power": 1213,
+      "struck": "ally",
+      "observe_source": "Same formula on a grouped ally."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier still on at 28 s",
+      "kind": "metric_delta",
+      "variant": "on_at_28s",
+      "label_suffix": "on_at_28s",
+      "quote": "Lasts $d.",
+      "trigger_spell": 582764,
+      "metric": "aura",
+      "fields": {
+        "spell": 582764
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 28000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "$d = 30 s (DurationIndex 9)."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier gone at 31 s",
+      "kind": "metric_delta",
+      "variant": "off_at_31s",
+      "label_suffix": "off_at_31s",
+      "quote": "Lasts $d.",
+      "trigger_spell": 582764,
+      "metric": "aura",
+      "fields": {
+        "spell": 582764
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 31000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "$d = 30 s."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier: attacker takes 23 + 0.1 x Spirit",
+      "kind": "metric_delta",
+      "variant": "retal_amount",
+      "label_suffix": "retal_amount",
+      "quote": "While active, attackers take ${$m2+0+$spi*0.1} Fire damage each time they deal damage to them.",
+      "trigger_spell": 582764,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582764
+      },
+      "before_expected": 0,
+      "expected": 29,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0,
+        "after_trigger_ms": 1000
+      },
+      "learn": [],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 1,
+      "expire_ms": 500,
+      "observe_source": "$m2 23 + 130 x 0.1 = 36, x0.8 class aura = 28.8."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier retaliation scales with 0.1 x Spirit",
+      "kind": "metric_delta",
+      "variant": "retal_spirit",
+      "label_suffix": "retal_spirit",
+      "quote": "While active, attackers take ${$m2+0+$spi*0.1} Fire damage each time they deal damage to them.",
+      "trigger_spell": 582764,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582764
+      },
+      "before_expected": 0,
+      "expected": 133,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0,
+        "after_trigger_ms": 1000
+      },
+      "learn": [],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807935,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          807935,
+          0,
+          1000
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 1,
+      "expire_ms": 500,
+      "observe_source": "Spirit 1430 (807935 +1000%): (23 + 143) x 0.8 = 132.8."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier: one retaliation per damage event",
+      "kind": "metric_delta",
+      "variant": "retal_per_event",
+      "label_suffix": "retal_per_event",
+      "quote": "While active, attackers take ${$m2+0+$spi*0.1} Fire damage each time they deal damage to them.",
+      "trigger_spell": 582764,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582764
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 5,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0,
+        "after_trigger_ms": 1000
+      },
+      "learn": [],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "Five strikes, five retaliation hits."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier: periodic damage is not retaliated",
+      "kind": "metric_delta",
+      "variant": "retal_periodic_none",
+      "label_suffix": "retal_periodic_none",
+      "quote": "While active, attackers take ${$m2+0+$spi*0.1} Fire damage each time they deal damage to them.",
+      "trigger_spell": 582764,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582764
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 7000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 172,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0,
+        "after_trigger_ms": 1000
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 172
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the periodic damage aura is on the struck unit in both phases"
+          }
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Corruption 172 ticks on the shielded unit: no retaliation (live logs: 0 of 2364 retaliations follow a periodic hit)."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier on an ally: caster Spirit 130",
+      "kind": "metric_delta",
+      "variant": "retal_ally",
+      "label_suffix": "retal_ally",
+      "quote": "While active, attackers take ${$m2+0+$spi*0.1} Fire damage each time they deal damage to them.",
+      "trigger_spell": 582764,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582764,
+        "caster": "ally"
+      },
+      "before_expected": 0,
+      "expected": 29,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0,
+        "after_trigger_ms": 1000,
+        "actors": [
+          "ally"
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582764
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "nothing is credited to the casting Pyromancer"
+          }
+        ],
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 2,
+      "expire_ms": 500,
+      "observe_source": "The retaliation is dealt by the shielded unit (live log: source is the shielded player) with the casting Pyromancer's Spirit."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier on an ally: the casting Pyromancer has Spirit 1430, the shielded Pyromancer 130",
+      "kind": "metric_delta",
+      "variant": "retal_ally_caster_spirit",
+      "label_suffix": "retal_ally_caster_spirit",
+      "quote": "While active, attackers take ${$m2+0+$spi*0.1} Fire damage each time they deal damage to them.",
+      "trigger_spell": 582764,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582764,
+        "caster": "ally"
+      },
+      "before_expected": 0,
+      "expected": 133,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0,
+        "after_trigger_ms": 1000,
+        "actors": [
+          "ally"
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582764
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "nothing is credited to the casting Pyromancer"
+          }
+        ],
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807935,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          807935,
+          0,
+          1000
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 2,
+      "expire_ms": 500,
+      "observe_source": "The retaliation is dealt by the shielded unit (live log: source is the shielded player) with the casting Pyromancer's Spirit."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier on a Barbarian ally: caster Spirit 130",
+      "kind": "metric_delta",
+      "variant": "retal_ally_other_class",
+      "label_suffix": "retal_ally_other_class",
+      "quote": "While active, attackers take ${$m2+0+$spi*0.1} Fire damage each time they deal damage to them.",
+      "trigger_spell": 582764,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582764,
+        "caster": "ally"
+      },
+      "before_expected": 0,
+      "expected": 29,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0,
+        "after_trigger_ms": 1000,
+        "actors": [
+          "ally"
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582764
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "nothing is credited to the casting Pyromancer"
+          }
+        ],
+        "ally_class": 12,
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 2,
+      "expire_ms": 500,
+      "observe_source": "The retaliation is dealt by the shielded unit with the casting Pyromancer's Spirit and tuning."
+    },
+    {
+      "spell": 582764,
+      "name": "Inferno Barrier on a Barbarian ally: caster Spirit 1430",
+      "kind": "metric_delta",
+      "variant": "retal_ally_other_class_spirit",
+      "label_suffix": "retal_ally_other_class_spirit",
+      "quote": "While active, attackers take ${$m2+0+$spi*0.1} Fire damage each time they deal damage to them.",
+      "trigger_spell": 582764,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582764,
+        "caster": "ally"
+      },
+      "before_expected": 0,
+      "expected": 133,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0,
+        "after_trigger_ms": 1000,
+        "actors": [
+          "ally"
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582764
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "nothing is credited to the casting Pyromancer"
+          }
+        ],
+        "ally_class": 12,
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807935,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          807935,
+          0,
+          1000
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 2,
+      "expire_ms": 500,
+      "observe_source": "The retaliation is dealt by the shielded unit with the casting Pyromancer's Spirit and tuning."
+    },
+    {
+      "spell": 300759,
+      "name": "Bright Flames: Inferno Barrier absorb",
+      "kind": "taken_hit",
+      "variant": "absorb",
+      "label_suffix": "absorb",
+      "quote": "Increases the amount absorbed by Inferno Barrier by $s1%",
+      "judge": "absorb",
+      "strike_spell": 101350,
+      "strikes": 3,
+      "trials": 3,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "absorb_constant": 781.0,
+      "absorb_terms": [
+        {
+          "coefficient": 0.605,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              582764,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        },
+        {
+          "name": "spell_power",
+          "auras": [
+            [
+              10030,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              582764,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "learn": [
+        300759
+      ],
+      "cast_power": 1213,
+      "observe_source": "DBC aura 317 +10% on Inferno Barrier: (710 + 0.55 SP) x 1.1."
+    },
+    {
+      "spell": 300759,
+      "name": "Bright Flames: Volcanic Shell unchanged",
+      "kind": "taken_hit",
+      "variant": "shell_unchanged",
+      "label_suffix": "shell_unchanged",
+      "quote": "Increases the amount absorbed by Inferno Barrier by $s1%",
+      "judge": "absorb",
+      "strike_spell": 101350,
+      "strikes": 3,
+      "trials": 3,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "absorb_constant": 2443,
+      "absorb_terms": [
+        {
+          "coefficient": 3.0,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              807622,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "learn": [
+        300759
+      ],
+      "cast_power": 1213,
+      "observe_source": "Negative control (#15121): 807622 is not named."
+    },
+    {
+      "spell": 300759,
+      "name": "Bright Flames: retaliation +15%",
+      "kind": "metric_delta",
+      "variant": "retal_bonus",
+      "label_suffix": "retal_bonus",
+      "quote": "and the damage it deals by $s2%.",
+      "trigger_spell": 582764,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582764
+      },
+      "before_expected": 0,
+      "expected": 153,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "learn": [
+        300759
+      ],
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0,
+        "after_trigger_ms": 1000
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807935,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          807935,
+          0,
+          1000
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 1.5,
+      "expire_ms": 500,
+      "observe_source": "Spirit 1430: (23 + 143) x 0.8 x 1.15 = 152.7 (133 without the talent, entry 582764 retal_spirit)."
+    },
+    {
+      "spell": 301351,
+      "name": "Bright Flames: Inferno Barrier absorb",
+      "kind": "taken_hit",
+      "variant": "absorb",
+      "label_suffix": "absorb",
+      "quote": "Increases the amount absorbed by Inferno Barrier by $s1%",
+      "judge": "absorb",
+      "strike_spell": 101350,
+      "strikes": 3,
+      "trials": 3,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "absorb_constant": 852.0,
+      "absorb_terms": [
+        {
+          "coefficient": 0.66,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              582764,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        },
+        {
+          "name": "spell_power",
+          "auras": [
+            [
+              10030,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              582764,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "learn": [
+        301351
+      ],
+      "cast_power": 1213,
+      "observe_source": "DBC aura 317 +20% on Inferno Barrier: (710 + 0.55 SP) x 1.2."
+    },
+    {
+      "spell": 301351,
+      "name": "Bright Flames: Volcanic Shell unchanged",
+      "kind": "taken_hit",
+      "variant": "shell_unchanged",
+      "label_suffix": "shell_unchanged",
+      "quote": "Increases the amount absorbed by Inferno Barrier by $s1%",
+      "judge": "absorb",
+      "strike_spell": 101350,
+      "strikes": 3,
+      "trials": 3,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "absorb_constant": 2443,
+      "absorb_terms": [
+        {
+          "coefficient": 3.0,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              807622,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "learn": [
+        301351
+      ],
+      "cast_power": 1213,
+      "observe_source": "Negative control (#15121): 807622 is not named."
+    },
+    {
+      "spell": 301351,
+      "name": "Bright Flames: retaliation +30%",
+      "kind": "metric_delta",
+      "variant": "retal_bonus",
+      "label_suffix": "retal_bonus",
+      "quote": "and the damage it deals by $s2%.",
+      "trigger_spell": 582764,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582764
+      },
+      "before_expected": 0,
+      "expected": 173,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "learn": [
+        301351
+      ],
+      "strike": {
+        "spell": 23583,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "melee_hit_bonus": true,
+        "reaction": 0,
+        "after_trigger_ms": 1000
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807935,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ],
+        [
+          807935,
+          0,
+          1000
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 1.5,
+      "expire_ms": 500,
+      "observe_source": "Spirit 1430: (23 + 143) x 0.8 x 1.3 = 172.6 (133 without the talent, entry 582764 retal_spirit)."
+    },
+    {
+      "spell": 500167,
+      "name": "Spirit of Fire: Inferno Barrier +20%",
+      "kind": "taken_hit",
+      "variant": "barrier",
+      "label_suffix": "barrier",
+      "quote": "Increases the effectiveness of your absorption effects by $s1%.",
+      "judge": "absorb",
+      "strike_spell": 101350,
+      "strikes": 3,
+      "trials": 3,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "absorb_constant": 852.0,
+      "absorb_terms": [
+        {
+          "coefficient": 0.66,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              582764,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        },
+        {
+          "name": "spell_power",
+          "auras": [
+            [
+              10030,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              582764,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "learn": [
+        500167
+      ],
+      "cast_power": 1213,
+      "observe_source": "DBC aura 317 +20%: (710 + 0.55 SP) x 1.2."
+    },
+    {
+      "spell": 500167,
+      "name": "Spirit of Fire: Volcanic Shell +20%",
+      "kind": "taken_hit",
+      "variant": "shell",
+      "label_suffix": "shell",
+      "quote": "Increases the effectiveness of your absorption effects by $s1%.",
+      "judge": "absorb",
+      "strike_spell": 101350,
+      "strikes": 3,
+      "trials": 3,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "absorb_constant": 2931.6,
+      "absorb_terms": [
+        {
+          "coefficient": 3.6,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              807622,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "learn": [
+        500167
+      ],
+      "cast_power": 1213,
+      "observe_source": "(2443 + 3 SP) x 1.2."
+    },
+    {
+      "spell": 500167,
+      "name": "Spirit of Fire: Inferno Barrier on an ally +20%",
+      "kind": "taken_hit",
+      "variant": "barrier_ally",
+      "label_suffix": "barrier_ally",
+      "quote": "Increases the effectiveness of your absorption effects by $s1%.",
+      "judge": "absorb",
+      "strike_spell": 41394,
+      "strikes": 3,
+      "trials": 3,
+      "absorb_constant": 852.0,
+      "absorb_terms": [
+        {
+          "coefficient": 0.66,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              582764,
+              "ally"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "learn": [
+        500167
+      ],
+      "cast_power": 1213,
+      "struck": "ally",
+      "observe_source": "\"your absorption effects\": the casting Pyromancer's talent applies on an ally."
+    },
+    {
+      "spell": 500644,
+      "name": "Spirit of Fire: Inferno Barrier +40%",
+      "kind": "taken_hit",
+      "variant": "barrier",
+      "label_suffix": "barrier",
+      "quote": "Increases the effectiveness of your absorption effects by $s1%.",
+      "judge": "absorb",
+      "strike_spell": 101350,
+      "strikes": 3,
+      "trials": 3,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "absorb_constant": 994.0,
+      "absorb_terms": [
+        {
+          "coefficient": 0.77,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              582764,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        },
+        {
+          "name": "spell_power",
+          "auras": [
+            [
+              10030,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              582764,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "learn": [
+        500644
+      ],
+      "cast_power": 1213,
+      "observe_source": "DBC aura 317 +40%: (710 + 0.55 SP) x 1.4."
+    },
+    {
+      "spell": 500644,
+      "name": "Spirit of Fire: Volcanic Shell +40%",
+      "kind": "taken_hit",
+      "variant": "shell",
+      "label_suffix": "shell",
+      "quote": "Increases the effectiveness of your absorption effects by $s1%.",
+      "judge": "absorb",
+      "strike_spell": 101350,
+      "strikes": 3,
+      "trials": 3,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "absorb_constant": 3420.2,
+      "absorb_terms": [
+        {
+          "coefficient": 4.2,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              807622,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "learn": [
+        500644
+      ],
+      "cast_power": 1213,
+      "observe_source": "(2443 + 3 SP) x 1.4."
+    },
+    {
+      "spell": 500644,
+      "name": "Spirit of Fire: Inferno Barrier on an ally +40%",
+      "kind": "taken_hit",
+      "variant": "barrier_ally",
+      "label_suffix": "barrier_ally",
+      "quote": "Increases the effectiveness of your absorption effects by $s1%.",
+      "judge": "absorb",
+      "strike_spell": 41394,
+      "strikes": 3,
+      "trials": 3,
+      "absorb_constant": 994.0,
+      "absorb_terms": [
+        {
+          "coefficient": 0.77,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              582764,
+              "ally"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "learn": [
+        500644
+      ],
+      "cast_power": 1213,
+      "struck": "ally",
+      "observe_source": "\"your absorption effects\": the casting Pyromancer's talent applies on an ally."
+    },
+    {
+      "spell": 706858,
+      "name": "Flame Bonding cut_on_ally",
+      "kind": "metric_delta",
+      "variant": "cut_on_ally",
+      "label_suffix": "cut_on_ally",
+      "quote": "Your Inferno Barrier now triggers a $/1000;806791s1 sec reduced cooldown when used on an ally other than yourself.",
+      "trigger_spell": 582764,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 582764
+      },
+      "before_expected": 0,
+      "expected": 3500,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "gate_spell": 706858,
+      "tolerance": 300,
+      "learn": [
+        582764
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Inferno Barrier cooldown 20 s; 806791 cuts 15 s ($806791s1) when the target is another ally; read 1.5 s after the cast."
+    },
+    {
+      "spell": 706858,
+      "name": "Flame Bonding self_none",
+      "kind": "metric_delta",
+      "variant": "self_none",
+      "label_suffix": "self_none",
+      "quote": "Your Inferno Barrier now triggers a $/1000;806791s1 sec reduced cooldown when used on an ally other than yourself.",
+      "trigger_spell": 582764,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 582764
+      },
+      "before_expected": 0,
+      "expected": 18500,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "caster",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "gate_spell": 706858,
+      "tolerance": 300,
+      "learn": [
+        582764
+      ],
+      "expire_ms": 500,
+      "observe_source": "Inferno Barrier cooldown 20 s; 806791 cuts 15 s ($806791s1) when the target is another ally; read 1.5 s after the cast."
+    },
+    {
+      "spell": 706858,
+      "name": "Flame Bonding ally_no_talent",
+      "kind": "metric_delta",
+      "variant": "ally_no_talent",
+      "label_suffix": "ally_no_talent",
+      "quote": "Your Inferno Barrier now triggers a $/1000;806791s1 sec reduced cooldown when used on an ally other than yourself.",
+      "trigger_spell": 582764,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 582764
+      },
+      "before_expected": 0,
+      "expected": 18500,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "gate_spell": 807392,
+      "tolerance": 300,
+      "learn": [
+        582764
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Inferno Barrier cooldown 20 s; 806791 cuts 15 s ($806791s1) when the target is another ally; read 1.5 s after the cast."
+    },
+    {
+      "spell": 706858,
+      "name": "Flame Bonding: casting on an ally reduces the running cooldown",
+      "kind": "metric_delta",
+      "variant": "cut_sent",
+      "label_suffix": "cut_sent",
+      "quote": "Your Inferno Barrier now triggers a $/1000;806791s1 sec reduced cooldown when used on an ally other than yourself.",
+      "trigger_spell": 582764,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 582764
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "gate_spell": 706858,
+      "learn": [
+        582764
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "One cooldown reduction (SMSG_MODIFY_COOLDOWN) for 582764."
+    },
+    {
+      "spell": 520149,
+      "name": "Burn Impurities on ally: two magic effects: exactly one remains",
+      "kind": "metric_delta",
+      "variant": "one_magic_ally",
+      "label_suffix": "one_magic_ally",
+      "quote": "Burn away $s1 harmful magic effect",
+      "trigger_spell": 520149,
+      "metric": "aura",
+      "fields": {
+        "spell": 589
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "measure_actor": "ally",
+      "fields_sum": {
+        "spell": 8921
+      },
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "ally_auras": [
+          [
+            589,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            8921,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            589,
+            1,
+            "ally2",
+            "caster"
+          ],
+          [
+            8921,
+            1,
+            "ally2",
+            "caster"
+          ]
+        ]
+      },
+      "cast_power": 1213,
+      "tolerance": 0,
+      "disable_regeneration": true,
+      "ally_offsets": {
+        "ally": 20,
+        "ally2": 22
+      },
+      "expire_ms": 500,
+      "observe_source": "DBC 520149 removes $s1 = 1 magic and $s2 = 1 disease from the target and one chained ally."
+    },
+    {
+      "spell": 520149,
+      "name": "Burn Impurities on ally2: two magic effects: exactly one remains",
+      "kind": "metric_delta",
+      "variant": "one_magic_ally2",
+      "label_suffix": "one_magic_ally2",
+      "quote": "Burn away $s1 harmful magic effect",
+      "trigger_spell": 520149,
+      "metric": "aura",
+      "fields": {
+        "spell": 589
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "measure_actor": "ally2",
+      "fields_sum": {
+        "spell": 8921
+      },
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "ally_auras": [
+          [
+            589,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            8921,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            589,
+            1,
+            "ally2",
+            "caster"
+          ],
+          [
+            8921,
+            1,
+            "ally2",
+            "caster"
+          ]
+        ]
+      },
+      "cast_power": 1213,
+      "tolerance": 0,
+      "disable_regeneration": true,
+      "ally_offsets": {
+        "ally": 20,
+        "ally2": 22
+      },
+      "expire_ms": 500,
+      "observe_source": "DBC 520149 removes $s1 = 1 magic and $s2 = 1 disease from the target and one chained ally."
+    },
+    {
+      "spell": 520149,
+      "name": "Burn Impurities on ally: two disease effects: exactly one remains",
+      "kind": "metric_delta",
+      "variant": "one_disease_ally",
+      "label_suffix": "one_disease_ally",
+      "quote": "and $s2 disease effect from an ally and another nearby ally.",
+      "trigger_spell": 520149,
+      "metric": "aura",
+      "fields": {
+        "spell": 55095
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "measure_actor": "ally",
+      "fields_sum": {
+        "spell": 55078
+      },
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "ally_auras": [
+          [
+            55095,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            55078,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            55095,
+            1,
+            "ally2",
+            "caster"
+          ],
+          [
+            55078,
+            1,
+            "ally2",
+            "caster"
+          ]
+        ]
+      },
+      "cast_power": 1213,
+      "tolerance": 0,
+      "disable_regeneration": true,
+      "ally_offsets": {
+        "ally": 20,
+        "ally2": 22
+      },
+      "expire_ms": 500,
+      "observe_source": "DBC 520149 removes $s1 = 1 magic and $s2 = 1 disease from the target and one chained ally."
+    },
+    {
+      "spell": 520149,
+      "name": "Burn Impurities on ally2: two disease effects: exactly one remains",
+      "kind": "metric_delta",
+      "variant": "one_disease_ally2",
+      "label_suffix": "one_disease_ally2",
+      "quote": "and $s2 disease effect from an ally and another nearby ally.",
+      "trigger_spell": 520149,
+      "metric": "aura",
+      "fields": {
+        "spell": 55095
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "measure_actor": "ally2",
+      "fields_sum": {
+        "spell": 55078
+      },
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "ally_auras": [
+          [
+            55095,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            55078,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            55095,
+            1,
+            "ally2",
+            "caster"
+          ],
+          [
+            55078,
+            1,
+            "ally2",
+            "caster"
+          ]
+        ]
+      },
+      "cast_power": 1213,
+      "tolerance": 0,
+      "disable_regeneration": true,
+      "ally_offsets": {
+        "ally": 20,
+        "ally2": 22
+      },
+      "expire_ms": 500,
+      "observe_source": "DBC 520149 removes $s1 = 1 magic and $s2 = 1 disease from the target and one chained ally."
+    },
+    {
+      "spell": 520149,
+      "name": "Burn Impurities: one magic and one disease removed together",
+      "kind": "metric_delta",
+      "variant": "both_types_ally",
+      "label_suffix": "both_types_ally",
+      "quote": "and $s2 disease effect from an ally and another nearby ally.",
+      "trigger_spell": 520149,
+      "metric": "aura",
+      "fields": {
+        "spell": 589
+      },
+      "before_expected": 2,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "measure_actor": "ally",
+      "fields_sum": {
+        "spell": 55095
+      },
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 589
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "second ally magic removed"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 55095
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "second ally disease removed"
+          }
+        ],
+        "ally_auras": [
+          [
+            589,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            55095,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            589,
+            1,
+            "ally2",
+            "caster"
+          ],
+          [
+            55095,
+            1,
+            "ally2",
+            "caster"
+          ]
+        ]
+      },
+      "cast_power": 1213,
+      "ally_offsets": {
+        "ally": 20,
+        "ally2": 22
+      },
+      "expire_ms": 500,
+      "observe_source": "Both effects gone from the target."
+    },
+    {
+      "spell": 520488,
+      "name": "Neltharion's Resolve wards the caster and party members",
+      "kind": "metric_delta",
+      "variant": "party",
+      "label_suffix": "party",
+      "quote": "Place Neltharion's resolve on all party members, warding them against fear.",
+      "trigger_spell": 520488,
+      "metric": "aura",
+      "fields": {
+        "spell": 520488
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 520488
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the caster is warded"
+          }
+        ]
+      },
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "Party ally near: warded; an ungrouped player: not."
+    },
+    {
+      "spell": 520488,
+      "name": "Neltharion's Resolve does not ward an ungrouped player",
+      "kind": "metric_delta",
+      "variant": "stranger_none",
+      "label_suffix": "stranger_none",
+      "quote": "Place Neltharion's resolve on all party members, warding them against fear.",
+      "trigger_spell": 520488,
+      "metric": "aura",
+      "fields": {
+        "spell": 520488
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "\"all party members\"."
+    },
+    {
+      "spell": 520488,
+      "name": "Neltharion's Resolve wards against fear",
+      "kind": "metric_delta",
+      "variant": "wards_against_fear",
+      "label_suffix": "wards_against_fear",
+      "quote": "Place Neltharion's resolve on all party members, warding them against fear.",
+      "trigger_spell": 520488,
+      "metric": "aura",
+      "fields": {
+        "spell": 5782
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 200,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "dummy_casts_at_caster": {
+        "spell": 5782,
+        "casts": 1,
+        "gap_ms": 2000,
+        "lead_ms": 1600,
+        "hit": true
+      },
+      "select_dummy": true,
+      "cast_power": 1213,
+      "expire_ms": 25000,
+      "phase_auras": [
+        [
+          339,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          339,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "A Fear cast on the warded caster does not apply."
+    },
+    {
+      "spell": 520488,
+      "name": "Neltharion's Resolve: the first fear fails",
+      "kind": "metric_delta",
+      "variant": "first_fear_fails",
+      "label_suffix": "first_fear_fails",
+      "quote": "The next fear effect used against the target will fail, using up the ward.",
+      "trigger_spell": 520488,
+      "metric": "aura",
+      "fields": {
+        "spell": 5782
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 200,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "dummy_casts_at_caster": {
+        "spell": 5782,
+        "casts": 1,
+        "gap_ms": 2000,
+        "lead_ms": 1600,
+        "hit": true
+      },
+      "select_dummy": true,
+      "cast_power": 1213,
+      "expire_ms": 25000,
+      "phase_auras": [
+        [
+          339,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          339,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "the first fear fails (dummy casts Fear 5782)."
+    },
+    {
+      "spell": 520488,
+      "name": "Neltharion's Resolve: the first fear uses up the ward",
+      "kind": "metric_delta",
+      "variant": "ward_used_up",
+      "label_suffix": "ward_used_up",
+      "quote": "The next fear effect used against the target will fail, using up the ward.",
+      "trigger_spell": 520488,
+      "metric": "aura",
+      "fields": {
+        "spell": 520488
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 200,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "dummy_casts_at_caster": {
+        "spell": 5782,
+        "casts": 1,
+        "gap_ms": 2000,
+        "lead_ms": 1600,
+        "hit": true
+      },
+      "select_dummy": true,
+      "cast_power": 1213,
+      "expire_ms": 25000,
+      "phase_auras": [
+        [
+          339,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          339,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "the first fear uses up the ward (dummy casts Fear 5782)."
+    },
+    {
+      "spell": 520488,
+      "name": "Neltharion's Resolve: the second fear lands",
+      "kind": "metric_delta",
+      "variant": "second_fear_lands",
+      "label_suffix": "second_fear_lands",
+      "quote": "The next fear effect used against the target will fail, using up the ward.",
+      "trigger_spell": 520488,
+      "metric": "aura",
+      "fields": {
+        "spell": 5782
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 200,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "dummy_casts_at_caster": {
+        "spell": 5782,
+        "casts": 2,
+        "gap_ms": 2000,
+        "lead_ms": 1600,
+        "hit": true
+      },
+      "select_dummy": true,
+      "cast_power": 1213,
+      "expire_ms": 25000,
+      "phase_auras": [
+        [
+          339,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          339,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "the second fear lands (dummy casts Fear 5782)."
+    },
+    {
+      "spell": 520488,
+      "name": "Neltharion's Resolve still on at 55 s",
+      "kind": "metric_delta",
+      "variant": "on_at_55s",
+      "label_suffix": "on_at_55s",
+      "quote": "Lasts $d.",
+      "trigger_spell": 520488,
+      "metric": "aura",
+      "fields": {
+        "spell": 520488
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 55000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "$d = 60 s (DurationIndex 3)."
+    },
+    {
+      "spell": 520488,
+      "name": "Neltharion's Resolve gone at 61 s",
+      "kind": "metric_delta",
+      "variant": "off_at_61s",
+      "label_suffix": "off_at_61s",
+      "quote": "Lasts $d.",
+      "trigger_spell": 520488,
+      "metric": "aura",
+      "fields": {
+        "spell": 520488
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 61000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "$d = 60 s."
+    },
+    {
+      "spell": 680378,
+      "name": "Emberheart: 5 Flamecasting stacks from 0",
+      "kind": "metric_delta",
+      "variant": "stacks_from_0",
+      "label_suffix": "stacks_from_0",
+      "quote": "Instantly gain 5 stacks of Flamecasting",
+      "trigger_spell": 680378,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "\"Instantly gain 5 stacks\" (cap 5)."
+    },
+    {
+      "spell": 680378,
+      "name": "Emberheart: 5 Flamecasting stacks from 3",
+      "kind": "metric_delta",
+      "variant": "stacks_from_3",
+      "label_suffix": "stacks_from_3",
+      "quote": "Instantly gain 5 stacks of Flamecasting",
+      "trigger_spell": 680378,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 3,
+      "expected": 5,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "\"Instantly gain 5 stacks\" (cap 5)."
+    },
+    {
+      "spell": 680378,
+      "name": "Emberheart: allies move 30% faster",
+      "kind": "metric_delta",
+      "variant": "speed_ally",
+      "label_suffix": "speed_ally",
+      "quote": "and then empower all nearby allies with magical fire, increasing their movement speed by $s1% for $d.",
+      "trigger_spell": 680378,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "run_speed_rate",
+            "fields": {},
+            "before_expected": 1.0,
+            "expected": 1.3,
+            "tolerance": 0.001,
+            "source": "the caster is covered"
+          }
+        ]
+      },
+      "cast_power": 1213,
+      "tolerance": 0.001,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "DBC e0 aura 31 +30% ($s1), radius 40."
+    },
+    {
+      "spell": 680378,
+      "name": "Emberheart: an ungrouped player gets nothing",
+      "kind": "metric_delta",
+      "variant": "speed_stranger_none",
+      "label_suffix": "speed_stranger_none",
+      "quote": "and then empower all nearby allies with magical fire, increasing their movement speed by $s1% for $d.",
+      "trigger_spell": 680378,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "cast_power": 1213,
+      "tolerance": 0.001,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Ally buff only."
+    },
+    {
+      "spell": 680378,
+      "name": "Emberheart speed_on_at_13s",
+      "kind": "metric_delta",
+      "variant": "speed_on_at_13s",
+      "label_suffix": "speed_on_at_13s",
+      "quote": "and then empower all nearby allies with magical fire, increasing their movement speed by $s1% for $d.",
+      "trigger_spell": 680378,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "wait_ms": 13500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          100000,
+          100000
+        ]
+      },
+      "cast_power": 1213,
+      "tolerance": 0.001,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$d = 15 s."
+    },
+    {
+      "spell": 680378,
+      "name": "Emberheart speed_off_at_16s",
+      "kind": "metric_delta",
+      "variant": "speed_off_at_16s",
+      "label_suffix": "speed_off_at_16s",
+      "quote": "and then empower all nearby allies with magical fire, increasing their movement speed by $s1% for $d.",
+      "trigger_spell": 680378,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.0,
+      "wait_ms": 16000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          100000,
+          100000
+        ]
+      },
+      "cast_power": 1213,
+      "tolerance": 0.001,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$d = 15 s."
+    },
+    {
+      "spell": 680378,
+      "name": "Emberheart: an ally's direct hit deals the Emberheart Fire damage",
+      "kind": "metric_delta",
+      "variant": "ally_damage",
+      "label_suffix": "ally_damage",
+      "quote": "While under the effects of Emberheart direct damage dealt by allies deals ${$680366m1*$<scalingbp>+$spfi*.35} additional Fire damage.",
+      "trigger_spell": 680378,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680366,
+        "caster": "ally"
+      },
+      "before_expected": 0,
+      "expected": 96,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 680366
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "not credited to the Pyromancer"
+          }
+        ],
+        "ally_attacks": [
+          {
+            "spell": 23583,
+            "power": 1000,
+            "source": "the ally attacks the dummy"
+          }
+        ],
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "ally",
+          "ally"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "select_dummy": true,
+      "after_at_least": 93,
+      "after_at_most": 99,
+      "expire_ms": 500,
+      "observe_source": "DBC 680366 118 + 1d8 = 119..126, level 60 scaling base 0.98743 as in the tooltip (117.5..124.4), x0.8 class aura of the attacking CoA ally = 93..99; the ally has 0 spell power; credited to the ally."
+    },
+    {
+      "spell": 680378,
+      "name": "Emberheart: the extra damage takes 0.35 x the Pyromancer's Fire spell power",
+      "kind": "metric_delta",
+      "variant": "ally_damage_sp",
+      "label_suffix": "ally_damage_sp",
+      "quote": "While under the effects of Emberheart direct damage dealt by allies deals ${$680366m1*$<scalingbp>+$spfi*.35} additional Fire damage.",
+      "trigger_spell": 680378,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680366,
+        "caster": "ally"
+      },
+      "before_expected": 0,
+      "expected": 376,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "ally_attacks": [
+          {
+            "spell": 23583,
+            "power": 1000,
+            "source": "the ally attacks the dummy"
+          }
+        ],
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "ally",
+          "ally"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "select_dummy": true,
+      "after_at_least": 373,
+      "after_at_most": 379,
+      "player_spell_power": {
+        "amount": 1000,
+        "hit_arm": true
+      },
+      "expire_ms": 500,
+      "observe_source": "Pyromancer spell power 1000, ally 0: (117.5..124.4 + 350) x 0.8 = 373..379."
+    },
+    {
+      "spell": 680378,
+      "name": "Emberheart: a periodic effect adds nothing",
+      "kind": "metric_delta",
+      "variant": "ally_periodic_none",
+      "label_suffix": "ally_periodic_none",
+      "quote": "While under the effects of Emberheart direct damage dealt by allies deals ${$680366m1*$<scalingbp>+$spfi*.35} additional Fire damage.",
+      "trigger_spell": 680378,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 680366,
+        "caster": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "ally_attacks": [
+          {
+            "spell": 172,
+            "power": 1000,
+            "source": "the ally attacks the dummy"
+          }
+        ],
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "ally",
+          "ally"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "select_dummy": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "Ally applies Corruption 172 (periodic only)."
+    },
+    {
+      "spell": 680378,
+      "name": "Without Emberheart the ally's hit adds nothing",
+      "kind": "metric_delta",
+      "variant": "no_buff_none",
+      "label_suffix": "no_buff_none",
+      "quote": "While under the effects of Emberheart direct damage dealt by allies deals ${$680366m1*$<scalingbp>+$spfi*.35} additional Fire damage.",
+      "trigger_spell": 807392,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 680366,
+        "caster": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          100000,
+          100000
+        ],
+        "ally_attacks": [
+          {
+            "spell": 23583,
+            "power": 1000,
+            "source": "the ally attacks the dummy"
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 807392,
+      "tolerance": 0,
+      "select_dummy": true,
+      "expire_ms": 500,
+      "observe_source": "Control: 0 extra hits when the Pyromancer casts something else."
+    },
+    {
+      "spell": 804301,
+      "name": "Emberheart: 5 Flamecasting stacks give 25% spell haste",
+      "kind": "metric_delta",
+      "variant": "eh_spell_haste",
+      "label_suffix": "eh_spell_haste",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 680378,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.8,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0.001,
+      "expire_ms": 500,
+      "gate_spell": 680378,
+      "observe_source": "804301 e1 5% per stack: 1/1.25 on top of Emberheart (no other cast-speed effect)."
+    },
+    {
+      "spell": 804301,
+      "name": "Veins of Fire: +3% Spirit per Flamecasting stack",
+      "kind": "metric_delta",
+      "variant": "eh_spirit_with_veins",
+      "label_suffix": "eh_spirit_with_veins",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 680378,
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 130,
+      "expected": 149.5,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "gate_spell": 706859,
+      "learn": [
+        680378
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0.5,
+      "expire_ms": 500,
+      "observe_source": "706859 $s1 = 3 per stack, 5 stacks: 130 x 1.15 = 149.5."
+    },
+    {
+      "spell": 804301,
+      "name": "Without Veins of Fire Flamecasting gives no Spirit",
+      "kind": "metric_delta",
+      "variant": "eh_spirit_without_veins",
+      "label_suffix": "eh_spirit_without_veins",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 680378,
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 130,
+      "expected": 130,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "gate_spell": 680378,
+      "observe_source": "Negative control."
+    },
+    {
+      "spell": 804301,
+      "name": "Emberheart Flamecasting flc_on_at_13s",
+      "kind": "metric_delta",
+      "variant": "eh_flc_on_at_13s",
+      "label_suffix": "eh_flc_on_at_13s",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 680378,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 13500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "gate_spell": 680378,
+      "observe_source": "804301 lasts 15 s."
+    },
+    {
+      "spell": 804301,
+      "name": "Emberheart Flamecasting flc_off_at_16s",
+      "kind": "metric_delta",
+      "variant": "eh_flc_off_at_16s",
+      "label_suffix": "eh_flc_off_at_16s",
+      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
+      "trigger_spell": 680378,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 16000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "gate_spell": 680378,
+      "observe_source": "804301 lasts 15 s."
+    },
+    {
+      "spell": 804301,
+      "name": "Emberheart at 5 stacks stays at 5",
+      "kind": "metric_delta",
+      "variant": "eh_cap_holds_5",
+      "label_suffix": "eh_cap_holds_5",
+      "quote": "Stacks $u times.",
+      "trigger_spell": 680378,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 5,
+      "expected": 5,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "gate_spell": 680378,
+      "observe_source": "$u = 5."
+    },
+    {
+      "spell": 804301,
+      "name": "Emberheart from 1 stack reaches 5, not 6",
+      "kind": "metric_delta",
+      "variant": "eh_cap_from_1",
+      "label_suffix": "eh_cap_from_1",
+      "quote": "Stacks $u times.",
+      "trigger_spell": 680378,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 1,
+      "expected": 5,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "gate_spell": 680378,
+      "observe_source": "$u = 5."
+    },
+    {
+      "spell": 804301,
+      "name": "Flamecasting no_refresh_stacks",
+      "kind": "metric_delta",
+      "variant": "eh_no_refresh_stacks",
+      "label_suffix": "eh_no_refresh_stacks",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 680378,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 1,
+      "expected": 5,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        807392
+      ],
+      "setup_target": "caster",
+      "setup_in_before": false,
+      "setup_wait_ms": 8000,
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "gate_spell": 680378,
+      "observe_source": "1 stack set (15 s), 8 s later Emberheart adds the rest; the buff still ends at the first expiry."
+    },
+    {
+      "spell": 804301,
+      "name": "Flamecasting no_refresh_end",
+      "kind": "metric_delta",
+      "variant": "eh_no_refresh_end",
+      "label_suffix": "eh_no_refresh_end",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 680378,
+      "metric": "aura",
+      "fields": {
+        "spell": 804301
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        807392
+      ],
+      "setup_target": "caster",
+      "setup_in_before": false,
+      "setup_wait_ms": 8000,
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "gate_spell": 680378,
+      "observe_source": "1 stack set (15 s), 8 s later Emberheart adds the rest; the buff still ends at the first expiry."
+    },
+    {
+      "spell": 681374,
+      "name": "Cleansing Flames heat 40",
+      "kind": "metric_delta",
+      "variant": "heat_four_ticks",
+      "label_suffix": "heat_four_ticks",
+      "quote": "Generates $?s807404[15][10] Heat Each Tick",
+      "trigger_spell": 681374,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 40,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "gate_spell": 681374,
+      "learn": [
+        681374
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "target": "caster",
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "4 ticks (3 s / 750 ms): 10 Heat per tick, 15 with Unfathomably Hot! (M-1-6)."
+    },
+    {
+      "spell": 807404,
+      "name": "Cleansing Flames heat 60",
+      "kind": "metric_delta",
+      "variant": "heat_talent",
+      "label_suffix": "heat_talent",
+      "quote": "Each tick of Cleansing Flames now generates 5 additional Heat.",
+      "trigger_spell": 681374,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "gate_spell": 807404,
+      "learn": [
+        681374
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "target": "caster",
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "4 ticks (3 s / 750 ms): 10 Heat per tick, 15 with Unfathomably Hot! (M-1-6)."
+    },
+    {
+      "spell": 681374,
+      "name": "Cleansing Flames: 10 Heat at the first tick",
+      "kind": "metric_delta",
+      "variant": "heat_first_tick",
+      "label_suffix": "heat_first_tick",
+      "quote": "Generates $?s807404[15][10] Heat Each Tick",
+      "trigger_spell": 681374,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 1100,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "Read at 1.0 s, one tick."
+    },
+    {
+      "spell": 807404,
+      "name": "Unfathomably Hot!: 15 Heat at the first tick",
+      "kind": "metric_delta",
+      "variant": "heat_talent_first_tick",
+      "label_suffix": "heat_talent_first_tick",
+      "quote": "Each tick of Cleansing Flames now generates 5 additional Heat.",
+      "trigger_spell": 681374,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "wait_ms": 1100,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "learn": [
+        681374
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "Read at 1.0 s, one tick."
+    },
+    {
+      "spell": 681374,
+      "name": "Cleansing Flames: Heat per tick, not per target",
+      "kind": "metric_delta",
+      "variant": "heat_two_targets",
+      "label_suffix": "heat_two_targets",
+      "quote": "Generates $?s807404[15][10] Heat Each Tick",
+      "trigger_spell": 681374,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 40,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "select_dummy": true,
+      "area_dummies": [
+        4,
+        6
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "tolerance": 0,
+      "target": "caster",
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "Two enemies and a damaged ally in front: still 40."
+    },
+    {
+      "spell": 681374,
+      "name": "Cleansing Flames reaches at most 5 enemies per pulse",
+      "kind": "metric_delta",
+      "variant": "enemy_cap",
+      "label_suffix": "enemy_cap",
+      "quote": "Spread cleansing flames on $681141i allies",
+      "trigger_spell": 681374,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681142,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "select_dummy": true,
+      "area_dummies": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "area_sum": true,
+      "target": "caster",
+      "cast_power": 1213,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "$681141i = 5: 7 enemies in front, 4 pulses x 5 = 20 hits."
+    },
+    {
+      "spell": 681374,
+      "name": "Cleansing Flames reaches at most 5 allies per pulse",
+      "kind": "metric_delta",
+      "variant": "ally_cap",
+      "label_suffix": "ally_cap",
+      "quote": "Spread cleansing flames on $681141i allies",
+      "trigger_spell": 681374,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 681141
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 6,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 2,
+        "ally2": 3,
+        "ally3": 4,
+        "ally4": 5,
+        "ally5": 6,
+        "ally6": 7
+      },
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "$681141i = 5: the caster and 6 damaged party members in front, 4 pulses x 5 = 20 heals."
+    },
+    {
+      "spell": 681374,
+      "name": "Cleansing Flames does not reach an enemy behind",
+      "kind": "metric_delta",
+      "variant": "behind_none",
+      "label_suffix": "behind_none",
+      "quote": "Spread cleansing flames on $681141i allies",
+      "trigger_spell": 681374,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681142
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "caster",
+      "select_dummy": true,
+      "relocate_before_trigger": {
+        "dx": 8
+      },
+      "cast_power": 1213,
+      "tolerance": 0,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Cone in front (the caster moves 8 yd along +x, past the dummy, which is then behind)."
+    },
+    {
+      "spell": 681374,
+      "name": "Cleansing Flames totals at 0 spell power",
+      "kind": "metric_delta",
+      "variant": "total_sp0",
+      "label_suffix": "total_sp0",
+      "quote": "and enemies in front of you, damaging or healing for ${($d*1000/$T1)*($m1+0+$SP*0.148)} over $d.",
+      "trigger_spell": 681374,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 681141,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 502,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "fields": {
+              "spell": 681142
+            },
+            "before_expected": 0,
+            "expected": 400,
+            "tolerance": 5,
+            "source": "enemy total, x0.8 class aura"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "tolerance": 5,
+      "select_dummy": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "4 x (125.4 + 0.148 SP) heal; damage 4 x (125.2 + 0.148 SP) x 0.8."
+    },
+    {
+      "spell": 681374,
+      "name": "Cleansing Flames totals at 1000 spell power",
+      "kind": "metric_delta",
+      "variant": "total_sp1000",
+      "label_suffix": "total_sp1000",
+      "quote": "and enemies in front of you, damaging or healing for ${($d*1000/$T1)*($m1+0+$SP*0.148)} over $d.",
+      "trigger_spell": 681374,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 681141,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1094,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "fields": {
+              "spell": 681142
+            },
+            "before_expected": 0,
+            "expected": 874,
+            "tolerance": 5,
+            "source": "enemy total, x0.8 class aura"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "tolerance": 5,
+      "select_dummy": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "cast_power": 1213,
+      "player_spell_power": {
+        "amount": 1000,
+        "hit_arm": true
+      },
+      "expire_ms": 500,
+      "observe_source": "4 x (125.4 + 0.148 SP) heal; damage 4 x (125.2 + 0.148 SP) x 0.8."
+    },
+    {
+      "spell": 704864,
+      "name": "Concentrated Fire: Cleansing Flames +20% damage and healing",
+      "kind": "metric_delta",
+      "variant": "bonus",
+      "label_suffix": "bonus",
+      "quote": "Increases the damage and healing of Cleansing Flames by $s1%.",
+      "trigger_spell": 681374,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 681141,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 602,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "learn": [
+        681374
+      ],
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "fields": {
+              "spell": 681142
+            },
+            "before_expected": 0,
+            "expected": 480,
+            "tolerance": 6,
+            "source": "enemy total with the talent"
+          }
+        ]
+      },
+      "tolerance": 6,
+      "select_dummy": true,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "target": "caster",
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "DBC aura 108 +20% on mask [1]=8: heal 4 x 150.5, damage 4 x 120."
+    },
+    {
+      "spell": 704864,
+      "name": "Concentrated Fire does not raise Cinderheart",
+      "kind": "metric_delta",
+      "variant": "cinderheart_unchanged",
+      "label_suffix": "cinderheart_unchanged",
+      "quote": "Increases the damage and healing of Cleansing Flames by $s1%.",
+      "trigger_spell": 502052,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502052,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1217,
+      "wait_ms": 4500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_at_least": 1156,
+      "after_at_most": 1279,
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "Negative control: roll 1027-1148 + 130 Spirit."
+    },
+    {
+      "spell": 804230,
+      "name": "Sunstrider Array on_at_13s",
+      "kind": "metric_delta",
+      "variant": "on_at_13s",
+      "label_suffix": "on_at_13s",
+      "quote": "For $d,",
+      "trigger_spell": 804230,
+      "metric": "aura",
+      "fields": {
+        "spell": 804230
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 13500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "$d = 15 s."
+    },
+    {
+      "spell": 804230,
+      "name": "Sunstrider Array off_at_16s",
+      "kind": "metric_delta",
+      "variant": "off_at_16s",
+      "label_suffix": "off_at_16s",
+      "quote": "For $d,",
+      "trigger_spell": 804230,
+      "metric": "aura",
+      "fields": {
+        "spell": 804230
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 16000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "expire_ms": 500,
+      "observe_source": "$d = 15 s."
+    },
+    {
+      "spell": 804230,
+      "name": "Sunstrider Array ember_none_at_2s",
+      "kind": "metric_delta",
+      "variant": "ember_none_at_2s",
+      "label_suffix": "ember_none_at_2s",
+      "quote": "you generate 1 Ember every $T1 sec and your Cinderheart generates double the amount of Heat with each cast.",
+      "trigger_spell": 804230,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "1 Ember every 3 s ($T1) for 15 s."
+    },
+    {
+      "spell": 804230,
+      "name": "Sunstrider Array ember_one_at_3s",
+      "kind": "metric_delta",
+      "variant": "ember_one_at_3s",
+      "label_suffix": "ember_one_at_3s",
+      "quote": "you generate 1 Ember every $T1 sec and your Cinderheart generates double the amount of Heat with each cast.",
+      "trigger_spell": 804230,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "1 Ember every 3 s ($T1) for 15 s."
+    },
+    {
+      "spell": 804230,
+      "name": "Sunstrider Array ember_two_at_6s",
+      "kind": "metric_delta",
+      "variant": "ember_two_at_6s",
+      "label_suffix": "ember_two_at_6s",
+      "quote": "you generate 1 Ember every $T1 sec and your Cinderheart generates double the amount of Heat with each cast.",
+      "trigger_spell": 804230,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 6500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "1 Ember every 3 s ($T1) for 15 s."
+    },
+    {
+      "spell": 804230,
+      "name": "Sunstrider Array ember_four_at_12s",
+      "kind": "metric_delta",
+      "variant": "ember_four_at_12s",
+      "label_suffix": "ember_four_at_12s",
+      "quote": "you generate 1 Ember every $T1 sec and your Cinderheart generates double the amount of Heat with each cast.",
+      "trigger_spell": 804230,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 12500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "1 Ember every 3 s ($T1) for 15 s."
+    },
+    {
+      "spell": 804230,
+      "name": "Sunstrider Array ember_five_at_16s",
+      "kind": "metric_delta",
+      "variant": "ember_five_at_16s",
+      "label_suffix": "ember_five_at_16s",
+      "quote": "you generate 1 Ember every $T1 sec and your Cinderheart generates double the amount of Heat with each cast.",
+      "trigger_spell": 804230,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807533
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 16000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "1 Ember every 3 s ($T1) for 15 s."
+    },
+    {
+      "spell": 804230,
+      "name": "Sunstrider Array: 502052 Heat 60",
+      "kind": "metric_delta",
+      "variant": "cinderheart_double",
+      "label_suffix": "cinderheart_double",
+      "quote": "you generate 1 Ember every $T1 sec and your Cinderheart generates double the amount of Heat with each cast.",
+      "trigger_spell": 502052,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "learn": [
+        502052
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804230,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "Cinderheart +60 Heat while active (30 doubled); Kindle keeps 20. Array set by fixture."
+    },
+    {
+      "spell": 804230,
+      "name": "Sunstrider Array: 803825 Heat 20",
+      "kind": "metric_delta",
+      "variant": "kindle_unchanged",
+      "label_suffix": "kindle_unchanged",
+      "quote": "you generate 1 Ember every $T1 sec and your Cinderheart generates double the amount of Heat with each cast.",
+      "trigger_spell": 803825,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807389
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "learn": [
+        803825
+      ],
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804230,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "Cinderheart +60 Heat while active (30 doubled); Kindle keeps 20. Array set by fixture."
+    },
+    {
+      "spell": 807944,
+      "name": "Inferno engulfs the ally for 5 s: on at 4 s",
+      "kind": "metric_delta",
+      "variant": "on_at_4s",
+      "label_suffix": "on_at_4s",
+      "quote": "Engulf an ally in cleansing flames for $d,",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 807944
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 806736,
+      "force_crit": "spell",
+      "learn": [],
+      "expire_ms": 500,
+      "gate_spell": 806736,
+      "observe_source": "807944 DurationIndex 28 = 5 s."
+    },
+    {
+      "spell": 807944,
+      "name": "Inferno gone at 6 s",
+      "kind": "metric_delta",
+      "variant": "off_at_6s",
+      "label_suffix": "off_at_6s",
+      "quote": "Engulf an ally in cleansing flames for $d,",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 807944
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 6000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 806736,
+      "after_trigger_auras": [
+        [
+          806736,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "learn": [],
+      "expire_ms": 500,
+      "gate_spell": 806736,
+      "observe_source": "5 s. The talent is removed right after the trigger so no later critical heal renews it."
+    },
+    {
+      "spell": 806736,
+      "name": "A non-critical heal creates no Inferno",
+      "kind": "metric_delta",
+      "variant": "noncrit_none",
+      "label_suffix": "noncrit_none",
+      "quote": "Direct healing critical strikes have a $h% chance to create an Inferno around the target.",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 807944
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 806736,
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "learn": [],
+      "expire_ms": 500,
+      "observe_source": "\"Direct healing critical strikes\": crits off."
+    },
+    {
+      "spell": 806736,
+      "name": "A damage critical strike creates no Inferno",
+      "kind": "metric_delta",
+      "variant": "damage_crit_none",
+      "label_suffix": "damage_crit_none",
+      "quote": "Direct healing critical strikes have a $h% chance to create an Inferno around the target.",
+      "trigger_spell": 570750,
+      "metric": "aura",
+      "fields": {
+        "spell": 807944
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "dummy",
+      "forced_roll": 806736,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "expire_ms": 500,
+      "observe_source": "\"healing\" crits only: forced-crit Explode."
+    },
+    {
+      "spell": 707451,
+      "name": "Blessing of the Inferno: Inferno chance 50% + 50%",
+      "kind": "flat_chance_rate",
+      "variant": "chance",
+      "label_suffix": "chance",
+      "quote": "but increases its chance to trigger by $s2%.",
+      "chance_pct": 100,
+      "talents": [
+        806736
+      ],
+      "trigger_spell": 572894,
+      "trigger_target": "caster",
+      "caster_health_pct": 10,
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 5300
+        }
+      ],
+      "trial": {
+        "metric": "spell_heal_count",
+        "spell": 572894,
+        "critical": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 807944
+      },
+      "cycles": 34,
+      "unlearned_cycles": 8,
+      "trials_per_cycle": 1,
+      "parts": 1,
+      "streams": 8,
+      "player_ratings": {
+        "spell_crit_rating": 100000
+      },
+      "cast_power": 1213,
+      "isolation": {
+        "reach_yd": 1,
+        "source": "each stream heals itself; Inferno 807944 and its heals 806743 reach party or raid members only (AscensionPyromancer.cpp Allies) and the streams are not grouped",
+        "wards": []
+      },
+      "attempt_auras": [
+        {
+          "spell": 807533,
+          "stacks": 3,
+          "source": "Ember reset before every attempt"
+        },
+        {
+          "spell": 807944,
+          "stacks": 0,
+          "source": "Inferno removed before every attempt"
+        }
+      ],
+      "bonus_pct": 50,
+      "learn": [
+        707451
+      ],
+      "observe_source": "707451 e1 +50 chance ($s2): certain."
+    },
+    {
+      "spell": 806736,
+      "name": "Inferno once every 5 s: a second crit 1.6 s later creates none",
+      "kind": "metric_delta",
+      "variant": "gate_inside",
+      "label_suffix": "gate_inside",
+      "quote": "Can only occur once every 5 sec.",
+      "trigger_spell": 572894,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807944
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "forced_roll": 806736,
+      "force_crit": "spell",
+      "setup_casts": [
+        572894
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            807533,
+            3,
+            "caster",
+            "caster"
+          ]
+        ]
+      },
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "Roll forced certain; 807944 casts counted."
+    },
+    {
+      "spell": 806736,
+      "name": "Inferno once every 5 s: a third crit 5.2 s after the first creates the second",
+      "kind": "metric_delta",
+      "variant": "gate_after",
+      "label_suffix": "gate_after",
+      "quote": "Can only occur once every 5 sec.",
+      "trigger_spell": 572894,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807944
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "forced_roll": 806736,
+      "force_crit": "spell",
+      "setup_casts": [
+        572894,
+        572894
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1213,
+      "after_setup_auras": {
+        "index": 1,
+        "auras": [
+          [
+            807533,
+            3,
+            "caster",
+            "caster"
+          ]
+        ]
+      },
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "Roll forced certain; 807944 casts counted."
+    },
+    {
+      "spell": 807944,
+      "name": "Inferno heals every 1 s",
+      "kind": "metric_delta",
+      "variant": "tick_count",
+      "label_suffix": "tick_count",
+      "quote": "and raid members within $a1 yds of them for ${$806743m1+$SP*0.08} every $t2 sec.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806743,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 6500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "807944 e1 amplitude 1001 ms over 5 s: 4 heals on the engulfed ally."
+    },
+    {
+      "spell": 807944,
+      "name": "Inferno tick heals 130.5",
+      "kind": "metric_delta",
+      "variant": "tick_amount",
+      "label_suffix": "tick_amount",
+      "quote": "and raid members within $a1 yds of them for ${$806743m1+$SP*0.08} every $t2 sec.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806743,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 390,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 4,
+      "expire_ms": 500,
+      "observe_source": "$806743m1 = 130.5 at level 60, 0 spell power: 3 ticks read at 3.5 s."
+    },
+    {
+      "spell": 807944,
+      "name": "Inferno tick adds 0.08 x spell power",
+      "kind": "metric_delta",
+      "variant": "tick_amount_sp",
+      "label_suffix": "tick_amount_sp",
+      "quote": "and raid members within $a1 yds of them for ${$806743m1+$SP*0.08} every $t2 sec.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806743,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 630,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 4,
+      "player_spell_power": {
+        "amount": 1000,
+        "hit_arm": true
+      },
+      "expire_ms": 500,
+      "observe_source": "3 ticks of (130.5 + 80) read at 3.5 s."
+    },
+    {
+      "spell": 807944,
+      "name": "Inferno ticks once per second",
+      "kind": "metric_delta",
+      "variant": "cadence_3s",
+      "label_suffix": "cadence_3s",
+      "quote": "and raid members within $a1 yds of them for ${$806743m1+$SP*0.08} every $t2 sec.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806743,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "$t2 = 1 s: 3 heals by 3.5 s."
+    },
+    {
+      "spell": 807944,
+      "name": "Inferno heals up to 3 members near the target",
+      "kind": "metric_delta",
+      "variant": "cap_three",
+      "label_suffix": "cap_three",
+      "quote": "healing up to $806743i party",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806743
+      },
+      "before_expected": 0,
+      "expected": 9,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": {
+          "ally": [
+            50000,
+            100000
+          ],
+          "ally2": [
+            1000,
+            100000
+          ],
+          "ally3": [
+            2000,
+            100000
+          ],
+          "ally4": [
+            500,
+            100000
+          ]
+        },
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 806743,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "the engulfed ally is among the lowest three"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 806743,
+              "target": "ally2"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "among the lowest three"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 806743,
+              "target": "ally3"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "among the lowest three"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 806743,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "fourth candidate, above the cap"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 806743,
+              "target": "ally4"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "15 yd is outside the 10 yd radius ($a1)"
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 0,
+      "ally_offsets": {
+        "ally2": 4,
+        "ally3": 6,
+        "ally4": 15
+      },
+      "expire_ms": 500,
+      "observe_source": "$806743i = 3: of the four members within 10 yd (the caster at full health) the 3 lowest get 3 heals each by 3.5 s; a lower member 15 yd away gets none."
+    },
+    {
+      "spell": 807944,
+      "name": "Inferno heals party members only",
+      "kind": "metric_delta",
+      "variant": "stranger_none",
+      "label_suffix": "stranger_none",
+      "quote": "healing up to $806743i party",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806743,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 6500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "gate_spell": 807392,
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": false
+      },
+      "phase_auras": [
+        [
+          807944,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "An ungrouped damaged player beside the caster gets nothing."
+    },
+    {
+      "spell": 807944,
+      "name": "Inferno end heal 383",
+      "kind": "metric_delta",
+      "variant": "end_heal",
+      "label_suffix": "end_heal",
+      "quote": "and raid members are healed for $806742s1.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806742,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 393,
+      "wait_ms": 6500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 806742,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "once"
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 0,
+      "after_at_least": 383,
+      "after_at_most": 403,
+      "expire_ms": 500,
+      "observe_source": "DBC 806742 382 + 1d21 = 383..403 at level 60, once at expiry."
+    },
+    {
+      "spell": 807944,
+      "name": "No end heal before the duration ends",
+      "kind": "metric_delta",
+      "variant": "no_end_before_5s",
+      "label_suffix": "no_end_before_5s",
+      "quote": "$?S706860[Every 5 sec, ][At the end of the duration, ]party",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806742,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "\"At the end of the duration\"."
+    },
+    {
+      "spell": 807944,
+      "name": "One end heal after the duration",
+      "kind": "metric_delta",
+      "variant": "end_once",
+      "label_suffix": "end_once",
+      "quote": "$?S706860[Every 5 sec, ][At the end of the duration, ]party",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806742,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 8000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "\"At the end of the duration\"."
+    },
+    {
+      "spell": 807944,
+      "name": "The end heal reaches every near party member",
+      "kind": "metric_delta",
+      "variant": "end_all_members",
+      "label_suffix": "end_all_members",
+      "quote": "$?S706860[Every 5 sec, ][At the end of the duration, ]party",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806742
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 6500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 0,
+      "ally_offsets": {
+        "ally2": 3,
+        "ally3": 5,
+        "ally4": 7
+      },
+      "expire_ms": 500,
+      "observe_source": "806742 has no target cap: 4 near members."
+    },
+    {
+      "spell": 706860,
+      "name": "Scepter of Fire: Inferno lasts 10 s",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Increases the duration of Inferno by $/1000;s1 sec,",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 807944
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        706860,
+        806736
+      ],
+      "forced_roll": 806736,
+      "force_crit": "spell",
+      "expire_ms": 500,
+      "observe_source": "706860 +5 s ($s1) on the 5 s Inferno: still on at 9 s."
+    },
+    {
+      "spell": 706860,
+      "name": "Scepter of Fire: Inferno gone at 11 s",
+      "kind": "metric_delta",
+      "variant": "duration_over",
+      "label_suffix": "duration_over",
+      "quote": "Increases the duration of Inferno by $/1000;s1 sec,",
+      "trigger_spell": 572894,
+      "metric": "aura",
+      "fields": {
+        "spell": 807944
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 11000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        706860,
+        806736
+      ],
+      "forced_roll": 806736,
+      "after_trigger_auras": [
+        [
+          806736,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "expire_ms": 500,
+      "observe_source": "10 s. The talent is removed right after the trigger."
+    },
+    {
+      "spell": 706860,
+      "name": "Scepter of Fire explosion every 5 s: 0 by 4000 ms",
+      "kind": "metric_delta",
+      "variant": "none_at_4s",
+      "label_suffix": "none_at_4s",
+      "quote": "causing its end of duration explosion of healing to trigger every 5 sec instead.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806742,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [
+        706860
+      ],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "With 706860 the explosion triggers every 5 s instead of once at the end."
+    },
+    {
+      "spell": 706860,
+      "name": "Scepter of Fire explosion every 5 s: 1 by 6500 ms",
+      "kind": "metric_delta",
+      "variant": "one_at_6s",
+      "label_suffix": "one_at_6s",
+      "quote": "causing its end of duration explosion of healing to trigger every 5 sec instead.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806742,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 6500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [
+        706860
+      ],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "With 706860 the explosion triggers every 5 s instead of once at the end."
+    },
+    {
+      "spell": 706860,
+      "name": "Scepter of Fire explosion every 5 s: 2 by 11500 ms",
+      "kind": "metric_delta",
+      "variant": "two_at_11s",
+      "label_suffix": "two_at_11s",
+      "quote": "causing its end of duration explosion of healing to trigger every 5 sec instead.",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806742,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 11500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [
+        706860
+      ],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "observe_source": "With 706860 the explosion triggers every 5 s instead of once at the end."
+    },
+    {
+      "spell": 707451,
+      "name": "Blessing of the Inferno: tick_less",
+      "kind": "metric_delta",
+      "variant": "tick_less",
+      "label_suffix": "tick_less",
+      "quote": "Reduces the healing done by Inferno by $s1%,",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806743,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 313,
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [
+        707451
+      ],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 4,
+      "expire_ms": 500,
+      "observe_source": "-20% ($s1): 3 ticks of 104.4 by 3.5 s."
+    },
+    {
+      "spell": 707451,
+      "name": "Blessing of the Inferno: end_less",
+      "kind": "metric_delta",
+      "variant": "end_less",
+      "label_suffix": "end_less",
+      "quote": "Reduces the healing done by Inferno by $s1%,",
+      "trigger_spell": 807392,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806742,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 314,
+      "wait_ms": 6500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "learn": [
+        707451
+      ],
+      "gate_spell": 807392,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807944,
+          0,
+          "ally",
+          "caster"
+        ],
+        [
+          807944,
+          1,
+          "ally",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "tolerance": 0,
+      "after_at_least": 306,
+      "after_at_most": 323,
+      "expire_ms": 500,
+      "observe_source": "-20% ($s1) of 383..403 = 306..323."
     }
   ],
   "player_observations": [],
