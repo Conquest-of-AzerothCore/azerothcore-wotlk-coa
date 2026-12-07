@@ -7313,6 +7313,145 @@
       "fixture": {
         "spell_power": 20000
       }
+    },
+    {
+      "spell": 704149,
+      "name": "Electrical Charge 704149 (a stationary caster gains 3 charges in about 3.3 seconds)",
+      "kind": "metric_delta",
+      "variant": "ec_stacks",
+      "label_suffix": "ec_stacks",
+      "quote": "Standing still grants you",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800299
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Electrical Charge 704149 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL amplitude 1000 ms; the script (aura_ascension_electrical_charge, AscensionStormbringerTalents.cpp:508-518) casts 800299 on each tick while the owner is not moving. Learning the passive starts the 1000 ms periodic trigger: one charge per second while standing still, read 3300 ms after the anchor cast (ticks at 1000, 2000 and 3000 ms after the learn).",
+      "gate_spell": 704149
+    },
+    {
+      "spell": 704149,
+      "name": "Electrical Charge 704149 (the 20th charge grants Charged Conduit 803790)",
+      "kind": "metric_delta",
+      "variant": "ec_conduit",
+      "label_suffix": "ec_conduit",
+      "quote": "Upon reaching",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803790
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Electrical Charge 704149 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL amplitude 1000 ms; the script (aura_ascension_electrical_charge, AscensionStormbringerTalents.cpp:508-518) casts 800299 on each tick while the owner is not moving. StackAmount of 800299 is 20; the tick that brings 19 held charges to 20 casts Charged Conduit 803790 (script lines 515-517): absent before the learn (19 charges, no trigger), present 1500 ms after the learn.",
+      "gate_spell": 704149,
+      "phase_auras": [
+        [
+          800299,
+          19,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704149,
+      "name": "Charged Conduit 803790 (a spender of Static leaves Static unchanged while it is up)",
+      "kind": "metric_delta",
+      "variant": "conduit_keeps_static",
+      "label_suffix": "conduit_keeps_static",
+      "quote": "your spells dont deplete",
+      "trigger_spell": 501395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 50,
+      "expected": 100,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Charged Conduit 803790 blocks every Static loss (plan standing facts): Call Lightning 501395 (depletes 50 Static from 100) leaves 100 with 803790 held (after phase) and 50 without it (before phase).",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          803790,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704149,
+      "name": "Electrical Charge 704149 (the charges are depleted when Charged Conduit ends)",
+      "kind": "metric_delta",
+      "variant": "ec_depleted",
+      "label_suffix": "ec_depleted",
+      "quote": "your spells dont deplete",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800299
+      },
+      "before_expected": 19,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 11000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Electrical Charge 704149 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL amplitude 1000 ms; the script (aura_ascension_electrical_charge, AscensionStormbringerTalents.cpp:508-518) casts 800299 on each tick while the owner is not moving. The 20th charge casts Charged Conduit 803790 (DurationIndex 1 = 10000 ms) one tick after the learn; its removal (aura_ascension_charged_conduit::OnRemove) removes 800299: 19 held charges before the learn, none about 11000 ms after the learn (the next tick after the conduit ends is at 12 s).",
+      "gate_spell": 704149,
+      "phase_auras": [
+        [
+          800299,
+          19,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
