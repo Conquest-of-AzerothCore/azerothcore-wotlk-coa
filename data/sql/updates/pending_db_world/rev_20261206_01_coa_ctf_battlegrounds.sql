@@ -76,7 +76,7 @@ INSERT INTO `coa_ctf_battleground` (`BattlemasterListId`, `Enabled`, `InRandom`,
     `AllianceFlagY`, `AllianceFlagZ`, `AllianceFlagO`, `HordeFlagX`, `HordeFlagY`, `HordeFlagZ`, `HordeFlagO`,
     `CaptureRadius`, `CapturesToWin`, `FlagReturnAfterCaptureSeconds`, `AllianceRezLoc`, `HordeRezLoc`,
     `StartTextOneMinute`, `StartTextHalfMinute`, `Comment`) VALUES
-(836, 0, 1, 13, 4048.165, 1783.2023, 6.113423, 3.178061, 4352.7866, 1783.2495, 6.44887, 3.1191788, 5, 3, 10, 7102,
+(836, 0, 1, 1, 4048.165, 1783.2023, 6.113423, 3.178061, 4352.7866, 1783.2495, 6.44887, 3.1191788, 5, 3, 10, 7102,
     7103, 9991911, 9991912, 'Akhen City Ruins');
 
 DELETE FROM `coa_ctf_battleground_object` WHERE `BattlemasterListId` = 836;
