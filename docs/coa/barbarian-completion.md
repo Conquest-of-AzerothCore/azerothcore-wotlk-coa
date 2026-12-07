@@ -27,6 +27,7 @@ not give a complete formula or event policy. They are not measured official outp
 | --- | --- |
 | Power Tosser | Add 20% current Agility to Throw Weapon's flat effect, including the Rapid Throw damage helper. |
 | Ancestral Trauma | Add 30% current Strength to Ancestral Strike and Crush's flat term. |
+| Born in Blood | Each healing tick adds 5% of melee attack power to its flat term, as the tooltip states; the second stack doubles the whole tick ([ADR 0005](../adr/conformance/barbarian/0005-barbarian-born-in-blood-heal-follows-its-tooltip.md)). |
 | Brutal Form | Add 10% current Agility per Born in Blood healing tick. A 25% faster rate means 1,000 / 1.25 = 800 ms; retain periodic critical healing. |
 | Ale of the God-King | Preserve the selected rank's helper base and add 20% of the original Barbarian caster's melee AP. An extra ally receives that same rank base. |
 | Impaling Spear | A 1.5-yard frontal line plus each target's combat reach, ordered by distance. Each preceding successful damage selection reduces damage by 10 percentage points, with a 10% floor. Misses and immune selections do not count. |

@@ -279,6 +279,8 @@ public:
             value += terms.Stat(STAT_STRENGTH) * 0.3f;
         if (!index && info->Id == 560521 && player->HasAura(705235))
             value += player->GetStat(STAT_AGILITY) * 0.1f;
+        if (!index && info->Id == 560521)
+            value += terms.AttackPower(BASE_ATTACK) * 0.05f;
         if (info->Id == 255846 && index == 1)
             value += terms.AttackPower(RANGED_ATTACK) * 0.15f;
         if (info->Id == 804143 && !index)
