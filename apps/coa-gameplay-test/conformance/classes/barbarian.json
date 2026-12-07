@@ -7857,6 +7857,150 @@
       ],
       "expected_source": "0.95 (Effect[1] aura 87 BasePoints -6 + 1 = -5%, MiscValue 127) x 0.90 (the 10% split of Effect[0] is taken off the reduced hit: MeleeDamageBonusTaken Unit.cpp:2054 before CalcAbsorbResist :2285 and the split :3036; M-5-3). The ally's logged damage of Void Zone 92559 (1000 Physical, no miss, no crit) with Cheers! cast on it against none: 0.855; the band 0.835 to 0.875 excludes 0.90 (no reduction) and 0.95 (no redirect). The 10% is proved by the cheers_split entry.",
       "variant": "cheers_reduction"
+    },
+    {
+      "spell": 712468,
+      "name": "Spirit of Bloodshed (Physical damage taken +10% below 35% health)",
+      "kind": "hit_ratio",
+      "label_suffix": "bloodshed_low",
+      "observe_spell": 501034,
+      "expected": 1.1,
+      "critical": false,
+      "quote": "increasing their Physical damage taken while below 35% health by $712681s1%",
+      "cast_power": 100,
+      "trials": 88,
+      "parts": 2,
+      "target_health_pct": 30,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 712468,
+            "target": "caster",
+            "power": 100
+          }
+        ],
+        "casts_wait_ms": 1200
+      },
+      "expected_source": "712468 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 1000 ms of 712681 (SPELL_ATTR5_EXTRA_INITIAL_PERIOD); 712681 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER MiscValue 1 (Physical) BasePoints 9 + 1 = +10% ($712681s1), TargetAuraState 13 (target below 35% health), duration 1500 ms, on enemies within SpellRadius 45 (Spell.dbc). Smash 501034 (Physical) hits the dummy held at 30% health, with the Spirit really cast on the caster before every treatment cast (1200 ms lets its 1000 ms periodic trigger put 712681 on the dummy) against no Spirit; spell penetration 823764 and the neutral enrage carrier 705213 (Smash is enrage-gated, reason 22 otherwise) on the caster in both arms.",
+      "variant": "bloodshed_low"
+    },
+    {
+      "spell": 712468,
+      "name": "Spirit of Bloodshed (Physical damage taken unchanged above 35% health)",
+      "kind": "hit_ratio",
+      "label_suffix": "bloodshed_high",
+      "observe_spell": 501034,
+      "expected": 1.0,
+      "critical": false,
+      "quote": "increasing their Physical damage taken while below 35% health by $712681s1%",
+      "cast_power": 100,
+      "trials": 88,
+      "parts": 2,
+      "target_health_pct": 50,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 712468,
+            "target": "caster",
+            "power": 100
+          }
+        ],
+        "casts_wait_ms": 1200
+      },
+      "expected_source": "712468 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 1000 ms of 712681 (SPELL_ATTR5_EXTRA_INITIAL_PERIOD); 712681 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER MiscValue 1 (Physical) BasePoints 9 + 1 = +10% ($712681s1), TargetAuraState 13 (target below 35% health), duration 1500 ms, on enemies within SpellRadius 45 (Spell.dbc). Smash 501034 (Physical) hits the dummy held at 50% health, with the Spirit really cast on the caster before every treatment cast (1200 ms lets its 1000 ms periodic trigger put 712681 on the dummy) against no Spirit; spell penetration 823764 and the neutral enrage carrier 705213 (Smash is enrage-gated, reason 22 otherwise) on the caster in both arms.",
+      "variant": "bloodshed_high"
+    },
+    {
+      "spell": 712468,
+      "name": "Spirit of Bloodshed (a killing blow grants Born in Blood: kill_grant)",
+      "kind": "metric_delta",
+      "variant": "kill_grant",
+      "label_suffix": "kill_grant",
+      "quote": "causes your killing blows to grant you Born in Blood.",
+      "trigger_spell": 501034,
+      "gate_spell": 501034,
+      "target": "dummy",
+      "cast_power": 100,
+      "setup_casts": [
+        712468
+      ],
+      "setup_target": "caster",
+      "after_target_health": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560521,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 5000,
+      "observe_source": "712468 Effect[1] aura 42 PROC_TRIGGER_SPELL of 560521 (Spell.dbc); AscensionBarbarianEvents.cpp:216 passes an outgoing killing blow (PROC_FLAG_KILL) and :242 casts Born in Blood 560521 on the owner. Spirit of Bloodshed is cast on the caster in both phases (setup cast); Smash 501034 hits the dummy at full health in the control phase (no kill) and at 1 health in the treatment phase (after_target_health: the cast kills it). 560521 Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 2 + 1 = 3 per 1000 ms for 4000 ms (Spell.dbc)."
     }
   ],
   "player_observations": [],
