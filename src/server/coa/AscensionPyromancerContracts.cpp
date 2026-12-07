@@ -192,7 +192,7 @@ void ApplyContracts(SpellInfo* info)
         if (info->Effects[0].MiscValue == SPELLMOD_DAMAGE)
             mod(1, SPELL_AURA_ADD_PCT_MODIFIER, info->Effects[0].BasePoints + 1, SPELLMOD_DOT, mask);
     }
-    if (id == 802173 || id == 520826 || id == 680370 || id == 680371)
+    if (id == 802173 || id == 520826 || id == 680370 || id == 680371 || id == 803547)
     {
         info->AscensionIgnoreAbsorbAndResistance = true;
     }
