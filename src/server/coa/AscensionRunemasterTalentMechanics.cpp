@@ -235,18 +235,32 @@ class runemaster_expansive_engraver_ice : public AllSpellScript
 {
 public:
     runemaster_expansive_engraver_ice() : AllSpellScript("runemaster_expansive_engraver_ice",
-        {ALLSPELLHOOK_ON_CRIT_CHANCE}) { }
+        {ALLSPELLHOOK_ON_CRIT_CHANCE, ALLSPELLHOOK_ON_CALCULATED_TARGET}) { }
 
     void OnSpellCritChance(Spell* spell, Unit* target, float& chance) override
     {
-        uint32 const id = spell->GetSpellInfo()->Id;
-        Unit* caster = spell->GetCaster();
-        if ((id != SPELL_WEAPON_ENGRAVING_ICE && id != SPELL_ICEBOUND_MOMENTUM_DAMAGE) || !target ||
-            spell->GetSpellInfo()->SpellFamilyName != RUNEMASTER_SPELL_FAMILY || !IsRunemaster(caster) ||
-            !target->HasAura(SPELL_FIREBRAND, caster->GetGUID()))
+        if (spell->GetSpellInfo()->Id == SPELL_WEAPON_ENGRAVING_ICE)
+            chance += ChanceAgainstFirebrand(spell, target);
+    }
+
+    void OnSpellCalculatedTarget(Spell* spell, Unit* target, TargetInfo& hit) override
+    {
+        if (spell->GetSpellInfo()->Id != SPELL_ICEBOUND_MOMENTUM_DAMAGE || hit.crit)
             return;
-        if (AuraEffect const* ice = caster->GetAuraEffect(SPELL_EXPANSIVE_ENGRAVER, EFFECT_2))
-            chance += float(ice->GetAmount());
+        float const chance = ChanceAgainstFirebrand(spell, target);
+        if (chance > 0.0f)
+            hit.crit = roll_chance_f(chance);
+    }
+
+private:
+    static float ChanceAgainstFirebrand(Spell const* spell, Unit const* target)
+    {
+        Unit const* caster = spell->GetCaster();
+        if (!target || spell->GetSpellInfo()->SpellFamilyName != RUNEMASTER_SPELL_FAMILY || !IsRunemaster(caster) ||
+            !target->HasAura(SPELL_FIREBRAND, caster->GetGUID()))
+            return 0.0f;
+        AuraEffect const* ice = caster->GetAuraEffect(SPELL_EXPANSIVE_ENGRAVER, EFFECT_2);
+        return ice ? float(ice->GetAmount()) : 0.0f;
     }
 };
 

@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionTalentReplacementData.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "Random.h"
 #include "ScriptMgr.h"
@@ -343,7 +344,12 @@ class aura_ascension_runemaster_fire_engraving : public AuraScript
         float chance = entry->Chance + float(bonus);
         player->ToPlayer()->ApplySpellMod(GetId(), SPELLMOD_CHANCE_OF_SUCCESS, chance);
         if (roll_chance_f(chance))
-            Brand(player, target);
+            player->m_Events.AddEventAtOffset([player, targetGuid = target->GetGUID()]()
+            {
+                Unit* branded = ObjectAccessor::GetUnit(*player, targetGuid);
+                if (branded && branded->IsAlive())
+                    Brand(player, branded);
+            }, 1ms);
         return false;
     }
 

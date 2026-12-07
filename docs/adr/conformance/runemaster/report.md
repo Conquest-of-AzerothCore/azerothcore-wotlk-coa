@@ -144,9 +144,10 @@ The final closing check ran on `2697c4cc47` (commit `8eec4f3a89`, class file onl
 ## 3. Server fixes and their evidence
 
 Each fix followed guide 7: a reproduced alert, the four criteria, the mentor's GO or the owner's ruling, a regression
-scenario through `tools/verify_all.py`. [ADR 0004](0004-runemaster-server-fixes-f-1-to-f-21.md) records F-1 to F-21
-and [ADR 0005](0005-runemaster-server-fixes-f-22-to-f-26.md) F-22 to F-26, a row per fix with cause, change,
-regression and commit; one line each here.
+scenario through `tools/verify_all.py`. [ADR 0004](0004-runemaster-server-fixes-f-1-to-f-21.md) records F-1 to F-21,
+[ADR 0005](0005-runemaster-server-fixes-f-22-to-f-26.md) F-22 to F-26 and
+[ADR 0006](0006-runemaster-review-follow-up-i-1-to-i-3.md) the review findings I-1 to I-3, a row per fix with cause,
+change, regression and commit; one line each here.
 
 | Fix | Claim | Change (files, commit) | Regression |
 |---|---|---|---|
@@ -157,7 +158,7 @@ regression and commit; one line each here.
 | F-7 | 10 | Primordial Pulse 520111 direct 0.3 spell power (SQL `rev_20261206_02`; `6345864375`; Q-rm-4) | `runemaster-primordial-pulse-sp-coefficient` |
 | F-8 | 303, 304 | Hoarfrost 801104 `ap_dot_bonus` 0.33 (SQL `rev_20261206_03`; `d1bf533bf1`; Q-rm-4) | `runemaster-hoarfrost-ap-coefficient` |
 | F-10 | 103 | Sky and Stone 560053 `spell_proc` row (SQL `rev_20261206_05`; `d086d9045c`; Q-rm-6) | `runemaster-sky-and-stone-earth-proc` |
-| F-11 | 401, 405, 406 | Expansive Engraver 807496 Earth leg, +10% per landed target, cap 5 (`AscensionRunemasterSecondary.cpp`; `d8fdaa76ea`) | `runemaster-expansive-engraver-earth-targets` |
+| F-11 | 401, 405, 406 | Expansive Engraver 807496 Earth leg, +10% per landed target, cap 5 read from a live log of 2026-08-22, not from the tooltip or the DBC (`AscensionRunemasterTalentMechanics.cpp`; `d8fdaa76ea`) | `runemaster-expansive-engraver-earth-targets` |
 | F-12, F-20 | 310 | Runic Tattoos: Water energize 504679 on a landed Primordial Blast, for every Water tattoo holder (`AscensionRunemasterManuscription.cpp`; `71cd012214`, `3f28d3dbdc`) | `runemaster-water-tattoo-primordial-blast-mana` |
 | F-13 | 126 | Leyline Adjustment 561265 threat redirect unregistered on aura removal (`AscensionRunemasterSecondary.cpp`; `1abd44fa14`) | `runemaster-leyline-adjustment-redirect-ends` |
 | F-14a, F-14b | 23, 150, 157 | Frigid Blast 500118 0.65 spell power; Ice Engraving 653217 0.36 / 0.24, Arcane Engraving 653263 0.3 / 0.05 (SQL `rev_20261207_01`, `_02`; `42546e885c`; Q-rm-7) | `runemaster-frigid-blast-sp-coefficient`, `runemaster-ice-arcane-engraving-scaling` |
@@ -165,9 +166,9 @@ regression and commit; one line each here.
 | F-16 | 323 | Melting Runes 803013 converted to damage done versus the Frozen aura state (`AscensionRunemasterTalentMechanics.cpp`; `d8a8612e81`) | `runemaster-melting-runes-frozen-firebrand` |
 | F-17 | 288 | Convergence 560241 direct 0.3 spell power, `ap_bonus` 0.2 (SQL `rev_20261207_04`; `3f28d3dbdc`, `4412be5856`; Q-rm-11) | `runemaster-convergence-bonus-coefficients` |
 | F-21 | 376 | Primordial Fury 806543 Runeblade strikes 6 in all, against the DBC (`AscensionRunemasterTalentMechanics.cpp`, class file `effect_overrides`; `0260255f42`; Q-rm-10 B) | `runemaster-primordial-fury-runeblade-six-targets`, `runemaster-primordial-fury` |
-| F-23 | 402, 403, 404 | Expansive Engraver 807496 Ice (crit on 653217 and 712491 against the caster's Firebrand, `AllSpellScript`), Fire (proc chance while Air Engraving is held) and Air (replica max(own, Effect[1])) legs (`AscensionRunemasterTalentMechanics.cpp`, `AscensionRunemasterSecondary.cpp`, `AscensionRunemasterTalentProcs.cpp`; `77f4da8dec`) | `runemaster-expansive-engraver-fire-chance`; entries `807496 ice_firebrand_crit`, `653211 proc_rate with 807496`, `807496 air_replica` |
+| F-23 | 402, 403, 404 | Expansive Engraver 807496 Ice (crit on 653217 and, since review finding I-1 [ADR 0006], on 712491 against the caster's Firebrand, `AllSpellScript`), Fire (proc chance while Air Engraving is held) and Air (replica max(own, Effect[1])) legs (`AscensionRunemasterTalentMechanics.cpp`, `AscensionRunemasterSecondary.cpp`, `AscensionRunemasterTalentProcs.cpp`; `77f4da8dec`) | `runemaster-expansive-engraver-fire-chance`; `runemaster-expansive-engraver-momentum-crit`; entries `807496 ice_firebrand_crit`, `807496 momentum_firebrand_crit`, `653211 proc_rate with 807496`, `807496 air_replica` |
 | F-24 | 393 | Granite Shield 520822 absorb adds attack power x 0.10 and spell power x 0.30 (`UnitScript`, `AscensionRunemasterRunicTalents.cpp`; `77f4da8dec`) | entry `520822 shield_amount` (control 0, shield 1283, SP 1301, AP 1313) |
-| F-25 | 171 | Forbidden Engraving 705543 also raises the spell power and attack power terms of every Weapon Engraving by 20% (`ScaleForbiddenEngravingPowerTerms`, `AscensionRunemasterTalents.cpp`; `9eaf84bc36`; Q-rm-14 A) | `runemaster-audit-2722-forbidden-engraving`; entries `705543 payload_hit` (1.2009), `payload_hit_ap` (1.2035) |
+| F-25 | 171 | Forbidden Engraving 705543 also raises the spell power and attack power terms of every Weapon Engraving by 20% (`ScaleForbiddenEngravingPowerTerms`, `AscensionRunemasterTalents.cpp`; `9eaf84bc36`; Q-rm-14 A); the periodic attack power term of Firebrand 653210 since review finding I-2 [ADR 0006] | `runemaster-audit-2722-forbidden-engraving`; entries `705543 payload_hit` (1.2009), `payload_hit_ap` (1.2035) |
 | F-26 | 293 | Ley Power strike 803282 no longer scaled a second time by PvE Power (`AscensionInheritsPowerScaling`, `AscensionRunemasterTalentProcs.cpp`; `b59f28ae8a`; M-18-2) | `runemaster-ley-power-3194` (0.29787 and 0.29927, band 0.29 to 0.3001); entries `801096 arcane_bonus_one/two` |
 
 Investigated without a server change: F-2 (harness artefact), F-5 (crit aura in the fixture), F-9 (resisted
@@ -192,8 +193,9 @@ sequence prefix and other names: `rev_20261206_01_worldforged_mpqviewer_check.sq
 - No file of `ENGINE_FILES` (guide 14.5) and no file under `src/server/game/` is in the diff against `origin/main`.
 - `src/server/coa/AscensionClassMechanics.cpp` (shared CoA file, F-6): the removed override applied to the Runeblade
   root 707141 only.
-- `src/server/coa/CoAGameplayTest.cpp` (shared harness file, ADR 1622): the read-only item enchantment duration read, a
-  G-39 tool extension (mentor M-6-4).
+- `src/server/coa/CoAGameplayTest.cpp` (shared harness file, ADR 1622): the item enchantment duration read, which
+  first copies the player's running enchantment timers into the item fields (harness only), a G-39 tool extension
+  (mentor M-6-4).
 
 A shared CoA file makes the source stage print the advisory rerun of every finished class (guide 14.5, ADR 1439). The
 mentor's plan (M-9, M-13-4 step 8, M-18-5) replaces it by the short rerun of the Ranger, Starcaller and Reaper (owner
@@ -211,7 +213,7 @@ The merge (I-17) left eleven class scenarios failing, and four more failed at I-
   no server change (M-18-1).
 - PvE Power (#9208, #9346) scaled the Ley Power copy a second time: F-26.
 - #14831 (keepSpells): a thrown Warpdagger survives a specialization switch. The scenario
-  `runemaster-specialization-switch-clears-warp-button-6945` now checks the new rule (M-18-3, commit `b44c4d559a`).
+  `runemaster-specialization-switch-keeps-warp-button-6945` now checks the new rule (M-18-3, commit `b44c4d559a`).
 - This branch's shared ADRs 1560-1573 collided with main's and were renumbered to 1615-1628 (I-17); the lane T ADRs
   first numbered 1615-1617 became 1629-1631 (I-18).
 
@@ -346,7 +348,7 @@ another T3 session).
 
 - **Client tooltip of Primordial Fury after F-21.** The client `Spell.dbc` keeps 806543 Effect[2] BasePoints 4; whether
   the client tooltip shows "5" for `$s3` after the server change is not checked against the client set or in a client.
-- **#6945 Reconcile half.** The Echo Rune 500270 half of `runemaster-specialization-switch-clears-warp-button-6945`
+- **#6945 Reconcile half.** The Echo Rune 500270 half of `runemaster-specialization-switch-keeps-warp-button-6945`
   could not be set up (the harness specialization switch and talent rank steps were refused after a GM-learned
   Riftblade spell, cause not traced) and was dropped after two tries; `AscensionRemovedSpellActionBars::Reconcile` is
   no longer under test in that scenario [LF r12].

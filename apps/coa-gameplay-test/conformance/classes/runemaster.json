@@ -26170,7 +26170,52 @@
       },
       "trials": 130,
       "parts": 130,
-      "expected_source": "807496 Effect[2] aura 4 DUMMY BasePoints 29 + 1 = 30 ($s3), read by runemaster_expansive_engraver_ice (AscensionRunemasterTalentMechanics.cpp, ALLSPELLHOOK_ON_CRIT_CHANCE, lane F F-23 / M-16-1b) for Weapon Engraving: Ice 653217 and Icebound Momentum 712491 against a target holding the caster's Firebrand 653210. Ice Engraving 653217 cast at the dummy holding the caster's Firebrand 653210 (set by the caster before every cast), spell penetration 823764, without and with 807496 learned: the critical share rises by 30 points (base about 3.7%, lot S s09 probe). Sizing: a 99% half-width of 1 point at p 0.037 / 0.337 needs about 17200 hits per arm (130 parts of 130); lane F ran a one-part pilot only, the sized run is the controller's."
+      "expected_source": "807496 Effect[2] aura 4 DUMMY BasePoints 29 + 1 = 30 ($s3), read by runemaster_expansive_engraver_ice (AscensionRunemasterTalentMechanics.cpp, ALLSPELLHOOK_ON_CRIT_CHANCE, lane F F-23 / M-16-1b) for Weapon Engraving: Ice 653217 against a target holding the caster's Firebrand 653210 (the Icebound Momentum 712491 half is entry momentum_firebrand_crit). Ice Engraving 653217 cast at the dummy holding the caster's Firebrand 653210 (set by the caster before every cast), spell penetration 823764, without and with 807496 learned: the critical share rises by 30 points (base about 3.7%, lot S s09 probe). Sizing: a 99% half-width of 1 point at p 0.037 / 0.337 needs about 17200 hits per arm (130 parts of 130); lane F ran a one-part pilot only, the sized run is the controller's."
+    },
+    {
+      "spell": 807496,
+      "name": "Expansive Engraver 807496 (Icebound Momentum critical strike chance +30 against the caster's Firebrand)",
+      "kind": "crit_rate",
+      "variant": "momentum_firebrand_crit",
+      "label_suffix": "momentum_firebrand_crit",
+      "quote": "Ice: Ice Engraving and Icebound Momentum gain $s3 percentage points of critical strike chance against targets affected by your Firebrand.",
+      "expected": 30,
+      "observe_spell": 712491,
+      "cast_spell": 653217,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "target_auras": [
+        [
+          653210,
+          1
+        ],
+        [
+          712490,
+          8
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          807496
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 130,
+      "expected_source": "807496 Effect[2] aura 4 DUMMY BasePoints 29 + 1 = 30 ($s3), rolled by runemaster_expansive_engraver_ice (AscensionRunemasterTalentMechanics.cpp, ALLSPELLHOOK_ON_CALCULATED_TARGET, lane F round 13, review finding I-1) for the Icebound Momentum copy 712491 against a target holding the caster's Firebrand 653210. The copy carries SPELL_ATTR2_CANT_CRIT (AscensionRunemasterTalentProcs.cpp, #6503), so it never crits without the talent and the 30 points are its whole chance with it. Ice Engraving 653217 cast at the dummy holding the caster's Firebrand 653210 and eight stacks of the caster's Icebound Momentum 712490 (both set by the caster before every cast), spell penetration 823764, without and with 807496 learned: each landed cast copies 8% as one 712491 hit, and the Firebrand detonation that follows is copied as well (about 1.38 hits per cast); the critical share of the copies rises from 0 by 30 points. Sizing: a 99% half-width of 1 point at p 0 / 0.30 needs about 14000 hits per arm (130 parts of 130, the size of ice_firebrand_crit)."
     },
     {
       "spell": 807496,
