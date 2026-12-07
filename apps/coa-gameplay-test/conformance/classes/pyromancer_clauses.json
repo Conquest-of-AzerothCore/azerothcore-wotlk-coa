@@ -3,10 +3,17 @@
     "spell": 92124,
     "clause": "Damage dealt by Lava Shard now applies Infernus, causing enemies to Burn, dealing an additional ${($706874d*1000/$706874T1)*($706874m1*$<scalingbp>+$SP*.2)} Fire damage over $706874d.",
     "labels": [
-      "92124 effect_value 706874e0 #0",
-      "92124 spell_duration 706874 #1"
+      "92124 behaviour_metric_delta ticks",
+      "92124 behaviour_metric_delta total_sp0",
+      "92124 behaviour_metric_delta total_sp1000",
+      "92124 behaviour_metric_delta gone_at_19s",
+      "92124 behaviour_metric_delta on_at_17s",
+      "92124 behaviour_metric_delta flare_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a11"
   },
   {
     "spell": 92126,
@@ -19,17 +26,28 @@
     "spell": 92126,
     "clause": "Upon taking damage that would otherwise kill you, you are instead transformed into the Spirit of the Phoenix for $573220d.",
     "labels": [
-      "92126 spell_duration 573220 #0"
+      "92126 behaviour_metric_delta transform",
+      "92126 behaviour_metric_delta transform_at_13s",
+      "92126 behaviour_metric_delta transform_over_at_16s",
+      "92126 behaviour_metric_delta no_talent_dies"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a11"
   },
   {
     "spell": 92126,
     "clause": "While transformed, your spells have no mana cost and your Spirit is increased by $573220s1%.",
     "labels": [
-      "92126 effect_value 573220e0 #1"
+      "92126 behaviour_metric_delta spirit",
+      "92126 behaviour_metric_delta free_cinderheart",
+      "92126 behaviour_metric_delta free_kindle"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a11"
   },
   {
     "spell": 92126,
@@ -40,8 +58,15 @@
   {
     "spell": 92126,
     "clause": "Can only occur once every 10 min.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92126 behaviour_metric_delta marker_duration",
+      "92126 behaviour_metric_delta second_hit_kills",
+      "92126 behaviour_metric_delta second_hit_health_zero"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a11"
   },
   {
     "spell": 92128,
@@ -190,33 +215,52 @@
     "spell": 300759,
     "clause": "Increases the amount absorbed by Inferno Barrier by $s1%",
     "labels": [
-      "300759 effect_value e0 #0"
+      "300759 behaviour_taken_hit absorb",
+      "300759 behaviour_taken_hit shell_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 300759,
     "clause": "and the damage it deals by $s2%.",
     "labels": [
-      "300759 effect_value e1 #1"
+      "300759 behaviour_metric_delta retal_bonus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 300921,
     "clause": "Targets affected by Gaze of Ysera now take $s1% increased Fire damage.",
     "labels": [
-      "300921 effect_value e0 #0"
+      "300921 behaviour_hit_ratio fire_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 300932,
     "clause": "Effective healing done by your Phoenix now causes allies to deal additional Fire damage with all attacks for $524624d.",
     "labels": [
-      "300932 spell_duration 524624 #0"
+      "300932 behaviour_metric_delta buff_on_heal",
+      "300932 behaviour_metric_delta buff_duration",
+      "300932 behaviour_metric_delta full_health_none",
+      "300932 behaviour_metric_delta other_phoenix_none",
+      "300932 behaviour_metric_delta ally_melee_ability",
+      "300932 behaviour_metric_delta ally_magic_spell",
+      "300932 behaviour_metric_delta ally_swing"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 300956,
@@ -330,17 +374,24 @@
     "spell": 301351,
     "clause": "Increases the amount absorbed by Inferno Barrier by $s1%",
     "labels": [
-      "301351 effect_value e0 #0"
+      "301351 behaviour_taken_hit absorb",
+      "301351 behaviour_taken_hit shell_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 301351,
     "clause": "and the damage it deals by $s2%.",
     "labels": [
-      "301351 effect_value e1 #1"
+      "301351 behaviour_metric_delta retal_bonus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 301974,
@@ -449,25 +500,40 @@
     "spell": 500167,
     "clause": "Increases the effectiveness of your absorption effects by $s1%.",
     "labels": [
-      "500167 effect_value e0 #0"
+      "500167 behaviour_taken_hit barrier",
+      "500167 behaviour_taken_hit shell",
+      "500167 behaviour_taken_hit barrier_ally"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 500644,
     "clause": "Increases the effectiveness of your absorption effects by $s1%.",
     "labels": [
-      "500644 effect_value e0 #0"
+      "500644 behaviour_taken_hit barrier",
+      "500644 behaviour_taken_hit shell",
+      "500644 behaviour_taken_hit barrier_ally"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 503636,
     "clause": "Increases the damage of Blaze and Ignite by $s1%.",
     "labels": [
-      "503636 effect_value e0 #0"
+      "503636 behaviour_metric_delta blaze",
+      "503636 behaviour_metric_delta ignite",
+      "503636 behaviour_metric_delta infernus_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 503804,
@@ -488,23 +554,35 @@
     "spell": 503806,
     "clause": "Reduces the cooldown of Circle of Fire by $/1000;s1 sec",
     "labels": [
-      "503806 effect_value e0 #0"
+      "503806 behaviour_metric_delta cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 503806,
     "clause": "and increases its disorient duration by $/1000;s2 sec.",
     "labels": [
-      "503806 effect_value e1 #1"
+      "503806 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 503806,
     "clause": "Enemies disoriented by Circle of Fire cannot receive any healing.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "503806 behaviour_metric_delta no_heal",
+      "503806 behaviour_metric_delta heal_debuff"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 503863,
@@ -570,34 +648,56 @@
   {
     "spell": 582764,
     "clause": "Generates 30 Heat",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "582764 behaviour_metric_delta heat_self",
+      "582764 behaviour_metric_delta heat_ally"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 582764,
     "clause": "Shield an ally with molten lava, absorbing ${$SPFI*0.55+$m1+0} damage.",
     "labels": [
-      "582764 effect_value e0 #0",
-      "582764 aura_amount e0 #0"
+      "582764 behaviour_taken_hit absorb_self",
+      "582764 behaviour_taken_hit absorb_ally"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 582764,
     "clause": "While active, attackers take ${$m2+0+$spi*0.1} Fire damage each time they deal damage to them.",
     "labels": [
-      "582764 effect_value e1 #1",
-      "582764 aura_amount e1 #1"
+      "582764 behaviour_metric_delta retal_amount",
+      "582764 behaviour_metric_delta retal_spirit",
+      "582764 behaviour_metric_delta retal_per_event",
+      "582764 behaviour_metric_delta retal_periodic_none",
+      "582764 behaviour_metric_delta retal_ally",
+      "582764 behaviour_metric_delta retal_ally_caster_spirit",
+      "582764 behaviour_metric_delta retal_ally_other_class",
+      "582764 behaviour_metric_delta retal_ally_other_class_spirit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 582764,
     "clause": "Lasts $d.",
     "labels": [
-      "582764 aura_duration_ms #2"
+      "582764 behaviour_metric_delta on_at_28s",
+      "582764 behaviour_metric_delta off_at_31s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 504394,
@@ -759,7 +859,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a5"
+    "source_prove": "b1"
   },
   {
     "spell": 504750,
@@ -770,7 +870,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a5"
+    "source_prove": "b1"
   },
   {
     "spell": 504754,
@@ -801,9 +901,12 @@
     "spell": 520019,
     "clause": "$?a807533[][]Consumes 1 Ember",
     "labels": [
-      "520019 effect_value #3"
+      "520019 behaviour_metric_delta ember_spend"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a10"
   },
   {
     "spell": 520019,
@@ -819,65 +922,98 @@
     "spell": 520149,
     "clause": "Burn away $s1 harmful magic effect",
     "labels": [
-      "520149 effect_value e0 #0"
+      "520149 behaviour_metric_delta one_magic_ally",
+      "520149 behaviour_metric_delta one_magic_ally2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 520149,
     "clause": "and $s2 disease effect from an ally and another nearby ally.",
     "labels": [
-      "520149 effect_value e1 #1"
+      "520149 behaviour_metric_delta one_disease_ally",
+      "520149 behaviour_metric_delta one_disease_ally2",
+      "520149 behaviour_metric_delta both_types_ally"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 520218,
     "clause": "Launch into the air, dealing $520220s3 Fire damage,",
     "labels": [
-      "520218 effect_value 520220e2 #0"
+      "520218 behaviour_metric_delta launch"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4",
+    "reason": "Q-py-2 A: server per-level value, text-align note."
   },
   {
     "spell": 520218,
     "clause": "knocking back enemies within $520220a1 yds",
     "labels": [
-      "520218 effect_radius 520220e0 #1"
+      "520218 behaviour_metric_delta launch_radius_in",
+      "520218 behaviour_metric_delta launch_radius_out",
+      "520218 behaviour_metric_delta knockback"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 520218,
     "clause": "and dazing them for $/1000;520868s1 sec.",
     "labels": [
-      "520218 effect_value 520868e0 #2"
+      "520218 behaviour_metric_delta daze_launch"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 520218,
     "clause": "Upon landing, deal $520219s2 Fire damage,",
     "labels": [
-      "520218 effect_value 520219e1 #3"
+      "520218 behaviour_metric_delta landing"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4",
+    "reason": "Q-py-2 A: server per-level value, text-align note."
   },
   {
     "spell": 520218,
     "clause": "knock back enemies within $520219a1 yds",
     "labels": [
-      "520218 effect_radius 520219e0 #4"
+      "520218 behaviour_metric_delta landing_radius_in",
+      "520218 behaviour_metric_delta landing_radius_out",
+      "520218 behaviour_metric_delta landing_knockback"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 520218,
     "clause": "and daze them for $/1000;520868s1 sec.",
     "labels": [
-      "520218 effect_value 520868e0 #5"
+      "520218 behaviour_metric_delta daze_landing"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 520381,
@@ -948,8 +1084,15 @@
   {
     "spell": 520488,
     "clause": "Place Neltharion's resolve on all party members, warding them against fear.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520488 behaviour_metric_delta party",
+      "520488 behaviour_metric_delta stranger_none",
+      "520488 behaviour_metric_delta wards_against_fear"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 520488,
@@ -961,9 +1104,13 @@
     "spell": 520488,
     "clause": "Lasts $d.",
     "labels": [
-      "520488 aura_duration_ms #0"
+      "520488 behaviour_metric_delta on_at_55s",
+      "520488 behaviour_metric_delta off_at_61s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 520546,
@@ -1044,8 +1191,18 @@
   {
     "spell": 520884,
     "clause": "Damage dealt by Explode is now increased by 15% for each of your Pyromancer periodic effects on the target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520884 behaviour_metric_delta zero",
+      "520884 behaviour_metric_delta one",
+      "520884 behaviour_metric_delta two",
+      "520884 behaviour_metric_delta other_caster",
+      "520884 behaviour_metric_delta no_talent",
+      "520884 behaviour_metric_delta neltharion_unchanged"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 520937,
@@ -1103,10 +1260,16 @@
     "spell": 524818,
     "clause": "When you are stunned, damage taken is reduced by $524819s1% for $524819d.",
     "labels": [
-      "524818 effect_value 524819e0 #0",
-      "524818 spell_duration 524819 #1"
+      "524818 behaviour_metric_delta stun_buff",
+      "524818 behaviour_metric_delta root_none",
+      "524818 behaviour_metric_delta buff_held",
+      "524818 behaviour_metric_delta buff_gone",
+      "524818 behaviour_metric_delta damage_cut"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 524875,
@@ -1168,34 +1331,49 @@
     "spell": 525018,
     "clause": "Reduces the cooldown of Cataclysm by $/1000;s1 sec.",
     "labels": [
-      "525018 effect_value e0 #0"
+      "525018 behaviour_metric_delta cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 525059,
     "clause": "Reduces spell pushback suffered from damaging attacks by $s1%",
     "labels": [
-      "525059 effect_value e0 #0"
+      "525059 behaviour_metric_delta pushback"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 525059,
     "clause": "and increases the pushback resistance provided by Descension of Thaurissan by $s2%.",
     "labels": [
-      "525059 effect_value e1 #1"
+      "525059 behaviour_metric_delta descension"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 538441,
     "clause": "Your periodic damage dealt now has a $h% chance to grant you Eruption for $/1000;538442s1 sec.",
     "labels": [
-      "538441 effect_value #0",
-      "538441 effect_value 538442e0 #1"
+      "538441 behaviour_metric_delta grant",
+      "538441 behaviour_metric_delta held_4s",
+      "538441 behaviour_metric_delta gone_6s",
+      "538441 behaviour_metric_delta direct_none",
+      "538441 behaviour_metric_delta rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a10,r5"
   },
   {
     "spell": 560525,
@@ -1407,18 +1585,31 @@
     "spell": 572582,
     "clause": "Direct Fire damage dealt now applies Burned to the target for $572626d.",
     "labels": [
-      "572582 spell_duration 572626 #0"
+      "572582 behaviour_metric_delta direct_one",
+      "572582 behaviour_metric_delta held_14s",
+      "572582 behaviour_metric_delta gone_17s",
+      "572582 behaviour_metric_delta periodic_none",
+      "572582 behaviour_metric_delta physical_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 572582,
     "clause": "Increases the targets damage taken from your periodic effects by $572626s1% stacking $572626u times.",
     "labels": [
-      "572582 effect_value 572626e0 #1",
-      "572582 max_stacks 572626 #2"
+      "572626 behaviour_metric_delta cap_five",
+      "572626 behaviour_metric_delta one_stack",
+      "572626 behaviour_metric_delta five_stacks",
+      "572626 behaviour_metric_delta other_caster",
+      "572626 behaviour_metric_delta direct_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 573283,
@@ -1435,13 +1626,15 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a3b"
+    "source_prove": "b1"
   },
   {
     "spell": 680369,
     "clause": "$?a807533[][]Consumes 1 Ember",
     "labels": [
-      "680369 effect_value #4"
+      "680369 behaviour_cast_gate caster_aura_allowed",
+      "680369 behaviour_cast_gate caster_aura_blocked",
+      "680369 behaviour_metric_delta ember_spend"
     ],
     "kind": "claim",
     "text_source": {
@@ -1453,13 +1646,17 @@
       "ruling": null,
       "spell": 680369,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 680369,
     "clause": "Channel for $d,",
     "labels": [
-      "680369 aura_duration_ms #0"
+      "680369 behaviour_metric_delta channel_held",
+      "680369 behaviour_metric_delta channel_over"
     ],
     "kind": "claim",
     "text_source": {
@@ -1471,13 +1668,19 @@
       "ruling": null,
       "spell": 680369,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 680369,
     "clause": "gathering a surge of fiery power before unleashing it in a $680370a1 yd line,",
     "labels": [
-      "680369 effect_radius 680370e0 #1"
+      "680369 behaviour_metric_delta no_early",
+      "680369 behaviour_metric_delta released",
+      "680369 behaviour_metric_delta line_in",
+      "680369 behaviour_metric_delta line_out"
     ],
     "kind": "claim",
     "text_source": {
@@ -1489,14 +1692,19 @@
       "ruling": null,
       "spell": 680369,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 680369,
     "clause": "dealing ${$680371m1+$680371ppl1+$spfi*1.0} Fire damage to enemies while also healing allies for ${$680370m1+$680370ppl1+$bh*2.0}.",
     "labels": [
-      "680369 effect_value 680371e0 #2",
-      "680369 effect_value #5"
+      "680369 behaviour_metric_delta damage_sp0",
+      "680369 behaviour_metric_delta damage_sp1000",
+      "680369 behaviour_metric_delta heal_sp0",
+      "680369 behaviour_metric_delta heal_sp1000"
     ],
     "kind": "claim",
     "text_source": {
@@ -1508,12 +1716,19 @@
       "ruling": null,
       "spell": 680369,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 680369,
     "clause": "Ignores invulnerabilities, immunities, and resistances.",
-    "labels": [],
+    "labels": [
+      "680369 behaviour_metric_delta through_absorb",
+      "680369 behaviour_metric_delta through_immunity",
+      "680369 behaviour_metric_delta no_resist"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1524,13 +1739,20 @@
       "ruling": null,
       "spell": 680369,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 680369,
     "clause": "Consumes Flamecasting stacks to increase this spell's damage and healing by $680382s1% per stack.",
     "labels": [
-      "680369 effect_value 680382e0 #3"
+      "680369 behaviour_metric_delta damage_stacks0",
+      "680369 behaviour_metric_delta damage_stacks3",
+      "680369 behaviour_metric_delta damage_stacks5",
+      "680369 behaviour_metric_delta heal_stacks5",
+      "680369 behaviour_metric_delta consumed"
     ],
     "kind": "claim",
     "text_source": {
@@ -1542,54 +1764,89 @@
       "ruling": null,
       "spell": 680369,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 680378,
     "clause": "Instantly gain 5 stacks of Flamecasting",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680378 behaviour_metric_delta stacks_from_0",
+      "680378 behaviour_metric_delta stacks_from_3"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 680378,
     "clause": "and then empower all nearby allies with magical fire, increasing their movement speed by $s1% for $d.",
     "labels": [
-      "680378 effect_value e0 #0",
-      "680378 aura_amount e0 #0",
-      "680378 aura_duration_ms #1"
+      "680378 behaviour_metric_delta speed_ally",
+      "680378 behaviour_metric_delta speed_stranger_none",
+      "680378 behaviour_metric_delta speed_on_at_13s",
+      "680378 behaviour_metric_delta speed_off_at_16s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 680378,
     "clause": "While under the effects of Emberheart direct damage dealt by allies deals ${$680366m1*$<scalingbp>+$spfi*.35} additional Fire damage.",
     "labels": [
-      "680378 effect_value 680366e0 #2"
+      "680378 behaviour_metric_delta ally_damage",
+      "680378 behaviour_metric_delta ally_damage_sp",
+      "680378 behaviour_metric_delta ally_periodic_none",
+      "680378 behaviour_metric_delta no_buff_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 680378,
     "clause": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
     "labels": [
-      "680378 effect_value 804301e1 #3",
-      "680378 spell_duration 804301 #4"
+      "804301 behaviour_metric_delta eh_spell_haste",
+      "804301 behaviour_metric_delta eh_spirit_with_veins",
+      "804301 behaviour_metric_delta eh_spirit_without_veins",
+      "804301 behaviour_metric_delta eh_flc_on_at_13s",
+      "804301 behaviour_metric_delta eh_flc_off_at_16s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 680378,
     "clause": "Stacks $u times.",
     "labels": [
-      "680378 max_stacks 804301 #5"
+      "804301 behaviour_metric_delta eh_cap_holds_5",
+      "804301 behaviour_metric_delta eh_cap_from_1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 680378,
     "clause": "Additional applications do not refresh duration.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804301 behaviour_metric_delta eh_no_refresh_stacks",
+      "804301 behaviour_metric_delta eh_no_refresh_end"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 680387,
@@ -1711,25 +1968,40 @@
   {
     "spell": 681374,
     "clause": "Generates $?s807404[15][10] Heat Each Tick",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "681374 behaviour_metric_delta heat_four_ticks",
+      "681374 behaviour_metric_delta heat_first_tick",
+      "681374 behaviour_metric_delta heat_two_targets"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 681374,
     "clause": "Spread cleansing flames on $681141i allies",
     "labels": [
-      "681374 effect_value #0"
+      "681374 behaviour_metric_delta enemy_cap",
+      "681374 behaviour_metric_delta ally_cap",
+      "681374 behaviour_metric_delta behind_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 681374,
     "clause": "and enemies in front of you, damaging or healing for ${($d*1000/$T1)*($m1+0+$SP*0.148)} over $d.",
     "labels": [
-      "681374 effect_value #1",
-      "681374 aura_duration_ms #2"
+      "681374 behaviour_metric_delta total_sp0",
+      "681374 behaviour_metric_delta total_sp1000"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 681196,
@@ -1906,7 +2178,10 @@
     "spell": 704278,
     "clause": "$?a807533[][]Consumes 1 Ember",
     "labels": [
-      "704278 effect_value #4"
+      "704278 behaviour_metric_delta ember_3_to_2",
+      "704278 behaviour_metric_delta ember_1_to_0",
+      "704278 behaviour_cast_gate caster_aura_blocked",
+      "704278 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -1918,13 +2193,18 @@
       "ruling": null,
       "spell": 704278,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 704278,
     "clause": "Conjure a Roaring Pyre at the target location for $d.",
     "labels": [
-      "704278 aura_duration_ms #0"
+      "704278 behaviour_metric_delta present_at_19s",
+      "704278 behaviour_metric_delta gone_at_21s",
+      "704278 behaviour_metric_delta at_target_location"
     ],
     "kind": "claim",
     "text_source": {
@@ -1936,14 +2216,20 @@
       "ruling": null,
       "spell": 704278,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 704278,
     "clause": "Allies within $704279a1 yds of the bonfire are healed for ${$704279m1+$704279ppl1+$bh*0.1+$SPI*.3},",
     "labels": [
-      "704278 effect_radius 704279e0 #1",
-      "704278 effect_value #5"
+      "704278 behaviour_metric_delta amount_sp0",
+      "704278 behaviour_metric_delta amount_sp10000",
+      "704278 behaviour_metric_delta amount_spirit",
+      "704278 behaviour_metric_delta ally_27yd",
+      "704278 behaviour_metric_delta ally_36yd_none"
     ],
     "kind": "claim",
     "text_source": {
@@ -1955,13 +2241,19 @@
       "ruling": null,
       "spell": 704278,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 704278,
     "clause": "scaling with your Spirit and healing spell power, every $704279t1 sec",
     "labels": [
-      "704278 aura_amplitude_ms #2"
+      "704278 behaviour_metric_delta none_at_1500ms",
+      "704278 behaviour_metric_delta one_at_2500ms",
+      "704278 behaviour_metric_delta two_at_4500ms",
+      "704278 behaviour_metric_delta four_at_8500ms"
     ],
     "kind": "claim",
     "text_source": {
@@ -1973,13 +2265,17 @@
       "ruling": null,
       "spell": 704278,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 704278,
     "clause": "and their Spirit is increased by $704279s3%.",
     "labels": [
-      "704278 effect_value 704279e2 #3"
+      "704278 behaviour_metric_delta spirit_inside",
+      "704278 behaviour_metric_delta spirit_outside"
     ],
     "kind": "claim",
     "text_source": {
@@ -1991,24 +2287,38 @@
       "ruling": null,
       "spell": 704278,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 704800,
     "clause": "Dealing periodic damage or healing now has a $h% chance to grant you Searing Speed.",
     "labels": [
-      "704800 effect_value #0"
+      "704800 behaviour_metric_delta periodic_damage",
+      "704800 behaviour_metric_delta direct_damage",
+      "704800 behaviour_metric_delta rate",
+      "704800 behaviour_metric_delta periodic_heal",
+      "704800 behaviour_metric_delta direct_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a9"
   },
   {
     "spell": 704800,
     "clause": "Increases your movement speed by $s1% for $d.",
     "labels": [
-      "704800 effect_value 503803e0 #1",
-      "704800 spell_duration 503803 #2"
+      "503803 behaviour_metric_delta speed",
+      "503803 behaviour_metric_delta speed_held",
+      "503803 behaviour_metric_delta speed_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 704801,
@@ -2021,9 +2331,18 @@
     "spell": 704801,
     "clause": "Direct critical strikes with Ember spenders now Scorch the target, Burning them for an additional 30% of the damage dealt over $680962d.",
     "labels": [
-      "704801 spell_duration 680962 #0"
+      "704801 behaviour_metric_delta share_explode",
+      "704801 behaviour_metric_delta share_neltharion",
+      "704801 behaviour_metric_delta share_damage_done",
+      "704801 behaviour_metric_delta ticks",
+      "704801 behaviour_metric_delta noncrit_none",
+      "704801 behaviour_metric_delta nonspender_none",
+      "704801 behaviour_metric_delta periodic_crit_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 704804,
@@ -2041,13 +2360,18 @@
     "spell": 704807,
     "clause": "After casting Pillar of Flame, all periodic damage dealt now gives you a $707483h% chance to cast Pillar of Flame on the target free of cost for $707483d.",
     "labels": [
-      "704807 effect_value #0",
-      "704807 spell_duration 707483 #1",
-      "704807 effect_value 805496e0 #2",
-      "704807 effect_value 805496e1 #3",
-      "704807 effect_value #4"
+      "704807 behaviour_metric_delta window",
+      "704807 behaviour_metric_delta window_held",
+      "704807 behaviour_metric_delta window_gone",
+      "704807 behaviour_metric_delta proc_cast",
+      "704807 behaviour_metric_delta free",
+      "704807 behaviour_metric_delta direct_none",
+      "704807 behaviour_metric_delta rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r2"
   },
   {
     "spell": 704809,
@@ -2135,9 +2459,14 @@
     "spell": 704815,
     "clause": "Damage dealt by Lava Shard on enemies affected by Blaze now blasts nearby enemies for $s1% of the damage dealt as Fire damage.",
     "labels": [
-      "704815 effect_value e0 #0"
+      "704815 behaviour_metric_delta share",
+      "704815 behaviour_metric_delta no_blaze_none",
+      "704815 behaviour_metric_delta primary_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 704816,
@@ -2181,17 +2510,23 @@
     "spell": 704820,
     "clause": "Reduces the cast time of Gaze of Ysera by $/1000;S1 sec",
     "labels": [
-      "704820 effect_value e0 #0"
+      "704820 behaviour_metric_delta cast_time"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a13"
   },
   {
     "spell": 704820,
     "clause": "and causes it to have a $s2% reduced chance to break from damage.",
     "labels": [
-      "704820 effect_value e1 #1"
+      "704820 behaviour_metric_delta keep_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a13"
   },
   {
     "spell": 704823,
@@ -2283,9 +2618,14 @@
     "spell": 704845,
     "clause": "Increases the tick rate of Blaze and Ignite by $s1%.",
     "labels": [
-      "704845 effect_value e0 #0"
+      "704845 behaviour_metric_delta blaze_period",
+      "704845 behaviour_metric_delta ignite_period",
+      "704845 behaviour_metric_delta infernus_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 704848,
@@ -2374,14 +2714,28 @@
   {
     "spell": 704856,
     "clause": "Critical strikes with Ignite and Infernus now extend their own duration on the target by 3 sec,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704856 behaviour_metric_delta ignite_one",
+      "704856 behaviour_metric_delta infernus_one",
+      "704856 behaviour_metric_delta ignite_noncrit",
+      "704856 behaviour_metric_delta blaze_not_extended"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 704856,
     "clause": "up to a maximum of 12 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704856 behaviour_metric_delta ignite_cap_ticks",
+      "704856 behaviour_metric_delta infernus_cap_ticks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 704861,
@@ -2427,16 +2781,29 @@
   {
     "spell": 704863,
     "clause": "Healing done by your Phoenix now generates you 5 Heat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704863 behaviour_metric_delta heat_one_heal",
+      "704863 behaviour_metric_delta heat_two_ticks",
+      "704863 behaviour_metric_delta heat_two_allies",
+      "704863 behaviour_metric_delta no_talent_none",
+      "704863 behaviour_metric_delta other_phoenix_none"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5"
   },
   {
     "spell": 704864,
     "clause": "Increases the damage and healing of Cleansing Flames by $s1%.",
     "labels": [
-      "704864 effect_value e0 #0"
+      "704864 behaviour_metric_delta bonus",
+      "704864 behaviour_metric_delta cinderheart_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 705559,
@@ -2447,15 +2814,19 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a4c"
+    "source_prove": "b1"
   },
   {
     "spell": 705559,
     "clause": "dealing ${$707651m1+$707651ppl1+$INT*0.165}% additional damage as Magic damage,",
     "labels": [
-      "705559 effect_value 707651e0 #1"
+      "705559 behaviour_metric_delta damage_int131",
+      "705559 behaviour_metric_delta damage_int1131"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b1"
   },
   {
     "spell": 705559,
@@ -2467,7 +2838,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a4c"
+    "source_prove": "b1"
   },
   {
     "spell": 705559,
@@ -2481,7 +2852,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a4c"
+    "source_prove": "b1"
   },
   {
     "spell": 706238,
@@ -2541,7 +2912,8 @@
     "spell": 706854,
     "clause": "$?a807533[][]Consumes 1 Ember",
     "labels": [
-      "706854 effect_value #1"
+      "706854 behaviour_metric_delta ember_3_to_2",
+      "706854 behaviour_metric_delta ember_1_to_0"
     ],
     "kind": "claim",
     "text_source": {
@@ -2553,7 +2925,10 @@
       "ruling": null,
       "spell": 706854,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a8"
   },
   {
     "spell": 706854,
@@ -2577,8 +2952,11 @@
     "spell": 706854,
     "clause": "and absorbing ${$706855m1*$<scalingbp>+$BH*0.3+$SPI*0.5} damage for $706855d, scaling with your healing spell power and Spirit.",
     "labels": [
-      "706854 spell_duration 706855 #0",
-      "706854 effect_value #3"
+      "706854 behaviour_metric_delta absorb_sp0",
+      "706854 behaviour_metric_delta absorb_sp10000",
+      "706854 behaviour_metric_delta absorb_spirit",
+      "706854 behaviour_metric_delta absorb_at_28s",
+      "706854 behaviour_metric_delta absorb_gone_at_31s"
     ],
     "kind": "claim",
     "text_source": {
@@ -2590,7 +2968,10 @@
       "ruling": null,
       "spell": 706854,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a8"
   },
   {
     "spell": 706858,
@@ -2603,9 +2984,15 @@
     "spell": 706858,
     "clause": "Your Inferno Barrier now triggers a $/1000;806791s1 sec reduced cooldown when used on an ally other than yourself.",
     "labels": [
-      "706858 effect_value 806791e0 #0"
+      "706858 behaviour_metric_delta cut_on_ally",
+      "706858 behaviour_metric_delta self_none",
+      "706858 behaviour_metric_delta ally_no_talent",
+      "706858 behaviour_metric_delta cut_sent"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a11"
   },
   {
     "spell": 706859,
@@ -2623,29 +3010,48 @@
     "spell": 706860,
     "clause": "Increases the duration of Inferno by $/1000;s1 sec,",
     "labels": [
-      "706860 effect_value e0 #0"
+      "706860 behaviour_metric_delta duration",
+      "706860 behaviour_metric_delta duration_over"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a9"
   },
   {
     "spell": 706860,
     "clause": "causing its end of duration explosion of healing to trigger every 5 sec instead.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706860 behaviour_metric_delta none_at_4s",
+      "706860 behaviour_metric_delta one_at_6s",
+      "706860 behaviour_metric_delta two_at_11s"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a9"
   },
   {
     "spell": 706862,
     "clause": "Reduces the cast time of Cindergrip by 0.25 sec",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706862 behaviour_metric_delta cast_time"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 706862,
     "clause": "and increases its range by $s2 yds.",
     "labels": [
-      "706862 effect_value e1 #0"
+      "706862 behaviour_metric_delta range"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 707645,
@@ -2757,23 +3163,40 @@
     "spell": 706889,
     "clause": "Your Flames of Neltharion and Explode now deal $s1% increased damage to Burning targets.",
     "labels": [
-      "706889 effect_value e0 #0"
+      "706889 behaviour_metric_delta explode",
+      "706889 behaviour_metric_delta neltharion",
+      "706889 behaviour_metric_delta explode_no_burn",
+      "706889 behaviour_metric_delta flare_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 706893,
     "clause": "Ignis Ultimatus is now guaranteed to critically strike, has $s3% more critical damage,",
     "labels": [
-      "706893 effect_value e2 #0"
+      "706893 behaviour_metric_delta always_crit",
+      "706893 behaviour_metric_delta crit_damage",
+      "706893 behaviour_metric_delta crit_damage_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 706893,
     "clause": "and channels 0.5 sec faster.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706893 behaviour_metric_delta channel_held",
+      "706893 behaviour_metric_delta channel_over"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 706894,
@@ -2805,17 +3228,24 @@
     "spell": 707126,
     "clause": "Reduces the cooldown of Spellburn by $/1000;s1 sec",
     "labels": [
-      "707126 effect_value e0 #0"
+      "707126 behaviour_metric_delta cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 707126,
     "clause": "and increases its duration by $/1000;s2 sec.",
     "labels": [
-      "707126 effect_value e1 #1"
+      "707126 behaviour_metric_delta longer",
+      "707126 behaviour_metric_delta longer_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 707217,
@@ -2875,9 +3305,13 @@
     "spell": 707325,
     "clause": "Your Aspect's Blessing now affects $s1 additional casts of Echo of Nozdormu,",
     "labels": [
-      "707325 effect_value e0 #0"
+      "707325 behaviour_metric_delta three_echo_crits",
+      "707325 behaviour_metric_delta fourth_unaffected"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b3"
   },
   {
     "spell": 707325,
@@ -2890,7 +3324,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a3b"
+    "source_prove": "b3"
   },
   {
     "spell": 707432,
@@ -2938,17 +3372,24 @@
     "spell": 707451,
     "clause": "Reduces the healing done by Inferno by $s1%,",
     "labels": [
-      "707451 effect_value e0 #0"
+      "707451 behaviour_metric_delta tick_less",
+      "707451 behaviour_metric_delta end_less"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a9"
   },
   {
     "spell": 707451,
     "clause": "but increases its chance to trigger by $s2%.",
     "labels": [
-      "707451 effect_value e1 #1"
+      "707451 behaviour_metric_delta chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a9"
   },
   {
     "spell": 707479,
@@ -3069,9 +3510,14 @@
     "spell": 707787,
     "clause": "Increases the tick rate of Blaze and Ignite by $s1%.",
     "labels": [
-      "707787 effect_value e0 #0"
+      "707787 behaviour_metric_delta blaze_period",
+      "707787 behaviour_metric_delta ignite_period",
+      "707787 behaviour_metric_delta infernus_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 707789,
@@ -3162,31 +3608,57 @@
   {
     "spell": 502029,
     "clause": "Generates 10 Heat Per Tick",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "502029 behaviour_metric_delta heat_one_tick",
+      "502029 behaviour_metric_delta heat_seven_ticks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 502029,
     "clause": "Burn an enemy, inflicting $o Fire damage over $d.",
     "labels": [
-      "502029 aura_duration_ms #0",
-      "502029 effect_value #2"
+      "502029 behaviour_metric_delta ticks",
+      "502029 behaviour_metric_delta total_sp0",
+      "502029 behaviour_metric_delta tick_sp0",
+      "502029 behaviour_metric_delta tick_sp1000",
+      "502029 behaviour_metric_delta tick_sp10000",
+      "502029 behaviour_metric_delta gone_after"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 502029,
     "clause": "If Ignite is dispelled it will cause ${$803455m2+$spfi*1.5} Fire damage to the dispeller.",
     "labels": [
-      "502029 effect_value 803455e1 #1"
+      "502029 behaviour_metric_delta backlash_sp0",
+      "502029 behaviour_metric_delta backlash_sp1000",
+      "502029 behaviour_metric_delta dispel_removed",
+      "502029 behaviour_metric_delta before_dispel_on",
+      "502029 behaviour_metric_delta no_dispel_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 502029,
     "clause": "Castable while moving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "502029 behaviour_metric_delta moving_applies",
+      "502029 behaviour_metric_delta moving_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 570750,
@@ -3238,16 +3710,32 @@
     "spell": 800796,
     "clause": "Summon a Phoenix at the target location that heals nearby party members for ${$707110m1*$<scalingbp>+$BH*.1} every $712290t1 sec.",
     "labels": [
-      "800796 effect_value #0",
-      "800796 effect_value #1"
+      "800796 behaviour_metric_delta none_at_6s",
+      "800796 behaviour_metric_delta one_at_8s",
+      "800796 behaviour_metric_delta two_at_13s",
+      "800796 behaviour_metric_delta amount_sp0",
+      "800796 behaviour_metric_delta amount_sp10000",
+      "800796 behaviour_metric_delta summoned",
+      "800796 behaviour_metric_delta near_ally",
+      "800796 behaviour_metric_delta far_ally_none",
+      "800796 behaviour_metric_delta stranger_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 800796,
     "clause": "You may only have 1 Phoenix active at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800796 behaviour_metric_delta one_phoenix",
+      "800796 behaviour_metric_delta one_heal_stream"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 502052,
@@ -3277,41 +3765,64 @@
     "spell": 800807,
     "clause": "Creates a circle of fire at the target location for $d,",
     "labels": [
-      "800807 aura_duration_ms #0"
+      "800807 behaviour_metric_delta area_held",
+      "800807 behaviour_metric_delta area_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 800807,
     "clause": "dealing ${$680842m1+$680842ppl1+$spfi*.31} Fire damage",
     "labels": [
-      "800807 effect_value 680842e0 #1"
+      "800807 behaviour_metric_delta amount_sp0",
+      "800807 behaviour_metric_delta amount_sp1000"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 800807,
     "clause": "and disorienting all enemies inside for $680842d.",
     "labels": [
-      "800807 spell_duration 680842 #2"
+      "800807 behaviour_metric_delta disoriented",
+      "800807 behaviour_metric_delta duration",
+      "800807 behaviour_metric_delta outside"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 800807,
     "clause": "@ext:Entering the circle also damages and disorients enemies.:ext@",
     "labels": [
-      "800807 effect_value #3"
+      "800807 behaviour_metric_delta enter_damage",
+      "800807 behaviour_metric_delta enter_disorient"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 800808,
     "clause": "Counters the enemy's spellcast, preventing any spell from that school of magic from being cast for $d.",
     "labels": [
-      "800808 aura_duration_ms #0"
+      "800808 behaviour_metric_delta lock_held",
+      "800808 behaviour_metric_delta lock_ends",
+      "800808 behaviour_metric_delta other_school",
+      "800808 behaviour_metric_delta interrupts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 800811,
@@ -3354,8 +3865,13 @@
   {
     "spell": 800816,
     "clause": "Generates 50 Heat",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800816 behaviour_metric_delta heat_gain"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 800816,
@@ -3369,10 +3885,18 @@
     "spell": 800816,
     "clause": "While dormant, it radiates healing to nearby allies for ${$706856m1*$<scalingbp>+($BH*0.728)} every $707060t2 sec.",
     "labels": [
-      "800816 aura_amplitude_ms #1",
-      "800816 effect_value #2"
+      "800816 behaviour_metric_delta none_at_1500ms",
+      "800816 behaviour_metric_delta one_at_2500ms",
+      "800816 behaviour_metric_delta two_at_4500ms",
+      "800816 behaviour_metric_delta amount_sp0",
+      "800816 behaviour_metric_delta amount_sp10000",
+      "800816 behaviour_metric_delta near_ally",
+      "800816 behaviour_metric_delta far_ally_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 572894,
@@ -3431,9 +3955,12 @@
     "spell": 801911,
     "clause": "Dash $801929a1 yds in the direction you're moving,",
     "labels": [
-      "801911 effect_radius 801929e0 #0"
+      "801911 behaviour_metric_delta dash"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 801911,
@@ -3514,38 +4041,62 @@
     "spell": 802068,
     "clause": "Periodic Fire damage now has a $h% chance to grant a stack of Flamecasting,",
     "labels": [
-      "802068 effect_value #0"
+      "802068 behaviour_metric_delta direct_none",
+      "802068 behaviour_metric_delta tick_grants",
+      "802068 behaviour_metric_delta rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r4"
   },
   {
     "spell": 802068,
     "clause": "or 2 stacks if they critically strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802068 behaviour_metric_delta noncrit_one",
+      "802068 behaviour_metric_delta crit_two"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r4"
   },
   {
     "spell": 802068,
     "clause": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
     "labels": [
-      "802068 effect_value 804301e1 #1",
-      "802068 spell_duration 804301 #2"
+      "804301 behaviour_metric_delta wreath_haste_one",
+      "804301 behaviour_metric_delta wreath_held_14s",
+      "804301 behaviour_metric_delta wreath_gone_16s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 802068,
     "clause": "Stacks $u times.",
     "labels": [
-      "802068 max_stacks 804301 #3"
+      "804301 behaviour_metric_delta wreath_cap_five"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 802068,
     "clause": "Additional applications do not refresh duration.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804301 behaviour_metric_delta wreath_second_no_refresh",
+      "804301 behaviour_metric_delta wreath_second_held"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 502112,
@@ -3626,9 +4177,15 @@
     "spell": 802167,
     "clause": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants them stun,",
     "labels": [
-      "802167 effect_radius e0 #0"
+      "802167 behaviour_metric_delta self_root_burned",
+      "802167 behaviour_metric_delta self_slow_burned",
+      "802167 behaviour_metric_delta ally_in",
+      "802167 behaviour_metric_delta ally_out"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3"
   },
   {
     "spell": 802167,
@@ -3653,7 +4210,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a3b"
+    "source_prove": "b1"
   },
   {
     "spell": 802168,
@@ -3665,7 +4222,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a3b"
+    "source_prove": "b1"
   },
   {
     "spell": 802168,
@@ -3676,15 +4233,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a3b"
+    "source_prove": "b1"
   },
   {
     "spell": 802169,
     "clause": "Increases the range of Flame Step by $s1 yds.",
     "labels": [
-      "802169 effect_value e0 #0"
+      "802169 behaviour_metric_delta dash_range"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 802170,
@@ -3779,7 +4339,9 @@
     "spell": 802791,
     "clause": "$?a807533[][]Consumes 1 Ember",
     "labels": [
-      "802791 effect_value #2"
+      "802791 behaviour_metric_delta ember_spend",
+      "802791 behaviour_cast_gate caster_aura_allowed",
+      "802791 behaviour_cast_gate caster_aura_blocked"
     ],
     "kind": "claim",
     "text_source": {
@@ -3791,13 +4353,17 @@
       "ruling": null,
       "spell": 802791,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 802791,
     "clause": "Create a fiery tornado at a location for $d.",
     "labels": [
-      "802791 aura_duration_ms #0"
+      "802791 behaviour_metric_delta tornado_held",
+      "802791 behaviour_metric_delta tornado_gone"
     ],
     "kind": "claim",
     "text_source": {
@@ -3809,13 +4375,20 @@
       "ruling": null,
       "spell": 802791,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 802791,
     "clause": "Enemies who enter its radius suffer ${$803704m1+$803704ppl1+$spfi*.4} Fire damage and are knocked back slightly.",
     "labels": [
-      "802791 effect_value 803704e0 #1"
+      "802791 behaviour_metric_delta enter_hit",
+      "802791 behaviour_metric_delta outside",
+      "802791 behaviour_metric_delta amount_sp0",
+      "802791 behaviour_metric_delta amount_sp1000",
+      "802791 behaviour_metric_delta knockback"
     ],
     "kind": "claim",
     "text_source": {
@@ -3827,7 +4400,10 @@
       "ruling": null,
       "spell": 802791,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 803452,
@@ -3855,9 +4431,12 @@
     "spell": 803546,
     "clause": "Enemies inside have their movement speed slowed by $803553s2%",
     "labels": [
-      "803546 effect_value 803553e1 #1"
+      "803546 behaviour_metric_delta slow"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 803546,
@@ -3871,9 +4450,13 @@
     "spell": 803546,
     "clause": "After $t3 sec,",
     "labels": [
-      "803546 aura_amplitude_ms #3"
+      "803546 behaviour_metric_delta not_yet",
+      "803546 behaviour_metric_delta exploded"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7"
   },
   {
     "spell": 803546,
@@ -3951,17 +4534,30 @@
     "spell": 804230,
     "clause": "For $d,",
     "labels": [
-      "804230 aura_duration_ms #0"
+      "804230 behaviour_metric_delta on_at_13s",
+      "804230 behaviour_metric_delta off_at_16s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5"
   },
   {
     "spell": 804230,
     "clause": "you generate 1 Ember every $T1 sec and your Cinderheart generates double the amount of Heat with each cast.",
     "labels": [
-      "804230 aura_amplitude_ms #1"
+      "804230 behaviour_metric_delta ember_none_at_2s",
+      "804230 behaviour_metric_delta ember_one_at_3s",
+      "804230 behaviour_metric_delta ember_two_at_6s",
+      "804230 behaviour_metric_delta ember_four_at_12s",
+      "804230 behaviour_metric_delta ember_five_at_16s",
+      "804230 behaviour_metric_delta cinderheart_double",
+      "804230 behaviour_metric_delta kindle_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5"
   },
   {
     "spell": 807679,
@@ -4141,24 +4737,41 @@
     "spell": 535508,
     "clause": "Raise a lava crag from beneath an enemy, rooting them in place, dealing ${$m2+0} Fire damage every $T2 sec for $d (8 sec vs players).",
     "labels": [
-      "535508 effect_value e1 #0",
-      "535508 aura_amount e1 #0",
-      "535508 aura_amplitude_ms #1",
-      "535508 aura_duration_ms #2"
+      "535508 behaviour_metric_delta rooted",
+      "535508 behaviour_metric_delta tick",
+      "535508 behaviour_metric_delta four_ticks",
+      "535508 behaviour_metric_delta held",
+      "535508 behaviour_metric_delta ended"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 535508,
     "clause": "Damage caused may interrupt the effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "535508 behaviour_metric_delta keep_direct_small",
+      "535508 behaviour_metric_delta break_direct_large"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6",
+    "reason": "M-2a-1: damage allowance, text-align note."
   },
   {
     "spell": 535508,
     "clause": "Only 1 enemy may be affected at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "535508 behaviour_metric_delta second_frees_first",
+      "535508 behaviour_metric_delta second_holds"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 807622,
@@ -4222,25 +4835,37 @@
     "spell": 807410,
     "clause": "Generates $807391q1 Heat Per Target",
     "labels": [
-      "807410 effect_value #2"
+      "807410 behaviour_metric_delta heat_one",
+      "807410 behaviour_metric_delta heat_two"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 807410,
     "clause": "Create a pillar of lava beneath an enemy, dealing ${$m1+0+$spfi*0.3124} Fire damage.",
     "labels": [
-      "807410 effect_value e0 #0"
+      "807410 behaviour_metric_delta primary_sp0",
+      "807410 behaviour_metric_delta primary_sp1000"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 807410,
     "clause": "Deals an additional ${$m2+0+$spfi*0.34364} Fire damage to enemies near the primary target.",
     "labels": [
-      "807410 effect_value e1 #1"
+      "807410 behaviour_metric_delta splash_sp0",
+      "807410 behaviour_metric_delta splash_far_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 572160,
@@ -4318,15 +4943,26 @@
     "spell": 806148,
     "clause": "Set Ysera's gaze upon an enemy, putting them to sleep for $503229d (8 sec vs players).",
     "labels": [
-      "806148 spell_duration 503229 #0"
+      "806148 behaviour_metric_delta asleep",
+      "806148 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6"
   },
   {
     "spell": 806148,
     "clause": "Direct damage dealt may interrupt this effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806148 behaviour_metric_delta keep_direct_small",
+      "806148 behaviour_metric_delta break_direct_large"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6",
+    "reason": "M-2a-1: damage allowance, text-align note."
   },
   {
     "spell": 807619,
@@ -4353,24 +4989,38 @@
   {
     "spell": 806736,
     "clause": "Can only occur once every 5 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806736 behaviour_metric_delta gate_inside",
+      "806736 behaviour_metric_delta gate_after"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a10"
   },
   {
     "spell": 806736,
     "clause": "Engulf an ally in cleansing flames for $d,",
     "labels": [
-      "806736 spell_duration 807944 #1"
+      "807944 behaviour_metric_delta on_at_4s",
+      "807944 behaviour_metric_delta off_at_6s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a9"
   },
   {
     "spell": 806736,
     "clause": "healing up to $806743i party",
     "labels": [
-      "806736 effect_value #2"
+      "807944 behaviour_metric_delta cap_three",
+      "807944 behaviour_metric_delta stranger_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a9"
   },
   {
     "spell": 806736,
@@ -4385,26 +5035,46 @@
   {
     "spell": 806736,
     "clause": "$?S706860[Every 5 sec, ][At the end of the duration, ]party",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807944 behaviour_metric_delta no_end_before_5s",
+      "807944 behaviour_metric_delta end_once",
+      "807944 behaviour_metric_delta end_all_members"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a9"
   },
   {
     "spell": 806736,
     "clause": "and raid members are healed for $806742s1.",
     "labels": [
-      "806736 effect_value #6"
+      "807944 behaviour_metric_delta end_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a9"
   },
   {
     "spell": 806747,
     "clause": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
     "labels": [
-      "806747 effect_value #0",
-      "806747 effect_radius 806749e0 #1",
-      "806747 effect_value 806749e0 #2"
+      "806747 behaviour_metric_delta pyre_erupts",
+      "806747 behaviour_metric_delta phoenix_erupts",
+      "806747 behaviour_metric_delta no_talent_none",
+      "806747 behaviour_metric_delta ally_target_none",
+      "806747 behaviour_metric_delta amount_sp0",
+      "806747 behaviour_metric_delta amount_sp10000",
+      "806747 behaviour_metric_delta amount_spirit",
+      "806747 behaviour_metric_delta ally_27yd",
+      "806747 behaviour_metric_delta ally_36yd_none",
+      "806747 behaviour_metric_delta cap_twelve"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 806747,
@@ -4416,9 +5086,18 @@
     "spell": 806779,
     "clause": "When your Phoenix dies, it now heals all allies within $712482a1 yds equal to its maximum health.",
     "labels": [
-      "806779 effect_radius 712482e0 #0"
+      "806779 behaviour_metric_delta heal_max_health",
+      "806779 behaviour_metric_delta heal_max_health_sp10000",
+      "806779 behaviour_metric_delta one_heal",
+      "806779 behaviour_metric_delta ally_27yd",
+      "806779 behaviour_metric_delta ally_36yd_none",
+      "806779 behaviour_metric_delta no_talent_none",
+      "806779 behaviour_metric_delta replaced_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a4"
   },
   {
     "spell": 807126,
@@ -4436,39 +5115,71 @@
     "spell": 807146,
     "clause": "Increases the critical strike chance of Blaze and Ignite by $s1%",
     "labels": [
-      "807146 effect_value e0 #0"
+      "807146 behaviour_crit_rate tick_crit_rate",
+      "807146 behaviour_crit_rate ignite_crit_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r8"
   },
   {
     "spell": 807146,
     "clause": "and increases their tick rate by $807147s1%",
     "labels": [
-      "807146 effect_value 807147e0 #1"
+      "807146 behaviour_metric_delta blaze_period",
+      "807146 behaviour_metric_delta ignite_period",
+      "807146 behaviour_metric_delta infernus_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r8"
   },
   {
     "spell": 807146,
     "clause": "and reduces their durations by $s2%.",
     "labels": [
-      "807146 effect_value e1 #2"
+      "807146 behaviour_metric_delta blaze_gone",
+      "807146 behaviour_metric_delta blaze_held",
+      "807146 behaviour_metric_delta ignite_gone",
+      "807146 behaviour_metric_delta ignite_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r8"
   },
   {
     "spell": 807146,
     "clause": "Periodic critical strikes apply Sulfur Fumes.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807146 behaviour_metric_delta blaze_crit",
+      "807146 behaviour_metric_delta ignite_crit",
+      "807146 behaviour_metric_delta blaze_noncrit",
+      "807146 behaviour_metric_delta direct_crit_none"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r8"
   },
   {
     "spell": 807146,
     "clause": "Flare Bolt, Explode, or Flames of Neltharion will detonate the Sulfur Fumes to cause a Sulfuron Blast, dealing $801687s1 Fire Damage to the target",
     "labels": [
-      "807146 effect_value 801687e0 #3"
+      "807224 behaviour_metric_delta blast_flare",
+      "807224 behaviour_metric_delta blast_flare_consumed",
+      "807224 behaviour_metric_delta blast_explode",
+      "807224 behaviour_metric_delta blast_explode_consumed",
+      "807224 behaviour_metric_delta blast_neltharion",
+      "807224 behaviour_metric_delta blast_neltharion_consumed",
+      "807224 behaviour_metric_delta blast_pillar_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5"
   },
   {
     "spell": 807146,
@@ -4516,8 +5227,14 @@
   {
     "spell": 807404,
     "clause": "Each tick of Cleansing Flames now generates 5 additional Heat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807404 behaviour_metric_delta heat_talent",
+      "807404 behaviour_metric_delta heat_talent_first_tick"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5"
   },
   {
     "spell": 807509,
@@ -4530,9 +5247,13 @@
     "spell": 807509,
     "clause": "Allows your periodic effects to critically strike and increases your spell critical strike rating by $s2% of your Intellect.",
     "labels": [
-      "807509 effect_value e1 #0"
+      "807509 behaviour_metric_delta tick_crits",
+      "807509 behaviour_metric_delta crit_rating"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a10"
   },
   {
     "spell": 807510,
