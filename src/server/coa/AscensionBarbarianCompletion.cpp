@@ -558,7 +558,10 @@ public:
             player->AddSpellCooldown(712429, 0, 90000);
         }
         if (Family(info, 1, 536870912))
+        {
             talent(705162, 560946);
+            talent(500061, 805813);
+        }
         if (Family(info, 0, 268435456))
         {
             uint32 chance = player->HasAura(681466) ? 60 : player->HasAura(681063) ? 30 : 0;
