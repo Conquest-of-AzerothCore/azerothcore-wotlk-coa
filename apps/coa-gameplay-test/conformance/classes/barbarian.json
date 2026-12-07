@@ -3507,6 +3507,99 @@
       "expected_gain": 50
     },
     {
+      "spell": 705168,
+      "name": "Ancestor's Fury (Frost damage +10% while Unbridled Rage is active)",
+      "kind": "hit_ratio",
+      "variant": "frost_damage",
+      "label_suffix": "frost_damage",
+      "quote": "Unbridled Rage now also increases your Frost damage and critical strike chance by $s1%.",
+      "observe_spell": 802391,
+      "learn": [
+        802391
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 166,
+      "parts": 3,
+      "expected": 1.1,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801761,
+            1
+          ]
+        ],
+        "learn": [
+          705168
+        ]
+      },
+      "expected_source": "705168 Effect[0] aura 107 SPELLMOD_EFFECT3 (misc 23) BasePoints 9 + 1 = +10 on class mask word 0 134217728 = Unbridled Rage 801761 (SpellFamilyFlags[0]): 801761 Effect[2] is aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, misc 16 (Frost), BasePoints -1 + 1 = 0, so the Frost damage done rises from +0% to +10% while Unbridled Rage is active; Effect[1] of 705168 (aura 107 misc 23, mask word 0 2097152 = companion 801762, aura 350 misc 16) carries the critical strike half (Spell.dbc). Breath of The North 802391 (Frost, non-critical hits) at the dummy with Unbridled Rage 801761 held in both arms; the treatment learns 705168: expected ratio 1.10 against 1.00."
+    },
+    {
+      "spell": 705168,
+      "name": "Ancestor's Fury (Frost critical strike chance +10 points while Unbridled Rage is active)",
+      "kind": "metric_delta",
+      "variant": "frost_spell_crit",
+      "label_suffix": "frost_spell_crit",
+      "quote": "Unbridled Rage now also increases your Frost damage and critical strike chance by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705168,
+      "setup_actor_aura": 801761,
+      "target": "dummy",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 802391,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705168 Effect[1] aura 107 SPELLMOD_EFFECT3 (misc 23) BasePoints 9 + 1 = 10 on class mask word 0 2097152, the hidden companion 801762 'Unbridled Rage' (DurationIndex 31 = 8000 ms), whose only effect is aura 350 SPELL_AURA_ASCENSION_MOD_CRIT_CHANCE MiscValue 16 (Frost) (Spell.dbc). Owner ruling Q-bb-8 A (ADR barbarian 0013): a Barbarian who knows 705168 and gains Unbridled Rage 801761 also gains 801762 with the amount of 705168 Effect[1]. setup_actor_aura sets 801761 at the start of each phase; in the after phase 705168 is already learned, so the set (a re-application of the held aura) brings 801762. spell_done_crit_chance of Breath of The North 802391 (SchoolMask 16) at the dummy, the melee field refreshed before each read: +10 points with the talent, none without.",
+      "crit_field_refresh": true
+    },
+    {
+      "spell": 705168,
+      "name": "Ancestor's Fury (control: the melee critical chance does not move)",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Unbridled Rage now also increases your Frost damage and critical strike chance by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705168,
+      "setup_actor_aura": 801761,
+      "target": "dummy",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705168 Effect[1] aura 107 SPELLMOD_EFFECT3 (misc 23) BasePoints 9 + 1 = 10 on class mask word 0 2097152, the hidden companion 801762 'Unbridled Rage' (DurationIndex 31 = 8000 ms), whose only effect is aura 350 SPELL_AURA_ASCENSION_MOD_CRIT_CHANCE MiscValue 16 (Frost) (Spell.dbc). Owner ruling Q-bb-8 A (ADR barbarian 0013): a Barbarian who knows 705168 and gains Unbridled Rage 801761 also gains 801762 with the amount of 705168 Effect[1]. setup_actor_aura sets 801761 at the start of each phase; in the after phase 705168 is already learned, so the set (a re-application of the held aura) brings 801762. Control: the melee critical chance field takes only the Physical mask of aura 350 (StatSystem.cpp:850), so the Frost companion leaves it unchanged (gain 0).",
+      "crit_field_refresh": true
+    },
+    {
       "spell": 706354,
       "name": "Face Smasher (ability crit cuts Battle Vigor cooldown)",
       "kind": "metric_delta",

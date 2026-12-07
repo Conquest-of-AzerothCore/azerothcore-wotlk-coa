@@ -407,6 +407,9 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
         if (id == 801761 && player->HasAura(707410))
             player->CastSpell(player, 521240, true);
         if (id == 801761)
+            if (AuraEffect const* frostCritical = player->GetAuraEffect(705168, EFFECT_1))
+                player->CastCustomSpell(801762, SPELLVALUE_BASE_POINT0, frostCritical->GetAmount(), player, true);
+        if (id == 801761)
         {
             if (AuraEffect* cost = player->GetAuraEffect(707410, EFFECT_0))
                 cost->RecalculateAmount();
