@@ -5496,7 +5496,8 @@
       "setup_in_before": true,
       "setup_wait_ms": 1500,
       "cast_in_before": false,
-      "wait_ms": 4000
+      "wait_ms": 4000,
+      "disable_regeneration": true
     },
     {
       "spell": 807679,
@@ -5519,7 +5520,8 @@
       "setup_in_before": true,
       "setup_wait_ms": 1500,
       "cast_in_before": false,
-      "wait_ms": 4000
+      "wait_ms": 4000,
+      "disable_regeneration": true
     },
     {
       "spell": 802120,
@@ -6241,6 +6243,71 @@
         "spell_power": 100000
       },
       "expected_source": "DBC 300956 aura 108 SPELLMOD_DAMAGE BasePoints 14+1 = 15% ($s1) on the Ember spender mask. 572622 without and with the talent.",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 300956,
+      "name": "Alexstrasza's Gift: echo +15%",
+      "kind": "hit_ratio",
+      "variant": "echo",
+      "label_suffix": "echo",
+      "quote": "Increases the damage and healing of your Ember spenders by $s1%.",
+      "observe_spell": 567590,
+      "expected": 1.15,
+      "learn": [
+        520937,
+        567590
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            300956,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 300956 aura 108 SPELLMOD_DAMAGE BasePoints 14+1 = 15% ($s1) on the Ember spender mask (Echo of Nozdormu: family 30 word1 128). 567590 without and with the talent; talent 520937 keeps the Echo ranks known in both arms.",
       "critical": false,
       "cast_power": 1213
     },
@@ -10659,6 +10726,74 @@
     },
     {
       "spell": 802170,
+      "name": "Draconic Tempest: one more Blaze tick after one lava hit",
+      "kind": "metric_delta",
+      "variant": "extend_lava_ticks",
+      "label_suffix": "extend_lava_ticks",
+      "quote": "Your Firefall and Lava Shard now extend the duration of your Blaze on enemies by $/1000;301212s2 sec",
+      "trigger_spell": 503237,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572160,
+        "target": "dummy"
+      },
+      "before_expected": 6,
+      "expected": 13,
+      "observe_source": "Blaze 572160 lasts 15 s (DurationIndex 8), ticks every 3000 ms and once at apply (AttributesEx5 0x200 EXTRA_INITIAL_PERIOD): 6 ticks without the talent; one hit adds $/1000;301212s2 = 3 s, one tick more (7). The count is cumulative over both phases: 6, then 6 + 7.",
+      "target": "dummy",
+      "setup_casts": [
+        572160
+      ],
+      "setup_wait_ms": 1600,
+      "learn": [
+        572160,
+        503237
+      ],
+      "wait_ms": 20000,
+      "tolerance": 0,
+      "expected_gain": 7,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802170,
       "name": "Draconic Tempest: lava raises spell hit taken by 3%",
       "kind": "metric_delta",
       "variant": "hit_lava",
@@ -10738,6 +10873,74 @@
       "wait_ms": 2800,
       "tolerance": 600,
       "expected_gain": 3000,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          572160,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802170,
+      "name": "Draconic Tempest: one more Blaze tick after one firefall hit",
+      "kind": "metric_delta",
+      "variant": "extend_firefall_ticks",
+      "label_suffix": "extend_firefall_ticks",
+      "quote": "Your Firefall and Lava Shard now extend the duration of your Blaze on enemies by $/1000;301212s2 sec",
+      "trigger_spell": 572890,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572160,
+        "target": "dummy"
+      },
+      "before_expected": 6,
+      "expected": 13,
+      "observe_source": "Blaze 572160 lasts 15 s (DurationIndex 8), ticks every 3000 ms and once at apply (AttributesEx5 0x200 EXTRA_INITIAL_PERIOD): 6 ticks without the talent; one hit adds $/1000;301212s2 = 3 s, one tick more (7). The count is cumulative over both phases: 6, then 6 + 7.",
+      "target": "dummy",
+      "setup_casts": [
+        572160
+      ],
+      "setup_wait_ms": 1600,
+      "learn": [
+        572160,
+        572890
+      ],
+      "wait_ms": 20000,
+      "tolerance": 0,
+      "expected_gain": 7,
       "phase_auras": [
         [
           807389,
@@ -11291,7 +11494,7 @@
     },
     {
       "spell": 520402,
-      "name": "Death From Above: 8 to 12 ticks on the enemy beneath",
+      "name": "Death From Above: 9 to 11 ticks on the enemy beneath",
       "kind": "metric_delta",
       "variant": "ticks",
       "label_suffix": "ticks",
@@ -11303,11 +11506,11 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 8,
-      "observe_source": "Live (coa-history raw logs, 10 casts): 520403 ticks each target every 1.0 s, 7 to 11 times per cast, the last within 12 s; the tooltip period $520404T2 (0.5) is not what live did. Read 22 s after the cast.",
+      "expected": 9,
+      "observe_source": "Tooltip $520404d = 10 s over the 520403 amplitude of 1000 ms, one tick of tolerance each side (mentor M-2b-3; live: at most 11 ticks per target, none later than 12 s). The tooltip period $520404T2 (0.5 s) is a text-align candidate. Read 22 s after the cast.",
       "wait_ms": 22000,
-      "after_at_least": 8,
-      "after_at_most": 12,
+      "after_at_least": 9,
+      "after_at_most": 11,
       "target": "dummy",
       "cast_in_before": false,
       "learn": [
@@ -11328,6 +11531,88 @@
         ]
       ],
       "void_on_cast_failure": true
+    },
+    {
+      "spell": 520402,
+      "name": "Death From Above: ground areas down 3 s after the cast",
+      "kind": "metric_delta",
+      "variant": "areas_held",
+      "label_suffix": "areas_held",
+      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
+      "trigger_spell": 520402,
+      "metric": "dynamic_object_count",
+      "fields": {
+        "spell": 520403
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Setup control of areas_gone: the caster owns at least one 520403 ground area while Soar 520404 runs.",
+      "wait_ms": 3000,
+      "target": "dummy",
+      "cast_in_before": false,
+      "learn": [
+        520402
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "after_at_least": 1
+    },
+    {
+      "spell": 520402,
+      "name": "Death From Above: no ground area 12 s after the cast",
+      "kind": "metric_delta",
+      "variant": "areas_gone",
+      "label_suffix": "areas_gone",
+      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
+      "trigger_spell": 520402,
+      "metric": "dynamic_object_count",
+      "fields": {
+        "spell": 520403
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Tooltip $520404d = 10 s; live never ticks later than 12 s (M-2b-3): with no 520403 area left at 12 s nothing can tick afterwards.",
+      "wait_ms": 12000,
+      "target": "dummy",
+      "cast_in_before": false,
+      "learn": [
+        520402
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802117,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "game_time": {
+        "after": [
+          12000,
+          12600
+        ]
+      }
     },
     {
       "spell": 520402,
