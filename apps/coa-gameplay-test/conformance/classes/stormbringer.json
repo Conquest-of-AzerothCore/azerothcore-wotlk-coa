@@ -621,7 +621,7 @@
       "wait_ms": 23700,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY aura 232 MECHANIC_DURATION_MOD (EffectRadiusIndex 9 = 20 yd) and its helper 803567 Effect[1] aura 232 misc 7 (root) BasePoints 19 + 1 = +20% ($803567s2 = 20). Net 47021 (EffectMechanic 7 root, DurationIndex 18 = 20000 ms, no damage) cast by the caster at the dummy after a real Crushing Pressure and a 1600 ms wait for its area aura to reach the dummy (treatment phase), and the same cast without Crushing Pressure (control phase): the aura on the dummy is still up 11700 ms after the root (1) only under Crushing Pressure; the control reads 0 (a plain 20000 ms root is gone).",
+      "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY aura 232 MECHANIC_DURATION_MOD (EffectRadiusIndex 9 = 20 yd) and its helper 803567 Effect[1] aura 232 misc 7 (root) BasePoints 19 + 1 = +20% ($803567s2 = 20). Net 47021 (EffectMechanic 7 root, DurationIndex 18 = 20000 ms, no damage) cast by the caster at the dummy after a real Crushing Pressure and a 1600 ms wait for its area aura to reach the dummy (treatment phase), and the same cast without Crushing Pressure (control phase): the aura on the dummy is still up 23700 ms after the root (1) only under Crushing Pressure; the control reads 0 (a plain 20000 ms root is gone).",
       "setup_casts": [
         803564
       ],
@@ -732,6 +732,118 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY aura 232 MECHANIC_DURATION_MOD misc 5 (fear) BasePoints 14 + 1 = +15%: the aura 803564 itself is on the default dummy (3 yd) 2500 ms after a real self cast (its own area aura works); 0 in the control phase. Contrast with area_aura_on_dummy: the Rank 2 helper 803567 (snare and root +20%, $803567s2) is never applied."
+    },
+    {
+      "spell": 803564,
+      "kind": "metric_delta",
+      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
+      "trigger_spell": 6215,
+      "target": "dummy",
+      "target_entry": 38,
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 6215
+      },
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        803564
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "name": "Crushing Pressure (a fear on an enemy lasts 15% longer: still up 24200 ms after the cast starts)",
+      "variant": "fear_held",
+      "label_suffix": "fear_held",
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 24200,
+      "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY aura 232 MECHANIC_DURATION_MOD misc 5 (fear) BasePoints 14 + 1 = +15% (the text's single 20% is the M-4-5 text gap; the server follows the DBC). Fear 6215 (Mechanic 5, DurationIndex 18 = 20000 ms) cast at creature 38 (Defias Thug, no creature_immunities; the default dummy 36 is fear-immune, immunities -93 FEAR|HORROR) after a real Crushing Pressure and a 1600 ms wait for its area aura (treatment phase), and the same cast without it (control phase): Fear has a 1500 ms cast (CastingTimeIndex 16; the aura landed 1496 ms after the cast in stormbringer-crushing-pressure-field), so it ends 24500 ms after the cast under Crushing Pressure (23000 ms) and 21500 ms after it without: the fear is still up 24200 ms after the cast (1) only under Crushing Pressure; the control reads 0."
+    },
+    {
+      "spell": 803564,
+      "kind": "metric_delta",
+      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
+      "trigger_spell": 6215,
+      "target": "dummy",
+      "target_entry": 38,
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 6215
+      },
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        803564
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "name": "Crushing Pressure (the lengthened fear is gone 24800 ms after the cast starts)",
+      "variant": "fear_gone",
+      "label_suffix": "fear_gone",
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 24800,
+      "observe_source": "Upper bound of fear_held: the same casts, read 24800 ms after the cast starts (1500 ms cast + 23300 ms): gone (0) under Crushing Pressure as well, so the lengthening is 15% (the fear ends between 24.2 and 24.8 s after the cast), not the 20% of the root (25.5 s)."
+    },
+    {
+      "spell": 803564,
+      "name": "Crushing Pressure (the horror field 803569 reaches the enemy)",
+      "kind": "metric_delta",
+      "variant": "horror_area_aura_on_dummy",
+      "label_suffix": "horror_area_aura_on_dummy",
+      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
+      "trigger_spell": 803564,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803569
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Crushing Pressure 803564 now carries its rank-3 field 803569 (Effect[0] APPLY_AREA_AURA_ENEMY aura 232 misc 24 horror, BasePoints 14 + 1 = +15%, EffectRadiusIndex 9) like 803567: 803569 is on the default dummy (3 yd) 2500 ms after a real self cast; 0 in the control phase."
+    },
+    {
+      "spell": 705720,
+      "name": "Aviana's Blessing (threat of Gale without the passive)",
+      "kind": "threat_slope",
+      "variant": "control",
+      "label_suffix": "control",
+      "quote": "Reduces your total threat generated by $s2%",
+      "hit_spell": 570141,
+      "expected_slope": 1.0,
+      "flat": 56,
+      "settle_ms": 500,
+      "observe_source": "Control arm of 705720 Effect[1] aura 103 MOD_TOTAL_THREAT (BasePoints -31 + 1 = -30): Gale 570141 (SpellLevel 56, Nature, instant) cast once at a fresh dummy without the passive; the SpellLevel 56 initial threat of Spell.cpp:5765 is the flat part, so (threat - 56) / health lost equals 1.0."
+    },
+    {
+      "spell": 705720,
+      "name": "Aviana's Blessing (threat of Gale with the passive)",
+      "kind": "threat_slope",
+      "variant": "threat",
+      "label_suffix": "threat",
+      "quote": "Reduces your total threat generated by $s2%",
+      "hit_spell": 570141,
+      "learn": [
+        705720
+      ],
+      "expected_slope": 0.7,
+      "flat": 56,
+      "settle_ms": 500,
+      "observe_source": "$s2 = 30 (705720 Effect[1] aura 103 SPELL_AURA_MOD_TOTAL_THREAT, EffectBasePoints -31 + 1 = -30). Gale 570141 cast once at a fresh dummy after a real learn of 705720: 'reduces your total threat generated by 30%' means (threat - 56) / health lost equals 0.70 (control 1.0). Engine read for the hypothesis (not an expectation): ThreatManager::UpdateMyTempModifiers (ThreatManager.cpp:809) turns the aura into a flat _tempModifier of existing references only, at the moment the aura effect changes (SpellAuraEffects.cpp:3768)."
     }
   ],
   "player_observations": [],
