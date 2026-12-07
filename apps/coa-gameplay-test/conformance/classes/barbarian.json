@@ -7468,7 +7468,7 @@
       "cast_power": 100,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 24,
+      "trials": 20,
       "control": {
         "auras": [
           [
