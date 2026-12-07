@@ -2934,6 +2934,227 @@
       "gate_spell": 705720,
       "after_at_least": 20.0,
       "after_at_most": 90.0
+    },
+    {
+      "spell": 531512,
+      "name": "Aether Current (damage taken cancels the effect)",
+      "kind": "metric_delta",
+      "variant": "damage_cancels",
+      "label_suffix": "damage_cancels",
+      "quote": "Damage taken will cancel the effect.",
+      "trigger_spell": 500932,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 531512
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "Aether Current 531512 AuraInterruptFlags 655363 (0x1 hit by spell, 0x2 damage taken, 0x20000, 0x80000): the before phase makes a real self cast of 531512 (setup cast, no strike) and reads the aura on the caster (1); the after phase makes the same cast, then one real Light of the Naaru 41394 strike of the striker at the caster, then a harmless Gust of Wind cast, and reads the aura (0).",
+      "setup_casts": [
+        531512
+      ],
+      "setup_target": "caster",
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300
+      }
+    },
+    {
+      "spell": 806100,
+      "name": "Fog (an enemy cast out of the Fog is refused)",
+      "kind": "metric_delta",
+      "variant": "blocks_out",
+      "label_suffix": "blocks_out",
+      "quote": "Enemies are unable to target into or out of the Fog.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 0,
+      "expected": 47,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 1600,
+      "observe_source": "Fog 806100 Effect[2] PERSISTENT_AREA_AURA (radius index 14 = 8 yd, 8000 ms); AscensionStormbringerFog.cpp refuses a non-triggered hostile cast with exactly one of caster and target inside the area (SPELL_FAILED_LINE_OF_SIGHT 47). The dummy stands 12 yd away, outside the 8 yd Fog. Control phase: a real Shock 504634 at the dummy lands (no refusal, 0). Treatment phase: a real Fog at the caster first (setup cast, caster inside), then the same Shock: refused with 47.",
+      "setup_casts": [
+        806100
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "dummy_distance": 12.0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806100,
+      "name": "Fog (a target 9 yd from the centre, past the 8 yd radius, is out of reach)",
+      "kind": "metric_delta",
+      "variant": "edge_9_blocked",
+      "label_suffix": "edge_9_blocked",
+      "quote": "Concentrate elemental magic to create an $a1 yd wide cloudy barrier at your feet for $d.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 0,
+      "expected": 47,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 1600,
+      "observe_source": "Fog 806100 EffectRadiusIndex 14 = 8 yd ($a1): a real Fog at the caster, then a real Shock at a dummy 9 yd away (1 yd outside the radius) is refused with 47; the control phase without Fog reads 0.",
+      "dummy_distance": 9.0,
+      "setup_wait_ms": 1600,
+      "setup_casts": [
+        806100
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806100,
+      "name": "Fog (a target 7 yd from the centre, inside the 8 yd radius, is not cut off)",
+      "kind": "metric_delta",
+      "variant": "edge_7_lands",
+      "label_suffix": "edge_7_lands",
+      "quote": "Concentrate elemental magic to create an $a1 yd wide cloudy barrier at your feet for $d.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 1600,
+      "observe_source": "Fog 806100 radius 8 yd: a real Fog at the caster, then a real Shock at a dummy 7 yd away (1 yd inside the radius, caster and target both inside) lands: Shock hits on the dummy 1 in the control phase, 2 after the treatment cast (cumulative).",
+      "dummy_distance": 7.0,
+      "setup_wait_ms": 1600,
+      "setup_casts": [
+        806100
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806100,
+      "name": "Fog (still up 7000 ms after the cast: the barrier refuses a cast across its edge)",
+      "kind": "metric_delta",
+      "variant": "held_7000",
+      "label_suffix": "held_7000",
+      "quote": "Concentrate elemental magic to create an $a1 yd wide cloudy barrier at your feet for $d.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 0,
+      "expected": 47,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 1600,
+      "observe_source": "Fog 806100 DurationIndex 31 = 8000 ms ($d): a real Fog, 7000 ms of wait, then a real Shock at a dummy 12 yd away (outside the 8 yd radius) is refused with 47; the control phase without Fog reads 0.",
+      "dummy_distance": 12.0,
+      "setup_wait_ms": 7000,
+      "setup_casts": [
+        806100
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806100,
+      "name": "Fog (gone 8500 ms after the cast: a cast across the old edge lands)",
+      "kind": "metric_delta",
+      "variant": "gone_8500",
+      "label_suffix": "gone_8500",
+      "quote": "Concentrate elemental magic to create an $a1 yd wide cloudy barrier at your feet for $d.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 1600,
+      "observe_source": "Fog 806100 DurationIndex 31 = 8000 ms: a real Fog, 8500 ms of wait, then a real Shock at a dummy 12 yd away lands: Shock hits on the dummy 1 in the control phase, 2 after the treatment cast (cumulative).",
+      "dummy_distance": 12.0,
+      "setup_wait_ms": 8500,
+      "setup_casts": [
+        806100
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
