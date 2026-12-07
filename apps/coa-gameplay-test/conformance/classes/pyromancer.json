@@ -52175,10 +52175,10 @@
     },
     {
       "spell": 802167,
-      "name": "Grace of Alexstrasza stranger_not_immune",
+      "name": "Grace of Alexstrasza stranger_immune",
       "kind": "metric_delta",
-      "variant": "stranger_not_immune",
-      "label_suffix": "stranger_not_immune",
+      "variant": "stranger_immune",
+      "label_suffix": "stranger_immune",
       "quote": "slow and root immunity for $803411d.",
       "trigger_spell": 802167,
       "metric": "aura",
@@ -52186,8 +52186,8 @@
         "spell": 803411
       },
       "before_expected": 0,
-      "expected": 0,
-      "observe_source": "A player outside the party does not get it.",
+      "expected": 1,
+      "observe_source": "DBC: the immunity 803411 targets allies, not party members only (M-2g-5): a friendly player outside the party gets it.",
       "void_on_cast_failure": true,
       "measure_actor": "ally",
       "grouped_ally": {
@@ -54331,13 +54331,13 @@
         "spell": 853
       },
       "before_expected": 2700,
-      "expected": 4200,
-      "observe_source": "803546 e0 aura 232 mechanic 12 +50 ($803553s1). The control applies the effect without a mark; the treatment applies it 1 s into the mark of a second Pyromancer standing with the caster.",
+      "expected": 4050.0,
+      "observe_source": "803546 e0 aura 232 mechanic 12 +50 ($803553s1), judged as marked / unmarked duration. The control applies the effect without a mark; the treatment applies it 1 s into the mark of a second Pyromancer standing with the caster.",
       "void_on_cast_failure": true,
       "measure_actor": "dummy",
       "target": "dummy",
-      "wait_ms": 300,
-      "tolerance": 450,
+      "wait_ms": 50,
+      "tolerance": 0.03,
       "phase_auras": [
         [
           807389,
@@ -54376,7 +54376,8 @@
         ],
         "settle_ms": 1000
       },
-      "expire_ms": 21000
+      "expire_ms": 21000,
+      "expected_ratio": 1.5
     },
     {
       "spell": 803546,
@@ -54390,14 +54391,14 @@
       "fields": {
         "spell": 339
       },
-      "before_expected": 11700,
-      "expected": 17700,
-      "observe_source": "803546 e0 aura 232 mechanic 12 +50 ($803553s1). The control applies the effect without a mark; the treatment applies it 1 s into the mark of a second Pyromancer standing with the caster.",
+      "before_expected": 11500,
+      "expected": 17250.0,
+      "observe_source": "803546 e0 aura 232 mechanic 12 +50 ($803553s1), judged as marked / unmarked duration. The control applies the effect without a mark; the treatment applies it 1 s into the mark of a second Pyromancer standing with the caster.",
       "void_on_cast_failure": true,
       "measure_actor": "dummy",
       "target": "dummy",
       "wait_ms": 1800,
-      "tolerance": 450,
+      "tolerance": 0.03,
       "phase_auras": [
         [
           807389,
@@ -54436,7 +54437,8 @@
         ],
         "settle_ms": 1000
       },
-      "expire_ms": 21000
+      "expire_ms": 21000,
+      "expected_ratio": 1.5
     },
     {
       "spell": 803546,
@@ -60058,7 +60060,7 @@
     },
     {
       "spell": 706854,
-      "name": "A shield reaches an ally beyond the target without a cast on it",
+      "name": "A shield does not chain to an ally beyond the target",
       "kind": "metric_delta",
       "variant": "path_chain_mechanism",
       "label_suffix": "path_chain_mechanism",
@@ -60099,9 +60101,9 @@
               "spell": 706855
             },
             "before_expected": 0,
-            "expected": 1,
+            "expected": 0,
             "tolerance": 0,
-            "source": "chain jump beyond the path"
+            "source": "no chain jump beyond the path (F31)"
           },
           {
             "actors": [
@@ -60145,7 +60147,7 @@
         ]
       ],
       "expire_ms": 500,
-      "observe_source": "Code: Allies() adds the Phoenix itself, so four casts (caster, ally2, target, Phoenix); ally3 is no cast target and holds the shield through the DBC chain of 706855."
+      "observe_source": "After F31 the dive casts of 706855 do not chain: four casts (caster, ally2, target, Phoenix); ally3, no cast target, holds no shield."
     },
     {
       "spell": 706854,
@@ -63636,6 +63638,918 @@
         }
       ],
       "observe_source": "DBC ProcChance 50 ($h); attempts 5.3 s apart, past the 5 s gate."
+    },
+    {
+      "spell": 804617,
+      "name": "804617 three",
+      "kind": "metric_delta",
+      "variant": "three",
+      "label_suffix": "three",
+      "quote": "Increases the damage of Flare Bolt by $s1% for each periodic effect you have on the target.",
+      "trigger_spell": 502018,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 502018,
+        "target": "dummy"
+      },
+      "before_expected": 1000,
+      "expected": 1090,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "cast_power": 1213,
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          572160,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          502029,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          706874,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "player_spell_power": 100000,
+      "expected_ratio": 1.09,
+      "tolerance": 0.004,
+      "learn": [
+        804617
+      ],
+      "gate_spell": 502018,
+      "expire_ms": 500,
+      "observe_source": "804617 e0 3% per periodic effect of the caster: Blaze, Ignite and Infernus, additive 1 + 3 x pct."
+    },
+    {
+      "spell": 807882,
+      "name": "807882 three",
+      "kind": "metric_delta",
+      "variant": "three",
+      "label_suffix": "three",
+      "quote": "Increases the damage of Flare Bolt by $s1% for each periodic effect you have on the target.",
+      "trigger_spell": 502018,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 502018,
+        "target": "dummy"
+      },
+      "before_expected": 1000,
+      "expected": 1180,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "cast_power": 1213,
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          572160,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          502029,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          706874,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "player_spell_power": 100000,
+      "expected_ratio": 1.18,
+      "tolerance": 0.004,
+      "learn": [
+        807882
+      ],
+      "gate_spell": 502018,
+      "expire_ms": 500,
+      "observe_source": "807882 e0 6% per periodic effect of the caster: Blaze, Ignite and Infernus, additive 1 + 3 x pct."
+    },
+    {
+      "spell": 807912,
+      "name": "807912 three",
+      "kind": "metric_delta",
+      "variant": "three",
+      "label_suffix": "three",
+      "quote": "Increases the damage of Flare Bolt by $s1% for each periodic effect you have on the target.",
+      "trigger_spell": 502018,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 502018,
+        "target": "dummy"
+      },
+      "before_expected": 1000,
+      "expected": 1270,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "cast_power": 1213,
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          572160,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          502029,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          706874,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "player_spell_power": 100000,
+      "expected_ratio": 1.27,
+      "tolerance": 0.004,
+      "learn": [
+        807912
+      ],
+      "gate_spell": 502018,
+      "expire_ms": 500,
+      "observe_source": "807912 e0 9% per periodic effect of the caster: Blaze, Ignite and Infernus, additive 1 + 3 x pct."
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova: a marked stun is still up after its base 3 s",
+      "kind": "metric_delta",
+      "variant": "stun_held_past_base",
+      "label_suffix": "stun_held_past_base",
+      "quote": "and the duration of stun and root effects on them increased by $803553s1%.",
+      "trigger_spell": 853,
+      "metric": "aura",
+      "fields": {
+        "spell": 853
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Hammer of Justice lasts 3000 ms, 4500 ms under the mark: 3.8 s after the cast it is gone without the mark and still up with it.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "target": "dummy",
+      "wait_ms": 3800,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        853
+      ],
+      "ally_setup_casts": {
+        "spells": [
+          803546
+        ],
+        "learn": [
+          803546
+        ],
+        "settle_ms": 1000
+      },
+      "expire_ms": 21000
+    },
+    {
+      "spell": 92126,
+      "name": "Rebirth when the transformation ends before its 15 s",
+      "kind": "metric_delta",
+      "variant": "reborn_early_end",
+      "label_suffix": "reborn_early_end",
+      "quote": "At the end of the duration, you will be reborn.",
+      "trigger_spell": 807392,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 1000,
+      "expected": 51000,
+      "observe_source": "573220 set by fixture at 1000 health and removed right after: 573231 heals 50% (M-2g-11; live: 4 early ends of 4).",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "phase_auras": [
+        [
+          573220,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_auras": [
+        [
+          573220,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "disable_regeneration": true,
+      "tolerance": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 573231
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "one rebirth cast"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 573220
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the form ended early"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 800816,
+      "name": "Dormant heal is not critical with critical chance forced",
+      "kind": "metric_delta",
+      "variant": "crit_roll_none",
+      "label_suffix": "crit_roll_none",
+      "quote": "While dormant, it radiates healing to nearby allies for ${$706856m1*$<scalingbp>+($BH*0.728)} every $707060t2 sec.",
+      "trigger_spell": 800816,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706856,
+        "target": "ally",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "M-2g-10: live 0 critical 706856 heals of 3362; 705109 forces the roll.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "wait_ms": 3000,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 706856,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the dormant heal landed"
+          }
+        ]
+      },
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 806747,
+      "name": "Eruption is not critical with critical chance forced",
+      "kind": "metric_delta",
+      "variant": "crit_roll_none",
+      "label_suffix": "crit_roll_none",
+      "quote": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806749,
+        "target": "ally",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "M-2g-10: live 0 critical 806749 heals of 1538; 705109 forces the roll.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "after_trigger_casts": [
+        {
+          "spell": 572894,
+          "delay_ms": 3000,
+          "target_owned_entry": 50258
+        }
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 806749,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the eruption landed"
+          }
+        ]
+      },
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796,
+        572894
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 806747,
+      "name": "The forced critical roll does make a heal critical",
+      "kind": "metric_delta",
+      "variant": "crit_roll_control",
+      "label_suffix": "crit_roll_control",
+      "quote": "Using Ember Touch on your Roaring Pyre or Phoenix will cause them to erupt in flames, healing $806749i allies within $806749a1 yds for ${$806749m1+$806749ppl1+$SPI*1}, additionally scaling with Spirit.",
+      "trigger_spell": 800796,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 572894,
+        "target": "ally",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Control of the two crit_roll_none entries: Ember Touch on the ally is critical under the same fixture.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "after_trigger_casts": [
+        {
+          "spell": 572894,
+          "delay_ms": 3000,
+          "target": "ally"
+        }
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "destination_unit": "caster",
+      "cast_power": 1213,
+      "learn": [
+        800796,
+        572894
+      ],
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 806747,
+      "name": "An allied Pyromancer without the talent fuels your phoenix",
+      "kind": "metric_delta",
+      "variant": "ally_fuels_phoenix",
+      "label_suffix": "ally_fuels_phoenix",
+      "quote": "Allied Pyromancers can also fuel the fire with your Roaring Pyre and Phoenix.",
+      "trigger_spell": 807392,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 806749
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "M-2g-12 arm (a): a grouped Pyromancer without 806747 casts Ember Touch on the holder's creature; the eruption 806749 of the holder is expected.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "after_at_least": 1,
+      "after_at_most": 12,
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "ally_setup_casts": {
+        "spells": [
+          572894
+        ],
+        "target": "owned_phoenix",
+        "auras": [
+          [
+            807533,
+            3
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "bind_owned": {
+        "entry": 50258,
+        "as": "owned_phoenix",
+        "summon": 800796,
+        "summon_wait_ms": 3000
+      },
+      "learn": [
+        800796
+      ]
+    },
+    {
+      "spell": 806747,
+      "name": "A holder fuels nothing on a non-holder's phoenix",
+      "kind": "metric_delta",
+      "variant": "holder_on_stranger_phoenix_none",
+      "label_suffix": "holder_on_stranger_phoenix_none",
+      "quote": "Allied Pyromancers can also fuel the fire with your Roaring Pyre and Phoenix.",
+      "trigger_spell": 807392,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 806749
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "M-2g-12 arm (b), mirrored: the casting Pyromancer holds 806747, the owner of the creature does not: no eruption is expected.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "gate_spell": 807392,
+      "measure_actor": "ally",
+      "ally_setup_casts": {
+        "spells": [
+          572894
+        ],
+        "learn": [
+          806747
+        ],
+        "target": "owned_phoenix",
+        "auras": [
+          [
+            807533,
+            3
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "bind_owned": {
+        "entry": 50258,
+        "as": "owned_phoenix",
+        "summon": 800796,
+        "summon_wait_ms": 3000
+      },
+      "learn": [
+        800796
+      ]
+    },
+    {
+      "spell": 806747,
+      "name": "An allied Pyromancer without the talent fuels your pyre",
+      "kind": "metric_delta",
+      "variant": "ally_fuels_pyre",
+      "label_suffix": "ally_fuels_pyre",
+      "quote": "Allied Pyromancers can also fuel the fire with your Roaring Pyre and Phoenix.",
+      "trigger_spell": 807392,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 806749
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "M-2g-12 arm (a): a grouped Pyromancer without 806747 casts Ember Touch on the holder's creature; the eruption 806749 of the holder is expected.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "after_at_least": 1,
+      "after_at_most": 12,
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "ally_setup_casts": {
+        "spells": [
+          572894
+        ],
+        "target": "owned_pyre",
+        "auras": [
+          [
+            807533,
+            3
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "bind_owned": {
+        "entry": 50359,
+        "as": "owned_pyre",
+        "summon": 704278,
+        "summon_wait_ms": 1500
+      },
+      "learn": [
+        704278
+      ]
+    },
+    {
+      "spell": 806747,
+      "name": "A holder fuels nothing on a non-holder's pyre",
+      "kind": "metric_delta",
+      "variant": "holder_on_stranger_pyre_none",
+      "label_suffix": "holder_on_stranger_pyre_none",
+      "quote": "Allied Pyromancers can also fuel the fire with your Roaring Pyre and Phoenix.",
+      "trigger_spell": 807392,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 806749
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "M-2g-12 arm (b), mirrored: the casting Pyromancer holds 806747, the owner of the creature does not: no eruption is expected.",
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "gate_spell": 807392,
+      "measure_actor": "ally",
+      "ally_setup_casts": {
+        "spells": [
+          572894
+        ],
+        "learn": [
+          806747
+        ],
+        "target": "owned_pyre",
+        "auras": [
+          [
+            807533,
+            3
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "bind_owned": {
+        "entry": 50359,
+        "as": "owned_pyre",
+        "summon": 704278,
+        "summon_wait_ms": 1500
+      },
+      "learn": [
+        704278
+      ]
     }
   ],
   "player_observations": [],

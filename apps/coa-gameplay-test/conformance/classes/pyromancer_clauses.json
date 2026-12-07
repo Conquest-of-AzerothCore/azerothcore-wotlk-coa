@@ -54,12 +54,13 @@
     "clause": "At the end of the duration, you will be reborn.",
     "labels": [
       "92126 behaviour_metric_delta reborn_health",
-      "92126 behaviour_metric_delta reborn_from_aura"
+      "92126 behaviour_metric_delta reborn_from_aura",
+      "92126 behaviour_metric_delta reborn_early_end"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "w3b-a2"
+    "source_prove": "g1-ph"
   },
   {
     "spell": 92126,
@@ -918,11 +919,22 @@
     "spell": 520019,
     "clause": "Create a pyroclasm instantly consuming your Burning effects on a target to deal the two times total periodic damage plus an additional ${$PL*35} to ${$PL*35+$PL*2} over $520826d, piercing absorption effects and resistances.",
     "labels": [
-      "520019 effect_value #0",
-      "520019 effect_value #1",
-      "520019 spell_duration 520826 #2"
+      "520019 behaviour_metric_delta flat_only",
+      "520019 behaviour_metric_delta blaze_consumed_total",
+      "520019 behaviour_metric_delta blaze_removed",
+      "520019 behaviour_metric_delta other_caster_kept",
+      "520019 behaviour_metric_delta through_absorb",
+      "520019 behaviour_metric_delta through_resist",
+      "520019 behaviour_metric_delta through_resist_bare",
+      "520019 behaviour_metric_delta through_resist_control",
+      "520019 behaviour_metric_delta ticks_over_10s",
+      "520019 behaviour_metric_delta copy_no_crit",
+      "520019 behaviour_metric_delta copy_damage_done_once"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1-n1a"
   },
   {
     "spell": 520149,
@@ -2940,7 +2952,10 @@
     "spell": 706854,
     "clause": "Command your Phoenix to swoop to the target ally, shielding up to $706855x1 allies in its path with fire",
     "labels": [
-      "706854 effect_value #2"
+      "706854 behaviour_metric_delta cap_ten",
+      "706854 behaviour_metric_delta cap_ten_holders",
+      "706854 behaviour_metric_delta path_and_target",
+      "706854 behaviour_metric_delta far_beyond_none"
     ],
     "kind": "claim",
     "text_source": {
@@ -2952,7 +2967,10 @@
       "ruling": null,
       "spell": 706854,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1-w2b"
   },
   {
     "spell": 706854,
@@ -3883,9 +3901,14 @@
     "spell": 800816,
     "clause": "Command your Phoenix to go dormant for $707060d.",
     "labels": [
-      "800816 spell_duration 707060 #0"
+      "800816 behaviour_metric_delta dormant_one_at_3s",
+      "800816 behaviour_metric_delta dormant_four_at_9s",
+      "800816 behaviour_metric_delta dormant_five_at_13s"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1-w2"
   },
   {
     "spell": 800816,
@@ -3972,9 +3995,15 @@
     "spell": 801911,
     "clause": "dealing ${$801929m2+$801929ppl2+$spfi*.4} Fire Damage to enemies in your path, freeing the caster from stuns and bonds.",
     "labels": [
-      "801911 effect_value 801929e1 #1"
+      "801911 behaviour_metric_delta free_stun",
+      "801911 behaviour_metric_delta free_root",
+      "801911 behaviour_metric_delta path_damage",
+      "801911 behaviour_metric_delta path_damage_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1-c1"
   },
   {
     "spell": 572622,
@@ -4197,9 +4226,18 @@
     "spell": 802167,
     "clause": "slow and root immunity for $803411d.",
     "labels": [
-      "802167 spell_duration 803411 #1"
+      "802167 behaviour_metric_delta ally_immune",
+      "802167 behaviour_metric_delta stranger_immune",
+      "802167 behaviour_metric_delta stun_immune",
+      "802167 behaviour_metric_delta root_immune",
+      "802167 behaviour_metric_delta root_after",
+      "802167 behaviour_metric_delta slow_immune"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1-c1",
+    "reason": "M-2g-5, text-align: the immunity 803411 targets allies in the DBC, so a friendly player outside the party gets it too; the burn stays party and raid."
   },
   {
     "spell": 802168,
@@ -4429,9 +4467,14 @@
     "spell": 803546,
     "clause": "Scorch the ground around you, marking the area for $d, and pulling all enemies near you.",
     "labels": [
-      "803546 aura_duration_ms #0"
+      "803546 behaviour_metric_delta mark_held",
+      "803546 behaviour_metric_delta mark_gone",
+      "803546 behaviour_metric_delta pull"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1-sn"
   },
   {
     "spell": 803546,
@@ -4448,9 +4491,14 @@
     "spell": 803546,
     "clause": "and the duration of stun and root effects on them increased by $803553s1%.",
     "labels": [
-      "803546 effect_value 803553e0 #2"
+      "803546 behaviour_metric_delta stun_longer",
+      "803546 behaviour_metric_delta root_longer",
+      "803546 behaviour_metric_delta stun_held_past_base"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1-sn"
   },
   {
     "spell": 803546,
@@ -4660,9 +4708,19 @@
     "spell": 804617,
     "clause": "Increases the damage of Flare Bolt by $s1% for each periodic effect you have on the target.",
     "labels": [
-      "804617 effect_value e0 #0"
+      "804617 behaviour_metric_delta zero",
+      "804617 behaviour_metric_delta one",
+      "804617 behaviour_metric_delta two",
+      "804617 behaviour_metric_delta three",
+      "804617 behaviour_metric_delta other_caster",
+      "804617 behaviour_metric_delta explode_unchanged",
+      "804617 behaviour_metric_delta echo_unchanged",
+      "804617 behaviour_metric_delta blaze_tick_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1-n1a"
   },
   {
     "spell": 804662,
@@ -4692,9 +4750,15 @@
     "spell": 805378,
     "clause": "Increases the tick rate of your Phoenix Egg by $/1000;s1 sec.",
     "labels": [
-      "805378 effect_value e0 #0"
+      "805378 behaviour_metric_delta one_at_6s",
+      "805378 behaviour_metric_delta three_at_12s",
+      "805378 behaviour_metric_delta no_talent_one_at_8s",
+      "805378 behaviour_metric_delta infernus_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1-w2"
   },
   {
     "spell": 805448,
@@ -5199,8 +5263,14 @@
   {
     "spell": 807146,
     "clause": "and extending the duration of Blaze on them by 1 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807224 behaviour_metric_delta extend_ticks",
+      "807224 behaviour_metric_delta extend_duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1-n1a"
   },
   {
     "spell": 807159,
@@ -5305,17 +5375,37 @@
     "spell": 807882,
     "clause": "Increases the damage of Flare Bolt by $s1% for each periodic effect you have on the target.",
     "labels": [
-      "807882 effect_value e0 #0"
+      "807882 behaviour_metric_delta zero",
+      "807882 behaviour_metric_delta one",
+      "807882 behaviour_metric_delta two",
+      "807882 behaviour_metric_delta three",
+      "807882 behaviour_metric_delta other_caster",
+      "807882 behaviour_metric_delta explode_unchanged",
+      "807882 behaviour_metric_delta echo_unchanged",
+      "807882 behaviour_metric_delta blaze_tick_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1-n1a"
   },
   {
     "spell": 807912,
     "clause": "Increases the damage of Flare Bolt by $s1% for each periodic effect you have on the target.",
     "labels": [
-      "807912 effect_value e0 #0"
+      "807912 behaviour_metric_delta zero",
+      "807912 behaviour_metric_delta one",
+      "807912 behaviour_metric_delta two",
+      "807912 behaviour_metric_delta three",
+      "807912 behaviour_metric_delta other_caster",
+      "807912 behaviour_metric_delta explode_unchanged",
+      "807912 behaviour_metric_delta echo_unchanged",
+      "807912 behaviour_metric_delta blaze_tick_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1-n1a"
   },
   {
     "spell": 807935,
