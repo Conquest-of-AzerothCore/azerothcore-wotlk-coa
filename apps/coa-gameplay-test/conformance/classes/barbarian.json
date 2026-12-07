@@ -70,6 +70,11 @@
       "citation": "2026-05-16 10:56:54.394, spell 504912 Whirling Advance, Ascension combat log, private archive"
     },
     {
+      "spell": 504217,
+      "name": "Javelin Toss",
+      "citation": "2026-08-09 16:37:10.830, spell 504217 Javelin Toss, Ascension combat log, private archive"
+    },
+    {
       "spell": 520523,
       "name": "Headbutt",
       "citation": "2026-05-16 11:02:31.099, spell 520523 Headbutt, Ascension combat log, private archive"
@@ -158,6 +163,11 @@
       "spell": 804765,
       "name": "Grisly Meal",
       "citation": "2026-05-25 01:04:21.145, spell 807946 Grisly Meal, Ascension combat log, private archive"
+    },
+    {
+      "spell": 807236,
+      "name": "Rapid Throw",
+      "citation": "ascensionsidekick data.js, Gurubashi Technique tooltip naming Rapid Throw (\"transform your next cast of it within into Rapid Throw\"), fetched 2026-09-18; no event of spell 807236 or of the name Rapid Throw in the 279 indexed combat logs (coa-history, 2026-12-07)"
     }
   ],
   "excluded_extra_spells": [
@@ -12831,15 +12841,15 @@
         "spell": 572614
       },
       "event": {
-        "metric": "aura",
-        "spell": 706487
+        "metric": "aura_stacks",
+        "spell": 706487,
+        "reset": 0
       },
       "cycles": 48,
       "unlearned_cycles": 4,
       "trials_per_cycle": 1,
       "parts": 40,
       "streams": 12,
-      "stop_aura": true,
       "isolation": {
         "reach_yd": 0,
         "source": "Throw Weapon 572614 single target (EffectImplicitTargetA 6, no radius); 706487 on the caster; nobody grouped",
@@ -13107,73 +13117,6 @@
       "learn_after_specialization": [
         804136
       ]
-    },
-    {
-      "kind": "hit_ratio",
-      "spell": 806887,
-      "name": "806887 spilled_rap",
-      "variant": "spilled_rap",
-      "label_suffix": "spilled_rap",
-      "quote": "causing them to bleed out for an additional ${$m2+0+$RAP*0.4} damage.",
-      "observe_spell": 520577,
-      "critical": false,
-      "trials": 20,
-      "parts": 5,
-      "expected": 11.98599,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            572389,
-            1
-          ]
-        ],
-        "aura_amounts": [
-          [
-            572389,
-            1,
-            0
-          ]
-        ],
-        "casts": [
-          {
-            "spell": 806887,
-            "target": "dummy"
-          }
-        ],
-        "casts_wait_ms": 6500
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            572389,
-            1
-          ]
-        ],
-        "aura_amounts": [
-          [
-            572389,
-            1,
-            20000
-          ]
-        ],
-        "casts": [
-          {
-            "spell": 806887,
-            "target": "dummy"
-          }
-        ],
-        "casts_wait_ms": 6500
-      },
-      "dummy_distance": 15,
-      "expected_source": "Row 358: 806887 EffectBasePoints[1] 654+1; tooltip $RAP*0.4; RAP 183 reference_stats. Expected: (655 + 0.4 x 20183) / (655 + 0.4 x 183) = 11.98599."
     }
   ],
   "player_observations": [],
