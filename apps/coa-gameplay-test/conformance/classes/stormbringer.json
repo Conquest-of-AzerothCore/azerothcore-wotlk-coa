@@ -1501,6 +1501,59 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Total read 12600 ms after the cast: initial hit 645..724 plus 6 ticks of Effect[1] BasePoints 171 + DieSides 11 (172..182, no per-level term) = 1032..1092: raw 1677..1816, x1.36 = 2281..2470, band top x1.02 = 2520. 823764 and 16255 on the caster."
+    },
+    {
+      "spell": 504634,
+      "name": "Shock (the damage over time is 20% of the initial damage)",
+      "kind": "metric_delta",
+      "variant": "dot_share",
+      "label_suffix": "dot_share",
+      "quote": "plus an additional ${($560336d*1000/$560336T1)*($707058m1)}% of the initial damage over $560336d.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560336,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.2,
+      "wait_ms": 3800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shock hidden passive 707058 Effect[0] BasePoints 9 + 1 = 10 ($707058m1, percent of the initial damage per tick); the DoT 560336 lasts DurationIndex 36 = 1000 ms at Amplitude 500 ms: 1000 / 500 = 2 ticks, so the tooltip total is 2 x 10 = 20% of the initial hit. The after phase casts Shock at the dummy (823764 on the caster, 16255 -100% crit so no critical hit scales one of the two) and reads the cumulative damage of 560336 over the cumulative damage of 504634 (increments, share of the damage of one cast), 3800 ms after the start of the cast (2000 ms cast time, the hit at its end, the two ticks 500 ms apart within 1000 ms). Before: no cast, no damage (zero_base_before).",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 504634,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "tolerance": 0.01,
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
     }
   ],
   "player_observations": [],
