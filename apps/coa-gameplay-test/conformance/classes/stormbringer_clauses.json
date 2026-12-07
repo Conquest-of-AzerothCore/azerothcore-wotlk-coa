@@ -444,9 +444,17 @@
     "clause": "Shock an ally's body, revitalizing it and instantly healing them for ${$m1+0+$SP*.245}.",
     "labels": [
       "501475 effect_value e0 #0",
+      "501475 behaviour_metric_delta heal",
+      "501475 behaviour_metric_delta heal_sp"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8",
+    "dropped_labels": [
       "501475 aura_amount e0 #0"
     ],
-    "kind": "claim"
+    "reason": "C0/I-0 data label not conformant (alert/unmodelled/unmeasured); the claim is judged by its behaviour labels 501475 behaviour_metric_delta heal, 501475 behaviour_metric_delta heal_sp"
   },
   {
     "spell": 501446,
@@ -516,11 +524,13 @@
     "clause": "Calls down a massive bolt of lightning, dealing ${$m1+0+$spn*1} Nature damage.",
     "labels": [
       "501395 effect_value e0 #0",
-      "501395 hit_mean"
+      "501395 hit_mean",
+      "501395 behaviour_hit_ratio sp_slope"
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "C0/I-0 verdict"
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 500041,
@@ -922,9 +932,13 @@
     "spell": 532751,
     "clause": "dealing ${$532753m1+$532753ppl1+$spn*.55} Nature damage.",
     "labels": [
-      "532751 effect_value 532753e0 #3"
+      "532751 effect_value 532753e0 #3",
+      "532751 behaviour_hit_ratio sp_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8"
   },
   {
     "spell": 560020,
@@ -953,15 +967,33 @@
     "spell": 560020,
     "clause": "Douse an enemy, dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.571, $m1+0+$spn*0.871)} Frost damage, scaling with your critical strike rating.",
     "labels": [
-      "560020 effect_value 807111e0 #0"
+      "560020 effect_value 807111e0 #0",
+      "807111 behaviour_hit_ratio sp_slope_nature",
+      "807111 behaviour_hit_ratio sp_slope_frost",
+      "807111 behaviour_hit_ratio sp_slope_nature_only"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8"
   },
   {
     "spell": 560020,
     "clause": "Scales with modifiers to Shock.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807111 behaviour_hit_ratio brine_shock_mod",
+      "504634 behaviour_hit_ratio electric_energy_control",
+      "807111 behaviour_hit_ratio brine_shocking",
+      "807111 behaviour_hit_ratio brine_high_voltage",
+      "807111 behaviour_hit_ratio sp_slope_invoking_storms",
+      "807111 behaviour_hit_ratio sp_slope_master_elementalist",
+      "807111 behaviour_metric_delta brine_titanic_thunderbolt",
+      "807111 behaviour_metric_delta brine_lightning_cage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8"
   },
   {
     "spell": 560020,
@@ -978,9 +1010,15 @@
     "spell": 560020,
     "clause": "Blast an enemy, triggering Conduction and dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*1, $m1+0+$spn*1.5)} Frost damage, scaling with your haste rating.",
     "labels": [
-      "560020 effect_value 503359e0 #1"
+      "560020 effect_value 503359e0 #1",
+      "503359 behaviour_hit_ratio sp_slope_nature",
+      "503359 behaviour_hit_ratio sp_slope_frost",
+      "503359 behaviour_hit_ratio sp_slope_nature_only"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8"
   },
   {
     "spell": 560020,
@@ -3131,11 +3169,13 @@
     "clause": "Electrocute an enemy for ${$m1+0+$spn*0.45} Nature damage.",
     "labels": [
       "501428 effect_value e0 #0",
-      "501428 hit_mean"
+      "501428 hit_mean",
+      "501428 behaviour_hit_ratio sp_slope"
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "C0/I-0 verdict"
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 501428,
@@ -3164,12 +3204,13 @@
     "clause": "Call down a terrible beam of lightning upon an enemy, dealing ${$m1+0+$spn*1.2} Nature damage",
     "labels": [
       "567520 effect_value e0 #0",
-      "567520 hit_mean"
+      "567520 hit_mean",
+      "567520 behaviour_hit_ratio sp_slope"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "t02"
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8"
   },
   {
     "spell": 567520,
@@ -3186,19 +3227,27 @@
   {
     "spell": 567520,
     "clause": "Damage and cast time increased based on Static level.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "567520 behaviour_hit_ratio static_1_100",
+      "567520 behaviour_hit_ratio static_1_50"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8"
   },
   {
     "spell": 582304,
     "clause": "Shoot lightning at an enemy, dealing ${$m1+$sp*0.49} Nature damage,",
     "labels": [
       "582304 effect_value e0 #0",
-      "582304 hit_mean"
+      "582304 hit_mean",
+      "582304 behaviour_hit_ratio sp_slope"
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "C0/I-0 verdict"
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 582304,
@@ -3407,11 +3456,13 @@
       "504634 effect_value e0 #0",
       "504634 behaviour_metric_delta static_gain",
       "504634 behaviour_metric_delta damage_sp",
-      "504634 hit_mean"
+      "504634 hit_mean",
+      "504634 behaviour_hit_ratio sp_slope"
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "C0/I-0 verdict,p10"
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 504634,
@@ -3495,9 +3546,13 @@
     "spell": 570141,
     "clause": "Blast an enemy and up to 2 nearby enemies with a powerful gust of wind for ${$m1+0+$spn*0.42} Nature damage.",
     "labels": [
-      "570141 effect_value e0 #0"
+      "570141 effect_value e0 #0",
+      "570141 behaviour_hit_ratio sp_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8"
   },
   {
     "spell": 804038,
@@ -3785,11 +3840,13 @@
     "clause": "and dealing ${$m1+0+$spn*0.25} Nature damage to enemies in a small area around you.",
     "labels": [
       "807259 effect_value e0 #1",
-      "807259 hit_mean"
+      "807259 hit_mean",
+      "807259 behaviour_hit_ratio sp_slope"
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "C0/I-0 verdict"
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 806100,
@@ -3969,9 +4026,15 @@
     "spell": 807716,
     "clause": "Envelop enemies in the target area in water, dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.3, $m1+0+$spn*0.3)} Frost damage,",
     "labels": [
-      "807716 effect_value e0 #0"
+      "807716 effect_value e0 #0",
+      "807716 behaviour_hit_ratio sp_slope_all",
+      "807716 behaviour_hit_ratio sp_slope_frost",
+      "807716 behaviour_hit_ratio sp_slope_nature_only"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8"
   },
   {
     "spell": 807716,

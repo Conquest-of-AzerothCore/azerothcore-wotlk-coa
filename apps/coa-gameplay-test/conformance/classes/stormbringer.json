@@ -6808,7 +6808,7 @@
         ],
         [
           803102,
-          100,
+          1,
           "caster",
           "caster"
         ]
@@ -6827,7 +6827,7 @@
           2900
         ]
       },
-      "observe_source": "Arm of Thorim 567520 Effect[0] aura 12 MOD_STUN, DurationIndex 36 = 1000 ms ($570339d): the cast lasts about 1 s, the stunned state of the dummy is read at 1.6 s (inside the stun) and at 2.6 s (after it)."
+      "observe_source": "Arm of Thorim 567520 Effect[0] aura 12 MOD_STUN, DurationIndex 36 = 1000 ms ($570339d): the cast lasts about 1 s, the stunned state of the dummy is read at 1.6 s (inside the stun) and at 2.6 s (after it). Static 1: Arm of Thorim casts for 1.0 s + 0.02 s per Static (ADR 0003), so Static 1 keeps the cast near 1 s."
     },
     {
       "spell": 804833,
