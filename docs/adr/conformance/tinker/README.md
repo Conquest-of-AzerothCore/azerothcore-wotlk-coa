@@ -134,8 +134,6 @@ outside this change): add `[823764, 1, "caster", "caster"]` to the `phase_auras`
 
 ## Observations not fixed
 
-- The tooltip of Build: Mechsuit 803451 reads "draining -1 Scrap every 0 sec" (outside this class pass; no row was
-  written for it).
 - Claim 197, design D1: the Fire `hit_ratio` read of the penetration against a dummy holding a Fire resistance aura
   shows +3.9 and +4.4% against +6.36% expected; the server resist chance moves 12 to 6.4 at 14 stacks. The claim is
   carried by `titan_resist`, the gap is unexplained.
@@ -153,6 +151,10 @@ outside this change): add `[823764, 1, "caster", "caster"]` to the `phase_auras`
 - The five value links that resolved to no label and no ledger label (`560787 effect_value #0`,
   `705846 effect_value #0`, `705846 effect_value #2`, `705846 effect_radius 705847e0 #1`, `803802 effect_value
   801256e0 #1`) are removed from the class file; the class snapshot is rewritten.
+- The tooltip of the Build: Mechsuit aura 803451 read "draining -1 Scrap every 0 sec": its text prints
+  `$707474q1` (the MiscValue -1 of 707474) and `$t3` (803451 Effect[2] has no amplitude). `rev_20261207_01` streams
+  the Spell.dbc string with "draining 5 Scrap every sec", the drain of the suit 801384 (1 Scrap per 200 ms tick of
+  its Effect[2]) and the words of the 801384 text.
 
 ## Cost
 
