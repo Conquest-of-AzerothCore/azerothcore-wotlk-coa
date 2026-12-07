@@ -2995,6 +2995,8 @@ Options with a module:
   not (ADR 1174, provisional)
 - [`enemy_casts_before`](metric_delta_options/enemy_casts_before.md): the enemy player casts spells at itself once,
   before any trigger cast, for a form or lasting state the trigger needs (ADR 1113, provisional)
+- [`enemy_cast_before_trigger`](metric_delta_options/enemy_cast_before_trigger.md): the enemy player starts a
+  cast at the caster right before each trigger, for a claim on spell pushback (ADR 1622, provisional)
 - [`action_buttons`](metric_delta_options/action_buttons.md): spells put on the caster's action buttons in the
   treatment phase only, for a spell that casts from the action bar (ADR 1113, provisional)
 - [`locked_item`](metric_delta_options/locked_item.md): a locked container granted, the treatment cast aimed at it
