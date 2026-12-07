@@ -8418,6 +8418,72 @@
       "attempts": 1,
       "margin_ms": 50,
       "observe_source": "707721 Effect[0] aura 245 SPELL_AURA_MOD_AURA_DURATION_BY_DISPEL MiscValue 4 (poison) BasePoints -31 + 1 = -30% ($s1), Effect[1] aura 178 SPELL_AURA_MOD_DEBUFF_RESISTANCE MiscValue 4 BasePoints 29 + 1 = +30 (Spell.dbc). The vehicle Mutated Blood 37950 (Dispel 4 poison, DmgClass 2 melee: it goes to MeleeSpellHitResult, which never reads aura 178 (Unit.cpp:4257-4261), so the talent cannot resist its own test) is cast at the caster by the striker once before and once after the learn; the striker has a melee hit bonus of 100 and the caster's dodge and parry are zeroed. "
+    },
+    {
+      "spell": 560446,
+      "name": "Ancestral Trauma (Ancestral Strike hits +38.67% with +1000 Strength)",
+      "kind": "hit_ratio",
+      "label_suffix": "strike_hits",
+      "variant": "strike_hits",
+      "quote": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
+      "observe_spell": 802450,
+      "expected": 1.3867,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "trials": 100,
+      "min_trials": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ],
+          [
+            339000,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            339000,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ],
+          [
+            339000,
+            1
+          ],
+          [
+            560446,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            339000,
+            0,
+            1000
+          ]
+        ]
+      },
+      "expected_source": "The server's own Strength term (owner ruling Q-bb-6 = B): 0.3 x Strength added to the effect value, a documented local choice (AscensionBarbarianCompletion.cpp:279-281; docs/coa/barbarian-completion.md, Ancestral Trauma row), not a tooltip number. 802450 Ancestral Strike Effect[0] BasePoints 290 + 1; 501009 Crush Effect[2] BasePoints 533 + 1; reference Strength 86 (reference_stats); 339000 QA Test +100 Strength (aura 29, BasePoints 99 + 1); CalcValue truncates: int(291 + 25.8) = 316, int(291 + 55.8) = 346, int(534 + 25.8) = 559, int(534 + 55.8) = 589 (Spell.dbc). Read through the harness metric spell_effect_value, a readback of the server's computed effect value. Real Ancestral Strike 802450 hits (tooltip ${$m1+0+$AP*0.4}), non-critical, on the dummy: control holds QA Test 339000 set to +1000 (Strength and attack power, one attack power per Strength, StatSystem.cpp:523-526), treatment adds 560446 as an aura. Expected mean ratio (291 + 0.4 x 1379 + 0.3 x 1086) / (291 + 0.4 x 1379) = 1.3867 from Strength 86 + 1000 and attack power 379 + 1000; without the term the ratio is 1.0, with 0.2 it would be 1.2578. The weapon-speed factor (AscensionBarbarianCompletion.cpp:539-541), the done modifiers and armor multiply both arms alike. Spell penetration 823764 and the neutral enrage carrier 705213 as in the other Ancestral Strike hit_ratio entries."
     }
   ],
   "player_observations": [],
