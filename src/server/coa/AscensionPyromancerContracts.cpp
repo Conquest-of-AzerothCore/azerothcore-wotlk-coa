@@ -191,6 +191,8 @@ void ApplyContracts(SpellInfo* info)
     {
         info->AscensionIgnoreAbsorbAndResistance = true;
     }
+    if (Named(info, 802107))
+        info->AttributesEx4 |= SPELL_ATTR4_NO_CAST_LOG;
     if (id == 680370 || id == 680371)
         info->Attributes |= SPELL_ATTR0_NO_IMMUNITIES;
     for (uint32 heal : {707110, 706856, 806742, 806743, 806749, 712482})
