@@ -3171,11 +3171,22 @@
   },
   {
     "spell": 806892,
-    "clause": "Throw your ranged weapon at your enemy's legs, dealing ${$m1+0+$RAP*.365} Physical damage",
+    "clause": "Throw your ranged weapon at your enemy's legs, dealing $s1% Ranged Weapon Damage plus ${$m2}",
+    "dbc_clause": "Throw your ranged weapon at your enemy's legs, dealing ${$m1+0+$RAP*.365} Physical damage",
     "labels": [
       "806892 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_02_barbarian_client_texts.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": "Owner ruling Q-bb-11 = A (2026-12-07, Barbarian owner page): the client text of Maiming Spear ranks 2 to 7 says what the spell does, as rank 1 does; no damage change.",
+      "spell": 806892,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 806892,
@@ -3184,6 +3195,16 @@
       "806892 behaviour_cast_applies_aura slow_duration"
     ],
     "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_02_barbarian_client_texts.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 806892,
+      "dbc_differs": "no clause word differs from Spell.dbc"
+    },
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "r5"
@@ -3196,6 +3217,16 @@
       "806892 behaviour_metric_delta shared_cooldown_ends"
     ],
     "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_02_barbarian_client_texts.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 806892,
+      "dbc_differs": "no clause word differs from Spell.dbc"
+    },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "r5"
