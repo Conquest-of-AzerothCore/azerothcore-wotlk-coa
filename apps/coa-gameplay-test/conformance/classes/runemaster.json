@@ -23083,6 +23083,692 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "705562 Effect[0] aura 142 MOD_BASE_RESISTANCE_PCT misc 1, BasePoints 29 + 1 = 30% ($s1) of the item armor: the reference character holds 134 armor of which 2 x Agility 59 = 118 comes from Agility, so 16 from items and 0.30 x 16 = 4.8 more after the learn (138.8, tolerance 1: 134 without the passive)."
+    },
+    {
+      "spell": 520090,
+      "name": "520090 slow_speed",
+      "kind": "metric_delta",
+      "variant": "slow_speed",
+      "label_suffix": "slow_speed",
+      "quote": "and slows movement speed by $520110s1% for $520110d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 1.14286,
+      "expected": 0.8,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520110 Effect[0] aura 33 MOD_DECREASE_SPEED BasePoints -31 stored as -30 ($s1 = 30%): the dummy run speed rate 1.14286 (the 807823 Whisperwind base) becomes 1.14286 x 0.70 = 0.8 after the Frost Glyph unleash, unchanged in the control arm without a Glyph.",
+      "measure_actor": "dummy",
+      "tolerance": 0.002
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300582,
+      "variant": "blast_armor",
+      "label_suffix": "blast_armor",
+      "name": "300582 blast_armor",
+      "quote": "Dealing damage with Primordial Blast now reduces the affected target's armor by $520555s1% for $520555d,",
+      "trigger_spell": 502827,
+      "gate_spell": 300582,
+      "target": "dummy",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 528,
+      "expected": 506.88,
+      "tolerance": 1.0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "520555 Effect[0] aura 101 MOD_RESISTANCE_PCT misc 1 (armor), BasePoints -5 stored as -4 ($s1 = 4%) per stack: the dummy armor 528 becomes 528 x 0.96 = 506.88 after one Primordial Blast 502827 hit with 300582 learned, 528 without it (the 653223 dummy_armor base).",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300582,
+      "variant": "blast_stacks",
+      "label_suffix": "blast_stacks",
+      "name": "300582 blast_stacks",
+      "quote": "stacking $520555u times.",
+      "trigger_spell": 502827,
+      "gate_spell": 300582,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520555
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "520555 StackAmount 5: six Primordial Blast 502827 casts 1100 ms apart (cooldown reset, mana set before each) with 300582 learned leave 5 stacks of Leybreaker 520555 on the dummy, 0 without the passive.",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 502827,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 502827,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 502827,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 502827,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 502827,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560527,
+      "variant": "haste_caster",
+      "label_suffix": "haste_caster",
+      "name": "560527 haste_caster",
+      "quote": "Increases the spell haste of all party and raid members by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 560527,
+      "target": "caster",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.970874,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560527 Effect[0] aura 216 HASTE_SPELLS (area aura raid), BasePoints 2 + 1 = 3% ($s1): the caster cast speed multiplier 1 becomes 1 / 1.03 = 0.970874 after the learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560527,
+      "variant": "haste_ally",
+      "label_suffix": "haste_ally",
+      "name": "560527 haste_ally",
+      "quote": "Increases the spell haste of all party and raid members by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 560527,
+      "target": "caster",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.970874,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560527 Effect[0] aura 216 area aura raid 3%: the cast speed multiplier of a grouped ally 10 yd away becomes 1 / 1.03 = 0.970874 after the caster learns the passive, 1 before.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10.0
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560527,
+      "variant": "no_stack_haste",
+      "label_suffix": "no_stack_haste",
+      "name": "560527 no_stack_haste",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "gate_spell": 560527,
+      "target": "caster",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 0.970874,
+      "expected": 0.970874,
+      "expected_gain": 0.0,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560526 Visions is in spell_group 2000182 (exclusive same effect) with 560527 and carries the same aura 216 +3%: with 560526 learned in both phases the multiplier 1 / 1.03 = 0.970874 stays after 560527 is learned, not 1 / 1.03^2 = 0.94260.",
+      "learn": [
+        560526
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 645435,
+      "variant": "dodge",
+      "label_suffix": "dodge",
+      "name": "645435 dodge",
+      "quote": "While striking your target, your chance to dodge is increased by $645440s2%",
+      "trigger_spell": 645435,
+      "target": "dummy",
+      "metric": "dodge_chance",
+      "fields": {},
+      "before_expected": 4.88911,
+      "expected": 104.88911,
+      "expected_gain": 100.0,
+      "tolerance": 0.5,
+      "wait_ms": 900,
+      "expire_ms": 500,
+      "observe_source": "645440 Effect[1] aura 49 MOD_DODGE_PERCENT, BasePoints 99 + 1 = +100% ($645440s2): dodge chance of the caster 900 ms into a real Hurricane against the same read without the cast (base 4.88911).",
+      "dummy_distance": 5,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "cast_power": 1480
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705600,
+      "variant": "haste_after",
+      "label_suffix": "haste_after",
+      "name": "705600 haste_after",
+      "quote": "After Hurricane ends, your melee attack speed is increased by $500506s1%",
+      "trigger_spell": 645435,
+      "gate_spell": 705600,
+      "target": "dummy",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2800,
+      "expected": 2434.7826,
+      "tolerance": 2.0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "observe_source": "500506 Effect[0] aura 138 MOD_MELEE_HASTE, BasePoints 14 + 1 = 15% ($500506s1): the Riftblade main hand attack time 2800 ms becomes 2800 / 1.15 after Hurricane ends with 705600 learned (the swift_haste aura_amount entry reads 500506 at the same 2300 ms).",
+      "dummy_distance": 5,
+      "void_on_cast_failure": true,
+      "cast_power": 1480
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705600,
+      "variant": "crit_after",
+      "label_suffix": "crit_after",
+      "name": "705600 crit_after",
+      "quote": "and critical strike chance by $500506s2% for $500506d.",
+      "trigger_spell": 645435,
+      "gate_spell": 705600,
+      "target": "dummy",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 5.06742,
+      "expected": 15.06742,
+      "expected_gain": 10.0,
+      "tolerance": 0.05,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "observe_source": "500506 Effect[1] aura 290 MOD_CRIT_PERCENT, BasePoints 9 + 1 = +10 points ($500506s2) on the melee crit chance after Hurricane ends with 705600 learned.",
+      "dummy_distance": 5,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "crit_field_refresh": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705618,
+      "variant": "air_haste",
+      "label_suffix": "air_haste",
+      "name": "705618 air_haste",
+      "quote": "Air Carving: Increases your melee haste by $653253s1% for $653253d.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2090.9091,
+      "tolerance": 2.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "653253 Effect[0] aura 138 MOD_MELEE_HASTE, BasePoints 9 + 1 = 10% ($653253s1): the Engravement main hand 2300 ms becomes 2300 / 1.10 with Air Carving 653253 set as the precondition after the first read.",
+      "after_auras": [
+        [
+          653253,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707423,
+      "name": "707423 surge_speed",
+      "variant": "surge_speed",
+      "label_suffix": "surge_speed",
+      "quote": "Casting Runeshroud now increases your movement speed by $707426s1% for",
+      "trigger_spell": 500288,
+      "target": "caster",
+      "cast_in_before": true,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.7,
+      "expected": 1.225,
+      "tolerance": 0.001,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707426 Effect[0] aura 31 MOD_INCREASE_SPEED, BasePoints 74 + 1 = +75% ($707426s1) for 3 s after a real Runeshroud 500288 (own slow 0.7): the run speed rate 0.7 becomes 0.7 x 1.75 = 1.225 with 707423 learned.",
+      "gate_spell": 707423
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (lasts 15 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $801096d.",
+      "expected_ms": 15000,
+      "applied_aura": 801096,
+      "target": "caster",
+      "cast_spell": 801096,
+      "cast_target": "caster",
+      "observe_source": "801096 DurationIndex 8 = 15000 ms (SpellDuration); the aura applied by a real cast ends at 15000 ms (expiry pair)."
+    },
+    {
+      "spell": 805796,
+      "name": "Fists of Power (lasts 15 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Engrave your fists for $d,",
+      "expected_ms": 15000,
+      "applied_aura": 805796,
+      "target": "caster",
+      "cast_spell": 805796,
+      "cast_target": "caster",
+      "observe_source": "805796 DurationIndex 8 = 15000 ms (SpellDuration); the aura applied by a real cast ends at 15000 ms (expiry pair)."
+    },
+    {
+      "spell": 805796,
+      "name": "805796 fists_grant",
+      "kind": "metric_delta",
+      "variant": "fists_grant",
+      "label_suffix": "fists_grant",
+      "quote": "causing auto attacks to grant",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806982
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 300,
+      "target": "dummy",
+      "trigger_spell": 573447,
+      "measure_actor": "caster",
+      "gate_spell": 805796,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "805796 Effect[0] aura 42 PROC_TRIGGER_SPELL 806982 on auto attacks: Fists of Power cast between the phases, one swing of each Engravement weapon at the dummy grants one Earthen Fists stack each, 0 before and 2 after (the Ley Power melee_grant layout)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805796,
+      "variant": "fists_haste",
+      "label_suffix": "fists_haste",
+      "name": "805796 fists_haste",
+      "quote": "increasing melee haste by $806982s1%",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2233.0097,
+      "tolerance": 2.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "806982 Effect[0] aura 138 MOD_MELEE_HASTE, BasePoints 2 + 1 = 3% ($806982s1) per application: one Earthen Fists stack set after the first read takes the Engravement main hand 2300 ms to 2300 / 1.03.",
+      "after_auras": [
+        [
+          806982,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801096,
+      "name": "801096 radius_20",
+      "kind": "metric_delta",
+      "variant": "radius_20",
+      "label_suffix": "radius_20",
+      "quote": "drawing power from enemies within $a1 yds of you",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "trigger_spell": 801096,
+      "target": "dummy",
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "area_dummies": [
+        25
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803258
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "observe_source": "801096 Effect[0] SCRIPT_EFFECT radius index 9 = 20 yd force-casts Harvested Ley Energy 803258 once per enemy inside: a dummy at 10 yd gives 1 stack, a second dummy at 25 yd none."
+    },
+    {
+      "spell": 706531,
+      "name": "Earth, Wind, and Fire (Wild Steam, a second enemy 8.7 yd from the caster)",
+      "kind": "metric_delta",
+      "variant": "steam_in",
+      "label_suffix": "steam_in",
+      "quote": "@s:803737:0@",
+      "trigger_spell": 803737,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "area_dummies": [
+        8.7
+      ],
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803737,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803737 Effect[0] SCHOOL_DAMAGE on TARGET_UNIT_SRC_AREA_ENEMY radius index 14 = 8 yd around the caster, plus the dummy combat reach 1.275 yd (the 807823 radius entry): a second dummy 8.7 yd from the caster is struck (edge 9.275 yd)."
+    },
+    {
+      "spell": 706531,
+      "name": "Earth, Wind, and Fire (Wild Steam, a second enemy 9.8 yd from the caster)",
+      "kind": "metric_delta",
+      "variant": "steam_out",
+      "label_suffix": "steam_out",
+      "quote": "@s:803737:0@",
+      "trigger_spell": 803737,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "area_dummies": [
+        9.8
+      ],
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803737,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803737 Effect[0] SCHOOL_DAMAGE on TARGET_UNIT_SRC_AREA_ENEMY radius index 14 = 8 yd around the caster, plus the dummy combat reach 1.275 yd (the 807823 radius entry): a second dummy 9.8 yd from the caster is not struck (edge 9.275 yd)."
+    },
+    {
+      "spell": 805743,
+      "name": "Steam Conjurer (Wild Steam, a second enemy 8.7 yd from the caster)",
+      "kind": "metric_delta",
+      "variant": "steam_in",
+      "label_suffix": "steam_in",
+      "quote": "@s:803737:0@",
+      "trigger_spell": 803737,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "area_dummies": [
+        8.7
+      ],
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803737,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803737 Effect[0] SCHOOL_DAMAGE on TARGET_UNIT_SRC_AREA_ENEMY radius index 14 = 8 yd around the caster, plus the dummy combat reach 1.275 yd (the 807823 radius entry): a second dummy 8.7 yd from the caster is struck (edge 9.275 yd)."
+    },
+    {
+      "spell": 805743,
+      "name": "Steam Conjurer (Wild Steam, a second enemy 9.8 yd from the caster)",
+      "kind": "metric_delta",
+      "variant": "steam_out",
+      "label_suffix": "steam_out",
+      "quote": "@s:803737:0@",
+      "trigger_spell": 803737,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "area_dummies": [
+        9.8
+      ],
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803737,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803737 Effect[0] SCHOOL_DAMAGE on TARGET_UNIT_SRC_AREA_ENEMY radius index 14 = 8 yd around the caster, plus the dummy combat reach 1.275 yd (the 807823 radius entry): a second dummy 9.8 yd from the caster is not struck (edge 9.275 yd)."
+    },
+    {
+      "spell": 500464,
+      "name": "Guarding Rune (ally 9 yd from the rune)",
+      "kind": "metric_delta",
+      "variant": "radius_in",
+      "label_suffix": "radius_in",
+      "quote": "Inscribe a defensive rune beneath you in a $a1 yd radius,",
+      "trigger_spell": 500464,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500464
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 9.0
+      },
+      "weapon_set": "Engravement",
+      "observe_source": "500464 Effect[0] PERSISTENT_AREA_AURA radius index 45 = 10 yd (aura 87 -42 Magic damage taken) under the caster: a grouped ally 9 yd away holds the aura."
+    },
+    {
+      "spell": 500464,
+      "name": "Guarding Rune (ally 12.5 yd from the rune)",
+      "kind": "metric_delta",
+      "variant": "radius_out",
+      "label_suffix": "radius_out",
+      "quote": "Inscribe a defensive rune beneath you in a $a1 yd radius,",
+      "trigger_spell": 500464,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500464
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 12.5
+      },
+      "weapon_set": "Engravement",
+      "observe_source": "500464 Effect[0] PERSISTENT_AREA_AURA radius index 45 = 10 yd (aura 87 -42 Magic damage taken) under the caster: a grouped ally 12.5 yd away does not hold the aura."
     }
   ],
   "player_observations": [],
