@@ -1499,7 +1499,13 @@ bool Player::TeleportTo(uint32 mapid, float x, float y, float z, float orientati
 
     // don't let enter battlegrounds without assigned battleground id (for example through areatrigger)...
     if (!InBattleground() && mEntry->IsBattlegroundOrArena())
-        return false;
+    {
+        if (!IsGameMaster())
+            return false;
+
+        if (FindMap() && !FindMap()->IsBattlegroundOrArena())
+            SetEntryPoint();
+    }
 
     // pussywizard: arena spectator, prevent teleporting from arena to instance/etc
     if (GetMapId() != mapid && IsSpectator() && mEntry->Instanceable())

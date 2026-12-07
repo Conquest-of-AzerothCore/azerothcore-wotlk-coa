@@ -285,7 +285,8 @@ public:
         }
 
         MapEntry const* map = sMapStore.LookupEntry(tele->mapId);
-        if (!map || (map->IsBattlegroundOrArena() && (player->GetMapId() != tele->mapId || !player->IsGameMaster())))
+        if (!map || (map->IsBattlegroundOrArena() &&
+            (!player->IsGameMaster() || (player->InBattleground() && player->GetMapId() != tele->mapId))))
         {
             handler->SendErrorMessage(LANG_CANNOT_TELE_TO_BG);
             return false;

@@ -52,7 +52,9 @@ public:
 private:
     InstanceMap* CreateInstance(uint32 InstanceId, InstanceSave* save, Difficulty difficulty, Player* player);
     BattlegroundMap* CreateBattleground(uint32 InstanceId, Battleground* bg);
+    BattlegroundMap* FindOrCreateGameMasterBattleground();
 
     InstancedMaps m_InstancedMaps;
+    uint32 _gameMasterBattlegroundInstanceId{0};
 };
 #endif
