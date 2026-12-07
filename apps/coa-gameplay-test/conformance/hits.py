@@ -70,6 +70,7 @@ CAST_MODEL_AURAS = 'model_auras'
 CAST_AURA_READS = 'cast_aura_reads'
 HIT_LOCATION_KEYS = ('map', 'x', 'y', 'z', 'o')
 WEAPON_SCHOOL_PERCENTS = 'weapon_school_percents'
+UNTOKENED_WEAPON_FLATS = 'untokened_weapon_flats'
 PLAIN_WEAPON_HITS = 'plain_weapon_hits'
 PLAIN_WEAPON_DAMAGE_PHRASE = re.compile(r'(?<!%\s)\bWeapon Damage\b')
 DRAIN_MS = 3000
@@ -779,6 +780,7 @@ def rank_hit(class_file: dict, rank_id: int, caster: CasterStats, target: Target
     full_readout = read_tooltip(records.dbc, rank_id, caster)
     readout = full_readout if learned is None else Readout(
         [value for value in full_readout.values if value.spell_id != learned], full_readout.unreadable)
+    readout = with_untokened_weapon_flat(class_file, records, rank_id, facts.effects, readout, caster.level)
     description = records.field('Spell', rank_id, 'Description[enUS]') or ''
     composite = None
     if rank_id in class_file.get('weapon_school_hits', ()):
@@ -944,6 +946,26 @@ def with_literal_weapon_percent(class_file: dict, records: Records, rank_id: int
     if description != streamed.description or not re.search(rf'(?<![\d.$]){re.escape(literal)}', description):
         raise Unmodelled(f'the streamed text of {rank_id} in {source} shows no literal {literal}')
     shown = Displayed(literal, float(percent), weapon_effects[0], 'percent', rank_id)
+    return Readout([*readout.values, shown], readout.unreadable)
+
+
+def with_untokened_weapon_flat(class_file: dict, records: Records, rank_id: int, effects: Sequence[int],
+                               readout: Readout, level: int) -> Readout:
+    entry = class_file.get(UNTOKENED_WEAPON_FLATS, {}).get(str(rank_id))
+    if entry is None:
+        return readout
+    effect, source = entry.get('effect'), entry.get('source')
+    if set(entry) != {'effect', 'source'} or not isinstance(source, str) or not source.strip():
+        raise ValueError(f'{UNTOKENED_WEAPON_FLATS} {rank_id} names effect and a non-blank source, not {sorted(entry)}')
+    if type(effect) is not int or effect not in EFFECTS or effect >= len(effects):
+        raise ValueError(f'{UNTOKENED_WEAPON_FLATS} {rank_id} needs an effect index of the spell, not {effect!r}')
+    if effects[effect] not in WEAPON_FLAT_EFFECTS:
+        raise Unmodelled(f'{UNTOKENED_WEAPON_FLATS} {rank_id} effect {effect} is effect type {effects[effect]}, '
+                         f'not a flat weapon effect')
+    if any(value.effect_index == effect for value in readout.values):
+        raise Unmodelled(f'{rank_id} shows effect {effect} as a token, so {UNTOKENED_WEAPON_FLATS} cannot supply it')
+    points = effect_points(records, rank_id, effect, level)
+    shown = Displayed(f'{rank_id} effect {effect} points {points}', float(points), effect, 'flat', rank_id)
     return Readout([*readout.values, shown], readout.unreadable)
 
 

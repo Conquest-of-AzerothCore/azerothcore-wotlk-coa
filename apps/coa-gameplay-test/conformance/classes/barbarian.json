@@ -168,6 +168,11 @@
       "spell": 807236,
       "name": "Rapid Throw",
       "citation": "ascensionsidekick data.js, Gurubashi Technique tooltip naming Rapid Throw (\"transform your next cast of it within into Rapid Throw\"), fetched 2026-09-18; no event of spell 807236 or of the name Rapid Throw in the 279 indexed combat logs (coa-history, 2026-12-07)"
+    },
+    {
+      "spell": 520541,
+      "name": "Spite",
+      "citation": "AscensionBarbarianAbilities.cpp:213 aura_ascension_barbarian_volley casts 520541 three times per 707584 cast (no combat-log event: coa-history spell 520541 reads 0 events in 279 logs)"
     }
   ],
   "excluded_extra_spells": [
@@ -15285,6 +15290,529 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "806892 Effect[2] movement slow -50% ($s3, Spell.dbc): dummy run_speed_rate 0.50 after the hit."
+    },
+    {
+      "spell": 712467,
+      "name": "Spirit of War (the enemy mage's spell pushback +20%)",
+      "kind": "metric_delta",
+      "variant": "enemy_pushback",
+      "label_suffix": "enemy_pushback",
+      "quote": "and increasing their spell pushback from casting by $s3%.",
+      "trigger_spell": 802450,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "enemy_player_class": 8,
+      "measure_actor": "enemy",
+      "setup_only_after": true,
+      "setup_casts": [
+        712467
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "enemy_cast_before_trigger": {
+        "spell": 116,
+        "lead_ms": 800
+      },
+      "metric": "cast_pushback_ms",
+      "fields": {},
+      "before_expected": 500,
+      "expected": 1100,
+      "expected_gain": 600,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "712467 Effect[2] aura 149 SPELL_AURA_REDUCE_PUSHBACK, area aura on enemies, BasePoints -21 + 1 = -20 ($s3; Spell.dbc). Spell::Delayed (Spell.cpp) pushes a player's cast back by 500 ms changed by that aura's percent, at most by the cast time already spent; creatures take no pushback (Unit.cpp, victim->IsPlayer()). The PvP-flagged enemy mage starts Frostbolt 116 (1300 ms, InterruptFlags 15 with PUSH_BACK) at the caster and Ancestral Strike 802450 lands 800 ms into it; cast_pushback_ms is the enemy's cumulative pushback from SMSG_SPELL_DELAYED: 500 ms without the Spirit, 600 ms more with it. Reg's Hit 984948 keeps the strike from missing."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 806892,
+      "name": "Maiming Spear (ranged attack power term 0.365)",
+      "variant": "rap_slope",
+      "label_suffix": "rap_slope",
+      "quote": "Throw your ranged weapon at your enemy's legs, dealing ${$m1+0+$RAP*.365} Physical damage",
+      "expected": 0.365,
+      "observe_spell": 806892,
+      "learn": [
+        806892
+      ],
+      "trials": 40,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            1,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            1,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "ranged_attack_power",
+        "coefficient": 0.365,
+        "source": "tooltip ${$m1+0+$RAP*.365} of Maiming Spear 806892",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Maiming Spear 806892 tooltip ${$m1+0+$RAP*.365} (row 292; c0 readback alert 105.23 against 171.795). Two ranged attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[1] aura 124 set to 1000 (control) and 3000 (treatment), melee attack power held equal (Effect[0] untouched); the per-hit difference of non-critical 806892 hits at the dummy is judged against 0.365 x the read ranged attack power difference x the damage-done factor x the armor factor read before every cast (ADR 1618). Spell penetration 823764 in both arms. Spell.dbc: Effect[0] WEAPON_PERCENT_DAMAGE 100%, Effect[1] NORMALIZED_WEAPON_DMG 120, so a weapon-only server slope would read RAP/14 x 2.8 = 0.2 per point."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 805997,
+      "name": "Puncture Wound bleed (ranged attack power term 0.055 per tick)",
+      "variant": "bleed_rap_slope",
+      "label_suffix": "bleed_rap_slope",
+      "quote": "Critical strikes with Spears now causes enemies to bleed for ${($804143d*1000/$804143t1)*($804143m1*$<scalingbp>+$RAP*0.055)} over $804143d.",
+      "expected": 0.055,
+      "observe_spell": 804143,
+      "cast_spell": 560558,
+      "cast_wait_ms": 6500,
+      "learn": [
+        560558,
+        805997
+      ],
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            1,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            1,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "ranged_attack_power",
+        "coefficient": 0.055,
+        "source": "tooltip $RAP*0.055 per tick of 804143 in 805997",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "805997 tooltip ($804143m1*$<scalingbp>+$RAP*0.055) per 804143 tick (row 363); 804143 Effect[0] aura 3 PERIODIC_DAMAGE amplitude 2000, 6000 ms (Spell.dbc); a forced ranged crit of Barbed Spear 560558 casts 804143 (AscensionBarbarianEvents.cpp:189, :270). Two ranged attack powers: QA Test 10031 Effect[1] aura 124 at 1000 (control) and 3000 (treatment), melee attack power held; per-tick difference of non-critical 804143 ticks against 0.055 x the read ranged attack power difference x the damage-done factor read before every cast (ADR 1618). Spell penetration 823764 in both arms."
+    },
+    {
+      "spell": 805997,
+      "name": "Puncture Wound bleed total (base points x scalingbp plus RAP x 0.055, 3 ticks)",
+      "kind": "metric_delta",
+      "variant": "bleed_total",
+      "label_suffix": "bleed_total",
+      "quote": "Critical strikes with Spears now causes enemies to bleed for ${($804143d*1000/$804143t1)*($804143m1*$<scalingbp>+$RAP*0.055)} over $804143d.",
+      "trigger_spell": 560558,
+      "gate_spell": 805997,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804143,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 694.55,
+      "expected_gain": 694.55,
+      "tolerance": 3.5,
+      "wait_ms": 7500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected_source": "805997 tooltip ${($804143d*1000/$804143t1)*($804143m1*$<scalingbp>+$RAP*0.055)} read by the conformance tooltip reader at the Barbarian reference stats: 3 x (211 x 0.9874 + 183 x 0.055) = 655.24 (804143 BasePoints 210 + 1, scalingbp 0.9874 at level 60, amplitude 2000 over 6000 ms, Spell.dbc), times the Barbarian known aura 887000 +6% damage = 694.55; tolerance 3.5 (0.5%) covers the per-tick integer truncation (3 x 231 = 693). 804143 is a bleed (no armor; the slope entry bleed_rap_slope read 289 per tick at 1183 ranged attack power = (208 + 65.07) x 1.06).",
+      "observe_source": "A forced ranged crit of Barbed Spear 560558 with 805997 learned casts 804143 on the dummy (AscensionBarbarianEvents.cpp:189, :270); its 3 ticks are summed by spell_damage_total. The read waits 7500 ms after the cast: the spear's flight delays the first tick, and 6400 ms read 2 ticks (462)."
+    },
+    {
+      "spell": 805804,
+      "kind": "metric_delta",
+      "quote": "Melee auto attacks extend the duration of this effect by $/1000;805806S1 sec, up to a maximum of $805807d.",
+      "trigger_spell": 805804,
+      "gate_spell": 805804,
+      "gate_cast": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          6560,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805804
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "learn": [
+        805804
+      ],
+      "name": "Ramhorn Rage (auto attacks extend it: alive 13.6 s after the cast)",
+      "variant": "cap_held",
+      "label_suffix": "cap_held",
+      "attack_swings": 3,
+      "post_swing_wait_ms": 2000,
+      "expected": 1,
+      "expected_gain": 1,
+      "observe_source": "805804 DurationIndex 27 = 3000 ms; 805807 DurationIndex 8 = 15000 ms ($805807d); each melee auto attack extends 805804 by 2000 ms until its start duration plus the extensions reach the 805807 duration (AscensionBarbarianEvents.cpp:120-132 ExtendLimited, :206 auto-attack gate, :296). Attack-speed fixture (row 337, tool item T5, data only): LeCraft Test Spell Haste 6560 Effect[1] aura 192 MOD_MELEE_RANGED_HASTE +200% (Spell.dbc) set on the caster in both phases, so the 3600 ms weapon swings every 1200 ms and each swing adds more than it costs; without it the aura dies near 9 s (3000 + 2000 per 3600 ms swing). Held arm: read about 13600 ms after the cast (500 + 300 + 3 x 3600 swing wait + 2000 after stopping): alive only through the extensions (base 3000 ms)."
+    },
+    {
+      "spell": 805804,
+      "kind": "metric_delta",
+      "quote": "Melee auto attacks extend the duration of this effect by $/1000;805806S1 sec, up to a maximum of $805807d.",
+      "trigger_spell": 805804,
+      "gate_spell": 805804,
+      "gate_cast": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          6560,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805804
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "learn": [
+        805804
+      ],
+      "name": "Ramhorn Rage (extensions capped at 15 s: gone 16 s after the cast while swinging past 15 s)",
+      "variant": "cap_ends",
+      "label_suffix": "cap_ends",
+      "attack_swings": 4,
+      "post_swing_wait_ms": 800,
+      "expected": 0,
+      "observe_source": "805804 DurationIndex 27 = 3000 ms; 805807 DurationIndex 8 = 15000 ms ($805807d); each melee auto attack extends 805804 by 2000 ms until its start duration plus the extensions reach the 805807 duration (AscensionBarbarianEvents.cpp:120-132 ExtendLimited, :206 auto-attack gate, :296). Attack-speed fixture (row 337, tool item T5, data only): LeCraft Test Spell Haste 6560 Effect[1] aura 192 MOD_MELEE_RANGED_HASTE +200% (Spell.dbc) set on the caster in both phases, so the 3600 ms weapon swings every 1200 ms and each swing adds more than it costs; without it the aura dies near 9 s (3000 + 2000 per 3600 ms swing). End arm: swings continue until about 15200 ms after the cast and the read comes at about 16000 ms: an uncapped aura would still hold; the two arms bracket the cap between 13.6 and 16 s."
+    },
+    {
+      "spell": 805804,
+      "kind": "metric_delta",
+      "name": "Ramhorn Rage (a grouped ally receives the regeneration aura 805843)",
+      "variant": "ally_regen_aura",
+      "label_suffix": "ally_regen_aura",
+      "quote": "increasing their health regeneration by $805843s3%",
+      "trigger_spell": 805804,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 805843
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805804 Ramhorn Rage Effect[0..2] TargetA 56 (party and raid, caster included), EffectRadiusIndex 14 (Spell.dbc); each 805804 aura applied adds 805843 to its holder (AscensionBarbarianCompletion.cpp:395) and removes it with 805804 (:439). 805843 Effect[2] aura 88 SPELL_AURA_MOD_HEALTH_REGEN_PERCENT BasePoints 99 + 1 = +100% ($805843s3). A grouped ally 3 yd from the caster reads 805843 before and after a real cast of 805804 (cast once, after the before read); the regeneration it gives is judged by regen_ratio."
+    },
+    {
+      "spell": 805804,
+      "kind": "regen_tick_ratio",
+      "name": "Ramhorn Rage (health regeneration tick x2 under 805843)",
+      "variant": "regen_ratio",
+      "label_suffix": "regen_ratio",
+      "quote": "increasing their health regeneration by $805843s3%",
+      "aura": 805843,
+      "aura_source": "the aura each Ramhorn Rage 805804 aura adds to its holder, AscensionBarbarianCompletion.cpp:395; its grant to a grouped ally is read by ally_regen_aura",
+      "expected_ratio": 2.0,
+      "start_health": 500,
+      "reads": 24,
+      "read_ms": 500,
+      "observe_source": "Tooltip $805843s3 = 100 (805843 Effect[2] aura 88 SPELL_AURA_MOD_HEALTH_REGEN_PERCENT BasePoints 99 + 1, Spell.dbc): health regeneration x2. Player::RegenerateHealth adds one truncated amount every 2000 ms out of combat (Player.cpp:1921, 2178: the aura 88 total multiplies the spirit part); the caster's health is set to 500 and read every 500 ms, 24 times, in three arms (without, with, without 805843 set by the harness): each rise is one tick. Reference search 2026-12-07: coa-history spell 805843: 98 SPELL_AURA_APPLIED in 1 log (49 on players, 49 on minions), as many as 805804's 98, so live gave 805843 with each Ramhorn Rage aura; regeneration ticks leave no combat-log event, so the tick size has no live read."
+    },
+    {
+      "spell": 572799,
+      "name": "Drunken Frenzy (Unbridled Rage: Honored Ancestor Physical damage +15%)",
+      "kind": "hit_ratio",
+      "variant": "ancestor_physical",
+      "label_suffix": "ancestor_physical",
+      "quote": "Unbridled Rage now increases your Honored Ancestor's Physical damage by $804771s1% for $804771d.",
+      "expected": 1.15,
+      "observe_spell": 804756,
+      "caster_entry": 51265,
+      "cast_spell": 500453,
+      "cast_power": 100,
+      "cast_wait_ms": 1500,
+      "learn": [
+        500453,
+        801761,
+        804834,
+        2641
+      ],
+      "warmup": [
+        804834
+      ],
+      "control": {
+        "casts": [
+          {
+            "spell": 801761,
+            "target": "caster",
+            "power": 100
+          }
+        ]
+      },
+      "treatment": {
+        "learn": [
+          572799
+        ],
+        "casts": [
+          {
+            "spell": 801761,
+            "target": "caster",
+            "power": 100
+          }
+        ],
+        "gate": {
+          "casts": [
+            801761
+          ],
+          "aura": 804771,
+          "entry": 51265,
+          "within_ms": 2000
+        },
+        "retire": {
+          "casts": [
+            2641
+          ],
+          "entry": 51265,
+          "within_ms": 3000
+        }
+      },
+      "critical": false,
+      "trials": 12,
+      "void_on_cast_failure": true,
+      "expected_source": "Tooltip $804771s1 = 15 (804771 Drunken Frenzy Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 1 Physical, BasePoints 14 + 1; DurationIndex 1, $804771d; Spell.dbc): x1.15 on the Honored Ancestor's Physical damage. With 572799 known, a cast of Unbridled Rage 801761 casts 804771 on the Honored Ancestor 51265 (AscensionBarbarianCompletion.cpp:553-555). Observed hit: Ancestral Whirl 804756 (Effect[0] SCHOOL_DAMAGE BasePoints 14 + 1, DieSides 1, DmgClass 2 melee, SchoolMask 1 Physical), which the Ancestor casts at itself after each non-triggered Barbaric Whirl 500453 (AscensionBarbarianAbilities.cpp:150-152). Both arms cast Unbridled Rage before every Whirl; the treatment arm learns 572799, first asserts the Ancestor holds 804771 after a real Unbridled Rage (gate), and the Ancestor is dismissed (Dismiss Pet 2641, retire) and called again by the treatment warmup. Magnitude fixture: Increase Damage 37643 (Effect[0] aura 79 MiscValue 127, BasePoints 499 + 1 = +500%, Spell.dbc) is set on the Ancestor before every observed cast in both arms, so its 15-point hit reads near 84 and one truncated point is about 1% (without it two runs read 14 and 16, where a point is 7% and the stated 15% could not be told from 10%); aura 79 totals multiply (Unit::GetTotalAuraMultiplier, Unit.cpp:11700), so the ratio of the arms stays 1.15.",
+      "owned_auras": [
+        [
+          37643,
+          1,
+          51265
+        ]
+      ]
+    },
+    {
+      "spell": 804748,
+      "kind": "metric_delta",
+      "trigger_spell": 804748,
+      "target": "ally",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Ancestral Keg (a grouped mage ally's keg tick restores its mana)",
+      "variant": "keg_ally_mana",
+      "label_suffix": "keg_ally_mana",
+      "quote": "Place a keg on the ground for $d that allies can use to restore their health and mana.",
+      "measure_actor": "ally",
+      "ally_player": {
+        "class": 8,
+        "power": 0
+      },
+      "use_gameobject_after": {
+        "entry": 9000118,
+        "uses": 1,
+        "gap_ms": 1000,
+        "user": "ally"
+      },
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 572066,
+        "target": "ally"
+      },
+      "expected": 1,
+      "wait_ms": 3500,
+      "observe_source": "804748 Ancestral Keg Effect[0] 50 TRANS_DOOR places gameobject 9000118 (type 22 spellcaster, Data0 570762; rev_20260930_80_barbarian_ancestral_keg_use_spell.sql), DurationIndex 9 = 30000 ms ($d). 570762 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 2000 ms of 572066 (Effect[0] HEAL_PCT 4, Effect[1] ENERGIZE_PCT 4 MiscValue 0 = mana; Spell.dbc). A grouped mage ally (ally_player class 8, mana set to 0 each phase, regeneration off; ADR 1619) uses the caster's keg 1000 ms after the cast; its 572066 energize events (spell_energize_count) 3500 ms after the use: the first 2000 ms tick. The health half is keg_ally_heal (lot S2)."
+    },
+    {
+      "spell": 705234,
+      "kind": "metric_delta",
+      "quote": "Increases the critical strike chance of Spears and Berserker Axe by $s1% against bleeding targets.",
+      "trigger_spell": 560558,
+      "gate_spell": 705234,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 504217,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Frothing Savage (Javelin Toss critical strike chance on a bleeding dummy)",
+      "variant": "bleed_crit",
+      "label_suffix": "bleed_crit",
+      "phase_auras": [
+        [
+          782801,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "expected": 8,
+      "expected_gain": 8,
+      "observe_source": "705234 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS BasePoints 7 + 1 = 8 ($s1), MiscValueB 18 (bleeding state); AscensionBarbarianCompletion.cpp:105-108 sets ASCENSION_STATE_MASKED_CRIT and the class mask word0 5120 (Javelin Toss 504217 SpellFamilyFlags[0] 1024). The conditional modifier is added in Unit::SpellTakenCritChance (Unit.cpp, ASCENSION_CONDITIONAL_CRIT_CHANCE), which spell_taken_crit_chance reads after Player::SpellDoneCritChance; the gain does not depend on the attack type of the done part. Spear Shards 782801 (Mechanic 15 bleed, aura 3, 3000 ms; Spell.dbc) set on the dummy by the caster makes it a bleeding target. The dummy holds 782801 in both phases; the caster's Javelin Toss 504217 crit chance against it is read before (705234 unknown) and after a real learn: gain 8 points."
+    },
+    {
+      "spell": 705234,
+      "kind": "metric_delta",
+      "quote": "Increases the critical strike chance of Spears and Berserker Axe by $s1% against bleeding targets.",
+      "trigger_spell": 560558,
+      "gate_spell": 705234,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 504217,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Frothing Savage (no gain on a dummy that is not bleeding)",
+      "variant": "plain_crit",
+      "label_suffix": "plain_crit",
+      "expected": 0,
+      "expected_gain": 0,
+      "observe_source": "705234 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS BasePoints 7 + 1 = 8 ($s1), MiscValueB 18 (bleeding state); AscensionBarbarianCompletion.cpp:105-108 sets ASCENSION_STATE_MASKED_CRIT and the class mask word0 5120 (Javelin Toss 504217 SpellFamilyFlags[0] 1024). The conditional modifier is added in Unit::SpellTakenCritChance (Unit.cpp, ASCENSION_CONDITIONAL_CRIT_CHANCE), which spell_taken_crit_chance reads after Player::SpellDoneCritChance; the gain does not depend on the attack type of the done part. Spear Shards 782801 (Mechanic 15 bleed, aura 3, 3000 ms; Spell.dbc) set on the dummy by the caster makes it a bleeding target. Control: no bleed on the dummy in either phase; the same read gains 0."
+    },
+    {
+      "spell": 705235,
+      "name": "Brutal Form (Born in Blood Agility term direction)",
+      "kind": "power_term_direction",
+      "quote": "allows its healing to scale with your Agility",
+      "talent": 705235,
+      "cast_spell": 560521,
+      "sample": "heal",
+      "power_metric": "agility",
+      "power_aura": 300111,
+      "power_stacks": 3,
+      "power_aura_source": "QA Test +100 Agility 300111: Effect[0] aura 29 SPELL_AURA_MOD_STAT, MiscValue 1 (Agility), EffectBasePoints[0] 99 (+100 per stack), StackAmount 500; 3 stacks = +300 Agility",
+      "power_companions": [
+        {
+          "spell": 530003,
+          "stacks": 1,
+          "source": "Raid Debuff 3 (70) 530003: Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER, EffectBasePoints[0] -313 (-312); with 9141 it cancels the +300 attack power that +300 Agility gives a Barbarian (melee attack power 3 x level + Strength + Agility - 20, StatSystem.cpp:523-525; the reference_stats 379 = 180 + 86 + 133 - 20), so the attack power read stays equal in every arm and the 0.05 attack power term of Born in Blood (AscensionBarbarianCompletion.cpp:316-317) does not move the control arms"
+        },
+        {
+          "spell": 9141,
+          "stacks": 1,
+          "source": "Attack Power 12 9141: Effect[0] aura 99, Effect[1] aura 124, EffectBasePoints 11 (+12): -312 + 12 = -300 attack power"
+        }
+      ],
+      "casts": 12,
+      "cast_wait_ms": 4300,
+      "label_suffix": "agility_heal",
+      "variant": "agility_heal",
+      "observe_source": "The server adds Agility x 0.1 to effect 0 of Born in Blood 560521 while 705235 is known (AscensionBarbarianCompletion.cpp:314-315), a value with no tooltip source, not judged. Born in Blood 560521: instant self cast, no cost, Effect[0] aura 8 PERIODIC_HEAL amplitude 1000 ms, Effect[1] aura 24 PERIODIC_ENERGIZE, 4000 ms (Spell.dbc); 705235 raises the tick rate by 25% (AscensionBarbarianCompletion.cpp:476-481) and lets the heals crit (Effect[0] aura 286), so the sample of a cast is its mean non-critical heal (sample heal, ADR 1620), not its total. cast_wait_ms 4300 lets each 4000 ms aura end before the next cast. Agility fixture: +300 Agility with the attack power held equal (power_companions); the Agility and the attack power are read before and after each arm, and a fixture that moves inside an arm voids the run. Reference search 2026-12-07: coa-history spell 560521: 102721 SPELL_PERIODIC_HEAL events in 43 logs, 0 crits, mean 111; 705235: 0 events in 279 logs (passive). Direction only (no figure judged), the Felsworn 574145 shape (mentor D-94, B-PTD)."
     }
   ],
   "player_observations": [],
@@ -15970,5 +16498,11 @@
     {
       "spell": 805810
     }
-  ]
+  ],
+  "untokened_weapon_flats": {
+    "520541": {
+      "effect": 0,
+      "source": "Spell.dbc 520541 Effect[0] NORMALIZED_WEAPON_DMG BasePoints 0 DieSides 1 (1 point), inside Effect[1] WEAPON_PERCENT_DAMAGE 125%; Description shows only $s2 (ADR 1617)"
+    }
+  }
 }

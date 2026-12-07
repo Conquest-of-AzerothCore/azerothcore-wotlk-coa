@@ -69,6 +69,12 @@ Options (ADR 1269; without them the scenario, model and verdict text stay byte-i
   gone after the strike and the strike logged once; the model metric is `spell_absorb_total`. The strike must exceed
   the largest barrier (state the margin in the entry); an unbroken barrier is no sample. It proves the direction only,
   not that the barrier absorbs damage.
+- `sample: "heal"` (ADR 1620, provisional): the hit spell (`hit_spell`, default `cast_spell`) carries
+  `SPELL_EFFECT_HEAL` or `SPELL_AURA_PERIODIC_HEAL`; `cast_spell` is cast on the caster, and each cast reads the hit
+  spell's `spell_heal_total` and `spell_heal_count` on the caster with `critical: false`. The sample of a cast is its
+  healing over its non-critical heals since the previous cast (the mean non-critical heal of that cast), so a heal over
+  time whose tick count changes with the talent stays comparable; a cast without a non-critical heal is no sample. It
+  refuses `strike_spell` and `refill_spell`; the model metric is `spell_heal_total`.
 
 Sun Cleric: Sun's Gift 680656 on Horusath Blast 572801, Attack Power 980 35785, beeg spellpen 823764 in every arm
 (mentor D-106: direction only; the server's 0.25 x AP is unsourced and not judged).
@@ -76,6 +82,9 @@ Sun Cleric: Sun's Gift 680656 on Horusath Blast 572801, Attack Power 980 35785, 
 Felsworn (ADR 1269): Felcaked Blades 574145 and Felblade 574146 on Sargeron Smite 802060, Twin Slice 801901 (read on
 808303) and Fel Fireball 801312, +300 Agility with the attack power held equal; Pure Hatred 803478 on Hateforged
 Barrier 707527 with Infernal Constitution 805256, Ray of Pain 54416 and Full Heal 17683.
+
+Barbarian (ADR 1620): Brutal Form 705235 on Born in Blood 560521 (`sample: "heal"`), +300 Agility with the attack
+power held equal (530003 and 9141).
 
 Guardian (ADR 1540): Footman's Call 705376 on Pulverize 800311, QA Test +100 Block Value 10037 at 10 stacks (+1000
 block value), `power_settle_ms` 1100 for the 1 s refresh of 707662's dynamic amount. Ram 573211 (ADR 1542): its own
