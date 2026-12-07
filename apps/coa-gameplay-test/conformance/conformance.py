@@ -24,6 +24,7 @@ from extra_spells import REPOSITORY, UPDATES_ROOT, ExtraSpellsError, audit_extra
 from packets import PacketError, write_packets
 from passives import passive_scenario
 from hits import (CLOSED, REFERENCE_TARGET, UNMODELLED, Unmodelled, aura_modifiers, casts_needed, floored_casts,
+                  known_spell_damage_modifiers,
                   gate_stacks, MELEE_LABEL, hit_parts, melee_parts, rank_hit, records_of, reference_caster, reference_hit_model,
                   reference_melee_model)
 from ledger import ledger, parse_text_bases, write_ledger
@@ -497,7 +498,13 @@ def known_modifiers(class_file: dict) -> list[dict]:
              'base_points': records.field('Spell', modifier.spell_id, f'EffectBasePoints[{modifier.effect_index}]'),
              'real_points_per_level': records.field('Spell', modifier.spell_id,
                                                     f'EffectRealPointsPerLevel[{modifier.effect_index}]')}
-            for modifier in aura_modifiers(records, class_file.get('known_auras', []), class_file['level'])]
+            for modifier in aura_modifiers(records, class_file.get('known_auras', []), class_file['level'])] + [
+        {**asdict(modifier),
+         'base_points': records.field('Spell', modifier.spell_id, f'EffectBasePoints[{modifier.effect_index}]'),
+         'real_points_per_level': records.field('Spell', modifier.spell_id,
+                                                f'EffectRealPointsPerLevel[{modifier.effect_index}]'),
+         'family': records.field('Spell', modifier.spell_id, 'SpellFamilyName'), 'class_mask': mask}
+        for modifier, mask in known_spell_damage_modifiers(class_file, records)]
 
 
 def selected_spells(class_file: dict, dbc_dir: Path, spell_ids: list[int] | None) -> list[ClassSpell]:
