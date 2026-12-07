@@ -1361,7 +1361,7 @@
         ]
       },
       "critical": false,
-      "trials": 160,
+      "trials": 166,
       "parts": 2,
       "expected_source": "560906 Effect[0] aura 303 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE (MiscValue 28) BasePoints 19 + 1 = +20% ($s1; Spell.dbc). Smash 501034 on a dummy at full health, with and without a real learn; Enrage state from 705213, spell penetration 823764."
     },
@@ -1404,7 +1404,7 @@
         "target_health_pct": 60
       },
       "critical": false,
-      "trials": 160,
+      "trials": 127,
       "parts": 2,
       "expected_source": "560906 above 80% health only (aura 303 MiscValue 28): the same Smash trials on a dummy held at 60% health show no bonus in either arm."
     },
