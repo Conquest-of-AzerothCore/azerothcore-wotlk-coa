@@ -348,6 +348,45 @@
           "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist (monster linear magic resistance, standing fact of the plan)"
         }
       ]
+    },
+    {
+      "aura": 706434,
+      "name": "Spheres of Power",
+      "tooltip": "Your direct damage dealt now has a $h% chance to summon a |cffffffffPower Sphere|r that will move towards your target. Can only have 1 |cffffffffPower Sphere|r up at a time.\n\n|cffffffffPower Sphere|r will redirect its movement towards enemies you cast |cffffffffStormflow|r on.\n\nUpon reaching the target, it deals ${$cond($gt($spa, $spn), $706433m1+$706433ppl1+$spa*.485, $706433m1+$706433ppl1+$spn*.485)} Spellstorm Damage to them and enemies within $706433a1 yds. ",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 504634
+      },
+      "trigger_text": "Your direct damage dealt",
+      "event_metric": "owned_creature_summon_count",
+      "event_entry": 503201,
+      "events_per_proc": 1,
+      "proc_spell_source": "AscensionStormbringerSphere.cpp stormbringer_sphere_hits: Map::SummonCreature(503201, SummonProperties 61, summoner = the caster, spell 706434); creature 503201 is EffectMiscValue[0] of 706434 (SPELL_AURA_DUMMY)",
+      "handler": "AscensionStormbringerSphere.cpp stormbringer_sphere_hits::OnSpellHitResult: one roll per landed Shock 504634 hit with damage > 0 when the caster holds 706434 and no sphere of its own is alive; the sphere flies to the dummy (3 yd) and explodes (706433) before the next cast 1500 ms later. M-1-5 W4 chance, W6 attribution.",
+      "dbc": {
+        "706434": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "dummy_distance": 3,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist"
+        }
+      ],
+      "proc_spell": 706434
     }
   ],
   "triggers": [],
