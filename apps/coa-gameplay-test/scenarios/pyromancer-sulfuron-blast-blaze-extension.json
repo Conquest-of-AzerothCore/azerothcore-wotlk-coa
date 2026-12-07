@@ -200,7 +200,8 @@
       "actor": "fumes",
       "spell": 807224,
       "stacks": 1,
-      "target": "fumes_dummy"
+      "target": "fumes_dummy",
+      "caster": "fumes"
     },
     {
       "action": "assert",
@@ -378,7 +379,8 @@
       "actor": "fumes",
       "spell": 807224,
       "stacks": 1,
-      "target": "fumes_dummy"
+      "target": "fumes_dummy",
+      "caster": "fumes"
     },
     {
       "action": "assert",

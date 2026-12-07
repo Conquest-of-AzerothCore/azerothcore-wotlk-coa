@@ -338,7 +338,8 @@
       "actor": "r1",
       "spell": 572160,
       "stacks": 1,
-      "target": "r1_dummy"
+      "target": "r1_dummy",
+      "caster": "r1"
     },
     {
       "action": "set_aura",
@@ -346,7 +347,8 @@
       "actor": "r1",
       "spell": 502029,
       "stacks": 1,
-      "target": "r1_dummy"
+      "target": "r1_dummy",
+      "caster": "r1"
     },
     {
       "action": "set_aura",
@@ -354,7 +356,8 @@
       "actor": "ally",
       "spell": 572160,
       "stacks": 1,
-      "target": "other_dummy"
+      "target": "other_dummy",
+      "caster": "ally"
     },
     {
       "action": "set_aura",
@@ -362,7 +365,44 @@
       "actor": "ally",
       "spell": 502029,
       "stacks": 1,
-      "target": "other_dummy"
+      "target": "other_dummy",
+      "caster": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP r1: r1 owns aura 572160 on the dummy",
+      "actor": "r1_dummy",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "r1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP r1: r1 owns aura 502029 on the dummy",
+      "actor": "r1_dummy",
+      "metric": "aura",
+      "spell": 502029,
+      "caster": "r1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP other: ally owns aura 572160 on the dummy",
+      "actor": "other_dummy",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "ally",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP other: ally owns aura 502029 on the dummy",
+      "actor": "other_dummy",
+      "metric": "aura",
+      "spell": 502029,
+      "caster": "ally",
+      "equals": 1
     },
     {
       "action": "set_aura",
@@ -631,7 +671,8 @@
       "actor": "r3",
       "spell": 572160,
       "stacks": 1,
-      "target": "r3_dummy"
+      "target": "r3_dummy",
+      "caster": "r3"
     },
     {
       "action": "assert",
@@ -723,7 +764,8 @@
       "actor": "r3",
       "spell": 502029,
       "stacks": 1,
-      "target": "r3_dummy"
+      "target": "r3_dummy",
+      "caster": "r3"
     },
     {
       "action": "assert",
@@ -815,7 +857,8 @@
       "actor": "r3",
       "spell": 706874,
       "stacks": 1,
-      "target": "r3_dummy"
+      "target": "r3_dummy",
+      "caster": "r3"
     },
     {
       "action": "assert",
