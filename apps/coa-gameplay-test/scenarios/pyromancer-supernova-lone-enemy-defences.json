@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Pyromancer: Supernova channels and explodes on a lone immune or resistant enemy",
-  "contract": "Lane F35 (mentor M-2h-1, claim 325): Supernova 803546 reads \"After $t3 sec, you deal ${$803547m1+$803547ppl1+$spfi*3} Fire damage to nearby enemies, ignoring absorption effects, resistances, and immunities.\" A lone immune or resistant enemy must take the explosion. Spell.dbc (sha 4e4ed9ba): 803546 effects 0 and 1 are persistent area auras whose target B is TARGET_UNIT_SRC_AREA_ENEMY, so every enemy of the 15 yd radius enters the cast's own target list with a hit result; 803546 has only aura effects (a binary spell), so Divine Shield gives IMMUNE and 20000 Fire resistance gives RESIST. The engine's channel update (Spell::UpdateChanneledTargetList) counts only hit targets, found effects 0 and 1 without one, removed the caster's 803546 (the holder of the 803547 trigger) and ended the channel at its first update: lot G1 measured 0 damage and the channel gone at 0.2 s on a lone Divine Shield dummy (4 of 4) and on a lone resistant dummy (12 of 12 refused channels). The class spell hook now records the enemy entries of the cast's target list as hit after the cast's effects, so the channel keeps its targets while they live; the mark still refuses an immune enemy. One level 60 Pyromancer without spell penetration 823764 (crits off through Cruelty 705109 at -100, Heat, Ember and Flamecasting cleared, mana set to base mana 1213 before each cast for the 65% cost) and three dummies 36, each alone within the radius when it is read: 'plain' 4 yd ahead of the start, 'immune' 45 yd to the side, 'resist' 45 yd to the other side; the caster relocates 4 yd in front of each. CONTROL plain and immune (Divine Shield 642 before the cast): the caster holds 803546 and the wards 803549, 803725 and 807636 at 0.2 s and at 4 s, the immune dummy holds no 803546 mark, then one 803547 hit of (2213 + 1) x 0.8 (class aura) = 1771 at 0 spell power (band 1770..1772). Resist (Dragon Skin 681314 effect 1 at 20000, resist chance read at the 75% cap): 8 casts with the cooldown reset; each holds the channel at 0.2 s and lands one hit of 1771. The fixture refused 13 casts of 16 in lot G1's runs; an unfixed server passes all 8 casts with probability (3/16)^8 = 1.5e-6 at that rate, or 0.25^8 = 1.5e-5 at the 75% resist chance. The fixed server has no roll left: 803547 ignores resistance (lane F28) and its points do not roll.",
+  "contract": "Lane F35 (mentor M-2h-1, claim 325): Supernova 803546 reads \"After $t3 sec, you deal ${$803547m1+$803547ppl1+$spfi*3} Fire damage to nearby enemies, ignoring absorption effects, resistances, and immunities.\" A lone immune or resistant enemy must take the explosion. Spell.dbc (sha 4e4ed9ba): 803546 effects 0 and 1 are persistent area auras whose target B is TARGET_UNIT_SRC_AREA_ENEMY, so every enemy of the 15 yd radius enters the cast's own target list with a hit result; 803546 has only aura effects (a binary spell), so Divine Shield gives IMMUNE and 20000 Fire resistance gives RESIST. The engine's channel update (Spell::UpdateChanneledTargetList) counts only hit targets, found effects 0 and 1 without one, removed the caster's 803546 (the holder of the 803547 trigger) and ended the channel at its first update: lot G1 measured 0 damage and the channel gone at 0.2 s on a lone Divine Shield dummy (4 of 4) and on a lone resistant dummy (12 of 12 refused channels). The class spell hook now records the enemy entries of the cast's target list as hit after the cast's effects, so the channel keeps its targets while they live; the mark still refuses an immune enemy. One level 60 Pyromancer without spell penetration 823764 (crits off through Cruelty 705109 at -100, Heat, Ember and Flamecasting cleared, mana set to base mana 1213 before each cast for the 65% cost) and three dummies 36, each alone within the radius when it is read: 'plain' 4 yd ahead of the start, 'immune' 45 yd to the side, 'resist' 45 yd to the other side; the caster relocates 4 yd in front of each. CONTROL plain and immune (Divine Shield 642 before the cast): the caster holds 803546 and the wards 803549, 803725 and 807636 at 0.2 s and at 4 s, the immune dummy holds no 803546 mark, then one 803547 hit of (2213 + 1) x 0.8 (class aura) = 1771 at 0 spell power (band 1770..1772). Resist (Dragon Skin 681314 effect 1 at 20000, resist chance read at the 75% cap): 8 casts with the cooldown reset; each holds the channel at 0.2 s and at 4 s and lands one hit of 1771. The fixture refused 13 casts of 16 in lot G1's runs; an unfixed server passes all 8 casts with probability (3/16)^8 = 1.5e-6 at that rate, or 0.25^8 = 1.5e-5 at the 75% resist chance. The fixed server has no roll left: 803547 ignores resistance (lane F28) and its points do not roll.",
   "timeout_ms": 180000,
   "players": [
     {
@@ -654,6 +654,19 @@
       "equals": 1
     },
     {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 1 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
       "action": "assert",
       "actor": "caster",
       "label": "DISCRIMINATING resist cast 1 of 8: one Supernova explosion",
@@ -763,6 +776,19 @@
       "action": "assert",
       "actor": "caster",
       "label": "DISCRIMINATING resist cast 2 of 8: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 2 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
       "metric": "aura",
       "spell": 803546,
       "equals": 1
@@ -882,6 +908,19 @@
       "equals": 1
     },
     {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 3 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
       "action": "assert",
       "actor": "caster",
       "label": "DISCRIMINATING resist cast 3 of 8: one Supernova explosion",
@@ -991,6 +1030,19 @@
       "action": "assert",
       "actor": "caster",
       "label": "DISCRIMINATING resist cast 4 of 8: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 4 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
       "metric": "aura",
       "spell": 803546,
       "equals": 1
@@ -1110,6 +1162,19 @@
       "equals": 1
     },
     {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 5 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
       "action": "assert",
       "actor": "caster",
       "label": "DISCRIMINATING resist cast 5 of 8: one Supernova explosion",
@@ -1219,6 +1284,19 @@
       "action": "assert",
       "actor": "caster",
       "label": "DISCRIMINATING resist cast 6 of 8: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 6 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
       "metric": "aura",
       "spell": 803546,
       "equals": 1
@@ -1338,6 +1416,19 @@
       "equals": 1
     },
     {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 7 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
       "action": "assert",
       "actor": "caster",
       "label": "DISCRIMINATING resist cast 7 of 8: one Supernova explosion",
@@ -1447,6 +1538,19 @@
       "action": "assert",
       "actor": "caster",
       "label": "DISCRIMINATING resist cast 8 of 8: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 8 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
       "metric": "aura",
       "spell": 803546,
       "equals": 1
