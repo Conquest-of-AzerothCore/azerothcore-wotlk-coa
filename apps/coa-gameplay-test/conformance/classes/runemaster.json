@@ -23126,54 +23126,6 @@
       "expected_source": "800758 Effect[0] aura 112 OVERRIDE_CLASS_SCRIPTS MiscValue 20007 MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 99 + 1 = +100% ($s1). Non-critical Glyphic Ruin 572120 hits on the dummy at 20000 spell power with spell penetration 823764 and 800758 learned in both arms, against an unfrozen dummy and against a dummy held by Frost Nova 122: expected ratio 2.0."
     },
     {
-      "spell": 500296,
-      "name": "Power Engraving (Elemental Burst landed hits +20% inside it)",
-      "kind": "hit_ratio",
-      "variant": "magic_hit",
-      "label_suffix": "magic_hit",
-      "quote": "granting $s1% increased Magic Damage dealt",
-      "expected": 1.2,
-      "observe_spell": 502834,
-      "cast_power": 1480,
-      "weapon_set": "Glyphic",
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            984954,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            984954,
-            1
-          ]
-        ],
-        "casts": [
-          500296
-        ],
-        "casts_wait_ms": 1500
-      },
-      "critical": false,
-      "trials": 40,
-      "parts": 3,
-      "void_on_cast_failure": true,
-      "fixture": {
-        "spell_power": 20000
-      },
-      "expected_source": "500296 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 19 + 1 = +20% ($s1), a persistent area aura at the caster. Non-critical Elemental Burst 502834 hits on the dummy at 20000 spell power with spell penetration 823764, cast outside and inside a real Power Engraving: expected ratio 1.2."
-    },
-    {
       "spell": 300584,
       "name": "Bursting Pulses (Primordial Pulse ticks +15% per Earth-engraved weapon)",
       "kind": "hit_ratio",
@@ -24518,6 +24470,61 @@
       "force_crit": "melee"
     },
     {
+      "spell": 500296,
+      "name": "Power Engraving 500296 (one Elemental Burst hit inside it lands 20% higher)",
+      "kind": "metric_delta",
+      "variant": "magic_hit_single",
+      "label_suffix": "magic_hit_single",
+      "quote": "granting $s1% increased Magic Damage dealt",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Glyphic",
+      "cast_in_before": false,
+      "setup_casts": [
+        500296
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502834,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 15216.7,
+      "after_at_least": 15183.0,
+      "after_at_most": 15250.0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500296 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 19 + 1 = +20% ($s1). One landed non-critical Elemental Burst 502834 at 20000 spell power is 12680.6 (the sp_hit entry, window 12652.6 to 12708.6); cast after one real Power Engraving (setup cast in the after phase only, the caster standing in it) it is 12680.6 x 1.2 = 15216.7 (window 15183 to 15250). A single rune cast: the per-trial recasts of the hit_ratio entry stack overlapping runes (p d03: x1.71 = 1.2^3)."
+    },
+    {
       "spell": 707654,
       "name": "Frigid Elements 707654 (Frigid Fusion releases 30% of the damage dealt instead of 20%)",
       "kind": "metric_delta",
@@ -24559,11 +24566,20 @@
       "ratio_to_metric": {
         "metric": "spell_damage_total",
         "fields": {
-          "spell": 502858,
+          "spell": 502834,
           "target": "dummy"
         },
         "increments": true
-      }
+      },
+      "weapon_set": "Glyphic",
+      "after_trigger_casts": [
+        {
+          "spell": 502834,
+          "delay_ms": 2000,
+          "target": "dummy",
+          "in_before": true
+        }
+      ]
     },
     {
       "spell": 801096,
@@ -24658,7 +24674,7 @@
           "caster"
         ]
       ],
-      "dummy_distance": 3,
+      "dummy_distance": 10,
       "observe_source": "803258 Effect[0] aura 354 BasePoints 9 + 1 = 10 per stack ($803258s1), one stack per enemy in the radius (the cap_stacks entry). Ley Power 801096 cast, then one Elemental Burst 502834 at the dummy 1500 ms later with 2 enemy in the 10 yd radius: the Arcane bonus 803282 over the Elemental Burst damage is 0.2.",
       "cast_in_before": false,
       "after_trigger_casts": [
@@ -24679,7 +24695,7 @@
         "zero_base_before": true
       },
       "area_dummies": [
-        4.0
+        14.0
       ]
     },
     {
@@ -24796,7 +24812,7 @@
       "variant": "stack_cap",
       "label_suffix": "stack_cap",
       "quote": "The periodic damage stacks up to $520097u times.",
-      "trigger_spell": 804550,
+      "trigger_spell": 801179,
       "target": "dummy",
       "measure_actor": "dummy",
       "metric": "aura_stacks",
@@ -24874,7 +24890,7 @@
           ]
         ],
         "casts": [
-          712325
+          712389
         ],
         "casts_wait_ms": 600
       },
@@ -24889,7 +24905,7 @@
           ]
         ],
         "casts": [
-          712325
+          712389
         ],
         "casts_wait_ms": 600
       },
