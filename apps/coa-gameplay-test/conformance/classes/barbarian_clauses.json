@@ -561,10 +561,10 @@
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261207_02_barbarian_client_texts.sql",
-      "commit": null,
+      "commit": "dcc4c5830e",
       "pr": null,
-      "basis": "align_to_server",
-      "ruling": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-bb-6 = B (2026-12-07, Barbarian owner page v4, decision C-47, mentor M-6-3): Ancestral Trauma keeps its 0.3 x Strength damage on Ancestral Strike and Crush and the client text states it as 30% of your Strength (rev_20261207_02_barbarian_client_texts.sql); the server value stands.",
       "spell": 560446,
       "dbc_differs": "Description differs from Spell.dbc"
     },
@@ -1813,12 +1813,13 @@
     "spell": 705222,
     "clause": "Scoring a kill blow with Decapitate now refunds 100% of your maximum Energy.",
     "labels": [
-      "705222 behaviour_metric_delta refund"
+      "705222 behaviour_metric_delta refund",
+      "705222 behaviour_metric_delta refund_no_kill"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "r1"
+    "source_prove": "p2-fin"
   },
   {
     "spell": 705227,
@@ -1998,9 +1999,14 @@
     "spell": 706821,
     "clause": "Your melee attacks now have a $h% chance to grant a stack of Fill Level.",
     "labels": [
-      "706821 effect_value #0"
+      "706821 effect_value #0",
+      "706821 behaviour_metric_delta stack_one"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p2-fin",
+    "reason": "One Fill Level stack per forced proc (0 -> 1, both runs); the 15% rate is not measured (class report R-m9-b): it stays on the data label 706821 effect_value #0 (ProcChance 15)."
   },
   {
     "spell": 706821,
@@ -2693,15 +2699,27 @@
     "spell": 802450,
     "clause": "Strike an enemy with the might of your ancestors, dealing ${$m1+0+$AP*0.4} damage.",
     "labels": [
-      "802450 effect_value e0 #0"
+      "802450 effect_value e0 #0",
+      "802450 behaviour_metric_delta damage_slow",
+      "802450 behaviour_metric_delta damage_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p2-fin",
+    "reason": "Amount by behaviour (prove fin, 2 runs): 570 and 10886 against 570.75 and 10887 (Brutality 3600 ms, 379 and 20379 attack power); the data label 802450 effect_value e0 stays for the 291 base points."
   },
   {
     "spell": 802450,
     "clause": "Deals more damage with Slower Weapons.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802450 behaviour_metric_delta damage_fast",
+      "802450 behaviour_metric_delta damage_slow"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p2-fin"
   },
   {
     "spell": 501034,
