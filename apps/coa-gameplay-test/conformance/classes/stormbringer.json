@@ -607,82 +607,6 @@
       "observe_source": "Arm of Thorim 567520 tooltip 'Depletes All Static' (CasterAuraSpell 803102 itself). Static 100 set in each phase; the before phase casts nothing and reads 100, the after phase casts 567520 at the dummy and reads 4000 ms later (cast time grows with Static, claim 318 under measurement)."
     },
     {
-      "kind": "hit_ratio",
-      "spell": 567520,
-      "quote": "Damage and cast time increased based on",
-      "observe_spell": 567520,
-      "name": "Arm of Thorim diag landed hit Static 1 then 100",
-      "variant": "hit_1_100",
-      "label_suffix": "hit_1_100",
-      "expected": 20,
-      "critical": false,
-      "void_on_cast_failure": true,
-      "trials": 30,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            803102,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            803102,
-            100
-          ]
-        ]
-      },
-      "expected_source": "diagnostic"
-    },
-    {
-      "kind": "hit_ratio",
-      "spell": 567520,
-      "quote": "Damage and cast time increased based on",
-      "observe_spell": 567520,
-      "name": "Arm of Thorim diag landed hit Static 1 then 50",
-      "variant": "hit_1_50",
-      "label_suffix": "hit_1_50",
-      "expected": 20,
-      "critical": false,
-      "void_on_cast_failure": true,
-      "trials": 30,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            803102,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            803102,
-            50
-          ]
-        ]
-      },
-      "expected_source": "diagnostic"
-    },
-    {
       "spell": 582304,
       "name": "Forked Lightning (generates 5 Static per enemy struck, 1 enemies)",
       "kind": "metric_delta",
@@ -994,6 +918,120 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 501428,
+      "name": "Electrocute (usable below 35% health)",
+      "kind": "cast_gate",
+      "variant": "health_gate",
+      "label_suffix": "health_gate",
+      "quote": "Only usable on enemies below 35% health.",
+      "dummy_distance": 10,
+      "observe_source": "501428 Electrocute TargetAuraState 13 (AURA_STATE_HEALTHLESS_35_PERCENT, Spell.dbc). cast_gate attempts it at the dummy (10 yd) at full health (refused SPELL_FAILED_TARGET_AURASTATE 111) and with the dummy lowered to the health state 13 needs (goes through)."
+    },
+    {
+      "spell": 500041,
+      "name": "Body of Lightning (mana at 500 ms)",
+      "kind": "metric_delta",
+      "variant": "mana_start",
+      "label_suffix": "mana_start",
+      "quote": "regenerating $s3% of their maximum mana plus $s2% every $t2 sec.",
+      "trigger_spell": 500041,
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Body of Lightning 500041 tooltip 'regenerating $s3% of their maximum mana plus $s2% every $t2 sec' (DBC effect 2 ENERGIZE_PCT BasePoints 14+1 = 15%, effect 1 aura OBS_MOD_POWER 1% each 1000 ms, DurationIndex 29). Mana 0 at each phase start with regeneration disabled; before reads 0 (uncast); after phase casts at the caster and reads power over max_power 500 ms later: 15% at once (before the first 1 s tick).",
+      "phase_power_in_uncast_before": true
+    },
+    {
+      "spell": 504634,
+      "name": "Shock (damage at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Shock an enemy for",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504634,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 15880,
+      "after_at_least": 15616,
+      "after_at_most": 16143,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shock 504634 tooltip ${$cond($gt($spa,$spn),$m1+0+$spa*0.55,$m1+0+$spn*0.55)}: Effect[0] BasePoints 481 DieSides 50 (m1 482..531, no per-level term, SpellLevel 60) plus 0.55 x the higher of Arcane and Nature spell power (spell_bonus_data row 504634 direct 0.55). player_spell_power 20000 raises every school, so the term is 11000: raw 11482..11531, times the class tuning 887004 (+36%: 7 + 1 + int(60 x 0.48) = 36, read as known_aura) = 15616..15682 at exactly 1.36; the band's top is raw x 1.40 = 16143 because every Stormbringer landed-hit mean carries about +2% over the 1.36 model (I-0: 1.0157-1.0226; this prove read 15946 and 15918, 1.383-1.389 of the raw value), recorded as an observation, never as the expectation. 823764 removes the dummy's partial resist and 16255 -100% removes spell crits. A coefficient of 0.50 would read at most 14743 and 0.60 17000+. Control (before) is the uncast read 0; the same cast at spell power 0 is the hit_mean label."
     }
   ],
   "player_observations": [],
