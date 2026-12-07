@@ -6709,6 +6709,227 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705669,
+      "trigger_spell": 705669,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "name": "Stormbreaker (removes one of two beneficial magic effects)",
+      "variant": "removes_one",
+      "label_suffix": "removes_one",
+      "quote": "removing $m1 beneficial magic $leffect:effects;.",
+      "metric": "aura",
+      "fields": {
+        "spell": 1459
+      },
+      "fields_sum": {
+        "spell": 21562
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705669,
+      "trigger_spell": 705669,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "name": "Stormbreaker (3 charges: one cast leaves 2)",
+      "variant": "charges_three",
+      "label_suffix": "charges_three",
+      "quote": "3 Charges,",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 705669
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "wait_ms": 500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705669,
+      "trigger_spell": 705669,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "name": "Stormbreaker (a spent charge returns 15 s after the cast: SpellChargesCategory 40 RecoveryTime 15000; the tooltip says 12 sec), end bracket",
+      "variant": "recharge_ends",
+      "label_suffix": "recharge_ends",
+      "quote": "12 sec recharge",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 705669
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "after_expiry_expected": 3,
+      "wait_ms": 14500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          14000,
+          15000
+        ],
+        "expired": [
+          15000,
+          16000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "SpellCharges 705669 -> category 40 (MaxCharges 3, RecoveryTime 15000) in the server DBC set; live log 2026-08-31-18.59.52: casts at 19:12:57.080, 19:13:00.138, 19:13:03.287 and the next at 19:13:12.161, 15.08 s after the first. Tooltip text 12 sec differs: text-align."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707619,
+      "trigger_spell": 705669,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "name": "Pulse Conversion (a Stormbreaker dispel heals 3% of maximum health)",
+      "variant": "heals",
+      "label_suffix": "heals",
+      "gate_spell": 707619,
+      "quote": "Dispelling a magic effect with Stormbreaker now heals you for $504830s1% of your maximum health.",
+      "caster_health_pct": 50,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504830
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 800
     }
   ],
   "player_observations": [],
