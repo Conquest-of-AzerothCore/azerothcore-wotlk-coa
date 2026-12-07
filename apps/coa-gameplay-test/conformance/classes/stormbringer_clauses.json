@@ -123,23 +123,36 @@
     "clause": "When your direct damage spells fail to critically strike, your critical strike chance is increased by $680855s1% for $680855d,",
     "labels": [
       "300593 effect_value 680855e0 #0",
-      "300593 spell_duration 680855 #1"
+      "300593 spell_duration 680855 #1",
+      "300593 behaviour_metric_delta ds_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 300593,
     "clause": "stacking up to $680855u times.",
     "labels": [
-      "300593 max_stacks 680855 #2"
+      "300593 max_stacks 680855 #2",
+      "300593 behaviour_metric_delta ds_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 300593,
     "clause": "Critically striking removes this effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300593 behaviour_metric_delta ds_crit_removes"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 300595,
@@ -155,33 +168,52 @@
     "spell": 300596,
     "clause": "Your Body of Lightning now regenerates $s1% additional maximum mana per tick.",
     "labels": [
-      "300596 effect_value e0 #0"
+      "300596 effect_value e0 #0",
+      "300596 behaviour_metric_delta surge_tick"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 300597,
     "clause": "Your Forked Lightning now affects $s1 additional enemy.",
     "labels": [
-      "300597 effect_value e0 #0"
+      "300597 effect_value e0 #0",
+      "300597 behaviour_metric_delta chain_plus_one"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 300606,
     "clause": "Increases your critical strike chance by $s2%",
     "labels": [
-      "300606 effect_value e1 #0"
+      "300606 effect_value e1 #0",
+      "300606 behaviour_metric_delta spell_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 300606,
     "clause": "and reduces the duration of interrupt and silence effects against you by $s1%.",
     "labels": [
-      "300606 effect_value e0 #1"
+      "300606 effect_value e0 #1",
+      "300606 behaviour_metric_delta silence_held",
+      "300606 behaviour_metric_delta silence_ends",
+      "300606 behaviour_metric_delta interrupt_held",
+      "300606 behaviour_metric_delta interrupt_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 300609,
@@ -332,21 +364,28 @@
     "spell": 301219,
     "clause": "Direct damage dealt now has a $h% chance to apply Thunder Grip to enemies.",
     "labels": [
-      "301219 effect_value #0",
       "301219 proc_rate"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p11"
+    "source_prove": "p11",
+    "dropped_labels": [
+      "301219 effect_value #0"
+    ],
+    "reason": "effect_value #0 is `unmodelled` (chance_pct token without a no-combat metric: the verdict itself points to the trial-based proc_rate verdict); the trial-based verdict 301219 proc_rate is ok x2 (p11, 0.3010 / 0.2992 against 0.30)."
   },
   {
     "spell": 301219,
     "clause": "Prevents enemies from mounting, fleeing, and increasing their movement speed above normal movement speed for $301220d.",
     "labels": [
-      "301219 spell_duration 301220 #1"
+      "301219 spell_duration 301220 #1",
+      "301220 behaviour_metric_delta speed_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 301260,
@@ -359,18 +398,27 @@
     "spell": 301260,
     "clause": "Increases the duration of your Storm Ascendance by $/1000;s1 sec.",
     "labels": [
-      "301260 effect_value e0 #0"
+      "301260 effect_value e0 #0",
+      "301260 behaviour_metric_delta held_24700",
+      "301260 behaviour_metric_delta gone_25300"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 301298,
     "clause": "Damage dealt by Electrocute and Arm of Thorim now increase the target's chance to be critically hit by spells by $706729s1% for $706729d.",
     "labels": [
       "301298 effect_value 706729e0 #0",
-      "301298 spell_duration 706729 #1"
+      "301298 spell_duration 706729 #1",
+      "301298 behaviour_metric_delta sparks_mark"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 301318,
@@ -483,7 +531,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p15"
+    "source_prove": "p26"
   },
   {
     "spell": 500041,
@@ -495,7 +543,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p15"
+    "source_prove": "p26"
   },
   {
     "spell": 500041,
@@ -505,20 +553,26 @@
       "500041 effect_value e1 #2",
       "500041 aura_amount e1 #2",
       "500041 aura_amplitude_ms #3",
-      "500041 behaviour_metric_delta mana_start"
+      "500041 behaviour_metric_delta mana_start",
+      "500041 behaviour_metric_delta tick_total",
+      "500041 behaviour_metric_delta tick_count"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p15"
+    "source_prove": "p26"
   },
   {
     "spell": 500041,
     "clause": "While active, damage dealt deals an additional ${$800406m1*$<scalingbp>+$spn*.15} Nature damage to nearby enemies",
     "labels": [
-      "500041 effect_value 800406e0 #4"
+      "500041 effect_value 800406e0 #4",
+      "500041 behaviour_metric_delta extra_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p26"
   },
   {
     "spell": 500042,
@@ -951,22 +1005,37 @@
   {
     "spell": 560030,
     "clause": "Generates 50 Static",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560030 behaviour_metric_delta cage_static"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 560030,
     "clause": "Ascend into the air and cage yourself in lightning for $d, locking yourself in place.",
     "labels": [
-      "560030 aura_duration_ms #0"
+      "560030 aura_duration_ms #0",
+      "560030 behaviour_metric_delta cage_held",
+      "560030 behaviour_metric_delta cage_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 560030,
     "clause": "While inside the cage, damaging spells generate 20 Static and their range is doubled.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560030 behaviour_metric_delta cage_hit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 560567,
@@ -990,15 +1059,24 @@
     "spell": 560568,
     "clause": "Increases critical strike chance of all party and raid members by $s1%.",
     "labels": [
-      "560568 effect_value e0 #0"
+      "560568 effect_value e0 #0",
+      "560568 behaviour_metric_delta ally_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 560568,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560568 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 561228,
@@ -1126,25 +1204,39 @@
     "labels": [
       "570173 effect_value e0 #0",
       "570173 aura_amplitude_ms #1",
-      "570173 spell_duration 570174 #2"
+      "570173 spell_duration 570174 #2",
+      "570173 behaviour_metric_delta tick_1",
+      "570173 behaviour_metric_delta total_3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 570191,
     "clause": "Increases the duration of Arm of Thorim's stun effect by $/1000;s1 sec.",
     "labels": [
-      "570191 effect_value e0 #0"
+      "570191 effect_value e0 #0",
+      "570191 behaviour_metric_delta stun_held_2500",
+      "570191 behaviour_metric_delta stun_gone_3800"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 570722,
     "clause": "Casting Discharge now restores $s1% more mana.",
     "labels": [
-      "570722 effect_value e0 #0"
+      "570722 effect_value e0 #0",
+      "570722 behaviour_metric_delta mana_more"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 572303,
@@ -1244,9 +1336,14 @@
     "labels": [
       "575845 effect_value e2 #0",
       "575845 aura_amount e2 #0",
-      "575845 aura_duration_ms #1"
+      "575845 aura_duration_ms #1",
+      "575845 behaviour_metric_delta resist_gain",
+      "575845 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 575846,
@@ -1254,9 +1351,14 @@
     "labels": [
       "575846 effect_value e2 #0",
       "575846 aura_amount e2 #0",
-      "575846 aura_duration_ms #1"
+      "575846 aura_duration_ms #1",
+      "575846 behaviour_metric_delta resist_gain",
+      "575846 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 578299,
@@ -1269,9 +1371,13 @@
     "spell": 578299,
     "clause": "Damage dealt by $?s560020[Brine][Shock] is now increased by $s1% while channeling Stormflow.",
     "labels": [
-      "578299 effect_value e0 #0"
+      "578299 effect_value e0 #0",
+      "578299 behaviour_hit_ratio channel_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 578300,
@@ -1283,8 +1389,14 @@
   {
     "spell": 578300,
     "clause": "Your Electrocute can now be used while channeling Stormflow and causes it to apply Conductive.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "578300 behaviour_metric_delta electrocute_keeps_channel",
+      "578300 behaviour_metric_delta electrocute_conductive"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 578302,
@@ -1341,9 +1453,13 @@
     "spell": 632621,
     "clause": "Enchanting skill increased by $s1.",
     "labels": [
-      "632621 effect_value e0 #0"
+      "632621 effect_value e0 #0",
+      "632621 behaviour_metric_delta skill_gain"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 654545,
@@ -1428,25 +1544,41 @@
     "clause": "Increases your chance to critically strike and reduces your chance to be critically struck by $s1%.",
     "labels": [
       "680316 effect_value e0 #0",
-      "680316 aura_amount e0 #0"
+      "680316 aura_amount e0 #0",
+      "680316 behaviour_metric_delta crit_gain",
+      "680316 behaviour_metric_delta taken_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 680316,
     "clause": "Lasts $d.",
     "labels": [
-      "680316 aura_duration_ms #1"
+      "680316 aura_duration_ms #1",
+      "680316 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 680316,
     "clause": "@ext: Can only have 1 Aegis up at a time.:ext@",
     "labels": [
+      "680316 behaviour_metric_delta only_one"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25",
+    "dropped_labels": [
       "680316 effect_value #2"
     ],
-    "kind": "claim"
+    "reason": "effect_value #2 is `unmodelled` (the clause 'Can only have 1 Aegis up at a time' carries a stack-rule token without a probe); the behaviour entry 680316 only_one (Whirlwind Aegis 680594 cast first, aura 680594 1 before and 0 after the Shocking Aegis cast, ok x2, p25) and lot U's 680594 only_one prove the exclusivity (lot U drops 121 140 329 331 333 335 were approved for the same reason)."
   },
   {
     "spell": 680334,
@@ -1486,9 +1618,13 @@
     "spell": 681110,
     "clause": "Transform into a storm elemental for $d,",
     "labels": [
-      "681110 aura_duration_ms #0"
+      "681110 aura_duration_ms #0",
+      "681110 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 681110,
@@ -1515,7 +1651,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "p06"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 681110,
@@ -1525,31 +1662,45 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "p06"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 704149,
     "clause": "Standing still grants you Electrical Charge every second, increasing your haste by $800299s1%.",
     "labels": [
-      "704149 effect_value 800299e0 #0"
+      "704149 effect_value 800299e0 #0",
+      "704149 behaviour_metric_delta ec_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 704149,
     "clause": "Upon reaching $800299u stacks,",
     "labels": [
-      "704149 max_stacks 800299 #1"
+      "704149 max_stacks 800299 #1",
+      "704149 behaviour_metric_delta ec_conduit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 704149,
     "clause": "your spells dont deplete Static for $803790d, after which the charges are depleted.",
     "labels": [
-      "704149 spell_duration 803790 #2"
+      "704149 spell_duration 803790 #2",
+      "704149 behaviour_metric_delta conduit_keeps_static",
+      "704149 behaviour_metric_delta ec_depleted"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 704209,
@@ -1645,49 +1796,77 @@
     "spell": 705639,
     "clause": "Increases the periodic damage of Shock by $s1%.",
     "labels": [
-      "705639 effect_value e0 #0"
+      "705639 effect_value e0 #0",
+      "705639 behaviour_metric_delta dot_share"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 705643,
     "clause": "Your Forked Lightning and Arm of Thorim now marks enemies for $/1000;s2 sec.",
     "labels": [
-      "705643 effect_value e1 #0"
+      "705643 effect_value e1 #0",
+      "705643 behaviour_metric_delta mark_forked",
+      "705643 behaviour_metric_delta mark_arm",
+      "705643 behaviour_metric_delta mark_held",
+      "705643 behaviour_metric_delta mark_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 705643,
     "clause": "Your Call Lightning against marked enemies deals an additional $s1% of its damage to them and nearby enemies.",
     "labels": [
-      "705643 effect_value e0 #1"
+      "705643 effect_value e0 #1",
+      "705643 behaviour_metric_delta splash_share"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 705645,
     "clause": "Increases the critical damage of Electrocute by $s1%.",
     "labels": [
-      "705645 effect_value e0 #0"
+      "705645 effect_value e0 #0",
+      "705645 behaviour_hit_ratio crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 705646,
     "clause": "Increases the damage of your Arm of Thorim by an additional $s1% per Static depleted.",
     "labels": [
-      "705646 effect_value e0 #0"
+      "705646 effect_value e0 #0",
+      "705646 behaviour_hit_ratio static_100",
+      "705646 behaviour_hit_ratio static_50"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 705650,
     "clause": "Increases your Nature damage dealt by $s1%.",
     "labels": [
-      "705650 effect_value e0 #0"
+      "705650 effect_value e0 #0",
+      "705650 behaviour_hit_ratio nature_dmg"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 705652,
@@ -1701,9 +1880,14 @@
     "spell": 705653,
     "clause": "Increases the critical strike chance of Shock, Conjure Storm, and Eye of the Storm by $s1%.",
     "labels": [
-      "705653 effect_value e0 #0"
+      "705653 effect_value e0 #0",
+      "705653 behaviour_metric_delta crit_shock",
+      "705653 behaviour_metric_delta crit_conjure"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 705655,
@@ -1725,17 +1909,25 @@
     "spell": 705659,
     "clause": "Increases the effectiveness of your Aegis spells by $s1%.",
     "labels": [
-      "705659 effect_value e0 #0"
+      "705659 effect_value e0 #0",
+      "705659 behaviour_metric_delta aegis_armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 705660,
     "clause": "Increases the effectiveness of your Aegis spells by $s1%.",
     "labels": [
-      "705660 effect_value e0 #0"
+      "705660 effect_value e0 #0",
+      "705660 behaviour_metric_delta aegis_armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 705661,
@@ -1777,17 +1969,26 @@
     "spell": 705663,
     "clause": "Increases the critical strike chance of Electrocute by $s1% against enemies below 20% health.",
     "labels": [
-      "705663 effect_value e0 #0"
+      "705663 effect_value e0 #0",
+      "705663 behaviour_hit_ratio low_health_crit_30",
+      "705663 behaviour_hit_ratio above_20_no_bonus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 705666,
     "clause": "Increases the critical strike chance of Drown by $s2%.",
     "labels": [
-      "705666 effect_value e1 #0"
+      "705666 effect_value e1 #0",
+      "705666 behaviour_crit_rate burst_crit_25"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 705667,
@@ -2101,9 +2302,14 @@
     "spell": 705720,
     "clause": "Reduces your total threat generated by $s2%",
     "labels": [
-      "705720 effect_value e1 #0"
+      "705720 effect_value e1 #0",
+      "705720 behaviour_threat_slope 570141 control",
+      "705720 behaviour_threat_slope 570141 threat"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f/conf-f5-f6,conf-r3"
   },
   {
     "spell": 705720,
@@ -2189,9 +2395,16 @@
     "spell": 706434,
     "clause": "Your direct damage dealt now has a $h% chance to summon a Power Sphere that will move towards your target.",
     "labels": [
+      "706434 proc_rate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p22",
+    "dropped_labels": [
       "706434 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "Data label of the `$h` chance token, unmodelled since C0: the 25% rate is read by `706434 proc_rate` (Shock 504634 trigger at 3 yd, creature 503201 summons counted by owned_creature_summon_count, baseline 0 events, 0.249 / 0.253 against 0.25, p22 ok x2). Attach only if the mentor accepts the replacement."
   },
   {
     "spell": 706434,
@@ -2310,9 +2523,13 @@
     "clause": "Casting Discharge now increases your movement speed by $707219s1% for $707219d,",
     "labels": [
       "707053 effect_value 707219e0 #0",
-      "707053 spell_duration 707219 #1"
+      "707053 spell_duration 707219 #1",
+      "707053 behaviour_metric_delta speed_gain"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 707053,
@@ -2326,9 +2543,14 @@
     "spell": 707054,
     "clause": "Increases the damage and critical strike chance of Electrocute by $s2%.",
     "labels": [
-      "707054 effect_value e1 #0"
+      "707054 effect_value e1 #0",
+      "707054 behaviour_hit_ratio electrocute_dmg",
+      "707054 behaviour_metric_delta electrocute_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 707055,
@@ -2363,9 +2585,16 @@
     "spell": 707542,
     "clause": "Damage dealt by Conduction now has a $h% chance to summon a Thunder Orb.",
     "labels": [
+      "707542 proc_rate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12",
+    "dropped_labels": [
       "707542 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "Data label of the `$h` chance token, unmodelled since C0 (a token the tool does not model): the proc rate is read by behaviour label `707542 proc_rate` (Deluge 807716 trigger, 801802 casts, 44 parts, 0.598 / 0.602 against 0.60, p12 ok x2), the baseline arm reads 0 events before the learn."
   },
   {
     "spell": 707542,
@@ -2378,17 +2607,26 @@
   {
     "spell": 707542,
     "clause": "and generates 10 Static.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801802 behaviour_metric_delta orb_static"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 707542,
     "clause": "Deals ${$m1+0+$spn*0.04} Nature Damage to up to $i enemies",
     "labels": [
       "707542 effect_value 801868e0 #2",
-      "707542 effect_value #3"
+      "707542 effect_value #3",
+      "801868 behaviour_metric_delta orb_shock_targets"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 707542,
@@ -2534,9 +2772,13 @@
     "spell": 707618,
     "clause": "Storm Ascendance now additionally grants you Lord of Lightning for $801841d.",
     "labels": [
-      "707618 spell_duration 801841 #0"
+      "707618 spell_duration 801841 #0",
+      "707618 behaviour_metric_delta lord_granted"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 707618,
@@ -2604,9 +2846,14 @@
     "spell": 707794,
     "clause": "Increases the critical strike chance of Shock, Conjure Storm, and Eye of the Storm by $s1%.",
     "labels": [
-      "707794 effect_value e0 #0"
+      "707794 effect_value e0 #0",
+      "707794 behaviour_metric_delta crit_shock",
+      "707794 behaviour_metric_delta crit_conjure"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 707795,
@@ -2628,17 +2875,25 @@
     "spell": 707796,
     "clause": "Increases the critical strike chance of Drown by $s2%.",
     "labels": [
-      "707796 effect_value e1 #0"
+      "707796 effect_value e1 #0",
+      "707796 behaviour_crit_rate burst_crit_50"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 707797,
     "clause": "Increases the critical strike chance of Electrocute by $s1% against enemies below 20% health.",
     "labels": [
-      "707797 effect_value e0 #0"
+      "707797 effect_value e0 #0",
+      "707797 behaviour_hit_ratio low_health_crit_60"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p21"
   },
   {
     "spell": 707798,
@@ -2700,9 +2955,14 @@
     "spell": 707859,
     "clause": "Increases the damage and critical strike chance of Electrocute by $s2%.",
     "labels": [
-      "707859 effect_value e1 #0"
+      "707859 effect_value e1 #0",
+      "707859 behaviour_hit_ratio electrocute_dmg",
+      "707859 behaviour_metric_delta electrocute_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 712431,
@@ -2771,8 +3031,13 @@
   {
     "spell": 800099,
     "clause": "Depletes 40 Static",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800099 behaviour_metric_delta static_loss"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 800099,
@@ -2803,14 +3068,17 @@
     "spell": 501420,
     "clause": "Conjure a storm over a target area, instantly dealing ${$m1+0+$spn*.2} initial Nature damage to enemies.",
     "labels": [
-      "501420 effect_value e0 #0",
       "501420 behaviour_metric_delta damage_sp_initial",
       "501420 behaviour_metric_delta damage_initial"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p19"
+    "source_prove": "p19",
+    "dropped_labels": [
+      "501420 effect_value e0 #0"
+    ],
+    "reason": "effect_value e0 #0 is not_measured (the probe omits the spell-power and per-level terms of the formula, I-0 report); the landed initial hit is proven by damage_initial (spell power 0, 920 / 900 in 877..1005) and damage_sp_initial (+20000 spell power, 6441 / 6514 in 6317..6614), ok x2 (p19)."
   },
   {
     "spell": 501420,
@@ -2888,7 +3156,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "p05"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 567520,
@@ -2906,9 +3175,13 @@
     "spell": 567520,
     "clause": "and stunning them for $570339d.",
     "labels": [
-      "567520 spell_duration 570339 #1"
+      "567520 spell_duration 570339 #1",
+      "567520 behaviour_metric_delta stun"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 567520,
@@ -3039,9 +3312,20 @@
     "spell": 803564,
     "clause": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
     "labels": [
-      "803564 effect_value 803567e1 #0"
+      "803564 effect_value 803567e1 #0",
+      "803564 behaviour_metric_delta root_held",
+      "803564 behaviour_metric_delta root_gone",
+      "803564 behaviour_metric_delta root_landed",
+      "803564 behaviour_metric_delta main_area_aura",
+      "803564 behaviour_metric_delta area_aura_on_dummy",
+      "803564 behaviour_metric_delta fear_held",
+      "803564 behaviour_metric_delta fear_gone",
+      "803564 behaviour_metric_delta horror_area_aura_on_dummy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f/conf-f5-f6,conf-r3"
   },
   {
     "spell": 803564,
@@ -3140,7 +3424,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p20"
+    "source_prove": "p25"
   },
   {
     "spell": 804035,
@@ -3235,9 +3519,13 @@
     "spell": 804278,
     "clause": "Increases the damage of your Shock, Call Lightning, and Arm of Thorim by $s1%.",
     "labels": [
-      "804278 effect_value e0 #0"
+      "804278 effect_value e0 #0",
+      "804278 behaviour_hit_ratio shock_dmg"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 804591,
@@ -3344,24 +3632,33 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "p02"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 804826,
     "clause": "and increasing your spell haste by $s3% for your next cast.",
     "labels": [
       "804826 effect_value e2 #0",
-      "804826 aura_amount e2 #0"
+      "804826 aura_amount e2 #0",
+      "804826 behaviour_metric_delta haste_next"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 804826,
     "clause": "Lasts $d.",
     "labels": [
-      "804826 aura_duration_ms #1"
+      "804826 aura_duration_ms #1",
+      "804826 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 804827,
@@ -3374,9 +3671,13 @@
     "spell": 804827,
     "clause": "Increases the critical damage of your spells by $s1%.",
     "labels": [
-      "804827 effect_value e0 #0"
+      "804827 effect_value e0 #0",
+      "804827 behaviour_hit_ratio crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 804828,
@@ -3421,9 +3722,13 @@
     "spell": 804833,
     "clause": "Cover yourself in a barrier of volatile energy for $d,",
     "labels": [
-      "804833 aura_duration_ms #0"
+      "804833 aura_duration_ms #0",
+      "804833 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 804833,
@@ -3460,15 +3765,20 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "p02"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 807259,
     "clause": "Discharge electricity, restoring $s2% of your maximum mana",
     "labels": [
-      "807259 effect_value e1 #0"
+      "807259 effect_value e1 #0",
+      "807259 behaviour_metric_delta mana_restored"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 807259,
@@ -3620,7 +3930,6 @@
     "spell": 806374,
     "clause": "Dealing Frost damage now has a $h% chance to increase the damage the target takes from Electrocute by $806393s1% for $806393d,",
     "labels": [
-      "806374 effect_value #0",
       "806374 effect_value 806393e0 #1",
       "806374 spell_duration 806393 #2",
       "806374 proc_rate"
@@ -3628,7 +3937,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p07"
+    "source_prove": "p07",
+    "dropped_labels": [
+      "806374 effect_value #0"
+    ],
+    "reason": "Data label of the `$h` chance token, unmodelled since C0: the 60% rate is read by `806374 proc_rate` (p07 ok x2, 0.598 / 0.608)."
   },
   {
     "spell": 806374,
@@ -3743,17 +4056,30 @@
   {
     "spell": 806409,
     "clause": "Additional applications do not refresh the duration.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806410 behaviour_metric_delta no_refresh"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f/conf-f5-f6,conf-r3"
   },
   {
     "spell": 806411,
     "clause": "While channeling Stormflow, your $?s560020[Brine][Shock] now strikes ${$567556m1-1} additional target at ${$804020f1*100}% value.",
     "labels": [
       "806411 effect_value 567556e0 #0",
+      "806411 behaviour_metric_delta shock_chain",
+      "806411 behaviour_metric_delta shock_chain_value"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15",
+    "dropped_labels": [
       "806411 effect_value #1"
     ],
-    "kind": "claim"
+    "reason": "Data label of the `${$804020f1*100}%` token, unreadable since C0 (a spell-family float token): the 75% value is read by behaviour label `806411 behaviour_metric_delta shock_chain_value` (the chained Shock hit over the primary hit of the same cast, 0.814 / 0.758, p15 ok x2, tolerance 0.075 for the 481 + d50 die), and the extra target by `shock_chain` (0 then 1)."
   },
   {
     "spell": 806412,
@@ -3793,8 +4119,13 @@
   {
     "spell": 807314,
     "clause": "Direct critical strikes with Static spenders now refund 10 Static.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807314 behaviour_metric_delta crit_refund"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 807462,
