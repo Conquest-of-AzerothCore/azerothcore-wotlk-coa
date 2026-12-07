@@ -2659,6 +2659,57 @@
       "expected_gain": -5,
       "cast_power": 1535,
       "observe_source": "Effect[1] aura 197 MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE, DBC BasePoints 4 + 1 = +5; owner answer Q-sb-8 A (2026-12-07): the text ('reduces your chance to be critically struck by $s1%') wins for this spell and the server inverts the effect to -5 (AscensionStormbringer::ApplyContracts, an exception to DBC before text). The dummy's main-hand critical chance against the caster read before (its creature base 5, which the before reading must reach) and after a real cast: -5, to the 0 floor. Lot C's taken_crit entry (+5, ok x2 in p25) flipped by lane F F-14; stormbringer-shocking-aegis-crit-taken reads the same -5 from 10 away from the floor."
+    },
+    {
+      "spell": 501409,
+      "name": "Volt (six ticks at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp_total",
+      "label_suffix": "damage_sp_total",
+      "quote": "dealing ${($d*1000/$T1)*($m1+0+$spn*.19)} Nature damage over $d",
+      "trigger_spell": 501409,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501409,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 32800,
+      "tolerance": 75,
+      "wait_ms": 18600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Volt 501409 tooltip ($d x 1000 / $T1) x ($m1 + $spn x 0.19): six ticks, per tick 166.5..180.5 raw (BasePoints 160 + die + 2.73 x 2) + 0.19 x 20000 = 3800, x1.36: 32367..32481 total; band top raw x 1.40.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 32000,
+      "after_at_most": 33800
     }
   ],
   "player_observations": [],
