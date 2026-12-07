@@ -8284,6 +8284,140 @@
       },
       "observe_source": "707764 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 525010 (Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 3 Energy, BasePoints 9 + 1 = 10), DBC ProcChance 30 (Spell.dbc); no rate is stated in the tooltip. Fixture: Damage 100 (TEST) 2653 (Fire, direct, 100) cast 20 times, 1000 ms apart, by the dummy at the caster as an ordinary cast whose hit cannot miss (dummy_casts_at_caster, hit); Spirit of Conflict really cast on the caster in the after phase only. The total Energy of 525010 energizes over their count in the after phase is exactly 10 per gain; fewer than one gain in 20 hits is unmeasured (0.08% at 30%).",
       "variant": "conflict_amount"
+    },
+    {
+      "spell": 560446,
+      "name": "Ancestral Trauma (Ancestral Strike effect value at the reference Strength)",
+      "kind": "metric_delta",
+      "label_suffix": "strike_str",
+      "variant": "strike_str",
+      "quote": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 560446,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 802450,
+        "effect": 0
+      },
+      "before_expected": 291,
+      "expected": 316,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The server's own Strength term (owner ruling Q-bb-6 = B): 0.3 x Strength added to the effect value, a documented local choice (AscensionBarbarianCompletion.cpp:279-281; docs/coa/barbarian-completion.md, Ancestral Trauma row), not a tooltip number. 802450 Ancestral Strike Effect[0] BasePoints 290 + 1; 501009 Crush Effect[2] BasePoints 533 + 1; reference Strength 86 (reference_stats); 339000 QA Test +100 Strength (aura 29, BasePoints 99 + 1); CalcValue truncates: int(291 + 25.8) = 316, int(291 + 55.8) = 346, int(534 + 25.8) = 559, int(534 + 55.8) = 589 (Spell.dbc). Read through the harness metric spell_effect_value, a readback of the server's computed effect value. "
+    },
+    {
+      "spell": 560446,
+      "name": "Ancestral Trauma (Ancestral Strike effect value with +100 Strength)",
+      "kind": "metric_delta",
+      "label_suffix": "strike_str_100",
+      "variant": "strike_str_100",
+      "quote": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 560446,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 802450,
+        "effect": 0
+      },
+      "before_expected": 291,
+      "expected": 346,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The server's own Strength term (owner ruling Q-bb-6 = B): 0.3 x Strength added to the effect value, a documented local choice (AscensionBarbarianCompletion.cpp:279-281; docs/coa/barbarian-completion.md, Ancestral Trauma row), not a tooltip number. 802450 Ancestral Strike Effect[0] BasePoints 290 + 1; 501009 Crush Effect[2] BasePoints 533 + 1; reference Strength 86 (reference_stats); 339000 QA Test +100 Strength (aura 29, BasePoints 99 + 1); CalcValue truncates: int(291 + 25.8) = 316, int(291 + 55.8) = 346, int(534 + 25.8) = 559, int(534 + 55.8) = 589 (Spell.dbc). Read through the harness metric spell_effect_value, a readback of the server's computed effect value. ",
+      "phase_auras": [
+        [
+          339000,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 560446,
+      "name": "Ancestral Trauma (Crush effect value at the reference Strength)",
+      "kind": "metric_delta",
+      "label_suffix": "crush_str",
+      "variant": "crush_str",
+      "quote": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 560446,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 501009,
+        "effect": 2
+      },
+      "before_expected": 534,
+      "expected": 559,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The server's own Strength term (owner ruling Q-bb-6 = B): 0.3 x Strength added to the effect value, a documented local choice (AscensionBarbarianCompletion.cpp:279-281; docs/coa/barbarian-completion.md, Ancestral Trauma row), not a tooltip number. 802450 Ancestral Strike Effect[0] BasePoints 290 + 1; 501009 Crush Effect[2] BasePoints 533 + 1; reference Strength 86 (reference_stats); 339000 QA Test +100 Strength (aura 29, BasePoints 99 + 1); CalcValue truncates: int(291 + 25.8) = 316, int(291 + 55.8) = 346, int(534 + 25.8) = 559, int(534 + 55.8) = 589 (Spell.dbc). Read through the harness metric spell_effect_value, a readback of the server's computed effect value. "
+    },
+    {
+      "spell": 560446,
+      "name": "Ancestral Trauma (Crush effect value with +100 Strength)",
+      "kind": "metric_delta",
+      "label_suffix": "crush_str_100",
+      "variant": "crush_str_100",
+      "quote": "Damage dealt by Ancestral Strike and Crush now scales with your Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 560446,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 501009,
+        "effect": 2
+      },
+      "before_expected": 534,
+      "expected": 589,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The server's own Strength term (owner ruling Q-bb-6 = B): 0.3 x Strength added to the effect value, a documented local choice (AscensionBarbarianCompletion.cpp:279-281; docs/coa/barbarian-completion.md, Ancestral Trauma row), not a tooltip number. 802450 Ancestral Strike Effect[0] BasePoints 290 + 1; 501009 Crush Effect[2] BasePoints 533 + 1; reference Strength 86 (reference_stats); 339000 QA Test +100 Strength (aura 29, BasePoints 99 + 1); CalcValue truncates: int(291 + 25.8) = 316, int(291 + 55.8) = 346, int(534 + 25.8) = 559, int(534 + 55.8) = 589 (Spell.dbc). Read through the harness metric spell_effect_value, a readback of the server's computed effect value. ",
+      "phase_auras": [
+        [
+          339000,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707721,
+      "name": "Iron Gut (poison duration -30 percent, vehicle Poisonous Stab)",
+      "kind": "duration_ratio",
+      "label_suffix": "poison_7357",
+      "variant": "poison_7357",
+      "quote": "Increases your chance to resist poison effects and reduces the duration of poison effects on you by $s1%.",
+      "expected_ratio": 0.7,
+      "vehicle_spell": 7357,
+      "striker_entry": 36,
+      "striker_melee_hit_bonus": true,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "707721 Effect[0] aura 245 SPELL_AURA_MOD_AURA_DURATION_BY_DISPEL MiscValue 4 (poison) BasePoints -31 + 1 = -30% ($s1), Effect[1] aura 178 SPELL_AURA_MOD_DEBUFF_RESISTANCE MiscValue 4 BasePoints 29 + 1 = +30 (Spell.dbc). The vehicle Poisonous Stab 7357 (Dispel 4 poison, DmgClass 2 melee: it goes to MeleeSpellHitResult, which never reads aura 178 (Unit.cpp:4257-4261), so the talent cannot resist its own test) is cast at the caster by the striker once before and once after the learn; the striker has a melee hit bonus of 100 and the caster's dodge and parry are zeroed. "
+    },
+    {
+      "spell": 707721,
+      "name": "Iron Gut (poison duration -30 percent, vehicle Mutated Blood)",
+      "kind": "duration_ratio",
+      "label_suffix": "poison_37950",
+      "variant": "poison_37950",
+      "quote": "Increases your chance to resist poison effects and reduces the duration of poison effects on you by $s1%.",
+      "expected_ratio": 0.7,
+      "vehicle_spell": 37950,
+      "striker_entry": 36,
+      "striker_melee_hit_bonus": true,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "707721 Effect[0] aura 245 SPELL_AURA_MOD_AURA_DURATION_BY_DISPEL MiscValue 4 (poison) BasePoints -31 + 1 = -30% ($s1), Effect[1] aura 178 SPELL_AURA_MOD_DEBUFF_RESISTANCE MiscValue 4 BasePoints 29 + 1 = +30 (Spell.dbc). The vehicle Mutated Blood 37950 (Dispel 4 poison, DmgClass 2 melee: it goes to MeleeSpellHitResult, which never reads aura 178 (Unit.cpp:4257-4261), so the talent cannot resist its own test) is cast at the caster by the striker once before and once after the learn; the striker has a melee hit bonus of 100 and the caster's dodge and parry are zeroed. "
     }
   ],
   "player_observations": [],
