@@ -3905,6 +3905,41 @@
       "trigger_only_after": true
     },
     {
+      "spell": 560909,
+      "name": "Utter Devastation (granted by Maximum Carnage, it removes the snare on the caster)",
+      "kind": "metric_delta",
+      "variant": "ud_snare_removed",
+      "label_suffix": "ud_snare_removed",
+      "quote": "Instantly removes all movement impairing effects",
+      "trigger_spell": 801761,
+      "gate_spell": 560910,
+      "learn": [
+        561359
+      ],
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          802391,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 802391
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "560910 Effect[0] aura 42 triggers 560909 when Maximum Carnage 560933 is applied (cast by Unbridled Rage 801761 with 561359 known). 560909 Effect[1] aura 77 MECHANIC_IMMUNITY MiscValue 11 (snare) has no SPELL_ATTR1_IMMUNITY_PURGES_EFFECT (AttributesEx 1024), so the immunity removes nothing by itself. Fix F-bb-17 (ADR barbarian 0017): the grant of 560909 removes every snare and root on the caster (Unit::RemoveMovementImpairingAuras). Breath of The North 802391 (Effect[1] aura 33 MOD_DECREASE_SPEED, EffectMechanic 11) set on the caster by the dummy: 1 before Unbridled Rage, 0 after."
+    },
+    {
       "spell": 801759,
       "name": "Outrage (lasts 10000 ms)",
       "kind": "metric_delta",
@@ -5365,6 +5400,134 @@
       "cast_target": "dummy",
       "read_after_ms": 400,
       "dummy_distance": 15
+    },
+    {
+      "spell": 805864,
+      "kind": "metric_delta",
+      "label_suffix": "barbed_survivor_lasts",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "trigger_spell": 560558,
+      "gate_spell": 805864,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        560558
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 560879
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expiry_wait_ms": 14000,
+      "after_expiry_expected": 1,
+      "void_on_cast_failure": true,
+      "variant": "barbed_survivor_lasts",
+      "quote": "Increases the duration of Maiming Spear and Barbed Spear by $/1000;s1 sec.",
+      "name": "805864 barbed_survivor_lasts",
+      "observe_source": "805864 e0 aura SPELLMOD_DURATION (Misc 1) BasePoints 4999+1=5000 ms, mask word0 5120 (Spell.dbc, /srv/coa/server-data/dbc). Maiming Spear 806892 carries the masked family flag (word 0 4096), so its slow takes the modifier natively (control). The healing debuff 560879 of Barbed Spear (DurationIndex 1 = 10000 ms) carries no SpellFamilyFlags; fix F-bb-19 (ADR barbarian 0019): the class code adds the amount of 805864 Effect[0] to the maximum duration of 560879 cast by a Barbarian holding it, so it lasts 15000 ms (held at 14 s, gone at 15.5 s). The no-talent arm is 560558 healing_reduced (10000 ms)."
+    },
+    {
+      "spell": 805864,
+      "kind": "metric_delta",
+      "label_suffix": "barbed_survivor_ends",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "trigger_spell": 560558,
+      "gate_spell": 805864,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        560558
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 560879
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expiry_wait_ms": 15000,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "variant": "barbed_survivor_ends",
+      "quote": "Increases the duration of Maiming Spear and Barbed Spear by $/1000;s1 sec.",
+      "name": "805864 barbed_survivor_ends",
+      "observe_source": "805864 e0 aura SPELLMOD_DURATION (Misc 1) BasePoints 4999+1=5000 ms, mask word0 5120 (Spell.dbc, /srv/coa/server-data/dbc). Maiming Spear 806892 carries the masked family flag (word 0 4096), so its slow takes the modifier natively (control). The healing debuff 560879 of Barbed Spear (DurationIndex 1 = 10000 ms) carries no SpellFamilyFlags; fix F-bb-19 (ADR barbarian 0019): the class code adds the amount of 805864 Effect[0] to the maximum duration of 560879 cast by a Barbarian holding it, so it lasts 15000 ms (held at 14 s, gone at 15.5 s). The no-talent arm is 560558 healing_reduced (10000 ms)."
+    },
+    {
+      "spell": 805864,
+      "kind": "metric_delta",
+      "label_suffix": "maiming_survivor_lasts",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "trigger_spell": 806892,
+      "gate_spell": 805864,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        806892
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 806892
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expiry_wait_ms": 14000,
+      "after_expiry_expected": 1,
+      "void_on_cast_failure": true,
+      "variant": "maiming_survivor_lasts",
+      "quote": "Increases the duration of Maiming Spear and Barbed Spear by $/1000;s1 sec.",
+      "name": "805864 maiming_survivor_lasts",
+      "observe_source": "805864 e0 aura SPELLMOD_DURATION (Misc 1) BasePoints 4999+1=5000 ms, mask word0 5120 (Spell.dbc, /srv/coa/server-data/dbc). Maiming Spear 806892 carries the masked family flag (word 0 4096), so its slow takes the modifier natively (control). The healing debuff 560879 of Barbed Spear (DurationIndex 1 = 10000 ms) carries no SpellFamilyFlags; fix F-bb-19 (ADR barbarian 0019): the class code adds the amount of 805864 Effect[0] to the maximum duration of 560879 cast by a Barbarian holding it, so it lasts 15000 ms (held at 14 s, gone at 15.5 s). The no-talent arm is 560558 healing_reduced (10000 ms)."
+    },
+    {
+      "spell": 805864,
+      "kind": "metric_delta",
+      "label_suffix": "maiming_survivor_ends",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "trigger_spell": 806892,
+      "gate_spell": 805864,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        806892
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 806892
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expiry_wait_ms": 15000,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "variant": "maiming_survivor_ends",
+      "quote": "Increases the duration of Maiming Spear and Barbed Spear by $/1000;s1 sec.",
+      "name": "805864 maiming_survivor_ends",
+      "observe_source": "805864 e0 aura SPELLMOD_DURATION (Misc 1) BasePoints 4999+1=5000 ms, mask word0 5120 (Spell.dbc, /srv/coa/server-data/dbc). Maiming Spear 806892 carries the masked family flag (word 0 4096), so its slow takes the modifier natively (control). The healing debuff 560879 of Barbed Spear (DurationIndex 1 = 10000 ms) carries no SpellFamilyFlags; fix F-bb-19 (ADR barbarian 0019): the class code adds the amount of 805864 Effect[0] to the maximum duration of 560879 cast by a Barbarian holding it, so it lasts 15000 ms (held at 14 s, gone at 15.5 s). The no-talent arm is 560558 healing_reduced (10000 ms)."
     },
     {
       "spell": 560564,
@@ -10198,6 +10361,161 @@
       "attack_swings": 2,
       "expire_ms": 500,
       "observe_source": "500061 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL EffectAmplitude 2000 ms, EffectTriggerSpell 805813 (Spell.dbc); learning 92083 gives the caster 500061 (AscensionBarbarian.cpp:79-86). Two swing intervals of the 3600 ms reference weapon read 3 stacks (ticks at 2000, 4000 and 6000 ms; the fourth tick at 8000 ms is later than the reading)."
+    },
+    {
+      "spell": 681060,
+      "name": "Liquid Courage (5 Fill Level stacks: damage taken x 0.90)",
+      "kind": "taken_hit",
+      "label_suffix": "stacks_five",
+      "variant": "stacks_five",
+      "judge": "damage_ratio",
+      "strike_spell": 92559,
+      "trials": 6,
+      "expected": 0.9,
+      "quote": "Each Fill Level stack now reduces your damage taken by $s1%.",
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            681060
+          ],
+          "auras": [
+            [
+              805813,
+              5
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 681060,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            681060
+          ],
+          "auras": [
+            [
+              805813,
+              5
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 681060,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "681060 Effect[0] aura 107 SPELLMOD_EFFECT2 (MiscValue 12) BasePoints -3 + 1 = -2 on 805813 (word 1 268435456); 805813 Effect[1] aura 87 MOD_DAMAGE_PERCENT_TAKEN (MiscValue 127) BasePoints -1 + 1 = 0, so -2 per stack, x 5 stacks = -10%: damage taken x 0.90 (Spell.dbc). Fix F-bb-18 (ADR barbarian 0018): 805813 carries SPELL_ATTR3_IGNORE_CASTER_MODIFIERS (AttributesEx3 0x60110000), which made SpellInfo::IsAffectedBySpellMod refuse every modifier but duration; the class contract clears that bit for 805813, so the talents' SPELLMOD_EFFECT2/EFFECT3 reach its amounts.",
+      "caster_health_pct": 100,
+      "caster_max_health": 100000
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705161,
+      "name": "705161 frost_per_stack",
+      "variant": "frost_per_stack",
+      "label_suffix": "frost_per_stack",
+      "quote": "Each Fill Level stack now also increases Frost damage dealt by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 802391,
+      "learn": [
+        802391
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 166,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            805813,
+            5
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            805813,
+            5
+          ]
+        ],
+        "learn": [
+          705161
+        ]
+      },
+      "expected_source": "705161 e0 aura 107 SPELLMOD_EFFECT3 (Misc 23) BasePoints 1+1=+2 on 805813 (word1 268435456); 805813 e2 aura 79 MOD_DAMAGE_PERCENT_DONE Frost (Misc 16) BasePoints -1+1=0 -> 2 per stack, StackAmount 10 (Spell.dbc, /srv/coa/server-data/dbc). Fix F-bb-18 (ADR barbarian 0018): 805813 carries SPELL_ATTR3_IGNORE_CASTER_MODIFIERS (AttributesEx3 0x60110000), which made SpellInfo::IsAffectedBySpellMod refuse every modifier but duration; the class contract clears that bit for 805813, so the talents' SPELLMOD_EFFECT2/EFFECT3 reach its amounts.",
+      "parts": 3
+    },
+    {
+      "spell": 707778,
+      "name": "Ice Cold Bubbles (5 Fill Level stacks: Frost damage +20%)",
+      "kind": "hit_ratio",
+      "variant": "frost_per_stack",
+      "label_suffix": "frost_per_stack",
+      "quote": "Each Fill Level stack now also increases Frost damage dealt by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 802391,
+      "learn": [
+        802391
+      ],
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            805813,
+            5
+          ],
+          [
+            806055,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            805813,
+            5
+          ],
+          [
+            806055,
+            1
+          ]
+        ],
+        "learn": [
+          707778
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "707778 Effect misc 23 (EFFECT3) +4 on 805813, whose Effect[2] aura 79 MOD_DAMAGE_PERCENT_DONE Frost has BasePoints -1 (+0 per stack) (Spell.dbc); tooltip $s1 = 4 (c0 ok): 5 stacks x 4% = 1.20 on Breath of The North 802391 (Frost; 806055 is its CasterAuraSpell fixture). Fix F-bb-18 (ADR barbarian 0018): 805813 carries SPELL_ATTR3_IGNORE_CASTER_MODIFIERS (AttributesEx3 0x60110000), which made SpellInfo::IsAffectedBySpellMod refuse every modifier but duration; the class contract clears that bit for 805813, so the talents' SPELLMOD_EFFECT2/EFFECT3 reach its amounts."
     },
     {
       "spell": 572331,

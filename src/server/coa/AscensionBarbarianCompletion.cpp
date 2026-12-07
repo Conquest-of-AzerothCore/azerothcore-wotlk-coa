@@ -250,6 +250,10 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
     if (id == 803513)
         info->Effects[EFFECT_1].BasePoints = 1;
+    if (id == 805813 && info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_ADD_PCT_MODIFIER &&
+        info->Effects[EFFECT_1].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN &&
+        info->Effects[EFFECT_2].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_DONE)
+        info->AttributesEx3 &= ~SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
     if (FlatAfterWeaponPercent(id))
         info->AscensionFlatAfterWeaponPercent = true;
 }
@@ -266,6 +270,9 @@ constexpr uint32 SPELL_UNBRIDLED_RAGE = 801761;
 constexpr uint32 SPELL_SKULL_SMASH = 560532;
 constexpr uint32 SPELL_PLUGGING_THE_HOLE = 561314;
 constexpr uint32 SPELL_ANCESTRAL_KEG_DRINK = 570762;
+constexpr uint32 SPELL_FROZEN_TANKARD_STUN = 800280;
+constexpr uint32 SPELL_BARBED_SPEAR_HEALING_DEBUFF = 560879;
+constexpr uint32 SPELL_NO_SURVIVORS = 805864;
 
 bool EnrageSource(SpellInfo const* info)
 {
@@ -303,6 +310,49 @@ private:
         if (player && EnrageSource(changed))
             if (AuraEffect* effect = player->GetAuraEffect(SPELL_BARBARIC_RAGE, EFFECT_0, player->GetGUID()))
                 effect->RecalculateAmount(player);
+    }
+};
+
+class barbarian_frozen_tankard : public UnitScript
+{
+public:
+    barbarian_frozen_tankard() : UnitScript("barbarian_frozen_tankard", true, { UNITHOOK_ON_AURA_APPLY,
+        UNITHOOK_ON_AURA_REMOVE }) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (!unit || !aura || aura->GetId() != SPELL_FROZEN_TANKARD_STUN)
+            return;
+        if (AuraApplication const* application = aura->GetApplicationOfTarget(unit->GetGUID()))
+            if (StunApplied(application))
+                unit->ModifyAuraState(AURA_STATE_FROZEN, true);
+    }
+
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
+    {
+        if (!unit || !application)
+            return;
+        SpellInfo const* removed = application->GetBase()->GetSpellInfo();
+        if (removed->Id == SPELL_FROZEN_TANKARD_STUN || removed->GetAuraState() == AURA_STATE_FROZEN)
+            unit->ModifyAuraState(AURA_STATE_FROZEN, StillFrozen(unit));
+    }
+
+private:
+    static bool StunApplied(AuraApplication const* application)
+    {
+        return !application->GetRemoveMode() && application->HasEffect(EFFECT_0);
+    }
+
+    static bool StillFrozen(Unit const* unit)
+    {
+        for (auto const& [id, application] : unit->GetAppliedAuras())
+        {
+            bool const tankardStun = id == SPELL_FROZEN_TANKARD_STUN && StunApplied(application);
+            if (tankardStun || (!application->GetRemoveMode() &&
+                application->GetBase()->GetSpellInfo()->GetAuraState() == AURA_STATE_FROZEN))
+                return true;
+        }
+        return false;
     }
 };
 
@@ -441,7 +491,10 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
         if (id == 560521)
             ReadyToKill(player);
         if (id == 560933 && player->HasAura(560910))
+        {
+            player->RemoveMovementImpairingAuras(true);
             player->CastSpell(player, 560909, true);
+        }
         if (id == 705198 && !player->HasSpell(807482))
             player->learnSpell(807482, true);
         if (id == 706487)
@@ -527,6 +580,10 @@ public:
     {
         if (aura && aura->GetId() == 705170)
             duration = -1;
+        if (aura && aura->GetId() == SPELL_BARBED_SPEAR_HEALING_DEBUFF && duration > 0)
+            if (Player* player = Owner(aura->GetCaster()))
+                if (AuraEffect const* noSurvivors = player->GetAuraEffect(SPELL_NO_SURVIVORS, EFFECT_0))
+                    duration += noSurvivors->GetAmount();
     }
 
     void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
@@ -688,6 +745,7 @@ void AddAscensionBarbarianCompletionScripts()
 {
     new barbarian_ancestor_appearance();
     new barbarian_barbaric_rage();
+    new barbarian_frozen_tankard();
     new barbarian_scaling();
     new barbarian_casts();
     new barbarian_ancestral_keg_combat();
