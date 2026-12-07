@@ -1,7 +1,7 @@
 import unittest
 
 from behaviours import behaviour_scenario
-from profile import DBC_DIR, load_fixture_class_file
+from profile import DBC_DIR, load_class_file
 import run
 
 
@@ -21,7 +21,7 @@ OPTION = {'spell': 803546, 'ms': 2000}
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class CancelAuraAfterTests(unittest.TestCase):
     def test_the_treatment_cast_is_followed_by_the_cancel_and_the_rest_of_the_wait(self):
-        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(24),
+        scenario, [expectation] = behaviour_scenario(load_class_file(24),
                                                      channel_entry(cancel_aura_after_ms=OPTION))
         run.validate(scenario)
         steps = scenario['steps']
@@ -35,7 +35,7 @@ class CancelAuraAfterTests(unittest.TestCase):
         self.assertIn('2000 ms after the cast of 803546', scenario['contract'])
 
     def test_a_cast_in_the_control_phase_is_not_cancelled(self):
-        scenario, _ = behaviour_scenario(load_fixture_class_file(24),
+        scenario, _ = behaviour_scenario(load_class_file(24),
                                          channel_entry(cancel_aura_after_ms=OPTION, cast_in_before=True,
                                                        before_expected=1))
         steps = scenario['steps']
@@ -43,7 +43,7 @@ class CancelAuraAfterTests(unittest.TestCase):
         self.assertEqual(sum(step['action'] == 'cancel_aura' for step in steps), 1)
 
     def test_without_the_option_nothing_is_cancelled(self):
-        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(24), channel_entry())
+        scenario, [expectation] = behaviour_scenario(load_class_file(24), channel_entry())
         self.assertFalse(any(step['action'] == 'cancel_aura' for step in scenario['steps']))
         self.assertIn({'action': 'wait', 'ms': 3000}, scenario['steps'])
         self.assertNotIn('cancel_aura_after_ms', expectation.model)
@@ -53,11 +53,11 @@ class CancelAuraAfterTests(unittest.TestCase):
                     {'spell': -1, 'ms': 2000}, {'spell': 803546.0, 'ms': 2000}, {'spell': True, 'ms': 2000},
                     {'spell': 803546}, {'spell': 803546, 'ms': 2000, 'actor': 'caster'}, 803546):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
-                behaviour_scenario(load_fixture_class_file(24), channel_entry(cancel_aura_after_ms=raw))
+                behaviour_scenario(load_class_file(24), channel_entry(cancel_aura_after_ms=raw))
 
     def test_a_second_after_trigger_timing_is_refused(self):
         with self.assertRaises(ValueError):
-            behaviour_scenario(load_fixture_class_file(24), channel_entry(
+            behaviour_scenario(load_class_file(24), channel_entry(
                 cancel_aura_after_ms=OPTION, relocate_during_wait={'every_ms': 500, 'count': 2, 'dy': 1.5}))
 
 
