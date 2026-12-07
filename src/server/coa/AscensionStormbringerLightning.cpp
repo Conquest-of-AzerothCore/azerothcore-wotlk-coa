@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "Random.h"
 #include "ScriptMgr.h"
@@ -42,6 +43,7 @@ struct ArmOfThorimStaticCastTime final : DataMap::Base
 {
     Spell const* Cast = nullptr;
     SpellModifier* Modifier = nullptr;
+    uint32 Generation = 0;
 };
 
 bool IsStormbringerArmOfThorimCast(Spell const* spell)
@@ -104,6 +106,14 @@ public:
             player->CustomData.GetDefault<ArmOfThorimStaticCastTime>(ARM_OF_THORIM_CAST_TIME);
         pending->Cast = spell;
         pending->Modifier = castTime;
+        player->m_Events.AddEventAtOffset([guid = player->GetGUID(), generation = ++pending->Generation]()
+        {
+            Player* owner = ObjectAccessor::FindPlayer(guid);
+            ArmOfThorimStaticCastTime const* current =
+                owner ? owner->CustomData.Get<ArmOfThorimStaticCastTime>(ARM_OF_THORIM_CAST_TIME) : nullptr;
+            if (current && current->Generation == generation)
+                RemoveArmOfThorimStaticCastTime(owner);
+        }, Milliseconds(1));
         return true;
     }
 
