@@ -35,3 +35,12 @@
   avoidance (metric_delta `caster_avoidance`) or reads them.
 - Finished classes: byte-identical; without the field the strike steps are unchanged (`snapshots` check).
 - Test: `test_metric_delta_strike_crit.py`.
+
+## Known limits (mentor M-17-3d, 2026-12-07)
+
+- The assert did not hold live in lot D-1 pass 2: plain landed strikes were read with Arcane Shot 3044 (ranged class,
+  run x04) and Heroic Strike 78 (melee class, runs x05), on both the cost_gate and the metric_delta path. The cause is
+  not established; a hypothesis to check is that the striker casts were triggered (the harness default
+  `TRIGGERED_FULL_MASK`) as well.
+- Claim 283 does not use this field: it is read with the strike spell 16067 against a caster holding Vulnerable 213,
+  and a `spell_damage_count` critical read proves the strike critical. No code was changed for this limit.
