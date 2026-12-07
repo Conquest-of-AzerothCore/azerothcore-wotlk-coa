@@ -765,6 +765,196 @@
       "before_expected": 0,
       "expected": 1,
       "observe_source": "Same proc, one Deluge 807716 cast (cost rule 807713-807717, 50 Static, marker 707050) at the dummy."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572310,
+      "quote": "Critical strikes with Torrential Wrath now trigger Conductive.",
+      "trigger_spell": 503359,
+      "gate_spell": 572310,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "metric": "spell_damage_count",
+      "name": "Shockingly Powerful (forced Torrential Wrath crit triggers Conduction)",
+      "variant": "crit_conduction",
+      "label_suffix": "crit_conduction",
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "fields": {
+        "spell": 567560,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Effect[0] aura 42 of 572310 triggers 567560 Conduction (M-2-15); spell_proc row family 22 mask 0x1 on Torrential Wrath, hit mask critical, chance 100. A forced-critical Torrential Wrath 503359 at the dummy: no Conduction hit without the talent, one with it; 92098 unlearned and no 567559 on anyone."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572310,
+      "quote": "Critical strikes with Torrential Wrath now trigger Conductive.",
+      "trigger_spell": 503359,
+      "gate_spell": 572310,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "metric": "spell_damage_count",
+      "name": "Shockingly Powerful (the forced crit landed as a critical Torrential Wrath hit)",
+      "variant": "crit_landed",
+      "label_suffix": "crit_landed",
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "fields": {
+        "spell": 503359,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "Control of crit_conduction: the forced-critical Torrential Wrath 503359 lands as exactly one critical hit with and without the talent. The count is cumulative over the scenario: one hit before the learn, a second after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572310,
+      "quote": "Critical strikes with Torrential Wrath now trigger Conductive.",
+      "trigger_spell": 503359,
+      "gate_spell": 572310,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "metric": "spell_damage_count",
+      "name": "Shockingly Powerful (no Conduction without a critical strike)",
+      "variant": "no_crit_no_conduction",
+      "label_suffix": "no_crit_no_conduction",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "fields": {
+        "spell": 567560,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Spell crit chance at -100 (aura 16255 effect 0): a non-critical Torrential Wrath 503359 with the talent triggers no Conduction 567560 (proc hit mask critical)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572310,
+      "quote": "Critical strikes with Torrential Wrath now trigger Conductive.",
+      "trigger_spell": 503359,
+      "gate_spell": 572310,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "metric": "spell_damage_count",
+      "name": "Shockingly Powerful (the crit-off control landed a non-critical hit)",
+      "variant": "no_crit_landed",
+      "label_suffix": "no_crit_landed",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "fields": {
+        "spell": 503359,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "Control of no_crit_no_conduction: the Torrential Wrath 503359 lands one non-critical hit with and without the talent. The count is cumulative over the scenario: one hit before the learn, a second after it."
     }
   ],
   "player_observations": [],
