@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Realm Bank accepts account-bound items (#13290)",
+  "contract": "#13290: RefuseSoulboundIntoRealmBank (AscensionPersonalBank.cpp) refused every item carrying ITEM_FIELD_FLAG_SOULBOUND. Account-bound (Realm Bound) items such as Bloodied Arcanite Reaper 42943 (item_template Flags 0x8000000 ITEM_FLAG_IS_BOUND_TO_ACCOUNT, bonding 1) carry that field flag as soon as they are acquired, so the account-wide Realm Bank refused them although Item::IsBindedNotWith lets any character of the account hold them. Expected: the account-bound item deposits into the Realm Bank without the soulbound refusal message and withdraws again. The character-soulbound refusal stays covered by realm-bank-soulbound-deposit-7468.",
+  "timeout_ms": 120000,
+  "players": [
+    { "id": "banker", "race": 10, "class": 17, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "add_item", "label": "Acquire the Realm Bank", "actor": "banker", "item": 1180097, "count": 1 },
+    {
+      "action": "assert",
+      "label": "The Realm Bank's spell follows its item",
+      "actor": "banker", "metric": "knows_spell", "spell": 92078, "equals": 1
+    },
+    { "action": "cast", "label": "Summon the Realm Bank vault", "actor": "banker", "spell": 92078 },
+    { "action": "wait", "label": "Let the vault summon land in the world", "ms": 3000 },
+    { "action": "add_item", "label": "Carry an account-bound item", "actor": "banker", "item": 42943, "count": 1 },
+    {
+      "action": "assert",
+      "label": "SETUP: the account-bound item carries the soulbound field flag that caused the refusal",
+      "actor": "banker", "metric": "item_soulbound", "item": 42943, "equals": 1
+    },
+    { "action": "personal_bank_open", "label": "Open the Realm Bank vault (Horde)", "actor": "banker", "entry": 80160 },
+    {
+      "action": "personal_bank_swap", "label": "Deposit the account-bound item",
+      "actor": "banker", "entry": 80160, "direction": "deposit", "item": 42943, "slot": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the account-bound item leaves the bags into the Realm Bank",
+      "actor": "banker", "metric": "item_count", "item": 42943, "equals": 0, "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "No soulbound refusal message is sent",
+      "actor": "banker", "metric": "system_message_contains",
+      "text": "Soulbound items cannot be stored in the Realm Bank.", "equals": 0
+    },
+    {
+      "action": "personal_bank_swap", "label": "Withdraw the account-bound item",
+      "actor": "banker", "entry": 80160, "direction": "withdraw", "slot": 0
+    },
+    {
+      "action": "assert",
+      "label": "The account-bound item returns to the bags",
+      "actor": "banker", "metric": "item_count", "item": 42943, "equals": 1, "within_ms": 2000
+    }
+  ]
+}

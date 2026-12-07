@@ -266,7 +266,7 @@ void SendItemLevel(Player* player, Item const* item)
 
 [[nodiscard]] bool RefuseSoulboundIntoRealmBank(Player* player, OpenBank const& bank, Item* item)
 {
-    if (bank.OwnerKind != OWNER_REALM || !item->IsSoulBound())
+    if (bank.OwnerKind != OWNER_REALM || !item->IsSoulBound() || item->IsBoundAccountWide())
         return false;
 
     player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
