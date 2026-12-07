@@ -5664,6 +5664,41 @@
       ],
       "dummy_distance": 15,
       "observe_source": "806887 Effect[0] aura 3 PERIODIC_DAMAGE EffectAmplitude 2000 ms, DurationIndex 29 = 12000 ms (6 ticks; Spell.dbc)."
+    },
+    {
+      "spell": 801782,
+      "name": "Ancestral Combat (25% to cast the Frost attack 801783 on a Physical hit)",
+      "kind": "hit_ratio",
+      "variant": "proc_rate",
+      "label_suffix": "proc_rate",
+      "quote": "Your Physical damage dealt now has a $h% chance to trigger an additional main hand attack as Frost damage on your target and grant a stack of Fill Level.",
+      "expected": 1.0,
+      "rate": "proc",
+      "rate_spell": 801783,
+      "expected_points": 25,
+      "observe_spell": 802450,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          801782
+        ]
+      },
+      "trials": 166,
+      "parts": 129,
+      "expected_source": "801782 ProcChance 25 ($h = 25%), Effect[0] aura 42 PROC_TRIGGER_SPELL 801783; spell_proc ProcFlags 69972 Chance 0 (rev_20260919_20_coa_proc_chance_parity.sql) so the DBC ProcChance rolls; AscensionBarbarianEvents.cpp:208-209 passes an outgoing direct Physical hit and :298-299 casts 801783. Control: Ancestral Strike 802450 hits without 801782, treatment: after a real learn; the points are the share of hits followed by a cast of 801783."
     }
   ],
   "player_observations": [],

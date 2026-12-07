@@ -28,9 +28,20 @@
     "spell": 92082,
     "clause": "Reduces the Energy cost of Throw Weapon, Maiming Spear, and Whirling Advance by $706432s2.",
     "labels": [
-      "92082 effect_value 706432e1 #0"
+      "92082 cost_gate 572614 throw_weapon_cost without",
+      "92082 cost_gate 572614 throw_weapon_cost with",
+      "92082 cost_gate 572614 throw_weapon_cost beyond",
+      "92082 cost_gate 806892 maiming_spear_cost without",
+      "92082 cost_gate 806892 maiming_spear_cost with",
+      "92082 cost_gate 806892 maiming_spear_cost beyond",
+      "92082 cost_gate 504916 whirling_advance_cost without",
+      "92082 cost_gate 504916 whirling_advance_cost with",
+      "92082 cost_gate 504916 whirling_advance_cost beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r10"
   },
   {
     "spell": 92083,
@@ -305,27 +316,36 @@
     "spell": 503092,
     "clause": "@ext:Shares a cooldown with other Spears.:ext@",
     "labels": [
-      "503092 effect_value #4"
+      "503092 behaviour_metric_delta shared_cooldown",
+      "503092 behaviour_metric_delta shared_cooldown_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r2"
   },
   {
     "spell": 500995,
     "clause": "Unleash a blood curdling war cry, increasing melee and ranged attack speed by $s1%,",
     "labels": [
-      "500995 effect_value e0 #0",
-      "500995 aura_amount e0 #0"
+      "500995 behaviour_metric_delta ally_melee_haste",
+      "500995 behaviour_metric_delta ally_ranged_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 500995,
     "clause": "and attack power by ${$m2+0} of party",
     "labels": [
-      "500995 effect_value e1 #1",
-      "500995 aura_amount e1 #1"
+      "500995 behaviour_metric_delta ally_attack_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 500995,
@@ -512,9 +532,12 @@
     "spell": 561013,
     "clause": "and rooting them for $560553d, then leap backwards.",
     "labels": [
-      "561013 spell_duration 560553 #1"
+      "561013 behaviour_cast_applies_aura root"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r4"
   },
   {
     "spell": 560532,
@@ -579,24 +602,38 @@
   {
     "spell": 560564,
     "clause": "While enraged, casting Spears now refreshes 3 charges of Berserker Axe",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560564 behaviour_metric_delta refresh_charges"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r9"
   },
   {
     "spell": 560564,
     "clause": "and your next 3 casts cost $804341s2% less Energy.",
     "labels": [
-      "560564 effect_value 804341e1 #0"
+      "560564 behaviour_metric_delta cheaper_stacks",
+      "560564 cost_gate 503413 axe_cost without",
+      "560564 cost_gate 503413 axe_cost with",
+      "560564 cost_gate 503413 axe_cost beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r9"
   },
   {
     "spell": 560564,
     "clause": "Lasts $804341d.",
     "labels": [
-      "560564 spell_duration 804341 #1"
+      "560564 behaviour_cast_applies_aura lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r9"
   },
   {
     "spell": 560586,
@@ -644,18 +681,24 @@
     "spell": 560558,
     "clause": "and reducing their healing received by $560879s1% for $560879d.",
     "labels": [
-      "560558 effect_value 560879e0 #2",
-      "560558 spell_duration 560879 #3"
+      "560558 behaviour_cast_applies_aura healing_reduced"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r4"
   },
   {
     "spell": 560558,
     "clause": "@ext:Shares a cooldown with other Spears.:ext@",
     "labels": [
-      "560558 effect_value #4"
+      "560558 behaviour_metric_delta shared_cooldown",
+      "560558 behaviour_metric_delta shared_cooldown_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r4"
   },
   {
     "spell": 560883,
@@ -1125,17 +1168,26 @@
     "spell": 681473,
     "clause": "Reduces the Energy cost of Break by $s1",
     "labels": [
-      "681473 effect_value e0 #0"
+      "681473 cost_gate 560934 break_cost without",
+      "681473 cost_gate 560934 break_cost with",
+      "681473 cost_gate 560934 break_cost beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 681473,
     "clause": "and increases the damage of Ancestral Strike and Smash by $s2%.",
     "labels": [
-      "681473 effect_value e1 #1"
+      "681473 behaviour_hit_ratio smash_damage",
+      "681473 behaviour_hit_ratio ancestral_strike"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 704240,
@@ -1189,17 +1241,28 @@
     "spell": 705153,
     "clause": "Reduces the Energy cost of your Spirit spells and increases the duration of your Shouts by $s1%.",
     "labels": [
-      "705153 effect_value e0 #0"
+      "705153 cost_gate 707763 spirit_cost without",
+      "705153 cost_gate 707763 spirit_cost with",
+      "705153 cost_gate 707763 spirit_cost beyond",
+      "705153 behaviour_metric_delta shout_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 705154,
     "clause": "Reduces the Energy cost of your Spirit spells and increases the duration of your Shouts by $s1%.",
     "labels": [
-      "705154 effect_value e0 #0"
+      "705154 cost_gate 707763 spirit_cost without",
+      "705154 cost_gate 707763 spirit_cost with",
+      "705154 behaviour_metric_delta shout_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 706404,
@@ -1329,9 +1392,13 @@
     "spell": 705176,
     "clause": "Increases the damage of Spears by $s2%",
     "labels": [
-      "705176 effect_value e1 #0"
+      "705176 behaviour_hit_ratio spear_damage_560558",
+      "705176 behaviour_hit_ratio spear_damage_503406"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r6"
   },
   {
     "spell": 705176,
@@ -1376,8 +1443,13 @@
   {
     "spell": 705198,
     "clause": "Throw your ranged weapon 3 times in quick succession,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807482 behaviour_metric_delta three_throws"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r8"
   },
   {
     "spell": 705198,
@@ -1391,8 +1463,13 @@
   {
     "spell": 705198,
     "clause": "Grants Born in Blood.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807482 behaviour_metric_delta born_in_blood"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r8"
   },
   {
     "spell": 705198,
@@ -1795,8 +1872,13 @@
   {
     "spell": 707584,
     "clause": "Quickly unleash 3 Berserker Throws at your target",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707584 behaviour_metric_delta three_throws"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r8"
   },
   {
     "spell": 707584,
@@ -1832,8 +1914,14 @@
   {
     "spell": 707661,
     "clause": "Usable while moving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504217 behaviour_metric_delta moving_cast",
+      "504217 behaviour_metric_delta moving_cast_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r3"
   },
   {
     "spell": 707721,
@@ -2000,21 +2088,34 @@
     "spell": 712429,
     "clause": "Increases the duration of Warband by $/1000;s2 sec.",
     "labels": [
-      "712429 effect_value e1 #0"
+      "712429 behaviour_metric_delta warband_expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 712429,
     "clause": "In addition, your first use of Warband will incur no cooldown.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "712429 behaviour_metric_delta first_use_ready"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 712429,
     "clause": "Can only occur once every 1.5 min.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "712429 behaviour_metric_delta second_use"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 712467,
@@ -2183,10 +2284,12 @@
     "spell": 800401,
     "clause": "but reduces all damage dealt by $s2%.",
     "labels": [
-      "800401 effect_value e1 #1",
-      "800401 aura_amount e1 #1"
+      "800401 behaviour_hit_ratio throw_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r7"
   },
   {
     "spell": 800637,
@@ -2544,21 +2647,35 @@
     "spell": 803511,
     "clause": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
     "labels": [
-      "803511 effect_value e0 #0"
+      "803511 behaviour_party_stat_ratio party_melee_hit",
+      "803511 behaviour_party_stat_ratio party_spell_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 803511,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803511 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 803798,
     "clause": "Allows you to wield a Two-Handed Axe, Mace, or Sword in each hand.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803798 behaviour_metric_delta equip"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 803814,
@@ -2618,8 +2735,14 @@
   {
     "spell": 572614,
     "clause": "Usable while moving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572614 behaviour_metric_delta moving_cast",
+      "572614 behaviour_metric_delta moving_cast_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r3"
   },
   {
     "spell": 503406,
@@ -2634,35 +2757,57 @@
     "spell": 503406,
     "clause": "and restores $706816s2% of your maximum Energy.",
     "labels": [
-      "503406 effect_value 706816e1 #2"
+      "503406 behaviour_metric_delta energy_restore"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r8"
   },
   {
     "spell": 503406,
     "clause": "@ext:Shares a cooldown with other Spears.:ext@",
     "labels": [
-      "503406 effect_value #3"
+      "503406 behaviour_metric_delta shared_cooldown",
+      "503406 behaviour_metric_delta shared_cooldown_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r8"
   },
   {
     "spell": 503413,
     "clause": "Requires Enraged",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "503413 behaviour_metric_delta requires_enraged"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 503413,
     "clause": "3 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "503413 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 503413,
     "clause": "8 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "503413 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r1"
   },
   {
     "spell": 503413,
@@ -2701,19 +2846,24 @@
     "spell": 806892,
     "clause": "and slowing their movement speed by $s3% for $d.",
     "labels": [
-      "806892 effect_value e2 #1",
-      "806892 aura_amount e2 #1",
-      "806892 aura_duration_ms #2"
+      "806892 behaviour_cast_applies_aura slow_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r5"
   },
   {
     "spell": 806892,
     "clause": "@ext:Shares a cooldown with other Spears.:ext@",
     "labels": [
-      "806892 effect_value #3"
+      "806892 behaviour_metric_delta shared_cooldown",
+      "806892 behaviour_metric_delta shared_cooldown_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r5"
   },
   {
     "spell": 573228,
@@ -2844,23 +2994,34 @@
     "spell": 804731,
     "clause": "Emanate a powerful aura, granting $s1% increased melee",
     "labels": [
-      "804731 effect_value e0 #0"
+      "804731 behaviour_party_stat_ratio melee_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 804731,
     "clause": "and ranged haste to party and raid members within $a1 yds.",
     "labels": [
-      "804731 effect_radius e0 #1"
+      "804731 behaviour_party_stat_ratio ranged_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 804731,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804731 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 804737,
@@ -3220,18 +3381,23 @@
     "spell": 806887,
     "clause": "Launch a heavy axe at an enemy, causing them to bleed for $o1 damage over $d.",
     "labels": [
-      "806887 effect_value #0",
-      "806887 aura_duration_ms #1"
+      "806887 behaviour_metric_delta bleed_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r8"
   },
   {
     "spell": 806887,
     "clause": "Every $T2 sec the target has their Guts Spilled,",
     "labels": [
-      "806887 aura_amplitude_ms #2"
+      "806887 behaviour_metric_delta guts_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r8"
   },
   {
     "spell": 806887,
