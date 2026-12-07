@@ -7377,6 +7377,194 @@
     {
       "kind": "metric_delta",
       "trigger_spell": 802391,
+      "gate_spell": 712673,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          48169,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          24448,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "spell": 712673,
+      "name": "To The Bone (the curse lasts 8 s)",
+      "variant": "curse_duration",
+      "label_suffix": "curse_duration",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803513
+      },
+      "before_expected": 0,
+      "expected": 7500,
+      "expected_gain": 7500,
+      "tolerance": 1000,
+      "observe_source": "712673 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 803513 on damage of Breath of The North 802391 (AscensionBarbarianEvents.cpp:285, cast at the target); 803513 To The Bone Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 126 (the six magic schools), BasePoints -21 + DieSides 1 = -20, RealPointsPerLevel -1.14583 from BaseLevel 12: under the stock per-level truncation (SpellInfo.cpp:497, G-28) -20 + int32(48 x -1.14583) = -74 at level 60 (the tooltip ${-($803513m1+$803513ppl1)} prints 75; Blood Mage Cursed Blood 803722 has the same effect and reads -74). Breath of The North needs the caster aura 806055 (harness required_aura_steps). 803513 DurationIndex 31 = 8000 ms ($803513d): the remaining duration of 803513 on the dummy 500 ms after a Breath cast with 712673 learned (0 without)."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802391,
+      "gate_spell": 712673,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          48169,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          24448,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "spell": 712673,
+      "name": "To The Bone (the debuff raises Magic damage taken: amount of 803513 effect 1 is +2)",
+      "variant": "magic_amount",
+      "label_suffix": "magic_amount",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803513,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "observe_source": "712673 Effect[0] aura 42 PROC_TRIGGER_SPELL, trigger 803513 on damage of Breath of The North 802391 (AscensionBarbarianEvents.cpp:285, cast at the target); 803513 To The Bone Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 126 (the six magic schools), BasePoints -21 + DieSides 1 = -20, RealPointsPerLevel -1.14583 from BaseLevel 12: under the stock per-level truncation (SpellInfo.cpp:497, G-28) -20 + int32(48 x -1.14583) = -74 at level 60 (the tooltip ${-($803513m1+$803513ppl1)} prints 75; Blood Mage Cursed Blood 803722 has the same effect and reads -74). Breath of The North needs the caster aura 806055 (harness required_aura_steps). 803513 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126, BasePoints -3 + DieSides 1 = -2 in Spell.dbc; Blood Mage Cursed Blood 803722 carries BasePoints +1 on the same effect (+2). Owner ruling Q-bb-9 A (ADR barbarian 0014): the class contract gives 803513 Effect[1] the base of 803722, so the debuff raises the magic damage taken by 2 (the tooltip $803513s2 reads 2 and says increases)."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802450,
+      "gate_spell": 712673,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "wait_ms": 600,
+      "expire_ms": 1600,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560530,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "spell": 712673,
+      "name": "To The Bone (a fixed Frost hit on the debuffed dummy is 1.02 times the hit without the talent)",
+      "variant": "magic_hit",
+      "label_suffix": "magic_hit",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560529,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 1000,
+      "tolerance": 0.005,
+      "observe_source": "803513 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (the six magic schools), +2 under the owner ruling Q-bb-9 A (ADR barbarian 0014; Spell.dbc BasePoints -3 + 1 = -2, twin 803722 BasePoints +1). The fixed magic hit is Clanlord's Totem's Frost bonus 560529 (SchoolMask 16): the aura 560530 on the caster casts it on a direct hit for attack power x 0.35 (AscensionRaidDamageAuras.cpp, no die roll). Each phase sets 560530 with amount 0 (no bonus from the Breath's own hit), casts Breath of The North 802391 at the dummy (803513 with 712673 learned, none without), sets 560530 again (its amount recomputed from the attack power, QA Test AP 10031 at +10000 so that the integer hit near 3850 keeps its rounding below 0.03%), then one Ancestral Strike 802450 triggers one 560529 hit: the per-hit mean of uncritical hits (16255 = -100) without the talent, then with it; their ratio is 1.02 within 0.005 (today's -2 would read 0.98). Spell penetration 823764 floors the dummy's magic resistance at 0 in both phases, so the resistance half cannot change the hit.",
+      "learn": [
+        802391
+      ],
+      "setup_casts": [
+        802391
+      ],
+      "setup_wait_ms": 1600,
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10031,
+          0,
+          10000
+        ],
+        [
+          560530,
+          0,
+          0
+        ]
+      ],
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            560530,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 560529,
+          "target": "dummy",
+          "critical": false
+        },
+        "increments": true
+      },
+      "expected": 1020,
+      "expected_ratio": 1.02
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802391,
       "gate_spell": 805812,
       "target": "dummy",
       "cast_power": 100,

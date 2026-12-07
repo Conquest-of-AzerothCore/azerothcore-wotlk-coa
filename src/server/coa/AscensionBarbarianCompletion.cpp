@@ -231,6 +231,8 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[EFFECT_1].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
     if (id == 560521)
         info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
+    if (id == 803513)
+        info->Effects[EFFECT_1].BasePoints = 1;
 }
 }
 
