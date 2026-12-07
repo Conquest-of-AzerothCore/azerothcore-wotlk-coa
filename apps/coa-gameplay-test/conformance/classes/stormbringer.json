@@ -2590,6 +2590,50 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Lightning Cage 560030 Effect[2] aura 107 op 5 (SPELLMOD_RANGE) BasePoints 34 + DieSides 1 = +35 on Shock word 0 2048 ('their range is doubled'). Brine 807111 RangeIndex 35 = 35 yd (SpellRange.dbc RangeMax 35): 35 yd before the cage, 70 yd right after casting 560030 (spell_max_range, use-time read)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 570057,
+      "quote": "now gains $s1% increased damage",
+      "observe_spell": 501428,
+      "name": "Fast as Lightning 570057 (Electrocute damage +20 percent while Electrocutioner is active)",
+      "variant": "electrocute_dmg",
+      "label_suffix": "electrocute_dmg",
+      "expected": 1.2,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          804592
+        ]
+      },
+      "treatment": {
+        "learn": [
+          570057
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          804592
+        ]
+      },
+      "expected_source": "570057 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 23 (SPELLMOD_EFFECT3, SpellClassMask word 2 = 64 = the family flags of Electrocutioner 804592, whose Effect[2] is the ADD_PCT_MODIFIER on Electrocute, BasePoints -1), BasePoints 19 + 1 = +20 ($s1): the Electrocutioner percent modifier is 20; Electrocute 501428 hits after a real self cast of Electrocutioner 804592 in both arms before every cast (a set_aura copy carries no spell-modifier value; the real cast lifts the 35% health gate), the passive learned in the treatment only.",
+      "parts": 3,
+      "learn": [
+        501428
+      ]
     }
   ],
   "player_observations": [],

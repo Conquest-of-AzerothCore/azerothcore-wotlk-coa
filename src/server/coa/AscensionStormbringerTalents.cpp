@@ -80,6 +80,8 @@ enum StormbringerTalentSpells : uint32
 };
 
 constexpr int32 ASCENSION_SPELLMOD_BONUS_MULTIPLIER = 41;
+constexpr uint64 ELECTROCUTIONER_PENDING = 1;
+constexpr uint64 ELECTROCUTIONER_CONSUMED = 2;
 constexpr uint32 CONJURE_STORM_FAMILY_FLAG_TWO = 16;
 constexpr uint32 UPDRAFT_FAMILY_FLAG_ZERO = 8192;
 constexpr uint32 UPDRAFT_FAMILY_FLAG_ONE = 256;
@@ -230,13 +232,24 @@ public:
     {
         Player* player = caster ? caster->ToPlayer() : nullptr;
         if (player && player->getClass() == CLASS_STORMBRINGER && !spell->IsTriggered() &&
-            sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_ELECTROCUTE)
-            player->RemoveAurasDueToSpell(SPELL_ELECTROCUTIONER);
+            sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_ELECTROCUTE && player->HasAura(SPELL_ELECTROCUTIONER))
+            spell->SetScriptValue(SPELL_ELECTROCUTIONER, ELECTROCUTIONER_PENDING);
+    }
+
+    static void ConsumeElectrocutioner(Spell* spell, Player* player)
+    {
+        if (spell->GetScriptValue(SPELL_ELECTROCUTIONER) != ELECTROCUTIONER_PENDING)
+            return;
+        spell->SetScriptValue(SPELL_ELECTROCUTIONER, ELECTROCUTIONER_CONSUMED);
+        player->RemoveAurasDueToSpell(SPELL_ELECTROCUTIONER);
     }
 
     void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
     {
         Player* player = caster ? caster->ToPlayer() : nullptr;
+        if (player)
+            ConsumeElectrocutioner(spell, player);
+
         if (player && player->getClass() == CLASS_STORMBRINGER && info->SpellFamilyName == 22 &&
             info->Id == SPELL_CLOUDBURST && !spell->IsTriggered())
             player->CastSpell(player, SPELL_CLOUDBURST_KNOCKBACK, true);
@@ -261,6 +274,8 @@ public:
     {
         Player* player = spell->GetCaster()->ToPlayer();
         SpellInfo const* info = spell->GetSpellInfo();
+        if (player)
+            ConsumeElectrocutioner(spell, player);
         if (!player || player->getClass() != CLASS_STORMBRINGER || info->SpellFamilyName != 22 ||
             !target || target == player || player->IsFriendlyTo(target) || miss != SPELL_MISS_NONE)
             return;
