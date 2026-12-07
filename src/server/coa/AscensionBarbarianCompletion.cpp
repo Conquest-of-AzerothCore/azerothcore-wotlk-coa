@@ -266,6 +266,7 @@ constexpr uint32 SPELL_UNBRIDLED_RAGE = 801761;
 constexpr uint32 SPELL_SKULL_SMASH = 560532;
 constexpr uint32 SPELL_PLUGGING_THE_HOLE = 561314;
 constexpr uint32 SPELL_ANCESTRAL_KEG_DRINK = 570762;
+constexpr uint32 SPELL_FROZEN_TANKARD_STUN = 800280;
 
 bool EnrageSource(SpellInfo const* info)
 {
@@ -303,6 +304,49 @@ private:
         if (player && EnrageSource(changed))
             if (AuraEffect* effect = player->GetAuraEffect(SPELL_BARBARIC_RAGE, EFFECT_0, player->GetGUID()))
                 effect->RecalculateAmount(player);
+    }
+};
+
+class barbarian_frozen_tankard : public UnitScript
+{
+public:
+    barbarian_frozen_tankard() : UnitScript("barbarian_frozen_tankard", true, { UNITHOOK_ON_AURA_APPLY,
+        UNITHOOK_ON_AURA_REMOVE }) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (!unit || !aura || aura->GetId() != SPELL_FROZEN_TANKARD_STUN)
+            return;
+        if (AuraApplication const* application = aura->GetApplicationOfTarget(unit->GetGUID()))
+            if (StunApplied(application))
+                unit->ModifyAuraState(AURA_STATE_FROZEN, true);
+    }
+
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
+    {
+        if (!unit || !application)
+            return;
+        SpellInfo const* removed = application->GetBase()->GetSpellInfo();
+        if (removed->Id == SPELL_FROZEN_TANKARD_STUN || removed->GetAuraState() == AURA_STATE_FROZEN)
+            unit->ModifyAuraState(AURA_STATE_FROZEN, StillFrozen(unit));
+    }
+
+private:
+    static bool StunApplied(AuraApplication const* application)
+    {
+        return !application->GetRemoveMode() && application->HasEffect(EFFECT_0);
+    }
+
+    static bool StillFrozen(Unit const* unit)
+    {
+        for (auto const& [id, application] : unit->GetAppliedAuras())
+        {
+            bool const tankardStun = id == SPELL_FROZEN_TANKARD_STUN && StunApplied(application);
+            if (tankardStun || (!application->GetRemoveMode() &&
+                application->GetBase()->GetSpellInfo()->GetAuraState() == AURA_STATE_FROZEN))
+                return true;
+        }
+        return false;
     }
 };
 
@@ -688,6 +732,7 @@ void AddAscensionBarbarianCompletionScripts()
 {
     new barbarian_ancestor_appearance();
     new barbarian_barbaric_rage();
+    new barbarian_frozen_tankard();
     new barbarian_scaling();
     new barbarian_casts();
     new barbarian_ancestral_keg_combat();
