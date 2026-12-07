@@ -2789,14 +2789,15 @@
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Gale Guard 500923 (spell_proc ProcFlags 0x100000, Charges 3): after a real cast and 2 real strikes of Light of the Naaru 41394 by the striker the aura is still on the caster (1); 0 in the control phase that casts nothing.",
+      "observe_source": "Gale Guard 500923 (spell_proc ProcFlags 0x100000, Charges 3): after a real cast and 2 real strikes of Light of the Naaru 41394 by the striker the aura is still on the caster (1); 0 in the control phase that casts nothing. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc.",
       "strike": {
-        "spell": 11976,
+        "spell": 41394,
         "health": 100000,
         "max_health": 100000,
         "count": 2,
         "wait_ms": 400,
-        "after_trigger_ms": 500
+        "after_trigger_ms": 500,
+        "triggered": false
       },
       "phase_auras": [
         [
@@ -5071,6 +5072,821 @@
         24
       ],
       "void_on_cast_failure": true
+    },
+    {
+      "spell": 500923,
+      "name": "Gale Guard (gone after 3 attacks)",
+      "kind": "metric_delta",
+      "variant": "gone_3",
+      "label_suffix": "gone_3",
+      "quote": "Lasts for $d or 3 attacks.",
+      "trigger_spell": 500923,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500923
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale Guard 500923 (Charges 3): after a real cast and 3 strikes the aura is gone (0), whereas it is still up after 2 (held_2). The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc.",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 400,
+        "after_trigger_ms": 500,
+        "triggered": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 500923,
+      "name": "Gale Guard (a knockback gust on each of 3 attacks)",
+      "kind": "metric_delta",
+      "variant": "knocks_each",
+      "label_suffix": "knocks_each",
+      "quote": "Ward yourself with wind causing enemies who damage you to be struck with a gust of wind and knocked back.",
+      "trigger_spell": 500923,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 504872
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale Guard 500923 Effect[0] aura 42 PROC_TRIGGER_SPELL 504872 (Effect[0] KNOCK_BACK, spell 504872 cast by the caster): the casts of 504872 after a real cast and 3 strikes number 3; 0 in the control phase. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc.",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 400,
+        "after_trigger_ms": 500,
+        "triggered": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 803565,
+      "name": "Atmospheric Pressure (+1 Static per damage taken event)",
+      "kind": "metric_delta",
+      "variant": "static_per_hit",
+      "label_suffix": "static_per_hit",
+      "quote": "and causing you to generate additional Static on damage taken.",
+      "trigger_spell": 803565,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Atmospheric Pressure 803565 Effect[1] aura 42 PROC_TRIGGER_SPELL 803568 -> 807945 Add 1 Static (MiscValue 1, M-1-4: +1 per damage-taken event). A real self cast, then one real Light of the Naaru 41394 strike of the striker at the caster: Static (caster, from 0) reads 1; 0 in the control phase that casts nothing. Static read right after the hit (it decays after 5 s out of combat). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6).",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500,
+        "triggered": false
+      }
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (a hit under the shield does not delay a 2000 ms cast)",
+      "kind": "metric_delta",
+      "variant": "pushback_cast",
+      "label_suffix": "pushback_cast",
+      "quote": "While active, the target suffers no spell pushback from taking damage.",
+      "trigger_spell": 582304,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 950,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "Pushback is applied only when damage is left after absorption (Unit::DealDamage, M-2-7). Forked Lightning 582304 (cast time 2000 ms) is cast at the dummy; Grave Coil 47632 (600 shadow damage) is cast by the striker at the caster 1000 ms into the cast; the caster state reads casting at about 2250 ms: still casting without the shield (pushed back to about 2500 ms, 1 in the control phase) and idle with a real Kiss of the Clouds shield of 616 cast first (cast ended at 2000 ms, 0). absorbs_hit proves the hit was absorbed.",
+      "cast_power": 1535,
+      "setup_casts": [
+        501446
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33206,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 47632,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 1000
+      },
+      "game_time": {
+        "after": [
+          2050,
+          2450
+        ]
+      }
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (a 600 damage hit is wholly absorbed by the 616 shield)",
+      "kind": "metric_delta",
+      "variant": "absorbs_hit",
+      "label_suffix": "absorbs_hit",
+      "quote": "While active, the target suffers no spell pushback from taking damage.",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 47632,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 360,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion of pushback_cast (M-2-7): Pain Suppression 33206 (aura 87, all schools -40% damage taken, bp -41) is held as a fixture so the shield keeps a margin; Grave Coil 47632 (600 shadow damage, 360 after the fixture) cast by the striker at the caster after a real Kiss of the Clouds (Static 100 and marker 573249 as fixtures): the shield absorbs the whole hit (600, nothing lands, so no pushback is due); 0 in the control phase that casts nothing.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33206,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 47632,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500
+      },
+      "after_at_least": 335,
+      "after_at_most": 360
+    },
+    {
+      "spell": 705720,
+      "name": "Aviana's Blessing (Gust of Wind range +3 yd)",
+      "kind": "metric_delta",
+      "variant": "gust_range",
+      "label_suffix": "gust_range",
+      "quote": "and increases the range of Gust of Wind by $s1 yds.",
+      "trigger_spell": 500932,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "metric": "point_distance_2d",
+      "fields": {
+        "x": -8949.95,
+        "y": -132.493
+      },
+      "before_expected": 17.5,
+      "expected": 25.0,
+      "tolerance": 0.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aviana's Blessing 705720 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RADIUS (misc 6) BasePoints 2 + 1 = +3 yd on Gust of Wind 500932 (Effects 0 and 1 radius index 32 = 12 yd). Cone selection searches radius + the 2.66 yd leeway bonus of the player (Spell::SelectImplicitConeTargets, WorldObject::GetLeewayBonusRadius) plus the target combat reach, about 15.9 yd without the passive and 18.9 with it (probes p18/p19: 18 yd is knocked only after the learn, 19 yd in neither phase). The dummy stands 17.5 yd in front of the caster, outside the base reach and inside the extended one: it stays at 17.5 yd after a real Gust of Wind without the passive (control) and is knocked beyond 20 yd with the passive learned.",
+      "dummy_distance": 17.5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705720,
+      "after_at_least": 20.0,
+      "after_at_most": 90.0
+    },
+    {
+      "spell": 531512,
+      "name": "Aether Current (damage taken cancels the effect)",
+      "kind": "metric_delta",
+      "variant": "damage_cancels",
+      "label_suffix": "damage_cancels",
+      "quote": "Damage taken will cancel the effect.",
+      "trigger_spell": 500932,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 531512
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "Aether Current 531512 AuraInterruptFlags 655363 (0x1 hit by spell, 0x2 damage taken, 0x20000, 0x80000): the before phase makes a real self cast of 531512 (setup cast, no strike) and reads the aura on the caster (1); the after phase makes the same cast, then one real Light of the Naaru 41394 strike of the striker at the caster, then a harmless Gust of Wind cast, and reads the aura (0).",
+      "setup_casts": [
+        531512
+      ],
+      "setup_target": "caster",
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300
+      }
+    },
+    {
+      "spell": 806100,
+      "name": "Fog (an enemy cast out of the Fog is refused)",
+      "kind": "metric_delta",
+      "variant": "blocks_out",
+      "label_suffix": "blocks_out",
+      "quote": "Enemies are unable to target into or out of the Fog.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 0,
+      "expected": 47,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 1600,
+      "observe_source": "Fog 806100 Effect[2] PERSISTENT_AREA_AURA (radius index 14 = 8 yd, 8000 ms); AscensionStormbringerFog.cpp refuses a non-triggered hostile cast with exactly one of caster and target inside the area (SPELL_FAILED_LINE_OF_SIGHT 47). The dummy stands 12 yd away, outside the 8 yd Fog. Control phase: a real Shock 504634 at the dummy lands (no refusal, 0). Treatment phase: a real Fog at the caster first (setup cast, caster inside), then the same Shock: refused with 47.",
+      "setup_casts": [
+        806100
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "dummy_distance": 12.0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806100,
+      "name": "Fog (a target 9 yd from the centre, past the 8 yd radius, is out of reach)",
+      "kind": "metric_delta",
+      "variant": "edge_9_blocked",
+      "label_suffix": "edge_9_blocked",
+      "quote": "Concentrate elemental magic to create an $a1 yd wide cloudy barrier at your feet for $d.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 0,
+      "expected": 47,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 1600,
+      "observe_source": "Fog 806100 EffectRadiusIndex 14 = 8 yd ($a1): a real Fog at the caster, then a real Shock at a dummy 9 yd away (1 yd outside the radius) is refused with 47; the control phase without Fog reads 0.",
+      "dummy_distance": 9.0,
+      "setup_wait_ms": 1600,
+      "setup_casts": [
+        806100
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806100,
+      "name": "Fog (a target 7 yd from the centre, inside the 8 yd radius, is not cut off)",
+      "kind": "metric_delta",
+      "variant": "edge_7_lands",
+      "label_suffix": "edge_7_lands",
+      "quote": "Concentrate elemental magic to create an $a1 yd wide cloudy barrier at your feet for $d.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 1600,
+      "observe_source": "Fog 806100 radius 8 yd: a real Fog at the caster, then a real Shock at a dummy 7 yd away (1 yd inside the radius, caster and target both inside) lands: Shock hits on the dummy 1 in the control phase, 2 after the treatment cast (cumulative).",
+      "dummy_distance": 7.0,
+      "setup_wait_ms": 1600,
+      "setup_casts": [
+        806100
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806100,
+      "name": "Fog (still up 7000 ms after the cast: the barrier refuses a cast across its edge)",
+      "kind": "metric_delta",
+      "variant": "held_7000",
+      "label_suffix": "held_7000",
+      "quote": "Concentrate elemental magic to create an $a1 yd wide cloudy barrier at your feet for $d.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 0,
+      "expected": 47,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 1600,
+      "observe_source": "Fog 806100 DurationIndex 31 = 8000 ms ($d): a real Fog, 7000 ms of wait, then a real Shock at a dummy 12 yd away (outside the 8 yd radius) is refused with 47; the control phase without Fog reads 0.",
+      "dummy_distance": 12.0,
+      "setup_wait_ms": 7000,
+      "setup_casts": [
+        806100
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806100,
+      "name": "Fog (gone 8500 ms after the cast: a cast across the old edge lands)",
+      "kind": "metric_delta",
+      "variant": "gone_8500",
+      "label_suffix": "gone_8500",
+      "quote": "Concentrate elemental magic to create an $a1 yd wide cloudy barrier at your feet for $d.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 1600,
+      "observe_source": "Fog 806100 DurationIndex 31 = 8000 ms: a real Fog, 8500 ms of wait, then a real Shock at a dummy 12 yd away lands: Shock hits on the dummy 1 in the control phase, 2 after the treatment cast (cumulative).",
+      "dummy_distance": 12.0,
+      "setup_wait_ms": 8500,
+      "setup_casts": [
+        806100
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705690,
+      "name": "Aethermancy Rank 1 (Invigorating Surge critical chance +20 points)",
+      "kind": "metric_delta",
+      "variant": "surge_crit",
+      "label_suffix": "surge_crit",
+      "quote": "Increases the critical strike chance of your Invigorating Surge by $s1%.",
+      "trigger_spell": 501475,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 501475,
+        "target": "caster"
+      },
+      "before_expected": 10.6051,
+      "expected": 30.6051,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "705690 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 19 + 1 = +20 on the family mask of Invigorating Surge 501475 (SpellFamilyFlags word 1 0x40000000). The engine critical chance of the caster for 501475 (Unit::SpellDoneCritChance, including spell modifiers) read before and after a real learn of the passive, around a real self cast of Surge (Static 100 and marker 681126 as fixtures, Moonkin Aura 24907 +5% spell crit as the base fixture): the gain is 20 points.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          24907,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705690,
+      "caster_health_pct": 50,
+      "expected_gain": 20
+    },
+    {
+      "spell": 705691,
+      "name": "Aethermancy Rank 2 (Invigorating Surge critical chance +40%)",
+      "kind": "metric_delta",
+      "variant": "surge_crit",
+      "label_suffix": "surge_crit",
+      "quote": "Increases the critical strike chance of your Invigorating Surge by $s1%.",
+      "trigger_spell": 501475,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 501475,
+        "target": "caster"
+      },
+      "before_expected": 10.6051,
+      "expected": 50.6051,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "705691 Effect[0] aura 108 ADD_PCT_MODIFIER misc 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 39 + 1 = +40% on the Invigorating Surge family mask (word 1 0xC0000000 includes 0x40000000). The engine critical chance of the caster for 501475 read before and after a real learn of Rank 2 alone around a real self cast of Surge: the engine adds the 40 points (measured 5.6051 -> 45.6051 in p47, not the x1.4 of a multiplicative reading), the tooltip number $s1 = 40; the base reading is the learn-contrast arm. Moonkin Aura 24907 (+5% spell crit, aura 57) is held as a fixture so the base reading reaches the 10% floor of the gain check.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          24907,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705691,
+      "caster_health_pct": 50,
+      "expected_gain": 40
+    },
+    {
+      "spell": 804724,
+      "name": "Windride (a summon request reaches the grouped ally)",
+      "kind": "metric_delta",
+      "variant": "summon_pending",
+      "label_suffix": "summon_pending",
+      "quote": "You call upon the wind to bring a friendly party or raid member to your location.",
+      "trigger_spell": 804724,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "summon_pending",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Windride 804724 (CastingTimeIndex 6 = 5000 ms) Effect[0] SPELL_EFFECT_SUMMON_PLAYER on a friendly party or raid member, AttributesEx2 IGNORE_LINE_OF_SIGHT added by AscensionStormbringerContracts.cpp: the pending summon of the grouped ally reads 0 before the cast and 1 once the cast has ended (precedent: Knight of Xoroth Drag Through Hell 804773 summon_pending, M-9-A3). The arrival after the ally accepts is not read: gap G-U-4.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "select_ally": "ally"
+    },
+    {
+      "spell": 806433,
+      "name": "Aerodynamics (does not stack with Battle Screech 705070: the strongest applies)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 806433,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_power",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 65,
+      "expected": 165,
+      "tolerance": 1,
+      "wait_ms": 800,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_group 1133 \"Local CoA: strongest common raid attack and spell power buff\" (stack_rule 4 EXCLUSIVE_HIGHEST, pending rev_20260907_08_raid_power_buffs.sql) holds the first rank 806124 of Aerodynamics (806433 is rank 5 of spell_ranks 806124) and Battle Screech 705070 (+65 attack and spell power, aura 344/345 on CASTER_AREA_RAID). Battle Screech 705070 is held as a set aura on the caster in both phases: the before phase reads +65 spell power from it alone, the after phase makes a real Aerodynamics cast on top (Static 100 and marker 573249 as fixtures) and reads +165 (the stronger of 165 and 65), not 230.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705070,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806433,
+      "name": "Aerodynamics (a real cast replaces the weaker Battle Screech 705070 of spell_group 1133)",
+      "kind": "metric_delta",
+      "variant": "no_stack_aura",
+      "label_suffix": "no_stack_aura",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 806433,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 705070
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_group 1133 (stack_rule 4 EXCLUSIVE_HIGHEST) holds Aerodynamics (first rank 806124) and Battle Screech 705070. Battle Screech is held as a set aura on the caster in both phases; the before phase reads it present (1), the after phase makes a real Aerodynamics cast (Static 100 and marker 573249 as fixtures) and reads it gone (0): the stronger buff displaces the weaker one instead of stacking (Primalist Flourishing Growth 807334 no_stack precedent).",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705070,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806433,
+      "name": "Aerodynamics (ally 39 yd away gets +165 spell power, ally 45 yd away does not)",
+      "kind": "metric_delta",
+      "variant": "radius_edge",
+      "label_suffix": "radius_edge",
+      "quote": "Envelop party and raid members within $a1 yds in magical mist,",
+      "trigger_spell": 806433,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 806433
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aerodynamics 806433 Effect[1] aura 345 on TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 23 = 40 yd ($a1); the area search of a player caster adds the 2.66 yd movement leeway (Spell.cpp:1388-1394, Object.cpp:1787-1808, run speed rate 1.0 x 7.0 > 4.97), so the outer edge is 42.66 yd. ally stands 39 yd from the caster (inside), ally2 45 yd (outside the edge by 2.3 yd); ally_offsets moves them from the shared spawn, the caster stays. Static 100 and marker 573249 as fixtures. The ally carries the Aerodynamics aura after a real cast (control: 0, no cast), ally2 carries none in both phases; the spell power read of ally2 (0) and of the caster (+165) are arms.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806433
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally2 stands 45 yd from the caster, outside the 40 yd radius plus the 2.66 yd leeway; it would carry the aura if the edge reached it"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally2 reads no spell power gain either"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 0,
+            "expected": 165,
+            "tolerance": 1,
+            "source": "the ally at 39 yd reads +165 spell power"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 39.0,
+            "expected": 39.0,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally 39 yd along x from the shared spawn, dz 0; the caster stays"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 45.0,
+            "expected": 45.0,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally2 45 yd along x from the shared spawn, dz 0; the caster stays"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 0,
+            "expected": 165,
+            "tolerance": 1,
+            "source": "the cast fired: the caster itself reads +165 (CASTER_AREA_RAID includes the caster)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 39,
+        "ally2": 45
+      }
     }
   ],
   "player_observations": [],
