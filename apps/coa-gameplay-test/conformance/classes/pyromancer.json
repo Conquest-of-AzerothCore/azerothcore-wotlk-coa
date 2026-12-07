@@ -1,0 +1,479 @@
+{
+  "class_id": 24,
+  "name": "Pyromancer",
+  "race": 1,
+  "level": 60,
+  "weapon": {
+    "item": 2535,
+    "slot": 15,
+    "subclass": 10,
+    "min_damage": 84.53,
+    "max_damage": 119.41,
+    "speed_ms": 3300,
+    "inventory_type": 17,
+    "normalized_speed": 3.3,
+    "skill_line": 136
+  },
+  "skill_lines": [
+    85,
+    86,
+    87,
+    117,
+    136
+  ],
+  "ratings": {
+    "spell_hit_rating": 10000,
+    "melee_hit_rating": 10000,
+    "expertise_rating": 10000
+  },
+  "reference_stats": {
+    "attack_power": 14.0,
+    "ranged_attack_power": 22.0,
+    "spell_power 1": 0.0,
+    "spell_power 2": 0.0,
+    "spell_power 3": 0.0,
+    "spell_power 4": 0.0,
+    "spell_power 5": 0.0,
+    "spell_power 6": 0.0,
+    "stat 0": 24.0,
+    "stat 1": 32.0,
+    "stat 2": 45.0,
+    "stat 3": 131.0,
+    "stat 4": 130.0,
+    "skill 85": 300.0,
+    "skill 86": 300.0,
+    "skill 87": 300.0,
+    "skill 117": 300.0,
+    "skill 136": 300.0
+  },
+  "log_queries": {},
+  "alternate_weapons": [],
+  "off_hand_weapons": [],
+  "known_auras": [],
+  "probe_auras": [],
+  "extra_spells": [
+    {
+      "spell": 504707,
+      "name": "Ember Skin",
+      "citation": "2026-06-06 22:30:40.609, spell 504707 Ember Skin, Ascension combat log, private archive"
+    },
+    {
+      "spell": 504720,
+      "name": "Ashen Skin",
+      "citation": "2026-05-22 20:41:43.651, spell 504720 Ashen Skin, Ascension combat log, private archive"
+    },
+    {
+      "spell": 560749,
+      "name": "Cauterize",
+      "citation": "2026-06-06 02:06:24.353, spell 560749 Cauterize, Ascension combat log, private archive"
+    },
+    {
+      "spell": 570121,
+      "name": "Conjure Campfire",
+      "citation": "ascensionsidekick data.js coaKits Pyromancer Flameweaving kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 570170,
+      "name": "Greater Seal of Alysrazor",
+      "citation": "2026-08-01 16:01:21.989, spell 570170 Greater Seal of Alysrazor, Ascension combat log, private archive"
+    },
+    {
+      "spell": 680387,
+      "name": "Magma Skin",
+      "citation": "2026-05-25 00:52:00.476, spell 680387 Magma Skin, Ascension combat log, private archive"
+    },
+    {
+      "spell": 681314,
+      "name": "Dragon Skin",
+      "citation": "2026-08-09 16:26:18.586, spell 681314 Dragon Skin, Ascension combat log, private archive"
+    },
+    {
+      "spell": 706867,
+      "name": "Phoenix Rebirth",
+      "citation": "2026-05-17 10:10:26.219, spell 707641 Phoenix Rebirth, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800103,
+      "name": "Eruption",
+      "citation": "2026-07-12 16:29:40.998, spell 800103 Eruption, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800196,
+      "name": "Seal of Alysrazor",
+      "citation": "2026-05-22 20:41:49.449, spell 802819 Seal of Alysrazor, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800792,
+      "name": "Explode",
+      "citation": "2026-05-22 20:55:35.815, spell 502058 Explode, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800806,
+      "name": "Cinderheart",
+      "citation": "2026-05-22 20:34:40.382, spell 502045 Cinderheart, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800808,
+      "name": "Spellburn",
+      "citation": "2026-06-06 02:01:06.430, spell 800808 Spellburn, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801911,
+      "name": "Flame Step",
+      "citation": "2026-05-17 10:08:46.976, spell 801911 Flame Step, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801915,
+      "name": "Flames of Neltharion",
+      "citation": "2026-05-17 10:06:47.833, spell 535509 Flames of Neltharion, Ascension combat log, private archive"
+    },
+    {
+      "spell": 802119,
+      "name": "Draconic Invocation",
+      "citation": "2026-07-12 16:29:48.138, spell 802119 Draconic Invocation, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803546,
+      "name": "Supernova",
+      "citation": "2026-08-01 16:56:39.787, spell 803546 Supernova, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803649,
+      "name": "Seal of Al'ar",
+      "citation": "ascensionsidekick data.js coaKits Pyromancer Flameweaving kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 803819,
+      "name": "Kindle",
+      "citation": "2026-05-17 10:09:52.859, spell 803820 Kindle, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803950,
+      "name": "Lava Shard",
+      "citation": "2026-07-12 14:50:56.669, spell 503236 Lava Shard, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804231,
+      "name": "Reborn from Ash",
+      "citation": "2026-07-12 16:45:36.227, spell 807678 Reborn from Ash, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804662,
+      "name": "Melt Lock",
+      "citation": "ascensionsidekick data.js coaKits Pyromancer Incineration kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 804868,
+      "name": "Flame Seeker",
+      "citation": "ascensionsidekick data.js coaKits Pyromancer Flameweaving kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 805476,
+      "name": "Cindergrip",
+      "citation": "2026-06-06 02:04:26.647, spell 535506 Cindergrip, Ascension combat log, private archive"
+    },
+    {
+      "spell": 805500,
+      "name": "Blaze",
+      "citation": "2026-05-17 10:11:06.756, spell 534601 Blaze, Ascension combat log, private archive"
+    },
+    {
+      "spell": 808060,
+      "name": "Greater Seal of Al'ar",
+      "citation": "ascensionsidekick data.js coaKits Pyromancer Flameweaving kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 1119751,
+      "name": "Descension of Thaurissan",
+      "citation": "2026-08-09 16:27:17.965, spell 1119751 Ascension of Thaurissan, Ascension combat log, private archive"
+    },
+    {
+      "spell": 1119754,
+      "name": "Descension of Executus",
+      "citation": "2026-05-17 10:06:45.618, spell 1119754 Ascension of Executus, Ascension combat log, private archive"
+    },
+    {
+      "spell": 1119901,
+      "name": "Descension of Ragnaros",
+      "citation": "2026-08-09 16:26:06.237, spell 1119953 Ascension of Ragnaros, Ascension combat log, private archive"
+    }
+  ],
+  "disabled_foreign_effects": [],
+  "foreign_aura_grants": [],
+  "effect_overrides": [],
+  "item_armor_subclass_effects": [],
+  "unmodelled_effects": [],
+  "literal_tokens": [],
+  "effect_notes": [],
+  "passive_targets": [],
+  "procs": [],
+  "triggers": [],
+  "talent_modifiers": [],
+  "rotation": [],
+  "stack": [],
+  "behaviours": [],
+  "player_observations": [],
+  "player_tooltip_readings": [],
+  "hit_notes": [],
+  "conditional_spells": [],
+  "weapon_percent_before_flat": [],
+  "self_stack_bonus": [],
+  "dual_target_effects": [],
+  "target_aura_gates": [],
+  "learned_hits": [],
+  "cast_auras": [],
+  "hit_casts": [],
+  "default_weapon_set": "Draconic",
+  "weapon_sets": {
+    "Draconic": {
+      "main_hand": {
+        "item": 2535,
+        "slot": 15,
+        "subclass": 10,
+        "min_damage": 84.53,
+        "max_damage": 119.41,
+        "speed_ms": 3300,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 136
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 5239,
+        "slot": 17,
+        "subclass": 19,
+        "min_damage": 39.0,
+        "max_damage": 74.0,
+        "speed_ms": 1600,
+        "inventory_type": 26,
+        "normalized_speed": 2.8,
+        "skill_line": 228
+      }
+    },
+    "Incineration": {
+      "main_hand": {
+        "item": 2535,
+        "slot": 15,
+        "subclass": 10,
+        "min_damage": 84.53,
+        "max_damage": 119.41,
+        "speed_ms": 3300,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 136
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 5239,
+        "slot": 17,
+        "subclass": 19,
+        "min_damage": 39.0,
+        "max_damage": 74.0,
+        "speed_ms": 1600,
+        "inventory_type": 26,
+        "normalized_speed": 2.8,
+        "skill_line": 228
+      }
+    },
+    "Flameweaving": {
+      "main_hand": {
+        "item": 2535,
+        "slot": 15,
+        "subclass": 10,
+        "min_damage": 84.53,
+        "max_damage": 119.41,
+        "speed_ms": 3300,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 136
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 5239,
+        "slot": 17,
+        "subclass": 19,
+        "min_damage": 39.0,
+        "max_damage": 74.0,
+        "speed_ms": 1600,
+        "inventory_type": 26,
+        "normalized_speed": 2.8,
+        "skill_line": 228
+      }
+    }
+  },
+  "spell_weapon_sets": {
+    "92124": "Incineration",
+    "92126": "Flameweaving",
+    "92128": "Draconic",
+    "300751": "Incineration",
+    "300755": "Draconic",
+    "300757": "Incineration",
+    "300932": "Flameweaving",
+    "300956": "Draconic",
+    "300975": "Incineration",
+    "301286": "Incineration",
+    "301974": "Draconic",
+    "500166": "Incineration",
+    "500167": "Flameweaving",
+    "500644": "Flameweaving",
+    "503636": "Incineration",
+    "503804": "Incineration",
+    "503863": "Draconic",
+    "503913": "Flameweaving",
+    "503915": "Flameweaving",
+    "504394": "Incineration",
+    "504733": "Flameweaving",
+    "504750": "Draconic",
+    "511109": "Draconic",
+    "520019": "Incineration",
+    "520149": "Flameweaving",
+    "520381": "Draconic",
+    "520402": "Draconic",
+    "520485": "Incineration",
+    "520488": "Flameweaving",
+    "520770": "Draconic",
+    "520873": "Incineration",
+    "520884": "Incineration",
+    "520937": "Draconic",
+    "524875": "Incineration",
+    "538441": "Incineration",
+    "560525": "Incineration",
+    "560561": "Flameweaving",
+    "570001": "Flameweaving",
+    "570207": "Flameweaving",
+    "572582": "Incineration",
+    "573283": "Draconic",
+    "680378": "Flameweaving",
+    "680959": "Incineration",
+    "680970": "Incineration",
+    "680977": "Incineration",
+    "681145": "Flameweaving",
+    "681369": "Flameweaving",
+    "681370": "Flameweaving",
+    "681371": "Flameweaving",
+    "681372": "Flameweaving",
+    "681373": "Flameweaving",
+    "681374": "Flameweaving",
+    "681334": "Draconic",
+    "704273": "Flameweaving",
+    "704275": "Flameweaving",
+    "704278": "Flameweaving",
+    "704801": "Incineration",
+    "704804": "Draconic",
+    "704807": "Incineration",
+    "704809": "Draconic",
+    "704812": "Draconic",
+    "704813": "Draconic",
+    "704814": "Draconic",
+    "704815": "Incineration",
+    "704816": "Draconic",
+    "704818": "Draconic",
+    "704823": "Incineration",
+    "704824": "Incineration",
+    "704845": "Incineration",
+    "704848": "Flameweaving",
+    "704849": "Draconic",
+    "704851": "Flameweaving",
+    "704853": "Flameweaving",
+    "704855": "Flameweaving",
+    "704856": "Incineration",
+    "704861": "Flameweaving",
+    "704862": "Flameweaving",
+    "704863": "Flameweaving",
+    "704864": "Flameweaving",
+    "705559": "Draconic",
+    "706238": "Draconic",
+    "706239": "Draconic",
+    "706464": "Flameweaving",
+    "706854": "Flameweaving",
+    "706858": "Flameweaving",
+    "706859": "Flameweaving",
+    "706860": "Flameweaving",
+    "706875": "Draconic",
+    "706889": "Incineration",
+    "706896": "Draconic",
+    "707217": "Draconic",
+    "707325": "Draconic",
+    "707432": "Flameweaving",
+    "707451": "Flameweaving",
+    "707479": "Draconic",
+    "707482": "Incineration",
+    "707493": "Draconic",
+    "707494": "Draconic",
+    "707503": "Draconic",
+    "707786": "Flameweaving",
+    "707787": "Incineration",
+    "707789": "Draconic",
+    "707790": "Draconic",
+    "707803": "Draconic",
+    "800791": "Incineration",
+    "502020": "Incineration",
+    "502021": "Incineration",
+    "502022": "Incineration",
+    "502023": "Incineration",
+    "502024": "Incineration",
+    "502025": "Incineration",
+    "502026": "Incineration",
+    "502027": "Incineration",
+    "502028": "Incineration",
+    "502029": "Incineration",
+    "502030": "Incineration",
+    "502031": "Incineration",
+    "800796": "Flameweaving",
+    "800811": "Incineration",
+    "800816": "Flameweaving",
+    "801905": "Draconic",
+    "556833": "Draconic",
+    "556834": "Draconic",
+    "556835": "Draconic",
+    "556836": "Draconic",
+    "556837": "Draconic",
+    "572890": "Draconic",
+    "802068": "Incineration",
+    "802107": "Draconic",
+    "502107": "Draconic",
+    "502108": "Draconic",
+    "502109": "Draconic",
+    "502110": "Draconic",
+    "502111": "Draconic",
+    "502112": "Draconic",
+    "502113": "Draconic",
+    "802164": "Draconic",
+    "802168": "Draconic",
+    "802170": "Draconic",
+    "802780": "Draconic",
+    "803452": "Draconic",
+    "804230": "Flameweaving",
+    "804617": "Incineration",
+    "805378": "Flameweaving",
+    "805448": "Flameweaving",
+    "805468": "Incineration",
+    "805483": "Incineration",
+    "805496": "Incineration",
+    "807406": "Incineration",
+    "807407": "Incineration",
+    "807408": "Incineration",
+    "807409": "Incineration",
+    "807410": "Incineration",
+    "805552": "Flameweaving",
+    "805587": "Draconic",
+    "806736": "Flameweaving",
+    "806747": "Flameweaving",
+    "806779": "Flameweaving",
+    "807146": "Incineration",
+    "807319": "Draconic",
+    "807404": "Flameweaving",
+    "807509": "Incineration",
+    "807510": "Incineration",
+    "807882": "Incineration",
+    "807912": "Incineration",
+    "807935": "Flameweaving"
+  },
+  "excluded_extra_spells": [
+    {
+      "spell": 560034,
+      "name": "Resilient Constitution",
+      "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); the 2026-12-05 successor of 552011 (rev_20261205_02_coa_resilient_constitution_560034.sql, which removes 552011 from every class); no SkillLineAbility row, class-neutral tooltip, no Pyromancer kit listing and no Pyromancer code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Tinker, Barbarian, Reaper (mentor ruling M-r1-14), Knight of Xoroth (M-1-A2) and the other classes did"
+    }
+  ]
+}
