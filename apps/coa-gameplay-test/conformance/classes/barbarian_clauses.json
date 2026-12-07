@@ -2730,13 +2730,9 @@
     "spell": 501034,
     "clause": "plus ${$m1+0} with your main-hand.",
     "labels": [
-      "501034 behaviour_metric_delta weapon_base",
-      "501034 behaviour_metric_delta weapon_ap"
+      "501034 effect_value e0 #1"
     ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "r1"
+    "kind": "claim"
   },
   {
     "spell": 801758,
@@ -3048,13 +3044,10 @@
     "spell": 572614,
     "clause": "Throw your ranged weapon at an enemy dealing $s2% Ranged Weapon Damage plus ${$m1+0} Physical damage.",
     "labels": [
-      "572614 behaviour_metric_delta damage_base",
-      "572614 behaviour_metric_delta damage_ap"
+      "572614 effect_value e1 #0",
+      "572614 effect_value e0 #1"
     ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "r1"
+    "kind": "claim"
   },
   {
     "spell": 572614,
