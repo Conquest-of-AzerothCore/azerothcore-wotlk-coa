@@ -1132,6 +1132,46 @@
         ]
       },
       "expected_source": "Conductor In Charge 300961 Effect[0] raid area aura 79 MiscValue 127 (2+1 = 3%) and Effect[1] aura 79 MiscValue 16 (4+1 = 5%): a Frost hit rises by 1.03 x 1.05 = 1.0815 (M-1-6, two effects, mentor 'incorrect test')."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300961,
+      "quote": "Does not stack with similar effects.",
+      "observe_spell": 807111,
+      "name": "Conductor In Charge (a second raid damage aura adds nothing to a landed Brine hit)",
+      "variant": "no_stack_hit",
+      "label_suffix": "no_stack_hit",
+      "expected": 1.0,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 2,
+      "learn": [
+        560020,
+        804020,
+        300961
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300944
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "spell_group 2000184 (rev_20260922_27_raid_damage_percent_group.sql, stack_rule 3 EXCLUSIVE_SAME_EFFECT) holds Conductor In Charge 300961 and Runic Power 300944, each Effect[0] raid area aura 79 MiscValue 127 = 3%. Landed non-critical Brine hits with 300961 known, then with 300944 learned as well: ratio 1.0 (stacked would be 1.0609), 823764."
     }
   ],
   "player_observations": [],
