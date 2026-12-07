@@ -1,0 +1,1913 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Wild Magic adds 50% + 16.5% of Intellect as Magic damage",
+  "contract": "Wild Magic 705559 (the talent node the player reads) says Dragon's Wrath damage \"has a $707651h% chance to become unstable, dealing ${$707651m1+$707651ppl1+$INT*0.165}% additional damage as Magic damage, but burning ${$707651m2+$707651ppl2+$INT*.4} mana\". 707651 has ProcChance 50, effect 0 = 50 (BasePoints 49) and effect 1 = 85 (BasePoints 84), no points per level. The hidden helper 707651 (SPELL_ATTR0_DO_NOT_DISPLAY) repeats the sentence with $INT*0.125; the player is shown 0.165, so the server follows 0.165 (mentor M-2e-2, ADR conformance/pyromancer/0018). Live logs hold no Wild Magic event. At level 60 with crits off and spell penetration, Dragon's Wrath 802173 hits for D = 87 (109 x 0.8); every copy 804103 is D x (50 + Intellect x 0.165) / 100, truncated: 62 at Intellect 131 and 205 at Intellect 1131 (+1000 from 10 stacks of 10039). The copy cannot crit and ignores caster and target modifiers. The proc chance is 50%, so each talented arm drives 14 Dragon's Wrath hits: no proc at all has probability 1 in 2^14 = 1 in 16384 per arm. The control arm without the talent never deals 804103 damage.",
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "low",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "high",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "control",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy_low",
+      "owner": "low",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_high",
+      "owner": "high",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_control",
+      "owner": "control",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000,
+      "label": "Let spawn AI and level scaling settle"
+    },
+    {
+      "action": "learn",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "learn",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "learn",
+      "actor": "low",
+      "spell": 705559
+    },
+    {
+      "action": "assert",
+      "label": "low: the Wild Magic passive installs its helper aura 707651",
+      "actor": "low",
+      "metric": "aura",
+      "spell": 707651,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "learn",
+      "actor": "high",
+      "spell": 705559
+    },
+    {
+      "action": "assert",
+      "label": "high: the Wild Magic passive installs its helper aura 707651",
+      "actor": "high",
+      "metric": "aura",
+      "spell": 707651,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "control: no Wild Magic helper aura without the talent",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 707651,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "high: +1000 Intellect (10 x QA Test +100 All stats)",
+      "actor": "high",
+      "spell": 10039,
+      "stacks": 10
+    },
+    {
+      "action": "set_aura",
+      "label": "low: spell penetration, no resist",
+      "actor": "low",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "low: natural critical strikes off",
+      "actor": "low",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "high: spell penetration, no resist",
+      "actor": "high",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "high: natural critical strikes off",
+      "actor": "high",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "control: spell penetration, no resist",
+      "actor": "control",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "control: natural critical strikes off",
+      "actor": "control",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "assert",
+      "label": "low: Intellect is 131",
+      "actor": "low",
+      "metric": "stat",
+      "stat": 3,
+      "equals": 131
+    },
+    {
+      "action": "assert",
+      "label": "high: Intellect is 1131",
+      "actor": "high",
+      "metric": "stat",
+      "stat": 3,
+      "equals": 1131
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 1 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 1 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 1 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 2 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 2 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 2 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 3 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 3 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 3 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 4 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 4 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 4 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 5 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 5 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 5 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 6 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 6 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 6 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 7 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 7 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 7 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 8 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 8 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 8 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 9 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 9 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 9 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 10 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 10 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 10 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 11 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 11 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 11 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 12 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 12 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 12 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 13 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 13 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 13 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "low",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "low: Dragon's Wrath 14 of 14",
+      "actor": "low",
+      "spell": 802173,
+      "target": "dummy_low"
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "high: Dragon's Wrath 14 of 14",
+      "actor": "high",
+      "spell": 802173,
+      "target": "dummy_high"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "control: Dragon's Wrath 14 of 14",
+      "actor": "control",
+      "spell": 802173,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "wait",
+      "ms": 1500,
+      "label": "Let the last copies land"
+    },
+    {
+      "action": "assert",
+      "label": "low: all 14 Dragon's Wrath casts hit, none critical",
+      "actor": "low",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "dummy_low",
+      "critical": false,
+      "equals": 14
+    },
+    {
+      "action": "assert",
+      "label": "low: every Dragon's Wrath hit D is 87 (109 x 0.8), smallest",
+      "actor": "low",
+      "metric": "spell_damage_min",
+      "spell": 802173,
+      "target": "dummy_low",
+      "equals": 87
+    },
+    {
+      "action": "assert",
+      "label": "low: every Dragon's Wrath hit D is 87 (109 x 0.8), largest",
+      "actor": "low",
+      "metric": "spell_damage_max",
+      "spell": 802173,
+      "target": "dummy_low",
+      "equals": 87
+    },
+    {
+      "action": "assert",
+      "label": "low: Wild Magic procs at least once in 14 hits",
+      "actor": "low",
+      "metric": "spell_damage_count",
+      "spell": 804103,
+      "target": "dummy_low",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "low: every Wild Magic hit is 87 x (50 + 131 x 0.165) / 100 = 62 (62.31) within 1 (spell_damage_min)",
+      "actor": "low",
+      "metric": "spell_damage_min",
+      "spell": 804103,
+      "target": "dummy_low",
+      "min": 61,
+      "max": 63
+    },
+    {
+      "action": "assert",
+      "label": "low: every Wild Magic hit is 87 x (50 + 131 x 0.165) / 100 = 62 (62.31) within 1 (spell_damage_max)",
+      "actor": "low",
+      "metric": "spell_damage_max",
+      "spell": 804103,
+      "target": "dummy_low",
+      "min": 61,
+      "max": 63
+    },
+    {
+      "action": "assert",
+      "label": "high: all 14 Dragon's Wrath casts hit, none critical",
+      "actor": "high",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "dummy_high",
+      "critical": false,
+      "equals": 14
+    },
+    {
+      "action": "assert",
+      "label": "high: every Dragon's Wrath hit D is 87 (109 x 0.8), smallest",
+      "actor": "high",
+      "metric": "spell_damage_min",
+      "spell": 802173,
+      "target": "dummy_high",
+      "equals": 87
+    },
+    {
+      "action": "assert",
+      "label": "high: every Dragon's Wrath hit D is 87 (109 x 0.8), largest",
+      "actor": "high",
+      "metric": "spell_damage_max",
+      "spell": 802173,
+      "target": "dummy_high",
+      "equals": 87
+    },
+    {
+      "action": "assert",
+      "label": "high: Wild Magic procs at least once in 14 hits",
+      "actor": "high",
+      "metric": "spell_damage_count",
+      "spell": 804103,
+      "target": "dummy_high",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "high: every Wild Magic hit is 87 x (50 + 1131 x 0.165) / 100 = 205 (205.86) within 1 (spell_damage_min)",
+      "actor": "high",
+      "metric": "spell_damage_min",
+      "spell": 804103,
+      "target": "dummy_high",
+      "min": 204,
+      "max": 206
+    },
+    {
+      "action": "assert",
+      "label": "high: every Wild Magic hit is 87 x (50 + 1131 x 0.165) / 100 = 205 (205.86) within 1 (spell_damage_max)",
+      "actor": "high",
+      "metric": "spell_damage_max",
+      "spell": 804103,
+      "target": "dummy_high",
+      "min": 204,
+      "max": 206
+    },
+    {
+      "action": "assert",
+      "label": "control: all 14 Dragon's Wrath casts hit",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "dummy_control",
+      "equals": 14
+    },
+    {
+      "action": "assert",
+      "label": "control: no Wild Magic damage without the talent",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 804103,
+      "target": "dummy_control",
+      "equals": 0
+    }
+  ]
+}

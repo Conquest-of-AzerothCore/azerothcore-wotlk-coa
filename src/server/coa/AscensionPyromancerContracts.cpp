@@ -85,6 +85,8 @@ void ApplyContracts(SpellInfo* info)
         dummy(1);
     if (id == 524707)
         info->ProcCharges = 3;
+    if (id == 802168)
+        info->ProcCharges = 1;
     if (id == 680962 || id == 807403 || id == 520826)
         for (uint8 slot = 1; slot < MAX_SPELL_EFFECTS; ++slot)
         {
