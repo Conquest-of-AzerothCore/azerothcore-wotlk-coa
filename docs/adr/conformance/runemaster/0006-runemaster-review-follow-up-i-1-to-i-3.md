@@ -75,3 +75,30 @@ every Runemaster and not what the review reported.
   hit without a penetration fixture and followed main's monster resistance roll (0.080 against 0.10, and a copy of 5
   against 6 on an 82 hit, in one run of round 13); both now hold spell penetration `823764`, as the sixteen
   scenarios of ADR 0005 do.
+
+## Owner ruling O-p (2026-12-07, lane F round 14)
+
+The owner answered the question above: Icebound Momentum `712491` crits on its own roll, as live does. This ruling
+supersedes, for `712491` only, the rule #6503 introduced (a copy takes no second crit) and the I-1 choice above
+("keep the attribute and let the talent alone make the copy crit"). The text above stays as the record of round 13.
+
+- Evidence: the live log of 2026-08-29 quoted above (31 critical copies of 272, 5 of 68 without the player's
+  Firebrand, crit and non-crit copies after both kinds of triggering hit) and the DBC record (`AttributesEx2` 0).
+- Change: `runemaster_ley_power_metadata` (`AscensionRunemasterTalentProcs.cpp`) no longer sets
+  `SPELL_ATTR2_CANT_CRIT` on `712491`; Water Engraving's Frost hit and the Arcane Engraving detonation, which the
+  ruling does not name, keep it. The copy is a Frost spell of the magic class, so it rolls the caster's Frost spell
+  critical chance, and a critical copy deals the stock spell critical multiplier (1.5) on the copied amount, whether
+  the triggering hit was critical or not.
+- Expansive Engraver `807496`: `runemaster_expansive_engraver_ice` is back to `ALLSPELLHOOK_ON_CRIT_CHANCE` alone, for
+  both `653217` and `712491`; the `ALLSPELLHOOK_ON_CALCULATED_TARGET` roll of round 13 is removed, as the consequence
+  above required, so the 30 points are added once to the own chance. The victim-side terms of
+  `Unit::SpellTakenCritChance` now apply to the copy as they do to Ice Engraving (review finding n-1).
+- Regressions: `runemaster-ice-engraving-native-momentum-6354` no longer asserts "without a second crit": it reads the
+  chance of the copy (3.7175, the Frost sheet chance of the fixture), keeps the eight percent read with spell crits
+  off, and adds a third Runemaster whose forced critical copy is one critical hit of 15 on a Blast of 136, and of 16
+  on a Blast of 139 (eight percent, rounded down, times 1.5). `runemaster-expansive-engraver-momentum-crit` reads the
+  chance of the copy without a roll (own chance, +0 without the talent or without the Firebrand, +29.999999 with both)
+  and counts landed copies: 16 to 53 critical of 100 with both (30 and 35 in two runs), at most 13 otherwise (4 and
+  3 without the talent, 2 and 4 without the Firebrand).
+- The entry `807496 momentum_firebrand_crit` keeps its expectation of 30 points; its counted pair (r13i1s, +30.22
+  and +29.88) was measured from an own chance of 0 and is not rerun: the control arm now sits at the own chance.

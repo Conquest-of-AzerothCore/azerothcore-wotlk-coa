@@ -4,14 +4,18 @@
   "contract": [
     "Expansive Engraver 807496 Ice: 'Ice Engraving and Icebound Momentum gain $s3 percentage points of critical",
     "strike chance against targets affected by your Firebrand' (Effect[2] DUMMY BasePoints 29 + 1 = 30). The",
-    "Icebound Momentum copy 712491 carries SPELL_ATTR2_CANT_CRIT (#6503: a copy takes no second crit), so the engine",
-    "returns a critical chance of 0 for it and the talent rolls its 30 points on the calculated hit. Three",
-    "Runemasters cast Weapon Engraving: Ice 653217 100 times at their own dummy, which holds eight stacks of their",
-    "Icebound Momentum 712490 (set before every cast), so every landed cast copies 8% as one 712491 hit. t holds",
-    "the talent and brands its dummy with Firebrand 653210 before every cast: 14 to 47 critical copies of 100",
-    "(binomial 0.30: outside that range with probability 1.7e-4). c brands without the talent and f holds the",
-    "talent without a Firebrand: no critical copy at all. The Firebrand is removed after every cast, before it",
-    "detonates, because the detonation is copied too.",
+    "Icebound Momentum copy 712491 rolls its own critical strike at the caster's Frost chance (live log of",
+    "2026-08-29: 31 critical copies of 272, 5 of 68 without a Firebrand; owner ruling O-p), and the talent adds",
+    "its 30 points to that chance once, through the critical chance hook. Read first without a landed hit: the",
+    "chance of the copy is the Frost sheet chance (3.7175), the hook adds nothing without a Firebrand or without",
+    "the talent, and exactly 30 points with both. Then three Runemasters cast Weapon Engraving: Ice 653217 100",
+    "times at their own dummy, which holds eight stacks of their Icebound Momentum 712490 (set before every",
+    "cast), so every landed cast copies 8% as one 712491 hit. t holds the talent and brands its dummy with",
+    "Firebrand 653210 before every cast: 16 to 53 critical copies of 95 to 100 (binomial at the own chance of",
+    "3.72% plus 30 points: outside that range with probability under 1.4e-4). c brands without the talent and",
+    "f holds the talent without a Firebrand: at most 13 critical copies each (binomial at the own chance:",
+    "more with probability under 3e-5 each). The Firebrand is removed after every cast, before it detonates,",
+    "because the detonation is copied too.",
     "Spell penetration 823764 removes the monster resistance roll."
   ],
   "timeout_ms": 480000,
@@ -197,6 +201,201 @@
       "spell": 807496,
       "effect": 2,
       "equals": 30
+    },
+    {
+      "action": "snapshot",
+      "actor": "t",
+      "metric": "spell_done_crit_chance_scripted",
+      "spell": 712491,
+      "target": "dummy_t",
+      "save_as": "own_t"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the copy of t has the Frost sheet chance (3.7175)",
+      "actor": "t",
+      "metric": "spell_done_crit_chance",
+      "spell": 712491,
+      "target": "dummy_t",
+      "min": 3.71,
+      "max": 3.73
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Frost sheet chance of t",
+      "actor": "t",
+      "metric": "spell_crit_chance",
+      "school": 4,
+      "min": 3.71,
+      "max": 3.73
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: t without a Firebrand adds nothing to the copy",
+      "actor": "t",
+      "metric": "spell_done_crit_chance_scripted",
+      "spell": 712491,
+      "target": "dummy_t",
+      "relative_to": "own_t",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: t against its Firebrand adds exactly 30 points to the copy",
+      "actor": "t",
+      "metric": "spell_done_crit_chance_scripted",
+      "spell": 712491,
+      "target": "dummy_t",
+      "relative_to": "own_t",
+      "min": 29.99,
+      "max": 30.01
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "target": "dummy_t",
+      "caster": "t",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "c",
+      "metric": "spell_done_crit_chance_scripted",
+      "spell": 712491,
+      "target": "dummy_c",
+      "save_as": "own_c"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the copy of c has the Frost sheet chance (3.7175)",
+      "actor": "c",
+      "metric": "spell_done_crit_chance",
+      "spell": 712491,
+      "target": "dummy_c",
+      "min": 3.71,
+      "max": 3.73
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Frost sheet chance of c",
+      "actor": "c",
+      "metric": "spell_crit_chance",
+      "school": 4,
+      "min": 3.71,
+      "max": 3.73
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: c without a Firebrand adds nothing to the copy",
+      "actor": "c",
+      "metric": "spell_done_crit_chance_scripted",
+      "spell": 712491,
+      "target": "dummy_c",
+      "relative_to": "own_c",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "dummy_c",
+      "caster": "c",
+      "spell": 653210,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: c against its Firebrand adds exactly 0 points to the copy",
+      "actor": "c",
+      "metric": "spell_done_crit_chance_scripted",
+      "spell": 712491,
+      "target": "dummy_c",
+      "relative_to": "own_c",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "target": "dummy_c",
+      "caster": "c",
+      "spell": 653210,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "f",
+      "metric": "spell_done_crit_chance_scripted",
+      "spell": 712491,
+      "target": "dummy_f",
+      "save_as": "own_f"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the copy of f has the Frost sheet chance (3.7175)",
+      "actor": "f",
+      "metric": "spell_done_crit_chance",
+      "spell": 712491,
+      "target": "dummy_f",
+      "min": 3.71,
+      "max": 3.73
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Frost sheet chance of f",
+      "actor": "f",
+      "metric": "spell_crit_chance",
+      "school": 4,
+      "min": 3.71,
+      "max": 3.73
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: f without a Firebrand adds nothing to the copy",
+      "actor": "f",
+      "metric": "spell_done_crit_chance_scripted",
+      "spell": 712491,
+      "target": "dummy_f",
+      "relative_to": "own_f",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "set_aura",
+      "actor": "f",
+      "target": "dummy_f",
+      "caster": "f",
+      "spell": 653210,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: f against its Firebrand adds exactly 30 points to the copy",
+      "actor": "f",
+      "metric": "spell_done_crit_chance_scripted",
+      "spell": 712491,
+      "target": "dummy_f",
+      "relative_to": "own_f",
+      "min": 29.99,
+      "max": 30.01
+    },
+    {
+      "action": "set_aura",
+      "actor": "f",
+      "target": "dummy_f",
+      "caster": "f",
+      "spell": 653210,
+      "stacks": 0
     },
     {
       "action": "set_aura",
@@ -12535,7 +12734,7 @@
     },
     {
       "action": "assert",
-      "label": "SETUP: f never branded its dummy",
+      "label": "SETUP: the dummy of f holds no Firebrand during the casts",
       "actor": "dummy_f",
       "metric": "aura",
       "spell": 653210,
@@ -12544,34 +12743,34 @@
     },
     {
       "action": "assert",
-      "label": "CONTRACT: with the talent, copies against the Firebrand crit about 30% of the time",
+      "label": "CONTRACT: with the talent, copies against the Firebrand crit at the own chance plus 30 points",
       "actor": "t",
       "metric": "spell_damage_count",
       "spell": 712491,
       "target": "dummy_t",
       "critical": true,
-      "min": 14,
-      "max": 47
+      "min": 16,
+      "max": 53
     },
     {
       "action": "assert",
-      "label": "CONTRACT: without the talent the copy never crits",
+      "label": "CONTRACT: without the talent the copy crits at the own chance only",
       "actor": "c",
       "metric": "spell_damage_count",
       "spell": 712491,
       "target": "dummy_c",
       "critical": true,
-      "equals": 0
+      "max": 13
     },
     {
       "action": "assert",
-      "label": "CONTRACT: without the Firebrand the copy never crits",
+      "label": "CONTRACT: without the Firebrand the copy crits at the own chance only",
       "actor": "f",
       "metric": "spell_damage_count",
       "spell": 712491,
       "target": "dummy_f",
       "critical": true,
-      "equals": 0
+      "max": 13
     }
   ]
 }

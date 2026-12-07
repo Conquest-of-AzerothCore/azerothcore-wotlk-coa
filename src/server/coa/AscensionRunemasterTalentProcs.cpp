@@ -508,7 +508,8 @@ public:
             {
                 info->AscensionInheritsResolvedAmount = true;
                 info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
-                info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+                if (info->Id != SPELL_ICEBOUND_MOMENTUM_DAMAGE)
+                    info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
                 info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
                 info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
             }

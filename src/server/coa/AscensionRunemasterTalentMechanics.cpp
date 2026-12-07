@@ -235,21 +235,13 @@ class runemaster_expansive_engraver_ice : public AllSpellScript
 {
 public:
     runemaster_expansive_engraver_ice() : AllSpellScript("runemaster_expansive_engraver_ice",
-        {ALLSPELLHOOK_ON_CRIT_CHANCE, ALLSPELLHOOK_ON_CALCULATED_TARGET}) { }
+        {ALLSPELLHOOK_ON_CRIT_CHANCE}) { }
 
     void OnSpellCritChance(Spell* spell, Unit* target, float& chance) override
     {
-        if (spell->GetSpellInfo()->Id == SPELL_WEAPON_ENGRAVING_ICE)
+        uint32 const id = spell->GetSpellInfo()->Id;
+        if (id == SPELL_WEAPON_ENGRAVING_ICE || id == SPELL_ICEBOUND_MOMENTUM_DAMAGE)
             chance += ChanceAgainstFirebrand(spell, target);
-    }
-
-    void OnSpellCalculatedTarget(Spell* spell, Unit* target, TargetInfo& hit) override
-    {
-        if (spell->GetSpellInfo()->Id != SPELL_ICEBOUND_MOMENTUM_DAMAGE || hit.crit)
-            return;
-        float const chance = ChanceAgainstFirebrand(spell, target);
-        if (chance > 0.0f)
-            hit.crit = roll_chance_f(chance);
     }
 
 private:
