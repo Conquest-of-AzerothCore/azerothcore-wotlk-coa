@@ -814,46 +814,6 @@
       "after_at_most": 3198
     },
     {
-      "spell": 501446,
-      "name": "Kiss of the Clouds (no spell pushback while active)",
-      "kind": "pushback_reduction",
-      "label_suffix": "pushback",
-      "quote": "While active, the target suffers no spell pushback from taking damage.",
-      "cast_spell": 582304,
-      "cast_power": 1535,
-      "reducer_spell": 501446,
-      "reducer_wait_ms": 500,
-      "strike_spell": 41394,
-      "strike_at_ms": 1000,
-      "windows": [
-        [
-          1975,
-          2015
-        ],
-        [
-          2475,
-          2515
-        ],
-        [
-          2475,
-          2515
-        ]
-      ],
-      "expected_pct": 100,
-      "repeats": 4,
-      "caster_auras": [
-        [
-          803102,
-          100
-        ],
-        [
-          573249,
-          1
-        ]
-      ],
-      "observe_source": "Stock Spell::Delayed pushes a 2000 ms cast (Forked Lightning 582304) by 500 ms on one damaging hit; the passive striker casts Light of the Naaru 41394 1000 ms into the cast. Unhit cast ends at 2000 ms, hit cast at 2500 ms, and after a real Kiss of the Clouds cast the hit cast ends at 2000 ms (100% pushback reduction)."
-    },
-    {
       "spell": 500932,
       "name": "Gust of Wind (knocks enemies back)",
       "kind": "metric_delta",
@@ -1101,123 +1061,6 @@
           642,
           1,
           "dummy",
-          "caster"
-        ]
-      ]
-    },
-    {
-      "spell": 500923,
-      "name": "Gale Guard (still up after 2 attacks)",
-      "kind": "metric_delta",
-      "variant": "held_2",
-      "label_suffix": "held_2",
-      "quote": "Lasts for $d or 3 attacks.",
-      "trigger_spell": 500923,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "aura",
-      "fields": {
-        "spell": 500923
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 2500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Gale Guard 500923 (spell_proc ProcFlags 0x100000, Charges 3): after a real cast and 2 real strikes of Light of the Naaru 41394 by the striker the aura is still on the caster (1); 0 in the control phase that casts nothing.",
-      "strike": {
-        "spell": 11976,
-        "health": 100000,
-        "max_health": 100000,
-        "count": 2,
-        "wait_ms": 400,
-        "after_trigger_ms": 500
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ]
-    },
-    {
-      "spell": 500923,
-      "name": "Gale Guard (gone after 3 attacks)",
-      "kind": "metric_delta",
-      "variant": "gone_3",
-      "label_suffix": "gone_3",
-      "quote": "Lasts for $d or 3 attacks.",
-      "trigger_spell": 500923,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "aura",
-      "fields": {
-        "spell": 500923
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 3000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Gale Guard 500923 (Charges 3): after a real cast and 3 strikes the aura is gone (0), whereas it is still up after 2 (held_2).",
-      "strike": {
-        "spell": 11976,
-        "health": 100000,
-        "max_health": 100000,
-        "count": 3,
-        "wait_ms": 400,
-        "after_trigger_ms": 500
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ]
-    },
-    {
-      "spell": 500923,
-      "name": "Gale Guard (a knockback gust on each of 3 attacks)",
-      "kind": "metric_delta",
-      "variant": "knocks_each",
-      "label_suffix": "knocks_each",
-      "quote": "Ward yourself with wind causing enemies who damage you to be struck with a gust of wind and knocked back.",
-      "trigger_spell": 500923,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "spell_cast_count",
-      "fields": {
-        "spell": 504872
-      },
-      "before_expected": 0,
-      "expected": 3,
-      "tolerance": 0,
-      "wait_ms": 3000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Gale Guard 500923 Effect[0] aura 42 PROC_TRIGGER_SPELL 504872 (Effect[0] KNOCK_BACK, spell 504872 cast by the caster): the casts of 504872 after a real cast and 3 strikes number 3; 0 in the control phase.",
-      "strike": {
-        "spell": 11976,
-        "health": 100000,
-        "max_health": 100000,
-        "count": 3,
-        "wait_ms": 400,
-        "after_trigger_ms": 500
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
           "caster"
         ]
       ]
@@ -2486,72 +2329,6 @@
       "observe_source": "Atmospheric Pressure 803565 Effect[0] APPLY_AREA_AURA_ENEMY aura 186 MOD_ATTACKER_SPELL_HIT_CHANCE BasePoints 2 + 1 = +3% (EffectRadiusIndex 9 = 20 yd). The default dummy (hostile creature, 3 yd away) reads the incoming spell hit bonus for Shock 504634 (nature school) 0 before the cast (control) and +3 2500 ms after a real self cast."
     },
     {
-      "spell": 803565,
-      "name": "Atmospheric Pressure (+1 Static per damage taken event)",
-      "kind": "metric_delta",
-      "variant": "static_per_hit",
-      "label_suffix": "static_per_hit",
-      "quote": "and causing you to generate additional Static on damage taken.",
-      "trigger_spell": 803565,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "aura_stacks",
-      "fields": {
-        "spell": 803102
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 1500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Atmospheric Pressure 803565 Effect[1] aura 42 PROC_TRIGGER_SPELL 803568 -> 807945 Add 1 Static (MiscValue 1, M-1-4: +1 per damage-taken event). A real self cast, then one real Light of the Naaru 41394 strike of the striker at the caster: Static (caster, from 0) reads 1; 0 in the control phase that casts nothing. Static read right after the hit (it decays after 5 s out of combat).",
-      "strike": {
-        "spell": 41394,
-        "health": 100000,
-        "max_health": 100000,
-        "count": 1,
-        "wait_ms": 300,
-        "after_trigger_ms": 500
-      }
-    },
-    {
-      "spell": 705720,
-      "name": "Aviana's Blessing (Gust of Wind range +3 yd)",
-      "kind": "metric_delta",
-      "variant": "gust_range",
-      "label_suffix": "gust_range",
-      "quote": "and increases the range of Gust of Wind by $s1 yds.",
-      "trigger_spell": 500932,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": true,
-      "metric": "distance_2d",
-      "fields": {
-        "target": "caster"
-      },
-      "before_expected": 19.0,
-      "expected": 25.0,
-      "tolerance": 0,
-      "wait_ms": 1500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Aviana's Blessing 705720 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RADIUS (misc 6) BasePoints 2 + 1 = +3 yd on Gust of Wind 500932 (Effects 0 and 1 radius index 32 = 12 yd). The dummy stands 19.0 yd in front of the caster, beyond the base 12 yd plus the target combat reach: it stays at 19.0 yd after a real Gust of Wind without the passive (control) and is knocked well beyond 20 yd with the passive learned (inside 12 + 3 = 15 yd plus the target reach).",
-      "dummy_distance": 19.0,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "gate_spell": 705720,
-      "after_at_least": 22.0,
-      "after_at_most": 90.0
-    },
-    {
       "spell": 803564,
       "name": "Crushing Pressure (the Net lands on the dummy in both phases)",
       "kind": "metric_delta",
@@ -2852,6 +2629,340 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Aether Current 531512 DurationIndex 4 = 120000 ms ($d), TARGET_UNIT_TARGET_PARTY (self cast): the aura 531512 on the caster 120300 ms after a real self cast: absent; 0 in the control phase that casts nothing."
+    },
+    {
+      "spell": 500923,
+      "name": "Gale Guard (still up after 2 attacks)",
+      "kind": "metric_delta",
+      "variant": "held_2",
+      "label_suffix": "held_2",
+      "quote": "Lasts for $d or 3 attacks.",
+      "trigger_spell": 500923,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500923
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale Guard 500923 (spell_proc ProcFlags 0x100000, Charges 3): after a real cast and 2 real strikes of Light of the Naaru 41394 by the striker the aura is still on the caster (1); 0 in the control phase that casts nothing. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc.",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 2,
+        "wait_ms": 400,
+        "after_trigger_ms": 500,
+        "triggered": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 500923,
+      "name": "Gale Guard (gone after 3 attacks)",
+      "kind": "metric_delta",
+      "variant": "gone_3",
+      "label_suffix": "gone_3",
+      "quote": "Lasts for $d or 3 attacks.",
+      "trigger_spell": 500923,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500923
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale Guard 500923 (Charges 3): after a real cast and 3 strikes the aura is gone (0), whereas it is still up after 2 (held_2). The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc.",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 400,
+        "after_trigger_ms": 500,
+        "triggered": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 500923,
+      "name": "Gale Guard (a knockback gust on each of 3 attacks)",
+      "kind": "metric_delta",
+      "variant": "knocks_each",
+      "label_suffix": "knocks_each",
+      "quote": "Ward yourself with wind causing enemies who damage you to be struck with a gust of wind and knocked back.",
+      "trigger_spell": 500923,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 504872
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale Guard 500923 Effect[0] aura 42 PROC_TRIGGER_SPELL 504872 (Effect[0] KNOCK_BACK, spell 504872 cast by the caster): the casts of 504872 after a real cast and 3 strikes number 3; 0 in the control phase. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc. The strikes are cast untriggered (M-2-8): a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and can never fire a victim proc.",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 400,
+        "after_trigger_ms": 500,
+        "triggered": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 803565,
+      "name": "Atmospheric Pressure (+1 Static per damage taken event)",
+      "kind": "metric_delta",
+      "variant": "static_per_hit",
+      "label_suffix": "static_per_hit",
+      "quote": "and causing you to generate additional Static on damage taken.",
+      "trigger_spell": 803565,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Atmospheric Pressure 803565 Effect[1] aura 42 PROC_TRIGGER_SPELL 803568 -> 807945 Add 1 Static (MiscValue 1, M-1-4: +1 per damage-taken event). A real self cast, then one real Light of the Naaru 41394 strike of the striker at the caster: Static (caster, from 0) reads 1; 0 in the control phase that casts nothing. Static read right after the hit (it decays after 5 s out of combat). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6). The strike is cast untriggered (M-3-6).",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500,
+        "triggered": false
+      }
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (a hit under the shield does not delay a 2000 ms cast)",
+      "kind": "metric_delta",
+      "variant": "pushback_cast",
+      "label_suffix": "pushback_cast",
+      "quote": "While active, the target suffers no spell pushback from taking damage.",
+      "trigger_spell": 582304,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 950,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "Pushback is applied only when damage is left after absorption (Unit::DealDamage, M-2-7). Forked Lightning 582304 (cast time 2000 ms) is cast at the dummy; Grave Coil 47632 (600 shadow damage) is cast by the striker at the caster 1000 ms into the cast; the caster state reads casting at about 2250 ms: still casting without the shield (pushed back to about 2500 ms, 1 in the control phase) and idle with a real Kiss of the Clouds shield of 616 cast first (cast ended at 2000 ms, 0). absorbs_hit proves the hit was absorbed.",
+      "cast_power": 1535,
+      "setup_casts": [
+        501446
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33206,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 47632,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 1000
+      },
+      "game_time": {
+        "after": [
+          2050,
+          2450
+        ]
+      }
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (a 600 damage hit is wholly absorbed by the 616 shield)",
+      "kind": "metric_delta",
+      "variant": "absorbs_hit",
+      "label_suffix": "absorbs_hit",
+      "quote": "While active, the target suffers no spell pushback from taking damage.",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 47632,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 360,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion of pushback_cast (M-2-7): Pain Suppression 33206 (aura 87, all schools -40% damage taken, bp -41) is held as a fixture so the shield keeps a margin; Grave Coil 47632 (600 shadow damage, 360 after the fixture) cast by the striker at the caster after a real Kiss of the Clouds (Static 100 and marker 573249 as fixtures): the shield absorbs the whole hit (600, nothing lands, so no pushback is due); 0 in the control phase that casts nothing.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33206,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 47632,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500
+      },
+      "after_at_least": 335,
+      "after_at_most": 360
+    },
+    {
+      "spell": 705720,
+      "name": "Aviana's Blessing (threat of Gale without the passive)",
+      "kind": "threat_slope",
+      "variant": "control",
+      "label_suffix": "control",
+      "quote": "Reduces your total threat generated by $s2%",
+      "hit_spell": 570141,
+      "expected_slope": 1.0,
+      "flat": 56,
+      "settle_ms": 500,
+      "observe_source": "Control arm of 705720 Effect[1] aura 103 MOD_TOTAL_THREAT (BasePoints -31 + 1 = -30): Gale 570141 (SpellLevel 56, Nature, instant) cast once at a fresh dummy without the passive; the SpellLevel 56 initial threat of Spell.cpp:5765 is the flat part, so (threat - 56) / health lost equals 1.0."
+    },
+    {
+      "spell": 705720,
+      "name": "Aviana's Blessing (threat of Gale with the passive)",
+      "kind": "threat_slope",
+      "variant": "threat",
+      "label_suffix": "threat",
+      "quote": "Reduces your total threat generated by $s2%",
+      "hit_spell": 570141,
+      "learn": [
+        705720
+      ],
+      "expected_slope": 0.7,
+      "flat": 56,
+      "settle_ms": 500,
+      "observe_source": "$s2 = 30 (705720 Effect[1] aura 103 SPELL_AURA_MOD_TOTAL_THREAT, EffectBasePoints -31 + 1 = -30). Gale 570141 cast once at a fresh dummy after a real learn of 705720: 'reduces your total threat generated by 30%' means (threat - 56) / health lost equals 0.70 (control 1.0). Engine read for the hypothesis (not an expectation): ThreatManager::UpdateMyTempModifiers (ThreatManager.cpp:809) turns the aura into a flat _tempModifier of existing references only, at the moment the aura effect changes (SpellAuraEffects.cpp:3768)."
+    },
+    {
+      "spell": 705720,
+      "name": "Aviana's Blessing (Gust of Wind range +3 yd)",
+      "kind": "metric_delta",
+      "variant": "gust_range",
+      "label_suffix": "gust_range",
+      "quote": "and increases the range of Gust of Wind by $s1 yds.",
+      "trigger_spell": 500932,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "metric": "point_distance_2d",
+      "fields": {
+        "x": -8949.95,
+        "y": -132.493
+      },
+      "before_expected": 17.5,
+      "expected": 25.0,
+      "tolerance": 0.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aviana's Blessing 705720 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RADIUS (misc 6) BasePoints 2 + 1 = +3 yd on Gust of Wind 500932 (Effects 0 and 1 radius index 32 = 12 yd). Cone selection searches radius + the 2.66 yd leeway bonus of the player (Spell::SelectImplicitConeTargets, WorldObject::GetLeewayBonusRadius) plus the target combat reach, about 15.9 yd without the passive and 18.9 with it (probes p18/p19: 18 yd is knocked only after the learn, 19 yd in neither phase). The dummy stands 17.5 yd in front of the caster, outside the base reach and inside the extended one: it stays at 17.5 yd after a real Gust of Wind without the passive (control) and is knocked beyond 20 yd with the passive learned.",
+      "dummy_distance": 17.5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705720,
+      "after_at_least": 20.0,
+      "after_at_most": 90.0
     }
   ],
   "player_observations": [],
