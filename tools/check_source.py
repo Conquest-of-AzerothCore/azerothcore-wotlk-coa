@@ -123,6 +123,7 @@ SUITES = {
                      [CONFORMANCE + 'test_tooltip.py'], [CONFORMANCE + 'test_values.py'],
                      [CONFORMANCE + 'test_profile.py'],
                      [CONFORMANCE + 'test_hits.py'], [CONFORMANCE + 'test_compare.py'],
+                     [CONFORMANCE + 'test_tool_items_stale_aura_and_energy_fill.py'],
                      [CONFORMANCE + 'test_bonus_data.py'], [CONFORMANCE + 'test_custom_attr.py'],
                      [CONFORMANCE + 'test_procs.py'], [CONFORMANCE + 'test_stack.py'],
                      [CONFORMANCE + 'test_diff.py'], [CONFORMANCE + 'test_passives.py'],
