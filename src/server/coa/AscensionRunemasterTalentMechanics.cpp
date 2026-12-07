@@ -26,7 +26,10 @@ enum RunemasterTalentMechanicSpells : uint32
     SPELL_RUNIC_OMEN_EMPOWER = 705596,
     SPELL_EXPANSIVE_ENGRAVER = 807496,
     SPELL_AIR_ENGRAVING = 653223,
-    SPELL_WEAPON_ENGRAVING_EARTH = 653272
+    SPELL_WEAPON_ENGRAVING_EARTH = 653272,
+    SPELL_WEAPON_ENGRAVING_ICE = 653217,
+    SPELL_ICEBOUND_MOMENTUM_DAMAGE = 712491,
+    SPELL_FIREBRAND = 653210
 };
 
 constexpr uint32 EXPANSIVE_EARTH_PCT_PER_TARGET = 10;
@@ -228,6 +231,25 @@ public:
     }
 };
 
+class runemaster_expansive_engraver_ice : public AllSpellScript
+{
+public:
+    runemaster_expansive_engraver_ice() : AllSpellScript("runemaster_expansive_engraver_ice",
+        {ALLSPELLHOOK_ON_CRIT_CHANCE}) { }
+
+    void OnSpellCritChance(Spell* spell, Unit* target, float& chance) override
+    {
+        uint32 const id = spell->GetSpellInfo()->Id;
+        Unit* caster = spell->GetCaster();
+        if ((id != SPELL_WEAPON_ENGRAVING_ICE && id != SPELL_ICEBOUND_MOMENTUM_DAMAGE) || !target ||
+            spell->GetSpellInfo()->SpellFamilyName != RUNEMASTER_SPELL_FAMILY || !IsRunemaster(caster) ||
+            !target->HasAura(SPELL_FIREBRAND, caster->GetGUID()))
+            return;
+        if (AuraEffect const* ice = caster->GetAuraEffect(SPELL_EXPANSIVE_ENGRAVER, EFFECT_2))
+            chance += float(ice->GetAmount());
+    }
+};
+
 class runemaster_glyphic_destruction_metadata : public GlobalScript
 {
 public:
@@ -321,4 +343,5 @@ void AddSC_AscensionRunemasterTalentMechanics()
     new runemaster_melting_runes_metadata();
     new runemaster_primordial_fury_metadata();
     new runemaster_expansive_engraver_earth();
+    new runemaster_expansive_engraver_ice();
 }

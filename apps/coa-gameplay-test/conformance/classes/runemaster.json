@@ -1206,6 +1206,61 @@
       "internal_cooldown_ms": 0,
       "base_mana_per_attempt": true,
       "sized_attempts": 13455
+    },
+    {
+      "aura": 653211,
+      "name": "Fire Engraving (Firebrand) with Air Engraving and Expansive Engraver",
+      "tooltip": "Your direct damage has a $h% chance to proc: Firebrand 653210 applied to the target.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 801179
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653210,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653211 (aura 42 PROC_TRIGGER_SPELL): 653210; Firebrand 653210 applied to the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653211 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 30, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653211 and Air Engraving 653223 (roller 653211): the engraving enchant cast waits for ADR 1541. Expansive Engraver 807496 Effect[0] aura 4 DUMMY BasePoints 29 + 1 = +30 ($s1) while Air Engraving is active: aura_ascension_runemaster_fire_engraving rolls 30 + 30 (then SPELLMOD_CHANCE_OF_SUCCESS) itself and applies Firebrand (lane F F-23 / M-16-1c), so the roll of 30 reads 60. Sized run is the controller's (M-16-4 second proc run).",
+      "dbc": {
+        "653211": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653211": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653211,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653211 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        },
+        {
+          "spell": 653223,
+          "stacks": 1,
+          "source": "precondition fixture, the condition of the clause: Air Engraving 653223 (the equip aura of Weapon Engraving: Air) held before every Elemental Burst"
+        }
+      ],
+      "chance_modifiers": [
+        [
+          807496,
+          "$s1"
+        ]
+      ]
     }
   ],
   "triggers": [
@@ -22824,6 +22879,229 @@
       "setup_wait_ms": 1700,
       "after_at_least": 4355,
       "after_at_most": 4419
+    },
+    {
+      "spell": 300584,
+      "name": "Bursting Pulses (Primordial Pulse cooldown reduced by 4 sec per Earth-engraved weapon)",
+      "kind": "cost_gate",
+      "variant": "pulse_cd",
+      "label_suffix": "pulse_cd",
+      "quote": "Each weapon enchanted by Weapon Engraving: Earth now reduces the cooldown of Primordial Pulse by $/1000;s1 sec",
+      "gated_spell": 563206,
+      "resource": "cooldown",
+      "reduction": 4000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "cast_auras": [
+        {
+          "spell": 563206,
+          "auras": [
+            653219
+          ],
+          "reason": "Precondition fixture, not the subject: Earth Engraving 653219, the equip aura one weapon carrying Weapon Engraving: Earth 653218 grants (its per-weapon script casts 653221), set before every Primordial Pulse in every arm; the enchant cast on an item needs ADR 1541."
+        }
+      ],
+      "observe_source": "300584 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) -4001 + 1 = -4000, mask word 2 0x2000000 = SpellFamilyFlags[2] of Earth Engraving 653221, the passive aura each engraved weapon brings (aura_ascension_runemaster_engraving_per_weapon, one per cast item); 653221 Effect[1] aura 107 MiscValue 11 (SPELLMOD_COOLDOWN), mask word 2 0x1 = Primordial Pulse 563206 (CategoryRecoveryTime 20000). Lane F F-22 (round 10): the lot E design held the engraving without the talent (q04) or the talent without the engraving (q03); here 653219 is held in every arm and the arms contrast 300584 learned: refused 16.5 s after the first cast without it, accepted with it, refused 15.5 s after with it. The two-weapon sum (12 s) is scenario runemaster-bursting-pulses-engraved-weapons."
+    },
+    {
+      "spell": 807496,
+      "name": "Expansive Engraver 807496 (Ice Engraving critical strike chance +30 against the caster's Firebrand)",
+      "kind": "crit_rate",
+      "variant": "ice_firebrand_crit",
+      "label_suffix": "ice_firebrand_crit",
+      "quote": "Ice: Ice Engraving and Icebound Momentum gain $s3 percentage points of critical strike chance against targets affected by your Firebrand.",
+      "expected": 30,
+      "observe_spell": 653217,
+      "learn": [
+        653217
+      ],
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "target_auras": [
+        [
+          653210,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          807496
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 130,
+      "expected_source": "807496 Effect[2] aura 4 DUMMY BasePoints 29 + 1 = 30 ($s3), read by runemaster_expansive_engraver_ice (AscensionRunemasterTalentMechanics.cpp, ALLSPELLHOOK_ON_CRIT_CHANCE, lane F F-23 / M-16-1b) for Weapon Engraving: Ice 653217 and Icebound Momentum 712491 against a target holding the caster's Firebrand 653210. Ice Engraving 653217 cast at the dummy holding the caster's Firebrand 653210 (set by the caster before every cast), spell penetration 823764, without and with 807496 learned: the critical share rises by 30 points (base about 3.7%, lot S s09 probe). Sizing: a 99% half-width of 1 point at p 0.037 / 0.337 needs about 17200 hits per arm (130 parts of 130); lane F ran a one-part pilot only, the sized run is the controller's."
+    },
+    {
+      "spell": 807496,
+      "name": "Expansive Engraver 807496 (Air replica 30% -> 60% against a target with Icebound Momentum)",
+      "kind": "metric_delta",
+      "variant": "air_replica",
+      "label_suffix": "air_replica",
+      "quote": "Air: Replicated damage is increased to $s2% against targets affected by your Icebound Momentum",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653226,
+        "target": "dummy"
+      },
+      "before_expected": 0.3,
+      "expected": 0.6,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653225,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          712490,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 5,
+      "observe_source": "807496 Effect[1] BasePoints 59 + 1 = 60 ($s2), read by aura_ascension_runemaster_air_engraving::ReplicaPercent (AscensionRunemasterTalentProcs.cpp, lane F F-23 / M-16-1d). Air Engraving 653225 copies 30% of the damage (Residual Power entry); with Icebound Momentum 712490 of the caster on the dummy and 807496 learned the replica 653226 is 60% of the Runeblade 573447 hit. Lot R draft (alert-entries.json, d04 read 0.3 / 0.3 before the fix).",
+      "gate_spell": 807496,
+      "learn": [
+        573447
+      ],
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 573447,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "forced_roll": {
+        "talent": 653225,
+        "forced_percent": 1000
+      }
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 520822,
+      "name": "Granite Shield 520822 (the shield absorbs 1260 + 0.1 x attack power + 0.3 x spell power)",
+      "variant": "shield_amount",
+      "label_suffix": "shield_amount",
+      "judge": "absorb",
+      "quote": "Absorbs ${$m1+$ppl1+$AP*.1+$SP*.3} damage for $d.",
+      "strike_spell": 41394,
+      "trials": 5,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "absorb_constant": 1260,
+      "absorb_terms": [
+        {
+          "coefficient": 0.1,
+          "reads": [
+            {
+              "metric": "attack_power"
+            }
+          ]
+        },
+        {
+          "coefficient": 0.3,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 3
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "strikes": 1
+        },
+        {
+          "name": "shield",
+          "auras": [
+            [
+              520822,
+              1
+            ]
+          ],
+          "absorb": "formula",
+          "strikes": 4
+        },
+        {
+          "name": "spell_power",
+          "auras": [
+            [
+              17628,
+              1
+            ],
+            [
+              520822,
+              1
+            ]
+          ],
+          "absorb": "formula",
+          "strikes": 4
+        },
+        {
+          "name": "attack_power",
+          "auras": [
+            [
+              31519,
+              1
+            ],
+            [
+              520822,
+              1
+            ]
+          ],
+          "absorb": "formula",
+          "strikes": 4
+        }
+      ],
+      "expected_source": "520822 Effect[0] aura 69 SCHOOL_ABSORB BasePoints 299 + 1 = 300 + 24 per level over base level 20 (1260 at level 60) + 0.1 x attack power + 0.3 x spell power (tooltip; runemaster_granite_shield_scaling, AscensionRunemasterRunicTalents.cpp, lane F F-24 / M-16-1e; Nature spell power, the shield's school). Light of the Naaru 41394 (1100) struck four times at the caster holding the shield: the absorbed total equals the formula at the reference attack power, with Supreme Power 17628 (+60 spell power) and with Trueshot Aura 31519 (+300 attack power) set before the shield, so both terms are proven. Lot R draft (1260 absorbed before the fix)."
     }
   ],
   "player_observations": [],
