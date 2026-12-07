@@ -253,7 +253,298 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "kind": "metric_delta",
+      "spell": 532751,
+      "name": "Stormfury (depletes 50 Static)",
+      "variant": "depletes_static",
+      "label_suffix": "depletes_static",
+      "quote": "Depletes 50 Static",
+      "target": "caster",
+      "trigger_spell": 532751,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 50,
+      "observe_source": "Static 803102 set to 100 with the threshold marker 707050 (CasterAuraSpell) as precondition fixtures; one real Stormfury cast leaves 50 (tooltip Depletes 50 Static; cost rule {16, 532751, 532751, 803102, 50, Fixed}). Stormfury carries SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING, which marks its own cast IGNORE_CAST_IN_PROGRESS | CAST_DIRECTLY; lot M measured 100 -> 100 before lane F (fix note 01, mentor M-2-4)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500041,
+      "name": "Body of Lightning (depletes 25 Static)",
+      "variant": "consumes_static",
+      "label_suffix": "consumes_static",
+      "quote": "Depletes 25 Static",
+      "target": "caster",
+      "measure_actor": "caster",
+      "trigger_spell": 500041,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 75,
+      "observe_source": "Body of Lightning 500041: Static 803102 set to 100 with the threshold marker 681126 (CasterAuraSpell) as precondition fixtures right before a real self cast; Static read 500 ms after: 75 (tooltip Depletes 25 Static). Non-regression for the Stormfury cost change of lane F (mentor M-2-4): an ordinary spender without SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING still loses exactly its cost."
+    },
+    {
+      "spell": 501475,
+      "name": "Invigorating Surge (depletes 25 Static)",
+      "kind": "metric_delta",
+      "variant": "consumes_static",
+      "label_suffix": "consumes_static",
+      "quote": "Depletes 25 Static",
+      "trigger_spell": 501475,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 75,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Invigorating Surge 501475 (rank 8, instant, ally target, CasterAuraSpell 681126): the ledger tooltip reads Depletes 25 Static; the Static stacks (803102, never in a combat log) are set to 100 with the threshold marker 681126 as precondition fixtures right before the cast and read 500 ms after a real self cast: 75; 100 in the control phase that casts nothing. Cost rule rows AscensionCustomResourceData.h:499-530 for the diagnosis only.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 570141,
+      "name": "Gale (generates 20 Static)",
+      "kind": "metric_delta",
+      "variant": "generates_static",
+      "label_suffix": "generates_static",
+      "quote": "Generates 20 Static",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale 570141 (rank 5): Static 0 before a real cast at the dummy (spell penetration 823764 held), Static read 500 ms after: 20.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (shield absorbs $m1 plus Intellect)",
+      "kind": "metric_delta",
+      "variant": "absorbed",
+      "label_suffix": "absorbed",
+      "quote": "Grant all party and raid members a shield that absorbs ${0+$m1+$INT*1} damage,",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 717,
+      "tolerance": 0.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Kiss of the Clouds 501446 Effect[0] 142 TRIGGER_SPELL_WITH_VALUE BasePoints 609 + 1, RealPointsPerLevel 3.08 over 2 levels (SpellLevel 58) = about 616, plus Intellect x1 (reference Intellect 101): about 717. A real cast on the caster (Static 100 and marker 573249 as precondition fixtures), then one real strike of Light of the Naaru 41394 (1100 damage, above the shield) 500 ms later: the damage absorbed by the shield (spell log) lies in the band around 717; 0 in the control phase that casts nothing.",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500
+      },
+      "after_at_least": 700,
+      "after_at_most": 735
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (shield absorbs $m1 plus Intellect, +40 Intellect arm)",
+      "kind": "metric_delta",
+      "variant": "absorbed_int",
+      "label_suffix": "absorbed_int",
+      "quote": "scaling with Intellect,",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 757,
+      "tolerance": 0.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Contrast arm of absorbed: the same cast with Arcane Intellect 27126 (Effect[0] aura 29 MOD_STAT Intellect +40, Effect[1] +50 spell power) held as a precondition fixture. Tooltip scaling with Intellect: the absorbed damage rises by 40 over the 616-base reading (about 757).",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          27126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500
+      },
+      "after_at_least": 740,
+      "after_at_most": 775
+    },
+    {
+      "spell": 501446,
+      "name": "Kiss of the Clouds (Intellect +40 in the +40 Intellect arm)",
+      "kind": "metric_delta",
+      "variant": "absorbed_int_stat",
+      "label_suffix": "absorbed_int_stat",
+      "quote": "scaling with Intellect,",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 101,
+      "expected": 141,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Intellect read for the absorbed_int arm: reference Intellect 101 (class file reference_stats) in the control phase, and 141 with Arcane Intellect 27126 (Effect[0] aura 29 MOD_STAT Intellect, +40) held as in absorbed_int, after a real Kiss of the Clouds cast that does not change Intellect itself. The +40 Intellect of the arm is the term the shield must add (tooltip ${0+$m1+$INT*1}).",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          27126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
