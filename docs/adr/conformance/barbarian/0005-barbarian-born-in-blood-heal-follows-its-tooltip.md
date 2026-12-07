@@ -39,3 +39,18 @@ with the base and doubles with the second stack Bloody Fighter `570235` allows. 
   and the stack doubling.
 - Out of scope, observations only: the aura tooltip `$o1` shows the flat part alone; battleground stat-term scaling
   of converted spells (watch list C-3) applies through `StatTermReader` as for the other Barbarian stat terms.
+
+## Flat part
+
+- Owner ruling: Q-bb-4 A (O-h, 2026-12-07)
+
+The tooltip shows `$m1` as 5: BasePoints 4 plus DieSides 1, with no per-level points
+([ADR 0014](../../0014-level-scaled-tooltip-values-use-the-skill-rank.md)). `SpellEffectInfo::CalcValue` added
+`0.5 x (60 - 10) = 25` at level 60, so the flat part was 30. Following the displayed-value rulings O-37, Cultist
+Q-cu-19 ([ADR 0027](../cultist/0027-horrific-revelation-follows-displayed-base-heal.md)) and Primalist OD-06/OD-08,
+the owner chose the tooltip: `ApplyContracts` sets `RealPointsPerLevel` of Effect[0] of `560521` to 0. This part is a
+separate commit so it can be reverted alone.
+
+- Per tick the heal is `int(5 + 0.05 x AP)`: 92 per application at AP 379 (95.8 before truncation) and 256 at AP 1180,
+  against 120 for both before the fix.
+- The scenario also asserts these two totals.

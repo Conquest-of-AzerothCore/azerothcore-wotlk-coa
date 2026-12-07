@@ -213,6 +213,8 @@ void ApplyContracts(SpellInfo* info)
         cost.SpellClassMask = flag96(65536, 0, 0);
         cost.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
     }
+    if (id == 560521)
+        info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
 }
 }
 

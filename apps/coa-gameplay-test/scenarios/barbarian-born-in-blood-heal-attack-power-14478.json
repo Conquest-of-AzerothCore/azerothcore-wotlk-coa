@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Barbarian: Born in Blood heal adds 5% attack power per tick (#14478)",
-  "contract": "Born in Blood (560521) tooltip: 'restoring ${($d*1000/$T1)*($m1+$AP*0.05)} health and $o2 Energy over $d'. Spell.dbc: Effect[0] SPELL_AURA_PERIODIC_HEAL, BasePoints 4, DieSides 1, amplitude 1000, 4000 ms duration; Effect[1] periodic Energy 3 per tick. Per tick the heal is $m1 + 0.05 x melee attack power, computed once per application in SpellEffectInfo::CalcValue and truncated to an integer, then multiplied by the stack count. AP Test (56412) adds 801 melee attack power (BasePoints 800, DieSides 1), so the AP Test arm heals int(f + 0.05 x AP_high) - int(f + 0.05 x AP_low) = 40 or 41 more per tick (0.05 x 801 = 40.05), 160..164 over 4 ticks, whatever the flat part f. The server before the fix healed 30 per tick at any attack power (difference 0). Bloody Fighter (570235) allows two stacks; the second stack doubles the per-tick amount. The Energy half stays 3 x 4 = 12. Two level 60 reference Barbarians (gear 2531 and 29010) at 50% health, Born in Blood from Berserker Rush (561013) with Vengeance For Zul'jin (560205) learned.",
+  "name": "Barbarian: Born in Blood heal follows its tooltip, 5 + 5% attack power per tick (#14478)",
+  "contract": "Born in Blood (560521) tooltip: 'restoring ${($d*1000/$T1)*($m1+$AP*0.05)} health and $o2 Energy over $d'. Spell.dbc: Effect[0] SPELL_AURA_PERIODIC_HEAL, BasePoints 4, DieSides 1, amplitude 1000, 4000 ms duration; Effect[1] periodic Energy 3 per tick. Per tick the heal is $m1 + 0.05 x melee attack power, computed once per application in SpellEffectInfo::CalcValue and truncated to an integer, then multiplied by the stack count. AP Test (56412) adds 801 melee attack power (BasePoints 800, DieSides 1), so the AP Test arm heals int(f + 0.05 x AP_high) - int(f + 0.05 x AP_low) = 40 or 41 more per tick (0.05 x 801 = 40.05), 160..164 over 4 ticks, whatever the flat part f. The server before the fix healed 30 per tick at any attack power (difference 0). Bloody Fighter (570235) allows two stacks; the second stack doubles the per-tick amount. The Energy half stays 3 x 4 = 12. Two level 60 reference Barbarians (gear 2531 and 29010) at 50% health, Born in Blood from Berserker Rush (561013) with Vengeance For Zul'jin (560205) learned. Owner ruling Q-bb-4 A: the flat part is the displayed $m1 = 5 (no per-level points, ADR 0014), so the reference arm (AP 379) heals 4 x int(23.95) = 92 (95.8 before truncation) and the AP Test arm (AP 1180) 4 x 64 = 256; the server before the fix gave 120 for both.",
   "timeout_ms": 90000,
   "players": [
     {
@@ -358,6 +358,24 @@
       "relative_to": "heal_low",
       "min": 160,
       "max": 164
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: reference heal total 4 x int(5 + 0.05 x AP 379) = 92",
+      "actor": "low",
+      "metric": "spell_heal_total",
+      "spell": 560521,
+      "min": 92,
+      "max": 92
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: AP Test heal total 4 x int(5 + 0.05 x AP 1180) = 256",
+      "actor": "high",
+      "metric": "spell_heal_total",
+      "spell": 560521,
+      "min": 256,
+      "max": 256
     },
     {
       "action": "assert",
