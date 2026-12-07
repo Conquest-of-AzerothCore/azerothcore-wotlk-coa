@@ -184,6 +184,9 @@ class pyromancer_spells : public AllSpellScript
             StartDash(player);
         if (id == PyromancerSupernova)
         {
+            for (TargetInfo& target : *spell->GetUniqueTargetInfo())
+                if (target.targetGUID != player->GetGUID())
+                    target.missCondition = SPELL_MISS_NONE;
             Cast(player, player, PyromancerSupernovaGrip);
             for (uint32 ward : PyromancerSupernovaWards)
                 Cast(player, player, ward);
