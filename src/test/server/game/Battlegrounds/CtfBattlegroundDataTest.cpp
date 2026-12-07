@@ -207,7 +207,8 @@ TEST(CtfBattlegroundData, LoadedMapsAreCaptureTheFlagMaps)
 
 TEST(CtfRandom, OrderWeightedListsEveryCandidateOnceInRollOrder)
 {
-    std::vector<Ctf::RandomCandidate> const pool = {{BATTLEGROUND_WS, 1}, {BattlegroundTypeId(836), 1}, {BATTLEGROUND_AB, 2}};
+    std::vector<Ctf::RandomCandidate> const pool = {{BATTLEGROUND_WS, 1}, {BattlegroundTypeId(836), 1},
+        {BATTLEGROUND_AB, 2}};
     std::vector<uint32> rolls = {1, 0, 0};
     std::vector<uint32> totals;
     auto roll = [&rolls, &totals](uint32 total)

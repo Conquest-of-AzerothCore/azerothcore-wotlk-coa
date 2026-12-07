@@ -413,8 +413,8 @@ uint32 BattlegroundMgr::CreateClientVisibleInstanceId(BattlegroundTypeId bgTypeI
 }
 
 // create a new battleground that will really be used to play
-Battleground* BattlegroundMgr::CreateNewBattleground(BattlegroundTypeId originalBgTypeId, PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated,
-    BattlegroundTypeId pickedType)
+Battleground* BattlegroundMgr::CreateNewBattleground(BattlegroundTypeId originalBgTypeId,
+    PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated, BattlegroundTypeId pickedType)
 {
     return CreateBattlegroundInstance(originalBgTypeId, bracketEntry, arenaType, isRated, false, pickedType);
 }
@@ -1024,7 +1024,8 @@ void BattlegroundMgr::ScheduleQueueUpdate(uint32 arenaMatchmakerRating, uint8 ar
 {
     //This method must be atomic, @todo add mutex
     BattlegroundQueueUpdateRequest const request{arenaMatchmakerRating, arenaType, bgQueueTypeId, bgTypeId, bracket_id};
-    if (std::find(m_QueueUpdateScheduler.begin(), m_QueueUpdateScheduler.end(), request) == m_QueueUpdateScheduler.end())
+    if (std::find(m_QueueUpdateScheduler.begin(), m_QueueUpdateScheduler.end(), request)
+        == m_QueueUpdateScheduler.end())
         m_QueueUpdateScheduler.emplace_back(request);
 }
 

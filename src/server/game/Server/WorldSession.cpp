@@ -777,7 +777,8 @@ void WorldSession::LogoutPlayer(bool save, bool redirecting)
                     sScriptMgr->OnPlayerBattlegroundDesertion(_player, BG_DESERTION_TYPE_INVITE_LOGOUT);
                 }
 
-                if (BattlegroundMgr::IsArenaQueue(bgQueueTypeId) && _player->IsInvitedForBattlegroundQueueType(bgQueueTypeId))
+                if (BattlegroundMgr::IsArenaQueue(bgQueueTypeId)
+                    && _player->IsInvitedForBattlegroundQueueType(bgQueueTypeId))
                     sScriptMgr->OnPlayerBattlegroundDesertion(_player, ARENA_DESERTION_TYPE_INVITE_LOGOUT);
 
                 _player->RemoveBattlegroundQueueId(bgQueueTypeId);

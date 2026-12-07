@@ -787,8 +787,8 @@ void BattlegroundQueue::UpdateEvents(uint32 diff)
     m_events.Update(diff);
 }
 
-Battleground* BattlegroundQueue::CreateRandomMatch(PvPDifficultyEntry const* bracketEntry, BattlegroundBracketId bracket_id,
-    std::vector<BattlegroundTypeId> const& order)
+Battleground* BattlegroundQueue::CreateRandomMatch(PvPDifficultyEntry const* bracketEntry,
+    BattlegroundBracketId bracket_id, std::vector<BattlegroundTypeId> const& order)
 {
     for (BattlegroundTypeId typeId : order)
     {
@@ -804,7 +804,8 @@ Battleground* BattlegroundQueue::CreateRandomMatch(PvPDifficultyEntry const* bra
 
         Battleground* bg = sBattlegroundMgr->CreateNewBattleground(BATTLEGROUND_RB, bracketEntry, 0, false, typeId);
         if (!bg)
-            LOG_ERROR("bg.battleground", "BattlegroundQueue::Update - Cannot create Random battleground as type {}", typeId);
+            LOG_ERROR("bg.battleground", "BattlegroundQueue::Update - Cannot create Random battleground as type {}",
+                typeId);
 
         return bg;
     }

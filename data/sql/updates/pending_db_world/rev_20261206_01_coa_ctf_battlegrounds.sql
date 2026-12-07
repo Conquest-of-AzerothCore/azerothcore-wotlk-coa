@@ -25,9 +25,9 @@ CREATE TABLE IF NOT EXISTS `coa_ctf_battleground` (
 CREATE TABLE IF NOT EXISTS `coa_ctf_battleground_object` (
   `BattlemasterListId` int unsigned NOT NULL,
   `Slot` tinyint unsigned NOT NULL,
-  `Kind` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '0 gate, 1 buff',
+  `Kind` tinyint unsigned NOT NULL DEFAULT 0,
   `Entry` int unsigned NOT NULL DEFAULT 0,
-  `Team` tinyint unsigned NOT NULL DEFAULT 2 COMMENT '0 Alliance, 1 Horde, 2 none',
+  `Team` tinyint unsigned NOT NULL DEFAULT 2,
   `X` float NOT NULL DEFAULT 0,
   `Y` float NOT NULL DEFAULT 0,
   `Z` float NOT NULL DEFAULT 0,
