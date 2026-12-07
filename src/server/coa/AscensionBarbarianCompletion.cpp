@@ -187,6 +187,13 @@ void ApplyContracts(SpellInfo* info)
         cost.SpellClassMask = flag96(65536, 0, 0);
         cost.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
     }
+    if (id == 560441)
+    {
+        SpellEffectInfo& critDamage = info->Effects[EFFECT_0];
+        critDamage.ApplyAuraName = SPELL_AURA_MOD_CRIT_DAMAGE_BONUS;
+        critDamage.MiscValue = SPELL_SCHOOL_MASK_ALL;
+        critDamage.SpellClassMask = flag96(0, 0, 0);
+    }
     if (id == 800401)
         info->AttributesCu &= ~SPELL_ATTR0_CU_NEGATIVE;
     if (id == 712681)
@@ -223,6 +230,8 @@ namespace
 using namespace AscensionBarbarian;
 
 constexpr uint32 SPELL_BARBARIC_RAGE = 804337;
+constexpr uint32 SPELL_SAVAGE = 560441;
+constexpr uint32 SPELL_UNBRIDLED_RAGE = 801761;
 
 bool EnrageSource(SpellInfo const* info)
 {
@@ -266,7 +275,16 @@ private:
 class barbarian_scaling : public UnitScript
 {
 public:
-    barbarian_scaling() : UnitScript("barbarian_scaling", true, { UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE }) { }
+    barbarian_scaling() : UnitScript("barbarian_scaling", true, { UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE,
+        UNITHOOK_ON_AFTER_AURA_EFFECT_CALCULATE_AMOUNT }) { }
+
+    void OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit*, int32& amount) override
+    {
+        if (effect->GetId() == SPELL_SAVAGE && effect->GetEffIndex() == EFFECT_0 &&
+            effect->GetBase()->GetType() == UNIT_AURA_TYPE &&
+            !effect->GetBase()->GetUnitOwner()->HasAura(SPELL_UNBRIDLED_RAGE))
+            amount = 0;
+    }
 
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
@@ -363,8 +381,12 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
         if (id == 801761 && player->HasAura(707410))
             player->CastSpell(player, 521240, true);
         if (id == 801761)
+        {
             if (AuraEffect* cost = player->GetAuraEffect(707410, EFFECT_0))
                 cost->RecalculateAmount();
+            if (AuraEffect* critDamage = player->GetAuraEffect(SPELL_SAVAGE, EFFECT_0))
+                critDamage->RecalculateAmount();
+        }
         if (id == 560521)
             ReadyToKill(player);
         if (id == 560933 && player->HasAura(560910))
@@ -411,8 +433,12 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
         if (id == 804141)
             player->RemoveAurasDueToSpell(572531);
         if (id == 801761)
+        {
             if (AuraEffect* cost = player->GetAuraEffect(707410, EFFECT_0))
                 cost->RecalculateAmount();
+            if (AuraEffect* critDamage = player->GetAuraEffect(SPELL_SAVAGE, EFFECT_0))
+                critDamage->RecalculateAmount();
+        }
         if (id == 800637 || id == 355562)
             player->RemoveAurasDueToSpell(800645);
     }
