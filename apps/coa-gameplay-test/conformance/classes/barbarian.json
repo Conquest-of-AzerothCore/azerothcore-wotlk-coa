@@ -184,7 +184,18 @@
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],
   "literal_tokens": [],
-  "effect_notes": [],
+  "effect_notes": [
+    {
+      "spell": 560441,
+      "effect": 0,
+      "reason": "the passive read follows the DBC modifier on the hidden aura 804338, which this server never applies; the crit damage bonus is carried by 560441 itself while Unbridled Rage is active (ADR barbarian/0008), proven by the two \"Unbridled Rage crit damage\" hit_ratio behaviour entries (crit_hits, noncrit_hits) and the scenario barbarian-savage-unbridled-rage-crit-damage; the value read stays 10"
+    },
+    {
+      "spell": 706558,
+      "effect": 0,
+      "reason": "the passive read follows the DBC modifier on the hidden aura 804338, which this server never applies; the armor penetration is carried by 706558 itself while Unbridled Rage is active (ADR barbarian/0008), proven by the Hunting for Sport behaviour entries (armor_ignore, no_rage, armor_ratio) and the scenario barbarian-hunting-for-sport-armor-penetration-14185; the value read stays 20"
+    }
+  ],
   "passive_targets": [],
   "procs": [
     {
@@ -7978,7 +7989,7 @@
     },
     {
       "spell": 560521,
-      "name": "Warband (Born in Blood heal of its first two ticks 2 x (5 + 0.05 x AP))",
+      "name": "Warband (Born in Blood heal of one application, 4 x (5 + 0.05 x AP))",
       "kind": "metric_delta",
       "variant": "heal_560883",
       "label_suffix": "heal_560883",
@@ -7990,13 +8001,13 @@
         "spell": 560521
       },
       "before_expected": 0,
-      "expected": 128,
+      "expected": 256,
       "tolerance": 0.0,
-      "wait_ms": 2500,
+      "wait_ms": 4500,
       "expire_ms": 500,
-      "observe_source": "560521 Effect[0] aura 8 PERIODIC_HEAL BasePoints 4 + 1 = 5 ($m1, RealPointsPerLevel zeroed by the server contract, owner Q-bb-4 A), every 1000 ms for 4000 ms (DurationIndex 35); tooltip ${($d*1000/$T1)*($m1+$AP*0.05)} = 4 x (5 + 0.05 x AP). AP Test 56412 (aura 99, BasePoints 800 + 1 = +801) in both phases lifts the caster's attack power from the reference 379 to 1180 (lane F2 report, scenario 14478): 4 x (5 + 59.0) = 256. Heal total read as spell_heal_total of 560521 on the caster; Warband 560883 applies Born in Blood on the caster at 0 and every 3000 ms; a heal or energize aura reapplied restarts its periodic timer (AuraEffect::CalculatePeriodic, SpellAuraEffects.cpp:757-760), so a read past 3000 ms has no fixed tick count (3 or 4 ticks by 4500 ms in two runs). Read at 2500 ms: the two ticks at 1000 and 2000 ms, 2 x 64 = 128 (0 before the cast). The four-tick total of one application is read by the other grants.",
+      "observe_source": "560521 Effect[0] aura 8 PERIODIC_HEAL BasePoints 4 + 1 = 5 ($m1, RealPointsPerLevel zeroed by the server contract, owner Q-bb-4 A), every 1000 ms for 4000 ms (DurationIndex 35); tooltip ${($d*1000/$T1)*($m1+$AP*0.05)} = 4 x (5 + 0.05 x AP). AP Test 56412 (aura 99, BasePoints 800 + 1 = +801) in both phases lifts the caster's attack power from the reference 379 to 1180 (lane F2 report, scenario 14478): 4 x (5 + 59.0) = 256. Heal total read as spell_heal_total of 560521 on the caster. Warband 560883 applies Born in Blood on the caster at its cast and every 3000 ms; a re-grant renews the duration and keeps the time left to the next tick (live M-6-4, ADR conformance/barbarian/0012), so the read at 4500 ms holds the ticks at 1000, 2000, 3000 and 4000 ms: 4 x 64 = 256 (0 before the cast).",
       "void_on_cast_failure": true,
-      "expected_gain": 128,
+      "expected_gain": 256,
       "phase_auras": [
         [
           56412,
@@ -8110,7 +8121,7 @@
     },
     {
       "spell": 560521,
-      "name": "Warband (Born in Blood energizes its first two ticks: 2 x 3 = 6 Energy)",
+      "name": "Warband (Born in Blood energizes one application: 4 x 3 = 12 Energy)",
       "kind": "metric_delta",
       "variant": "energy_560883",
       "label_suffix": "energy_560883",
@@ -8122,13 +8133,13 @@
         "spell": 560521
       },
       "before_expected": 0,
-      "expected": 6,
+      "expected": 12,
       "tolerance": 0.0,
-      "wait_ms": 2500,
+      "wait_ms": 4500,
       "expire_ms": 500,
-      "observe_source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 2 + 1 = 3 every 1000 ms (Spell.dbc). Warband reapplies Born in Blood every 3000 ms and a reapplied energize aura restarts its periodic timer (AuraEffect::CalculatePeriodic, SpellAuraEffects.cpp:757-760), so a read past 3000 ms has no fixed tick count; read at 2500 ms: the ticks at 1000 and 2000 ms, 2 x 3 = 6. The four-tick total (12) of one application is read by the other grants.",
+      "observe_source": "560521 Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 2 + 1 = 3 every 1000 ms for 4000 ms (Spell.dbc), $o2 = 12. Warband 560883 applies Born in Blood at its cast and every 3000 ms; a re-grant renews the duration and keeps the time left to the next tick (live M-6-4, ADR conformance/barbarian/0012), so the read at 4500 ms holds the ticks at 1000, 2000, 3000 and 4000 ms: 4 x 3 = 12 (0 before the cast).",
       "void_on_cast_failure": true,
-      "expected_gain": 6,
+      "expected_gain": 12,
       "cast_in_before": false,
       "cast_power": 100,
       "disable_regeneration": true
@@ -10202,7 +10213,18 @@
   "player_tooltip_readings": [],
   "hit_notes": [],
   "conditional_spells": [],
-  "weapon_percent_before_flat": [],
+  "weapon_percent_before_flat": [
+    500915,
+    501003,
+    501004,
+    501005,
+    501006,
+    501007,
+    501008,
+    501009,
+    501010,
+    501011
+  ],
   "self_stack_bonus": [],
   "dual_target_effects": [],
   "target_aura_gates": [],
