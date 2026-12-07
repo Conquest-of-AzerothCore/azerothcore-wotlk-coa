@@ -299,12 +299,13 @@ class pyromancer_scaling : public UnitScript
     {
         damage = uint32(damage * Factor(target, caster, info));
     }
-    void ModifyHealReceived(Unit* target, Unit* caster, uint32& healing, SpellInfo const* info) override
+    void ModifyHealReceivedFor(Unit* recipient, Unit* first, Unit* second, uint32& healing,
+                               SpellInfo const* info) override
     {
-        Player* player = Owner(caster);
-        if (!player || !target || !info || info->SpellFamilyName != 30 || Derived(info))
+        Player* player = Owner(recipient == first ? second : first);
+        if (!player || !recipient || !info || info->SpellFamilyName != 30 || Derived(info))
             return;
-        if (Aura* aura = target->GetAura(805474, player->GetGUID()))
+        if (Aura* aura = recipient->GetAura(805474, player->GetGUID()))
             AddPct(healing, aura->GetStackAmount() * Amount(805474));
     }
     void OnAuraApply(Unit* target, Aura* aura) override
