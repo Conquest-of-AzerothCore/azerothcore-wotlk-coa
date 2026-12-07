@@ -7547,6 +7547,102 @@
       "before_expected": 101,
       "expected": 132,
       "expected_gain": 31
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300618,
+      "name": "Arcane Lightning (Intellect +5%)",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Intellect and Spirit by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300618,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 101,
+      "expected": 106,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300618,
+      "name": "Arcane Lightning (Spirit +5%)",
+      "variant": "spirit",
+      "label_suffix": "spirit",
+      "quote": "Increases your Intellect and Spirit by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300618,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 418,
+      "expected": 439,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705652,
+      "name": "Lingering Storm (Body of Lightning lasts 30% longer than its 12 sec)",
+      "variant": "duration_extended",
+      "label_suffix": "duration_extended",
+      "quote": "Increases the duration of your Stormcloak, Conjure Storm and Body of Lightning by $s1%.",
+      "trigger_spell": 500041,
+      "gate_spell": 705652,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500041
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 15300,
+      "expiry_wait_ms": 1300,
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "game_time": {
+        "after": [
+          15000,
+          15600
+        ],
+        "expired": [
+          16400,
+          17000
+        ]
+      }
     }
   ],
   "player_observations": [],
