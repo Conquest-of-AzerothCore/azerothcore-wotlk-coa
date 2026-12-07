@@ -7824,6 +7824,38 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 707618,
+      "name": "Lord of Lightning 707618 (a real Storm Ascendance cast grants Lord of Lightning 801841)",
+      "kind": "metric_delta",
+      "variant": "lord_granted",
+      "label_suffix": "lord_granted",
+      "quote": "Storm Ascendance now additionally grants you",
+      "trigger_spell": 681110,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 801841
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lord of Lightning 707618 Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 801841 (BasePoints 149 + 1): a real cast of Storm Ascendance 681110 with the passive learned grants Lord of Lightning 801841 (Effect[0] ADD_PCT_MODIFIER +30%, Effect[1] ADD_FLAT_MODIFIER SPELLMOD_JUMP_TARGETS +3); without the passive (before phase) the aura is absent after the same cast.",
+      "gate_spell": 707618,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
