@@ -221,6 +221,8 @@ void ApplyContracts(SpellInfo* info)
         std::find(std::begin(PyromancerSupernovaWards), std::end(PyromancerSupernovaWards), id) !=
             std::end(PyromancerSupernovaWards))
         info->AttributesEx &= ~SPELL_ATTR1_IS_SELF_CHANNELED;
+    if (id == 706856)
+        info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
     for (uint32 heal : {707110, 706856, 806742, 806743, 806749, 712482})
         if (id == heal)
         {
