@@ -4317,6 +4317,464 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 681473,
+      "name": "Breaking Morale (Break cost 30 -> 15)",
+      "kind": "cost_gate",
+      "variant": "break_cost",
+      "label_suffix": "break_cost",
+      "quote": "Reduces the Energy cost of Break by $s1",
+      "gated_spell": 560934,
+      "resource": "power",
+      "reduction": 15,
+      "target": "dummy"
+    },
+    {
+      "spell": 681473,
+      "name": "Breaking Morale (Smash +25%)",
+      "kind": "hit_ratio",
+      "variant": "smash_damage",
+      "label_suffix": "smash_damage",
+      "quote": "and increases the damage of Ancestral Strike and Smash by $s2%.",
+      "expected": 1.25,
+      "observe_spell": 501034,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          681473
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 2,
+      "expected_source": "681473 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 24 + 1 = 25% ($s2), class mask word 0 268435456 = Smash 501034 SpellFamilyFlags[0] (Spell.dbc)."
+    },
+    {
+      "spell": 681473,
+      "name": "Breaking Morale (Ancestral Strike +25%)",
+      "kind": "hit_ratio",
+      "variant": "ancestral_strike",
+      "label_suffix": "ancestral_strike",
+      "quote": "and increases the damage of Ancestral Strike and Smash by $s2%.",
+      "expected": 1.25,
+      "observe_spell": 802450,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          681473
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "expected_source": "681473 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 24 + 1 = 25% ($s2), class mask word 1 1048576 = Ancestral Strike 802450 SpellFamilyFlags[1] (Spell.dbc)."
+    },
+    {
+      "spell": 705153,
+      "name": "Ancestral Spirit (Spirit of the Hunt cost 30 -> 15)",
+      "kind": "cost_gate",
+      "variant": "spirit_cost",
+      "label_suffix": "spirit_cost",
+      "quote": "Reduces the Energy cost of your Spirit spells and increases the duration of your Shouts by $s1%.",
+      "gated_spell": 707763,
+      "resource": "power",
+      "reduction": 15,
+      "target": "dummy"
+    },
+    {
+      "spell": 705153,
+      "name": "Ancestral Spirit (Brutal Shout duration +50%)",
+      "kind": "metric_delta",
+      "variant": "shout_duration",
+      "label_suffix": "shout_duration",
+      "quote": "Reduces the Energy cost of your Spirit spells and increases the duration of your Shouts by $s1%.",
+      "trigger_spell": 300886,
+      "gate_spell": 705153,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 300886
+      },
+      "before_expected": 0,
+      "expected": 2700000,
+      "expected_gain": 2700000,
+      "tolerance": 2000,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "observe_source": "705153 Effect[1] aura 108 SPELLMOD_DURATION (misc 1) BasePoints 49 + 1 = +50% on class mask word 1 32 = Brutal Shout 300886 SpellFamilyFlags[1]; Brutal Shout DurationIndex 30 = 1800000 ms (Spell.dbc). The Shout is cast once after a real learn (a recast over a live aura does not read as a new duration), the before read is the absent aura."
+    },
+    {
+      "spell": 705154,
+      "name": "Ancestral Spirit (Spirit of the Hunt cost 30 -> 0)",
+      "kind": "cost_gate",
+      "variant": "spirit_cost",
+      "label_suffix": "spirit_cost",
+      "quote": "Reduces the Energy cost of your Spirit spells and increases the duration of your Shouts by $s1%.",
+      "gated_spell": 707763,
+      "resource": "power",
+      "reduction": 30,
+      "target": "dummy"
+    },
+    {
+      "spell": 705154,
+      "name": "Ancestral Spirit (Brutal Shout duration +100%)",
+      "kind": "metric_delta",
+      "variant": "shout_duration",
+      "label_suffix": "shout_duration",
+      "quote": "Reduces the Energy cost of your Spirit spells and increases the duration of your Shouts by $s1%.",
+      "trigger_spell": 300886,
+      "gate_spell": 705154,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 300886
+      },
+      "before_expected": 0,
+      "expected": 3600000,
+      "expected_gain": 3600000,
+      "tolerance": 2000,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "observe_source": "705154 Effect[1] aura 108 SPELLMOD_DURATION (misc 1) BasePoints 99 + 1 = +100% on class mask word 1 32 = Brutal Shout 300886 SpellFamilyFlags[1]; Brutal Shout DurationIndex 30 = 1800000 ms (Spell.dbc). The Shout is cast once after a real learn (a recast over a live aura does not read as a new duration), the before read is the absent aura."
+    },
+    {
+      "spell": 712429,
+      "name": "Rally Behind Me! (second Warband within 90 s keeps its cooldown)",
+      "kind": "metric_delta",
+      "variant": "second_use",
+      "label_suffix": "second_use",
+      "quote": "Can only occur once every 1.5 min.",
+      "trigger_spell": 560883,
+      "gate_spell": 712429,
+      "setup_casts": [
+        560883
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 560883
+      },
+      "before_expected": 0,
+      "expected": 85400,
+      "expected_gain": 85400,
+      "tolerance": 100,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "AscensionBarbarianCompletion.cpp:511-515: casting Warband 560883 with 712429 known and no cooldown on 712429 clears Warband's cooldown and starts a 90000 ms cooldown on 712429. Warband RecoveryTime 90000 ms (Spell.dbc), cooldown_ms read after the 3000 ms wait (a 6 ms clock delta, the Transcending Strikes 804897 reading 116994 of 120000). 712429 stays known in both phases (setup_only_after): the before phase is a first use (cooldown 0), the after phase casts Warband as setup (its first use, which also spends the free use of the 90 s window in the before phase) and the cooldown of that cast is read: 90000 ms minus the 1600 ms setup wait, the 3000 ms wait and a 15 ms clock delta = 85385 ms (measured), so a Warband cast again within 90 s keeps its full cooldown."
+    },
+    {
+      "spell": 803511,
+      "name": "Ancestral Wisdom (melee_hit_chance +1)",
+      "kind": "party_stat_ratio",
+      "variant": "party_melee_hit",
+      "label_suffix": "party_melee_hit",
+      "raid": true,
+      "relation": "additive",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "expected": 1,
+      "metric": "melee_hit_chance",
+      "radius_reason": "803511 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 0 + DieSides 1 = +1% ($s1), EffectRadiusIndex 12 (Spell.dbc). A grouped raid ally outside the caster subgroup reads melee_hit_chance before and after a real learn of 803511 (additive gain +1)."
+    },
+    {
+      "spell": 803511,
+      "name": "Ancestral Wisdom (spell_hit_chance +1)",
+      "kind": "party_stat_ratio",
+      "variant": "party_spell_hit",
+      "label_suffix": "party_spell_hit",
+      "raid": true,
+      "relation": "additive",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "expected": 1,
+      "metric": "spell_hit_chance",
+      "radius_reason": "803511 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 0 + DieSides 1 = +1% ($s1), EffectRadiusIndex 12 (Spell.dbc). A grouped raid ally outside the caster subgroup reads spell_hit_chance before and after a real learn of 803511 (additive gain +1)."
+    },
+    {
+      "spell": 803511,
+      "name": "Ancestral Wisdom (group stack cap with Clear Skies 500069)",
+      "kind": "group_stack_cap",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 500069,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.01,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260908_05_guardian_completion.sql:365-377 spell_group 2000183 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists 803511 and Clear Skies 500069; both Effect[0] aura 333 +1%. The caster's spell_hit_chance reads +1, not +2, with both learned."
+    },
+    {
+      "spell": 804731,
+      "name": "Ancestral Fury (party melee haste, ally read, radius 100 yd)",
+      "kind": "party_stat_ratio",
+      "label_suffix": "melee_haste",
+      "variant": "melee_haste",
+      "quote": "Emanate a powerful aura, granting $s1% increased melee",
+      "expected": 0.9090909090909091,
+      "metric": "attack_time_ms",
+      "metric_fields": {
+        "hand": 0
+      },
+      "radius": 100,
+      "radius_reason": "804731 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 9 + 1 = 10 ($s1), EffectRadiusIndex 287 = 100 yd ($a1; Spell.dbc). AuraEffect::HandleModMeleeRangedSpeedPct applies the percent to the base, off-hand and ranged attack times alike. A grouped ally near the caster is read before and after the caster learns the spell (a real learn); a second ally at 105 yd must show no change. Near ally 95 yd, far ally 105 yd, so a radius 10% off is excluded on both sides.",
+      "near_distance": 95,
+      "far_margin": 5
+    },
+    {
+      "spell": 804731,
+      "name": "Ancestral Fury (party ranged haste, ally read, radius 100 yd)",
+      "kind": "party_stat_ratio",
+      "label_suffix": "ranged_haste",
+      "variant": "ranged_haste",
+      "quote": "and ranged haste to party and raid members within $a1 yds.",
+      "expected": 0.9090909090909091,
+      "metric": "attack_time_ms",
+      "metric_fields": {
+        "hand": 2
+      },
+      "radius": 100,
+      "radius_reason": "804731 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 9 + 1 = 10 ($s1), EffectRadiusIndex 287 = 100 yd ($a1; Spell.dbc). AuraEffect::HandleModMeleeRangedSpeedPct applies the percent to the base, off-hand and ranged attack times alike. A grouped ally near the caster is read before and after the caster learns the spell (a real learn); a second ally at 105 yd must show no change. Near ally 95 yd, far ally 105 yd, so a radius 10% off is excluded on both sides.",
+      "near_distance": 95,
+      "far_margin": 5
+    },
+    {
+      "spell": 804731,
+      "name": "Ancestral Fury group stack cap (with Monster Hunting 300872)",
+      "kind": "group_stack_cap",
+      "label_suffix": "stack_cap",
+      "variant": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300872,
+      "partner_effect": 0,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "melee_hit",
+        "hand": 0,
+        "since_spell": 705213
+      },
+      "marker_spell": 705213,
+      "swing_ms": 30000,
+      "wait_ms": 2000,
+      "tolerance": 50,
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260908_05_guardian_completion.sql:355-362 spell_group 2000182 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists 804731 and Monster Hunting 300872; both Effect[0] aura 192 +10%. The caster's main-hand hit interval is divided by 1.10, not 1.21, with both learned. Marker spell 705213 (neutral Unified Rage, cast on the caster before the swings)."
+    },
+    {
+      "spell": 500995,
+      "name": "War Cry (ally_melee_haste)",
+      "kind": "metric_delta",
+      "variant": "ally_melee_haste",
+      "label_suffix": "ally_melee_haste",
+      "quote": "Unleash a blood curdling war cry, increasing melee and ranged attack speed by $s1%,",
+      "trigger_spell": 500995,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3200,
+      "expected": 2666.666666666667,
+      "expected_gain": -533.333333333333,
+      "tolerance": 5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "observe_source": "500995 Effect[0] 6 SPELL_EFFECT_APPLY_AURA TargetA 56 (party and raid, caster included), aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 19 + 1 = +20% ($s1; Spell.dbc). A grouped ally 3 yd from the caster reads its attack time before and after a real cast of War Cry on the caster. The before read is the ally without the buff (War Cry is cast once, after the before read)."
+    },
+    {
+      "spell": 500995,
+      "name": "War Cry (ally_ranged_haste)",
+      "kind": "metric_delta",
+      "variant": "ally_ranged_haste",
+      "label_suffix": "ally_ranged_haste",
+      "quote": "Unleash a blood curdling war cry, increasing melee and ranged attack speed by $s1%,",
+      "trigger_spell": 500995,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 2
+      },
+      "before_expected": 2300,
+      "expected": 1916.6666666666667,
+      "expected_gain": -383.33333333333326,
+      "tolerance": 5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "observe_source": "500995 Effect[0] 6 SPELL_EFFECT_APPLY_AURA TargetA 56 (party and raid, caster included), aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 19 + 1 = +20% ($s1; Spell.dbc). A grouped ally 3 yd from the caster reads its attack time before and after a real cast of War Cry on the caster. The before read is the ally without the buff (War Cry is cast once, after the before read)."
+    },
+    {
+      "spell": 500995,
+      "name": "War Cry (ally_attack_power)",
+      "kind": "metric_delta",
+      "variant": "ally_attack_power",
+      "label_suffix": "ally_attack_power",
+      "quote": "and attack power by ${$m2+0} of party",
+      "trigger_spell": 500995,
+      "target": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 379,
+      "expected": 529,
+      "expected_gain": 150,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "observe_source": "500995 Effect[1] 6 SPELL_EFFECT_APPLY_AURA TargetA 56, aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints 149 + 1 = +150 ($m2; Spell.dbc). A grouped ally 3 yd from the caster reads its attack power before and after a real cast of War Cry on the caster. The before read is the ally without the buff (War Cry is cast once, after the before read)."
+    },
+    {
+      "spell": 803798,
+      "name": "Thane's Grip (two-handers in each hand)",
+      "kind": "equip_grant",
+      "label_suffix": "equip",
+      "quote": "Allows you to wield a Two-Handed Axe, Mace, or Sword in each hand.",
+      "pairs": [
+        {
+          "main_hand": 2531,
+          "off_hand": 2531,
+          "skill_line": 172,
+          "source": "Two-Handed Axe: 2531, the Thane's Grip weapon set item (class file weapon_sets, subclass 1)"
+        },
+        {
+          "main_hand": 2529,
+          "off_hand": 2529,
+          "skill_line": 55,
+          "source": "Two-Handed Sword: 2529 (Sun Cleric Valkyr's Grip pair, item_template class 2 subclass 8)"
+        },
+        {
+          "main_hand": 1197,
+          "off_hand": 1197,
+          "skill_line": 160,
+          "source": "Two-Handed Mace: Giant Mace 1197 (data/sql/base item_template class 2 subclass 5 InventoryType 17)"
+        }
+      ],
+      "observe_source": "803798 Effect[0] SPELL_EFFECT_TITAN_GRIP (155) MiscValue 49152 (installed DBC). Control: the same off-hand equips with 803798 unlearned are refused (the harness fails the step if one is accepted); learned, each is accepted and both hands hold their items. Skill lines 172, 55 and 160 are set so proficiency is not what refuses the equip."
+    },
+    {
+      "spell": 712429,
+      "name": "Rally Behind Me! (Warband lasts 15000 ms)",
+      "kind": "metric_delta",
+      "variant": "warband_expiry",
+      "label_suffix": "warband_expiry",
+      "quote": "Increases the duration of Warband by $/1000;s2 sec.",
+      "trigger_spell": 560883,
+      "gate_spell": 712429,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560883
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14600,
+      "expire_ms": 500,
+      "observe_source": "712429 Effect[1] aura 107 SPELLMOD_DURATION (misc 1) BasePoints 2999 + 1 = +3000 ms on class mask word 2 524288 = Warband 560883 SpellFamilyFlags[2]; Warband DurationIndex 29 = 12000 ms (SpellDuration.dbc): held at about 14.7 s (the control has already expired at 12 s) and gone by about 15.4 s.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          14500,
+          14900
+        ],
+        "expired": [
+          15100,
+          15700
+        ]
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 712429,
+      "name": "Rally Behind Me! (first Warband can be cast again at once)",
+      "kind": "metric_delta",
+      "variant": "first_use_ready",
+      "label_suffix": "first_use_ready",
+      "quote": "In addition, your first use of Warband will incur no cooldown.",
+      "trigger_spell": 560883,
+      "gate_spell": 712429,
+      "setup_casts": [
+        560883
+      ],
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 560883
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "expected_gain": -67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionBarbarianCompletion.cpp:511-515: casting Warband 560883 with 712429 known clears Warband's cooldown once (SpellMgr cooldown 90000 ms on 712429). A setup Warband cast is followed by an attempt of Warband: refused with SPELL_FAILED_NOT_READY 67 without 712429, accepted (0) with it."
     }
   ],
   "player_observations": [],
