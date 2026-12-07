@@ -26,6 +26,16 @@ discrimination_share, source, caster_level?}`:
   clause (the option's `STATE_PROMISES` row). The entry sets `evidence_metric: spell_resist_chance`. It proves the
   caster's penetration as the engine applies it to the resist chance, not observed resists.
 
+- `modified` (optional, ADR 1577) is `[spell, effect]`, a SPELL_AURA_MOD_TARGET_RESISTANCE effect whose MiscValue holds
+  `school` (the penetration the caster already has in both arms). `shift_spell` is then a SPELL_AURA_ADD_FLAT_MODIFIER
+  of that effect: SPELLMOD_EFFECT1, EFFECT2 or EFFECT3 matching the effect index, or SPELLMOD_ALL_EFFECTS, in the same
+  spell family and with a class mask word that intersects the modified spell's family flags. The shift is minus the
+  modifier's points at the caster level, so a talent that raises an existing penetration is judged by the amount it
+  adds. Without `modified`, a flat modifier is refused as a shift spell.
+
 Named points: `phase_steps`, `fixtures`, `model` and `verdict`.
 
 Felsworn: Unphased 803645 `spell_pen` (level 60, shift 60) and `spell_pen_level40` (level 40, shift 40).
+
+Tinker: Piercing Augmentation 653234 `spell_pen` (653235 Effect[1], shift 32 at level 60) and Hacking the Enemy 705796
+`spell_pen_more` (`modified` [653235, 1], shift 10).

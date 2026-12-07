@@ -623,6 +623,14 @@ class EvidenceStatusTest(unittest.TestCase):
                 with self.subTest(metric=metric, name=name):
                     self.assertRegex(name, rf'(?i)\b(?:{STATE_PROMISES[metric]})\b')
 
+    def test_control_and_sight_reads_are_state_promised_by_their_words(self):
+        quote = 'Build a Destructo-Bot that you can see through and directly control.'
+        for metric in ('charm_entry', 'controls_self', 'viewpoint_entry'):
+            with self.subTest(metric=metric):
+                self.assertEqual(METRIC_EVIDENCE[metric], STATE)
+                self.assertRegex(quote, rf'(?i)\b(?:{STATE_PROMISES[metric]})\b')
+        self.assertNotRegex('Summon a bot nearby.', rf'(?i)\b(?:{STATE_PROMISES["charm_entry"]})\b')
+
     def test_immunity_and_threat_slope_checks_are_behaviour(self):
         self.assertEqual(EVIDENCE[BEHAVIOUR_IMMUNITY], BEHAVIOUR)
         self.assertEqual(EVIDENCE[BEHAVIOUR_THREAT_SLOPE], BEHAVIOUR)
@@ -833,6 +841,14 @@ class EvidenceStatusTest(unittest.TestCase):
         self.assertEqual(evidence_of([claim('Stuns the target for 4 sec.', label)], [read])[0], [DATA])
         unlearned = judged(label, BEHAVIOUR_METRIC_DELTA, 'loot_count')
         self.assertEqual(evidence_of([claim("Pick an enemy target's pocket.", label)], [unlearned])[0], [DATA])
+
+    def test_a_loot_count_is_promised_by_opening_something_locked(self):
+        label = '1 behaviour_metric_delta pick_lock'
+        read = judged(label, BEHAVIOUR_METRIC_DELTA, 'loot_count', contrast=LEARNED_CONTRAST)
+        self.assertEqual(evidence_of([claim('Allows opening of locked chests and doors.', label)], [read])[0],
+                         [BEHAVIOUR])
+        self.assertEqual(evidence_of([claim('Opens a portal to Dalaran.', label)], [read])[0], [DATA])
+        self.assertEqual(evidence_of([claim('Your chests are locked.', label)], [read])[0], [DATA])
 
     def test_mutant_a_loot_count_without_its_row_fails_the_coverage_run(self):
         label = '1 behaviour_metric_delta pick_pocket'

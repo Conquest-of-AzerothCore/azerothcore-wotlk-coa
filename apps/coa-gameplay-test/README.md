@@ -1483,6 +1483,7 @@ Each event has a `source_entry` (the creature entry of its source, 0 for players
 | `evade` | A creature entering evade mode, `value` the native evade reason. |
 | `spawn` | A creature added to the world, including summons. |
 | `boss_state` | An instance boss state change, `value` the new `EncounterState`. |
+| `aura_stack` | A changed stack count (`Aura::SetStackAmount`, also through `ModStackAmount`): the aura's caster, the unit carrying it, `value` the new count, `previous` the count before. |
 
 Timeline metrics read the recording on `snapshot` and `assert`; their `actor` is required but not used. Each takes
 `event`, optional `spell`, `source_entry`, `target_actors` and `exclude_target_actors` (lists of scenario actor

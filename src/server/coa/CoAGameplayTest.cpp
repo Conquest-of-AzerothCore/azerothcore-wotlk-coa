@@ -1281,7 +1281,7 @@ uint32 TimelineRecorder::_phaseMask = 0;
 ObjectGuid TimelineRecorder::_boss;
 CoAGameplay::Timeline TimelineRecorder::_timeline;
 
-using TimelineEventNames = std::array<std::pair<char const*, CoAGameplay::TimelineEventKind>, 8>;
+using TimelineEventNames = std::array<std::pair<char const*, CoAGameplay::TimelineEventKind>, 9>;
 
 TimelineEventNames const& TimelineEvents()
 {
@@ -1289,7 +1289,7 @@ TimelineEventNames const& TimelineEvents()
     static TimelineEventNames const names{{
         { "cast", Kind::Cast }, { "aura_applied", Kind::AuraApplied }, { "aura_removed", Kind::AuraRemoved },
         { "death", Kind::Death }, { "enter_combat", Kind::EnterCombat }, { "evade", Kind::Evade },
-        { "spawn", Kind::Spawn }, { "boss_state", Kind::BossState } }};
+        { "spawn", Kind::Spawn }, { "boss_state", Kind::BossState }, { "aura_stack", Kind::AuraStack } }};
     return names;
 }
 
@@ -3984,6 +3984,8 @@ private:
             entry.put("spell", event.spell);
             entry.put("target", TimelineTargetName(event.target));
             entry.put("value", event.value);
+            if (event.kind == CoAGameplay::TimelineEventKind::AuraStack)
+                entry.put("previous", event.previous);
             events.push_back({ "", entry });
         }
         return events;
@@ -11468,8 +11470,8 @@ class CoAGameplayTestTimelineUnits final : public UnitScript
 {
 public:
     CoAGameplayTestTimelineUnits() : UnitScript("CoAGameplayTestTimelineUnits", true, { UNITHOOK_ON_AURA_APPLY,
-        UNITHOOK_ON_AURA_REMOVE, UNITHOOK_ON_UNIT_DEATH, UNITHOOK_ON_UNIT_ENTER_COMBAT,
-        UNITHOOK_ON_UNIT_ENTER_EVADE_MODE }) { }
+        UNITHOOK_ON_AURA_REMOVE, UNITHOOK_ON_AURA_STACK_AMOUNT_CHANGE, UNITHOOK_ON_UNIT_DEATH,
+        UNITHOOK_ON_UNIT_ENTER_COMBAT, UNITHOOK_ON_UNIT_ENTER_EVADE_MODE }) { }
 
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
@@ -11491,6 +11493,15 @@ public:
         Aura const* aura = application->GetBase();
         TimelineRecorder::Record(unit, { 0, CoAGameplay::TimelineEventKind::AuraRemoved, aura->GetCasterGUID(),
             unit->GetGUID(), CreatureEntry(aura->GetCaster()), aura->GetId(), uint32(mode) });
+    }
+
+    void OnAuraStackAmountChange(Unit* unit, Aura* aura, uint8 oldStackAmount) override
+    {
+        if (!TimelineRecorder::Active() || !unit || !aura)
+            return;
+        TimelineRecorder::Record(unit, { 0, CoAGameplay::TimelineEventKind::AuraStack, aura->GetCasterGUID(),
+            unit->GetGUID(), CreatureEntry(aura->GetCaster()), aura->GetId(), aura->GetStackAmount(),
+            oldStackAmount });
     }
 
     void OnUnitDeath(Unit* unit, Unit*) override

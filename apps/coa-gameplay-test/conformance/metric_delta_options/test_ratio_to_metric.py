@@ -233,5 +233,43 @@ class RatioToSumTests(unittest.TestCase):
                 behaviour_scenario(load_fixture_class_file(23), stats_entry(ratio_to_metric=raw))
 
 
+def short_circuit_entry(**changes) -> dict:
+    entry = next(entry for entry in load_class_file(28)['behaviours']
+                 if entry['spell'] == 807846 and entry.get('label_suffix') == 'short_circuit_share')
+    return {**entry, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class BaseActorTests(unittest.TestCase):
+    def test_the_base_is_read_on_the_named_actor_right_after_each_judged_reading(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(28), short_circuit_entry())
+        run.validate(scenario)
+        labels = [step.get('label') for step in scenario['steps']]
+        for moment in ('before', 'after'):
+            label = expectation.model[f'{moment}_label']
+            self.assertEqual(scenario['steps'][labels.index(label)]['actor'], 'caster')
+            base = scenario['steps'][labels.index(label) + 1]
+            self.assertEqual((base['label'], base['actor'], base['metric']),
+                             (f'{label} ratio base', 'dummy', 'max_health'))
+        self.assertIn('divided by max_health {} of dummy', scenario['contract'])
+
+    def test_the_actor_is_another_unit_without_a_summed_or_early_base(self):
+        ratio = {'metric': 'max_health', 'fields': {}}
+        for raw in ({**ratio, 'actor': 'caster'}, {**ratio, 'actor': ''}, {**ratio, 'actor': 3},
+                    {**ratio, 'actor': 'dummy', 'before_trigger': True},
+                    {**ratio, 'actor': 'dummy', 'sum_fields': {'x': 1}}):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(28), short_circuit_entry(ratio_to_metric=raw))
+
+    def test_two_percent_of_the_maximum_health_passes_and_two_ticks_alert(self):
+        _, [expectation] = behaviour_scenario(load_class_file(28), short_circuit_entry())
+        before, after = expectation.model['before_label'], expectation.model['after_label']
+        for damage, status in ((2000.0, 'ok'), (4000.0, 'alert'), (0.0, 'alert')):
+            reads = {before: 0.0, f'{before} ratio base': 100000.0, after: damage, f'{after} ratio base': 100000.0}
+            with self.subTest(damage=damage):
+                self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(reads), expectation).status,
+                                 status)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -266,3 +266,55 @@ class PeacefulResurrectAuraTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+COUNT_ENTRY = {
+    'spell': 803631, 'kind': 'peaceful_resurrect', 'variant': 'peaceful', 'label_suffix': 'peaceful',
+    'name': 'Defibrillate', 'quote': 'Brings up to $i dead allies within $a1 yds back to life with $s1 health',
+    'combat_cast': 500232, 'dead_allies': 6, 'outside_yd': 20,
+    'claims': [{'claim': 'health'}, {'claim': 'count'}]}
+
+
+def count_reading(ally: str) -> str:
+    return f'803631 peaceful_resurrect peaceful count_alive {ally}'
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PeacefulResurrectCountTests(unittest.TestCase):
+    def setUp(self):
+        self.scenario, expectations = behaviour_scenario(load_class_file(28), COUNT_ENTRY)
+        self.count = next(expectation for expectation in expectations if expectation.model['claim'] == 'count')
+
+    def judged(self, raised: int, outside: int = 0):
+        allies = [ALLY] + [f'{ALLY}_{index}' for index in range(2, 7)]
+        values = {count_reading(ally): float(index < raised) for index, ally in enumerate(allies)}
+        values[count_reading(f'{ALLY}_outside')] = float(outside)
+        return judge_behaviour(base_verdict(self.count), FakeRun(values), self.count)
+
+    def test_six_dead_allies_and_one_outside_take_one_more_cast_and_each_answer(self):
+        run.validate(self.scenario)
+        steps = self.scenario['steps']
+        allies = [ALLY] + [f'{ALLY}_{index}' for index in range(2, 7)] + [f'{ALLY}_outside']
+        self.assertEqual([player['id'] for player in self.scenario['players']], [CASTER] + allies)
+        self.assertIn({'action': 'relocate', 'actor': f'{ALLY}_outside', 'dx': 20}, steps)
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == 803631]
+        self.assertEqual(len(casts), 3)
+        dying = [step['actor'] for step in steps[casts[0]:casts[1]] if step['action'] == 'die']
+        self.assertEqual(dying, allies)
+        answers = [step['actor'] for step in steps[casts[1]:casts[2]] if step['action'] == 'client_packet']
+        self.assertEqual(answers[:len(allies)], allies)
+        self.assertEqual(self.count.displayed, '5')
+        self.assertIn('exactly 5 (MaxAffectedTargets)', self.scenario['contract'])
+
+    def test_the_count_holds_only_at_the_cap_with_the_outside_ally_dead(self):
+        self.assertEqual(self.judged(5).status, 'ok')
+        self.assertEqual(self.judged(6).status, 'alert')
+        self.assertEqual(self.judged(4).status, 'alert')
+        self.assertEqual(self.judged(5, outside=1).status, 'alert')
+
+    def test_a_count_needs_more_dead_allies_than_the_cap_and_an_outside_ally_past_the_radius(self):
+        for changes in ({'dead_allies': 5}, {'dead_allies': 7}, {'dead_allies': None}, {'outside_yd': 17},
+                        {'outside_yd': 21}, {'claims': [{'claim': 'health'}]}):
+            entry = {key: value for key, value in {**COUNT_ENTRY, **changes}.items() if value is not None}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(28), entry)

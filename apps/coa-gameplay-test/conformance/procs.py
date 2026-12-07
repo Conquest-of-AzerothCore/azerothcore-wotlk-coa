@@ -32,6 +32,10 @@ ADD_PCT_MODIFIER = 108
 SPELLMOD_CHANCE_OF_SUCCESS = 18
 SPELLMOD_MAX_AURA_STACKS = 31
 PER_STACK_CHANCE = 'per_stack_chance'
+EVENT_MINION = 'event_minion'
+MINION_LIFETIME = 'minion_lifetime_ms'
+MINION_LIFETIME_SOURCE = 'minion_lifetime_source'
+MINION_LIFETIME_MARGIN_MS = 5000
 PERCENT_KIND = 'percent'
 ATTACK = 'attack'
 CAST = 'cast'
@@ -47,10 +51,12 @@ BASELINE_MISS_RISK = 0.01
 CAST_COUNT = 'spell_cast_count'
 MELEE_EVENTS = 'melee_attack_count'
 MINION_PROC_COUNT = 'owned_creature_spell_proc_count'
+MINION_TOTAL_CASTS = 'owned_creature_total_cast_count'
 ENERGIZE_EVENTS = 'spell_energize_count'
 EVENT_METRICS = frozenset({CAST_COUNT, 'spell_damage_count', MELEE_EVENTS, MINION_PROC_COUNT, ENERGIZE_EVENTS})
 SUMMON_EVENTS = 'owned_creature_summon_count'
 CHARGES = 'spell_charges'
+CHARGE_SPEND = 'charge_spend'
 SELF = 'self'
 TRIGGER_TARGETS = frozenset({TARGET, ALLY, SELF})
 PERIODIC_DAMAGE_AURA = 3
@@ -651,6 +657,72 @@ def minion_entry(entry: dict) -> int | None:
     return entry['trigger']['entry'] if entry['trigger']['action'] == MINION else None
 
 
+def minion_lifetime_ms(entry: dict) -> int | None:
+    lifetime = entry.get(MINION_LIFETIME)
+    if lifetime is None:
+        return None
+    floor = DRAIN_MS + MINION_LIFETIME_MARGIN_MS
+    if entry['trigger']['action'] != MINION or type(lifetime) is not int or lifetime <= floor \
+            or not str(entry.get(MINION_LIFETIME_SOURCE, '')).strip():
+        raise ValueError(f'Proc {entry["aura"]} {MINION_LIFETIME} is a whole number of milliseconds above {floor}, '
+                         f'with its {MINION_LIFETIME_SOURCE}, on a minion trigger')
+    return lifetime
+
+
+def part_budget_ms(entry: dict) -> int:
+    lifetime = minion_lifetime_ms(entry)
+    return PART_BUDGET_MS if lifetime is None else min(PART_BUDGET_MS,
+                                                       lifetime - DRAIN_MS - MINION_LIFETIME_MARGIN_MS)
+
+
+def minion_lifetime_rule(entry: dict) -> str:
+    lifetime = minion_lifetime_ms(entry)
+    if lifetime is None:
+        return ''
+    return (f'; each part ends, its reads included, inside the {lifetime} ms the minion lives '
+            f'({entry[MINION_LIFETIME_SOURCE]}): the baseline arm, the attempts and the drain fit in '
+            f'{part_budget_ms(entry) + DRAIN_MS} ms from the summon')
+
+
+def event_minion(entry: dict) -> dict | None:
+    raw = entry.get(EVENT_MINION)
+    if raw is None:
+        return None
+    if entry['trigger']['action'] != CAST or entry.get('event_actor') != MINION or not isinstance(raw, dict) \
+            or set(raw) - {'learn'} != {'spell', 'entry', 'source'} \
+            or any(type(raw[key]) is not int or raw[key] <= 0 for key in ('spell', 'entry')) \
+            or not str(raw['source']).strip() or any(type(spell) is not int for spell in raw.get('learn', [])):
+        raise ValueError(f'Proc {entry["aura"]} {EVENT_MINION} is {{"spell", "entry", "source", "learn" (optional)}} '
+                         f'with positive spell and entry, on a cast trigger with event_actor {MINION!r}')
+    return raw
+
+
+def event_creature(entry: dict) -> int | None:
+    raised = event_minion(entry)
+    return raised['entry'] if raised else minion_entry(entry)
+
+
+def event_minion_steps(class_file: dict, entry: dict) -> list[dict]:
+    raised = event_minion(entry)
+    if raised is None:
+        return []
+    from triggers import minion_setup_steps
+    return minion_setup_steps(class_file, {'spell': raised['spell'], 'entry': raised['entry'],
+                                           'learn': raised.get('learn', [])})
+
+
+def event_minion_ms(class_file: dict, entry: dict) -> int:
+    return sum(step['ms'] for step in event_minion_steps(class_file, entry) if step['action'] == 'wait')
+
+
+def event_minion_rule(entry: dict) -> str:
+    raised = event_minion(entry)
+    if raised is None:
+        return ''
+    return (f'; events: casts of {entry["proc_spell"]} by the owned creature {raised["entry"]}, raised once by '
+            f'{raised["spell"]} before the baseline and the learn and present at the start ({raised["source"]})')
+
+
 def trigger_target(entry: dict) -> str:
     target = entry['trigger'].get('target', TARGET)
     if target not in TRIGGER_TARGETS:
@@ -674,10 +746,49 @@ def checked_self_trigger(entry: dict, facts) -> None:
 
 def counts_charges(entry: dict) -> bool:
     if entry['event_metric'] != CHARGES:
+        if CHARGE_SPEND in entry:
+            raise ValueError(f'Proc {entry["aura"]} {CHARGE_SPEND} goes with the {CHARGES} event')
         return False
-    if entry['trigger']['action'] != CAST or entry['proc_spell'] != entry['trigger']['spell']:
+    if entry['trigger']['action'] != CAST or (entry['proc_spell'] != entry['trigger']['spell']
+                                              and charge_spend(entry) != entry['proc_spell']):
         raise ValueError(f'Proc {entry["aura"]} counts charges of {entry["proc_spell"]}, not of a cast trigger')
     return True
+
+
+def charge_spend(entry: dict) -> int | None:
+    spend = entry.get(CHARGE_SPEND)
+    if spend is None:
+        return None
+    if not isinstance(spend, dict) or set(spend) != {'spell'} or type(spend['spell']) is not int \
+            or spend['spell'] < 1 or spend['spell'] == entry['trigger'].get('spell') \
+            or spend['spell'] != entry['proc_spell'] or entry['trigger']['action'] != CAST:
+        raise ValueError(f'Proc {entry["aura"]} {CHARGE_SPEND} is {{"spell": the proc_spell whose charge pool a '
+                         f'cast trigger refreshes, other than the trigger}}, not {spend!r}')
+    return spend['spell']
+
+
+def charge_spell(entry: dict) -> int:
+    return charge_spend(entry) or trigger_spell(entry)
+
+
+def charge_spend_ms(class_file: dict, entry: dict) -> int:
+    spend = charge_spend(entry) if entry['event_metric'] == CHARGES else None
+    return cast_interval(class_file, spend) if spend else 0
+
+
+def charge_spend_steps(class_file: dict, entry: dict) -> list[dict]:
+    spend = charge_spend(entry) if entry['event_metric'] == CHARGES else None
+    if not spend:
+        return []
+    from values import required_aura_steps
+    facts = facts_of(records_of(class_file), spend)
+    return (base_mana_steps(class_file, facts) + [{**step, 'actor': CASTER} for step in required_aura_steps(facts)]
+            + [{'action': 'cast', 'actor': CASTER, 'spell': spend},
+               {'action': 'wait', 'ms': charge_spend_ms(class_file, entry)}])
+
+
+def charge_spends_label(aura: int) -> str:
+    return f'{aura} proc charge spends'
 
 
 def charge_label(aura: int, attempt: int) -> str:
@@ -803,7 +914,8 @@ def attempt_interval(class_file: dict, entry: dict) -> int:
         checked_self_trigger(entry, facts)
     elif facts.passive or not (is_hostile(facts) or events_baseline(entry)):
         raise Unmodelled(f'trigger spell {trigger["spell"]} is not cast at an enemy')
-    return max(cast_interval(class_file, trigger['spell'], cooldown), tick_spacing(class_file, facts, trigger['spell']))
+    return (max(cast_interval(class_file, trigger['spell'], cooldown),
+                tick_spacing(class_file, facts, trigger['spell'])) + charge_spend_ms(class_file, entry))
 
 
 def sized_attempts(entry: dict, default: int) -> int:
@@ -829,7 +941,8 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
         raise ValueError(f'Proc {entry["aura"]} is {entry["status"]}: {entry.get("reason", "")}')
     if volley_icd(entry):
         return volley_plan(class_file, entry)
-    minion_cast_events = entry.get('event_actor') == MINION and entry['event_metric'] == 'spell_go_count'
+    minion_cast_events = entry.get('event_actor') == MINION and entry['event_metric'] in ('spell_go_count',
+                                                                                         MINION_TOTAL_CASTS)
     events_baseline(entry)
     if counts_summons(entry):
         checked_summon_entry(entry)
@@ -872,13 +985,14 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
         held = engage_ms(entry) + (baseline_attempts(chance) * interval + DRAIN_MS if entry.get('baseline') else 0)
     held += control_weapon_ms(class_file, entry, chance) + self_buff_wait_ms(class_file, entry)
     held += held_cast_ms(class_file, entry) + held_target_state_ms(class_file, entry)
+    held += event_minion_ms(class_file, entry)
     budget_interval = interval
     if modifier_cast(entry) is not None:
         _, modifier_wait, block = modifier_plan(class_file, entry, interval)
         budget_interval = interval + math.ceil(modifier_wait / block)
-    capacity = (PART_BUDGET_MS - held) // budget_interval
+    capacity = (part_budget_ms(entry) - held) // budget_interval
     if capacity < 1:
-        raise Unmodelled(f'one attempt of {interval} ms exceeds the scenario budget of {PART_BUDGET_MS} ms')
+        raise Unmodelled(f'one attempt of {interval} ms exceeds the scenario budget of {part_budget_ms(entry)} ms')
     parts = math.ceil(scheduled / capacity)
     per_part = math.ceil(scheduled / parts)
     minimum_parts = entry.get('min_parts', 1)
@@ -934,8 +1048,8 @@ def heal_trial_rule(entry: dict) -> str:
 def trial_rule(entry: dict) -> str:
     trigger = entry['trigger']
     if trigger['action'] == MINION:
-        from triggers import MINION_GRANT_READ_MS, minion_command_note
-        fixtures = minion_command_note(trigger) + ''.join(
+        from triggers import MINION_GRANT_READ_MS, minion_caster_aura_note, minion_command_note
+        fixtures = minion_command_note(trigger) + minion_caster_aura_note(entry) + ''.join(
             f'; minion aura {aura["spell"]} granted every {entry["minion_aura_refresh_ms"]} ms by a real '
             f'{aura["grant_cast"]} cast at the dummy, its presence on the creature {trigger["entry"]} read '
             f'{MINION_GRANT_READ_MS} ms after each cast ({aura["source"]})' if 'grant_cast' in aura
@@ -1006,9 +1120,10 @@ def attempt_auras(entry: dict) -> list[dict]:
             for aura in auras]
 
 
-def attempt_fixtures(entry: dict) -> list[dict]:
-    spell = trigger_spell(entry)
+def attempt_fixtures(entry: dict, class_file: dict | None = None) -> list[dict]:
+    spell = charge_spell(entry)
     fixtures = [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell}] if counts_charges(entry) else []
+    fixtures += charge_spend_steps(class_file, entry) if class_file is not None else []
     fixtures += attempt_auras(entry)
     if counts_effective_heals(entry):
         fixtures.append({'action': 'set_health', 'actor': ALLY, 'value': 1, 'maximum': HEAL_POOL})
@@ -1039,10 +1154,12 @@ def cast_attempts(class_file: dict, entry: dict, plan: ProcPlan) -> list[dict]:
     for attempt in range(1, plan.per_part + 1):
         steps += modifier_steps(class_file, entry, plan.attempt_ms, attempt, False)
         steps += attempt_power_steps(class_file, entry, facts)
-        steps += [aimed(step, target) for step in cast_steps(facts, spell, cast_target(entry), plan.attempt_ms, 1,
-                                                             attempt_fixtures(entry))]
+        steps += [aimed(step, target) if step.get('spell') == spell else step
+                  for step in cast_steps(facts, spell, cast_target(entry),
+                                         plan.attempt_ms - charge_spend_ms(class_file, entry), 1,
+                                         attempt_fixtures(entry, class_file))]
         if counts_charges(entry):
-            steps.append(measurement(charge_label(entry['aura'], attempt), CASTER, CHARGES, spell=spell))
+            steps.append(measurement(charge_label(entry['aura'], attempt), CASTER, CHARGES, spell=charge_spell(entry)))
         if counts_stacks(entry):
             steps.append(read_step(entry, read_label(entry['aura'], attempt)))
     return steps + modifier_steps(class_file, entry, plan.attempt_ms, plan.per_part, True)
@@ -1051,9 +1168,16 @@ def cast_attempts(class_file: dict, entry: dict, plan: ProcPlan) -> list[dict]:
 def charge_pool_steps(entry: dict) -> list[dict]:
     if not counts_charges(entry):
         return []
-    spell = trigger_spell(entry)
-    return [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell},
-            measurement(charge_pool_label(entry['aura']), CASTER, CHARGES, spell=spell)]
+    spell = charge_spell(entry)
+    learn = [{'action': 'learn', 'actor': CASTER, 'spell': spell}] if charge_spend(entry) else []
+    return learn + [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell},
+                    measurement(charge_pool_label(entry['aura']), CASTER, CHARGES, spell=spell)]
+
+
+def charge_spend_reads(entry: dict) -> list[dict]:
+    if not counts_charges(entry) or not charge_spend(entry):
+        return []
+    return [measurement(charge_spends_label(entry['aura']), CASTER, CAST_COUNT, spell=charge_spend(entry))]
 
 
 def trigger_boundary(entry: dict, index: int) -> dict:
@@ -1123,7 +1247,8 @@ def attempt_steps(class_file: dict, entry: dict, plan: ProcPlan, labels: dict[st
     return ([{'action': 'learn', 'actor': CASTER, 'spell': spell}] + charge_pool_steps(entry)
             + cast_attempts(class_file, entry, plan)
             + (stack_drain_steps(entry, drain) if counts_stacks(entry) else [drain])
-            + [trials_step(entry, labels['trials']), measurement(labels['attempts'], CASTER, CAST_COUNT, spell=spell)])
+            + [trials_step(entry, labels['trials']), measurement(labels['attempts'], CASTER, CAST_COUNT, spell=spell)]
+            + charge_spend_reads(entry))
 
 
 def taken_hit_attempts(entry: dict, plan: ProcPlan, attempts: int, baseline: bool = False) -> list[dict]:
@@ -1445,14 +1570,15 @@ def event_steps(entry: dict) -> list[dict]:
         return [measurement(proc_measurements(entry['aura'])['events'], CASTER, SUMMON_EVENTS,
                             entry=entry['event_entry'])]
     if entry.get('event_actor') == MINION:
-        if entry['event_metric'] not in ('spell_damage_count', 'spell_go_count', MINION_PROC_COUNT) \
-                or minion_entry(entry) is None:
-            raise ValueError(f'Proc {entry["aura"]} reads minion events other than damage, casts or '
-                             f'{MINION_PROC_COUNT} of a minion')
+        if entry['event_metric'] not in ('spell_damage_count', 'spell_go_count', MINION_PROC_COUNT,
+                                         MINION_TOTAL_CASTS) or event_creature(entry) is None:
+            raise ValueError(f'Proc {entry["aura"]} reads minion events other than damage, casts, '
+                             f'{MINION_TOTAL_CASTS} or {MINION_PROC_COUNT} of a minion')
         on_target = {'target': TARGET} \
             if entry['event_metric'] == 'spell_damage_count' and not entry.get('extra_dummies') else {}
-        return [measurement(label, CASTER, term['metric'], spell=term['spell'], entry=minion_entry(entry),
-                            **on_target) for label, term in event_terms(entry)]
+        return [measurement(label, CASTER, term['metric'], spell=term['spell'], entry=event_creature(entry),
+                            **on_target, **({'cumulative': True} if term['metric'] == MINION_TOTAL_CASTS else {}))
+                for label, term in event_terms(entry)]
     return [spell_count_step(label, term['metric'], term['spell']) for label, term in event_terms(entry)]
 
 
@@ -1729,7 +1855,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     elif attack_baseline:
         steps = attack_baseline_steps(class_file, entry, plan) + aura_steps(entry, class_file)
     else:
-        steps = (cast_baseline_steps(class_file, entry, plan) if cast_baseline else []) + aura_steps(entry, class_file)
+        steps = event_minion_steps(class_file, entry)
+        steps += (cast_baseline_steps(class_file, entry, plan) if cast_baseline else []) + aura_steps(entry, class_file)
         steps += control_weapon_steps(class_file, entry, plan) if control else []
     target_state = held_target_state(class_file, entry)
     if target_state:
@@ -1797,6 +1924,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         model[TAKEN_HIT_BLOCK_GUARDS] = list(taken_hit_block_guards(entry))
     if counts_charges(entry):
         model['charge_pool'] = charge_pool_label(aura)
+        if charge_spend(entry):
+            model['charge_spends'] = charge_spends_label(aura)
     if counts_stacks(entry):
         model[STACK_EVENTS] = stack_model(entry, labels['attempts'])
     if minion:
@@ -1903,7 +2032,7 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         model[PER_TRIGGER] = limit
         model['trigger_boundaries'] = trigger_boundaries(entry, plan.per_part)
         rule = f'{rule}; {PER_TRIGGER_RULE} ({limit})'
-    rule += held_rule(entry)
+    rule += held_rule(entry) + event_minion_rule(entry) + minion_lifetime_rule(entry)
     label = entry_proc_label(class_file, entry)
     expectation = Expectation(label, PROC_CHECK, aura, aura, None, entry['chance_token'],
                               f'{rule}{handler_note(entry)}', model)
@@ -1917,6 +2046,7 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         scenario = stream_proc_scenario(class_file, entry, scenario, model, steps)
     return (timed(scenario, SETTLE_MS + self_buff_wait_ms(class_file, entry) + baseline_ms
                   + plan.per_part * plan.attempt_ms + DRAIN_MS + held_cast_ms(class_file, entry)
+                  + event_minion_ms(class_file, entry)
                   + modifier_ms(class_file, entry, plan.attempt_ms, plan.per_part)),
             [expectation] + energize_expectations(entry, part, plan.parts))
 
@@ -1925,30 +2055,40 @@ def energize_labels(aura: int, power: int) -> dict[str, str]:
     return {part: f'{aura} proc energize {power} {part}' for part in ('total', 'count', 'max_power')}
 
 
+ENERGIZE_RECIPIENTS = ('pet',)
+
+
 def energize_steps(entry: dict) -> list[dict]:
     steps = []
     for amount in entry.get('energize_amounts', []):
         labels = energize_labels(entry['aura'], amount['power'])
+        pet = {'pet': True} if amount.get('recipient') == 'pet' else {}
         steps += [measurement(labels['total'], CASTER, 'spell_energize_total', spell=entry['proc_spell'],
-                              power=amount['power']),
+                              power=amount['power'], **pet),
                   measurement(labels['count'], CASTER, 'spell_energize_count', spell=entry['proc_spell'],
-                              power=amount['power'])]
+                              power=amount['power'], **pet)]
         if 'percent_of_max' in amount:
-            steps.append(measurement(labels['max_power'], CASTER, 'max_power', power=amount['power']))
+            steps.append(measurement(labels['max_power'], CASTER, 'pet_max_power' if pet else 'max_power',
+                                     power=amount['power']))
     return steps
 
 
 def energize_expectations(entry: dict, part: int, parts: int) -> list[Expectation]:
     expectations = []
     for amount in entry.get('energize_amounts', []):
-        if set(amount) - {'power', 'expected', 'percent_of_max', 'source'} or ('expected' in amount) == \
-                ('percent_of_max' in amount) or not amount.get('source'):
+        if set(amount) - {'power', 'expected', 'percent_of_max', 'source', 'recipient'} or ('expected' in amount) == \
+                ('percent_of_max' in amount) or not amount.get('source') \
+                or amount.get('recipient', 'pet') not in ENERGIZE_RECIPIENTS:
             raise ValueError(f'Proc {entry["aura"]} energize amount is {{"power", "expected" or "percent_of_max", '
-                             f'"source"}}')
+                             f'"source", optional "recipient": "pet"}}')
+        pet = amount.get('recipient') == 'pet'
+        owner = "pet's " if pet else ''
         stated = (f'{amount["expected"]:g}' if 'expected' in amount
-                  else f'{amount["percent_of_max"]:g}% of the maximum')
-        rule = (f'every energize of power {amount["power"]} by {entry["proc_spell"]} restores {stated}, summed over '
-                f'the proc parts ({amount["source"]})')
+                  else f'{amount["percent_of_max"]:g}% of the {owner}maximum')
+        recipient = (' cast by the caster\'s pet (energize logs whose caster is the current pet; its maximum is read '
+                     'as pet_max_power)' if pet else '')
+        rule = (f'every energize of power {amount["power"]} by {entry["proc_spell"]}{recipient} restores {stated}, '
+                f'summed over the proc parts ({amount["source"]})')
         model = {'part': part, 'parts': parts, 'power': amount['power'], 'expected': amount.get('expected'),
                  'percent_of_max': amount.get('percent_of_max'),
                  'measurements': energize_labels(entry['aura'], amount['power'])}

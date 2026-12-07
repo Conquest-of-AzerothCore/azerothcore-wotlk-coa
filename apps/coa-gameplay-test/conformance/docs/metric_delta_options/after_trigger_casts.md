@@ -43,3 +43,30 @@ Strikes 501732 from in front of the dummy after the granting strike from behind,
 Ally target (ADR 1493, provisional): `target: "ally"` casts at the grouped ally, only on an entry with `ally_arm` or
 `grouped_ally` (refused otherwise). Venomancer: Parasite 800921 `cooldown_refused` (a recast at the ally 2000 ms after
 Parasite: Unburrow, its cooldown left running, is refused with SPELL_FAILED_NOT_READY 67).
+`target` may also name a further ally of the entry's `ally_arm` (`ally2` .. `ally16`, within its `allies`; ADR 1581,
+provisional): Graftbolts 808008 `graftbolts_cap` casts Med Pack at six allies in turn.
+
+Owned creature target (ADR 1562, provisional): `target_owned_entry` (a creature entry) casts at the caster's own living
+creature of that entry (the harness `target_owned_entry` of the player `cast` step), without `target` or
+`destination_unit` (both refused with it). Tinker: Beacon Charging 524834 `repair_shot_overcharge` (claim 107): the
+trigger builds a Restorative Beacon 801801, Repair Shot 801707 is cast at the beacon (entry 50037) 1600 ms later in
+both phases; the beacon's Overcharge heal 560710 on the caster reads 0 before 524834 is learned and 1 after.
+
+Pet casts and the pet window (ADR 1575, provisional): `pet: true` makes the cast a pet cast request (the harness
+`cast_charm` step with `pet`, CMSG_PET_CAST_SPELL) at the dummy, so it needs `summoned_pet` or `tamed_pet`, takes
+`target: "dummy"` and refuses `destination_unit`, `reset_cooldown`, `relocate_dx`, `set_power` and
+`target_owned_entry`; the pet's cooldown is never reset and no caster fixture is set for it. `in_pet_window: true`
+(with a `summoned_pet` that has `pet_attack_ms`) moves the cast inside the pet attack window: after the pet is sent at
+the dummy its delay counts from the previous step, and the final pet attack wait shrinks by the window delays so the
+window keeps its length; the delays must add up to less than `pet_attack_ms`, `in_before` needs
+`pet_attack_in_before`, and `relocate_dx` / `set_power` are refused. A caster cast in the window keeps its cooldown
+reset and fixtures. Both default to false; absent, the steps and the contract are unchanged. Tinker: Arclight Core
+704449 `mark_consumed`, `mark_consumed_control`, `mark_amount` (claim 212): Makeshift Dynamite marks the dummy, the
+Scrapmaw is sent at it, and 3000 ms later the pet is asked to cast Missile Swarm 807386; one 524903 hit reads with the
+passive, none without.
+
+Charm casts (ADR 1586, provisional): `charm: true` makes the cast a pet cast request from the unit the caster controls
+(the harness `cast_charm` step without `pet` or `target`, CMSG_PET_CAST_SPELL, the charmed unit as its own target),
+with only `spell`, `delay_ms` and `in_before`; its cooldown is never reset and no caster fixture is set for it.
+Tinker: Build: Destructo-Bot 804673 `bot_disorient`, `bot_explodes` (claim 379): 3500 ms after the build starts, the
+possessed bot casts Self-Destruct 802176.

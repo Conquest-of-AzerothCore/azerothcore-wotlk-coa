@@ -62,6 +62,17 @@ class FarTargetTests(unittest.TestCase):
         for raw in ({'dx': -45, 'moves': [-25, -18]}, {'dx': -45, 'moves': [-20, -15]},
                     {'dx': -45, 'moves': [20, 20, 2]}, {'dx': -45, 'moves': []}, {'dx': 0, 'moves': [-2]},
                     {'dx': -120, 'moves': [-20]}, {'dx': -45, 'moves': [-20, -20, -2], 'entry': 0},
-                    {'dx': -45}, {'dx': True, 'moves': [-1]}, {'dx': -45, 'moves': [-20, -20, -2], 'dy': 1}):
+                    {'dx': -45}, {'dx': True, 'moves': [-1]}, {'dx': -45, 'moves': [-20, -20, -2], 'dy': 1},
+                    {'dx': -45, 'moves': [-20, -15], 'reach': 5}, {'dx': -45, 'moves': [-20], 'reach': 41},
+                    {'dx': -45, 'moves': [-20, -15], 'reach': 9}, {'dx': -45, 'moves': [-20, -20], 'reach': True}):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 scenario_of(scythe_entry(far_target=raw))
+
+    def test_a_reach_lets_a_ranged_trigger_end_farther_than_five_yards(self):
+        scenario, [expectation] = scenario_of(scythe_entry(far_target={'dx': -45, 'moves': [-20, -15], 'reach': 10}))
+        steps = run.validate(scenario)['steps']
+        cast = next(index for index, step in enumerate(steps)
+                    if step['action'] == 'cast' and step['spell'] == SOUL_STRIKE)
+        self.assertEqual([step['dx'] for step in steps[cast - 2:cast]], [-20, -15])
+        self.assertIn('10 yd short of the far creature', scenario['contract'])
+        self.assertEqual(expectation.model['far_target'], {'dx': -45.0, 'moves': [-20.0, -15.0], 'reach': 10.0})

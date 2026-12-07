@@ -11,7 +11,8 @@ CONE_HEIGHT_TOLERANCE_YD = 1.0
 CONE_MIN_DISTANCE_YD = 4.0
 CONE_ARMS = ('dummy', 'area1', 'area2')
 EDGE_KEYS = {'radius', 'reach', 'reach_source', 'leeway', 'source'}
-EDGE_OPTIONAL = {'margin_pct'}
+EDGE_OPTIONAL = {'margin_pct', 'center'}
+EDGE_CENTERS = ('caster', 'dummy')
 EDGE_ARMS = ('area1', 'area2')
 EDGE_PLAN_TOLERANCE_YD = 0.25
 EDGE_REACH_TOLERANCE_YD = 0.01
@@ -84,7 +85,11 @@ def parse_edge(raw: dict) -> EdgeDummies:
     if set(raw) != {'edge'} or not isinstance(edge, dict) or EDGE_KEYS - set(edge) \
             or set(edge) - EDGE_KEYS - EDGE_OPTIONAL:
         raise ValueError(f'area_dummies edge is {{"edge": {{"radius": yd, "reach": yd, "reach_source": text, '
-                         f'"leeway": bool, "source": text, optional "margin_pct"}}}}, not {raw!r}')
+                         f'"leeway": bool, "source": text, optional "margin_pct" and "center"}}}}, not {raw!r}')
+    center = edge.get('center', EDGE_CENTERS[0])
+    if center not in EDGE_CENTERS or (center == 'dummy' and edge['leeway'] is not False):
+        raise ValueError(f'area_dummies edge center is one of {list(EDGE_CENTERS)}, and a search centred on the dummy '
+                         f'takes no player caster leeway, not {edge!r}')
     numbers = {'radius': edge['radius'], 'reach': edge['reach'], 'margin_pct': edge.get('margin_pct', 10.0)}
     if any(isinstance(value, bool) or not isinstance(value, (int, float)) for value in numbers.values()) \
             or not isinstance(edge['leeway'], bool) \
@@ -102,7 +107,7 @@ def parse_edge(raw: dict) -> EdgeDummies:
     plan = {'edge': line, 'leeway': leeway, 'area1': line * (1 - margin), 'area2': line * (1 + margin)}
     result = EdgeDummies((plan['area1'], plan['area2']))
     result.edge = {**numbers, 'leeway': edge['leeway'], 'source': edge['source'], 'reach_source': edge['reach_source'],
-                   'plan': plan}
+                   'plan': plan, **({'center': center} if center != EDGE_CENTERS[0] else {})}
     return result
 
 
@@ -183,8 +188,12 @@ def check(spec, distances):
         return
     from behaviours import TARGET
     from values import DUMMY_DISTANCE
-    if spec.setup_casts and (spec.setup_target or spec.target) != TARGET:
+    centred = hasattr(distances, 'edge') and distances.edge.get('center') == 'dummy'
+    if spec.setup_casts and not centred and (spec.setup_target or spec.target) != TARGET:
         raise ValueError(f'{spec.spell} sets area_dummies with a setup target other than the dummy')
+    if centred and 'caster_entry' not in spec.fields:
+        raise ValueError(f'{spec.spell} area_dummies edge centred on the dummy reads the hits of the creature that '
+                         f'casts at it (fields.caster_entry)')
     if hasattr(distances, 'placed'):
         options = dict(spec.options)
         if spec.attack_swings or 'area_sum' in options or any(name in options for name in EDGE_RELOCATIONS):
@@ -291,10 +300,17 @@ def edge_label(spec, read: str) -> str:
     return f'{spec.spell} edge {read}'
 
 
+def edge_center(edge: dict) -> str:
+    from behaviours import TARGET
+    from profile import CASTER
+    return TARGET if edge.get('center') == 'dummy' else CASTER
+
+
 def edge_labels(spec, edge: dict) -> dict:
     from profile import CASTER
     units = (CASTER, *EDGE_ARMS)
-    labels = {'positions': {unit: [edge_label(spec, f'{unit} {axis}') for axis in 'xyz'] for unit in units},
+    placed = (*units, edge_center(edge)) if edge_center(edge) != CASTER else units
+    labels = {'positions': {unit: [edge_label(spec, f'{unit} {axis}') for axis in 'xyz'] for unit in placed},
               'reach': {unit: edge_label(spec, f'{unit} combat_reach') for unit in units},
               'hits': {unit: edge_label(spec, f'{unit} hits') for unit in EDGE_ARMS}}
     if edge['leeway']:
@@ -315,8 +331,12 @@ def edge_fixtures(class_file: dict, spec, edge: dict, primary: dict, names: list
             raise ValueError(f'{spec.fields["spell"]} has no area target that takes the leeway (TargetA/B 15, 20 or '
                              f'56)')
     plan = edge['plan']
-    scenario['creatures'] += [{**primary, 'id': name, 'distance': plan[name]} for name in names]
+    centred = edge_center(edge) != CASTER
+    scenario['creatures'] += [{**primary, 'id': name,
+                               'distance': round(primary['distance'] + plan[name], 4) if centred else plan[name]}
+                              for name in names]
     labels = edge_labels(spec, edge)
+    by_creature = {'caster_entry': spec.fields['caster_entry']} if 'caster_entry' in spec.fields else {}
     casts = [index for index, step in enumerate(scenario['steps']) if step.get('action') == 'cast'
              and step.get('actor') == CASTER and step.get('spell') == spec.trigger_spell]
     if not casts:
@@ -332,16 +352,20 @@ def edge_fixtures(class_file: dict, spec, edge: dict, primary: dict, names: list
             steps += geometry
         steps.append(step)
         if step.get('label') == metric_delta_label(spec, 'after'):
-            steps += [measurement(label, CASTER, 'spell_damage_count', spell=spec.fields['spell'], target=unit)
-                      for unit, label in labels['hits'].items()]
+            steps += [measurement(label, CASTER, 'spell_damage_count', spell=spec.fields['spell'], target=unit,
+                                  **by_creature) for unit, label in labels['hits'].items()]
     scenario['steps'] = steps
     scenario['contract'] += (
         f' Radius edge arms: the edge is the radius {edge["radius"]:g} yd ({edge["source"]}) plus the dummy\'s combat '
         f'reach {edge["reach"]:g} yd ({edge["reach_source"]}; {EDGE_TARGET_REACH_RULE})'
         + (f' plus the player caster\'s area leeway {plan["leeway"]:g} yd ({LEEWAY_RULE})' if edge['leeway'] else '')
-        + f' = {plan["edge"]:g} yd from the caster. area1 stands {edge["margin_pct"]:g}% inside it '
+        + (f' = {plan["edge"]:g} yd from the dummy, the centre of a search cast at its position by a player-controlled '
+           f'creature' + (f' (entry {by_creature["caster_entry"]})' if by_creature else '') + '; area1 and area2 '
+           f'stand beyond the dummy on its line.' if centred else f' = {plan["edge"]:g} yd from the caster.')
+        + f' area1 stands {edge["margin_pct"]:g}% inside it '
         f'({plan["area1"]:g} yd) and area2 {edge["margin_pct"]:g}% beyond it ({plan["area2"]:g} yd). Before the '
-        f'treatment trigger the positions of the caster, area1 and area2, their combat reaches'
+        f'treatment trigger the positions of the caster, ' + ('the dummy, ' if centred else '') + f'area1 and area2, '
+        f'their combat reaches'
         + (' and the caster\'s run speed rate' if edge['leeway'] else '')
         + f' are read; the judge recomputes the edge from the read reach'
         + (' and leeway' if edge['leeway'] else '')
@@ -368,8 +392,8 @@ def edge_verdict(verdict, run, model: dict):
     if missing is not None:
         return replace(verdict, status='alert', explanation=missing_measurement(run, missing))
     plan = edge['plan']
-    caster = [values[label] for label in labels['positions'][CASTER]]
-    distances = {unit: round(dist(caster, [values[label] for label in labels['positions'][unit]]), 3)
+    center = [values[label] for label in labels['positions'][edge_center(edge)]]
+    distances = {unit: round(dist(center, [values[label] for label in labels['positions'][unit]]), 3)
                  for unit in EDGE_ARMS}
     reaches = {unit: values[labels['reach'][unit]] for unit in EDGE_ARMS}
     leeway = radius_edge_leeway(values[labels['run_speed_rate']]) if edge['leeway'] else 0.0

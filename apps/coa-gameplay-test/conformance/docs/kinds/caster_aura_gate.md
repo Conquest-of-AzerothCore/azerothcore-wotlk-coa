@@ -17,5 +17,11 @@ learned, and its aura read is recorded with the `knows_spell` reads of `known_pr
 Quickdraw 806851: CasterAuraSpell 680244, earned by a forced Darkslayer 804179 crit, with the first rank 804193
 learned for the earned arm and probed.
 
+`gate_auras` (ADR 1571, provisional): a list of distinct `[spell, stacks]` pairs (stacks at least 1, never the
+CasterAuraSpell itself, refused with an earned arm). The blocked arm clears them with the CasterAuraSpell; the allowed
+arm sets them right before it. Tinker: the Mechsuit 801384 ejects its wearer at 0 Scrap, so Mechsuit: Laser Beam
+807291 and Mechsuit: Combustion 803444 (`suit_gate`, `blocked_reason` 91, SPELL_FAILED_ONLY_MOUNTED) set Scrap 801816
+at 100 stacks before the suit.
+
 Spear Throw 572145 (range 95, 8-25 yd, flags 0) is attempted at 16.5 yd; Guard 803895 (range 95, an ally charge) is
 attempted at the friendly player 16.5 yd away.

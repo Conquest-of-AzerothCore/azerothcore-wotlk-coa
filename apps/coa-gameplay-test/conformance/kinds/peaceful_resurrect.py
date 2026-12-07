@@ -36,6 +36,10 @@ CLAIM_READINGS = {'health': ('alive_unoffered', 'cast_failure_peaceful', 'alive_
 PERCENT_MAX_READING = {'health': ('health_peaceful', 'max_health_peaceful'),
                        'mana': ('mana_peaceful', 'max_power_peaceful')}
 PRECONDITIONS = {'combat_peaceful': 0, 'combat_fighting': 1}
+COUNT_CLAIM = 'count'
+MAX_DEAD_ALLIES = 6
+OUTSIDE_MARGIN_YD = 3.0
+MAX_OUTSIDE_YD = 20.0
 
 
 @dataclass(frozen=True)
@@ -49,6 +53,8 @@ class PeacefulResurrectSpec:
     ally_class: int | None = None
     clamp_percent: bool = False
     aura_effect: int | None = None
+    dead_allies: int | None = None
+    outside_yd: float | None = None
 
 
 def peaceful_resurrect_spec(entry: dict) -> PeacefulResurrectSpec:
@@ -61,12 +67,23 @@ def peaceful_resurrect_spec(entry: dict) -> PeacefulResurrectSpec:
     if type(clamp_percent) is not bool:
         raise ValueError(f'{entry["spell"]} {KIND} clamp_percent must be bool, not {clamp_percent!r}')
     aura_effect = entry.get('aura_effect')
+    dead_allies, outside_yd = entry.get('dead_allies'), entry.get('outside_yd')
     spec = PeacefulResurrectSpec(entry['spell'], entry['name'], entry['quote'], claims,
                                  entry.get('label_suffix', 'peaceful'), entry.get('combat_cast'), ally_class,
-                                 clamp_percent, aura_effect)
+                                 clamp_percent, aura_effect, dead_allies, outside_yd)
     names = [claim for claim, _ in spec.claims]
-    if not names or len(set(names)) != len(names) or not set(names) <= set(CLAIM_READINGS):
-        raise ValueError(f'{spec.spell} {KIND} needs distinct claims from {sorted(CLAIM_READINGS)}')
+    if not names or len(set(names)) != len(names) or not set(names) <= {*CLAIM_READINGS, COUNT_CLAIM}:
+        raise ValueError(f'{spec.spell} {KIND} needs distinct claims from {sorted({*CLAIM_READINGS, COUNT_CLAIM})}')
+    if (COUNT_CLAIM in names) != (dead_allies is not None):
+        raise ValueError(f'{spec.spell} {KIND} names dead_allies exactly when it lists the {COUNT_CLAIM!r} claim')
+    if dead_allies is not None and (type(dead_allies) is not int or not 2 <= dead_allies <= MAX_DEAD_ALLIES):
+        raise ValueError(f'{spec.spell} {KIND} dead_allies is 2..{MAX_DEAD_ALLIES} dead allies at the caster, '
+                         f'not {dead_allies!r}')
+    if outside_yd is not None and (dead_allies is None or isinstance(outside_yd, bool)
+                                   or not isinstance(outside_yd, (int, float))
+                                   or not 0 < outside_yd <= MAX_OUTSIDE_YD):
+        raise ValueError(f'{spec.spell} {KIND} outside_yd goes with dead_allies and is over 0 and at most '
+                         f'{MAX_OUTSIDE_YD:g} yd, not {outside_yd!r}')
     if (AURA_CLAIM in names) != ('aura_effect' in entry):
         raise ValueError(f'{spec.spell} {KIND} names aura_effect exactly when it lists the {AURA_CLAIM!r} claim')
     if aura_effect is not None and (type(aura_effect) is not int or not 0 <= aura_effect <= 2):
@@ -132,10 +149,47 @@ def accept(label: str) -> list[dict]:
             {'action': 'wait', 'ms': CAST_COMBAT_RESURRECT_SETTLE_MS}]
 
 
+def count_allies(spec: PeacefulResurrectSpec) -> list[str]:
+    return [ALLY] + [f'{ALLY}_{index}' for index in range(2, (spec.dead_allies or 1) + 1)]
+
+
+def outside_ally(spec: PeacefulResurrectSpec) -> str | None:
+    return f'{ALLY}_outside' if spec.outside_yd is not None else None
+
+
+def count_limits(records: Records, spec: PeacefulResurrectSpec) -> tuple[int, int, float]:
+    effect = next(index for index in range(3)
+                  if records.field('Spell', spec.spell, f'Effect[{index}]') in RESURRECT_EFFECTS)
+    cap = int(records.field('Spell', spec.spell, 'MaxAffectedTargets') or 0)
+    if not cap or cap >= spec.dead_allies:
+        raise ValueError(f'{spec.spell} {KIND} dead_allies {spec.dead_allies} must exceed its MaxAffectedTargets '
+                         f'{cap} so the cap is read')
+    radius = records.radius(spec.spell, effect)
+    if spec.outside_yd is not None and spec.outside_yd < radius + OUTSIDE_MARGIN_YD:
+        raise ValueError(f'{spec.spell} {KIND} outside_yd {spec.outside_yd:g} must be at least its {radius:g} yd '
+                         f'radius plus {OUTSIDE_MARGIN_YD:g} yd')
+    return effect, cap, radius
+
+
+def count_steps(spec: PeacefulResurrectSpec, label: dict, attempt, cast_time_ms: int) -> list[dict]:
+    allies = count_allies(spec)
+    outside = outside_ally(spec)
+    dying = allies + ([outside] if outside else [])
+    steps = [{'action': 'die', 'actor': ally} for ally in dying]
+    steps += attempt()
+    steps += [{'action': 'wait', 'ms': cast_time_ms + CAST_GATE_WAIT_MS}]
+    for ally in dying:
+        steps += [{**step, 'actor': ally} if step['action'] == 'client_packet' else step
+                  for step in accept(f'{ally} accepts the area resurrection')]
+        steps.append(measurement(label[f'count_alive {ally}'], ally, 'alive'))
+    return steps
+
+
 def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     for _, quote in spec.claims:
         behaviour_entry(records, spec.spell, spec.name, KIND, quote, float(SPELL_FAILED_AFFECTING_COMBAT))
+    count = count_limits(records, spec) if spec.dead_allies is not None else None
     if not int(records.field('Spell', spec.spell, 'Attributes')) & NOT_IN_COMBAT_ONLY_PEACEFUL:
         raise ValueError(f'{spec.spell} {KIND} needs SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL')
     facts = facts_of(records, spec.spell)
@@ -147,6 +201,9 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
     all_readings = (READINGS + (PERCENT_READINGS if is_percent else ())
                     + (AURA_READINGS + (AURA_DURATION_READING,) if aura_points is not None else ()))
     label = {reading: reading_label(spec, reading) for reading in all_readings}
+    if count is not None:
+        label.update({f'count_alive {ally}': reading_label(spec, f'count_alive {ally}')
+                      for ally in count_allies(spec) + ([outside_ally(spec)] if spec.outside_yd is not None else [])})
 
     def attempt() -> list[dict]:
         power = base_mana_steps(class_file, facts)
@@ -194,6 +251,7 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
                 measurement(label['mana_peaceful'], ALLY, 'power', power=0)]
              + max_reads
              + aura_reads
+             + (count_steps(spec, label, attempt, facts.cast_time_ms) if count is not None else [])
              + [{'action': 'die', 'actor': ALLY}]
              + engage()
              + [measurement(label['combat_fighting'], CASTER, 'combat')]
@@ -209,6 +267,11 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
     ally = {**player_fixture(class_file), 'id': ALLY, 'allow_regeneration': False}
     if spec.ally_class is not None:
         ally['class'] = spec.ally_class
+    extra_allies = ([{**ally, 'id': extra} for extra in count_allies(spec)[1:]]
+                    + ([{**ally, 'id': outside_ally(spec)}] if spec.outside_yd is not None else []))
+    if spec.outside_yd is not None:
+        steps[len(base_steps(class_file)):len(base_steps(class_file))] = [
+            {'action': 'relocate', 'actor': outside_ally(spec), 'dx': spec.outside_yd}]
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour peaceful resurrect',
@@ -226,8 +289,9 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
                         f'from the caster with effect {spec.aura_effect} at {aura_points:g}, its Spell.dbc points, and '
                         f'a remaining duration of at most {aura_ms} ms (SpellDuration.dbc) and at least that less the '
                         f'time elapsed since its {facts.cast_time_ms} ms cast ended.'
-                        if aura_points is not None else '')),
-        'players': [player_fixture(class_file), ally],
+                        if aura_points is not None else '')
+                     + (count_contract(spec, count) if count is not None else '')),
+        'players': [player_fixture(class_file), ally] + extra_allies,
         'creatures': [creature_fixture(class_file)],
         'steps': steps}
     expected = {'alive_unoffered': 0, 'combat_peaceful': 0, 'cast_failure_peaceful': NO_CAST_FAILURE,
@@ -236,6 +300,17 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
                 **({'aura_peaceful': 1, 'aura_amount_peaceful': aura_points} if aura_points is not None else {})}
     expectations = []
     for claim, quote in spec.claims:
+        if claim == COUNT_CLAIM:
+            _, cap, _ = count
+            model = {'kind': KIND, 'quote': quote, 'claim': claim, 'readings': {},
+                     'count_check': {'labels': [label[f'count_alive {ally}'] for ally in count_allies(spec)],
+                                     'expected': cap,
+                                     **({'outside_label': label[f'count_alive {outside_ally(spec)}']}
+                                        if spec.outside_yd is not None else {})}}
+            expectations.append(Expectation(claim_label(spec.spell, spec.label_suffix, claim), BEHAVIOUR_CAST_COMBAT,
+                                            spec.spell, spec.spell, None, str(cap), prose_rule(quote, spec.spell),
+                                            model))
+            continue
         if is_percent and claim in PERCENT_MAX_READING:
             value_reading, max_reading = PERCENT_MAX_READING[claim]
             fixed_readings = {reading: [label[reading], expected[reading]]
@@ -259,6 +334,33 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
     return timed(scenario, waited_ms(steps)), expectations
 
 
+def count_contract(spec: PeacefulResurrectSpec, count: tuple[int, int, float]) -> str:
+    _, cap, radius = count
+    outside = (f' A further dead ally relocated {spec.outside_yd:g} yd along x, outside the {radius:g} yd radius, '
+               f'accepts too and stays dead.' if spec.outside_yd is not None else '')
+    return (f' After the out-of-combat arm, {spec.dead_allies} allies lie dead at the caster (inside the {radius:g} '
+            f'yd radius); one more out-of-combat cast, then each sends the resurrection response, and exactly {cap} '
+            f'(MaxAffectedTargets) of them are alive.{outside}')
+
+
+def count_verdict(base, run, model: dict):
+    from compare import missing_measurement
+    check = model['count_check']
+    labels = check['labels'] + ([check['outside_label']] if 'outside_label' in check else [])
+    missing = next((label for label in labels if run.values.get(label) is None), None)
+    if missing is not None:
+        return replace(base, explanation=missing_measurement(run, missing))
+    raised = sum(float(run.values[label]) for label in check['labels'])
+    expected = float(check['expected'])
+    outside = float(run.values[check['outside_label']]) if 'outside_label' in check else None
+    held = raised == expected and outside in (None, 0.0)
+    outside_text = f', the ally outside the radius alive {outside:g} (expected 0)' if outside is not None else ''
+    return replace(base, status='ok' if held else 'alert', measured=raised, expected=expected, low=expected,
+                   high=expected,
+                   explanation=f'{raised:g} of {len(check["labels"])} dead allies inside the radius raised (expected '
+                               f'{expected:g}){outside_text}; compared exactly')
+
+
 def duration_reading(run, duration_check: dict) -> tuple[str, bool]:
     from compare import elapsed_bound
     measured = float(run.values[duration_check['label']])
@@ -277,6 +379,8 @@ def duration_reading(run, duration_check: dict) -> tuple[str, bool]:
 
 def peaceful_resurrect_verdict(base, run, model: dict):
     from compare import missing_measurement
+    if 'count_check' in model:
+        return count_verdict(base, run, model)
     readings = model['readings']
     percent_check = model.get('percent_check')
     duration_check = model.get('duration_check')
