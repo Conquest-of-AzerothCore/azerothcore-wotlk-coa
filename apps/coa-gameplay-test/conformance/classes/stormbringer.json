@@ -253,7 +253,176 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 800098,
+      "name": "Thunder Ward (immune to physical attacks and spells)",
+      "kind": "immunity",
+      "quote": "making you immune to all physical attacks and spells for $d.",
+      "effects": [
+        {
+          "spell": 38767,
+          "words": "physical attacks"
+        },
+        {
+          "spell": 35317,
+          "words": "spells"
+        }
+      ],
+      "caster_auras": [
+        803102
+      ],
+      "observe_source": "800098 Effect[0] aura 39 SCHOOL_IMMUNITY MiscValue 1 (Physical) and Effect[2] aura 39 MiscValue 126 (every magic school), DurationIndex 1. Fixtures landed by real creature casts at the caster inside the window: Daze 38767 (Physical, one aura 33 effect) and Chilled Blood 35317 (Frost, magic); both land again after expiry (control). Static 1 set as the cost rule precondition (cost rule 800098 All needs Static >= 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800098,
+      "name": "Thunder Ward (depletes all Static)",
+      "variant": "depletes_static",
+      "label_suffix": "depletes_static",
+      "quote": "Depletes All Static",
+      "target": "caster",
+      "trigger_spell": 800098,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 0,
+      "observe_source": "Static 803102 set to 100 as a fixture; one real Thunder Ward cast leaves 0 (cost rule {16, 800098, 800098, 803102, 1, All}, tooltip Depletes All Static)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800098,
+      "name": "Thunder Ward (cannot generate Static while active)",
+      "variant": "no_static_gain",
+      "label_suffix": "no_static_gain",
+      "quote": "Cannot generate Static for the duration.",
+      "target": "dummy",
+      "trigger_spell": 582304,
+      "gate_spell": 800098,
+      "setup_only_after": true,
+      "setup_casts": [
+        800098
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 2500,
+      "wait_ms": 2500,
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 6,
+      "expected": 0,
+      "observe_source": "Control phase: Forked Lightning 582304 at one dummy from Static 1 gains 5 (M-1-4, tooltip) and reads 6; treatment phase: Thunder Ward 800098 first (Static 1 -> 0, window 10 s), then the same Forked Lightning: Static stays 0 (SpellEffects.cpp Thunder Ward blocks every generator)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 532751,
+      "name": "Stormfury (lasts 20 sec on enemies in the area), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "Summon a flurry of rain, wind, and lightning from the sky for $d.",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "metric": "aura",
+      "fields": {
+        "spell": 532751
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19500,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          19000,
+          20000
+        ],
+        "expired": [
+          20000,
+          21000
+        ]
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY (radius index 10 = 30 yd) with aura 23 PERIODIC_TRIGGER_SPELL, DurationIndex 18 = 20000 ms. The dummy 8 yd away holds the aura 19.5 s after the cast and has lost it 20.5 s after."
+    },
+    {
+      "kind": "aura_tick_period",
+      "spell": 532751,
+      "name": "Stormfury (zaps every 2 sec)",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "Every $T1 sec,",
+      "amplitude": [
+        532751,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 532753,
+      "on": "dummy",
+      "trigger_spell": 532751,
+      "trigger_target": "caster",
+      "learn": [
+        532751
+      ],
+      "fixtures": [
+        [
+          803102,
+          "caster",
+          100
+        ],
+        [
+          707050,
+          "caster"
+        ],
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "window_ms": 12000,
+      "poll_ms": 10
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
