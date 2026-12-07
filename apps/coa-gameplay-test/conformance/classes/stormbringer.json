@@ -340,6 +340,51 @@
           "source": "precondition fixture, not the subject: Stormcloak 804833 is a cast barrier (30 s cooldown, Effect[0] SCHOOL_ABSORB), set on the caster before every strike so the barrier is held at each roll; the claim is the 50% chance ($h, ProcChance 50) of its PROC_TRIGGER_SPELL effect"
         }
       ]
+    },
+    {
+      "aura": 806374,
+      "name": "Conduit",
+      "tooltip": "Dealing Frost damage now has a $h% chance to increase the damage the target takes from |cffffffffElectrocute|r by $806393s1% for $806393d, stacking up to $806393u times.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 807111
+      },
+      "trigger_text": "Dealing Frost damage",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 806393,
+      "events_per_proc": 1,
+      "proc_spell_source": "EffectTriggerSpell[0] of 806374 (aura 42 PROC_TRIGGER_SPELL): Conduit 806393 (aura 271 MOD_DAMAGE_FROM_CASTER on the enemy, StackAmount 4)",
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 806374 (rev_20260922_09_stormbringer_conduit_proc.sql: SchoolMask 16 Frost, ProcFlags 65536, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance applies). Trigger: a landed Brine 807111 (Frost), one direct damage event and one roll per cast; M-1-5 W4 chance.",
+      "dbc": {
+        "806374": {
+          "ProcChance": 60,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "806374": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist (monster linear magic resistance, standing fact of the plan)"
+        }
+      ]
     }
   ],
   "triggers": [],
@@ -4459,6 +4504,573 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572310,
+      "quote": "Critical strikes with Torrential Wrath now trigger Conductive.",
+      "trigger_spell": 503359,
+      "gate_spell": 572310,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "metric": "spell_damage_count",
+      "name": "Shockingly Powerful (forced Torrential Wrath crit triggers Conduction)",
+      "variant": "crit_conduction",
+      "label_suffix": "crit_conduction",
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "fields": {
+        "spell": 567560,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Effect[0] aura 42 of 572310 triggers 567560 Conduction (M-2-15); spell_proc row family 22 mask 0x1 on Torrential Wrath, hit mask critical, chance 100. A forced-critical Torrential Wrath 503359 at the dummy: no Conduction hit without the talent, one with it; 92098 unlearned and no 567559 on anyone."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572310,
+      "quote": "Critical strikes with Torrential Wrath now trigger Conductive.",
+      "trigger_spell": 503359,
+      "gate_spell": 572310,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "metric": "spell_damage_count",
+      "name": "Shockingly Powerful (the forced crit landed as a critical Torrential Wrath hit)",
+      "variant": "crit_landed",
+      "label_suffix": "crit_landed",
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "fields": {
+        "spell": 503359,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "Control of crit_conduction: the forced-critical Torrential Wrath 503359 lands as exactly one critical hit with and without the talent. The count is cumulative over the scenario: one hit before the learn, a second after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572310,
+      "quote": "Critical strikes with Torrential Wrath now trigger Conductive.",
+      "trigger_spell": 503359,
+      "gate_spell": 572310,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "metric": "spell_damage_count",
+      "name": "Shockingly Powerful (no Conduction without a critical strike)",
+      "variant": "no_crit_no_conduction",
+      "label_suffix": "no_crit_no_conduction",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "fields": {
+        "spell": 567560,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Spell crit chance at -100 (aura 16255 effect 0): a non-critical Torrential Wrath 503359 with the talent triggers no Conduction 567560 (proc hit mask critical)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572310,
+      "quote": "Critical strikes with Torrential Wrath now trigger Conductive.",
+      "trigger_spell": 503359,
+      "gate_spell": 572310,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "metric": "spell_damage_count",
+      "name": "Shockingly Powerful (the crit-off control landed a non-critical hit)",
+      "variant": "no_crit_landed",
+      "label_suffix": "no_crit_landed",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "fields": {
+        "spell": 503359,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "Control of no_crit_no_conduction: the Torrential Wrath 503359 lands one non-critical hit with and without the talent. The count is cumulative over the scenario: one hit before the learn, a second after it."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 806414,
+      "quote": "Increases the damage of",
+      "observe_spell": 807111,
+      "name": "Cloudsurfer (raises the Brine hit by 15 percent)",
+      "variant": "brine_hit",
+      "label_suffix": "brine_hit",
+      "expected": 1.15,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        560020,
+        804020
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          806414
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Cloudsurfer 806414 Effect[0] aura 108 (BasePoints 14 + DieSides 1 = +15%, EffectSpellClassMask[1] 128 = Brine family flags word 1): Brine hits with and without it, 823764, non-critical. Two identical parts of 40 trials pool to 80 per arm: the Brine die (667 base, 46 sides) needs about 75 trials per arm for a 99% half-width under 1 point, more than the 65 one scenario holds.",
+      "parts": 2
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 504634,
+      "quote": "Shock an enemy for",
+      "observe_spell": 504634,
+      "name": "Cloudsurfer 806414 on Shock (the Shock reading of its text)",
+      "variant": "cloudsurfer_shock",
+      "label_suffix": "cloudsurfer_shock",
+      "expected": 1.15,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 5,
+      "learn": [
+        504634
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          806414
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Cloudsurfer 806414 text without Tempest Sovereign 560020: 'Increases the damage of Shock by $s1%' ($s1 = 15). EffectSpellClassMask[1] 128 is Brine's family flags word 1 (Shock is word 0 2048): the Shock hit with and without it."
+    },
+    {
+      "spell": 300961,
+      "name": "Conductor In Charge (group stack cap with Runic Power 300944)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300944,
+      "partner_effect": 0,
+      "metric": "spell_damage_done",
+      "fields": {
+        "target": "dummy",
+        "spell": 133
+      },
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260922_27_raid_damage_percent_group.sql: spell_group 2000184 (stack_rule 3 EXCLUSIVE_SAME_EFFECT) holds the nine raid damage auras, among them Conductor In Charge 300961 (Effect[0] APPLY_AREA_AURA_RAID, aura 79 MiscValue 127, 2 + 1 = 3%) and Runic Power 300944 (same effect, 3%). spell_damage_done of Fireball 133 on the dummy (a Fire spell: the +5% Frost personal effect Effect[1] does not apply) is read with neither aura, after learning 300961 alone (+3%) and after also learning 300944: it must stay at +3%, not +6.09%. Matches the KoX 300963 / Runemaster 300944 precedents."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807111,
+      "quote": "dealing ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.571, $m1+0+$spn*0.871)} Frost damage",
+      "observe_spell": 807111,
+      "name": "Conductor In Charge (a Frost Brine hit takes both effects: +3% all damage and +5% Frost)",
+      "variant": "frost_both",
+      "label_suffix": "frost_both",
+      "expected": 1.0815,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 2,
+      "learn": [
+        560020,
+        804020
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300961
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Conductor In Charge 300961 Effect[0] raid area aura 79 MiscValue 127 (2+1 = 3%) and Effect[1] aura 79 MiscValue 16 (4+1 = 5%): a Frost hit rises by 1.03 x 1.05 = 1.0815 (M-1-6, two effects, mentor 'incorrect test')."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300961,
+      "quote": "Does not stack with similar effects.",
+      "observe_spell": 807111,
+      "name": "Conductor In Charge (a second raid damage aura adds nothing to a landed Brine hit)",
+      "variant": "no_stack_hit",
+      "label_suffix": "no_stack_hit",
+      "expected": 1.0,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 2,
+      "learn": [
+        560020,
+        804020,
+        300961
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300944
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "spell_group 2000184 (rev_20260922_27_raid_damage_percent_group.sql, stack_rule 3 EXCLUSIVE_SAME_EFFECT) holds Conductor In Charge 300961 and Runic Power 300944, each Effect[0] raid area aura 79 MiscValue 127 = 3%. Landed non-critical Brine hits with 300961 known, then with 300944 learned as well: ratio 1.0 (stacked would be 1.0609), 823764."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560023,
+      "quote": "Allows your Stormflow to critically strike.",
+      "trigger_spell": 572866,
+      "gate_spell": 560023,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "metric": "spell_damage_count",
+      "name": "Prodigy of Lei Shen (forced critical Stormflow ticks crit only with the talent)",
+      "variant": "stormflow_crits",
+      "label_suffix": "stormflow_crits",
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "fields": {
+        "spell": 572866,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "observe_source": "Prodigy of Lei Shen 560023 Effect[0] aura 286 ABILITY_PERIODIC_CRIT, EffectSpellClassMask[1] 65536 (Stormflow family flags word 1). Stormflow 572866: aura 3 periodic damage every 1000 ms for 8000 ms. A full channel with the forced spell crit rating: no critical tick without the talent, one per tick with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560023,
+      "quote": "Allows your Stormflow to critically strike.",
+      "trigger_spell": 572866,
+      "gate_spell": 560023,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "metric": "spell_damage_count",
+      "name": "Prodigy of Lei Shen (the same forced-crit Stormflow ticks land without crit before the talent)",
+      "variant": "stormflow_plain",
+      "label_suffix": "stormflow_plain",
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "fields": {
+        "spell": 572866,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 8,
+      "expected": 8,
+      "observe_source": "Control of stormflow_crits: with the forced spell crit rating the eight ticks of the cast before the talent are all non-critical (8) and the eight of the cast with it are all critical, so the non-critical count stays at 8."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 561228,
+      "name": "Blessing of Lei Shen (Stormflow heals the caster for the damage dealt)",
+      "variant": "stormflow_heal",
+      "label_suffix": "stormflow_heal",
+      "quote": "Damage dealt by Stormflow now heals you equal to the damage dealt.",
+      "trigger_spell": 572866,
+      "gate_spell": 561228,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0.02,
+      "void_on_cast_failure": true,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 10,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 561308,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 572866,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "observe_source": "Blessing of Lei Shen 561228 Effect[0] aura 354 ASCENSION_PROC_PERCENT_EVENT (BasePoints 99 + 1 = 100%) triggers 561308 (W9). One full Stormflow channel (8 ticks): the heals of 561308 on the caster over the damage of the ticks on the dummy, 1.0, 0 heals before the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578300,
+      "quote": "Your Electrocute can now be used while channeling Stormflow and causes it to apply Conductive.",
+      "trigger_spell": 501428,
+      "gate_spell": 578300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "setup_casts": [
+        572866
+      ],
+      "setup_wait_ms": 2000,
+      "wait_ms": 7500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Storm Synergy (Stormflow keeps ticking after an Electrocute cast into the channel)",
+      "variant": "electrocute_keeps_channel",
+      "label_suffix": "electrocute_keeps_channel",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy"
+      },
+      "before_expected": 2,
+      "expected": 10,
+      "observe_source": "An Electrocute 501428 (instant, target under 30% health) cast 2000 ms into a Stormflow 572866 channel (8 ticks over 8000 ms): without Storm Synergy 578300 the cast ends the channel after 2 ticks, with it the channel keeps all 8 ticks; the count is cumulative over the two phases (2, then 2 + 8).",
+      "phase_target_health_pct": [
+        25,
+        24
+      ],
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
