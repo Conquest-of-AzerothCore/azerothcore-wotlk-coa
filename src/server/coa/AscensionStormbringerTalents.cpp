@@ -16,6 +16,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <array>
 #include <limits>
 #include <list>
 #include <vector>
@@ -41,6 +42,7 @@ enum StormbringerTalentSpells : uint32
     SPELL_BAROMETRIC_SLOW = 803566,
     SPELL_CRUSHING_PRESSURE = 803564,
     SPELL_CRUSHING_PRESSURE_FIELD = 803567,
+    SPELL_CRUSHING_PRESSURE_HORROR_FIELD = 803569,
     SPELL_KINETIC_ENERGY = 806410,
     SPELL_ELECTRICAL_CHARGE = 800299,
     SPELL_CHARGED_CONDUIT = 803790,
@@ -500,6 +502,9 @@ class aura_ascension_barometric_pressure : public AuraScript
     }
 };
 
+constexpr std::array<uint32, 2> CRUSHING_PRESSURE_FIELDS = {SPELL_CRUSHING_PRESSURE_FIELD,
+    SPELL_CRUSHING_PRESSURE_HORROR_FIELD};
+
 class stormbringer_crushing_pressure_field : public UnitScript
 {
 public:
@@ -508,15 +513,19 @@ public:
 
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
-        if (aura && aura->GetId() == SPELL_CRUSHING_PRESSURE && aura->GetCasterGUID() == unit->GetGUID())
-            unit->AddAura(SPELL_CRUSHING_PRESSURE_FIELD, unit);
+        if (!aura || aura->GetId() != SPELL_CRUSHING_PRESSURE || aura->GetCasterGUID() != unit->GetGUID())
+            return;
+        for (uint32 field : CRUSHING_PRESSURE_FIELDS)
+            unit->AddAura(field, unit);
     }
 
     void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
     {
         Aura const* aura = application ? application->GetBase() : nullptr;
-        if (aura && aura->GetId() == SPELL_CRUSHING_PRESSURE && aura->GetCasterGUID() == unit->GetGUID())
-            unit->RemoveAurasDueToSpell(SPELL_CRUSHING_PRESSURE_FIELD, unit->GetGUID());
+        if (!aura || aura->GetId() != SPELL_CRUSHING_PRESSURE || aura->GetCasterGUID() != unit->GetGUID())
+            return;
+        for (uint32 field : CRUSHING_PRESSURE_FIELDS)
+            unit->RemoveAurasDueToSpell(field, unit->GetGUID());
     }
 };
 
