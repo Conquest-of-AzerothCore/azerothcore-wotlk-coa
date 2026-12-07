@@ -145,6 +145,7 @@ SUITES = {
                      [CONFORMANCE + 'test_tally.py'], [CONFORMANCE + 'test_cycle.py'],
                      [CONFORMANCE + 'test_hit_ratio_avoided.py'], [CONFORMANCE + 'test_rerun.py'],
                      [CONFORMANCE + 'test_hit_cast_auras.py'], [CONFORMANCE + 'test_hit_target_entry.py'],
+                     [CONFORMANCE + 'test_hit_ratio_swing_cast.py'],
                      [CONFORMANCE + 'test_short.py'], [CONFORMANCE + 'test_screen.py']],
     },
     'world-content': {

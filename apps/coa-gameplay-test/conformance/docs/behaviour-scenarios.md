@@ -1396,6 +1396,16 @@ plain (not critical unless `critical` says so, not glancing) hits of that hand. 
 swing from landing between the total and the count. An off-hand `swing_hand` needs `off_hand_item`; a swing entry
 takes no casts, warmup or target health, and has no `observe_spell` (ADR 0142).
 
+`swing_cast` (ADR 1613, provisional; `hit_ratio_swing_cast.py`) on a `swing_hand: 0` entry with
+`metric: "spell_damage_total"` names a spell carrying `SPELL_ATTR0_ON_NEXT_SWING_NO_DAMAGE` (Attributes 0x4,
+`Spell::IsNextMeleeSwingSpell`): before every swing the caster casts it at the dummy (power set by `cast_power` or
+its flat cost, cooldown reset, then the global cooldown wait), the cast queues and strikes on that swing, and the arms
+read the damage and hits of that spell (the `critical` filter and `rate: "critical"` as for a cast entry) instead of
+the main-hand melee hits. A trial whose swing lands no hit of it is not counted, and a refused cast voids the run as
+`void_on_cast_failure` does. Refused with another hand, a spell without the attribute, `versus`, `expected_token`,
+`scale_auras` or an `off_hand_item`; the swing mode's other refusals stand. Bloody Fighter 705167 on Brutal Swing
+501001: +5 critical points over 253 parts of 50 swings per arm.
+
 `void_on_cast_failure: true` (ADR 1223, provisional) voids the trial when the run's `cast_failures` lists a refused
 cast: the verdict is `unmeasured`, never ok or alert, and the contract says so. Absent by default; it changes no
 step, so a run without a refusal is judged as without the option.

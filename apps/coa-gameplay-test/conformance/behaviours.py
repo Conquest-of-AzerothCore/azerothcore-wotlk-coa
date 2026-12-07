@@ -10,6 +10,7 @@ import hit_ratio_avoided
 import hit_ratio_mean_ratio
 import hit_ratio_owned
 import hit_ratio_stat_slope
+import hit_ratio_swing_cast
 import hit_ratio_versus
 import hit_ratio_void
 from hits import (ARMOR_LABEL, CREATURE_WEAPON, DAMAGE_TAKEN, DRAIN_MS, HEAL_KINDS, MAIN_HAND,
@@ -7854,6 +7855,7 @@ class HitRatioSpec:
     restore_charges: bool = False
     relocate_before_cast: float | None = None
     stated_additive: bool = False
+    swing_cast: int | None = None
 
 
 ENGINE_AMOUNT_EPSILON = 1e-6
@@ -8025,7 +8027,8 @@ def arm_cast_power(spec: HitRatioSpec, arm: HitArm) -> int | None:
 
 
 def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> list[dict]:
-    fields = ({'hand': spec.swing_hand, 'glancing': False} if spec.swing_hand is not None
+    fields = (hit_ratio_swing_cast.fields(spec, TARGET) if spec.swing_cast is not None
+              else {'hand': spec.swing_hand, 'glancing': False} if spec.swing_hand is not None
               else {'spell': spec.observe_spell} if spec.metric == ENERGIZE_METRIC
               else {'spell': spec.observe_spell, 'target': spec.read_target or spec.target})
     if spec.critical is not None:
@@ -8085,6 +8088,8 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
                 steps += hit_arm_cast_steps(records, arm)
                 if spec.versus is not None:
                     steps += hit_ratio_versus.trial_steps(spec.versus, versus_prefix, name, trial)
+                if spec.swing_cast is not None:
+                    steps += hit_ratio_cast(records, spec.swing_cast, CASTER, swing_target, spec.cast_power)
                 steps += [{'action': 'attack', 'actor': CASTER, 'target': swing_target},
                           {'action': 'wait', 'label': f'{name} swing {trial}', 'ms': swing_ms},
                           {'action': 'stop_attack', 'actor': CASTER},
@@ -8276,8 +8281,9 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                                            or spec.rate == 'critical'):
         raise ValueError(f'{spec.spell} hit_ratio reads energizes, which carry no critical flag')
     swinging = spec.swing_hand is not None
-    if swinging != (spec.metric == SWING_METRIC) or (swinging and spec.swing_hand not in SWING_HANDS):
-        raise ValueError(f'{spec.spell} hit_ratio reads {SWING_METRIC} exactly when it sets a swing_hand of '
+    swing_metric = SWING_METRIC if spec.swing_cast is None else hit_ratio_swing_cast.METRIC
+    if swinging != (spec.metric == swing_metric) or (swinging and spec.swing_hand not in SWING_HANDS):
+        raise ValueError(f'{spec.spell} hit_ratio reads {swing_metric} exactly when it sets a swing_hand of '
                          f'{sorted(SWING_HANDS)}, here metric {spec.metric!r} and swing_hand {spec.swing_hand!r}')
     arm_health = any(getattr(spec, name).target_health_pct is not None for name in HIT_RATIO_ARMS)
     if arm_health and (swinging or spec.target != TARGET or spec.target_health_pct is not None):
@@ -8344,6 +8350,7 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         raise ValueError(f'{spec.spell} hit_ratio arm casts target {unrouted}, not a unit of its scenario '
                          f'{sorted(routed_units)}')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
+    hit_ratio_swing_cast.check(records, spec)
     if spec.relocate_before_cast is not None:
         cast_spell = spec.cast_spell or spec.observe_spell
         if not any(records.field('Spell', cast_spell, f'Effect[{effect}]') == SPELL_EFFECT_CHARGE
@@ -8365,7 +8372,8 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         if not swinging:
             class_file = armed_for(class_file, records, spec.cast_spell or spec.observe_spell)
     swing_ms = (off_hand['speed_ms'] if spec.swing_hand else swing_interval(class_file)) if swinging else 0
-    learned = (*spec.learn, *spec.control.casts, *spec.treatment.casts, *spec.warmup)
+    learned = (*spec.learn, *spec.control.casts, *spec.treatment.casts, *spec.warmup,
+               *(() if spec.swing_cast is None else (spec.swing_cast,)))
     observed = [] if swinging else [{'action': 'learn', 'actor': spec.caster,
                                      'spell': spec.cast_spell or spec.observe_spell}]
     grouped = ([] if spec.ally_distance is None else [{'action': 'group', 'actor': CASTER, 'target': ALLY}]
@@ -8465,7 +8473,10 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         model['expected_delta'] = delta
     if spec.band_points is not None:
         model['band_points'] = spec.band_points
-    if spec.void_on_cast_failure:
+    if spec.swing_cast is not None:
+        model[hit_ratio_swing_cast.NAME] = spec.swing_cast
+        scenario['contract'] += hit_ratio_swing_cast.contract(spec.swing_cast, TARGET)
+    if spec.void_on_cast_failure or spec.swing_cast is not None:
         model[hit_ratio_void.NAME] = True
         scenario['contract'] += hit_ratio_void.CONTRACT
     if spec.treatment_amounts:
@@ -8572,8 +8583,8 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                                  f'arm casts and judges the second hit against '
                                  f'{(spec.second_hit_expected - 1) * 100:+g}%')
     expectation = Expectation(hit_ratio_label(spec.spell, spec.label_suffix), BEHAVIOUR_HIT_RATIO, spec.spell,
-                              spec.observe_spell, None, str(spec.expected), prose_rule(entry.quote, spec.spell),
-                              model)
+                              spec.swing_cast or spec.observe_spell, None, str(spec.expected),
+                              prose_rule(entry.quote, spec.spell), model)
     if spec.mean_ratio is None:
         return scenario, [expectation]
     option = spec.mean_ratio
@@ -8691,7 +8702,8 @@ def hit_ratio_spec(entry: dict) -> HitRatioSpec:
                         None if entry.get('second_hit_expected') is None else float(entry['second_hit_expected']),
                         entry.get('read_target'), hit_ratio_stat_slope.parse(entry.get(hit_ratio_stat_slope.NAME)),
                         hit_ratio_restore_charges(entry), hit_ratio_relocate_before_cast(entry),
-                        bool((entry.get('stated') or {}).get('additive', False)))
+                        bool((entry.get('stated') or {}).get('additive', False)),
+                        swing_cast=hit_ratio_swing_cast.parse(entry))
 
 
 def hit_ratio_relocate_before_cast(entry: dict) -> float | None:
