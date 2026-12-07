@@ -955,6 +955,83 @@
       "before_expected": 1,
       "expected": 2,
       "observe_source": "Control of no_crit_no_conduction: the Torrential Wrath 503359 lands one non-critical hit with and without the talent. The count is cumulative over the scenario: one hit before the learn, a second after it."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 806414,
+      "quote": "Increases the damage of",
+      "observe_spell": 807111,
+      "name": "Cloudsurfer (raises the Brine hit by 15 percent)",
+      "variant": "brine_hit",
+      "label_suffix": "brine_hit",
+      "expected": 1.15,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        560020,
+        804020
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          806414
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Cloudsurfer 806414 Effect[0] aura 108 (BasePoints 14 + DieSides 1 = +15%, EffectSpellClassMask[1] 128 = Brine family flags word 1): Brine hits with and without it, 823764, non-critical. Two identical parts of 40 trials pool to 80 per arm: the Brine die (667 base, 46 sides) needs about 75 trials per arm for a 99% half-width under 1 point, more than the 65 one scenario holds.",
+      "parts": 2
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 504634,
+      "quote": "Shock an enemy for",
+      "observe_spell": 504634,
+      "name": "Cloudsurfer 806414 on Shock (the Shock reading of its text)",
+      "variant": "cloudsurfer_shock",
+      "label_suffix": "cloudsurfer_shock",
+      "expected": 1.15,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 5,
+      "learn": [
+        504634
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          806414
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Cloudsurfer 806414 text without Tempest Sovereign 560020: 'Increases the damage of Shock by $s1%' ($s1 = 15). EffectSpellClassMask[1] 128 is Brine's family flags word 1 (Shock is word 0 2048): the Shock hit with and without it."
     }
   ],
   "player_observations": [],
