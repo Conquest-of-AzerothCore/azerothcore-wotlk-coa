@@ -24115,6 +24115,60 @@
       "expected_pct": 70,
       "repeats": 4,
       "observe_source": "561351 Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK BasePoints 69 + 1 = 70 ($s2). Stock pushback (Spell::Delayed) delays a cast by 500 ms per damaging hit less the reduction: Elemental Burst 802202 (2000 ms) hit once by the passive striker 1000 ms into the cast ends at 2500 ms, and at 2150 ms with the passive learned. The Necromancer Lich Essence 802988 game-time design (unhit and hit, then the passive learned, unhit and hit)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520054,
+      "variant": "leave_crit",
+      "label_suffix": "leave_crit",
+      "name": "520054 leave_crit",
+      "quote": "Increases your critical strike chance by $520768s1% for $520768d after leaving",
+      "trigger_spell": 60235,
+      "gate_spell": 520054,
+      "target": "caster",
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 3.7175,
+      "expected": 13.7175,
+      "expected_gain": 10.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520768 Effect[0] aura 290 MOD_CRIT_PERCENT, BasePoints 9 + 1 = +10 ($520768s1) for 5 s, cast on the player when Runeshroud 500288 is removed with 520054 held (AscensionRunemasterTalents.cpp OnAuraRemove): Runeshroud is set and removed at the start of each phase, and the Fire spell crit chance 3.7175 reads 13.7175 right after with the passive learned.",
+      "phase_auras": [
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707460,
+      "name": "Earthen Codex (a Palm Sigil cast grants the critical strike aura for 10 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "codex_duration",
+      "label_suffix": "codex_duration",
+      "quote": "When you active a",
+      "expected_ms": 10000,
+      "applied_aura": 707730,
+      "target": "caster",
+      "cast_spell": 805382,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "read_after_ms": 1600,
+      "observe_source": "707460 Effect[0] PROC_TRIGGER_SPELL 707730 (rev_20260927_52: any Palm Sigil cast grants it), 707730 DurationIndex 1 = 10000 ms: a real Palm Sigil: Earth 805382 cast with 707460 learned applies 707730 to the caster, which ends at 10000 ms (no attack spends its 3 charges)."
     }
   ],
   "player_observations": [],
