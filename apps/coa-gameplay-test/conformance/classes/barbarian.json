@@ -6315,6 +6315,221 @@
       "wait_ms": 5200,
       "expire_ms": 1000,
       "observe_source": "705206 Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT BasePoints 9 + 1 = +10% ($s1; Spell.dbc). The heal total of one Born in Blood 560521 (4 ticks of 5 + 0.05 x attack power, 64 per tick at attack power 1180 with AP Test 56412: 256; lane F2 scenario 14478) summed over the casts (the second cast adds its own heal to the first reading), read after Berserker Rush 561013 with Vengeance For Zul'jin 560205 learned, before and after a real learn of 705206. Each tick is scaled by 1.10 and truncated (64 -> 70), so the total reads 280 against 281.6: the tolerance 4 is the four truncations. At attack power 379 a tick (23 -> 25) is too coarse for a 5% window."
+    },
+    {
+      "spell": 560532,
+      "name": "Skull Smash (disorients an enemy player for 8 sec)",
+      "kind": "metric_delta",
+      "variant": "player_duration",
+      "label_suffix": "player_duration",
+      "quote": "Pick up a rock and hurl it at an enemy's skull, disorienting them for $d (8 sec vs players).",
+      "trigger_spell": 560532,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "measure_actor": "enemy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 560532,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7200,
+          7800
+        ],
+        "expired": [
+          8300,
+          8900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "560532 DurationIndex 64 = 40000 ms ($d), Effect[1] aura 5 SPELL_AURA_MOD_CONFUSE, Mechanic 14 (Spell.dbc). The tooltip states 8 sec against players: a PvP-flagged orc enemy player on the arm that reads players, Kobold Vermin (entry 6) on the creature arm. Spell penetration 823764 keeps the target from resisting; Energy set to 100 before the cast. Present 7500 ms after the cast, gone 8500 ms after it (F-bb-6: SpellMgr.cpp 8000 ms player limit)."
+    },
+    {
+      "spell": 560532,
+      "name": "Skull Smash (disorients a creature for 40 sec)",
+      "kind": "metric_delta",
+      "variant": "creature_duration",
+      "label_suffix": "creature_duration",
+      "quote": "Pick up a rock and hurl it at an enemy's skull, disorienting them for $d (8 sec vs players).",
+      "trigger_spell": 560532,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 560532,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 39000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          38800,
+          39400
+        ],
+        "expired": [
+          40900,
+          41600
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "560532 DurationIndex 64 = 40000 ms ($d), Effect[1] aura 5 SPELL_AURA_MOD_CONFUSE, Mechanic 14 (Spell.dbc). The tooltip states 8 sec against players: a PvP-flagged orc enemy player on the arm that reads players, Kobold Vermin (entry 6) on the creature arm. Spell penetration 823764 keeps the target from resisting; Energy set to 100 before the cast. Present 39000 ms after the cast, gone 41000 ms after it."
+    },
+    {
+      "spell": 560532,
+      "name": "Skull Smash (damage taken ends the effect)",
+      "kind": "metric_delta",
+      "variant": "damage_ends",
+      "label_suffix": "damage_ends",
+      "quote": "Damage taken will end this effect.",
+      "trigger_spell": 501034,
+      "gate_spell": 501034,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "cast_power": 100,
+      "setup_casts": [
+        560532
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 3
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560532,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_setup_stacks": [
+        {
+          "spell": 560532,
+          "actor": "dummy",
+          "stacks": 1
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 560532,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 501034,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Smash 501034 lands on the disoriented Kobold Vermin 6 in the treatment phase only (0 -> 1)"
+          }
+        ]
+      },
+      "observe_source": "560532 AuraInterruptFlags 4718594 carries bit 0x2 (damage taken) (Spell.dbc). Both phases cast Skull Smash on the dummy (setup_in_before) and read aura 560532 present before the trigger (after_setup_stacks); the control phase deals no damage, the treatment phase lands one Smash 501034 (Enrage state from cast_auras 705213), after which the aura is gone."
+    },
+    {
+      "spell": 560532,
+      "name": "Skull Smash (removes the bleed on the enemy: Rend 772 gone)",
+      "kind": "metric_delta",
+      "variant": "bleed_removed",
+      "label_suffix": "bleed_removed",
+      "quote": "$?s561314[ Removes all bleed effects on the target.][]",
+      "trigger_spell": 560532,
+      "gate_spell": 561314,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          772,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 772,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Skull Smash 560532 Effect[2] 140 FORCE_CAST triggers 560554 (Effect[0] 108 DISPEL_MECHANIC, MiscValue 15 bleed; Spell.dbc), shown by the tooltip only when 561314 is known ($?s561314). Rend 772 (Mechanic 15 bleed, periodic) is set on Kobold Vermin 6 from the caster at the start of each phase (a precondition fixture, not the subject), 561314 is learned from the start: the uncast before phase reads Rend present (1), the phase that casts Skull Smash reads it gone (0)."
     }
   ],
   "player_observations": [],
