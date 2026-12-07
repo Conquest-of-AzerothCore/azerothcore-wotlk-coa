@@ -9502,6 +9502,48 @@
       "observe_source": "712467 Effect[0] aura 71 SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL misc 126, area aura on enemies (Effect 129), BasePoints -11 + 1 = -10 ($s1; Spell.dbc). Fire spell critical strike chance (PLAYER_SPELL_CRIT_PERCENTAGE of school 2) of the PvP-flagged enemy mage before and after a real cast of the Spirit."
     },
     {
+      "spell": 712467,
+      "name": "Spirit of War (the enemy mage's spell pushback +20%)",
+      "kind": "metric_delta",
+      "variant": "enemy_pushback",
+      "label_suffix": "enemy_pushback",
+      "quote": "and increasing their spell pushback from casting by $s3%.",
+      "trigger_spell": 802450,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "enemy_player_class": 8,
+      "measure_actor": "enemy",
+      "setup_only_after": true,
+      "setup_casts": [
+        712467
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "enemy_cast_before_trigger": {
+        "spell": 116,
+        "lead_ms": 800
+      },
+      "metric": "cast_pushback_ms",
+      "fields": {},
+      "before_expected": 500,
+      "expected": 1100,
+      "expected_gain": 600,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "712467 Effect[2] aura 149 SPELL_AURA_REDUCE_PUSHBACK, area aura on enemies, BasePoints -21 + 1 = -20 ($s3; Spell.dbc). Spell::Delayed (Spell.cpp) pushes a player's cast back by 500 ms changed by that aura's percent, at most by the cast time already spent; creatures take no pushback (Unit.cpp, victim->IsPlayer()). The PvP-flagged enemy mage starts Frostbolt 116 (1300 ms, InterruptFlags 15 with PUSH_BACK) at the caster and Ancestral Strike 802450 lands 800 ms into it; cast_pushback_ms is the enemy's cumulative pushback from SMSG_SPELL_DELAYED: 500 ms without the Spirit, 600 ms more with it. Reg's Hit 984948 keeps the strike from missing."
+    },
+    {
       "spell": 712468,
       "name": "Spirit of Bloodshed (a killing blow grants Born in Blood: kill_grant)",
       "kind": "metric_delta",
