@@ -6188,6 +6188,168 @@
       "expected": 2,
       "wait_ms": 700,
       "observe_source": "Shock 504634 has CastingTimeIndex 5 (SpellCastTimes 2000 ms): read 700 ms after the cast outside a channel it has not landed (0). The read is cumulative over the scenario: the first Shock lands during the 3000 ms gap (1), the second is cast 2000 ms into a Stormflow channel and lands within 700 ms (2); a Shock that were not instant while channeling would read 1."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707905,
+      "name": "Storm Alert (fear for 15 sec after its 1800 ms cast), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "Disturb an enemy with a vision of the coming storm, fearing them for $d.",
+      "trigger_spell": 707905,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 707905,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 16300,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          16000,
+          16800
+        ],
+        "expired": [
+          16800,
+          17800
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_in_before": false,
+      "target_entry": 6
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 567533,
+      "name": "Storm Warning (Storm Alert completes 500 ms sooner)",
+      "variant": "cast_sooner",
+      "label_suffix": "cast_sooner",
+      "quote": "Reduces the cast time of Storm Alert by $/1000;S1 sec.",
+      "trigger_spell": 707905,
+      "gate_spell": 567533,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 707905,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1550,
+      "expire_ms": 16500,
+      "observe_source": "Storm Alert 707905 CastingTimeIndex 23 (1800 ms); Storm Warning 567533 Effect[0] aura 107 flat modifier misc 10 (cast time), base points -501 (die sides 1: -500 ms). Read 1550 ms after the cast starts: the fear is not yet on the dummy at 1800 ms, it is at 1300 ms.",
+      "target_entry": 6
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707905,
+      "name": "Storm Alert (a second enemy frees the first)",
+      "variant": "single_target_enemy",
+      "label_suffix": "single_target_enemy",
+      "quote": "Can only affect 1 enemy at a time.",
+      "trigger_spell": 707905,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "setup_target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        707905
+      ],
+      "setup_wait_ms": 2300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 707905,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "target_entry": 6,
+      "select_dummy": true,
+      "dummy_distance": 8
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707905,
+      "name": "Storm Alert (a big hit breaks the fear)",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        707905
+      ],
+      "setup_wait_ms": 2300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": 20000,
+      "metric": "aura",
+      "fields": {
+        "spell": 707905,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "target_entry": 6
     }
   ],
   "player_observations": [],
