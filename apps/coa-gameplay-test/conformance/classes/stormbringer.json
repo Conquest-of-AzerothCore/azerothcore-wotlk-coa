@@ -7781,6 +7781,49 @@
         "increments": true,
         "zero_base_before": true
       }
+    },
+    {
+      "spell": 800099,
+      "name": "Ride the Lightning (depletes 40 Static)",
+      "kind": "metric_delta",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 40 Static",
+      "trigger_spell": 800099,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ride the Lightning 800099 tooltip 'Depletes 40 Static' (cost rule 40 stacks, CasterAuraSpell 573249, AscensionCustomResourceData.h:499-530, cast_auras 800099): Static 100 and marker 573249 set in each phase; the before phase reads 100 uncast, the after phase casts at the caster and reads 500 ms later: loss 40, 60 left.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
