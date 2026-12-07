@@ -47,8 +47,15 @@
   "log_queries": {},
   "alternate_weapons": [],
   "off_hand_weapons": [],
-  "known_auras": [],
-  "probe_auras": [],
+  "known_auras": [
+    887004
+  ],
+  "probe_auras": [
+    887034,
+    887035,
+    887036,
+    887104
+  ],
   "extra_spells": [
     {
       "spell": 500038,
@@ -256,7 +263,530 @@
   "dual_target_effects": [],
   "target_aura_gates": [],
   "learned_hits": [],
-  "cast_auras": [],
+  "cast_auras": [
+    {
+      "spell": 500039,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Kiss of the Clouds 500039 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 500041,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681126
+      ],
+      "reason": "Body of Lightning 500041 depletes 25 Static (803102): the cost rule requires 25 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681126, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 681126 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501395,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        707050
+      ],
+      "reason": "Call Lightning 501395 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501415,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        707050
+      ],
+      "reason": "Conjure Storm 501415 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501416,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        707050
+      ],
+      "reason": "Conjure Storm 501416 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501417,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        707050
+      ],
+      "reason": "Conjure Storm 501417 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501418,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        707050
+      ],
+      "reason": "Conjure Storm 501418 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501419,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        707050
+      ],
+      "reason": "Conjure Storm 501419 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501420,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        707050
+      ],
+      "reason": "Conjure Storm 501420 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501442,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Kiss of the Clouds 501442 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501443,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Kiss of the Clouds 501443 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501444,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Kiss of the Clouds 501444 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501445,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Kiss of the Clouds 501445 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501446,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Kiss of the Clouds 501446 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501469,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681126
+      ],
+      "reason": "Invigorating Surge 501469 depletes 25 Static (803102): the cost rule requires 25 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681126, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 681126 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501470,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681126
+      ],
+      "reason": "Invigorating Surge 501470 depletes 25 Static (803102): the cost rule requires 25 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681126, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 681126 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501471,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681126
+      ],
+      "reason": "Invigorating Surge 501471 depletes 25 Static (803102): the cost rule requires 25 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681126, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 681126 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501472,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681126
+      ],
+      "reason": "Invigorating Surge 501472 depletes 25 Static (803102): the cost rule requires 25 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681126, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 681126 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501473,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681126
+      ],
+      "reason": "Invigorating Surge 501473 depletes 25 Static (803102): the cost rule requires 25 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681126, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 681126 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501474,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681126
+      ],
+      "reason": "Invigorating Surge 501474 depletes 25 Static (803102): the cost rule requires 25 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681126, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 681126 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 501475,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681126
+      ],
+      "reason": "Invigorating Surge 501475 depletes 25 Static (803102): the cost rule requires 25 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681126, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 681126 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 532751,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        707050
+      ],
+      "reason": "Stormfury 532751 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_CASTER_AURASTATE (22); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 567555,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681016
+      ],
+      "reason": "Stormflow 567555 depletes 20 Static (803102): the cost rule requires 20 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681016, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 681016 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 572861,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681016
+      ],
+      "reason": "Stormflow 572861 depletes 20 Static (803102): the cost rule requires 20 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681016, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_CASTER_AURASTATE (22); setting [803102, 100] then 681016 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 572862,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681016
+      ],
+      "reason": "Stormflow 572862 depletes 20 Static (803102): the cost rule requires 20 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681016, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_CASTER_AURASTATE (22); setting [803102, 100] then 681016 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 572863,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681016
+      ],
+      "reason": "Stormflow 572863 depletes 20 Static (803102): the cost rule requires 20 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681016, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_CASTER_AURASTATE (22); setting [803102, 100] then 681016 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 572864,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681016
+      ],
+      "reason": "Stormflow 572864 depletes 20 Static (803102): the cost rule requires 20 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681016, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_CASTER_AURASTATE (22); setting [803102, 100] then 681016 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 572865,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681016
+      ],
+      "reason": "Stormflow 572865 depletes 20 Static (803102): the cost rule requires 20 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681016, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_CASTER_AURASTATE (22); setting [803102, 100] then 681016 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 572866,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681016
+      ],
+      "reason": "Stormflow 572866 depletes 20 Static (803102): the cost rule requires 20 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681016, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_CASTER_AURASTATE (22); setting [803102, 100] then 681016 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 572867,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681016
+      ],
+      "reason": "Stormflow 572867 depletes 20 Static (803102): the cost rule requires 20 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681016, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_CASTER_AURASTATE (22); setting [803102, 100] then 681016 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 705672,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681016
+      ],
+      "reason": "Exhale 705672 depletes 20 Static (803102): the cost rule requires 20 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681016, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 681016 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 706625,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        707050
+      ],
+      "reason": "Unshackle 706625 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 707543,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        706668
+      ],
+      "reason": "Flurry 707543 depletes 10 Static (803102): the cost rule requires 10 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 706668, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 706668 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 800099,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Ride the Lightning 800099 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 800227,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        707050
+      ],
+      "reason": "Conjure Storm 800227 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 804035,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681016
+      ],
+      "reason": "Tailwind 804035 depletes 20 Static (803102): the cost rule requires 20 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681016, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 681016 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 804830,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Skyfall 804830 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 806124,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Aerodynamics 806124 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 806430,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Aerodynamics 806430 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 806431,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Aerodynamics 806431 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 806432,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Aerodynamics 806432 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 806433,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Aerodynamics 806433 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 806434,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Aerodynamics 806434 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 806435,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Aerodynamics 806435 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 806436,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        573249
+      ],
+      "reason": "Aerodynamics 806436 depletes 40 Static (803102): the cost rule requires 40 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 573249, which the server strips when Static is below its threshold; no cast failure was recorded at C0 for this rank; setting [803102, 100] then 573249 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 807259,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        681016
+      ],
+      "reason": "Discharge 807259 depletes 20 Static (803102): the cost rule requires 20 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 681016, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_CASTER_AURASTATE (22); setting [803102, 100] then 681016 before each cast keeps both valid, a precondition fixture."
+    },
+    {
+      "spell": 807716,
+      "auras": [
+        [
+          803102,
+          100
+        ],
+        707050
+      ],
+      "reason": "Deluge 807716 depletes 50 Static (803102): the cost rule requires 50 stacks (AscensionCustomResourceData.h:499-530) and its CasterAuraSpell is 707050, which the server strips when Static is below its threshold; the C0 cast failed SPELL_FAILED_NO_POWER (85); setting [803102, 100] then 707050 before each cast keeps both valid, a precondition fixture."
+    }
+  ],
+  "base_mana": {
+    "power": 0,
+    "value": 1535,
+    "source": "player_class_stats class 16 level 60 BaseMana 1535, read in acore_world of the in-RAM test MySQL (port 3706; the coa_test_* worlds also hold 1535) on 2026-12-07; set before every cast of a rank whose cost is a percentage of base mana (hits.base_mana_steps)"
+  },
   "hit_casts": [],
   "weapon_sets": {
     "Lightning": {
