@@ -938,7 +938,8 @@ class HourEndAcceleratedCapTest(unittest.TestCase):
 
 def load_tests(loader, tests, pattern):
     from importlib import import_module
-    tests.addTests(loader.loadTestsFromModule(import_module('test_school_lockout_cast_end')))
+    for name in ('test_school_lockout_cast_end', 'test_school_lockout_talent_arm'):
+        tests.addTests(loader.loadTestsFromModule(import_module(name)))
     return tests
 
 

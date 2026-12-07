@@ -333,13 +333,61 @@ def shares_proc_spell(class_file: dict, entry: dict) -> bool:
               if same_roll(entry, other) and other.get('proc_spell') == entry['proc_spell']) > 1
 
 
-def chance_modifiers(entry: dict) -> tuple[tuple[int, str], ...]:
+def chance_modifier_item(item) -> bool:
+    if not isinstance(item, list | tuple):
+        return False
+    if len(item) == 2:
+        return isinstance(item[0], int) and isinstance(item[1], str)
+    return len(item) == 3 and all(type(part) is int and part > 0 for part in item[:2]) \
+        and type(item[2]) is int and item[2] in EFFECTS
+
+
+def chance_modifiers(entry: dict) -> tuple[tuple[int, str | tuple[int, int]], ...]:
     raw = entry.get('chance_modifiers', ())
-    if not isinstance(raw, list | tuple) or not all(
-            isinstance(pair, list | tuple) and len(pair) == 2 and isinstance(pair[0], int)
-            and isinstance(pair[1], str) for pair in raw):
-        raise ValueError(f'Proc {entry["aura"]} chance_modifiers must list [spell, tooltip token] pairs')
-    return tuple((spell, token) for spell, token in raw)
+    if not isinstance(raw, list | tuple) or not all(chance_modifier_item(item) for item in raw):
+        raise ValueError(f'Proc {entry["aura"]} chance_modifiers must list [spell, tooltip token] pairs or [held or '
+                         f'learned spell, points spell, effect index] triples')
+    return tuple((item[0], item[1]) if len(item) == 2 else (item[0], (item[1], item[2])) for item in raw)
+
+
+def token_modifiers(entry: dict) -> tuple[tuple[int, str], ...]:
+    return tuple((spell, source) for spell, source in chance_modifiers(entry) if isinstance(source, str))
+
+
+def held_modifier_stacks(entry: dict, spell: int) -> int | None:
+    return next((aura['stacks'] for aura in entry.get('attempt_auras', [])
+                 if aura['spell'] == spell and 'target' not in aura), None)
+
+
+def learned_modifiers(entry: dict) -> list[int]:
+    return [spell for spell, source in chance_modifiers(entry)
+            if isinstance(source, str) or held_modifier_stacks(entry, spell) is None]
+
+
+def dbc_modifier_points(class_file: dict, entry: dict, spell: int, points_spell: int, effect: int) -> dict:
+    from hits import effect_points
+    records = records_of(class_file)
+    where = f'Proc {entry["aura"]} chance modifier {spell}: {points_spell} Effect[{effect}]'
+    aura = records.field('Spell', points_spell, f'EffectApplyAuraName[{effect}]')
+    modifier = records.field('Spell', points_spell, f'EffectMiscValue[{effect}]')
+    if aura != ADD_FLAT_MODIFIER or modifier != SPELLMOD_CHANCE_OF_SUCCESS:
+        raise ValueError(f'{where} is aura {aura} on modifier {modifier}, not a flat SPELLMOD_CHANCE_OF_SUCCESS '
+                         f'modifier')
+    if records.field('Spell', points_spell, f'EffectRealPointsPerLevel[{effect}]') \
+            or records.field('Spell', points_spell, f'EffectDieSides[{effect}]') > 1:
+        raise ValueError(f'{where} scales with level or rolls dice; its points are not one DBC value')
+    stacks = held_modifier_stacks(entry, spell)
+    limit = records.field('Spell', spell, 'StackAmount')
+    if stacks is not None and (stacks < 1 or (limit and stacks > limit)):
+        raise ValueError(f'{where}: the attempt aura holds {spell} at {stacks} stacks, not 1 to its StackAmount')
+    points = effect_points(records, points_spell, effect, reference_caster(class_file).level)
+    return {'spell': spell, 'points_spell': points_spell, 'effect': effect, 'stacks': stacks or 1,
+            'held': stacks is not None, 'points': points * (stacks or 1)}
+
+
+def dbc_modifiers(class_file: dict, entry: dict) -> list[dict]:
+    return [dbc_modifier_points(class_file, entry, spell, *source) for spell, source in chance_modifiers(entry)
+            if not isinstance(source, str)]
 
 
 def modifier_key(entry: dict) -> tuple:
@@ -376,8 +424,8 @@ def modifier_shown(class_file: dict, entry: dict, spell: int, token: str) -> tup
 
 def modifier_points(class_file: dict, entry: dict) -> float:
     records = records_of(class_file)
-    points = 0.0
-    for spell, token in chance_modifiers(entry):
+    points = float(sum(modifier['points'] for modifier in dbc_modifiers(class_file, entry)))
+    for spell, token in token_modifiers(entry):
         value, effect, _ = modifier_shown(class_file, entry, spell, token)
         aura = records.field('Spell', spell, f'EffectApplyAuraName[{effect}]')
         modifier = records.field('Spell', spell, f'EffectMiscValue[{effect}]')
@@ -389,7 +437,7 @@ def modifier_points(class_file: dict, entry: dict) -> float:
 
 
 def modifier_tooltips(class_file: dict, entry: dict) -> dict:
-    shown = {str(spell): modifier_shown(class_file, entry, spell, token)[2] for spell, token in chance_modifiers(entry)}
+    shown = {str(spell): modifier_shown(class_file, entry, spell, token)[2] for spell, token in token_modifiers(entry)}
     borrowed = {spell: tooltip for spell, tooltip in shown.items() if tooltip != int(spell)}
     return {'chance_modifier_tooltips': borrowed} if borrowed else {}
 
@@ -598,7 +646,7 @@ def attack_baseline_steps(class_file: dict, entry: dict, plan: ProcPlan) -> list
 
 
 def aura_steps(entry: dict, class_file: dict | None = None) -> list[dict]:
-    modifiers = [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell, _ in chance_modifiers(entry)]
+    modifiers = [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned_modifiers(entry)]
     if applied_by(entry) is not None:
         return [{'action': 'set_aura', 'actor': CASTER, 'spell': entry['aura'], 'stacks': 1}] + modifiers
     steps = [{'action': 'learn', 'actor': CASTER, 'spell': entry['aura']}] + modifiers
@@ -1806,8 +1854,10 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
              'scheduled_attempts': plan.scheduled, 'part_attempts': plan.per_part * streams,
              'attempt_ms': plan.attempt_ms,
              'trigger': dict(entry['trigger']), 'proc_spell': entry['proc_spell'],
-             **chance_model(entry), **({'chance_modifiers': [list(pair) for pair in chance_modifiers(entry)]}
-                                        if chance_modifiers(entry) else {}), **modifier_tooltips(class_file, entry),
+             **chance_model(entry), **({'chance_modifiers': [list(pair) for pair in token_modifiers(entry)]}
+                                        if token_modifiers(entry) else {}), **modifier_tooltips(class_file, entry),
+             **({'chance_modifier_points': dbc_modifiers(class_file, entry)} if dbc_modifiers(class_file, entry)
+                else {}),
              **per_stack_model(class_file, entry),
              'event_metric': entry['event_metric'], 'events_per_proc': entry.get('events_per_proc', 1),
              'measurements': labels, 'event_labels': event_labels(entry, plan),
