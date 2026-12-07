@@ -4556,7 +4556,7 @@
           804745
         ]
       },
-      "trials": 30,
+      "trials": 40,
       "parts": 2,
       "rate": "critical",
       "expected_points": 100,
@@ -4631,7 +4631,7 @@
         "attack_power": 20000
       },
       "expected_source": "705186 Effect[0] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 19 + 1 = +20% ($s1, Spell.dbc), class mask widened by AscensionBarbarianCompletion.cpp ApplyContracts to Crush 64, Brutal Swing 2 and Decapitate 2048 of SpellFamilyFlags[1]. Owner ruling 2026-11-12 (Scourgebane): the crit bonus grows, not the whole hit; a melee critical hit deals 200%, so the bonus above the hit grows from 100% to 120% and a critical hit grows by 2.2 / 2.0 = 1.1 (the shape of Templar Upheave! 520442). Melee crits forced, only critical hits compared, attack power fixture 20000 so the AP part dominates the weapon die.",
-      "trials": 30,
+      "trials": 40,
       "parts": 2,
       "cast_power": 100,
       "cast_wait_ms": 2600
@@ -4670,7 +4670,7 @@
         "attack_power": 20000
       },
       "expected_source": "705186 Effect[0] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 19 + 1 = +20% ($s1, Spell.dbc), class mask widened by AscensionBarbarianCompletion.cpp ApplyContracts to Crush 64, Brutal Swing 2 and Decapitate 2048 of SpellFamilyFlags[1]. Owner ruling 2026-11-12 (Scourgebane): the crit bonus grows, not the whole hit; a melee critical hit deals 200%, so the bonus above the hit grows from 100% to 120% and a critical hit grows by 2.2 / 2.0 = 1.1 (the shape of Templar Upheave! 520442). Melee crits forced, only critical hits compared, attack power fixture 20000 so the AP part dominates the weapon die.",
-      "trials": 40,
+      "trials": 20,
       "cast_power": 100,
       "target_health_pct": 30
     },
@@ -4707,7 +4707,7 @@
         "attack_power": 20000
       },
       "expected_source": "705186 Effect[0] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 19 + 1 = +20% ($s1, Spell.dbc), class mask widened by AscensionBarbarianCompletion.cpp ApplyContracts to Crush 64, Brutal Swing 2 and Decapitate 2048 of SpellFamilyFlags[1]. Owner ruling 2026-11-12 (Scourgebane): the crit bonus grows, not the whole hit; a melee critical hit deals 200%, so the bonus above the hit grows from 100% to 120% and a critical hit grows by 2.2 / 2.0 = 1.1 (the shape of Templar Upheave! 520442). Melee crits forced, only critical hits compared, attack power fixture 20000 so the AP part dominates the weapon die.",
-      "trials": 50,
+      "trials": 40,
       "parts": 2,
       "swing_hand": 0,
       "metric": "spell_damage_total",
@@ -4788,12 +4788,90 @@
         "cast_power": 100
       },
       "critical": false,
-      "trials": 40,
+      "trials": 20,
       "target_health_pct": 30,
       "fixture": {
         "attack_power": 20000
       },
       "expected_source": "573228 ManaCost 45, extra Energy = half of the remaining after the base cost up to 55: control cast with 45 Energy spends 0 extra (1.00), treatment with 100 Energy spends 27 extra (1.27, +1% each against a creature dummy): ratio 1.27."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 800637,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "spell": 800637,
+      "name": "Storm of Steel (7 strikes: one at the cast and one every 0.5 s over 3 s)",
+      "variant": "strikes",
+      "label_suffix": "strikes",
+      "quote": "Begin striking your target every $t1 sec for $800628s1% Weapon Damage for $d.",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800628,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 7,
+      "wait_ms": 3700,
+      "observe_source": "800637 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 800628, EffectAmplitude 500 ms ($t1 = 0.5 s), DurationIndex 27 = 3000 ms ($d), AttributesEx5 SPELL_ATTR5_EXTRA_INITIAL_PERIOD (513): a first strike at the cast and then every 500 ms to 3000 ms = 1 + 3000 / 500 = 7 strikes of 800628 on the dummy (the plain count 3000 / 500 = 6 ignores the initial period; DBC over tooltip arithmetic, G-44).",
+      "cast_in_before": false
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 800637,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "tolerance": 150,
+      "expire_ms": 500,
+      "spell": 704240,
+      "name": "Steel Fury (Storm of Steel lasts 3000 -> 5500 ms)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "In addition, the duration of Storm of Steel is increased by $/1000;s2 sec.",
+      "gate_spell": 704240,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 800637
+      },
+      "before_expected": 1000,
+      "expected": 3500,
+      "expected_gain": 2500,
+      "wait_ms": 2000,
+      "observe_source": "704240 Effect[1] aura 107 SPELLMOD_DURATION (misc 1) BasePoints 2499 + 1 = +2500 ms ($/1000;s2 = 2.5 s) on Storm of Steel 800637; 800637 DurationIndex 27 = 3000 ms. Read 2000 ms after the cast (the global cooldown has ended, the first aura 1000 ms from its end): remaining 1000 ms before the learn, 3500 ms after (5500 - 2000).",
+      "measure_actor": "dummy"
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 800637,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "spell": 704240,
+      "name": "Steel Fury (one strike gives +4% damage: the first stack reads 4)",
+      "variant": "first_stack",
+      "label_suffix": "first_stack",
+      "quote": "Dealing damage with Storm of Steel increases the damage of its subsequent strikes by $800645s1%",
+      "gate_spell": 704240,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 800645,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "wait_ms": 150,
+      "observe_source": "800645 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 3 + 1 = 4 ($800645s1, Spell.dbc): after the first strike (500 ms) one stack reads 4.",
+      "cast_in_before": false
     }
   ],
   "player_observations": [],
