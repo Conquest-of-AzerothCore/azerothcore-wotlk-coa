@@ -9472,6 +9472,40 @@
       "observe_source": "707764 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT misc 127 (all schools), area aura on enemies (Effect 129), BasePoints 14 + 1 = +15% ($s1; Spell.dbc). Spell::CalcPowerCost of Fireball 25306 (19% of base mana) on the PvP-flagged enemy player (a mage) before (230, the reference enemy mage at level 60) and after a real cast of the Spirit (230 x 1.15 = 264.5, cost rounding within 1)."
     },
     {
+      "spell": 707764,
+      "name": "Spirit of Conflict (the enemy mage spends 15% more mana on Arcane Explosion)",
+      "kind": "metric_delta",
+      "variant": "enemy_spend",
+      "label_suffix": "enemy_spend",
+      "quote": "Your spirit feeds on the clash of combat, increasing the resource costs of nearby enemies by $s1%",
+      "trigger_spell": 707764,
+      "target": "caster",
+      "enemy_player_race": 2,
+      "enemy_player_class": 8,
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "enemy_casts": [
+        10202
+      ],
+      "enemy_casts_in_before": true,
+      "enemy_cast_wait_ms": 500,
+      "enemy_regeneration_off": true,
+      "enemy_power": [
+        0,
+        1000
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 734,
+      "expected": 694.1,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "707764 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT misc 127 (all schools), area aura on enemies (Effect 129), BasePoints 14 + 1 = +15% ($s1; Spell.dbc). The PvP-flagged enemy player (a level 60 mage, regeneration off) has its mana set to 1000 at the start of each phase and casts Arcane Explosion 10202 (instant, TargetA 22 around itself, Arcane, ManaCostPercentage 22): SpellInfo::CalcPowerCost takes 22% of the base mana 1213 (player_class_stats (8, 60); 19% of it is the 230 Fireball cost of the enemy_cost entry) = 266, so the uncast before phase reads 1000 - 266 = 734 mana; after a real cast of the Spirit the cost is int32(266 x 1.15) = 305, read 695 against 1000 - 266 x 1.15 = 694.1 within 1 (the cost truncates)."
+    },
+    {
       "spell": 712467,
       "name": "Spirit of War (the enemy mage's Fire spell critical strike chance -10)",
       "kind": "metric_delta",
