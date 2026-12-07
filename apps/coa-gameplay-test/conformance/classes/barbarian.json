@@ -10207,6 +10207,929 @@
       "cast_spell": 805810,
       "cast_target": "ally",
       "observe_source": "805810 DurationIndex 30 = 1800000 ms ($d; Spell.dbc). Real cast of 805810 at the grouped ally: absent before, present right after, and the expiry pair brackets 1800000 ms on the accelerated clock (Bloodsoaked Offering 572403 uses the same read)."
+    },
+    {
+      "spell": 500453,
+      "name": "Barbaric Whirl (135% weapon damage plus 53) at the reference attack power 379",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "dealing $s1% Weapon Damage plus $s2.",
+      "trigger_spell": 500453,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500453,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 310.32,
+      "tolerance": 25.12,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500453 Effect[0] 31 WEAPON_PERCENT_DAMAGE BasePoints 134 + 1 = 135% ($s1), Effect[1] 121 NORMALIZED_WEAPON_DMG BasePoints 52 + 1 = 53 ($s2), no per-level term (Spell.dbc). Class file weapon item 2531 (2H melee 90.86-127.3, normalized speed 3.3 s) with the reference attack power 379 (reference_stats): normalized weapon roll = 90.86..127.3 + AP / 14 x 3.3. Class tuning 887000 (+6%) and the dummy's armor 528 at level 60 (kept 5500 / (5500 + 528) = 0.9124, Unit::CalcArmorReducedDamage); 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. Bounds are the model's min and max, widened by 1. (1.35 x W + 53) x 1.06 x 0.9124 over W = 180.2..216.6. Fails the weapon alone, a missing flat part and a doubled one."
+    },
+    {
+      "spell": 500453,
+      "name": "Barbaric Whirl (135% weapon damage plus 53) at +20000 attack power",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "dealing $s1% Weapon Damage plus $s2.",
+      "trigger_spell": 500453,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500453,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6465.56,
+      "tolerance": 31.28,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same entry at AP 379 + 20000 = 20379: W = 6431..6467 so the percent part dominates (1.35 x W + 53) x 0.9672 and a 100% or 170% reading fails. Class file weapon item 2531 (2H melee 90.86-127.3, normalized speed 3.3 s) with the reference attack power 379 (reference_stats): normalized weapon roll = 90.86..127.3 + AP / 14 x 3.3. Class tuning 887000 (+6%) and the dummy's armor 528 at level 60 (kept 5500 / (5500 + 528) = 0.9124, Unit::CalcArmorReducedDamage); 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. Bounds are the model's min and max, widened by 1. ",
+      "player_attack_power": 20000
+    },
+    {
+      "spell": 500453,
+      "name": "Barbaric Whirl (strikes up to 5 nearby enemies)",
+      "variant": "targets",
+      "label_suffix": "targets",
+      "kind": "metric_delta",
+      "quote": "Whirl in a barbaric fury, striking up to $i nearby enemies with both weapons,",
+      "area_dummies": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "before_expected": 0,
+      "expected": 5,
+      "trigger_spell": 500453,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500453,
+        "target": "dummy"
+      },
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "observe_source": "500453 MaxAffectedTargets 5 ($i), Effect[0] and Effect[1] target 22 SRC_CASTER with 15 UNIT_SRC_AREA_ENEMY over SpellRadius 14 (8 yd) (Spell.dbc). Nine dummies stand 3 yd from the caster, all inside 8 yd; the damage events of 500453 summed over the nine read 5. 823764 keeps resists out, 16255 = -100 keeps crits out.",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 504916,
+      "name": "Whirling Advance (71..84 plus 0.15 attack power) at the reference attack power 379",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Whirl forward, dealing ${$m1+0+$AP*.15} Physical damage to enemies in your way.",
+      "trigger_spell": 504916,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504916,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 129.94,
+      "tolerance": 7.42,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504916 Effect[0] SCHOOL_DAMAGE BasePoints 70 + die 14 = 71..84 ($m1), attack power term 0.15 (spell_bonus_data 500919 ap_bonus 0.15, rev_20260906_01_barbarian_damage_coefficients.sql, tooltip $AP*.15), Effect[1] 149 CHARGE. Class tuning 887000 (+6%), dummy armor 528 (kept 0.9124), 823764 and 16255 = -100 keep resists and crits out. The dummy stands 15 yd ahead (layout of Dauntless refund). Bounds are the model min and max widened by 1: (71..84 + 0.15 x AP) x 1.06 x 0.9124. Reference attack power 379.",
+      "dummy_distance": 15
+    },
+    {
+      "spell": 504916,
+      "name": "Whirling Advance (71..84 plus 0.15 attack power) at +20000 attack power",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Whirl forward, dealing ${$m1+0+$AP*.15} Physical damage to enemies in your way.",
+      "trigger_spell": 504916,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504916,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3031.4,
+      "tolerance": 10.32,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504916 Effect[0] SCHOOL_DAMAGE BasePoints 70 + die 14 = 71..84 ($m1), attack power term 0.15 (spell_bonus_data 500919 ap_bonus 0.15, rev_20260906_01_barbarian_damage_coefficients.sql, tooltip $AP*.15), Effect[1] 149 CHARGE. Class tuning 887000 (+6%), dummy armor 528 (kept 0.9124), 823764 and 16255 = -100 keep resists and crits out. The dummy stands 15 yd ahead (layout of Dauntless refund). Bounds are the model min and max widened by 1: (71..84 + 0.15 x AP) x 1.06 x 0.9124. Attack power 379 + 20000: 0.15 x AP = 3057, so a 0.10 or 0.20 term fails.",
+      "player_attack_power": 20000,
+      "dummy_distance": 15
+    },
+    {
+      "spell": 520711,
+      "name": "Headbutt (200..233 plus 0.375 attack power) at the reference attack power 379",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Savagely headbutt an enemy, dealing ${$m2+0+$AP*0.375} Physical damage,",
+      "trigger_spell": 520711,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520711,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 346.85,
+      "tolerance": 17.32,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520711 Effect[1] SCHOOL_DAMAGE BasePoints 199 + die 34 = 200..233 ($m2), attack power term 0.375 (spell_bonus_data 520523 ap_bonus 0.375, tooltip $AP*0.375), cost 20% of base Energy (cast_power 100 covers it). Class tuning 887000 (+6%), dummy armor 528 (kept 0.9124), 823764 and 16255 = -100. Bounds are the model min and max widened by 1. Reference attack power 379."
+    },
+    {
+      "spell": 520711,
+      "name": "Headbutt (200..233 plus 0.375 attack power) at +20000 attack power",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Savagely headbutt an enemy, dealing ${$m2+0+$AP*0.375} Physical damage,",
+      "trigger_spell": 520711,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520711,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 7600.49,
+      "tolerance": 24.57,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520711 Effect[1] SCHOOL_DAMAGE BasePoints 199 + die 34 = 200..233 ($m2), attack power term 0.375 (spell_bonus_data 520523 ap_bonus 0.375, tooltip $AP*0.375), cost 20% of base Energy (cast_power 100 covers it). Class tuning 887000 (+6%), dummy armor 528 (kept 0.9124), 823764 and 16255 = -100. Bounds are the model min and max widened by 1. Attack power 379 + 20000: 0.375 x AP = 7642, so a 0.25 or 0.5 term fails.",
+      "player_attack_power": 20000
+    },
+    {
+      "spell": 501034,
+      "name": "Smash (165% of the weapon roll plus 232, reference attack power)",
+      "kind": "metric_delta",
+      "variant": "weapon_base",
+      "label_suffix": "weapon_base",
+      "quote": "Smash an enemy with both weapons for $s3% Weapon Damage,",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501034,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 686.86,
+      "tolerance": 30.79,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "501034 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 231 + 1 = 232 ($m1, main hand), Effect[2] 31 WEAPON_PERCENT_DAMAGE BasePoints 164 + 1 = 165% ($s3). Effect[0] comes before Effect[2], so the engine adds the flat to the roll before the percent (SpellEffects.cpp:4749-4766, ADR 0010 DBC order; Spell::EffectWeaponDmg): 1.65 x (W + 232). Requires Enraged: neutral Enrage 705213 on the caster in both phases (cast_auras). The Brutality 2H set has no off-hand, so the triggered off-hand Smash 578284 does not strike. Class file weapon item 2531 (2H melee 90.86-127.3, normalized speed 3.3 s) with the reference attack power 379 (reference_stats): normalized weapon roll = 90.86..127.3 + AP / 14 x 3.3. Class tuning 887000 (+6%) and the dummy's armor 528 at level 60 (kept 5500 / (5500 + 528) = 0.9124, Unit::CalcArmorReducedDamage); 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. Bounds are the model's min and max, widened by 1. "
+    },
+    {
+      "spell": 501034,
+      "name": "Smash (165% of the weapon roll at +20000 attack power)",
+      "kind": "metric_delta",
+      "variant": "weapon_ap",
+      "label_suffix": "weapon_ap",
+      "quote": "Smash an enemy with both weapons for $s3% Weapon Damage,",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501034,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8209.93,
+      "tolerance": 38.31,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "501034 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 231 + 1 = 232 ($m1, main hand), Effect[2] 31 WEAPON_PERCENT_DAMAGE BasePoints 164 + 1 = 165% ($s3). Effect[0] comes before Effect[2], so the engine adds the flat to the roll before the percent (SpellEffects.cpp:4749-4766, ADR 0010 DBC order; Spell::EffectWeaponDmg): 1.65 x (W + 232). Requires Enraged: neutral Enrage 705213 on the caster in both phases (cast_auras). The Brutality 2H set has no off-hand, so the triggered off-hand Smash 578284 does not strike. Class file weapon item 2531 (2H melee 90.86-127.3, normalized speed 3.3 s) with the reference attack power 379 (reference_stats): normalized weapon roll = 90.86..127.3 + AP / 14 x 3.3. Class tuning 887000 (+6%) and the dummy's armor 528 at level 60 (kept 5500 / (5500 + 528) = 0.9124, Unit::CalcArmorReducedDamage); 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. Bounds are the model's min and max, widened by 1. ",
+      "player_attack_power": 20000
+    },
+    {
+      "spell": 572614,
+      "name": "Throw Weapon (125% of the ranged roll plus 161, reference ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Throw your ranged weapon at an enemy dealing $s2% Ranged Weapon Damage plus ${$m1+0} Physical damage.",
+      "trigger_spell": 572614,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572614,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 296.92,
+      "tolerance": 19.45,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572614 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 160 + 1 = 161 ($m1), Effect[1] 31 WEAPON_PERCENT_DAMAGE BasePoints 124 + 1 = 125% ($s2); the flat comes first in effect order, so the engine adds it to the ranged roll before the percent (SpellEffects.cpp:4749-4766, ADR 0010 DBC order, Quick Shot 572732 precedent). Class file ranged item 29010 (33-63, normalized speed 2.8), reference ranged attack power 183: W = 33..63 + RAP / 14 x 2.8. Class tuning 887000 (+6%), dummy armor 528 (kept 0.9124), 823764 and 16255 = -100. The dummy stands 10 yd away (SpellRange 54). ",
+      "dummy_distance": 10
+    },
+    {
+      "spell": 572614,
+      "name": "Throw Weapon (125% of the ranged roll at +20000 ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Throw your ranged weapon at an enemy dealing $s2% Ranged Weapon Damage plus ${$m1+0} Physical damage.",
+      "trigger_spell": 572614,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572614,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5132.68,
+      "tolerance": 24.28,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572614 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 160 + 1 = 161 ($m1), Effect[1] 31 WEAPON_PERCENT_DAMAGE BasePoints 124 + 1 = 125% ($s2); the flat comes first in effect order, so the engine adds it to the ranged roll before the percent (SpellEffects.cpp:4749-4766, ADR 0010 DBC order, Quick Shot 572732 precedent). Class file ranged item 29010 (33-63, normalized speed 2.8), reference ranged attack power 183: W = 33..63 + RAP / 14 x 2.8. Class tuning 887000 (+6%), dummy armor 528 (kept 0.9124), 823764 and 16255 = -100. The dummy stands 10 yd away (SpellRange 54). ",
+      "dummy_distance": 10,
+      "player_ranged_attack_power": 20000
+    },
+    {
+      "spell": 705222,
+      "name": "Beheader (a Decapitate kill refunds 100% of maximum Energy: 27.5 left -> 100)",
+      "kind": "metric_delta",
+      "variant": "refund",
+      "label_suffix": "refund",
+      "quote": "Scoring a kill blow with Decapitate now refunds 100% of your maximum Energy.",
+      "trigger_spell": 573228,
+      "gate_spell": 705222,
+      "target": "dummy",
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "cast_in_before": false,
+      "phase_target_health_pct": [
+        30,
+        29
+      ],
+      "after_target_health": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 100,
+      "expected": 100,
+      "tolerance": 0.5,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "573228 Decapitate (TargetAuraState 13, below 35% health): base cost 45 Energy, then half of the remaining Energy (Description: 'consumes half of your remaining Energy, up to $s3 additional Energy'): 100 - 45 = 55, half of 55 = 27.5, so 27 or 28 Energy are left without a kill (control: the dummy at 30% survives the hit, Beheader not yet learned). Beheader 705222 Description: a kill blow with Decapitate refunds 100% of the maximum Energy; the base maximum is 100 (class file base_energy), so the after phase (dummy at 1 health, the cast kills it) reads 100. Energy is set to 100 before each cast, regeneration off. The refund is one set-to-maximum, not an energize log (AscensionClassMechanics12To17.cpp RestoreAllEnergy), so the number of gains is not separately readable (gaps.md)."
+    },
+    {
+      "spell": 807948,
+      "name": "Grisly Meal (consuming the meat heals 60% of maximum health over 10 s)",
+      "kind": "metric_delta",
+      "variant": "consume",
+      "label_suffix": "consume",
+      "quote": "After you kill an enemy that yields experience or honor, you can use this ability to consume its meat, regaining $o1% of your health over $d.",
+      "trigger_spell": 807948,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "caster_health_pct": 10,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          804755,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 807948,
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "before_expected": 0,
+      "expected": 0.6,
+      "tolerance": 0.01,
+      "wait_ms": 11000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807948 Effect[0] aura 20 (OBS_MOD_HEALTH) BasePoints 5 + 1 = 6 per 1000 ms for DurationIndex 1 (10 s): $o1 = 60% of maximum health over $d = 10 s (Spell.dbc). The caster holds Grisly Meal's CasterAuraSpell 804755 (the aura a qualifying kill grants, AscensionBarbarianEvents.cpp:417-420; set as a precondition fixture, the kill side is a separate claim), is at 10% health out of combat, regeneration off; the heal total of 807948 over its duration divided by maximum health reads 0.60."
+    },
+    {
+      "spell": 807948,
+      "name": "Grisly Meal (refused in combat)",
+      "kind": "metric_delta",
+      "variant": "in_combat_refused",
+      "label_suffix": "in_combat_refused",
+      "quote": "Not usable in combat.",
+      "trigger_spell": 807948,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "setup_casts": [
+        500453
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          804755,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807948
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "observe_source": "807948 Description 'Not usable in combat.'; the meal is castable out of combat (before: 0) and refused with SPELL_FAILED_AFFECTING_COMBAT (1, SharedDefines.h:1051) once Barbaric Whirl 500453 has struck the dummy and put the caster in combat. The caster holds CasterAuraSpell 804755 in both phases (precondition fixture), so only combat can refuse the cast."
+    },
+    {
+      "spell": 705211,
+      "name": "Cold Brew (a Frost critical strike generates exactly one Fill Level stack: 0 -> 1)",
+      "kind": "metric_delta",
+      "variant": "crit_stack",
+      "label_suffix": "crit_stack",
+      "quote": "Critical strikes with Frost damage now generate a stack of Fill Level.",
+      "trigger_spell": 802391,
+      "gate_spell": 705211,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          500061,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805813,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805813
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705211 Cold Brew Effect[0] aura 42 PROC_TRIGGER_SPELL of 805813 (Fill Level, StackAmount 10), tooltip 'Critical strikes with Frost damage now generate a stack of Fill Level'. Breath of The North 802391 (Frost, SchoolMask 16, DmgClass 2) at the dummy with the caster's melee critical strike forced (force_crit melee) and 16255 = -100 otherwise. Fill Level 805813 is fed by the spec passive 500061 (Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 2000 ms, the first tick 2000 ms after it is applied, Spell.dbc), set on the caster at the start of each phase with 805813 at 0; the cast and the reading follow within 1100 ms of that start, before the first natural tick, so a stack read is the passive's own. Without the talent the same critical hit leaves 0 stacks (before), with it exactly 1 (after)."
+    },
+    {
+      "spell": 705211,
+      "name": "Cold Brew (a non-critical Frost hit generates no stack: 0 -> 0)",
+      "kind": "metric_delta",
+      "variant": "no_crit_control",
+      "label_suffix": "no_crit_control",
+      "quote": "Critical strikes with Frost damage now generate a stack of Fill Level.",
+      "trigger_spell": 802391,
+      "gate_spell": 705211,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          500061,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805813,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805813
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of crit_stack: 16255 = -100 keeps the Frost hit from being critical, so the talent learned in the after phase generates nothing. Fill Level 805813 is fed by the spec passive 500061 (Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 2000 ms, the first tick 2000 ms after it is applied, Spell.dbc), set on the caster at the start of each phase with 805813 at 0; the cast and the reading follow within 1100 ms of that start, before the first natural tick, so a stack read is the passive's own. "
+    },
+    {
+      "spell": 801782,
+      "name": "Ancestral Combat (one proc grants exactly one Fill Level stack: 0 -> 1)",
+      "kind": "metric_delta",
+      "variant": "stack_one",
+      "label_suffix": "stack_one",
+      "quote": "Your Physical damage dealt now has a $h% chance to trigger an additional main hand attack as Frost damage on your target and grant a stack of Fill Level.",
+      "trigger_spell": 802450,
+      "gate_spell": 801782,
+      "forced_roll": 801782,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          500061,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805813,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805813
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801782 Effect[0] aura 42 PROC_TRIGGER_SPELL of 801783 (ProcChance 25 $h, spell_proc cooldown 30 s) and, per its tooltip, a Fill Level stack per proc (AscensionBarbarianEvents.cpp:298-301). The roll is forced (forced_roll 801782, SPELLMOD_CHANCE_OF_SUCCESS) so the single Ancestral Strike 802450 of the after phase procs exactly once: one stack, not zero and not two. The 25% rate itself stays on the pooled proc_rate entry for the class-end pair. Fill Level 805813 is fed by the spec passive 500061 (Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 2000 ms, the first tick 2000 ms after it is applied, Spell.dbc), set on the caster at the start of each phase with 805813 at 0; the cast and the reading follow within 1100 ms of that start, before the first natural tick, so a stack read is the passive's own. "
+    },
+    {
+      "spell": 712468,
+      "name": "Spirit of Bloodshed (an enemy below 35% health takes 10% more Physical damage)",
+      "kind": "metric_delta",
+      "variant": "taken_low",
+      "label_suffix": "taken_low",
+      "quote": "The scent of blood fills nearby enemies with dread, increasing their Physical damage taken while below 35% health by $712681s1% and causes your killing blows to grant you Born in Blood.",
+      "trigger_spell": 500453,
+      "target": "dummy",
+      "cast_in_before": true,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "player_attack_power": 20000,
+      "setup_casts": [
+        712468
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 2500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500453,
+        "target": "dummy"
+      },
+      "before_expected": 6465.56,
+      "expected": 13577.68,
+      "tolerance": 69.59,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712468 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 1000 ms of 712681 on enemies within SpellRadius 45, 712681 Effect[0] BasePoints 9 + 1 = 10 ($712681s1) aura 271 loaded as MOD_DAMAGE_PERCENT_TAKEN Physical with TargetAuraState cleared (AscensionBarbarianCompletion.cpp:208-213). The tooltip limits it to enemies below 35% health. Barbaric Whirl 500453 at attack power 379 + 20000 (damage_ap model, 6441.8..6489.4 before mitigation bands) is the probe: x 1.10 when the debuff applies. Dummy at 30% health: damage_total is cumulative over both casts, so the before cast reads the plain hit (6465) and the after read is that plus 1.10 times the plain hit with the Spirit cast at the caster and its first tick 2500 ms old (13578). Class file weapon item 2531 (2H melee 90.86-127.3, normalized speed 3.3 s) with the reference attack power 379 (reference_stats): normalized weapon roll = 90.86..127.3 + AP / 14 x 3.3. Class tuning 887000 (+6%) and the dummy's armor 528 at level 60 (kept 5500 / (5500 + 528) = 0.9124, Unit::CalcArmorReducedDamage); 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. Bounds are the model's min and max, widened by 1. ",
+      "phase_target_health_pct": [
+        30,
+        29
+      ]
+    },
+    {
+      "spell": 712468,
+      "name": "Spirit of Bloodshed (an enemy above 35% health takes no extra Physical damage)",
+      "kind": "metric_delta",
+      "variant": "taken_high",
+      "label_suffix": "taken_high",
+      "quote": "The scent of blood fills nearby enemies with dread, increasing their Physical damage taken while below 35% health by $712681s1% and causes your killing blows to grant you Born in Blood.",
+      "trigger_spell": 500453,
+      "target": "dummy",
+      "cast_in_before": true,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "player_attack_power": 20000,
+      "setup_casts": [
+        712468
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 2500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500453,
+        "target": "dummy"
+      },
+      "before_expected": 6465.56,
+      "expected": 12931.12,
+      "tolerance": 69.59,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712468 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 1000 ms of 712681 on enemies within SpellRadius 45, 712681 Effect[0] BasePoints 9 + 1 = 10 ($712681s1) aura 271 loaded as MOD_DAMAGE_PERCENT_TAKEN Physical with TargetAuraState cleared (AscensionBarbarianCompletion.cpp:208-213). The tooltip limits it to enemies below 35% health. Barbaric Whirl 500453 at attack power 379 + 20000 (damage_ap model, 6441.8..6489.4 before mitigation bands) is the probe: x 1.10 when the debuff applies. Contrast arm: the dummy stays at full health, so the Spirit must leave the second hit unchanged (cumulative 2 x 6465). Class file weapon item 2531 (2H melee 90.86-127.3, normalized speed 3.3 s) with the reference attack power 379 (reference_stats): normalized weapon roll = 90.86..127.3 + AP / 14 x 3.3. Class tuning 887000 (+6%) and the dummy's armor 528 at level 60 (kept 5500 / (5500 + 528) = 0.9124, Unit::CalcArmorReducedDamage); 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. Bounds are the model's min and max, widened by 1. "
     }
   ],
   "player_observations": [],
