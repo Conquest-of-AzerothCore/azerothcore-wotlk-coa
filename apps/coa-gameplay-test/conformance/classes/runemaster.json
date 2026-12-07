@@ -23499,6 +23499,10 @@
           [
             823764,
             1
+          ],
+          [
+            500462,
+            1
           ]
         ]
       },
@@ -23509,6 +23513,10 @@
         "auras": [
           [
             823764,
+            1
+          ],
+          [
+            500462,
             1
           ]
         ]
@@ -24105,6 +24113,46 @@
       "dummy_distance": 10
     },
     {
+      "spell": 705543,
+      "name": "Forbidden Engraving 705543 (Weapon Engraving: Earth payload hits +20%, no spell power)",
+      "kind": "hit_ratio",
+      "variant": "payload_hit_base",
+      "label_suffix": "payload_hit_base",
+      "quote": "Increases the effectiveness of your Weapon Engravings by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 653272,
+      "cast_power": 1480,
+      "control": {
+        "learn": [
+          653272
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          653272,
+          705543
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "705543 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS) BasePoints 19 + 1 = +20% ($s1). Non-critical Weapon Engraving: Earth payload hits 653272 cast at the dummy with no spell power fixture and spell penetration 823764, without and with 705543 learned: expected ratio 1.2.",
+      "dummy_distance": 10
+    },
+    {
       "spell": 806993,
       "name": "Devastating Flames 806993 (Weapon Engraving: Fire periodic damage +20%)",
       "kind": "hit_ratio",
@@ -24468,6 +24516,570 @@
       },
       "expected_source": "806543 Effect[0] SPELLMOD_ALL_EFFECTS pct +100% scales 803752 Effect[1] to 30: 2.30 against 2.15, ratio 1.06977. Forced critical Smolder hits at 20000 spell power with 803752 set in both arms and Primordial Fury 806543 set in the treatment arm.",
       "force_crit": "melee"
+    },
+    {
+      "spell": 707654,
+      "name": "Frigid Elements 707654 (Frigid Fusion releases 30% of the damage dealt instead of 20%)",
+      "kind": "metric_delta",
+      "variant": "fusion_release",
+      "label_suffix": "fusion_release",
+      "quote": "Additionally, Frigid Fusion now accumulates $s3% more damage on the target.",
+      "trigger_spell": 502858,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572338,
+        "target": "dummy"
+      },
+      "before_expected": 0.2,
+      "expected": 0.3,
+      "tolerance": 0.02,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 10,
+      "observe_source": "803225 Description: Accumulate $?s707654[30%][20%] of your damage dealt to the target over $d, then deal it as Frost damage; AscensionRunemasterBrand.cpp Release: percent = Effects[1].MiscValueB (20) + 707654 Effect[2] amount (10). One real Frigid Blast 502858 at the dummy before and after learning 707654: the released Frost damage 572338 over the damage of the Frigid Blast is 0.2, then 0.3.",
+      "gate_spell": 707654,
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502858,
+          "target": "dummy"
+        },
+        "increments": true
+      }
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power 801096 (1 enemy in the radius: the Arcane bonus is 10% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "arcane_bonus_one",
+      "label_suffix": "arcane_bonus_one",
+      "quote": "For each enemy in the radius, your damage dealt deals an additional $803258s1% of the damage as Arcane damage",
+      "trigger_spell": 801096,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803282,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.1,
+      "tolerance": 0.01,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 10,
+      "observe_source": "803258 Effect[0] aura 354 BasePoints 9 + 1 = 10 per stack ($803258s1), one stack per enemy in the radius (the cap_stacks entry). Ley Power 801096 cast, then one Elemental Burst 502834 at the dummy 1500 ms later with 1 enemy in the 10 yd radius: the Arcane bonus 803282 over the Elemental Burst damage is 0.1.",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 502834,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "weapon_set": "Glyphic",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502834,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power 801096 (2 enemy in the radius: the Arcane bonus is 20% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "arcane_bonus_two",
+      "label_suffix": "arcane_bonus_two",
+      "quote": "For each enemy in the radius, your damage dealt deals an additional $803258s1% of the damage as Arcane damage",
+      "trigger_spell": 801096,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803282,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.2,
+      "tolerance": 0.01,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 3,
+      "observe_source": "803258 Effect[0] aura 354 BasePoints 9 + 1 = 10 per stack ($803258s1), one stack per enemy in the radius (the cap_stacks entry). Ley Power 801096 cast, then one Elemental Burst 502834 at the dummy 1500 ms later with 2 enemy in the 10 yd radius: the Arcane bonus 803282 over the Elemental Burst damage is 0.2.",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 502834,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "weapon_set": "Glyphic",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502834,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "area_dummies": [
+        4.0
+      ]
+    },
+    {
+      "spell": 802204,
+      "name": "Scroll of Magic 802204 (Unleashed Flame Glyph hit +5% after an unleash)",
+      "kind": "hit_ratio",
+      "variant": "scroll_hit",
+      "label_suffix": "scroll_hit",
+      "quote": "Unleashing a Glyph increases the damage of your Unleashed Glyphs by $520077s1% for $520077d, stacking $520077u times.",
+      "expected": 1.05,
+      "observe_spell": 520097,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            520090,
+            1
+          ],
+          [
+            520091,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          802204
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            520090,
+            1
+          ],
+          [
+            520091,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "520077 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 0 BasePoints 4 + 1 = +5% on the Unleashed Glyph spells (mask 65536). The glyph releaser casts the Frost helper, then (802204 held) Scroll of Magic 520077, then the Flame helper (AscensionRunemasterGlyphs.cpp AfterSuccessfulHit), so the Flame direct hit of the same Thaumaturgy 804550 carries one stack. Non-critical Unleashed Flame Glyph 520097 direct hits at 20000 spell power with penetration 823764, Frost and Flame glyphs set, without and with 802204 learned: expected ratio 1.05.",
+      "cast_spell": 804550,
+      "cast_wait_ms": 1100
+    },
+    {
+      "spell": 520091,
+      "name": "Flame Glyph 520091 (the periodic damage totals 5 ticks of 2493 at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "dot_total",
+      "label_suffix": "dot_total",
+      "quote": "and an additional ${($520097d*1000/$520097T2)*($520097m1*$<scalingbp>+$SP*.1)} Fire Damage over $520097d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520097,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 12465,
+      "tolerance": 40,
+      "wait_ms": 11500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 10,
+      "observe_source": "520097 Effect[1] aura 3 PERIODIC_DAMAGE, DurationIndex 1 (10000 ms) and amplitude 2000 ms: 5 ticks of the per-tick amount 2493 at 20000 spell power (the dot_tick_sp entry, aura amount read at the dummy). Flame Glyph 520091 set, one Thaumaturgy 804550 at the dummy: the landed periodic damage of 520097 totals 5 x 2493 = 12465.",
+      "weapon_set": "Glyphic",
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 520091,
+      "name": "Flame Glyph 520091 (the periodic damage stacks stop at 3: a fourth unleash leaves 3)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "The periodic damage stacks up to $520097u times.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520097
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 10,
+      "observe_source": "520097 StackAmount 3. Flame Glyph set, one Thaumaturgy 804550 (stack 1), then the fixture sets 520097 to 3 stacks on the dummy and the Flame Glyph again, and a second Thaumaturgy unleashes a real Flame helper: the stacks read 3, not 4.",
+      "weapon_set": "Glyphic",
+      "cast_in_before": false,
+      "setup_casts": [
+        804550
+      ],
+      "setup_wait_ms": 1500,
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            520091,
+            1,
+            "caster",
+            "caster"
+          ],
+          [
+            520097,
+            3,
+            "dummy",
+            "caster"
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 806984,
+      "name": "Runelord 806984 (Runic Brand weapon hits +30% after Zenith)",
+      "kind": "hit_ratio",
+      "variant": "brand_hit",
+      "label_suffix": "brand_hit",
+      "quote": "and increase the damage dealt by your Runic Brand and Weapon Engravings by $807379s2%",
+      "expected": 1.3,
+      "observe_spell": 712322,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          712325
+        ],
+        "casts_wait_ms": 600
+      },
+      "treatment": {
+        "learn": [
+          806984
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          712325
+        ],
+        "casts_wait_ms": 600
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "806984 Effect[0] procs Runelord 807379 on Zenith (Effect[0] ADD_PCT_MODIFIER BasePoints 29 + 1 = +30% on the Runeblade, Brand and Engraving damage). Non-critical Runic Brand hits 712322 (cast through 712307) at 20000 spell power with penetration 823764, after a real Zenith 712325 in both arms, without and with 806984 learned: expected ratio 1.3.",
+      "cast_spell": 712307,
+      "cast_wait_ms": 1500
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 520822,
+      "name": "Granite Shield 520822 (the shield absorbs 1260 + 0.1 x attack power + 0.3 x spell power)",
+      "variant": "shield_amount",
+      "label_suffix": "shield_amount",
+      "judge": "absorb",
+      "quote": "Absorbs ${$m1+$ppl1+$AP*.1+$SP*.3} damage for $d.",
+      "strike_spell": 41394,
+      "trials": 5,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "absorb_constant": 1260,
+      "absorb_terms": [
+        {
+          "coefficient": 0.1,
+          "reads": [
+            {
+              "metric": "attack_power"
+            }
+          ]
+        },
+        {
+          "coefficient": 0.3,
+          "reads": [
+            {
+              "metric": "spell_power",
+              "school": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "strikes": 1
+        },
+        {
+          "name": "shield",
+          "auras": [
+            [
+              520822,
+              1
+            ]
+          ],
+          "absorb": "formula",
+          "strikes": 4
+        }
+      ],
+      "expected_source": "520822 Effect[0] aura 69 SCHOOL_ABSORB BasePoints 299 + 1 = 300 + 24 per level over base level 20 (1260 at level 60, the 806996 effect_value read) + 0.1 x attack power + 0.3 x spell power. Light of the Naaru 41394 (1100) struck four times at the caster holding Granite Shield without and with the shield: the absorbed total equals the formula."
+    },
+    {
+      "spell": 807496,
+      "name": "Expansive Engraver 807496 (Air replica 30% -> 60% against a target with Icebound Momentum)",
+      "kind": "metric_delta",
+      "variant": "air_replica",
+      "label_suffix": "air_replica",
+      "quote": "Air: Replicated damage is increased to $s2% against targets affected by your Icebound Momentum",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653226,
+        "target": "dummy"
+      },
+      "before_expected": 0.3,
+      "expected": 0.6,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653225,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          712490,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 5,
+      "observe_source": "807496 Effect[1] BasePoints 59 + 1 = 60 ($s2). Air Engraving 653225 copies 30% of the damage (Residual Power entry); with Icebound Momentum 712490 on the dummy and 807496 learned the replica 653226 is 60% of the Runeblade 573447 hit.",
+      "gate_spell": 807496,
+      "learn": [
+        573447
+      ],
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 573447,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "forced_roll": {
+        "talent": 653225,
+        "forced_percent": 1000
+      }
+    },
+    {
+      "spell": 807504,
+      "name": "Unleashed Power 807504 (Primordial Blast +10% after an Elemental Burst hit)",
+      "kind": "hit_ratio",
+      "variant": "ley_mark",
+      "label_suffix": "ley_mark",
+      "quote": "In addition, dealing damage with Elemental Burst now increases the target's spell damage taken by $504844s1% for $504844d.",
+      "expected": 1.1,
+      "observe_spell": 502827,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502834,
+            "target": "dummy"
+          }
+        ],
+        "casts_wait_ms": 2500
+      },
+      "treatment": {
+        "learn": [
+          807504
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502834,
+            "target": "dummy"
+          }
+        ],
+        "casts_wait_ms": 2500
+      },
+      "critical": false,
+      "trials": 30,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "504844 Ley Mark Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 126, BasePoints 9 + 1 = +10%, applied by 807504 Effect[1] on an Elemental Burst hit. Non-critical Primordial Blast 502827 hits at 20000 spell power with penetration 823764 after a real Elemental Burst 502834 in both arms, without and with 807504 learned: expected ratio 1.1."
     }
   ],
   "player_observations": [],
