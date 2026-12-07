@@ -1172,6 +1172,212 @@
         ]
       },
       "expected_source": "spell_group 2000184 (rev_20260922_27_raid_damage_percent_group.sql, stack_rule 3 EXCLUSIVE_SAME_EFFECT) holds Conductor In Charge 300961 and Runic Power 300944, each Effect[0] raid area aura 79 MiscValue 127 = 3%. Landed non-critical Brine hits with 300961 known, then with 300944 learned as well: ratio 1.0 (stacked would be 1.0609), 823764."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560023,
+      "quote": "Allows your Stormflow to critically strike.",
+      "trigger_spell": 572866,
+      "gate_spell": 560023,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "metric": "spell_damage_count",
+      "name": "Prodigy of Lei Shen (forced critical Stormflow ticks crit only with the talent)",
+      "variant": "stormflow_crits",
+      "label_suffix": "stormflow_crits",
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "fields": {
+        "spell": 572866,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "observe_source": "Prodigy of Lei Shen 560023 Effect[0] aura 286 ABILITY_PERIODIC_CRIT, EffectSpellClassMask[1] 65536 (Stormflow family flags word 1). Stormflow 572866: aura 3 periodic damage every 1000 ms for 8000 ms. A full channel with the forced spell crit rating: no critical tick without the talent, one per tick with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560023,
+      "quote": "Allows your Stormflow to critically strike.",
+      "trigger_spell": 572866,
+      "gate_spell": 560023,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "metric": "spell_damage_count",
+      "name": "Prodigy of Lei Shen (the same forced-crit Stormflow ticks land without crit before the talent)",
+      "variant": "stormflow_plain",
+      "label_suffix": "stormflow_plain",
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "fields": {
+        "spell": 572866,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 8,
+      "expected": 8,
+      "observe_source": "Control of stormflow_crits: with the forced spell crit rating the eight ticks of the cast before the talent are all non-critical (8) and the eight of the cast with it are all critical, so the non-critical count stays at 8."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 561228,
+      "name": "Blessing of Lei Shen (Stormflow heals the caster for the damage dealt)",
+      "variant": "stormflow_heal",
+      "label_suffix": "stormflow_heal",
+      "quote": "Damage dealt by Stormflow now heals you equal to the damage dealt.",
+      "trigger_spell": 572866,
+      "gate_spell": 561228,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0.02,
+      "void_on_cast_failure": true,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 10,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 561308,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 572866,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "observe_source": "Blessing of Lei Shen 561228 Effect[0] aura 354 ASCENSION_PROC_PERCENT_EVENT (BasePoints 99 + 1 = 100%) triggers 561308 (W9). One full Stormflow channel (8 ticks): the heals of 561308 on the caster over the damage of the ticks on the dummy, 1.0, 0 heals before the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578300,
+      "quote": "Your Electrocute can now be used while channeling Stormflow and causes it to apply Conductive.",
+      "trigger_spell": 501428,
+      "gate_spell": 578300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "setup_casts": [
+        572866
+      ],
+      "setup_wait_ms": 2000,
+      "wait_ms": 7500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Storm Synergy (Stormflow keeps ticking after an Electrocute cast into the channel)",
+      "variant": "electrocute_keeps_channel",
+      "label_suffix": "electrocute_keeps_channel",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy"
+      },
+      "before_expected": 2,
+      "expected": 10,
+      "observe_source": "An Electrocute 501428 (instant, target under 30% health) cast 2000 ms into a Stormflow 572866 channel (8 ticks over 8000 ms): without Storm Synergy 578300 the cast ends the channel after 2 ticks, with it the channel keeps all 8 ticks; the count is cumulative over the two phases (2, then 2 + 8).",
+      "phase_target_health_pct": [
+        25,
+        24
+      ],
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
