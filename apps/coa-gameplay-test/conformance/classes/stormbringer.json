@@ -248,7 +248,53 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 806374,
+      "name": "Conduit",
+      "tooltip": "Dealing Frost damage now has a $h% chance to increase the damage the target takes from |cffffffffElectrocute|r by $806393s1% for $806393d, stacking up to $806393u times.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 807111
+      },
+      "trigger_text": "Dealing Frost damage",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 806393,
+      "events_per_proc": 1,
+      "proc_spell_source": "EffectTriggerSpell[0] of 806374 (aura 42 PROC_TRIGGER_SPELL): Conduit 806393 (aura 271 MOD_DAMAGE_FROM_CASTER on the enemy, StackAmount 4)",
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 806374 (rev_20260922_09_stormbringer_conduit_proc.sql: SchoolMask 16 Frost, ProcFlags 65536, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance applies). Trigger: a landed Brine 807111 (Frost), one direct damage event and one roll per cast; M-1-5 W4 chance.",
+      "dbc": {
+        "806374": {
+          "ProcChance": 60,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "806374": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist (monster linear magic resistance, standing fact of the plan)"
+        }
+      ]
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
