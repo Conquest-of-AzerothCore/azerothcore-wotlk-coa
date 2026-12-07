@@ -583,7 +583,7 @@ class EvidenceStatusTest(unittest.TestCase):
 
     def test_the_point_distance_rows_leave_the_unit_distance_rows_alone(self):
         self.assertEqual(STATE_PROMISES['distance_2d'],
-                         r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*'
+                         r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} (?:back|away)|knockback\w*'
                          r'|drag(?:s|ged|ging)?')
 
     def test_teleport_coordinates_and_viewpoint_entry_are_promised_states(self):
@@ -986,6 +986,18 @@ class EvidenceStatusTest(unittest.TestCase):
         condition = judged(label, BEHAVIOUR_METRIC_DELTA, 'distance_2d', contrast='condition')
         self.assertEqual(evidence_of([claim('After $d, you knock back all nearby enemies.', label)], [condition])[0],
                          [DATA])
+
+    def test_a_distance_is_a_state_read_where_the_clause_promises_a_knock_away(self):
+        label = '801838 behaviour_metric_delta knockback'
+        learned = judged(label, BEHAVIOUR_METRIC_DELTA, 'distance_2d', contrast=LEARNED_CONTRAST)
+        for words in ('Create a mighty gust of wind that knocks away all nearby enemies.',
+                      'knocking nearby enemies away'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], [learned])[0], [BEHAVIOUR])
+        for words in ('Create a mighty gust of wind that blows away all nearby enemies.',
+                      'Your attacks wear away the armor of your target.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], [learned])[0], [DATA])
 
     def test_a_distance_is_a_state_read_where_the_clause_promises_a_drag(self):
         label = '803185 behaviour_metric_delta drag_control'
