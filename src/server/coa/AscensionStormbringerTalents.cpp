@@ -2,6 +2,7 @@
 #include "AscensionStormbringer.h"
 #include "AscensionCustomResourceData.h"
 #include "CellImpl.h"
+#include "GameTime.h"
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
 #include "Log.h"
@@ -15,6 +16,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <array>
 #include <limits>
 #include <list>
 #include <vector>
@@ -38,6 +40,10 @@ enum StormbringerTalentSpells : uint32
     SPELL_STATIC = 803102,
     SPELL_GENERATE_STATIC_20 = 804086,
     SPELL_BAROMETRIC_SLOW = 803566,
+    SPELL_CRUSHING_PRESSURE = 803564,
+    SPELL_CRUSHING_PRESSURE_FIELD = 803567,
+    SPELL_CRUSHING_PRESSURE_HORROR_FIELD = 803569,
+    SPELL_KINETIC_ENERGY = 806410,
     SPELL_ELECTRICAL_CHARGE = 800299,
     SPELL_CHARGED_CONDUIT = 803790,
     SPELL_ELECTROCUTIONER_PASSIVE = 500068,
@@ -496,6 +502,92 @@ class aura_ascension_barometric_pressure : public AuraScript
     }
 };
 
+constexpr std::array<uint32, 2> CRUSHING_PRESSURE_FIELDS = {SPELL_CRUSHING_PRESSURE_FIELD,
+    SPELL_CRUSHING_PRESSURE_HORROR_FIELD};
+
+class stormbringer_crushing_pressure_field : public UnitScript
+{
+public:
+    stormbringer_crushing_pressure_field() : UnitScript("stormbringer_crushing_pressure_field", true,
+        {UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE}) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (!aura || aura->GetId() != SPELL_CRUSHING_PRESSURE || aura->GetCasterGUID() != unit->GetGUID())
+            return;
+        for (uint32 field : CRUSHING_PRESSURE_FIELDS)
+            unit->AddAura(field, unit);
+    }
+
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
+    {
+        Aura const* aura = application ? application->GetBase() : nullptr;
+        if (!aura || aura->GetId() != SPELL_CRUSHING_PRESSURE || aura->GetCasterGUID() != unit->GetGUID())
+            return;
+        for (uint32 field : CRUSHING_PRESSURE_FIELDS)
+            unit->RemoveAurasDueToSpell(field, unit->GetGUID());
+    }
+};
+
+class stormbringer_pressure_crowd_control_duration : public AllSpellScript
+{
+public:
+    stormbringer_pressure_crowd_control_duration() : AllSpellScript("stormbringer_pressure_crowd_control_duration",
+        {ALLSPELLHOOK_ON_CALC_MAX_DURATION}) { }
+
+    void OnCalcMaxDuration(Aura const* aura, int32& duration) override
+    {
+        Unit const* target = aura->GetOwner() ? aura->GetOwner()->ToUnit() : nullptr;
+        if (!target || duration <= 0)
+            return;
+        SpellInfo const* info = aura->GetSpellInfo();
+        if (info->IsPositive() || info->HasAttribute(SPELL_ATTR7_NO_TARGET_DURATION_MOD))
+            return;
+        uint64 const mechanics = info->GetAllEffectsMechanicMask();
+        int32 raised = 0;
+        for (AuraEffect const* effect : target->GetAuraEffectsByType(SPELL_AURA_MECHANIC_DURATION_MOD))
+        {
+            int32 const mechanic = effect->GetMiscValue();
+            if (effect->GetSpellInfo()->SpellFamilyName != 22 || effect->GetAmount() <= 0 || mechanic <= 0 ||
+                mechanic > MECHANIC_ENRAGED || !(mechanics & (1ULL << mechanic)) ||
+                (mechanic == MECHANIC_SNARE && (mechanics & (1ULL << MECHANIC_DISORIENTED))))
+                continue;
+            raised = std::max(raised, effect->GetAmount());
+        }
+        if (raised)
+            AddPct(duration, raised);
+    }
+};
+
+struct KineticEnergyExpiry final : DataMap::Base
+{
+    uint64 ApplySequence = std::numeric_limits<uint64>::max();
+    Milliseconds Deadline = 0ms;
+};
+
+class stormbringer_kinetic_energy_duration : public UnitScript
+{
+public:
+    stormbringer_kinetic_energy_duration() : UnitScript("stormbringer_kinetic_energy_duration", true,
+        {UNITHOOK_ON_AURA_APPLY}) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (!aura || aura->GetId() != SPELL_KINETIC_ENERGY || !unit->IsPlayer() ||
+            unit->getClass() != CLASS_STORMBRINGER || aura->GetCasterGUID() != unit->GetGUID())
+            return;
+        KineticEnergyExpiry* expiry = unit->CustomData.GetDefault<KineticEnergyExpiry>("stormbringer_kinetic_energy");
+        Milliseconds const now = GameTime::GetGameTimeMS();
+        if (expiry->ApplySequence == aura->GetApplySequence() && expiry->Deadline > now)
+        {
+            aura->SetDuration(int32((expiry->Deadline - now).count()));
+            return;
+        }
+        expiry->ApplySequence = aura->GetApplySequence();
+        expiry->Deadline = now + Milliseconds(aura->GetDuration());
+    }
+};
+
 class aura_ascension_electrical_charge : public AuraScript
 {
     PrepareAuraScript(aura_ascension_electrical_charge);
@@ -787,6 +879,9 @@ void AddSC_AscensionStormbringerTalents()
     RegisterSpellAndAuraScriptPair(spell_ascension_stormbringer_aether_current,
         aura_ascension_stormbringer_aether_current);
     RegisterSpellScript(aura_ascension_barometric_pressure);
+    new stormbringer_crushing_pressure_field();
+    new stormbringer_pressure_crowd_control_duration();
+    new stormbringer_kinetic_energy_duration();
     RegisterSpellScript(aura_ascension_electrical_charge);
     RegisterSpellScript(aura_ascension_thorims_gift);
     RegisterSpellScript(aura_ascension_charged_conduit);
