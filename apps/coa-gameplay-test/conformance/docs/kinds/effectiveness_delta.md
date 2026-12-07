@@ -4,8 +4,8 @@ A `metric_delta` entry (same fields) for a modifier that "increases the effectiv
 `trigger_spell`, the effect, is cast for real in both phases; `gate_spell`, the modifier, is learned between them
 (`gate_timing` `between`, `cast_in_before` true), and `expire_ms` lets the first effect end before the second cast.
 The read (`metric`: `spell_power`, `stat`, `dodge_chance` or `parry_chance`, ADR 0671, `run_speed_rate`, ADR
-1160, `resistance` with its `school` field, ADR 1275, `attack_power`, ADR 1300, or `attack_time_ms`, ADR 1343
-provisional) is judged by the `metric_delta`
+1160, `resistance` with its `school` field, ADR 1275, `attack_power`, ADR 1300, `attack_time_ms`, ADR 1343
+provisional, or `armor`, `cast_speed_multiplier` and `spell_crit_chance`, ADR 1636 provisional) is judged by the `metric_delta`
 judge. The verdict
 names the state metric `effectiveness_<metric>`, declared in the module with the promise word `effectiveness`,
 so a clause that names only the effectiveness counts the learned-contrast read as behaviour.
@@ -26,3 +26,7 @@ the known engine rounding, tolerance 0.5).
 Cultist (ADR 1300, provisional): Improved Sermon of Dread 706177 on Sermon of Dread 620614 (`sermon_attack_power`:
 the debuffed dummy's `attack_power`, `measure_actor` `dummy`, buffed with Attack Power 980 35785 to avoid zero clamp,
 -144 -> -201 = int32(-144 x 1.40), `expected_gain` -57 within 0.5).
+
+Stormbringer (ADR 1636, provisional): Spellstorm Mastery 705659 / 705660 on Whirlwind Aegis 680594
+(`aegis_effectiveness`: the caster's `armor`, two real casts past the 1500 ms global cooldown, the second refreshing
+the aura with the talent's modifier, `expected_gain` 84 / 168 = 560 x 15% / 30%), claims 179 and 180.

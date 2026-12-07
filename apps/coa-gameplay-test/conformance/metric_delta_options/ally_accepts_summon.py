@@ -62,8 +62,9 @@ def after_trigger_steps(spec, value: dict, after: bool) -> list[dict]:
 
 
 def fixtures(class_file: dict, spec, value: dict, scenario: dict):
-    scenario['contract'] += (f' {value["ally"]} answers the summon with CMSG_SUMMON_RESPONSE ({SUMMON_RESPONSE_OPCODE}, '
-                             f'accept): in the control phase with no summon pending, in the treatment phase '
+    scenario['contract'] += (f' {value["ally"]} answers the summon with CMSG_SUMMON_RESPONSE '
+                             f'({SUMMON_RESPONSE_OPCODE}, accept): in the control phase with no summon pending, in '
+                             f'the treatment phase '
                              f'{value["after_ms"]} ms after the trigger cast, right after a {PENDING_METRIC} read '
                              f'that must be 1 (else the trial is unmeasured); the entry\'s own reading follows the '
                              f'wait after the answer.')

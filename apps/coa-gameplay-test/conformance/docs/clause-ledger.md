@@ -339,6 +339,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   or a range ("leap", "range", "yd", ADR 0708).
   `creature_type` (`Unit::GetCreatureType` of the read actor) is a state read for a clause that promises the type
   ("demon", "demons", "creature type", ADR 1507).
+  `mana_regen` (the read actor's mana regeneration per second) is a state read for a clause that promises
+  "mana regeneration" or mana restored every period ("restoring $s1 mana every 5 seconds", ADR 1635).
   A stat read as a
   proxy for another effect stays data. A conformant verdict with `detail['data_only']` (a `passive_delta` the integer floor alone accepted, or
   whose integer stat did not move; ADR 0124) is data whatever its metric.

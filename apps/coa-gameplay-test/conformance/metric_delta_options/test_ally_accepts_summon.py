@@ -53,8 +53,9 @@ class AllyAcceptsSummonTests(unittest.TestCase):
         control, treatment = self.answers(steps)
         cast = next(index for index, step in enumerate(steps)
                     if step['action'] == 'cast' and step.get('spell') == DRAG_THROUGH_HELL)
-        before = next(index for index, step in enumerate(steps) if step.get('label') == expectation.model['before_label'])
-        after = next(index for index, step in enumerate(steps) if step.get('label') == expectation.model['after_label'])
+        labels = [step.get('label') for step in steps]
+        before = labels.index(expectation.model['before_label'])
+        after = labels.index(expectation.model['after_label'])
         self.assertLess(control, before)
         self.assertLess(before, cast)
         self.assertEqual(steps[cast + 1], {'action': 'wait', 'label': 'until the summon is pending', 'ms': 6000})

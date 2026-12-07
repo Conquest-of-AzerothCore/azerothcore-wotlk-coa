@@ -515,7 +515,7 @@ STATE_PROMISES = {
     'block_chance': r'block', 'block_value': r'block value',
     'melee_crit_chance': CRIT_WORDS, 'melee_crit_chance_refreshed': rf'{CRIT_WORDS}|critically strike',
     'ranged_taken_crit_chance': CRIT_WORDS, 'spell_crit_chance': CRIT_WORDS, 'weapon_damage_min': r'weapon damage', 'resistance': r'resistances?',
-    'mana_regen': r'mana regenerat\w*', 'moving': r'flee\w*|moving', 'threat': r'threat',
+    'mana_regen': r'mana regenerat\w*|restor\w* \S+ mana every', 'moving': r'flee\w*|moving', 'threat': r'threat',
     'owned_creature_attack_time_ms': r'haste|attack speed', 'owned_creature_crit_chance': CRIT_WORDS,
     'owned_creature_armor': r'armou?r', 'owned_creature_run_speed_rate': r'movement speed|run speed|slow\w*',
     'owned_creature_attack_power': r'attack power', 'owned_creature_spell_power': r'spell power|spell damage',

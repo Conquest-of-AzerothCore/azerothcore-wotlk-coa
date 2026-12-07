@@ -2749,7 +2749,8 @@ every module imports, names its kind and has a test file); its page is `docs/kin
 - [`disease_copy`](kinds/disease_copy.md): a disease copied by a snapshot ability, its amount and duration kept against
   a fresh cast after a spell power raise (ADR 0622)
 - [`effectiveness_delta`](kinds/effectiveness_delta.md): an effect cast without and with the modifier that raises its
-  effectiveness (ADR 0601; a slow read as the run speed rate, ADR 1160, provisional)
+  effectiveness (ADR 0601; a slow read as the run speed rate, ADR 1160, provisional; armor, haste and spell crit
+  reads, ADR 1636, provisional)
 - [`energize_range`](kinds/energize_range.md): an energize amount range read from single-event intervals (ADR 0549)
 - [`extra_strikes`](kinds/extra_strikes.md): the strikes an off-hand proc adds, counted per proc against a control
   without the talent (ADR 0693, provisional)
