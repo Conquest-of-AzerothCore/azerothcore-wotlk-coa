@@ -4317,6 +4317,614 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 503413,
+      "name": "Berserker Axe (3 charges, 8 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 8 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 8000,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "setup_casts": [
+        801761
+      ],
+      "observe_source": "503413 tooltip '3 Charges, 8 sec recharge' (native spell charges); the caster is enraged by a real Unbridled Rage 801761 cast (Berserker Axe needs CasterAuraState 17, Enraged)."
+    },
+    {
+      "spell": 503413,
+      "name": "Berserker Axe (requires Enraged)",
+      "kind": "metric_delta",
+      "variant": "requires_enraged",
+      "label_suffix": "requires_enraged",
+      "quote": "Requires Enraged",
+      "trigger_spell": 503413,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503413
+      },
+      "before_expected": 22,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "after_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "503413 CasterAuraState 17 (AURA_STATE_ENRAGE, Spell.dbc): refused with SPELL_FAILED_CASTER_AURASTATE 22 without an Enrage-state aura, accepted with Unified Rage 705213 (Dispel 9) set."
+    },
+    {
+      "spell": 503092,
+      "name": "Impaling Spear (shares a cooldown with 503406)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Spears.",
+      "trigger_spell": 503092,
+      "setup_casts": [
+        503406
+      ],
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503092
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "503092 Category 133 CategoryRecoveryTime 6000 (Spell.dbc): 503406 is cast, 503092 attempted 2000 ms later (past the 1500 ms global cooldown) is refused SPELL_FAILED_NOT_READY 67."
+    },
+    {
+      "spell": 560558,
+      "name": "Barbed Spear (shares a cooldown with 503406)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Spears.",
+      "trigger_spell": 560558,
+      "setup_casts": [
+        503406
+      ],
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 560558
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "560558 Category 133 CategoryRecoveryTime 6000 (Spell.dbc): 503406 is cast, 560558 attempted 2000 ms later (past the 1500 ms global cooldown) is refused SPELL_FAILED_NOT_READY 67."
+    },
+    {
+      "spell": 503406,
+      "name": "Headhunter's Spear (shares a cooldown with 560558)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Spears.",
+      "trigger_spell": 503406,
+      "setup_casts": [
+        560558
+      ],
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503406
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "503406 Category 133 CategoryRecoveryTime 6000 (Spell.dbc): 560558 is cast, 503406 attempted 2000 ms later (past the 1500 ms global cooldown) is refused SPELL_FAILED_NOT_READY 67."
+    },
+    {
+      "spell": 806892,
+      "name": "Maiming Spear (shares a cooldown with 503406)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Spears.",
+      "trigger_spell": 806892,
+      "setup_casts": [
+        503406
+      ],
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806892
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "806892 Category 133 CategoryRecoveryTime 6000 (Spell.dbc): 503406 is cast, 806892 attempted 2000 ms later (past the 1500 ms global cooldown) is refused SPELL_FAILED_NOT_READY 67."
+    },
+    {
+      "spell": 503092,
+      "name": "Impaling Spear (cooldown shared with 503406 ends after 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown_ends",
+      "label_suffix": "shared_cooldown_ends",
+      "quote": "Shares a cooldown with other Spears.",
+      "trigger_spell": 503092,
+      "setup_casts": [
+        503406
+      ],
+      "setup_wait_ms": 6600,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503092
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Control of shared_cooldown: 503406 CategoryRecoveryTime 6000 ms (Spell.dbc), 503092 attempted 6600 ms after 503406 is accepted (cast_failure 0)."
+    },
+    {
+      "spell": 560558,
+      "name": "Barbed Spear (cooldown shared with 503406 ends after 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown_ends",
+      "label_suffix": "shared_cooldown_ends",
+      "quote": "Shares a cooldown with other Spears.",
+      "trigger_spell": 560558,
+      "setup_casts": [
+        503406
+      ],
+      "setup_wait_ms": 6600,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 560558
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Control of shared_cooldown: 503406 CategoryRecoveryTime 6000 ms (Spell.dbc), 560558 attempted 6600 ms after 503406 is accepted (cast_failure 0)."
+    },
+    {
+      "spell": 503406,
+      "name": "Headhunter's Spear (cooldown shared with 560558 ends after 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown_ends",
+      "label_suffix": "shared_cooldown_ends",
+      "quote": "Shares a cooldown with other Spears.",
+      "trigger_spell": 503406,
+      "setup_casts": [
+        560558
+      ],
+      "setup_wait_ms": 6600,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503406
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Control of shared_cooldown: 560558 CategoryRecoveryTime 6000 ms (Spell.dbc), 503406 attempted 6600 ms after 560558 is accepted (cast_failure 0)."
+    },
+    {
+      "spell": 806892,
+      "name": "Maiming Spear (cooldown shared with 503406 ends after 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown_ends",
+      "label_suffix": "shared_cooldown_ends",
+      "quote": "Shares a cooldown with other Spears.",
+      "trigger_spell": 806892,
+      "setup_casts": [
+        503406
+      ],
+      "setup_wait_ms": 6600,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806892
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Control of shared_cooldown: 503406 CategoryRecoveryTime 6000 ms (Spell.dbc), 806892 attempted 6600 ms after 503406 is accepted (cast_failure 0)."
+    },
+    {
+      "spell": 572614,
+      "name": "Throw Weapon (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 572614,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572614,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 572614 completed its 2500 ms cast and landed on the dummy while moving forward."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572614
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "Spell.dbc 572614 CastingTimeIndex 2500, InterruptFlags without bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT. moving_before_trigger forward: cast_failure 0 (not 51 SPELL_FAILED_MOVING nor 40 SPELL_FAILED_INTERRUPTED) and one landed hit.",
+      "dummy_distance": 15
+    },
+    {
+      "spell": 504217,
+      "name": "Javelin Toss (usable while moving, Sen'jin's Guidance 707661)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 504217,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504217,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 504217 completed its 2500 ms cast and landed on the dummy while moving forward."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504217
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "Spell.dbc 504217 CastingTimeIndex 2500, InterruptFlags without bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT. moving_before_trigger forward: cast_failure 0 (not 51 SPELL_FAILED_MOVING nor 40 SPELL_FAILED_INTERRUPTED) and one landed hit.",
+      "dummy_distance": 15,
+      "gate_spell": 707661
+    },
+    {
+      "spell": 572614,
+      "name": "Throw Weapon (control: Crush refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 501009,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501009
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "Control of moving_cast with the same movement flag: 501009 (InterruptFlags 1 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT, Spell.dbc) is refused SPELL_FAILED_MOVING 51 in both phases."
+    },
+    {
+      "spell": 504217,
+      "name": "Javelin Toss (control: Crush refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 501009,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501009
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "Control of moving_cast with the same movement flag: 501009 (InterruptFlags 1 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT, Spell.dbc) is refused SPELL_FAILED_MOVING 51 in both phases."
+    },
+    {
+      "spell": 705176,
+      "name": "Strong Arm (Spears +15%, Barbed Spear)",
+      "kind": "hit_ratio",
+      "variant": "spear_damage_560558",
+      "label_suffix": "spear_damage_560558",
+      "quote": "Increases the damage of Spears by $s2%",
+      "expected": 1.15,
+      "observe_spell": 560558,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705176
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 2,
+      "dummy_distance": 15,
+      "expected_source": "705176 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 14 + 1 = 15% ($s2), class mask words 5120 and 260 hold the SpellFamilyFlags of Barbed Spear (Spell.dbc). Control: 560558 without the talent; treatment: after learning 705176; spell penetration 823764."
+    },
+    {
+      "spell": 705176,
+      "name": "Strong Arm (Spears +15%, Headhunter's Spear)",
+      "kind": "hit_ratio",
+      "variant": "spear_damage_503406",
+      "label_suffix": "spear_damage_503406",
+      "quote": "Increases the damage of Spears by $s2%",
+      "expected": 1.15,
+      "observe_spell": 503406,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705176
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 2,
+      "dummy_distance": 15,
+      "expected_source": "705176 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 14 + 1 = 15% ($s2), class mask words 5120 and 260 hold the SpellFamilyFlags of Headhunter's Spear (Spell.dbc). Control: 503406 without the talent; treatment: after learning 705176; spell penetration 823764."
+    },
+    {
+      "spell": 561013,
+      "name": "Berserker Rush (roots for 2000 ms)",
+      "kind": "cast_applies_aura",
+      "variant": "root",
+      "label_suffix": "root",
+      "quote": "and rooting them for $560553d",
+      "expected_ms": 2000,
+      "applied_aura": 560553,
+      "target": "dummy",
+      "cast_spell": 561013,
+      "cast_target": "dummy"
+    },
+    {
+      "spell": 560558,
+      "name": "Barbed Spear (reduced healing received for 10000 ms)",
+      "kind": "cast_applies_aura",
+      "variant": "healing_reduced",
+      "label_suffix": "healing_reduced",
+      "quote": "and reducing their healing received by $560879s1% for $560879d.",
+      "expected_ms": 10000,
+      "applied_aura": 560879,
+      "target": "dummy",
+      "cast_spell": 560558,
+      "cast_target": "dummy",
+      "dummy_distance": 15
+    },
+    {
+      "spell": 806892,
+      "name": "Maiming Spear (slow for 10000 ms)",
+      "kind": "cast_applies_aura",
+      "variant": "slow_duration",
+      "label_suffix": "slow_duration",
+      "quote": "slowing their movement speed by $s3% for $d.",
+      "expected_ms": 10000,
+      "applied_aura": 806892,
+      "target": "dummy",
+      "cast_spell": 806892,
+      "cast_target": "dummy",
+      "read_after_ms": 400,
+      "dummy_distance": 15
+    },
+    {
+      "spell": 560564,
+      "name": "You Want Axe? (lasts 12000 ms after an enraged Spear)",
+      "kind": "cast_applies_aura",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Lasts $804341d.",
+      "expected_ms": 12000,
+      "applied_aura": 804341,
+      "target": "caster",
+      "cast_spell": 560558,
+      "cast_target": "dummy",
+      "dummy_distance": 15,
+      "caster_auras": [
+        705213
+      ]
+    },
+    {
+      "spell": 92082,
+      "name": "Headhunter (572614 costs 15 less Energy)",
+      "kind": "cost_gate",
+      "variant": "throw_weapon_cost",
+      "label_suffix": "throw_weapon_cost",
+      "quote": "Reduces the Energy cost of Throw Weapon, Maiming Spear, and Whirling Advance by $706432s2.",
+      "gated_spell": 572614,
+      "resource": "power",
+      "reduction": 15,
+      "target": "dummy",
+      "dummy_distance": 15
+    },
+    {
+      "spell": 92082,
+      "name": "Headhunter (806892 costs 15 less Energy)",
+      "kind": "cost_gate",
+      "variant": "maiming_spear_cost",
+      "label_suffix": "maiming_spear_cost",
+      "quote": "Reduces the Energy cost of Throw Weapon, Maiming Spear, and Whirling Advance by $706432s2.",
+      "gated_spell": 806892,
+      "resource": "power",
+      "reduction": 15,
+      "target": "dummy",
+      "dummy_distance": 15
+    },
+    {
+      "spell": 800401,
+      "name": "Axe Twirling (all damage dealt -15%, Throw Weapon)",
+      "kind": "hit_ratio",
+      "variant": "throw_damage",
+      "label_suffix": "throw_damage",
+      "quote": "but reduces all damage dealt by $s2%.",
+      "expected": 0.85,
+      "observe_spell": 572614,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          800401
+        ],
+        "casts": [
+          {
+            "spell": 800401,
+            "target": "caster"
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 54,
+      "parts": 5,
+      "dummy_distance": 15,
+      "expected_source": "800401 Effect[1] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 127 BasePoints -16 + 1 = -15% ($s2; Spell.dbc), class mask word 1 786436 includes Throw Weapon SpellFamilyFlags[1] 262144. Control: 572614 without the talent; treatment: after learning 800401; spell penetration 823764."
     }
   ],
   "player_observations": [],
