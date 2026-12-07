@@ -15,7 +15,9 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <array>
 #include <cmath>
+#include <utility>
 
 namespace AscensionBarbarian
 {
@@ -367,8 +369,20 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
 {
     PrepareAuraScript(aura_ascension_barbarian_lifecycle);
 
-    void Apply(AuraEffect const* effect, AuraEffectHandleModes)
+    std::array<int32, 2> _bornInBloodNextTick = {};
+
+    void KeepBornInBloodRhythm(AuraEffect const* effect, AuraEffectHandleModes mode)
     {
+        if (GetId() != 560521 || effect->GetEffIndex() > EFFECT_1)
+            return;
+        int32 next = std::exchange(_bornInBloodNextTick[effect->GetEffIndex()], 0);
+        if (next > 0 && (mode & AURA_EFFECT_HANDLE_REAPPLY) && !(mode & AURA_EFFECT_HANDLE_REAL))
+            GetEffect(effect->GetEffIndex())->SetPeriodicTimer(next);
+    }
+
+    void Apply(AuraEffect const* effect, AuraEffectHandleModes mode)
+    {
+        KeepBornInBloodRhythm(effect, mode);
         if (Spirit(GetId()) && GetTarget() == GetCaster())
             if (Player* self = Owner(GetTarget()))
                 for (uint32 spirit : { 707763, 707764, 707775, 712467, 712468 })
@@ -459,10 +473,12 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
 
     void Periodic(AuraEffect const* effect, bool&, int32& amplitude)
     {
-        if (GetId() == 560521 && effect->GetEffIndex() <= EFFECT_1)
-            if (Unit* caster = GetCaster())
-                if (caster->HasAura(705235))
-                    amplitude = int32(amplitude / 1.25f);
+        if (GetId() != 560521 || effect->GetEffIndex() > EFFECT_1)
+            return;
+        _bornInBloodNextTick[effect->GetEffIndex()] = effect->GetPeriodicTimer();
+        if (Unit* caster = GetCaster())
+            if (caster->HasAura(705235))
+                amplitude = int32(amplitude / 1.25f);
     }
 
     void Register() override
