@@ -6434,6 +6434,269 @@
         ]
       ],
       "gate_spell": 705639
+    },
+    {
+      "spell": 300593,
+      "name": "Dark Skies 300593 (a non-critical direct hit gives one stack)",
+      "kind": "metric_delta",
+      "variant": "ds_stack",
+      "label_suffix": "ds_stack",
+      "quote": "When your direct damage spells fail to critically strike",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680855
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Dark Skies 300593 Effect[0] aura 42 PROC_TRIGGER_SPELL 680855 (+2% spell crit per stack, DurationIndex 1); the script of the aura (AscensionStormbringerTalents.cpp:539-565) is the handler. Shock 504634 with crit rolls off (16255 -100%) is a direct damage spell that fails to critically strike.",
+      "gate_spell": 300593,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "spell": 300593,
+      "name": "Dark Skies 300593 (five stacks hold at five after another non-critical hit)",
+      "kind": "metric_delta",
+      "variant": "ds_cap",
+      "label_suffix": "ds_cap",
+      "quote": "stacking up to",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680855
+      },
+      "before_expected": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Dark Skies 300593 Effect[0] aura 42 PROC_TRIGGER_SPELL 680855 (+2% spell crit per stack, DurationIndex 1); the script of the aura (AscensionStormbringerTalents.cpp:539-565) is the handler. Shock 504634 with crit rolls off (16255 -100%) is a direct damage spell that fails to critically strike. The caster holds 5 stacks (the cap of StackAmount 680855) before the cast: one more non-critical hit leaves 5, not 6.",
+      "gate_spell": 300593,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680855,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "spell": 300593,
+      "name": "Dark Skies 300593 (a critical strike removes the stacks)",
+      "kind": "metric_delta",
+      "variant": "ds_crit_removes",
+      "label_suffix": "ds_crit_removes",
+      "quote": "Critically striking removes this effect.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680855
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Dark Skies 300593 Effect[0] aura 42 PROC_TRIGGER_SPELL 680855 (+2% spell crit per stack, DurationIndex 1); the script of the aura (AscensionStormbringerTalents.cpp:539-565) is the handler. Shock 504634 with crit rolls off (16255 -100%) is a direct damage spell that fails to critically strike. Three stacks are held before the cast; a forced spell critical of Shock leaves none.",
+      "gate_spell": 300593,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680855,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell"
+    },
+    {
+      "spell": 807314,
+      "name": "Critical Circuit 807314 (a critical Call Lightning refunds 10 Static)",
+      "kind": "metric_delta",
+      "variant": "crit_refund",
+      "label_suffix": "crit_refund",
+      "quote": "Direct critical strikes with",
+      "trigger_spell": 501395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 30,
+      "expected": 40,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Critical Circuit 807314 Effect[0] aura 42 PROC_TRIGGER_SPELL 804084 (refund Static 10, AscensionStormbringerTalents.cpp:276-281 on a critical direct hit of a Static spender). Call Lightning 501395 (depletes 50 Static, marker 707050) with a forced spell critical from Static 80 (below the cap of 100, so a refund before or after the cost cannot be clipped): 30 without the talent (control, cast in the before phase), 40 with it.",
+      "gate_spell": 807314,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          80,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell"
+    },
+    {
+      "spell": 301298,
+      "name": "Sparks 301298 (Electrocute leaves the critical-strike debuff 706729 on the target)",
+      "kind": "metric_delta",
+      "variant": "sparks_mark",
+      "label_suffix": "sparks_mark",
+      "quote": "Damage dealt by Electrocute and Arm of Thorim now increase",
+      "trigger_spell": 501428,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 706729
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Sparks 301298 (data: 706729 effect and duration read ok): a real Electrocute (Electrocutioner 804592 lifts the health gate) leaves 706729 on the dummy with the passive; 0 before the cast.",
+      "gate_spell": 301298,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804592,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300597,
+      "name": "Improved Forked Lightning 300597 (Forked Lightning strikes one more enemy: 5 of 6 dummies)",
+      "kind": "metric_delta",
+      "variant": "chain_plus_one",
+      "label_suffix": "chain_plus_one",
+      "quote": "now affects",
+      "trigger_spell": 582304,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582304,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Improved Forked Lightning 300597 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS) BasePoints 0 + 1 = 1 ($s1) on Forked Lightning 582304: without the passive one cast strikes exactly 4 of the dummies (chain_cap of 582304, ok x2 in lot C); with it, six dummies in a line (the primary and five more) take exactly 5 hits.",
+      "gate_spell": 300597
     }
   ],
   "player_observations": [],
