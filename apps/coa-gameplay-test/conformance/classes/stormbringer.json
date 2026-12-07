@@ -1144,6 +1144,55 @@
       "dummy_distance": 8,
       "observe_source": "707365 Effect[0] aura 5 SPELL_AURA_MOD_CONFUSE, TargetCreatureType 256 (Mechanical), DurationIndex 64 = 40000 ms ($d against creatures; the 8 sec is the player limit of the diminishing returns / player duration). The stock dummy entry 36 (Harvest Golem) is a Mechanical creature (creature_template.type 9). The aura is read on the dummy before and after the stated end, timed from a real cast; Spell penetration 823764 on the caster keeps a resist out of the read. Speed 33 yd/s: the aura lands about 250 ms after the cast at 8 yd, so its readback waits read_after_ms 400.",
       "read_after_ms": 400
+    },
+    {
+      "spell": 500041,
+      "name": "Body of Lightning (the aura lasts 12 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Infuse an ally with lightning for $d,",
+      "trigger_spell": 500041,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500041
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11300,
+      "expiry_wait_ms": 1300,
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          11000,
+          11600
+        ],
+        "expired": [
+          12400,
+          13000
+        ]
+      },
+      "observe_source": "Body of Lightning 500041 DurationIndex 29 = 12000 ms ($d), SpellDuration.dbc. Cast at the caster (TARGET_UNIT_TARGET_ALLY resolves to self); Static 803102 at 100 and the threshold marker 681126 are set in each phase (cast_auras 500041). The aura 500041 on the caster is read held 11.3 s after the cast and gone 1.3 s later."
     }
   ],
   "player_observations": [],
