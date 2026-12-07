@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "cbd9d6897689208fa8e1f9243b5fcb99f5b41fa364d262fe2aa166195854c33f",
+        "manifest.json": "a64f5edc06412543bd1666833bb6c4237207da405b840048bf5ac28ae0d582f3",
         "scenarios/conformance-runemaster-behaviour-1257670-metric-delta-ally-amount.json": "295405c589eb973ae68c0820d571ff6155c0e9e1c4d354d8a838129637bfde84",
         "scenarios/conformance-runemaster-behaviour-1257670-metric-delta-ally-duration.json": "6eded945659d79e94b61720dcdd01c88ef50763f80e782a052b31ccbb14faf91",
         "scenarios/conformance-runemaster-behaviour-1257670-metric-delta-ally-tick.json": "863f4661678c16293196205dc024e40934d1e43aa10c85b6e0f3f2601ced3c34",
@@ -637,6 +637,10 @@
         "scenarios/conformance-runemaster-behaviour-705541-metric-delta-spell-crit-pct.json": "6ef88885d7460e6aacb2941a56367cf3c0939c01081b5afc633ac26b2d67b35f",
         "scenarios/conformance-runemaster-behaviour-705541-metric-delta-spell-crit-rating.json": "0d7c1604152206cdc1e7c7bd6425fdabc6cf260056e9ff4f9d66b68ff936af1e",
         "scenarios/conformance-runemaster-behaviour-705541-metric-delta-spell-power-fire.json": "6a35eed1d61a4529ea905a15e426f4aba79dcf28c19571712e09ebd55011ceb3",
+        "scenarios/conformance-runemaster-behaviour-705543-hit-ratio-payload-hit-ap-part-1.json": "4844cf092ac950c705efc0c98284d60f2e170c52ce7a60efc983f6c49c5e5310",
+        "scenarios/conformance-runemaster-behaviour-705543-hit-ratio-payload-hit-ap-part-2.json": "31a9ea8733e4bf736b37ae94f574c19156720549d293b9ce8ca901374c332556",
+        "scenarios/conformance-runemaster-behaviour-705543-hit-ratio-payload-hit-part-1.json": "02f228938831ccae389474239f108d35e31a82926d8688c0836e33e57b1dc56e",
+        "scenarios/conformance-runemaster-behaviour-705543-hit-ratio-payload-hit-part-2.json": "ab7aa9fdce74b4e2fa97368fdf0f4b4f90f2a1750cf42dc815a192fd0b8cace7",
         "scenarios/conformance-runemaster-behaviour-705546-dispel-count-steal.json": "28be5431b43afe89626cc62869d18e27e51d3bbbce9d59415577de71e8f22708",
         "scenarios/conformance-runemaster-behaviour-705554-metric-delta-run-speed.json": "ee160530376d3099aa38b37c35d69963b4c12968085dce3ffb491faeaa7f4901",
         "scenarios/conformance-runemaster-behaviour-705554-metric-delta-tattoo-cost-control.json": "01ffafd1d6dc073781390f81c597b9cfa013cd4838a9e25279439046f4283017",
@@ -1086,6 +1090,8 @@
         "scenarios/conformance-runemaster-behaviour-807496-metric-delta-earth-first.json": "9fdf303a7f8fbabb8acb9ed6ac806aed4018637c80bb558c9bb5435acae2a08c",
         "scenarios/conformance-runemaster-behaviour-807496-metric-delta-earth-no-air.json": "c8aad47f84abac11f4d381030c3e10a0e377e6408ce28000fd20ec074da227ac",
         "scenarios/conformance-runemaster-behaviour-807496-metric-delta-earth-second-ratio.json": "8b11cb6ad3448fd8e3b2525336c32ee3eee48fefc30e370927904261666e0162",
+        "scenarios/conformance-runemaster-behaviour-807504-hit-ratio-sp-hit-direct-part-1.json": "864baec5abe50d58d42b61420b1c88a1d1a899b537b271cf6e4a9be2ee151974",
+        "scenarios/conformance-runemaster-behaviour-807504-hit-ratio-sp-hit-direct-part-2.json": "9d0eef9164571c0ea90f23b09451bf3cf424094b7ae20dd2e6f458944285bbe7",
         "scenarios/conformance-runemaster-behaviour-807505-metric-delta-eb-cast-time.json": "dc05070fc2a1e8813aacb95da0cb8963ac2e8da84cf95f57933d4ccbd7d4afdd",
         "scenarios/conformance-runemaster-behaviour-807505-metric-delta-gr-cast-time.json": "82ae71b46774e1e037202b72ad9b3cc2c828d0d40510f3d17f6e80976a34e898",
         "scenarios/conformance-runemaster-behaviour-807505-metric-delta-spell-hit.json": "7615b4d66ef86be3a71cd4f8d3d3ac77da1a906c5c63adbe5e782cf5d5778fcf",

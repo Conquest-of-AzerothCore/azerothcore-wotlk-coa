@@ -209,6 +209,39 @@ void ApplyAlterationWaterTattooScope(SpellInfo* info)
         effectiveness.SpellClassMask |= waterTattooFamilyFlags;
 }
 
+constexpr uint32 SPELL_FORBIDDEN_ENGRAVING = 705543;
+
+void ScaleForbiddenEngravingPowerTerms(SpellInfo* info)
+{
+    flag96 const weaponEngravingFamilyFlags(131072, 0, 0);
+    SpellEffectInfo const& effectiveness = info->Effects[EFFECT_0];
+    if (!effectiveness.IsAura(SPELL_AURA_ADD_PCT_MODIFIER) || effectiveness.MiscValue != SPELLMOD_ALL_EFFECTS ||
+        !(effectiveness.SpellClassMask & weaponEngravingFamilyFlags) || info->Effects[EFFECT_1].Effect ||
+        info->Effects[EFFECT_2].Effect)
+    {
+        LOG_ERROR("coa", "Skipped unexpected Forbidden Engraving record {}", info->Id);
+        return;
+    }
+
+    SpellModOp const powerTerms[] = { SPELLMOD_SP_COEFFICIENT, SPELLMOD_AP_COEFFICIENT };
+    for (uint8 i = 0; i < std::size(powerTerms); ++i)
+    {
+        SpellEffectInfo& term = info->Effects[EFFECT_1 + i];
+        term.Effect = SPELL_EFFECT_APPLY_AURA;
+        term.ApplyAuraName = SPELL_AURA_ADD_PCT_MODIFIER;
+        term.BasePoints = effectiveness.BasePoints;
+        term.DieSides = effectiveness.DieSides;
+        term.RealPointsPerLevel = 0.0f;
+        term.MiscValue = powerTerms[i];
+        term.MiscValueB = 0;
+        term.Amplitude = 0;
+        term.TriggerSpell = 0;
+        term.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+        term.TargetB = SpellImplicitTargetInfo(0);
+        term.SpellClassMask = weaponEngravingFamilyFlags;
+    }
+}
+
 void ExposeRuneshroudOrWaveforgedMarker(SpellInfo* info)
 {
     if (info->Id != SPELL_RUNESHROUD_OR_WAVEFORGED)
@@ -233,6 +266,11 @@ void ApplyAscensionRunemasterTalentContracts(SpellInfo* info)
     if (info->Id == SPELL_ALTERATION_RANK_1 && info->SpellFamilyName == 38)
     {
         ApplyAlterationWaterTattooScope(info);
+        return;
+    }
+    if (info->Id == SPELL_FORBIDDEN_ENGRAVING && info->SpellFamilyName == 38)
+    {
+        ScaleForbiddenEngravingPowerTerms(info);
         return;
     }
     if (info->Id == SPELL_PERMAFROST_RUNE)

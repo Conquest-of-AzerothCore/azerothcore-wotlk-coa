@@ -23047,6 +23047,141 @@
         }
       ],
       "expected_source": "520822 Effect[0] aura 69 SCHOOL_ABSORB BasePoints 299 + 1 = 300 + 24 per level over base level 20 (1260 at level 60) + 0.1 x attack power + 0.3 x spell power (tooltip; runemaster_granite_shield_scaling, AscensionRunemasterRunicTalents.cpp, lane F F-24 / M-16-1e; Nature spell power, the shield's school). Light of the Naaru 41394 (1100) struck four times at the caster holding the shield: the absorbed total equals the formula at the reference attack power, with Supreme Power 17628 (+60 spell power) and with Trueshot Aura 31519 (+300 attack power) set before the shield, so both terms are proven. Lot R draft (1260 absorbed before the fix)."
+    },
+    {
+      "spell": 807504,
+      "name": "Unleashed Power 807504 (Unleashed Flame Glyph direct hit spell power coefficient 0.35 -> 0.45)",
+      "kind": "hit_ratio",
+      "variant": "sp_hit_direct",
+      "label_suffix": "sp_hit_direct",
+      "quote": "Increases the spell power scaling of your Unleashed Glyphs by $s1%.",
+      "expected": 1.276,
+      "observe_spell": 520097,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            520091,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          807504
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            520091,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "807504 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 24 (SPELLMOD_BONUS_MULTIPLIER), BasePoints 9 + 1 = +10 on the Unleashed Glyph coefficients (family 38 mask 65536); owner ruling 2026-12-07 card Q-rm-13 A keeps the native flat reading: Unit::SpellDamageBonusDone applies the modifier to coefficient x 100, so the Unleashed Flame Glyph 520097 direct coefficient becomes 0.35 + 0.10 = 0.45. At 20000 spell power the direct hit is (246 + 0.35 x 20000) x 1.11 = 8043.06 without and (246 + 0.45 x 20000) x 1.11 = 10263.06 with 807504: ratio 9246 / 7246 = 1.276. Only the direct hit is read: the read follows the 1600 ms global cooldown wait after Thaumaturgy 804550 (Flame Glyph 520091 set), before the first 2000 ms tick of the 520097 periodic aura, and clear_observed removes that stacking aura from the dummy before each read.",
+      "cast_spell": 804550,
+      "clear_observed": true
+    },
+    {
+      "spell": 705543,
+      "name": "Forbidden Engraving 705543 (Weapon Engraving: Earth payload hits +20%)",
+      "kind": "hit_ratio",
+      "variant": "payload_hit",
+      "label_suffix": "payload_hit",
+      "quote": "Increases the effectiveness of your Weapon Engravings by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 653272,
+      "cast_power": 1480,
+      "control": {
+        "learn": [
+          653272
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          653272,
+          705543
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "705543 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS) BasePoints 19 + 1 = +20% ($s1) on the effect base points; owner ruling 2026-12-07 card Q-rm-14 A (mentor G-14): the effectiveness is the whole Weapon Engraving damage, so AscensionRunemasterTalents.cpp adds the same +20% to the spell power and attack power coefficients of the engraving hits (SPELLMOD_SP_COEFFICIENT, SPELLMOD_AP_COEFFICIENT). Non-critical Weapon Engraving: Earth payload hits 653272 cast at the dummy with spell penetration 823764, without and with 705543 learned: expected ratio 1.2 at 20000 spell power.",
+      "dummy_distance": 10
+    },
+    {
+      "spell": 705543,
+      "name": "Forbidden Engraving 705543 (Weapon Engraving: Earth payload hits +20%, attack power term, no spell power)",
+      "kind": "hit_ratio",
+      "variant": "payload_hit_ap",
+      "label_suffix": "payload_hit_ap",
+      "quote": "Increases the effectiveness of your Weapon Engravings by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 653272,
+      "cast_power": 1480,
+      "control": {
+        "learn": [
+          653272
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          653272,
+          705543
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "705543 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS) BasePoints 19 + 1 = +20% ($s1) on the effect base points; owner ruling 2026-12-07 card Q-rm-14 A (mentor G-14): the effectiveness is the whole Weapon Engraving damage, so AscensionRunemasterTalents.cpp adds the same +20% to the spell power and attack power coefficients of the engraving hits (SPELLMOD_SP_COEFFICIENT, SPELLMOD_AP_COEFFICIENT). Non-critical Weapon Engraving: Earth payload hits 653272 cast at the dummy with spell penetration 823764, without and with 705543 learned: expected ratio 1.2 at 5000 attack power and no spell power. At the reference 239 attack power the hit is about 35 points and the native integer truncations of the attack power term (20.9 -> 20) and of the final damage move the ratio of a 35-point hit to 1.257 (35 -> 44, lane F round 11 prove r11a), so this arm raises attack power to make one point of truncation negligible.",
+      "dummy_distance": 10,
+      "fixture": {
+        "attack_power": 5000
+      }
     }
   ],
   "player_observations": [],
