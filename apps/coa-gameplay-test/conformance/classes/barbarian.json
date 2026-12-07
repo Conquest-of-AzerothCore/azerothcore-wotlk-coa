@@ -186,8 +186,123 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
-  "triggers": [],
+  "procs": [
+    {
+      "aura": 804141,
+      "name": "Berserker",
+      "tooltip": "Your ranged abilities have a $h% chance to unleash |cffffffffBerserker Throw|r, dealing $520518s2% Ranged Weapon Damage. Lasts $d.\r\n\r\nWhile active, every offensive ranged ability used increases its chance to trigger by $572531s1%.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": false,
+      "trigger": {
+        "action": "cast",
+        "spell": 804136,
+        "target": "dummy"
+      },
+      "trigger_text": "Your ranged abilities",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 520518,
+      "proc_spell_source": "Effect[0] of 804141 is aura 42 on 520518 Berserker Throw; the handler casts 520518 at the target on a successful roll (AscensionBarbarianEvents.cpp:304-310)",
+      "events_per_proc": 1,
+      "attempt_auras": [
+        {
+          "spell": 572531,
+          "stacks": 0,
+          "source": "precondition fixture, not the subject: the chance stack 572531 is cleared before every cast so each roll reads the base chance"
+        },
+        {
+          "spell": 804141,
+          "stacks": 1,
+          "source": "precondition fixture: Berserker 804141 is the aura whose roll is read; it is applied by a crit while enraged (561397) in the Berserker 561397 behaviour entries"
+        },
+        {
+          "spell": 705213,
+          "stacks": 1,
+          "source": "precondition fixture: Unified Rage 705213 (Dispel 9) keeps the caster enraged"
+        }
+      ],
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "dbc": {
+        "804141": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "804141": {
+          "ProcFlags": 69972,
+          "Chance": 100,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "handler": "aura_ascension_barbarian_event Check case 804141 (AscensionBarbarianEvents.cpp:238-241) passes an outgoing ranged ability hit (not 520518, not an auto shot) once per spell cast; Proc rolls 20.0 plus SPELLMOD_CHANCE_OF_SUCCESS modifiers (572531 stacks) and casts 520518 (AscensionBarbarianEvents.cpp:304-310); spell_proc Chance 100 (rev_20260908_06_barbarian_completion.sql:41; rev_20261003_10 script-rolled) so the script's roll is the only probability.",
+      "dummy_distance": 15
+    },
+    {
+      "aura": 706804,
+      "name": "Legacy of the Amani",
+      "tooltip": "Damage dealt by your |cffffffffSpears|r now has a $h% chance to cause you to quickly throw an additional spear that strikes for $s1% of the damage dealt.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 560558,
+        "target": "dummy"
+      },
+      "dummy_distance": 15,
+      "trigger_text": "Damage dealt by your Spears",
+      "event_metric": "spell_damage_count",
+      "proc_spell": 707660,
+      "proc_spell_source": "EffectTriggerSpell[0] of 706804 is 707660; the handler casts 707660 at the target with 40% of the event damage (AscensionBarbarianEvents.cpp:293-296)",
+      "events_per_proc": 1,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "handler": "aura_ascension_barbarian_event Check case 706804 passes an outgoing direct damage event of a Spear (AscensionBarbarianEvents.cpp:198 Spear(info)); spell_proc ProcFlags 69972 Chance 25 (rev_20260908_06_barbarian_completion.sql:32) set to Chance 0 by rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 25 rolls.",
+      "dbc": {
+        "706804": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "706804": {
+          "ProcFlags": 69972,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    }
+  ],
+  "triggers": [
+    {
+      "aura": 560205,
+      "name": "Vengeance For Zul'jin",
+      "tooltip": "Casting |cffffffffBerserker Rush|r now grants you |cffffffffBorn in Blood|r.@s:560521:0@",
+      "trigger": {
+        "action": "cast",
+        "spell": 561013,
+        "target": "dummy"
+      },
+      "trigger_text": "Casting Berserker Rush",
+      "trigger_spell_text": "Berserker Rush 561013 (rank 5, SpellFamilyFlags[1] 8388608, Charge)",
+      "trial_metric": "spell_cast_count",
+      "observe_spell": 560521,
+      "observe_source": "EffectTriggerSpell[0] of 560205; tooltip reference @s:560521:0@",
+      "observe_metric": "aura_apply_count",
+      "per_trigger": 1,
+      "per_trigger_text": "now grants you Born in Blood"
+    }
+  ],
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
@@ -1144,6 +1259,194 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 707389,
+      "name": "Furious Berserker",
+      "kind": "metric_delta",
+      "label_suffix": "grants_born_in_blood",
+      "quote": "Critical strikes with Barbed Spear now grants Born in Blood.",
+      "trigger_spell": 560558,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 1000,
+      "observe_source": "Born in Blood 560521 (EffectTriggerSpell[0] of 707389, @s:560521:0@) is absent after a forced ranged critical Barbed Spear 560558 without 707389 and present after the same cast with 707389 learned; the dummy stands 15 yd away (Barbed Spear range 113, 0-30 yd ranged; the trigger kind places the dummy at 3 yd, SPELL_FAILED_TOO_CLOSE).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 561397,
+      "name": "Berserker (ranged crit while enraged)",
+      "kind": "metric_delta",
+      "variant": "enraged_crit",
+      "label_suffix": "enraged_crit",
+      "quote": "While enraged, your ranged critical strikes now grant you Berserker.",
+      "trigger_spell": 560558,
+      "gate_spell": 561397,
+      "gate_timing": "start",
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "after_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804141
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 1000,
+      "observe_source": "Berserker 804141 (EffectTriggerSpell[0] of 561397) is absent after a forced ranged critical Barbed Spear 560558 with 561397 learned and the caster not enraged, and present after the same cast with Unified Rage 705213 on the caster (a Dispel 9 aura: AURA_STATE_ENRAGE, AscensionBarbarianCompletion.cpp:58-61, handler AscensionBarbarianEvents.cpp:199 case 561397).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 561397,
+      "name": "Berserker (cannot be applied again)",
+      "kind": "metric_delta",
+      "variant": "applied_once",
+      "label_suffix": "applied_once",
+      "quote": "Once applied it cannot be applied again.",
+      "trigger_spell": 804136,
+      "gate_spell": 561397,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "setup_casts": [
+        560558
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804141
+      },
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 1000,
+      "observe_source": "Berserker 804141 lasts 15000 ms (SpellDuration 8). Two forced ranged crits while enraged (Unified Rage 705213): Barbed Spear 560558 applies it, then Throw Weapon 804136 1600 ms later crits again; read 1500 ms after the second cast, the remaining duration lies in [10500, 12500] ms (not applied at all: 0; refreshed by the second crit: about 13500) with 561397 learned, and the aura is absent without it (AscensionBarbarianEvents.cpp:199 requires !HasAura(804141)).",
+      "after_at_least": 10500.0,
+      "after_at_most": 12500.0,
+      "void_on_cast_failure": true,
+      "expected": 11500.0
+    },
+    {
+      "spell": 570235,
+      "name": "Bloody Fighter (Born in Blood stacks twice)",
+      "kind": "metric_delta",
+      "label_suffix": "born_in_blood_stacks",
+      "quote": "Born in Blood now stacks 1 additional time.",
+      "trigger_spell": 560558,
+      "learn": [
+        707389,
+        705202
+      ],
+      "setup_casts": [
+        801761
+      ],
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "wait_ms": 1500,
+      "expire_ms": 1000,
+      "observe_source": "Born in Blood 560521 StackAmount 1 (Spell.dbc). Unbridled Rage 801761 cast with Strength of Goria 705202 learned (AscensionBarbarianCompletion.cpp:488-492) then, 1600 ms later, a forced ranged crit of Barbed Spear 560558 with Furious Berserker 707389 learned apply it twice inside its 4000 ms duration: 1 stack without 570235, 2 with (570235 Effect[0] aura 107 misc 31 = SPELLMOD_MAX_AURA_STACKS, BasePoints 0 + 1; SpellInfo::CalcMaxAuraStacks).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560521,
+      "name": "Born in Blood from Vengeance For Zul'jin (Born in Blood Energy total)",
+      "kind": "metric_delta",
+      "variant": "zuljin_energy",
+      "label_suffix": "zuljin_energy",
+      "quote": "and $o2 Energy over $d.",
+      "trigger_spell": 561013,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 12.0,
+      "tolerance": 0.0,
+      "wait_ms": 5200,
+      "expire_ms": 1000,
+      "observe_source": "Born in Blood 560521 Energy total over its 4000 ms: $o2 = 12 (Effect[1] aura 24 BasePoints 2 + 1 = 3 per 1000 ms tick x 4); read after Berserker Rush 561013 with 560205 learned, 0 without.",
+      "gate_spell": 560205
+    },
+    {
+      "spell": 560521,
+      "name": "Born in Blood from Furious Berserker (Born in Blood Energy total)",
+      "kind": "metric_delta",
+      "variant": "furious_energy",
+      "label_suffix": "furious_energy",
+      "quote": "and $o2 Energy over $d.",
+      "trigger_spell": 560558,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 0,
+      "expected": 12.0,
+      "tolerance": 0.0,
+      "wait_ms": 5200,
+      "expire_ms": 1000,
+      "observe_source": "Born in Blood 560521 Energy total over its 4000 ms: $o2 = 12 (Effect[1] aura 24 BasePoints 2 + 1 = 3 per 1000 ms tick x 4); read after a forced ranged critical Barbed Spear 560558 with 707389 learned, 0 without.",
+      "force_crit": "ranged",
+      "gate_spell": 707389
+    },
+    {
+      "spell": 300879,
+      "name": "Manhunter group stack cap (with Chilling Presence 300958)",
+      "kind": "group_stack_cap",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300958,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.0001,
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "observe_source": "data/sql/updates/pending_db_world/rev_20261122_01_coa_class_buff_cross_class_categories.sql:191 and rev_20260908_05_guardian_completion.sql:317 list 300879 in spell_groups 2113015 and 2000181 with Chilling Presence 300958 (2000181, stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT); both Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 2 (+3%). The caster's refreshed melee crit chance reads baseline, +3 with 300879 alone and stays +3, not +6, with 300958 learned too (Tinker Fine Tuning 300877 shape). 300879 Effect[1] (aura 168 damage done versus Humanoids) does not touch the crit read."
     }
   ],
   "player_observations": [],
