@@ -18088,6 +18088,60 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "520936 DurationIndex 32 = 6000 ms (SpellDuration.dbc); the roll is forced to 100 % (forced_roll); the remaining duration is read 1900 ms after the Unmake cast (its last periodic tick refreshes the buff)."
+    },
+    {
+      "spell": 572527,
+      "name": "Timewalking: Waves of Time cooldown 20 s cut by 4 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "tw_gate",
+      "label_suffix": "tw_gate",
+      "quote": "Reduces the cooldown of Waves of Time by $/1000;s1 sec.",
+      "gated_spell": 801277,
+      "resource": "cooldown",
+      "reduction": 4000,
+      "target": "dummy",
+      "cast_power": 1376,
+      "cast_auras": [
+        {
+          "spell": 801277,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        }
+      ],
+      "observe_source": "572527 Effect[0] aura 107 SPELLMOD_COOLDOWN BasePoints -4001 + 1 = -4000 ms on class mask word 0 4096 / word 1 8; Waves of Time 801277 SpellFamilyFlags[1] 8, RecoveryTime and CategoryRecoveryTime 20000, instant frontal cone. Arms at 16500 ms (refused without, through with) and 15500 ms (refused with)."
+    },
+    {
+      "spell": 572527,
+      "name": "Timewalking: the level-1 Wand of Time rank keeps its 5 s cooldown (mask spill control)",
+      "kind": "metric_delta",
+      "variant": "tw_wand_rank1",
+      "label_suffix": "tw_wand_rank1",
+      "quote": "Reduces the cooldown of Waves of Time by $/1000;s1 sec.",
+      "trigger_spell": 520175,
+      "gate_spell": 572527,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 520175
+      },
+      "before_expected": 3000,
+      "expected": 3000,
+      "tolerance": 700,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Wand of Time rank 1 520175 (RecoveryTime 5000) SpellFamilyFlags[0] 16781312 = 0x1001000 holds bit 4096 of the Timewalking mask 572527 (word 0 4096): a mask spill beyond Waves of Time (planner flag, row 108). The tooltip names Waves of Time only: 3000 ms remaining 2000 ms after the cast with and without the talent; a 4000 ms cut would read 0."
     }
   ],
   "player_observations": [],

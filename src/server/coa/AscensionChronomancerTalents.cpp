@@ -618,6 +618,26 @@ private:
     }
 };
 
+constexpr uint32 Timewalking = 572527;
+constexpr uint32 WandOfTimeRankOneFamilyFlag0 = 0x00001000;
+constexpr uint32 WavesOfTimeFamilyFlag1 = 0x00000008;
+
+void ApplyTimewalkingMaskContract(SpellInfo* info)
+{
+    if (info->Id != Timewalking)
+        return;
+
+    SpellEffectInfo& effect = info->Effects[EFFECT_0];
+    if (!effect.IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) || effect.MiscValue != SPELLMOD_COOLDOWN ||
+        effect.SpellClassMask != flag96(WandOfTimeRankOneFamilyFlag0, WavesOfTimeFamilyFlag1, 0))
+    {
+        LOG_ERROR("coa", "Skipped unexpected Timewalking record {}", info->Id);
+        return;
+    }
+
+    effect.SpellClassMask = flag96(0, WavesOfTimeFamilyFlag1, 0);
+}
+
 constexpr uint32 BlackHoleRank1 = 707557;
 constexpr uint32 BlackHoleRank2 = 707743;
 constexpr uint32 MeltRealityAndUnmakeFamilyFlags1 = 512 | 33554432;
@@ -655,6 +675,7 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
         return;
     ApplyBlackHoleSlowedDamageContract(info);
     ApplySplittingTimeTargetContract(info);
+    ApplyTimewalkingMaskContract(info);
     if (info->Id == SPELL_ROLL_BACK)
     {
         info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DISPEL;
