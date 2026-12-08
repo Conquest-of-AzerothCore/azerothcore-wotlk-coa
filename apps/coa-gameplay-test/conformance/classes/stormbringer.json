@@ -29121,7 +29121,7 @@
         "critical": false
       },
       "before_expected": 0,
-      "expected": 3573,
+      "expected": 3553,
       "wait_ms": 1000,
       "dummy_distance": 8,
       "select_dummy": true,
@@ -29171,9 +29171,9 @@
           "caster"
         ]
       ],
-      "observe_source": "807133 Effect[0] SCHOOL_DAMAGE BasePoints 2667 + DieSides 1 = 2668, RealPointsPerLevel 15 above BaseLevel/SpellLevel 59, so 2683 on the level-60 owner; the class script (ADR 0013, F-31) casts it from the pet with base points = that value + the owner's Arcane spell power x 1 ($spa*1), the Flurry branch's route. Pet held at Invigoration 680918 x10 (StackAmount 10, +3% each, so each pet hit keeps it at 10), Blessed Resilience 33143 (6 s) removed and set again on the dummy right before the cast (no crit; set_aura alone does not renew it). Measured (lane F round 11, after the fix): 3573 at 0 and 30067 at 20000 spell power, slope 1.3247 per spell-power point = coefficient 1.0 x the strike's done multiplier (1.30 Invigoration x 1.019, by arithmetic; the 1.019 and a +19 constant at 0 spell power are not traced). Before the fix the strike was flat (2815 at 0, no gain at +1000). Coefficient 0.95 / 1.05 would read 28742 / 31392.",
-      "after_at_least": 3540,
-      "after_at_most": 3610
+      "observe_source": "807133 Effect[0] SCHOOL_DAMAGE BasePoints 2667 + DieSides 1 + RealPointsPerLevel 15 above BaseLevel/SpellLevel 59, so 2683 at level 60; the class script (ADR 0013, F-31) casts it from the pet with base points = the DBC amount before the caster's level + the owner's Arcane spell power x 1 ($spa*1), and the engine adds the pet's level term once (ADR 0016, F-33). Pet held at Invigoration 680918 x10 (StackAmount 10, +3% each, so each pet hit keeps it at 10), Blessed Resilience 33143 (6 s) removed and set again on the dummy right before the cast (no crit; set_aura alone does not renew it). Measured (lane F round 12): 3553 at 0 and 30047 at 20000 spell power = floor(floor((2683 + SP) x 1.30) x 1.019), the 1.019 the fixture gear's PvE power; slope 1.3247 per spell-power point = coefficient 1.0 x the done multiplier. The level term counted twice read 3573 / 30067; a flat strike reads 3553 at any spell power; coefficient 0.95 / 1.05 would read 28722 / 31371.",
+      "after_at_least": 3545,
+      "after_at_most": 3562
     },
     {
       "kind": "metric_delta",
@@ -29196,7 +29196,7 @@
         "critical": false
       },
       "before_expected": 0,
-      "expected": 30067,
+      "expected": 30047,
       "wait_ms": 1000,
       "dummy_distance": 8,
       "select_dummy": true,
@@ -29246,9 +29246,9 @@
           "caster"
         ]
       ],
-      "observe_source": "807133 Effect[0] SCHOOL_DAMAGE BasePoints 2667 + DieSides 1 = 2668, RealPointsPerLevel 15 above BaseLevel/SpellLevel 59, so 2683 on the level-60 owner; the class script (ADR 0013, F-31) casts it from the pet with base points = that value + the owner's Arcane spell power x 1 ($spa*1), the Flurry branch's route. Pet held at Invigoration 680918 x10 (StackAmount 10, +3% each, so each pet hit keeps it at 10), Blessed Resilience 33143 (6 s) removed and set again on the dummy right before the cast (no crit; set_aura alone does not renew it). Measured (lane F round 11, after the fix): 3573 at 0 and 30067 at 20000 spell power, slope 1.3247 per spell-power point = coefficient 1.0 x the strike's done multiplier (1.30 Invigoration x 1.019, by arithmetic; the 1.019 and a +19 constant at 0 spell power are not traced). Before the fix the strike was flat (2815 at 0, no gain at +1000). Coefficient 0.95 / 1.05 would read 28742 / 31392.",
-      "after_at_least": 29700,
-      "after_at_most": 30450,
+      "observe_source": "807133 Effect[0] SCHOOL_DAMAGE BasePoints 2667 + DieSides 1 + RealPointsPerLevel 15 above BaseLevel/SpellLevel 59, so 2683 at level 60; the class script (ADR 0013, F-31) casts it from the pet with base points = the DBC amount before the caster's level + the owner's Arcane spell power x 1 ($spa*1), and the engine adds the pet's level term once (ADR 0016, F-33). Pet held at Invigoration 680918 x10 (StackAmount 10, +3% each, so each pet hit keeps it at 10), Blessed Resilience 33143 (6 s) removed and set again on the dummy right before the cast (no crit; set_aura alone does not renew it). Measured (lane F round 12): 3553 at 0 and 30047 at 20000 spell power = floor(floor((2683 + SP) x 1.30) x 1.019), the 1.019 the fixture gear's PvE power; slope 1.3247 per spell-power point = coefficient 1.0 x the done multiplier. The level term counted twice read 3573 / 30067; a flat strike reads 3553 at any spell power; coefficient 0.95 / 1.05 would read 28722 / 31371.",
+      "after_at_least": 30020,
+      "after_at_most": 30060,
       "player_spell_power": {
         "amount": 20000,
         "hit_arm": true
@@ -29917,9 +29917,9 @@
           -100
         ]
       ],
-      "after_at_least": 1100,
-      "after_at_most": 1170,
-      "observe_source": "807555 Effect[0] PERIODIC_DAMAGE every 3000 ms for 21000 ms = 7 ticks, BasePoints 58 + DieSides 1 + 2.5 per level above SpellLevel 40 (109 at level 60, tooltip m1 + ppl1) plus the owner's Nature spell power x 0.2 (tooltip $spn*.2, added to the base amount at cast: AscensionStormbringerPet.cpp:146-148); the DoT is cast by the pet. Observed: 7 ticks of 162 each at 0 spell power (1134, die-free; the factor over 109 is not explained by the DBC) and 29932 at 20000 spell power: the slope is 7 x 0.2 x 20000 = 28000 x 1.03 (a flat DoT would read 1134). Crits off 16255; spell penetration 823764."
+      "after_at_least": 765,
+      "after_at_most": 790,
+      "observe_source": "807555 Effect[0] PERIODIC_DAMAGE every 3000 ms for 21000 ms = 7 ticks, BasePoints 58 + DieSides 1 + 2.5 per level above SpellLevel 40 (109 at level 60, tooltip m1 + ppl1) plus the owner's Nature spell power x 0.2 (tooltip $spn*.2); the DoT is cast by the pet with that amount, the level term counted once (ADR 0016, F-33). Measured (lane F round 12, after the fix): 7 ticks of 111 at 0 spell power (109 x the fixture gear's PvE power 1.019) and 7 ticks of 4225 at 20000 (4147 a tick before the PvE factor: 109 + 4000 + 38, the 38 a pet-side term of about 0.0019 per owner spell-power point, read linear at 1000 / 5000 / 20000, source not traced). Before the fix the level term was added twice: 162 and 4276 a tick (1134 / 29932). Crits off 16255; spell penetration 823764."
     },
     {
       "kind": "metric_delta",
@@ -29988,9 +29988,9 @@
           -100
         ]
       ],
-      "after_at_least": 29200,
-      "after_at_most": 30700,
-      "observe_source": "807555 Effect[0] PERIODIC_DAMAGE every 3000 ms for 21000 ms = 7 ticks, BasePoints 58 + DieSides 1 + 2.5 per level above SpellLevel 40 (109 at level 60, tooltip m1 + ppl1) plus the owner's Nature spell power x 0.2 (tooltip $spn*.2, added to the base amount at cast: AscensionStormbringerPet.cpp:146-148); the DoT is cast by the pet. Observed: 7 ticks of 162 each at 0 spell power (1134, die-free; the factor over 109 is not explained by the DBC) and 29932 at 20000 spell power: the slope is 7 x 0.2 x 20000 = 28000 x 1.03 (a flat DoT would read 1134). Crits off 16255; spell penetration 823764.",
+      "after_at_least": 29400,
+      "after_at_most": 29750,
+      "observe_source": "807555 Effect[0] PERIODIC_DAMAGE every 3000 ms for 21000 ms = 7 ticks, BasePoints 58 + DieSides 1 + 2.5 per level above SpellLevel 40 (109 at level 60, tooltip m1 + ppl1) plus the owner's Nature spell power x 0.2 (tooltip $spn*.2); the DoT is cast by the pet with that amount, the level term counted once (ADR 0016, F-33). Measured (lane F round 12, after the fix): 7 ticks of 111 at 0 spell power (109 x the fixture gear's PvE power 1.019) and 7 ticks of 4225 at 20000 (4147 a tick before the PvE factor: 109 + 4000 + 38, the 38 a pet-side term of about 0.0019 per owner spell-power point, read linear at 1000 / 5000 / 20000, source not traced). Before the fix the level term was added twice: 162 and 4276 a tick (1134 / 29932). Crits off 16255; spell penetration 823764.",
       "player_spell_power": {
         "amount": 20000,
         "hit_arm": true

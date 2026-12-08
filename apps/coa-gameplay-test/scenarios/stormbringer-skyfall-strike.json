@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Stormbringer: Skyfall's marker makes the Air Elemental's next damage strike once and speed allies",
-  "contract": "Skyfall 804830 reads \"Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy, dealing ${$807133m1+$807133ppl1+$spa*1} Nature damage and increasing the movement speed of all nearby allies by $807131s1% for $807131d.\" Spell.dbc: 804830 Effect[0] FORCE_CAST 807134 at TARGET_UNIT_PET; 807134 is aura 42 PROC_TRIGGER_SPELL -> 807133 with ProcFlags 0 and DurationIndex 31 (8000 ms); 807133 is SCHOOL_DAMAGE (SchoolMask Arcane) plus TRIGGER_SPELL 807131, an APPLY_AREA_AURA_RAID MOD_INCREASE_SPEED of BasePoints 29 + 1 = 30% on its caster's raid. With ProcFlags 0 and no spell_proc row the marker never procs (lot P fix note 01: the marker stayed on the pet after 6 s of pet hits, 0 strikes, ally speed 1.0). The fix (ADR 0013) gives 807134 the route of the Flurry marker 807465: the Air Elemental's Invigoration proc 806020, which fires on each of its damaging hits, removes 807134 and has the pet cast 807133 at the victim. The scenario reads the marker before and after, exactly one strike over a 6 s attack window, the grouped ally's run speed at 1.30, and no second strike over a further 6 s of pet hits without a marker. The strike's damage amount is recorded as an observation only (its spell-power term is a separate item). Strike amount (F-31, $807133m1+$807133ppl1+$spa*1): the class script casts 807133 with base points 2668 + 15 per level above 59 (2683 for the level-60 owner) + the owner's Arcane spell power x 1, the Flurry branch's route. With the pet held at Invigoration 680918 x10 (its cap, so the strike's own hit keeps it at 10) and Blessed Resilience 33143 renewed on the dummy (no crit), the strike reads 3573 at 0 spell power and about 4898 at +1000 Arcane spell power (lane F round 11 measured slope 1.3247 per point between 0 and 20000); a strike without the term stays at 3573.",
+  "contract": "Skyfall 804830 reads \"Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy, dealing ${$807133m1+$807133ppl1+$spa*1} Nature damage and increasing the movement speed of all nearby allies by $807131s1% for $807131d.\" Spell.dbc: 804830 Effect[0] FORCE_CAST 807134 at TARGET_UNIT_PET; 807134 is aura 42 PROC_TRIGGER_SPELL -> 807133 with ProcFlags 0 and DurationIndex 31 (8000 ms); 807133 is SCHOOL_DAMAGE (SchoolMask Arcane) plus TRIGGER_SPELL 807131, an APPLY_AREA_AURA_RAID MOD_INCREASE_SPEED of BasePoints 29 + 1 = 30% on its caster's raid. With ProcFlags 0 and no spell_proc row the marker never procs (lot P fix note 01: the marker stayed on the pet after 6 s of pet hits, 0 strikes, ally speed 1.0). The fix (ADR 0013) gives 807134 the route of the Flurry marker 807465: the Air Elemental's Invigoration proc 806020, which fires on each of its damaging hits, removes 807134 and has the pet cast 807133 at the victim. The scenario reads the marker before and after, exactly one strike over a 6 s attack window, the grouped ally's run speed at 1.30, and no second strike over a further 6 s of pet hits without a marker. The strike's damage amount is recorded as an observation only (its spell-power term is a separate item). Strike amount (F-31, $807133m1+$807133ppl1+$spa*1; F-33): the class script casts 807133 from the pet with base points = the DBC amount before the caster's level (2667 + 1) + the owner's Arcane spell power x 1, and the engine adds the pet's level term (15 per level above 59) once: 2683 + spell power at level 60 (ADR 0016). With the pet held at Invigoration 680918 x10 (its cap, so the strike's own hit keeps it at 10) and Blessed Resilience 33143 renewed on the dummy (no crit), the strike reads floor(floor((2683 + SP) x 1.30) x 1.019), the 1.019 the fixture gear's PvE power: 3553 at 0 and 4877 at +1000 Arcane spell power (lane F round 12 measured). The level term counted twice read 3573 and 4897; a strike without the spell-power term stays at 3553.",
   "timeout_ms": 180000,
   "players": [
     {
@@ -337,7 +337,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: at 0 spell power the strike deals (2683) x the pet's done multiplier: 3573",
+      "label": "DISCRIMINATING: at 0 spell power the strike deals 2683 (level term once) x the pet's done multiplier: 3553; twice would read 3573",
       "actor": "sb",
       "metric": "spell_damage_total",
       "spell": 807133,
@@ -345,8 +345,8 @@
       "pet": true,
       "critical": false,
       "relative_to": "strike_sp0",
-      "min": 3540,
-      "max": 3610
+      "min": 3545,
+      "max": 3562
     },
     {
       "action": "set_aura",
@@ -436,7 +436,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: +1000 Arcane spell power adds 1000 x 1.0 x the done multiplier (about +1325): 3573 + 1325 = 4898; flat would stay at 3573",
+      "label": "DISCRIMINATING: +1000 Arcane spell power adds 1000 x 1.0 x the done multiplier: 3683 x 1.30 x 1.019 = 4877; flat would stay at 3553, the level term twice reads 4897",
       "actor": "sb",
       "metric": "spell_damage_total",
       "spell": 807133,
@@ -444,8 +444,8 @@
       "pet": true,
       "critical": false,
       "relative_to": "strike_sp1000",
-      "min": 4860,
-      "max": 4940
+      "min": 4868,
+      "max": 4886
     }
   ]
 }
