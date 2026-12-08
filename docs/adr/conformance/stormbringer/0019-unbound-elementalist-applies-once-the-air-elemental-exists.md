@@ -37,3 +37,20 @@ change; the learn-time refusal without a pet still happens and is harmless.
 - The class file's `705702 effective_haste` and `strike_effective` learn the talent before the summon (`gate_timing`
   `start`) and read 0.735294 and 4620; their `void_on_cast_failure` names the learn-time refusal (705702, 27) as the
   one exception.
+
+## Amendment (2026-12-08, M-17-2): the upkeep backs off after a cast that does not help
+
+Security review C-89: the upkeep casts 705702 on every player update for as long as an aura stays missing after the
+cast, for example while the Air Elemental is immune to Nature (705702 `SchoolMask` 8) when it lacks the aura. The cast
+still succeeds in that case, so the cast result cannot tell it apart.
+
+The upkeep now keeps a per-owner wait in `Player::CustomData` (`stormbringer_unbound_elementalist`). The first attempt
+is immediate, as before, so the success path is unchanged. After a cast that leaves the owner's or the pet's aura
+missing, the next attempt waits 1000 ms (`UNBOUND_ELEMENTALIST_RETRY_MS`); after a cast that puts both auras in place
+the wait is 0. The criterion is the aura still missing after the cast, not the cast result. 1000 ms is an
+implementation constant with no tooltip or DBC counterpart; it only shows on the failure path.
+
+The success path is measured again (`705702 effective_haste` 1 -> 0.735294, `strike_effective` 0 -> 4620). The back-off
+path is verified by reading only: no harness fixture makes the pet immune after the summon and before the talent
+applies. The Air Elemental passive upkeep and the Comforting Winds bond above and below it keep the same
+per-update shape (on origin/main before this class work; same pattern in `AscensionTemplar.cpp`); not changed here.
