@@ -1,0 +1,3144 @@
+[
+  {
+    "spell": 92118,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92118,
+    "clause": "Casting damaging spells now reduces your damaging spell cooldowns by $528312s1% of their remaining cooldown.",
+    "labels": [
+      "92118 effect_value 528312e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92119,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92119,
+    "clause": "Teaches you Aeon of Resilience.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92119,
+    "clause": "Reduces Epoch's cast time by $s2%",
+    "labels": [
+      "92119 effect_value 806291e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92119,
+    "clause": "and it's mana cost by $s3%, and Epoch causes an active Accelerated Recovery on the target to bounce to another nearby ally.",
+    "labels": [
+      "92119 effect_value 806291e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92119,
+    "clause": "@ext:Shares a cooldown with other Aeon spells.:ext@",
+    "labels": [
+      "92119 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92120,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92120,
+    "clause": "Wand of Time now generates an Echo Fragment, which can be used to unleash Distortion and Continuum spells.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92120,
+    "clause": "Decomposition is now a Distortion spell, dealing increased damage based on how many Echo Fragments you have.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300873,
+    "clause": "Increases the critical strike chance of all party and raid members by $s1%.",
+    "labels": [
+      "300873 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300873,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300873,
+    "clause": "In addition, increases your critical strike chance by $s2%.",
+    "labels": [
+      "300873 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500115,
+    "clause": "Reduces the cooldown of Infinite Clone by $/1000;s1 sec.",
+    "labels": [
+      "500115 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500116,
+    "clause": "Casting Artificers's Wand and Wand of Time now grants Discovery for $704197d,",
+    "labels": [
+      "500116 spell_duration 704197 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500116,
+    "clause": "stacking $704197u times.",
+    "labels": [
+      "500116 max_stacks 704197 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500116,
+    "clause": "At 3 stacks,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500116,
+    "clause": "your next Wand of Time or Artificer's Wand causes an additional ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+    "labels": [
+      "500116 effect_value 806201e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503825,
+    "clause": "Periodic damage dealt now has a $h% chance to launch an Anomaly Spike at your target.",
+    "labels": [
+      "503825 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503825,
+    "clause": "Deals ${$cond($gt($spa, $sps), $m1*$<scalingbp>+$spa*.25, $m1*$<scalingbp>+$sps*.25)} Chromatic Damage.",
+    "labels": [
+      "503825 effect_value 503826e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503831,
+    "clause": "Damage dealt by Anomaly Spikes now also increases your damage and critical strike chance with Chromatic Shard by $s1% per stack.",
+    "labels": [
+      "503831 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503836,
+    "clause": "Place an Unstable Chronoglass at target location for $d that will redirect the next 3 offensive enemy spell casts onto itself.",
+    "labels": [
+      "503836 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 582760,
+    "clause": "Blast an enemy and up to ${$x1-1} nearby enemies for ${$m1+0+$SP*0.250505} Chromatic Damage.",
+    "labels": [
+      "582760 effect_value #0",
+      "582760 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 582760,
+    "clause": "$?s520166[\r\n\r\nGenerates 1 Echo Fragment.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504602,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 504602,
+    "clause": "Casting Waves of Time now grants you Warped Reality for $504603d.",
+    "labels": [
+      "504602 spell_duration 504603 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504602,
+    "clause": "Allows you to cast Unmake and Melt Reality while moving for $504603d.",
+    "labels": [
+      "504602 spell_duration 504603 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504886,
+    "clause": "Periodic damage dealt now has a $h% chance to launch an Anomaly Spike at your target.",
+    "labels": [
+      "504886 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504886,
+    "clause": "Deals ${$cond($gt($spa, $sps), $m1*$<scalingbp>+$spa*.25, $m1*$<scalingbp>+$sps*.25)} Chromatic Damage.",
+    "labels": [
+      "504886 effect_value 503826e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 510236,
+    "clause": "Stop your enemies' timeline, interrupting their spell cast for $d.",
+    "labels": [
+      "510236 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 510236,
+    "clause": "Successfully interrupting an enemy will additionally silence them for $510237d.",
+    "labels": [
+      "510236 spell_duration 510237 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520042,
+    "clause": "Your Accelerated Recovery now also applies to a nearby target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520043,
+    "clause": "Expose an enemy's past for $d,",
+    "labels": [
+      "520043 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520043,
+    "clause": "causing them to take $s1% more magic damage from you.",
+    "labels": [
+      "520043 effect_value e0 #1",
+      "520043 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520045,
+    "clause": "Casting Fortify Timeline now grants you Converge the Infinite.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520045,
+    "clause": "Your next Correct the Mistake has a $/1000;520840s3 sec increased cast time,",
+    "labels": [
+      "520045 effect_value 520840e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520045,
+    "clause": "but heals for $520840s1% more and is guaranteed to critically strike.",
+    "labels": [
+      "520045 effect_value 520840e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520045,
+    "clause": "Successfully healing an ally in this way reduces the cooldown of Fortify Timeline by $520931s1%.",
+    "labels": [
+      "520045 effect_value 520931e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520164,
+    "clause": "Increases your haste by $s1%",
+    "labels": [
+      "520164 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520164,
+    "clause": "and reduces your spell pushback suffered from damaging attacks by $s3%.",
+    "labels": [
+      "520164 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520166,
+    "clause": "Your Discordance now generates 1 Echo Fragment.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520171,
+    "clause": "Critical strikes with Shatter Echo now increases the enemy's damage taken from you by $520177s1% for $520177d.",
+    "labels": [
+      "520171 effect_value 520177e0 #0",
+      "520171 spell_duration 520177 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520173,
+    "clause": "Casting Clasp of Infinity now reduces the cooldown of Backtrack by $/1000;521214s1 sec.",
+    "labels": [
+      "520173 effect_value 521214e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520707,
+    "clause": "Fires off a Wand attack at an enemy and deals an additional $s2 Arcane damage.",
+    "labels": [
+      "520707 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520707,
+    "clause": "This spell is guaranteed to critically strike against Undead and Demons.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520707,
+    "clause": "$?s524965[\r\n\r\nGenerates 1 Echo Fragment.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520188,
+    "clause": "Put all enemies and allies in an $a1 yd radius in target area into a stasis,",
+    "labels": [
+      "520188 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520188,
+    "clause": "banishing them for $520186d, making them invulnerable to all effects but unable to move.",
+    "labels": [
+      "520188 spell_duration 520186 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520188,
+    "clause": "Casting Unmake on a target will remove this effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520386,
+    "clause": "Your Wand attacks now reduce enemy attack power by ${-($300157m1+$300157ppl1)} for $300157d.",
+    "labels": [
+      "520386 effect_value 300157e0 #0",
+      "520386 spell_duration 300157 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520457,
+    "clause": "Shield an ally with 10 charges of Infinite Shield for $d.",
+    "labels": [
+      "520457 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520457,
+    "clause": "Each time they take damage, they will be healed for ${$520458m1+$520458ppl1+$SP*.25}",
+    "labels": [
+      "520457 effect_value 520458e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520457,
+    "clause": "and lose 1 charge.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520457,
+    "clause": "Can only occur once per sec and can only affect 1 target at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520780,
+    "clause": "Reduces the duration of disease effects by $s1%.",
+    "labels": [
+      "520780 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520800,
+    "clause": "Reduces the cast time of Artificer's Wand by $/1000;S1 sec.",
+    "labels": [
+      "520800 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520854,
+    "clause": "Reduces the cooldown of Timeguard by $/1000;s1 sec.",
+    "labels": [
+      "520854 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520855,
+    "clause": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+    "labels": [
+      "520855 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520855,
+    "clause": "While babified, enemies will rapidly regenerate health.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520855,
+    "clause": "Scales with modifiers to Babify.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520874,
+    "clause": "Increases your haste by $s1%",
+    "labels": [
+      "520874 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520874,
+    "clause": "and reduces your spell pushback suffered from damaging attacks by $s3%.",
+    "labels": [
+      "520874 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520875,
+    "clause": "Periodic damage and healing now has a $h% chance to increase your haste by $520936s1% for $520936d and grant allies Replenishment.",
+    "labels": [
+      "520875 effect_value #0",
+      "520875 effect_value 520936e0 #1",
+      "520875 spell_duration 520936 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520875,
+    "clause": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+    "labels": [
+      "520875 effect_value 1257670e0 #3",
+      "520875 spell_duration 1257669 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520922,
+    "clause": "Chronostasis now slows your target's movement speed by an additional $s1%.",
+    "labels": [
+      "520922 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520923,
+    "clause": "Increases the effectiveness of your Wisdom spells by $s1%.",
+    "labels": [
+      "520923 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524853,
+    "clause": "Distortion Spell",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 524853,
+    "clause": "Create a timestorm around an enemy that causes them and up to $i nearby enemies to take ${($d*1000/$T1)*($m1+0+$SP*0.12)} Arcane damage,",
+    "labels": [
+      "524853 effect_value #0",
+      "524853 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524853,
+    "clause": "repeating over $d.",
+    "labels": [
+      "524853 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524853,
+    "clause": "Duration increased by $/1000;807711s1 sec for each Echo Fragment consumed.",
+    "labels": [
+      "524853 effect_value 807711e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524856,
+    "clause": "Increases the effectiveness of your Accelerate and Decelerate spells by $s1%.",
+    "labels": [
+      "524856 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524945,
+    "clause": "Casting Shatter Echo now extends the duration of your Flux Emitter by $/1000;524944s1 sec.",
+    "labels": [
+      "524945 effect_value 524944e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524945,
+    "clause": "Cannot be extended beyond maximum duration.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 555729,
+    "clause": "Reduces the threat generated by your holy spells by $s1%",
+    "labels": [
+      "555729 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 555729,
+    "clause": "and healing done by Reverse Wound now increases all healing taken the target receives by $680843s1% for $680843d.",
+    "labels": [
+      "555729 effect_value 680843e0 #1",
+      "555729 spell_duration 680843 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 555737,
+    "clause": "Guarantees healing done by Fabric of Time to critically strike and gives it an additional charge.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 555737,
+    "clause": "2 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 555737,
+    "clause": "15 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 555737,
+    "clause": "Alter the fabric of time, healing an ally for ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)}.",
+    "labels": [
+      "555737 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 555737,
+    "clause": "Your next Aeon used within $706774d will trigger with no cooldown.",
+    "labels": [
+      "555737 spell_duration 706774 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560129,
+    "clause": "Your Wand attacks now have a $h% chance to increase the damage of Artificer's Wand against the target by $560128s1% for $560128d,",
+    "labels": [
+      "560129 effect_value #0",
+      "560129 effect_value 560128e0 #1",
+      "560129 spell_duration 560128 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560129,
+    "clause": "stacking $560128u times.",
+    "labels": [
+      "560129 max_stacks 560128 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560130,
+    "clause": "Your Discovery now also generates $s1% of your base mana and health.",
+    "labels": [
+      "560130 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560283,
+    "clause": "Increases your healing power by $s1% of your Spirit.",
+    "labels": [
+      "560283 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560310,
+    "clause": "Activating an Aeon now increases your mana regeneration from Spirit by $560311s1% for $560311d.",
+    "labels": [
+      "560310 effect_value 560311e0 #0",
+      "560310 spell_duration 560311 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560383,
+    "clause": "Increases your healing power by $s1% of your Spirit.",
+    "labels": [
+      "560383 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560397,
+    "clause": "Your critical strikes with Epoch now grant Cadence of Time, increasing the healing of Ripple by $560398s1% for $560398d.",
+    "labels": [
+      "560397 effect_value 560398e0 #0",
+      "560397 spell_duration 560398 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560397,
+    "clause": "Stacks $560398u times.",
+    "labels": [
+      "560397 max_stacks 560398 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560528,
+    "clause": "Increases all damage dealt by party and raid members by $s1%.",
+    "labels": [
+      "560528 effect_value e0 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261108_790_chronomancer_infinite_horizon_description_11691.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 560528,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 560528,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261108_790_chronomancer_infinite_horizon_description_11691.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 560528,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 560528,
+    "clause": "In addition, your Unmake and Timerend gain an additional $s2% bonus spell scaling.",
+    "labels": [
+      "560528 effect_value e1 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261108_790_chronomancer_infinite_horizon_description_11691.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 560528,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 560541,
+    "clause": "Increases the spell haste of all party and raid members by $s1%.",
+    "labels": [
+      "560541 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560541,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560541,
+    "clause": "Additionally, all healing done now has a $h% chance to grant you Endless Sands.",
+    "labels": [
+      "560541 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560541,
+    "clause": "Cast time of your next Reverse Wounds within $806728d is reduced by $806728s1%,",
+    "labels": [
+      "560541 spell_duration 806728 #2",
+      "560541 effect_value 806728e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560541,
+    "clause": "stacking up to $u times.",
+    "labels": [
+      "560541 max_stacks 806728 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560948,
+    "clause": "Every 10th instance of your damage dealt or healing now gives you ${$592010m1+$592010ppl1} increased spell power for $592010d.",
+    "labels": [
+      "560948 effect_value 592010e0 #0",
+      "560948 spell_duration 592010 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560949,
+    "clause": "Your periodic damage and healing effects can now critically strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 561310,
+    "clause": "Shift an enemy out of sync with the present, causing their grip to fail, disarming their melee and ranged weapons for $d.",
+    "labels": [
+      "561310 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561310,
+    "clause": "Upon removal, they are resynced, preventing them from regenerating their health for $561388d.",
+    "labels": [
+      "561310 spell_duration 561388 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570061,
+    "clause": "Your Flux Emitter now strikes $s2 additional enemy.",
+    "labels": [
+      "570061 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570067,
+    "clause": "Transform into an Incarnate of Chaos, instantly resetting the cooldown of Chromatic Shard, allowing you to cast it while moving, and causing your next cast to not incur a cooldown.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 570067,
+    "clause": "In addition, your damage dealt is increased by $s3% for $d.",
+    "labels": [
+      "570067 effect_value e2 #0",
+      "570067 aura_amount e2 #0",
+      "570067 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570149,
+    "clause": "Increases the bonus healing scaling of Accelerated Recovery by $s1%.",
+    "labels": [
+      "570149 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570149,
+    "clause": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+    "labels": [
+      "570149 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572360,
+    "clause": "Retell the fate of party members within $a1 yds,",
+    "labels": [
+      "572360 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572360,
+    "clause": "healing them for ${($m1+0+$BH*0.42)*((100+$887010ppl3)/100)}.",
+    "labels": [
+      "572360 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572357,
+    "clause": "Increases your magic damage dealt by $s3%",
+    "labels": [
+      "572357 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572357,
+    "clause": "and damage dealt by Chromatic Shard now increases the target's spell damage taken by $572405s1% for $572405d.",
+    "labels": [
+      "572357 effect_value 572405e0 #1",
+      "572357 spell_duration 572405 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572395,
+    "clause": "Share Nozdormu's Wisdom with an allied player, increasing their Intellect by $s1 for $d.",
+    "labels": [
+      "572395 effect_value e0 #0",
+      "572395 aura_amount e0 #0",
+      "572395 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572395,
+    "clause": "Only one Wisdom per Chronomancer can be active.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572396,
+    "clause": "Share Nozdormu's Wisdom with all party and raid members, increasing their Intellect by $s1 for $d.",
+    "labels": [
+      "572396 effect_value e0 #0",
+      "572396 aura_amount e0 #0",
+      "572396 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572527,
+    "clause": "Reduces the cooldown of Waves of Time by $/1000;s1 sec.",
+    "labels": [
+      "572527 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572631,
+    "clause": "Grant a party or raid member a moment of reprieve, reducing their total threat by $578274s1% every $t1 sec for $d.",
+    "labels": [
+      "572631 effect_value 578274e0 #0",
+      "572631 aura_amplitude_ms #1",
+      "572631 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572632,
+    "clause": "Decelerates magic used against the targeted party member.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572632,
+    "clause": "Reduces all spell damage taken by $S1%",
+    "labels": [
+      "572632 effect_value e0 #0",
+      "572632 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572632,
+    "clause": "and reduces all healing taken by $S2%.",
+    "labels": [
+      "572632 effect_value e1 #1",
+      "572632 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572632,
+    "clause": "Lasts $d.",
+    "labels": [
+      "572632 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572635,
+    "clause": "Accelerates magic used against the targeted party member, increasing damage taken from spells by up to $s1",
+    "labels": [
+      "572635 effect_value e0 #0",
+      "572635 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572635,
+    "clause": "and healing spells by up to $s2.",
+    "labels": [
+      "572635 effect_value e1 #1",
+      "572635 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572635,
+    "clause": "Lasts $d.",
+    "labels": [
+      "572635 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572722,
+    "clause": "Periodic critical damage dealt now has a $h% chance to grant Null Orbs for $572723d.",
+    "labels": [
+      "572722 effect_value #0",
+      "572722 spell_duration 572723 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572722,
+    "clause": "Increases the critical damage of Chromatic Shard and Anomaly Spikes based on your spell critical strike rating.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572771,
+    "clause": "Damage dealt by Melt Reality now also reduces the target's primary attributes by $572851s2% for $/1000;s1 sec,",
+    "labels": [
+      "572771 effect_value 572851e1 #0",
+      "572771 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572771,
+    "clause": "stacking $572851u times.",
+    "labels": [
+      "572771 max_stacks 572851 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574308,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 574308,
+    "clause": "Increases your ranged attack power by $s1% of your Spirit",
+    "labels": [
+      "574308 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574308,
+    "clause": "and your hit rating by $s2% of your Spirit.",
+    "labels": [
+      "574308 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574309,
+    "clause": "Reduces the cast time of $?s804478[Artificer's Wand][Unmake] by $s2%",
+    "labels": [
+      "574309 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574309,
+    "clause": "and reduces the mana cost of your instant spells by $s1%.",
+    "labels": [
+      "574309 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574310,
+    "clause": "Increases the duration of effects applied by your Aeons by $/1000;s1 sec.",
+    "labels": [
+      "574310 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574312,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 574312,
+    "clause": "Increases the effectiveness of your Temporal Resilience, Temporal Swiftness, and Temporal Restoration spells by $s1%",
+    "labels": [
+      "574312 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574312,
+    "clause": "and reduces their mana costs by $s2%.",
+    "labels": [
+      "574312 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574362,
+    "clause": "Increases the duration of effects applied by your Aeons by $/1000;s1 sec.",
+    "labels": [
+      "574362 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 582356,
+    "clause": "Your Discordances used with Chronological are now guaranteed to critically strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 583245,
+    "clause": "While Incarnation of Chaos is active, your Melt Reality deals $s1% increased damage",
+    "labels": [
+      "583245 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 583245,
+    "clause": "and replicates an additional $s2%",
+    "labels": [
+      "583245 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 583245,
+    "clause": "In addition, periodic damage dealt now reduces the cooldown of Incarnation of Chaos by $/1000;583258S1 sec.",
+    "labels": [
+      "583245 effect_value 583258e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 583248,
+    "clause": "Your Chromatic Shard now has a $h% chance to strike again and incur no cooldown.",
+    "labels": [
+      "583248 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 583403,
+    "clause": "Fly through time back to $z.",
+    "labels": [
+      "583403 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 583403,
+    "clause": "You may speak to an Innkeeper in a different place to change your home location.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 592008,
+    "clause": "Every $t1 sec,",
+    "labels": [
+      "592008 aura_amplitude_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 592008,
+    "clause": "your next Discordance within $542728d is instant cast.",
+    "labels": [
+      "592008 spell_duration 542728 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680307,
+    "clause": "Empowers nearby party and raid members, increasing their Spirit by $s1.",
+    "labels": [
+      "680307 effect_value e0 #0",
+      "680307 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680307,
+    "clause": "Lasts $d.",
+    "labels": [
+      "680307 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680373,
+    "clause": "Taking Physical damage now heals you equal to $s1% of the damage dealt.",
+    "labels": [
+      "680373 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680373,
+    "clause": "Can only occur once per sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 536263,
+    "clause": "Surround yourself with temporal magic for $d,",
+    "labels": [
+      "536263 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 536263,
+    "clause": "increasing your Armor by ${$m1+0}.",
+    "labels": [
+      "536263 effect_value e0 #1",
+      "536263 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 536263,
+    "clause": "While active, if an enemy strikes you, they will have their time between their attacks increased by $536265s1% for $536265d.",
+    "labels": [
+      "536263 effect_value 536265e0 #2",
+      "536263 spell_duration 536265 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680390,
+    "clause": "Surround yourself with bronze magic for $d,",
+    "labels": [
+      "680390 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680390,
+    "clause": "increasing your spell haste by $s1% of your Spirit",
+    "labels": [
+      "680390 effect_value e0 #1",
+      "680390 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680390,
+    "clause": "and reducing the duration of Magic spells on you by $s2%.",
+    "labels": [
+      "680390 effect_value e1 #2",
+      "680390 aura_amount e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680456,
+    "clause": "Surround yourself with restorative magic for $d,",
+    "labels": [
+      "680456 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680456,
+    "clause": "allows $s2% of your mana regeneration to continue during combat",
+    "labels": [
+      "680456 effect_value e1 #1",
+      "680456 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680456,
+    "clause": "and increases your mana regeneration by $s1% of your Spirit.",
+    "labels": [
+      "680456 effect_value e0 #2",
+      "680456 aura_amount e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680808,
+    "clause": "Reduces the cast time of your Babify by 0.25 sec",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680808,
+    "clause": "and its mana cost by $s2%.",
+    "labels": [
+      "680808 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680845,
+    "clause": "Adds $s1 additional charges to Timeguard.",
+    "labels": [
+      "680845 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680946,
+    "clause": "Casting Melt Reality now causes your next Unmake or Reverse Wound within $680947d to become instant",
+    "labels": [
+      "680946 spell_duration 680947 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680946,
+    "clause": "and cost $680947s1% less mana.",
+    "labels": [
+      "680946 effect_value 680947e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680971,
+    "clause": "Reduces enemy casting speed by $570761s1% for $d,",
+    "labels": [
+      "680971 effect_value 570761e0 #0",
+      "680971 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680971,
+    "clause": "increasing by $570761s1% every time they cast.",
+    "labels": [
+      "680971 effect_value 570761e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680971,
+    "clause": "Gaining stacks does not extend the duration of the spell.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704487,
+    "clause": "Casting Melt Reality now causes your Timerend and Unmake's periodic damage to benefit from haste for $503903d.",
+    "labels": [
+      "704487 spell_duration 503903 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704488,
+    "clause": "Healing done by Fortify Timeline now applies Mark of Order.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704488,
+    "clause": "Increases the healing of your next Reverse Wound on the target by $s2% for $d.",
+    "labels": [
+      "704488 effect_value 806269e1 #0",
+      "704488 spell_duration 806269 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704488,
+    "clause": "Every $t1 sec for the duration,",
+    "labels": [
+      "704488 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704488,
+    "clause": "they gain an additional stack of this effect, up to $u.",
+    "labels": [
+      "704488 max_stacks 806269 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704489,
+    "clause": "Increases the chance to trigger Anomaly Spikes by $s1%",
+    "labels": [
+      "704489 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704489,
+    "clause": "and their damage by $s2%.",
+    "labels": [
+      "704489 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704490,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 704490,
+    "clause": "Mind Melt now also increases the target's periodic damage taken from you by $s1% per stack.",
+    "labels": [
+      "704490 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706040,
+    "clause": "Increases the critical damage of Discordance and Chromatic Shard by $s1%.",
+    "labels": [
+      "706040 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706046,
+    "clause": "Your Decomposition now deals $s1% more damage",
+    "labels": [
+      "706046 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706046,
+    "clause": "and applies Magic Erosion to the target, increasing attackers chance to hit the target with spells by $570060s1% for $570060d.",
+    "labels": [
+      "706046 effect_value 570060e0 #1",
+      "706046 spell_duration 570060 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706053,
+    "clause": "Reduces the cast time of Reverse Wound by $/1000;S1 sec.",
+    "labels": [
+      "706053 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706055,
+    "clause": "Reduces the channel time of your Time Out! by $s1%.",
+    "labels": [
+      "706055 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706059,
+    "clause": "Your Chromatic Shard and Anomaly Spikes now deal an additional $s1% their damage dealt as Chromatic Damage all nearby enemies.",
+    "labels": [
+      "706059 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706063,
+    "clause": "Reduces the cooldown of your Gravity Bomb by $/1000;s1 sec,",
+    "labels": [
+      "706063 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706063,
+    "clause": "and its explosion occurs $/1000;s2 sec faster.",
+    "labels": [
+      "706063 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706071,
+    "clause": "Increases the damage and critical damage of your Shatter Echo by $s1%.",
+    "labels": [
+      "706071 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706076,
+    "clause": "Casting Discordance now makes your next Artificer's Wand within $520168d instant cast and causes it to generate an additional Echo Fragment.",
+    "labels": [
+      "706076 spell_duration 520168 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706077,
+    "clause": "Increases the duration of Continuum spells per Echo Fragment consumed by $/1000;S2 sec.",
+    "labels": [
+      "706077 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706079,
+    "clause": "Casting Artificer's Wand or Crystal Cannon now has a $h% chance to reduce the cooldown of Hasten by $/1000;570084s1 sec.",
+    "labels": [
+      "706079 effect_value #0",
+      "706079 effect_value 570084e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706083,
+    "clause": "All party and raid members become one, equally sharing 25% of all damage dealt to them for $d,",
+    "labels": [
+      "706083 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706083,
+    "clause": "up to a maximum of 100% of their total health.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706083,
+    "clause": "At the end of the duration, all affected allies are healed equal to the total damage shared split evenly amongst all allies.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706084,
+    "clause": "Increases your chance to resist movement slowing effects by $s1%.",
+    "labels": [
+      "706084 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706085,
+    "clause": "Allows $s1% of your mana regeneration to continue while in combat.",
+    "labels": [
+      "706085 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706096,
+    "clause": "Your damaging and healing critical strikes now reduce the remaining cooldown of Ripple by $/1000;706783s1 sec.",
+    "labels": [
+      "706096 effect_value 706783e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706098,
+    "clause": "When you cast Epoch, you now cast its highest known rank at $s1% efficiency on up to $542725i other allies affected by Accelerated Recovery.",
+    "labels": [
+      "706098 effect_value e0 #0",
+      "706098 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706099,
+    "clause": "While Hasten is active the cooldowns of Dimensional Divergence, Temporal Anomaly, and Temporal Focus are reduced by $707312s1% every $712371t1 sec.",
+    "labels": [
+      "706099 effect_value 707312e0 #0",
+      "706099 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706100,
+    "clause": "Increases the damage dealt by Gravity Bomb by $s1%.",
+    "labels": [
+      "706100 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706102,
+    "clause": "Each stack of Sands of Time now also increases the healing of your Epoch by $s1%.",
+    "labels": [
+      "706102 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706107,
+    "clause": "While Hasten is active the ally now has a $803382h% chance when they deal damage to strike the target an additional time equal to $803382s1% of the damage dealt.",
+    "labels": [
+      "706107 effect_value #0",
+      "706107 effect_value 803382e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706114,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 706114,
+    "clause": "Increases your spell damage by $s1% of your Spirit",
+    "labels": [
+      "706114 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706114,
+    "clause": "and your spell hit rating by $s3% of your Spirit.",
+    "labels": [
+      "706114 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706121,
+    "clause": "Singularity Core now increases the damage of Shatter Echo while its active by $s2% and allows Shatter Echo to trigger its damage.",
+    "labels": [
+      "706121 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706122,
+    "clause": "Increases the effectiveness of your Echo Fragments by $s1%.",
+    "labels": [
+      "706122 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706128,
+    "clause": "Removes the cooldown of Infinite Shield.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706130,
+    "clause": "Your Crystal Cannon now strikes $s1 additional nearby enemies.",
+    "labels": [
+      "706130 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706131,
+    "clause": "While Endless Sands is active, the mana costs of your spells and abilities is reduced by $s1% per stack.",
+    "labels": [
+      "706131 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706133,
+    "clause": "Reduces the cooldown of Unstable Chronoglass by $/1000;s1 sec.",
+    "labels": [
+      "706133 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706134,
+    "clause": "Each cast of Fortify Timeline will now extend Accelerated Recovery by an additional $/1000;s1 seconds,",
+    "labels": [
+      "706134 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706134,
+    "clause": "and the maximum length that Fortify Timeline can extend Accelerated Recovery by is increased by $/1000;s2 seonds.",
+    "labels": [
+      "706134 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706777,
+    "clause": "Increases the duration of your Accelerated Recovery by $/1000;s1 sec",
+    "labels": [
+      "706777 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706777,
+    "clause": "and Decomposition by $/1000;s2 sec.",
+    "labels": [
+      "706777 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706779,
+    "clause": "Increases the critical strike chance of your Reverse Wound, Epoch, and Correct the Mistake by $s1%.",
+    "labels": [
+      "706779 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706969,
+    "clause": "3 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706969,
+    "clause": "15 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706969,
+    "clause": "Slows an enemy's movement speed by $s1% for $d.",
+    "labels": [
+      "706969 effect_value e0 #0",
+      "706969 aura_amount e0 #0",
+      "706969 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706973,
+    "clause": "Marks an enemy's location, yanking them back to the location after $d.",
+    "labels": [
+      "706973 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707430,
+    "clause": "Transforms your Wand of Time into Timerend.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707430,
+    "clause": "Rend the fabric of time, dealing $o1 Chromatic Damage over $d.",
+    "labels": [
+      "707430 effect_value #0",
+      "707430 spell_duration 572578 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707430,
+    "clause": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+    "labels": [
+      "707430 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707551,
+    "clause": "Increases the damage of Wand of Time and Artificer's Wand by $s1%.",
+    "labels": [
+      "707551 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707553,
+    "clause": "Reduces the cooldown of Timerend by $/1000;s2 sec",
+    "labels": [
+      "707553 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707553,
+    "clause": "and increases the duration of Decomposition by $/1000;s1 sec.",
+    "labels": [
+      "707553 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707555,
+    "clause": "Target an enemy and slip them into a pocket dimension for $d, banishing them and making them immune to damage.",
+    "labels": [
+      "707555 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707555,
+    "clause": "Activate this ability again before the duration expires to choose a new location to place that enemy within 20 yds.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707556,
+    "clause": "Reduces the cost of your spells by $s2%",
+    "labels": [
+      "707556 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707556,
+    "clause": "and the chance for your spells to be dispelled by $s1%.",
+    "labels": [
+      "707556 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707557,
+    "clause": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+    "labels": [
+      "707557 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707656,
+    "clause": "Casting Hasten now also always reduces the cast time of your healing spells by an additional $712454s1%.",
+    "labels": [
+      "707656 effect_value 712454e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707657,
+    "clause": "Overhealing done by Correct the Mistake now applies a heal over time effect to the ally equal to 30% of the healing done over $561231d.",
+    "labels": [
+      "707657 spell_duration 561231 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707828,
+    "clause": "Allows $s1% of your mana regeneration to continue while in combat.",
+    "labels": [
+      "707828 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707829,
+    "clause": "Increases the critical strike chance of your Reverse Wound, Epoch, and Correct the Mistake by $s1%.",
+    "labels": [
+      "707829 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707830,
+    "clause": "Reduces the cost of your spells by $s2%",
+    "labels": [
+      "707830 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707830,
+    "clause": "and the chance for your spells to be dispelled by $s1%.",
+    "labels": [
+      "707830 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707831,
+    "clause": "Increases the damage of Wand of Time and Artificer's Wand by $s1%.",
+    "labels": [
+      "707831 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803578,
+    "clause": "Restores a dead ally to life with $s1 health",
+    "labels": [
+      "803578 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803578,
+    "clause": "and $q mana.",
+    "labels": [
+      "803578 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803578,
+    "clause": "Cannot be cast when in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802597,
+    "clause": "$?s92120[Distortion Spell\r\n][]Decompose an enemy, dealing $o1 Chromatic Damage over $d.",
+    "labels": [
+      "802597 effect_value #0",
+      "802597 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802597,
+    "clause": "This damage is dealt slowly, and accelerates as it reaches the full duration.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802597,
+    "clause": "$?s92120[ \r\n\r\nDamage increased by $804455s1% for each Echo Fragment consumed.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802597,
+    "clause": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+    "labels": [
+      "802597 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 501777,
+    "clause": "Accelerates the bodies natural healing process, healing the target for ${(($d*1000/$T1)*($m1+0+$bh*0.23))*((100+$887010ppl3)/100)} over $d.",
+    "labels": [
+      "501777 aura_duration_ms #0",
+      "501777 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 501777,
+    "clause": "$?s706249[\r\n\r\nIncreases healing done to an ally by $570152s1%.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504575,
+    "clause": "Mend an ally with magic bestowed upon you by the Bronze Dragonflight, healing them for ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} and granting you Sands of Time.",
+    "labels": [
+      "504575 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504575,
+    "clause": "Reduces the cast time of Epoch by $s1% for $d,",
+    "labels": [
+      "504575 effect_value 804488e0 #1",
+      "504575 spell_duration 804488 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504575,
+    "clause": "stacking 5 times.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504575,
+    "clause": "Upon spending the 5th stack, all stacks are consumed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801271,
+    "clause": "Restore the continuum at target location for all allies and enemies, removing all beneficial magic effects from enemies and harmful magic effects from allies.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801271,
+    "clause": "This dispel is potent enough to remove magic effects that are normally undispellable",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801277,
+    "clause": "Blast enemies in a frontal cone with time fractals, knocking them back slightly.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801277,
+    "clause": "The knockback repeats 1 additional time after 2 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801281,
+    "clause": "Place a gravity bomb on the target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801281,
+    "clause": "After $d they explode for ${($801282m1+$801282ppl1+$SP*1.2+$RAP*0.3)} Chromatic Damage in a $801254a1 yds radius.",
+    "labels": [
+      "801281 aura_duration_ms #0",
+      "801281 effect_value 801282e0 #1",
+      "801281 effect_radius 801254e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801281,
+    "clause": "Directly before the explosion occurs, all enemies within $801254a2 yds are teleported to the initial target.",
+    "labels": [
+      "801281 effect_radius 801254e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801281,
+    "clause": "$?s706062[\n\nThe initial target takes $s2% increased damage from you during the delay.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 567544,
+    "clause": "Fling a shard of chaos at an enemy, dealing ${$m1+0+$SP*2} Chromatic Damage, piercing immunities and resistances.",
+    "labels": [
+      "567544 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 567544,
+    "clause": "Dealing damage with Anomaly Spikes reduces the cast time of this ability by $503829s1% for $503829d,",
+    "labels": [
+      "567544 effect_value 503829e0 #1",
+      "567544 spell_duration 503829 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 567544,
+    "clause": "stacking $503829u times.",
+    "labels": [
+      "567544 max_stacks 503829 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572628,
+    "clause": "Reverse an ally's wound, healing them for ${($m1+0+$bh*0.9)*((100+$887010ppl3)/100)}.",
+    "labels": [
+      "572628 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572628,
+    "clause": "$?s706109[\r\n\r\nExtends the duration of Accelerated Recovery by $/1000;804679s1 sec.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801304,
+    "clause": "Hasten time for an ally, increasing movement speed and haste by $s1%$?s706107[ and granting them a $803382h% chance when they deal damage to strike the target an additional time equal to $803382s1% of the damage dealt][].",
+    "labels": [
+      "801304 effect_value e0 #0",
+      "801304 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801304,
+    "clause": "Lasts $d.",
+    "labels": [
+      "801304 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801304,
+    "clause": "$?s706099[\r\n\r\nWhile active the cooldowns of Dimensional Divergence, Backtrack, and Timeguard are reduced by $707312s1% every $712371t1 sec.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802829,
+    "clause": "Share Chromie's wisdom with an allied player, increasing their Spirit by $s1.",
+    "labels": [
+      "802829 effect_value e0 #0",
+      "802829 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802829,
+    "clause": "Lasts $d.",
+    "labels": [
+      "802829 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802829,
+    "clause": "Only one Wisdom per Chronomancer can be active.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803897,
+    "clause": "Enter a stasis for $802228d,",
+    "labels": [
+      "803897 spell_duration 802228 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803897,
+    "clause": "instantly restoring $s3% of your maximum mana",
+    "labels": [
+      "803897 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803897,
+    "clause": "and regenerating $s2% of your maximum mana every $/1000;T2 sec.",
+    "labels": [
+      "803897 effect_value e1 #2",
+      "803897 aura_amount e1 #2",
+      "803897 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803897,
+    "clause": "While active, your damage taken is reduced by $s1% but any direct damage taken may end the effect.",
+    "labels": [
+      "803897 effect_value e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802790,
+    "clause": "Swap places with a target player.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802790,
+    "clause": "If they're an enemy, you steal $803301s1% of their movement speed for $803703d.",
+    "labels": [
+      "802790 effect_value 803301e0 #0",
+      "802790 spell_duration 803703 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574345,
+    "clause": "Unmake an enemy, dealing ${$m1+0+$SP*0.12+($d*1000/$t1)*($m1+0+$SP*0.12)} Chromatic Damage over $d.",
+    "labels": [
+      "574345 effect_value #0",
+      "574345 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804435,
+    "clause": "Continuum Spell",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804435,
+    "clause": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+    "labels": [
+      "804435 effect_value e0 #0",
+      "804435 aura_amount e0 #0",
+      "804435 effect_value 804455e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804435,
+    "clause": "Affected attacks deal less damage per additional enemy hit.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804435,
+    "clause": "Can only have 1 Continuum spell active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804436,
+    "clause": "Continuum Spell",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804436,
+    "clause": "Artificer's Wand and Reverse Wound can be cast while moving for $d.",
+    "labels": [
+      "804436 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804436,
+    "clause": "Duration increased by $/1000;804455s2 sec per Echo Fragment.",
+    "labels": [
+      "804436 effect_value 804455e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804436,
+    "clause": "Can only have 1 Continuum spell active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804438,
+    "clause": "Continuum Spell",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804438,
+    "clause": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+    "labels": [
+      "804438 effect_value 804437e1 #0",
+      "804438 effect_value 804437e0 #1",
+      "804438 effect_value 804455e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804438,
+    "clause": "Can only have 1 Continuum spell active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804441,
+    "clause": "Place a magical guard on an ally for $d,",
+    "labels": [
+      "804441 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804441,
+    "clause": "causing the next 3 instances of direct damage that deal more than 20% of their total health or reduce the target below 35% health to deal $s3% less damage.",
+    "labels": [
+      "804441 effect_value e2 #1",
+      "804441 aura_amount e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804444,
+    "clause": "When hit by a damaging critical strike, your damage taken is reduced by $804445s1%,",
+    "labels": [
+      "804444 effect_value 804445e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804444,
+    "clause": "and healing received is increased by $804445s2% for $804445d,",
+    "labels": [
+      "804444 effect_value 804445e1 #1",
+      "804444 spell_duration 804445 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804444,
+    "clause": "stacking $804445u times.",
+    "labels": [
+      "804444 max_stacks 804445 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804451,
+    "clause": "Your Roll Back now removes 1 additional harmful effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804452,
+    "clause": "Your Shatter Echo now deals $s1% additional damage while a Continuum spell is active.",
+    "labels": [
+      "804452 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804461,
+    "clause": "Transform the enemy into a baby, preventing it from acting for $520499d (8 sec vs players), damage dealt will interrupt this effect.",
+    "labels": [
+      "804461 spell_duration 520499 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804461,
+    "clause": "Removes harmful magic effects from the target, and can only affect 1 target at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804461,
+    "clause": "Only works on Humanoids and Beasts.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804462,
+    "clause": "Your Time Out! no longer breaks on damage, but reduces its damage reduction by $s3%.",
+    "labels": [
+      "804462 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804478,
+    "clause": "Transforms your Unmake into Artificer's Wand.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804478,
+    "clause": "Focus to unleash 2 wand attacks dealing Ranged Weapon damage plus ${$m1+0} over $d.",
+    "labels": [
+      "804478 effect_value 561357e0 #0",
+      "804478 spell_duration 561357 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804478,
+    "clause": "Generates 1 Echo Fragment.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804490,
+    "clause": "Roll back time, dispelling the last harmful effect placed on an ally or a positive effect placed on an enemy.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804490,
+    "clause": "Subsequent uses increases the mana cost of this ability by $807771s1% for $807771d.",
+    "labels": [
+      "804490 effect_value 807771e0 #0",
+      "804490 spell_duration 807771 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807458,
+    "clause": "Fortify the current timeline, instantly healing all party and raid members for ${($m1+0+$SP*0.4)*((100+$887010ppl3)/100)}",
+    "labels": [
+      "807458 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807458,
+    "clause": "and extending the duration of Accelerated Recovery on them by $/1000;s2 sec.",
+    "labels": [
+      "807458 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807458,
+    "clause": "Each cast of Accelerated Recovery can be extended by up to $/1000;s3 sec.",
+    "labels": [
+      "807458 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804492,
+    "clause": "Create an Infinite Clone of yourself for $801299d that records your current location, health, and mana.",
+    "labels": [
+      "804492 spell_duration 801299 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804492,
+    "clause": "You can cast Rewind to reset your location, health and mana to the recorded state.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807949,
+    "clause": "Switch to the timeline where your party didn't die, returning all party members to life with $s1 health",
+    "labels": [
+      "807949 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807949,
+    "clause": "and $q1 mana.",
+    "labels": [
+      "807949 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807949,
+    "clause": "Can be cast while dead, but cannot be used in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572417,
+    "clause": "Distortion Spell",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572417,
+    "clause": "Launch a distorted echo from your wand at an enemy, dealing $s2% Ranged Weapon damage plus ${$cond($gt($spa, $sph), $m1+0+$spa*0.3, $m1+0+$sph*0.3)} Arcane damage.",
+    "labels": [
+      "572417 effect_value e1 #0",
+      "572417 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572417,
+    "clause": "Damage increased by $804455s3% for each Echo Fragment consumed.",
+    "labels": [
+      "572417 effect_value 804455e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804505,
+    "clause": "Your periodic damage and healing reduces the cooldown of your Fortify Timeline by $/1000;804506s1 sec.",
+    "labels": [
+      "804505 effect_value 804506e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804753,
+    "clause": "Teleports the caster to the Caverns of Time in Tanaris.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805844,
+    "clause": "Your Clasp of Infinity now increases your damage dealt to the target by $s1%.",
+    "labels": [
+      "805844 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805847,
+    "clause": "Conjure a magical binding upon an enemy that bounces to nearby enemies, rooting them in place for $d.",
+    "labels": [
+      "805847 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805847,
+    "clause": "$?s805844[\r\n\r\nWhile rooted, targets take $s2% increased damage.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805851,
+    "clause": "Increases the critical strike chance of Unmake by $s1%.",
+    "labels": [
+      "805851 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805854,
+    "clause": "Increases the tick rate of Melt Reality by $s1%.",
+    "labels": [
+      "805854 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806162,
+    "clause": "Healing done by your Epoch now increases the healing of Fabric of Time by $704482s1% for $704482d,",
+    "labels": [
+      "806162 effect_value 704482e0 #0",
+      "806162 spell_duration 704482 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806162,
+    "clause": "stacking $704482u times.",
+    "labels": [
+      "806162 max_stacks 704482 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806162,
+    "clause": "Each stack gives you a $704482s2% chance when you cast Fabric of Time to reset its own cooldown.",
+    "labels": [
+      "806162 effect_value 704482e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806165,
+    "clause": "You lock yourself into a perfect moment, removing and becoming immune to banish, silence, and interrupt effects for $d.",
+    "labels": [
+      "806165 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806167,
+    "clause": "Increases your Spirit by $s1%.",
+    "labels": [
+      "806167 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806203,
+    "clause": "Continuum Spell",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806203,
+    "clause": "Generate 1 Echo Fragment every $t1 sec for $d,",
+    "labels": [
+      "806203 aura_amplitude_ms #0",
+      "806203 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806203,
+    "clause": "plus an additional $/1000;804455s2 sec per Echo Fragment consumed.",
+    "labels": [
+      "806203 effect_value 804455e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806203,
+    "clause": "Can only have 1 Continuum spell active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806204,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 806204,
+    "clause": "Casting Discordance now unleashes the Crystal Cannon, launching 2 quick lesser Wand attacks at the enemy over $704481d, scaling with Spirit.",
+    "labels": [
+      "806204 spell_duration 704481 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806206,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 806206,
+    "clause": "Casting Wand of Time now extends the duration of your Continuum spells by $/1000;524962s1 sec.",
+    "labels": [
+      "806206 effect_value 524962e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806206,
+    "clause": "Continuum spells cannot be extended beyond their maximum duration.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806209,
+    "clause": "Damage dealt by Discordance now applies Thread of Eternity to enemies.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806209,
+    "clause": "Marked for $d.",
+    "labels": [
+      "806209 spell_duration 572127 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806209,
+    "clause": "Damage taken from Wand of Time is increased by $s2%.",
+    "labels": [
+      "806209 effect_value 572127e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806209,
+    "clause": "You may consume this debuff with Wand of Time to gain an additional effect based on your active Continuum Spell.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806209,
+    "clause": "Singularity Core: Triggers 3 instances of Singularity Core damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806209,
+    "clause": "Flux Emitter: Explodes on the enemy, dealing 50% of the damage dealt to all enemies within 8 yds.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806209,
+    "clause": "Paradox Cannon: Increases the damage of your next Shatter Echo within 6 sec by 25%.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806216,
+    "clause": "Wand of Time and Shatter Echo now have a $h% chance to unleash Crystal Cannon,",
+    "labels": [
+      "806216 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806216,
+    "clause": "launching 2 quick lesser Wand auto attacks at the enemy over $704481d, scaling with Spirit.",
+    "labels": [
+      "806216 spell_duration 704481 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806216,
+    "clause": "While Paradox Cannon is active, the chance to trigger this effect is increased by $806203s2%.",
+    "labels": [
+      "806216 effect_value 806203e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806290,
+    "clause": "Reduces Epoch's healing by $s2%,",
+    "labels": [
+      "806290 effect_value e1 #0",
+      "806290 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806290,
+    "clause": "increases its critical strike chance by $s3%,",
+    "labels": [
+      "806290 effect_value e2 #1",
+      "806290 aura_amount e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806290,
+    "clause": "and Epoch now heals for an additional 75% of the amount healed over $560355d.",
+    "labels": [
+      "806290 spell_duration 560355 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806290,
+    "clause": "@ext:Shares a cooldown with other Aeon spells. Healing done by this ability cannot critically hit.:ext@",
+    "labels": [
+      "806290 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806292,
+    "clause": "Increases Epoch's cast time by $s2%,",
+    "labels": [
+      "806292 effect_value e1 #0",
+      "806292 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806292,
+    "clause": "healing done by $s3%,",
+    "labels": [
+      "806292 effect_value e2 #1",
+      "806292 aura_amount e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806292,
+    "clause": "and Epoch now applies a damage absorption shield equal to $s1% of the amount healed for $560374d.",
+    "labels": [
+      "806292 effect_value e0 #2",
+      "806292 aura_amount e0 #2",
+      "806292 spell_duration 560374 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806292,
+    "clause": "@ext:Shares a cooldown with other Aeon spells.:ext@",
+    "labels": [
+      "806292 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806293,
+    "clause": "Reduces Epoch's mana cost by $s1%",
+    "labels": [
+      "806293 effect_value e0 #0",
+      "806293 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806293,
+    "clause": "and increases its critical strike chance by $s2%,",
+    "labels": [
+      "806293 effect_value e1 #1",
+      "806293 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806293,
+    "clause": "and Epoch now deals 100% of its healing done as damage to a nearby enemy.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806293,
+    "clause": "@ext:Shares a cooldown with other Aeon spells.:ext@",
+    "labels": [
+      "806293 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806296,
+    "clause": "Channel for up to $d.",
+    "labels": [
+      "806296 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806296,
+    "clause": "When the channel ends, if you channeled for at least 1.5 sec,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806296,
+    "clause": "allies within $806298a1 yds are healed based on the duration of the channel.",
+    "labels": [
+      "806296 effect_radius 806298e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806296,
+    "clause": "While channeling, you are immune to stun effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572361,
+    "clause": "Alter the fabric of time, healing an ally for ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)}.",
+    "labels": [
+      "572361 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572361,
+    "clause": "Your next Aeon used within $706774d will trigger with no cooldown or cost.",
+    "labels": [
+      "572361 spell_duration 706774 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806300,
+    "clause": "Increases your Spirit by $s2%.",
+    "labels": [
+      "806300 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806301,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 806301,
+    "clause": "Your Ripple channel performs a unique effect based on your active Aeon:",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806301,
+    "clause": "Ripple periodically heals allies within $560385a yds for ${$560385m1+$560385ppl1+$SP*0.125} every $560384t sec.",
+    "labels": [
+      "806301 effect_value 560385e0 #0",
+      "806301 effect_value #3",
+      "806301 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806301,
+    "clause": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
+    "labels": [
+      "806301 effect_value 560387e0 #1",
+      "806301 effect_value #5",
+      "806301 effect_value #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806301,
+    "clause": "Ripple now places a damage absorb for ${$560394m1+$560394ppl1+$BH*0.75} on allies within $560394a yds for the duration of its channel.",
+    "labels": [
+      "806301 effect_value #7",
+      "806301 effect_value #8"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806301,
+    "clause": "Ripple now delays 30% of incoming direct Physical Damage to allies within $560396a1 yds for it's duration,",
+    "labels": [
+      "806301 effect_radius 560396e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806301,
+    "clause": "instead taking it over 5 seconds.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806302,
+    "clause": "Activating Aeon spells now grants you $806303s1% increased damage",
+    "labels": [
+      "806302 effect_value 806303e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806302,
+    "clause": "and healing for $806303d,",
+    "labels": [
+      "806302 spell_duration 806303 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806302,
+    "clause": "stacking $806303u times.",
+    "labels": [
+      "806302 max_stacks 806303 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806312,
+    "clause": "Using Unmake on an enemy affected by your Timerend now causes the enemy to erupt in a vortex of sand, dealing ${$806313m1+$806313ppl1)$SP*0.12} Chromatic Damage every $806313t1 sec to up to $806313i enemies for $806313d in an $806313a1 yd radius.",
+    "labels": [
+      "806312 aura_amplitude_ms #0",
+      "806312 effect_value #1",
+      "806312 spell_duration 806313 #2",
+      "806312 effect_radius 806313e0 #3",
+      "806312 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806315,
+    "clause": "Augment reality for $d,",
+    "labels": [
+      "806315 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806315,
+    "clause": "causing 50% of the damage taken to be stored and converted into healing at the end of the duration.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572835,
+    "clause": "Melt the target's reality, dealing $o1 Chromatic Damage over $d.",
+    "labels": [
+      "572835 effect_value #0",
+      "572835 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572835,
+    "clause": "While active, periodic damage dealt to the target is replicated for $504727s1% of the value to all enemies near them.",
+    "labels": [
+      "572835 effect_value 504727e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572835,
+    "clause": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+    "labels": [
+      "572835 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806337,
+    "clause": "Periodic damage dealt now has a $h% chance to grant you $504726s1% increased haste for $504726d.",
+    "labels": [
+      "806337 effect_value #0",
+      "806337 effect_value 504726e0 #1",
+      "806337 spell_duration 504726 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806338,
+    "clause": "Casting Epoch now grants you Endless Sands.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806338,
+    "clause": "Cast time of your next Reverse Wounds within $806728d is reduced by $806728s1%,",
+    "labels": [
+      "806338 spell_duration 806728 #0",
+      "806338 effect_value 806728e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806338,
+    "clause": "stacking up to $u times.",
+    "labels": [
+      "806338 max_stacks 806728 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806727,
+    "clause": "Displaces a party or raid member and pulls them to you, dispelling root and snare effects from them.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806753,
+    "clause": "Reduces the duration of harmful magic effects on you by $s1%.",
+    "labels": [
+      "806753 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807036,
+    "clause": "Every $t1 sec, your next ability is guaranteed to critically strike.",
+    "labels": [
+      "807036 aura_amplitude_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807309,
+    "clause": "Casting Correct the Mistake now grants 2 stacks of Endless Sands.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807309,
+    "clause": "Cast time of your next Reverse Wounds within $806728d is reduced by $806728s1%,",
+    "labels": [
+      "807309 spell_duration 806728 #0",
+      "807309 effect_value 806728e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807309,
+    "clause": "stacking up to $u times.",
+    "labels": [
+      "807309 max_stacks 806728 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807569,
+    "clause": "While Incarnation of Chaos is active, all damage dealt now has a $h% chance to lock yourself in a time loop for $807571d, making you unable to cast any spells other than Chromatic Shard.",
+    "labels": [
+      "807569 effect_value #0",
+      "807569 spell_duration 807571 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807569,
+    "clause": "While active, you cast Chromatic Shard free of cost, repeating every $807571t1 sec.",
+    "labels": [
+      "807569 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807578,
+    "clause": "Increases the duration of Incarnation of Chaos by $/1000;s2 sec and while active your Melt Reality now has no cooldown.",
+    "labels": [
+      "807578 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807588,
+    "clause": "Your Wand of Time now has a $h% chance to reset its own cooldown.",
+    "labels": [
+      "807588 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807589,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 807589,
+    "clause": "Increases your critical damage by $s1%.",
+    "labels": [
+      "807589 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807690,
+    "clause": "At the end of the duration of Clasp of Infinity, you launch an Anomaly Spike at affected enemies and their damage dealt is reduced by $525050s2% for $525050d.",
+    "labels": [
+      "807690 effect_value 525050e1 #0",
+      "807690 spell_duration 525050 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807690,
+    "clause": "Deals ${$cond($gt($spa, $sps), $m1*$<scalingbp>+$spa*.25, $m1*$<scalingbp>+$sps*.25)} Chromatic Damage.",
+    "labels": [
+      "807690 effect_value 503826e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807691,
+    "clause": "Your Time Out! now regenerates $s1% less mana per tick,",
+    "labels": [
+      "807691 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807691,
+    "clause": "but casting it now instantly restores an additional $504838s1% of your maximum mana.",
+    "labels": [
+      "807691 effect_value 504838e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807754,
+    "clause": "Your Discordance now strikes $s1 additional enemies.",
+    "labels": [
+      "807754 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807893,
+    "clause": "Increases your Spirit by $s2%.",
+    "labels": [
+      "807893 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807894,
+    "clause": "Increases the critical strike chance of Unmake by $s1%.",
+    "labels": [
+      "807894 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807895,
+    "clause": "Increases your Spirit by $s1%.",
+    "labels": [
+      "807895 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807896,
+    "clause": "Increases your Spirit by $s1%.",
+    "labels": [
+      "807896 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 1200006,
+    "clause": "Places a Chromatic Hourglass which merges allies' timeline into your own, allowing you and another ally to summon party and raid members to your current location.",
+    "labels": [],
+    "kind": "claim"
+  }
+]

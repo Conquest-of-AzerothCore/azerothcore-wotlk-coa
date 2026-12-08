@@ -1,0 +1,475 @@
+{
+  "class_id": 22,
+  "name": "Chronomancer",
+  "race": 1,
+  "level": 60,
+  "weapon": {
+    "item": 2535,
+    "slot": 15,
+    "subclass": 10,
+    "min_damage": 84.53,
+    "max_damage": 119.41,
+    "speed_ms": 3300,
+    "inventory_type": 17,
+    "normalized_speed": 3.3,
+    "skill_line": 136
+  },
+  "skill_lines": [
+    79,
+    80,
+    81,
+    136
+  ],
+  "ratings": {
+    "spell_hit_rating": 10000,
+    "melee_hit_rating": 10000,
+    "expertise_rating": 10000,
+    "ranged_hit_rating": 10000
+  },
+  "reference_stats": {
+    "attack_power": 23.0,
+    "ranged_attack_power": 25.0,
+    "spell_power 1": 0.0,
+    "spell_power 2": 0.0,
+    "spell_power 3": 0.0,
+    "spell_power 4": 0.0,
+    "spell_power 5": 0.0,
+    "spell_power 6": 0.0,
+    "stat 0": 33.0,
+    "stat 1": 35.0,
+    "stat 2": 49.0,
+    "stat 3": 125.0,
+    "stat 4": 135.0,
+    "skill 79": 300.0,
+    "skill 80": 300.0,
+    "skill 81": 300.0,
+    "skill 136": 300.0
+  },
+  "log_queries": {},
+  "alternate_weapons": [],
+  "off_hand_weapons": [],
+  "known_auras": [],
+  "probe_auras": [],
+  "extra_spells": [
+    {
+      "spell": 503875,
+      "name": "Discordance",
+      "citation": "2026-05-16 11:36:28.766, spell 503876 Discordance, Ascension combat log, private archive"
+    },
+    {
+      "spell": 510236,
+      "name": "Fray Magic",
+      "citation": "2026-08-29 18:47:54.157, spell 510236 Fray Magic, Ascension combat log, private archive"
+    },
+    {
+      "spell": 520043,
+      "name": "Past Mistakes",
+      "citation": "2026-07-12 14:53:31.193, spell 520043 Past Mistakes, Ascension combat log, private archive"
+    },
+    {
+      "spell": 520175,
+      "name": "Wand of Time",
+      "citation": "2026-05-16 11:49:43.716, spell 520702 Wand of Time, Ascension combat log, private archive"
+    },
+    {
+      "spell": 572391,
+      "name": "Nozdormu's Wisdom",
+      "citation": "ascensionsidekick data.js coaKits Chronomancer Time kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 572396,
+      "name": "Greater Nozdormu's Wisdom",
+      "citation": "ascensionsidekick data.js coaKits Chronomancer Time kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 572631,
+      "name": "Moment's Reprieve",
+      "citation": "2026-08-08 19:40:06.328, spell 572631 Moment's Reprieve, Ascension combat log, private archive"
+    },
+    {
+      "spell": 572632,
+      "name": "Decelerate",
+      "citation": "ascensionsidekick data.js coaKits Chronomancer Artificer kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 572633,
+      "name": "Accelerate",
+      "citation": "2026-08-05 00:42:12.934, spell 572633 Accelerate, Ascension combat log, private archive"
+    },
+    {
+      "spell": 583403,
+      "name": "Temporal Return",
+      "citation": "ascensionsidekick data.js coaKits Chronomancer Time kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 680307,
+      "name": "Greater Chromie's Wisdom",
+      "citation": "2026-08-02 18:33:41.630, spell 680307 Greater Chromie's Wisdom, Ascension combat log, private archive"
+    },
+    {
+      "spell": 680389,
+      "name": "Temporal Resilience",
+      "citation": "2026-05-17 10:10:14.376, spell 536259 Temporal Resilience, Ascension combat log, private archive"
+    },
+    {
+      "spell": 680390,
+      "name": "Temporal Swiftness",
+      "citation": "2026-08-02 19:01:30.831, spell 680390 Temporal Swiftness, Ascension combat log, private archive"
+    },
+    {
+      "spell": 680456,
+      "name": "Temporal Restoration",
+      "citation": "2026-08-02 18:34:11.582, spell 680456 Temporal Restoration, Ascension combat log, private archive"
+    },
+    {
+      "spell": 706969,
+      "name": "Chronostasis",
+      "citation": "2026-06-06 00:37:19.834, spell 706969 Chronostasis, Ascension combat log, private archive"
+    },
+    {
+      "spell": 706973,
+      "name": "Backtrack",
+      "citation": "ascensionsidekick data.js coaKits Chronomancer Time kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 800669,
+      "name": "Do Over",
+      "citation": "2026-08-02 20:30:07.398, spell 803577 Do Over, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800856,
+      "name": "Decomposition",
+      "citation": "2026-05-16 11:49:41.905, spell 801029 Decomposition, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801270,
+      "name": "Epoch",
+      "citation": "2026-05-16 11:36:11.066, spell 501779 Epoch, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801303,
+      "name": "Reverse Wound",
+      "citation": "2026-05-16 11:36:20.088, spell 501806 Reverse Wound, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801304,
+      "name": "Hasten",
+      "citation": "2026-07-12 14:49:56.372, spell 801304 Hasten, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801523,
+      "name": "Chromie's Wisdom",
+      "citation": "2026-05-16 19:06:15.266, spell 801523 Chromie's Wisdom, Ascension combat log, private archive"
+    },
+    {
+      "spell": 802229,
+      "name": "Time Out!",
+      "citation": "2026-07-12 14:58:11.402, spell 803897 Time Out!, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804418,
+      "name": "Unmake",
+      "citation": "2026-06-06 00:37:30.477, spell 503786 Unmake, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804461,
+      "name": "Babify",
+      "citation": "2026-05-17 10:07:44.193, spell 804461 Babify, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804490,
+      "name": "Roll Back",
+      "citation": "2026-05-16 11:45:33.203, spell 804490 Roll Back, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804492,
+      "name": "Infinite Clone",
+      "citation": "2026-08-02 20:33:51.722, spell 804492 Infinite Clone, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804495,
+      "name": "Resynchronize",
+      "citation": "2026-08-02 18:58:39.504, spell 804495 Resynchronize, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804753,
+      "name": "Teleport: Caverns of Time",
+      "citation": "2026-08-23 23:52:56.121, spell 804753 Teleport: Caverns of Time, Ascension combat log, private archive"
+    },
+    {
+      "spell": 1200006,
+      "name": "Hourglass of Time",
+      "citation": "2026-08-02 18:27:05.210, spell 1200006 Hourglass of Time, Ascension combat log, private archive"
+    }
+  ],
+  "disabled_foreign_effects": [],
+  "foreign_aura_grants": [],
+  "effect_overrides": [],
+  "item_armor_subclass_effects": [],
+  "unmodelled_effects": [],
+  "literal_tokens": [],
+  "effect_notes": [],
+  "passive_targets": [],
+  "procs": [],
+  "triggers": [],
+  "talent_modifiers": [],
+  "rotation": [],
+  "stack": [],
+  "behaviours": [],
+  "player_observations": [],
+  "player_tooltip_readings": [],
+  "hit_notes": [],
+  "conditional_spells": [],
+  "weapon_percent_before_flat": [],
+  "self_stack_bonus": [],
+  "dual_target_effects": [],
+  "target_aura_gates": [],
+  "learned_hits": [],
+  "cast_auras": [],
+  "hit_casts": [],
+  "default_weapon_set": "Infinite",
+  "weapon_sets": {
+    "Infinite": {
+      "main_hand": {
+        "item": 2535,
+        "slot": 15,
+        "subclass": 10,
+        "min_damage": 84.53,
+        "max_damage": 119.41,
+        "speed_ms": 3300,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 136
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 5239,
+        "slot": 17,
+        "subclass": 19,
+        "min_damage": 39.0,
+        "max_damage": 74.0,
+        "speed_ms": 1600,
+        "inventory_type": 26,
+        "normalized_speed": 2.8,
+        "skill_line": 228
+      }
+    },
+    "Artificer": {
+      "main_hand": {
+        "item": 2535,
+        "slot": 15,
+        "subclass": 10,
+        "min_damage": 84.53,
+        "max_damage": 119.41,
+        "speed_ms": 3300,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 136
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 5239,
+        "slot": 17,
+        "subclass": 19,
+        "min_damage": 39.0,
+        "max_damage": 74.0,
+        "speed_ms": 1600,
+        "inventory_type": 26,
+        "normalized_speed": 2.8,
+        "skill_line": 228
+      }
+    },
+    "Time": {
+      "main_hand": {
+        "item": 2535,
+        "slot": 15,
+        "subclass": 10,
+        "min_damage": 84.53,
+        "max_damage": 119.41,
+        "speed_ms": 3300,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 136
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 5239,
+        "slot": 17,
+        "subclass": 19,
+        "min_damage": 39.0,
+        "max_damage": 74.0,
+        "speed_ms": 1600,
+        "inventory_type": 26,
+        "normalized_speed": 2.8,
+        "skill_line": 228
+      }
+    }
+  },
+  "spell_weapon_sets": {
+    "92118": "Infinite",
+    "92119": "Time",
+    "92120": "Artificer",
+    "300873": "Artificer",
+    "500116": "Artificer",
+    "503825": "Infinite",
+    "503831": "Infinite",
+    "503836": "Artificer",
+    "504602": "Infinite",
+    "504886": "Infinite",
+    "520042": "Time",
+    "520045": "Time",
+    "520166": "Artificer",
+    "520171": "Artificer",
+    "520188": "Time",
+    "520386": "Artificer",
+    "520800": "Artificer",
+    "520875": "Artificer",
+    "524853": "Artificer",
+    "524856": "Artificer",
+    "524945": "Artificer",
+    "555737": "Time",
+    "560129": "Artificer",
+    "560130": "Artificer",
+    "560283": "Time",
+    "560310": "Time",
+    "560383": "Time",
+    "560397": "Time",
+    "560528": "Infinite",
+    "560541": "Time",
+    "570061": "Artificer",
+    "570067": "Infinite",
+    "570149": "Time",
+    "572352": "Time",
+    "572353": "Time",
+    "572354": "Time",
+    "572355": "Time",
+    "572356": "Time",
+    "572360": "Time",
+    "572357": "Infinite",
+    "572722": "Infinite",
+    "572771": "Infinite",
+    "574308": "Artificer",
+    "574310": "Time",
+    "574312": "Infinite",
+    "574362": "Time",
+    "582356": "Infinite",
+    "583245": "Infinite",
+    "583248": "Infinite",
+    "592008": "Infinite",
+    "680373": "Artificer",
+    "680946": "Infinite",
+    "680971": "Infinite",
+    "704487": "Infinite",
+    "704488": "Time",
+    "704489": "Infinite",
+    "704490": "Infinite",
+    "706040": "Infinite",
+    "706046": "Infinite",
+    "706059": "Infinite",
+    "706071": "Artificer",
+    "706076": "Artificer",
+    "706077": "Artificer",
+    "706079": "Artificer",
+    "706083": "Time",
+    "706096": "Time",
+    "706098": "Time",
+    "706102": "Time",
+    "706114": "Infinite",
+    "706121": "Artificer",
+    "706122": "Artificer",
+    "706130": "Artificer",
+    "706131": "Time",
+    "706133": "Artificer",
+    "706134": "Time",
+    "706779": "Time",
+    "707430": "Infinite",
+    "707551": "Artificer",
+    "707553": "Infinite",
+    "707555": "Infinite",
+    "707556": "Infinite",
+    "707557": "Infinite",
+    "707657": "Time",
+    "707829": "Time",
+    "707830": "Infinite",
+    "707831": "Artificer",
+    "801271": "Time",
+    "801292": "Infinite",
+    "501836": "Infinite",
+    "501837": "Infinite",
+    "501838": "Infinite",
+    "501839": "Infinite",
+    "501840": "Infinite",
+    "574346": "Infinite",
+    "567543": "Infinite",
+    "567544": "Infinite",
+    "804435": "Artificer",
+    "804436": "Artificer",
+    "804438": "Artificer",
+    "804444": "Time",
+    "804451": "Time",
+    "804452": "Artificer",
+    "804462": "Time",
+    "804478": "Artificer",
+    "804503": "Artificer",
+    "807950": "Artificer",
+    "807951": "Artificer",
+    "807952": "Artificer",
+    "807953": "Artificer",
+    "572417": "Artificer",
+    "804505": "Time",
+    "805844": "Infinite",
+    "805851": "Infinite",
+    "805854": "Infinite",
+    "806162": "Time",
+    "806167": "Artificer",
+    "806203": "Artificer",
+    "806204": "Artificer",
+    "806206": "Artificer",
+    "806209": "Artificer",
+    "806216": "Artificer",
+    "806290": "Time",
+    "806292": "Time",
+    "806293": "Time",
+    "806296": "Time",
+    "806299": "Time",
+    "570177": "Time",
+    "570178": "Time",
+    "570179": "Time",
+    "572361": "Time",
+    "572362": "Time",
+    "572363": "Time",
+    "806301": "Time",
+    "806302": "Time",
+    "806312": "Infinite",
+    "806335": "Infinite",
+    "503895": "Infinite",
+    "503896": "Infinite",
+    "503897": "Infinite",
+    "503898": "Infinite",
+    "503899": "Infinite",
+    "572835": "Infinite",
+    "806337": "Infinite",
+    "806338": "Time",
+    "806727": "Time",
+    "806753": "Artificer",
+    "807036": "Time",
+    "807309": "Time",
+    "807569": "Infinite",
+    "807578": "Infinite",
+    "807588": "Artificer",
+    "807589": "Artificer",
+    "807690": "Infinite",
+    "807691": "Time",
+    "807754": "Infinite",
+    "807894": "Infinite",
+    "807895": "Artificer",
+    "807896": "Artificer"
+  },
+  "excluded_extra_spells": [
+    {
+      "spell": 560034,
+      "name": "Resilient Constitution",
+      "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); the 2026-12-05 successor of 552011 (rev_20261205_02_coa_resilient_constitution_560034.sql, which removes 552011 from every class); no SkillLineAbility row, class-neutral tooltip, no Chronomancer kit listing and no Chronomancer code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Tinker, Barbarian, Pyromancer, Reaper (mentor ruling M-r1-14), Knight of Xoroth (M-1-A2) and the other classes did"
+    }
+  ]
+}
