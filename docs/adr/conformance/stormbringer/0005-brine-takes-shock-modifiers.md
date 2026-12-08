@@ -33,3 +33,15 @@ aura 107 / 108 effect whose word 0 holds 0x800, for the nine records listed abov
   test the mask. Both are observations, not claims.
 - Scenario `stormbringer-brine-shock-modifier-talents` asserts each talent on Brine, with a Shock control for five of
   them; the class file holds one Brine-with / without entry per talent.
+
+## Amendment (2026-12-08, mentor M-18-6): Shocking and High Voltage have no path to a Stormbringer
+
+The closing check asked which entry observes each fixture aura arriving by its real cast or proc. For these two
+records there is none to observe. High Voltage `570192` has no incoming DBC reference, no cast in the server
+source and no row in the SQL updates. Shocking `705683` has a `Talent.dbc` row (27137) and no
+`CharacterAdvancement` row. Neither is in the reference snapshots read on 2026-12-08 (the live-client
+`CharacterAdvancement` capture, which holds the same 173 spells as the checkout for class 16, the build
+calculator, the `class_spell` export, the class trainer). The two class-file arms `807111 brine_shocking` and
+`807111 brine_high_voltage` stay as regressions of the mask that ruling Q-sb-6 A names. They are no longer
+evidence of the claim "Scales with modifiers to Shock.", which rests on the arms that learn a class talent
+(Electric Energy, Invoking Storms, Master Elementalist), on the Titanic Thunderbolt gate and on Lightning Cage.

@@ -88,3 +88,13 @@ unaccounted=0 missing_dbc=0` and exits 0.
   by $s1"); it is in scope through the Lightning skill line and kit, and its measurement is a tool question.
 - The lists are living data: a ruling that moves a spell in or out updates `extra_spells` / `excluded_extra_spells` and
   this ADR in the same step, and no spell with ledger clauses stays excluded.
+
+## Amendment (2026-12-08, owner ruling Q-sb-1 A): Storm Alert Rank 3 is chained
+
+The owner chose to chain Rank 3 `707906` (SpellLevel 56) after Rank 2 `707905`: `AscensionSpellProgressionData.h`
+holds `{ 16, 707044, 707906, 56 }` and `rev_20261207_06_stormbringer_storm_alert_rank_3.sql` inserts
+`spell_ranks (707044, 707906, 3)`. The third option above ("leave the third rank to the audit's
+`unchained_ranks`") and the paragraph of the Decision about `707906` describe the state before that ruling.
+`conformance.py audit-extra --class 16 --strict` now reports `advancement=173 extra=35 excluded=1 stock=4
+unchained=0 unaccounted=0 missing_dbc=0` and exits 0 (closing check, 2026-12-08). The two lists did not change:
+35 `extra_spells`, 1 `excluded_extra_spells`.
