@@ -64,8 +64,8 @@ repository is the P-1 run 1 compare output (owner rule O-e).
 ## Re-auditable verdict set
 
 The set (guide 9.9) is not in the repository: it is 251 MB unpacked (the two generated manifests alone are 129 MB),
-as for the Runemaster. It lives in `~/coa-resources/conformance-archives/stormbringer/` on the workstation; the owner copies
-the folder to the `conformance-archives/stormbringer/` folder of his USB coa-resources drive himself.
+as for the Runemaster. It lives in `~/coa-resources/conformance-archives/stormbringer/` on the workstation; the owner
+copies the folder to the `conformance-archives/stormbringer/` folder of his USB coa-resources drive himself.
 
 | File | Bytes | SHA-256 | Contents |
 |---|---|---|---|
