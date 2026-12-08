@@ -16793,7 +16793,7 @@
         "critical": false
       },
       "before_expected": 0,
-      "expected": 2146,
+      "expected": 2118,
       "wait_ms": 900,
       "dummy_distance": 8,
       "learn": [
@@ -16836,9 +16836,9 @@
         "amount": 20000,
         "hit_arm": true
       },
-      "after_at_least": 2060,
-      "after_at_most": 2230,
-      "observe_source": "First tick at +20000 spell power: m1 190 (BasePoints 189 + DieSides 1, 0.349 per level) + 0.0683 x 20000 = 1366 per tick from the spell_bonus_data dot_bonus row (rev_20261207_05, lane F F-19, mentor M-10-1 FN-W-1; the client 0.07 is cleared at load, StockCoefficientSpells). The spell-power-0 tick reads 262 (updraft_tick): 262 x (190 + 1366) / 190 = 2146; with 887004 x1.36 alone (190 + 1366) x 1.36 = 2116. Band 2060..2230 covers both; before the row the tick read 262 at +20000 (lot W p01)."
+      "after_at_least": 2100,
+      "after_at_most": 2140,
+      "observe_source": "First tick at +20000 spell power: m1 190 (BasePoints 189 + DieSides 1, 0.349 per level) + 0.0683 x 20000 = 1366 per tick from the spell_bonus_data dot_bonus row (rev_20261207_05, lane F F-19, mentor M-10-1 FN-W-1; the client 0.07 is cleared at load, StockCoefficientSpells): (190 + 1366) x 1.36 (887004) = 2116. No die roll, so the tick is fixed: r7-a read 2120 in both runs, and 2116 with the fixture's gear broken (lane F round 8: the gear's PvE power adds only those 4 to this tick). Band 2100..2140 around 2118 (mentor M-11-1 R-5) holds the row's 0.0683 and leaves out the client's 0.07, (190 + 1400) x 1.36 = 2162; the row's value is the tooltip's, a choice the PR states. Before the row the tick read 262 at +20000 (lot W p01)."
     },
     {
       "kind": "metric_delta",
