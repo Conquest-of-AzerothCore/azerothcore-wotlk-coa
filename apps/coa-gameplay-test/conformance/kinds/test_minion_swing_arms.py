@@ -17,7 +17,7 @@ OWNER_ENTRY = {**ENTRY, 'spell': 574138, 'name': 'Rotting Flesh (minion swings w
                'expected': 20}
 PET_ENTRY = {'spell': 705715, 'name': 'Gift of Air (the Air Elemental swings with and without the aura)',
              'kind': 'minion_swing_arms', 'label_suffix': 'pet_swing_arms',
-             'quote': 'Increases damage dealt by $804033s2%', 'summon': 804019, 'minion_entry': 500941,
+             'quote': 'now empowers your Air Elemental with Gift of Air for $804033d.', 'summon': 804019, 'minion_entry': 500941,
              'aura': 804033, 'aura_effect': 1, 'stacks': 1, 'holder': 'pet', 'expected': 20, 'windows': 6,
              'window_ms': 15000}
 

@@ -441,7 +441,7 @@ class CastBuffTests(unittest.TestCase):
                                                   expectation.model)
         self.assertEqual(verdict.status, 'ok', verdict.explanation)
         self.assertIn('was present in 7840 of 9800 treatment trials (recorded, not judged)', verdict.explanation)
-        self.assertEqual(verdict.detail[TREATMENT_CAST], {'trials': 9800, 'present': 7840})
+        self.assertEqual(verdict.detail[TREATMENT_CAST], {'trials': 9800, 'present': 7840, 'before': 9800})
         for survived in (0.5, 0.7):
             self.assertEqual(offensive_dispel_resist_verdict(
                 base_verdict(expectation), cast_runs(expectation.model, 40, survived), expectation.model).status,
