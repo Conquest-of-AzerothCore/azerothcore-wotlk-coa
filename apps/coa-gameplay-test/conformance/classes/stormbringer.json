@@ -8827,6 +8827,202 @@
       "gate_spell": 300597
     },
     {
+      "kind": "flat_chance_rate",
+      "spell": 300609,
+      "learn": [
+        501409
+      ],
+      "trigger_spell": 582304,
+      "cast_power": 1535,
+      "dummy_distance": 8,
+      "layout": [
+        {
+          "do": "start"
+        },
+        {
+          "do": "setup",
+          "wait_ms": 1600
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 2300
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 582304,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "aura",
+        "spell": 501409,
+        "target": "spare"
+      },
+      "spare": {
+        "gap_yd": 3,
+        "radius_yd": 8,
+        "source": "Lightning Rod spread 300928 Effect[0] RadiusIndex 14 = 8 yd; SpreadVolt (AscensionStormbringerTalents.cpp:175-205) copies the Volt of the hit target to NearbyUnits within that radius, at most MaxAffectedTargets 1, skipping a unit whose Volt lasts at least as long"
+      },
+      "streams": 6,
+      "isolation": {
+        "reach_yd": 10,
+        "source": "Forked Lightning 582304 EffectChainTarget 4, magic chain jump 10 yd (Spell.cpp:2220-2238; no spell_jump_distance row for 582304 in the test world); the Volt spread radius is 8 yd; no ward"
+      },
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "name": "Lightning Rod (Volt spread chance at Static 0)",
+      "variant": "spread_rate_static0",
+      "label_suffix": "spread_rate_static0",
+      "quote": "Damage dealt by Forked Lightning now has a $h% chance to spread an active Volt on your target to each affected enemy.",
+      "chance_pct": 15,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "spell penetration: no Forked Lightning hit fully resisted (monster linear magic resistance)"
+        },
+        {
+          "spell": 800098,
+          "stacks": 0,
+          "source": "Thunder Ward removed first, so the next set renews its 10000 ms (DurationIndex 1)"
+        },
+        {
+          "spell": 800098,
+          "stacks": 1,
+          "source": "Thunder Ward 800098 held: blocks every Static gain, so the chance stays at Static 0"
+        },
+        {
+          "spell": 803102,
+          "stacks": 0,
+          "source": "Static 803102 cleared: the chance at Static 0"
+        }
+      ],
+      "setup": {
+        "spell": 501409,
+        "target": "dummy",
+        "power": 1535,
+        "every": 1,
+        "stop_aura": true,
+        "verify_aura": true,
+        "auras": [
+          {
+            "spell": 823764,
+            "stacks": 1,
+            "source": "spell penetration: no Volt fully resisted, so the verified setup aura holds"
+          },
+          {
+            "spell": 800098,
+            "stacks": 0,
+            "source": "Thunder Ward removed first, so the next set renews its 10000 ms (DurationIndex 1)"
+          },
+          {
+            "spell": 800098,
+            "stacks": 1,
+            "source": "Thunder Ward 800098 held: blocks every Static gain, so the chance stays at Static 0"
+          },
+          {
+            "spell": 803102,
+            "stacks": 0,
+            "source": "Static 803102 cleared: the chance at Static 0"
+          }
+        ]
+      },
+      "cycles": 80,
+      "parts": 28,
+      "observe_source": "Lightning Rod 300609 ProcChance 15 ($h); the roll is made on each damaging, non-triggered hit of Forked Lightning (AscensionStormbringerTalents.cpp:310-317, StaticScaledChance: ProcChance with the SPELLMOD_CHANCE_OF_SUCCESS of Static 803102 Effect[1], 5% per stack, so 15% at Static 0). A cycle: a real Volt 501409 on the primary dummy (verified), a Forked Lightning 582304 at it, the Volt of the caster read on the spare 3 yd from the primary at the cycle start (0) and end; the copy and the primary Volt are removed after each cycle. A spare without Volt spreads nothing and a primary already holding the Volt is skipped, so one cycle is one trial (mentor M-8-2). Thunder Ward held and Static cleared before every cast."
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 300609,
+      "learn": [
+        501409
+      ],
+      "trigger_spell": 582304,
+      "cast_power": 1535,
+      "dummy_distance": 8,
+      "layout": [
+        {
+          "do": "start"
+        },
+        {
+          "do": "setup",
+          "wait_ms": 1600
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 2300
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 582304,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "aura",
+        "spell": 501409,
+        "target": "spare"
+      },
+      "spare": {
+        "gap_yd": 3,
+        "radius_yd": 8,
+        "source": "Lightning Rod spread 300928 Effect[0] RadiusIndex 14 = 8 yd; SpreadVolt (AscensionStormbringerTalents.cpp:175-205) copies the Volt of the hit target to NearbyUnits within that radius, at most MaxAffectedTargets 1, skipping a unit whose Volt lasts at least as long"
+      },
+      "streams": 6,
+      "isolation": {
+        "reach_yd": 10,
+        "source": "Forked Lightning 582304 EffectChainTarget 4, magic chain jump 10 yd (Spell.cpp:2220-2238; no spell_jump_distance row for 582304 in the test world); the Volt spread radius is 8 yd; no ward"
+      },
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "name": "Lightning Rod (Volt spread chance at Static 100)",
+      "variant": "spread_rate_static100",
+      "label_suffix": "spread_rate_static100",
+      "quote": "Chance increases based on Static level.",
+      "chance_pct": 90,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "spell penetration: no Forked Lightning hit fully resisted (monster linear magic resistance)"
+        },
+        {
+          "spell": 803102,
+          "stacks": 100,
+          "source": "Static 803102 at 100 (StackAmount 100): the chance at full Static"
+        }
+      ],
+      "setup": {
+        "spell": 501409,
+        "target": "dummy",
+        "power": 1535,
+        "every": 1,
+        "stop_aura": true,
+        "verify_aura": true,
+        "auras": [
+          {
+            "spell": 823764,
+            "stacks": 1,
+            "source": "spell penetration: no Volt fully resisted, so the verified setup aura holds"
+          },
+          {
+            "spell": 803102,
+            "stacks": 100,
+            "source": "Static 803102 at 100 (StackAmount 100): the chance at full Static"
+          }
+        ]
+      },
+      "cycles": 59,
+      "parts": 5,
+      "observe_source": "As spread_rate_static0, at Static 100 set before every cast: the owner ruling Q-sb-7 A (chance = base x (1 + 5% per Static), Static 803102 Effect[1] aura 108 misc 18 SPELLMOD_CHANCE_OF_SUCCESS, BasePoints 4 + 1 per stack) gives 15 x 6 = 90%; the previous formula ProcChance + Static / 5 gave 35%."
+    },
+    {
       "spell": 300606,
       "name": "Tome of Lightning 300606 (critical strike chance +2%)",
       "kind": "metric_delta",
