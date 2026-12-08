@@ -22375,96 +22375,6 @@
     },
     {
       "kind": "metric_delta",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "spell": 532751,
-      "name": "Stormfury (zap control, zaps on the dummy at 10 yd by 2500 ms)",
-      "variant": "zap_10yd",
-      "label_suffix": "zap_10yd",
-      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
-      "trigger_spell": 532751,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "dummy_distance": 8,
-      "area_dummies": [
-        10,
-        20,
-        28.5,
-        34
-      ],
-      "cast_in_before": false,
-      "wait_ms": 2500,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 532753,
-        "target": "area1"
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control: zaps 532753 on the dummy 10 yd from the caster by 2500 ms."
-    },
-    {
-      "kind": "metric_delta",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "spell": 532751,
-      "name": "Stormfury (zap control, zaps on the dummy at 34 yd by 2500 ms)",
-      "variant": "zap_34yd",
-      "label_suffix": "zap_34yd",
-      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
-      "trigger_spell": 532751,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "dummy_distance": 8,
-      "area_dummies": [
-        10,
-        20,
-        28.5,
-        34
-      ],
-      "cast_in_before": false,
-      "wait_ms": 2500,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 532753,
-        "target": "area4"
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control: zaps 532753 on the dummy 34 yd from the caster by 2500 ms."
-    },
-    {
-      "kind": "metric_delta",
       "spell": 572310,
       "quote": "Increases the damage of Stormflow by $s2%.",
       "name": "Shockingly Powerful 572310 (Stormflow damage +50 percent)",
@@ -24636,6 +24546,382 @@
           "delay_ms": 6000,
           "reset_cooldown": false
         }
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (zap control, zaps on the dummy at 20 yd by 3500 ms)",
+      "variant": "zap_20yd",
+      "label_suffix": "zap_20yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 3500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 532753,
+        "target": "area2"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control: zaps 532753 on the dummy 20 yd from the caster by 2500 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (zap control, zaps on the dummy at 28.5 yd by 3500 ms)",
+      "variant": "zap_28yd",
+      "label_suffix": "zap_28yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 3500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 532753,
+        "target": "area3"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control: zaps 532753 on the dummy 28.5 yd from the caster by 2500 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (zap control, edge form around the caster, radius 30 yd)",
+      "variant": "zap_edge",
+      "label_suffix": "zap_edge",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": {
+        "edge": {
+          "radius": 30,
+          "source": "532751 Effect[0] EffectRadiusIndex 10 = 30 yd (SpellRadius.dbc)",
+          "reach": 1.275,
+          "reach_source": "dummy entry 36 combat reach 1.275 yd (Sun Cleric Hope 680637 reading)",
+          "leeway": false
+        }
+      },
+      "cast_in_before": false,
+      "wait_ms": 3500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 532753,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control 3 (M-11-3): the edge form places area1 inside and area2 beyond the 30 yd edge; the zap lands on area1 and not on area2."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (zap control, zaps on the dummy at 10 yd by 3500 ms)",
+      "variant": "zap_10yd",
+      "label_suffix": "zap_10yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 3500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 532753,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control: zaps 532753 on the dummy 10 yd from the caster by 2500 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (zap control, zaps on the dummy at 34 yd by 3500 ms)",
+      "variant": "zap_34yd",
+      "label_suffix": "zap_34yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 3500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 532753,
+        "target": "area4"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control: zaps 532753 on the dummy 34 yd from the caster by 2500 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705723,
+      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Unstable 707222 (Stormflow ticks 20 percent faster), median tick interval with it",
+      "variant": "tick_median_fast",
+      "label_suffix": "tick_median_fast",
+      "trigger_spell": 572866,
+      "cast_in_before": true,
+      "wait_ms": 2600,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 572866,
+        "target": "dummy",
+        "since_spell": 572866
+      },
+      "before_expected": 800,
+      "expected": 800,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707222,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707222 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20, mask word 1 65536 = Stormflow 572866 (EffectAmplitude 1000 ms). Stormflow 572866 cast once at Static 100 (marker 681016); the median interval between its damage events stamped in game time since the cast, with it: intervals of about 798 ms (EffectAmplitude 1000 ms x 0.8 = 800 ms with 707222; stamps of probe run t71: 798, 1596, 2394 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705723,
+      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Unstable 707222 (Stormflow ticks 20 percent faster), median tick interval without it",
+      "variant": "tick_median_slow",
+      "label_suffix": "tick_median_slow",
+      "trigger_spell": 572866,
+      "cast_in_before": true,
+      "wait_ms": 2600,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 572866,
+        "target": "dummy",
+        "since_spell": 572866
+      },
+      "before_expected": 1000,
+      "expected": 1000,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707222 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20, mask word 1 65536 = Stormflow 572866 (EffectAmplitude 1000 ms). Stormflow 572866 cast once at Static 100 (marker 681016); the median interval between its damage events stamped in game time since the cast, without it: intervals of 1000 ms (EffectAmplitude 1000 ms x 0.8 = 800 ms with 707222; stamps of probe run t71: 798, 1596, 2394 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801802,
+      "name": "Summon: Thunder Orb (the orb 50074 stands 16 sec with an enemy in its area)",
+      "variant": "orb_lifetime_enemy",
+      "label_suffix": "orb_lifetime_enemy",
+      "quote": "Summon a Thunder Orb at the target location for $d",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50074
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 15500,
+      "expiry_wait_ms": 2500,
+      "game_time": {
+        "after": [
+          15000,
+          16000
+        ],
+        "expired": [
+          17800,
+          18500
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "801802 DurationIndex 387 = 16000 ms (SpellDuration.dbc); the script summons the orb 50074 with TEMPSUMMON_TIMED_OR_DEAD_DESPAWN for that duration (AscensionStormbringerThunderOrb.cpp). The hostile dummy stands at the orb's position, inside the area of Orb Shock, which pulses it every 2 s (pulse_period): one owned orb 50074 is read 500 ms before the end and none 2 s after it (the zephyr_duration_enemy shape, ADR 0012: a summon of this type in combat once outlived its timer).",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        801802
       ]
     }
   ],
