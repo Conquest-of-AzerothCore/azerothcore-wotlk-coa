@@ -1,8 +1,7 @@
-# 0023. Five Chronomancer chains take their tooltip power terms through spell_bonus_data rows
+# 0032. Five Chronomancer chains take their tooltip power terms through spell_bonus_data rows
 
 - Status: accepted
 - Date: 2026-12-08
-- Number: provisional (lane LE, cycle 2); the integrator renumbers it if another lane used 0023
 - Owner ruling: Q-ch-10 = A, answered 2026-12-08 (one SQL file with the text's coefficients; the PR carries
   `sql-change-authorized`)
 - Mentor rulings: M-2-5 (confirmed defect, item F29), M-1c-5 (same finding for Epoch, class ADR 0018)

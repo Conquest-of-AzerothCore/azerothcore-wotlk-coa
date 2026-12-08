@@ -1,8 +1,7 @@
-# 0024. Erode Armaments procs on the Elder Wand set of wand attacks
+# 0033. Erode Armaments procs on the Elder Wand set of wand attacks
 
 - Status: accepted
 - Date: 2026-12-08
-- Number: provisional (lane LE, cycle 2); the integrator renumbers it if another lane used 0024
 - Owner ruling: Q-ch-11 = A, answered 2026-12-08 (the Elder Wand set; the row joins the Q-ch-10 SQL file, PR label
   `sql-change-authorized`)
 - Mentor ruling: M-2-3 (uncertain expectation put to the owner, item F30)
