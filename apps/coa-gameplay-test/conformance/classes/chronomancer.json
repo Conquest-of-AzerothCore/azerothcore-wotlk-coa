@@ -1399,6 +1399,390 @@
       "expire_ms": 2500,
       "void_on_cast_failure": true,
       "observe_source": "574312 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS +100% on Temporal Restoration: the Spirit based regeneration 25% of 135 per 5 s = 6.75 per second becomes 13.5; base regeneration 12.4521."
+    },
+    {
+      "spell": 520164,
+      "name": "Perfect Timing rank 1: 35% less spell pushback",
+      "kind": "pushback_reduction",
+      "variant": "pushback",
+      "label_suffix": "pushback",
+      "quote": "and reduces your spell pushback suffered from damaging attacks by $s3%.",
+      "cast_spell": 574345,
+      "cast_power": 1376,
+      "strike_spell": 41394,
+      "strike_at_ms": 800,
+      "reducer_spell": 520164,
+      "reducer_learn": true,
+      "expected_pct": 35,
+      "repeats": 7,
+      "dummy_distance": 20,
+      "windows": [
+        [
+          1965,
+          2035
+        ],
+        [
+          2465,
+          2535
+        ],
+        [
+          1888,
+          1958
+        ],
+        [
+          2213,
+          2283
+        ]
+      ],
+      "observe_source": "520164 Effect[2] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 34 + 1 = 35% (Spell::Delayed takes that share off the 500 ms pushback). Unmake 574345 casts in 2000 ms (CastingTimeIndex 5); Perfect Timing also hastes it by 4% (aura 216), so after the learn the unhit cast ends at 2000 / 1.04 = 1923 ms and the hit cast 325 ms later; Light of the Naaru 41394 strikes at 800 ms."
+    },
+    {
+      "spell": 520874,
+      "name": "Perfect Timing rank 2: 70% less spell pushback",
+      "kind": "pushback_reduction",
+      "variant": "pushback",
+      "label_suffix": "pushback",
+      "quote": "and reduces your spell pushback suffered from damaging attacks by $s3%.",
+      "cast_spell": 574345,
+      "cast_power": 1376,
+      "strike_spell": 41394,
+      "strike_at_ms": 800,
+      "reducer_spell": 520874,
+      "reducer_learn": true,
+      "expected_pct": 70,
+      "repeats": 7,
+      "dummy_distance": 20,
+      "windows": [
+        [
+          1965,
+          2035
+        ],
+        [
+          2465,
+          2535
+        ],
+        [
+          1817,
+          1887
+        ],
+        [
+          1967,
+          2037
+        ]
+      ],
+      "observe_source": "520874 Effect[2] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 69 + 1 = 70% (Spell::Delayed takes that share off the 500 ms pushback). Unmake 574345 casts in 2000 ms (CastingTimeIndex 5); Perfect Timing also hastes it by 8% (aura 216), so after the learn the unhit cast ends at 2000 / 1.08 = 1852 ms and the hit cast 150 ms later; Light of the Naaru 41394 strikes at 800 ms."
+    },
+    {
+      "spell": 520780,
+      "name": "Entropy Reversal: disease duration -40%",
+      "kind": "duration_ratio",
+      "quote": "Reduces the duration of disease effects by $s1%.",
+      "expected_ratio": 0.6,
+      "vehicle_spell": 55078,
+      "striker_entry": 36,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "520780 Effect[0] aura 245 SPELL_AURA_MOD_AURA_DURATION_BY_DISPEL MiscValue 3 (disease), BasePoints -41 + 1 = -40%. Blood Plague 55078 (Dispel 3, 15000 ms) cast by a creature at the caster lasts 0.6 of its duration after the learn."
+    },
+    {
+      "spell": 560948,
+      "name": "Ahead of the Game: nine_counter",
+      "kind": "metric_delta",
+      "variant": "nine_counter",
+      "label_suffix": "nine_counter",
+      "quote": "Every 10th instance of your damage dealt or healing now gives you",
+      "trigger_spell": 520707,
+      "learn": [
+        520707,
+        560948
+      ],
+      "target": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 592009,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 9,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "560948 Effect[0] aura 42 casts the counter 592009 (StackAmount 10) on each damaging hit on an enemy or effective heal by the caster (spell_proc 560948: ProcFlags 349524, SpellTypeMask 3, Cooldown 500 ms in the test world); the 10th instance removes the counter and casts 592010 (spell power, DurationIndex 1 = 10000 ms). 9 real Wand of Time 520707 casts at the dummy (5200 ms apart, Wand of Time cooldown 5000 ms), each one damaging instance: nine instances leave 9 counter stacks.",
+      "setup_casts": [
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 5200,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      }
+    },
+    {
+      "spell": 560948,
+      "name": "Ahead of the Game: nine_none",
+      "kind": "metric_delta",
+      "variant": "nine_none",
+      "label_suffix": "nine_none",
+      "quote": "Every 10th instance of your damage dealt or healing now gives you",
+      "trigger_spell": 520707,
+      "learn": [
+        520707,
+        560948
+      ],
+      "target": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 592010,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "560948 Effect[0] aura 42 casts the counter 592009 (StackAmount 10) on each damaging hit on an enemy or effective heal by the caster (spell_proc 560948: ProcFlags 349524, SpellTypeMask 3, Cooldown 500 ms in the test world); the 10th instance removes the counter and casts 592010 (spell power, DurationIndex 1 = 10000 ms). 9 real Wand of Time 520707 casts at the dummy (5200 ms apart, Wand of Time cooldown 5000 ms), each one damaging instance: nine instances give no spell power buff.",
+      "setup_casts": [
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 5200,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      }
+    },
+    {
+      "spell": 560948,
+      "name": "Ahead of the Game: ten_buff",
+      "kind": "metric_delta",
+      "variant": "ten_buff",
+      "label_suffix": "ten_buff",
+      "quote": "Every 10th instance of your damage dealt or healing now gives you",
+      "trigger_spell": 520707,
+      "learn": [
+        520707,
+        560948
+      ],
+      "target": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 592010,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "560948 Effect[0] aura 42 casts the counter 592009 (StackAmount 10) on each damaging hit on an enemy or effective heal by the caster (spell_proc 560948: ProcFlags 349524, SpellTypeMask 3, Cooldown 500 ms in the test world); the 10th instance removes the counter and casts 592010 (spell power, DurationIndex 1 = 10000 ms). 10 real Wand of Time 520707 casts at the dummy (5200 ms apart, Wand of Time cooldown 5000 ms), each one damaging instance: the 10th instance gives the buff.",
+      "setup_casts": [
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 5200,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      }
+    },
+    {
+      "spell": 560948,
+      "name": "Ahead of the Game: ten_counter",
+      "kind": "metric_delta",
+      "variant": "ten_counter",
+      "label_suffix": "ten_counter",
+      "quote": "Every 10th instance of your damage dealt or healing now gives you",
+      "trigger_spell": 520707,
+      "learn": [
+        520707,
+        560948
+      ],
+      "target": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 592009,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "560948 Effect[0] aura 42 casts the counter 592009 (StackAmount 10) on each damaging hit on an enemy or effective heal by the caster (spell_proc 560948: ProcFlags 349524, SpellTypeMask 3, Cooldown 500 ms in the test world); the 10th instance removes the counter and casts 592010 (spell power, DurationIndex 1 = 10000 ms). 10 real Wand of Time 520707 casts at the dummy (5200 ms apart, Wand of Time cooldown 5000 ms), each one damaging instance: the 10th instance consumes the counter.",
+      "setup_casts": [
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 5200,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      }
+    },
+    {
+      "spell": 560948,
+      "name": "Ahead of the Game: ten_duration",
+      "kind": "metric_delta",
+      "variant": "ten_duration",
+      "label_suffix": "ten_duration",
+      "quote": "Every 10th instance of your damage dealt or healing now gives you",
+      "trigger_spell": 520707,
+      "learn": [
+        520707,
+        560948
+      ],
+      "target": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 592010,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 9000,
+      "tolerance": 400,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "560948 Effect[0] aura 42 casts the counter 592009 (StackAmount 10) on each damaging hit on an enemy or effective heal by the caster (spell_proc 560948: ProcFlags 349524, SpellTypeMask 3, Cooldown 500 ms in the test world); the 10th instance removes the counter and casts 592010 (spell power, DurationIndex 1 = 10000 ms). 10 real Wand of Time 520707 casts at the dummy (5200 ms apart, Wand of Time cooldown 5000 ms), each one damaging instance: the buff lasts 10000 ms, read 1000 ms after the 10th hit.",
+      "setup_casts": [
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 5200,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "expected_gain": 9000
+    },
+    {
+      "spell": 572395,
+      "name": "Only one Wisdom: Nozdormu's then Chromie's then Nozdormu's again",
+      "kind": "exclusivity",
+      "variant": "wisdoms",
+      "quote": "Only one Wisdom per Chronomancer can be active.",
+      "chain": [
+        572395,
+        802829
+      ],
+      "wait_ms": 2000
+    },
+    {
+      "spell": 572396,
+      "name": "Greater Nozdormu's and Greater Chromie's Wisdom in turn (observation, no text claim)",
+      "kind": "exclusivity",
+      "variant": "greater",
+      "quote": "party and raid members",
+      "chain": [
+        572396,
+        680307
+      ],
+      "wait_ms": 2000
+    },
+    {
+      "spell": 572632,
+      "name": "Decelerate and Accelerate exclude each other",
+      "kind": "exclusivity",
+      "variant": "decel_accel",
+      "quote": "magic used against the targeted party member",
+      "chain": [
+        572632,
+        572635
+      ],
+      "wait_ms": 2000
     }
   ],
   "player_observations": [],
