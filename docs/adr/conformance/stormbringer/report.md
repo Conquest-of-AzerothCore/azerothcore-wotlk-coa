@@ -329,10 +329,13 @@ renumbers them again to the next free numbers just before merge if main moves.
   used a JSON fixture (aura 681148) instead; a harness ranged hit bonus is the clean tool fix.
 - **OBS-3, prove pilot sizes are not written back.** `prove` pilots hit-ratio entries at a size that nothing writes back
   to the class file, so the pair can run them smaller (2.3; Runemaster R-1 hit the same cause).
-- **OP-1, the `apps/coa-tests/air_elemental` harness** compiles `AscensionStormbringerPet.cpp` against a mock. It cannot
-  run on this setup (it needs an external workspace tool), CI does not run it, and by reading it no longer compiles
-  since the Skyfall rounds (missing mock members; F-38 contradicts its `CastSpell` mock for 500019). Hypothesis by
-  reading, not run. Owner's choice: update the mock unverified, leave it and say so, or run it where the tool exists.
+- **OP-1, the `apps/coa-tests/air_elemental` harness** compiles `AscensionStormbringerPet.cpp` against a mock. Its mock
+  no longer compiled (members already missing against `main`'s pet file, more after the Skyfall rounds and F-36/F-37;
+  F-38 contradicted its `CastSpell` mock for 500019). Settled by the O-g review (I-1): the mock now provides the
+  missing members, asserts 500019 on the owner from the Air Elemental's GUID, and covers the Unbound Elementalist
+  back-off, the Skyfall strike amount and the Flurry debuff contract. It could not be run here: `verify_all.py --stages
+  harness --harness air_elemental` reports it unavailable (workspace tool `Test-LocalLoginCollections.py` missing), and
+  CI does not run it. The assembled source compiles syntax-only; it was not executed.
 - **OP-2, void then an overriding hook.** `void_on_cast_failure` runs before 26 option modules with a `verdict` hook;
   16 finished-class entries (Primalist 8, Felsworn 7, Witch Hunter 1) combine a void with such a hook. Whether one can
   turn a voided verdict back into ok is not known; T-G fixed only `setup_count_max` (ADR 1684). A general fix can move
@@ -370,8 +373,9 @@ Unknown: any agent run outside the controller's transcript folder.
   give 88; the three entries now pin Invigoration at 10 and read 112 / 123 / 134 exactly.
 - **Invigoration on the Flurry DoT snapshot** (M-16b): the proc handler casts Invigoration before the DoT, so the DoT
   snapshot carries the stack the consuming hit just gave (+3%); every stored read fits this to the point.
-- **Unbound Elementalist upkeep back-off** (F-37): the 1000 ms back-off path is verified by reading only; no harness
-  fixture makes the pet refuse the aura after the summon. The older per-update pet-passive upkeep lines have no
+- **Unbound Elementalist upkeep back-off** (F-37): the 1000 ms back-off path is verified by reading only; no gameplay
+  fixture makes the pet refuse the aura after the summon (the `air_elemental` harness asserts it, but could not run
+  here). The older per-update pet-passive upkeep lines have no
   back-off either (repository pattern, not introduced here).
 - **500019 in live logs**: 0 events in 186 archived logs; F-38 rests on the DBC targets and the tooltip (M-17).
 - **Pre-existing failing scenarios**: `worldforged-prestige-reset-5738` fails on its gameobject count because main's
