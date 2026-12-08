@@ -21273,6 +21273,130 @@
         704201
       ],
       "observe_source": "Raging Zephyr 704201 Effect[0] SUMMON of creature 4078281 (AscensionStormbringerZephyr.cpp Summon, TEMPSUMMON_TIMED_DESPAWN since ADR 0012), DurationIndex 29 = 12000 ms ($d), cast time index 16 = 1500 ms. The hostile dummy stands 8 yd away, inside the 10 yd pull 704210, so the zephyr pulls it and is in combat; the timer still runs: one owned creature 4078281 is read at about 12.3 s and none at about 14.5 s (no cast in the control phase: 0). Before ADR 0012 the in-combat zephyr was still there at 14.5 s (lot W fix note 03)."
+    },
+    {
+      "kind": "metric_delta",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801859,
+      "name": "Stormcloud (Geyser hit amount at 0 spell power)",
+      "variant": "geyser_sp0",
+      "label_suffix": "geyser_sp0",
+      "quote": "dealing ${$800374m1+$800374ppl1+$spfr*.25} Frost damage",
+      "trigger_spell": 503359,
+      "gate_spell": 801859,
+      "setup_casts": [
+        801859
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "wait_ms": 4500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800374,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 850,
+      "observe_source": "800374 Effect[0] SCHOOL_DAMAGE BasePoints 536 + DieSides 97 (537..633) + EffectRealPointsPerLevel 1.084 per level above SpellLevel 29 (about 34 at level 60) + $spfr*.25 = 0 Frost spell power term; class tuning 887004 (observed about x1.386 on Stormflow ticks, lane F round 7) and 823764, crits off 16255 -100: a real Stormcloud cast then Torrential Wrath, one Geyser hit. Band from the formula, observation only for the factor.",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 700,
+      "after_at_most": 1000
+    },
+    {
+      "kind": "metric_delta",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801859,
+      "name": "Stormcloud (Geyser hit amount at 20000 spell power)",
+      "variant": "geyser_sp20000",
+      "label_suffix": "geyser_sp20000",
+      "quote": "dealing ${$800374m1+$800374ppl1+$spfr*.25} Frost damage",
+      "trigger_spell": 503359,
+      "gate_spell": 801859,
+      "setup_casts": [
+        801859
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "wait_ms": 4500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800374,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 7787,
+      "observe_source": "800374 Effect[0] SCHOOL_DAMAGE BasePoints 536 + DieSides 97 (537..633) + EffectRealPointsPerLevel 1.084 x (60 - SpellLevel 29) = 33.6, so 570.6..666.6 raw, + the spell_bonus_data row 0.25 x 20000 Frost spell power = 5000 (Q-sb-3 A, text $spfr*.25; the client 0.30 is cleared by StockCoefficientSpells). Done multiplier 1.3858 = class tuning 887004 1.36 (spell_damage_done reads 1360 on the fixed 1000 base, stormbringer-spell-power-coefficients) x the level-60 fixture's PvE power 1.019 (lane F round 8): 5570.6 x 1.3858 = 7720 .. 5666.6 x 1.3858 = 7853. The 0 spell power arm reads 826 / 851 (r10-g) = 791..924 model. No term would stay under 924; the client 0.30 would give 8106..8239. Crits off, 823764.",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 7700,
+      "after_at_most": 7880
     }
   ],
   "player_observations": [],
