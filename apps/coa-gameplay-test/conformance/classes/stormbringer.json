@@ -14234,13 +14234,13 @@
     {
       "kind": "metric_delta",
       "spell": 300611,
-      "name": "Stormcaller 300611 (Eye of the Storm mana cost -16%)",
+      "name": "Stormcaller 300611 (Eye of the Storm mana cost -15%)",
       "variant": "eye_cost",
       "label_suffix": "eye_cost",
       "quote": "Reduces the cooldown and mana cost of Eye of the Storm by $s1%.",
       "trigger_spell": 807585,
       "cast_in_before": true,
-      "cast_power": 500,
+      "cast_power": 490,
       "target": "dummy",
       "measure_actor": "caster",
       "metric": "cast_failure",
@@ -14252,12 +14252,12 @@
       "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "300611 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -17 + DieSides 1 = -16%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc ManaCostPercentage 37 of base mana 1535 = 568 mana). With the caster's mana set to 500 before the cast, the cast is refused without the talent (cast_failure 85, NO_POWER: 568 > 500) and goes through with it (cost about 568 x 84% = 477); the -16% amount sits between 500 and 568"
+      "observe_source": "300611 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -16 + DieSides 1 = -15%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc ManaCostPercentage 37 of base mana 1535 = 568 mana). With the caster's mana set to 490 before the cast, the cast is refused without the talent (cast_failure 85, NO_POWER: 568 > 490) and goes through with it (cost about 568 x 85% = 483); the -16% amount sits between 490 and 568"
     },
     {
       "kind": "metric_delta",
       "spell": 300615,
-      "name": "Stormcaller 300615 (Eye of the Storm mana cost -31%)",
+      "name": "Stormcaller 300615 (Eye of the Storm mana cost -30%)",
       "variant": "eye_cost",
       "label_suffix": "eye_cost",
       "quote": "Reduces the cooldown and mana cost of Eye of the Storm by $s1%.",
@@ -14275,33 +14275,33 @@
       "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "300615 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -32 + DieSides 1 = -31%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc ManaCostPercentage 37 of base mana 1535 = 568 mana). With the caster's mana set to 450 before the cast, the cast is refused without the talent (cast_failure 85, NO_POWER: 568 > 450) and goes through with it (cost about 568 x 69% = 392); the -31% amount sits between 450 and 568"
+      "observe_source": "300615 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -31 + DieSides 1 = -30%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc ManaCostPercentage 37 of base mana 1535 = 568 mana). With the caster's mana set to 450 before the cast, the cast is refused without the talent (cast_failure 85, NO_POWER: 568 > 450) and goes through with it (cost about 568 x 70% = 398); the -31% amount sits between 450 and 568"
     },
     {
       "kind": "cost_gate",
       "spell": 300611,
-      "name": "Stormcaller 300611 (Eye of the Storm cooldown -16%)",
+      "name": "Stormcaller 300611 (Eye of the Storm cooldown -15%)",
       "variant": "eye_cooldown",
       "label_suffix": "eye_cooldown",
       "quote": "Reduces the cooldown and mana cost of Eye of the Storm by $s1%.",
       "gated_spell": 807585,
       "resource": "cooldown",
-      "reduction": 4800,
+      "reduction": 4500,
       "target": "dummy",
-      "observe_source": "300611 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -17 + DieSides 1 = -16%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc CategoryRecoveryTime 30000): refused at 25200 ms less the margin without the talent, through with it, refused beyond."
+      "observe_source": "300611 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -16 + DieSides 1 = -15%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc CategoryRecoveryTime 30000): refused at 25500 ms less the margin without the talent, through with it, refused beyond."
     },
     {
       "kind": "cost_gate",
       "spell": 300615,
-      "name": "Stormcaller 300615 (Eye of the Storm cooldown -31%)",
+      "name": "Stormcaller 300615 (Eye of the Storm cooldown -30%)",
       "variant": "eye_cooldown",
       "label_suffix": "eye_cooldown",
       "quote": "Reduces the cooldown and mana cost of Eye of the Storm by $s1%.",
       "gated_spell": 807585,
       "resource": "cooldown",
-      "reduction": 9300,
+      "reduction": 9000,
       "target": "dummy",
-      "observe_source": "300615 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -32 + DieSides 1 = -31%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc CategoryRecoveryTime 30000): refused at 20700 ms less the margin without the talent, through with it, refused beyond."
+      "observe_source": "300615 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -31 + DieSides 1 = -30%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc CategoryRecoveryTime 30000): refused at 21000 ms less the margin without the talent, through with it, refused beyond."
     },
     {
       "kind": "cost_gate",
@@ -14573,6 +14573,461 @@
         ]
       },
       "observe_source": "707798 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -601 + DieSides 1 = -600 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2300 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2400 ms, so the read is still casting (1): the cut is not larger than stated. Static 100 (phase_auras) pays the 40 Static cost."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300616,
+      "quote": "Increases your spell critical damage by $s1%.",
+      "observe_spell": 501428,
+      "name": "Hydro Powered 300616 (Electrocute critical damage +35 percent)",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "expected": 1.116667,
+      "critical": true,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300616
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        501428
+      ],
+      "expected_source": "300616 Effect[0] aura 163 MOD_CRIT_DAMAGE_BONUS MiscValue 126 (all magic schools), BasePoints 34 + DieSides 1 = +35% ($s1). Per owner ruling Q-r1b-1 (class-conformance-rulings.md) and Unit::SpellCriticalDamageBonus the magic bonus 0.50x scales: 1 + 0.50 x 1.35 = 1.675x against 1.50x = ratio 1.116667. Forced-critical Electrocute 501428 hits with and without the talent, 823764 spell penetration.",
+      "force_crit": "spell",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 706660,
+      "quote": "Increases the critical damage of your Torrential Wrath and Electrocute by $s1%.",
+      "observe_spell": 501428,
+      "name": "Raining and Pouring 706660 (Electrocute critical damage +30 percent)",
+      "variant": "electrocute_crit_damage",
+      "label_suffix": "electrocute_crit_damage",
+      "expected": 1.1,
+      "critical": true,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706660
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        501428
+      ],
+      "expected_source": "706660 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 29 + DieSides 1 = +30% ($s1), EffectSpellClassMask[1] 2097153 = Electrocute and Torrential Wrath. Bonus 0.50x x 1.30: 1.65 / 1.50 = 1.1 (Q-r1b-1). Forced-critical Electrocute.",
+      "force_crit": "spell",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 706660,
+      "quote": "Increases the critical damage of your Torrential Wrath and Electrocute by $s1%.",
+      "observe_spell": 503359,
+      "name": "Raining and Pouring 706660 (Torrential Wrath critical damage +30 percent)",
+      "variant": "wrath_crit_damage",
+      "label_suffix": "wrath_crit_damage",
+      "expected": 1.1,
+      "critical": true,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706660
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        503359
+      ],
+      "expected_source": "706660 Effect[0] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS +30%, class mask matches Torrential Wrath 503359 (SpellFamilyFlags[1] 1). Forced-critical Torrential Wrath at Static 100 (cost 40 Static) with and without the talent: ratio (1 + 0.5 x 1.3) / 1.5 = 1.1.",
+      "force_crit": "spell",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300961,
+      "quote": "Increases all damage dealt by party and raid members by $s1%",
+      "observe_spell": 504634,
+      "name": "Conductor In Charge 300961 (all damage +3 percent on a Nature Shock hit)",
+      "variant": "shock_hit",
+      "label_suffix": "shock_hit",
+      "expected": 1.03,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300961
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        504634
+      ],
+      "expected_source": "300961 Effect[0] APPLY_AREA_AURA_RAID aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 2 + DieSides 1 = +3% ($s1; the +5% of Effect[1] is Frost only). Landed non-critical Shock 504634 (Nature) hits with and without the talent: ratio 1.03."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300619,
+      "quote": "Your Electrocute is now affected by Conductive, increasing its damage by $s1% per stack.",
+      "observe_spell": 501428,
+      "name": "Hydromatic 300619 (Electrocute +10 percent per Conductive stack, 5 stacks)",
+      "variant": "conductive_stacks",
+      "label_suffix": "conductive_stacks",
+      "expected": 1.5,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ],
+          [
+            567559,
+            5
+          ],
+          [
+            567573,
+            5
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300619
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ],
+          [
+            567559,
+            5
+          ],
+          [
+            567573,
+            5
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        501428
+      ],
+      "expected_source": "300619 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12, BasePoints 9 + DieSides 1 = +10% ($s1) per Conductive 567559 stack, EffectSpellClassMask word 2 2097152 = Electrocute 501428. Five Conductive 567559 stacks and their 567573 modifier aura (the 567559 Effect[1] trigger, which a set_aura does not run; Hydromatic raises Effect[1] of 567573, class mask word 0 33554432 = Electrocute) set on the caster before every trial in both arms: Electrocute landed hits rise by 5 x 10% = ratio 1.5."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 706661,
+      "quote": "Damage dealt by Deluge is increased by $s1% for each stack of Conductive.",
+      "observe_spell": 807716,
+      "name": "Voltaic Mastery 706661 (Deluge +5 percent per Conductive stack, 5 stacks)",
+      "variant": "conductive_stacks",
+      "label_suffix": "conductive_stacks",
+      "expected": 1.25,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            567559,
+            5
+          ],
+          [
+            567573,
+            5
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706661
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            567559,
+            5
+          ],
+          [
+            567573,
+            5
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        806400
+      ],
+      "expected_source": "706661 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 23, BasePoints 4 + DieSides 1 = +5% ($s1) for each Conductive 567559 stack, EffectSpellClassMask word 2 2097152 and Effect[1] aura 108 class mask word 4 49152 = Deluge 807716. Five stacks of 567559 and of its 567573 modifier aura (Effect[2] of 567573 mask word 1 49152 = Deluge is the effect this talent raises) on the caster in both arms: landed Deluge hits rise by 25% (ratio 1.25)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807196,
+      "quote": "Increases the damage of Torrential Wrath and Stormflow by $s1%.",
+      "observe_spell": 503359,
+      "name": "Torrential Rage 807196 (Torrential Wrath damage +15 percent)",
+      "variant": "wrath_hit",
+      "label_suffix": "wrath_hit",
+      "expected": 1.15,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          807196
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        503359
+      ],
+      "expected_source": "807196 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 14 + DieSides 1 = +15% ($s1), EffectSpellClassMask[1] 1 = Torrential Wrath 503359. Landed non-critical Torrential Wrath hits at Static 100 with and without the talent: ratio 1.15."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807884,
+      "quote": "Increases the damage of Torrential Wrath and Stormflow by $s1%.",
+      "observe_spell": 503359,
+      "name": "Torrential Rage 807884 (Torrential Wrath damage +30 percent)",
+      "variant": "wrath_hit",
+      "label_suffix": "wrath_hit",
+      "expected": 1.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          807884
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        503359
+      ],
+      "expected_source": "807884 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + DieSides 1 = +30% ($s1), EffectSpellClassMask[1] 1 = Torrential Wrath 503359. Landed non-critical Torrential Wrath hits at Static 100 with and without the talent: ratio 1.3."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 801859,
+      "quote": "causing them to take $s1% additional damage from your spells.",
+      "observe_spell": 504634,
+      "name": "Stormcloud 801859 (Shock takes 20 percent additional damage from the caster)",
+      "variant": "cloud_hit",
+      "label_suffix": "cloud_hit",
+      "expected": 1.2,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 801859,
+            "target": "dummy"
+          }
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        504634,
+        801859
+      ],
+      "expected_source": "801859 Effect[0] aura 271 MOD_DAMAGE_FROM_CASTER MiscValue 126, BasePoints 19 + DieSides 1 = +20% ($s1). A real Stormcloud cast at the dummy before each treatment hit; landed non-critical Shock 504634 hits with and without the cloud: ratio 1.2."
     }
   ],
   "player_observations": [],
