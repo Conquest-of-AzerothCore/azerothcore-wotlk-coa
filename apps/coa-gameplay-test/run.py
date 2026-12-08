@@ -442,6 +442,7 @@ ACTIONS = {
     'loot_slot': ({'actor'}, {'actor', 'slot', 'item'}),
     'loot_money': ({'actor'}, {'actor'}),
     'loot_roll': ({'actor', 'item', 'vote'}, {'actor', 'item', 'vote'}),
+    'start_group_loot': ({'actor', 'target', 'item'}, {'actor', 'target', 'item'}),
     'master_loot_give': ({'actor', 'item', 'target'}, {'actor', 'item', 'target'}),
     'send_mail': ({'actor', 'target'}, {'actor', 'target'}),
     'prepare_quest': ({'actor', 'quest'}, {'actor', 'quest', 'complete'}),

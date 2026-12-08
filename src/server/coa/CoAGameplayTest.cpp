@@ -9630,6 +9630,19 @@ private:
             if (sScriptMgr->CanPacketReceive(player->GetSession(), packet))
                 player->GetSession()->HandleLootRoll(packet);
         }
+        else if (action == "start_group_loot")
+        {
+            Group* group = player->GetGroup();
+            Require(group != nullptr, "Group loot fixture requires a group");
+            Unit* target = GetUnit(step.get<std::string>("target"));
+            Creature* creature = target->ToCreature();
+            Require(creature != nullptr && !creature->IsAlive(), "Group loot fixture requires a dead creature");
+            uint32 const entry = step.get<uint32>("item");
+            creature->loot.clear();
+            creature->loot.lootOwnerGUID = player->GetGUID();
+            creature->loot.AddItem(LootStoreItem(entry, 0, 100.0f, false, LOOT_MODE_DEFAULT, 0, 1, 1));
+            group->GroupLoot(&creature->loot, creature);
+        }
         else if (action == "send_mail")
         {
             Player* recipient = GetPlayer(step.get<std::string>("target"));
