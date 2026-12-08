@@ -2445,6 +2445,46 @@
       "observe_source": "Stormbreaker 705669 is a hostile dispel: in Elwynn (the Northshire sanctuary refuses it 86) with Arcane Intellect 1459 and Prayer of Fortitude 21562 (Dispel 1, magic) set on the dummy and the spell penetration aura 823764 on the caster before each cast, three real casts leave 2, 1, 0 charges, a fourth is refused, no charge is back before 15000 ms and one is back by 15000 ms (5% band). SpellCharges 705669 -> category 40 (MaxCharges 3, RecoveryTime 15000); live log 2026-08-31-18.59.52: the next cast 15.08 s after the first. The tooltip's 12 sec is a text-align point (lot X claim 190)."
     },
     {
+      "spell": 807233,
+      "name": "Predictable Weather (only the first Storm Alert after the talent is instant: a later one within 30 sec is not)",
+      "kind": "metric_delta",
+      "variant": "second_not_instant",
+      "label_suffix": "second_not_instant",
+      "quote": "Every 30 sec, your next Storm Alert or Torrential Wrath is instant cast.",
+      "trigger_spell": 707905,
+      "gate_spell": 807233,
+      "setup_only_after": true,
+      "setup_casts": [
+        707905
+      ],
+      "setup_wait_ms": 2200,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 707905
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 1200,
+      "phase_since": true,
+      "observe_source": "Storm Alert 707905 has a 1800 ms cast (CastingTimeIndex 23) and a 1500 ms global cooldown. With Predictable Weather 807233 known throughout (EffectApplyAuraName 23, amplitude 30000), the first Storm Alert goes off within 600 ms (spell_go_count +1); in the second phase a setup Storm Alert (cast to its end, 2200 ms) and then the judged one, whose count starts right before it (phase_since), has not gone off 600 ms later (+0). Lot X held entry e14b; closes lot X gap 3."
+    },
+    {
       "spell": 572399,
       "name": "Stabilizing Pressure (only 1 Pressure: Barometric replaced)",
       "kind": "metric_delta",

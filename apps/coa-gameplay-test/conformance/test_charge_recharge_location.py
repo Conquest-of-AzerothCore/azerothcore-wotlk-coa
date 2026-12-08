@@ -2,9 +2,9 @@ import unittest
 
 from behaviours import behaviour_scenario
 from profile import CASTER, DBC_DIR, load_class_file
-import run
 from test_behaviours import cast_indices
 from test_dispel_count_enemy_target import FEEDER, RUNEMASTER_CLASS_ID
+import run
 from values import TARGET
 
 STORMBRINGER_CLASS_ID = 16
