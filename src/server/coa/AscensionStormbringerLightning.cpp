@@ -264,12 +264,28 @@ class spell_ascension_eye_of_the_storm_pulse : public SpellScript
             GetSpell()->m_targets.RemoveObjectTarget();
     }
 
+    void PassTriggeredAmountToDamageEffect()
+    {
+        SpellInfo const* info = GetSpellInfo();
+        if (info->Effects[EFFECT_0].IsEffect(SPELL_EFFECT_SCHOOL_DAMAGE) ||
+            !info->Effects[EFFECT_1].IsEffect(SPELL_EFFECT_SCHOOL_DAMAGE))
+            return;
+
+        int32 const passedBasePoints = GetSpell()->GetSpellValue()->EffectBasePoints[EFFECT_0];
+        if (passedBasePoints == info->Effects[EFFECT_0].BasePoints)
+            return;
+
+        int32 const amount = info->Effects[EFFECT_0].DieSides ? passedBasePoints + 1 : passedBasePoints;
+        GetSpell()->SetSpellValue(SPELLVALUE_BASE_POINT1, amount);
+    }
+
     void Register() override
     {
         OnObjectTargetSelect += SpellObjectTargetSelectFn(spell_ascension_eye_of_the_storm_pulse::FilterUnitTarget,
             EFFECT_ALL, TARGET_UNIT_TARGET_ENEMY);
         OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(
             spell_ascension_eye_of_the_storm_pulse::FilterAreaTargets, EFFECT_ALL, TARGET_UNIT_DEST_AREA_ENEMY);
+        BeforeCast += SpellCastFn(spell_ascension_eye_of_the_storm_pulse::PassTriggeredAmountToDamageEffect);
         OnCast += SpellCastFn(spell_ascension_eye_of_the_storm_pulse::ClearDeadAnchor);
     }
 };

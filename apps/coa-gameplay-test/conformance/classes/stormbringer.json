@@ -16678,6 +16678,422 @@
       "expected": 5,
       "wait_ms": 3500,
       "observe_source": "Thunderkeg 195002 is a SPELLCASTER gameobject (Data0 807850, party only): Conjure Thunderale 807850 Effect[0] CREATE_ITEM, BasePoints 4 + 1 = 5 ($s1); spell_ascension_thunderkeg_ale (AscensionThunderkeg.cpp:30-55) replaces the item by the rank for the player's level, the item of Conjure Thunder Ale 808073 for a level-60 player: 2000405 (the same item as the 808073 tankards entry). A grouped ally uses the caster's keg and holds 5 of 2000405 afterwards (0 before)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 570166,
+      "name": "Tempest Calling (an Updraft tick at +20000 spell power)",
+      "variant": "updraft_tick_sp",
+      "label_suffix": "updraft_tick_sp",
+      "quote": "Deals ${($d*1000/$t1)*($m1+0+$spn*0.0683)} Nature damage over the duration to enemies within the radius.",
+      "trigger_spell": 570166,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570166,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 2146,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "learn": [
+        570166
+      ],
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 2060,
+      "after_at_most": 2230,
+      "observe_source": "First tick at +20000 spell power: m1 190 (BasePoints 189 + DieSides 1, 0.349 per level) + 0.0683 x 20000 = 1366 per tick from the spell_bonus_data dot_bonus row (rev_20261207_05, lane F F-19, mentor M-10-1 FN-W-1; the client 0.07 is cleared at load, StockCoefficientSpells). The spell-power-0 tick reads 262 (updraft_tick): 262 x (190 + 1366) / 190 = 2146; with 887004 x1.36 alone (190 + 1366) x 1.36 = 2116. Band 2060..2230 covers both; before the row the tick read 262 at +20000 (lot W p01)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572866,
+      "name": "Stormflow (eight ticks at +20000 spell power)",
+      "variant": "damage_sp_total",
+      "label_suffix": "damage_sp_total",
+      "quote": "Channel a storm beam upon an enemy, dealing ${($d*1000/$T1)*($m1+0+$SP*.2)} Frost Damage over $d,",
+      "trigger_spell": 572866,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 44100,
+      "after_at_least": 43300,
+      "after_at_most": 45600,
+      "wait_ms": 9600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Stormflow 572866 tooltip ($d x 1000 / $T1) x ($m1 + $SP x .2): DurationIndex 31 (8000 ms), Amplitude 1000 ms = 8 ticks; per tick m1 (BasePoints 88, DieSides 7, rolled once per aura) plus 0.2 x 20000 = 4000 from the spell_bonus_data dot_bonus row (rev_20261207_05, lane F F-19, mentor M-10-2); 20000 spell power raises every school (player_spell_power); class tuning 887004 x1.36 (band top raw x 1.40); 823764 removes partial resist, 16255 -100% removes crits. Before the row the channel read 992 at +20000 (lot X fix note 03)."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "before_expected": 0,
+      "after_at_least": 34000,
+      "after_at_most": 36500,
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "name": "Eye of the Storm (three ticks at +20000 spell power)",
+      "variant": "tick_sp_total",
+      "label_suffix": "tick_sp_total",
+      "quote": "enemies near them take ${$cond($gt($spfr, $spn), $m2+0+$spfr*0.42, $m2+0+$spn*0.42)} Nature damage.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806308,
+        "target": "area1"
+      },
+      "expected": 34600,
+      "wait_ms": 3500,
+      "observe_source": "Eye of the Storm 807585 Effect[1] (BasePoints 64, 0.42 per level) feeds trigger 806308 every 1000 ms as a triggered value (SPELLVALUE_BASE_POINT0); tooltip $m2 + 0.42 x the higher of Frost / Nature spell power, equal at +20000 (spn 20000): 8400 per tick plus m2 from stormbringer_higher_school_spell_power (lane F F-20, mentor M-10, Q-sb-5 A), three ticks in 3500 ms, x1.36 (887004), band top x1.40. Before F-20 the three ticks read 270 (lot X fix note 03)."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "before_expected": 0,
+      "after_at_least": 9900,
+      "after_at_most": 10400,
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "name": "Deluge (Conduction hit at +20000 spell power, 0 Conductive)",
+      "variant": "conduction_sp0",
+      "label_suffix": "conduction_sp0",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy",
+        "critical": false
+      },
+      "expected": 10000,
+      "wait_ms": 900,
+      "observe_source": "Conduction 567560 tooltip $567560m1 x $<scalingbp> + 0.35 x the higher of Nature spell power (spfr equals spn at +20000, so the Nature coefficient: spn x 0.35 = 7000) from stormbringer_higher_school_spell_power (lane F F-20, mentor M-10, Q-sb-5 A); the level scaling multiplies $m1 only (its hook runs first). Flat part 334 + 1 = 335 observed, raw 7335, x1.36 = 9976, band top x1.40; 0 Conductive. Before F-20 the hit read 456 (lot X fix note 03)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572764,
+      "trigger_spell": 572764,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Drown (the burst at +20000 spell power)",
+      "variant": "burst_sp",
+      "label_suffix": "burst_sp",
+      "quote": "At the end of the duration, unleash a creature from the depths dealing ${$cond($gt($spfr, $spn), $m3+0+$spfr*1, $m3+0+$spn*1)} Frost Damage.",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806408,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 27709,
+      "wait_ms": 8600,
+      "observe_source": "Drown 572764 Effect[2] aura 227 periodic trigger with value (BasePoints 373 + 1 = 374 = $m3, amplitude 7900 ms) triggers 806408 (Effect[0] SCHOOL_DAMAGE, so the value reaches the damage effect); class tuning 887004 x1.36, crits off (16255 -100%), no partial resist (823764); band top raw x 1.40. Tooltip $m3 + $spn x 1 with 20000 spell power (player_spell_power raises every school; equal powers take the Nature coefficient, 1 like Frost) from stormbringer_higher_school_spell_power (lane F F-20, mentor M-10, Q-sb-5 A): (374 + 20000) x 1.36 = 27709. Before F-20 the burst read 519 (lot X fix note 05).",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 27200,
+      "after_at_most": 28600
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "before_expected": 0,
+      "after_at_least": 17500,
+      "after_at_most": 18400,
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "name": "Eye of the Storm (end hit at +20000 spell power)",
+      "variant": "end_sp_total",
+      "label_suffix": "end_sp_total",
+      "quote": "At the end of the duration, enemies near them also take ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.64, $m1+0+$spn*0.64)} Nature damage",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806455,
+        "target": "area1"
+      },
+      "expected": 17760,
+      "wait_ms": 4500,
+      "observe_source": "Eye of the Storm 807585 Effect[0] (aura 227, BasePoints 248, DieSides 28, no per-level term) triggers 806455 at the end with its amount as SPELLVALUE_BASE_POINT0; spell_ascension_eye_of_the_storm_pulse moves it to Effect[1], the SCHOOL_DAMAGE effect (lane F F-21, mentor M-10), and stormbringer_higher_school_spell_power adds 0.64 x the higher school power there (F-20): tooltip $m1 + 0.64 x 20000 = 12800: raw 13049..13076, x1.36 = 17747..17783, band top x1.40. Before F-21 the end hit read 1 (lot X fix note 03)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 654545,
+      "trigger_spell": 654545,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "name": "Call of the Maelstrom (a player is banished for 8 sec), end bracket",
+      "variant": "player_ends",
+      "label_suffix": "player_ends",
+      "quote": "Banish the target hostile elemental for up to $d (8 sec vs players), making it immune to all Physical Damage.",
+      "target": "enemy",
+      "enemy_player_race": 6,
+      "measure_actor": "enemy",
+      "fields": {
+        "spell": 654545,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          9000,
+          10000
+        ],
+        "expired": [
+          10000,
+          11000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "enemy_casts_before": [
+        33891
+      ],
+      "observe_source": "Elemental player fixture: an enemy Tauren (race 6) casts Tree of Life 33891 on itself before the trigger (enemy_casts_before; SpellShapeshiftForm 2 Tree of Life has creatureType 4 Elemental, Unit::GetCreatureType returns the form creatureType for a player, Unit.cpp:13534-13537), so the player is a valid target of 654545 (TargetCreatureType 8 = Elemental). Precedent: Hir'eek's Jinx 803325 jinx_player_lasts (Cat Form). Player limit 8 s from GetDiminishingReturnsLimitDuration (SpellMgr.cpp, family 22 id 654545; lane F F-22, mentor M-10); before it the generic 10 s applied (lot X fix note 04)."
     }
   ],
   "player_observations": [],
