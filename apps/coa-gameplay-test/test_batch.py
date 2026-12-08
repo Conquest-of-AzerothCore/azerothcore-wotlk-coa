@@ -349,6 +349,7 @@ SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'mythic-plus-release-stage-0-
                      'mythic-plus-boon-never-by-mail',
                      'mythic-plus-boon-pickup-gives-items-11381',
                      'mythic-plus-chests-give-no-loot-11757',
+                     'mythic-plus-death-costs-five-seconds',
                      'mythic-plus-edrim-mass-recycle-window-6547',
                      'mythic-plus-edrim-sells-brc-items-8177',
                      'mythic-plus-edrim-sells-normal-items-8313',
