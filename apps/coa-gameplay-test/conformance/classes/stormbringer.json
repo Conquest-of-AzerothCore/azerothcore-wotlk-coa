@@ -17976,6 +17976,1448 @@
       "after_at_least": 735,
       "after_at_most": 770,
       "observe_source": "Ride the Lightning 800099 Effect[2] SCHOOL_DAMAGE cone enemy: BasePoints 539 + DieSides 1 = 540, EffectRealPointsPerLevel 4.0 x (60 - SpellLevel 58) = +8: raw 548, times the class tuning 887004 (+36%) = 745; the band's top is raw x 1.40 = 767 (every Stormbringer landed-hit mean carries about +2% over the 1.36 model, an observation). 823764 removes the partial resist, 16255 -100% removes crits, Static 100 held for the 40 Static cost. The $SP*.5 half of the clause is the held ride_sp entry (fix-notes/06). Control (before) is the uncast read 0."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705727,
+      "name": "Disciple of Thorim 705727 (spell hit chance +2%)",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and increases your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 1250,
+      "expected": 1252,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705727 Effect[1] aura 333 BasePoints 1 + DieSides 1 = +2 ($s2; Spell.dbc). Reads live spell_hit_chance before (control) and after the real learn of 705727: expected gain +2 points (tol 0.01)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707795,
+      "name": "Disciple of Thorim 707795 (spell hit chance +4%)",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and increases your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 1250,
+      "expected": 1254,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707795 Effect[1] aura 333 BasePoints 3 + DieSides 1 = +4 ($s2; Spell.dbc). Reads live spell_hit_chance before (control) and after the real learn of 707795: expected gain +4 points (tol 0.01)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707798,
+      "name": "Disciple of Thorim 707798 (spell hit chance +6%)",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and increases your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 1250,
+      "expected": 1256,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707798 Effect[1] aura 333 BasePoints 5 + DieSides 1 = +6 ($s2; Spell.dbc). Reads live spell_hit_chance before (control) and after the real learn of 707798: expected gain +6 points (tol 0.01)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705725,
+      "name": "Whirling Maelstrom (spell haste rating 20% of Intellect 101)",
+      "variant": "haste_rating",
+      "label_suffix": "haste_rating",
+      "quote": "Increases your spell haste by $s1% of your Intellect.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 19
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705725 Effect[0] aura 220 MOD_RATING_FROM_STAT MiscValue 524288 (bit 19 = CR_HASTE_SPELL), MiscValueB 3 Intellect, BasePoints 19 + DieSides 1 = 20 ($s1). At reference Intellect 101 (class file reference_stats) int32(101 * 0.20) = +20 spell haste rating after a real learn vs 0 control (tol 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300611,
+      "name": "Stormcaller 300611 (Eye of the Storm mana cost -15%)",
+      "variant": "eye_cost",
+      "label_suffix": "eye_cost",
+      "quote": "Reduces the cooldown and mana cost of Eye of the Storm by $s1%.",
+      "trigger_spell": 807585,
+      "cast_in_before": true,
+      "cast_power": 490,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807585
+      },
+      "before_expected": 85,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300611 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -16 + DieSides 1 = -15%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc ManaCostPercentage 37 of base mana 1535 = 568 mana). With the caster's mana set to 490 before the cast, the cast is refused without the talent (cast_failure 85, NO_POWER: 568 > 490) and goes through with it (cost about 568 x 85% = 483); the -16% amount sits between 490 and 568"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300615,
+      "name": "Stormcaller 300615 (Eye of the Storm mana cost -30%)",
+      "variant": "eye_cost",
+      "label_suffix": "eye_cost",
+      "quote": "Reduces the cooldown and mana cost of Eye of the Storm by $s1%.",
+      "trigger_spell": 807585,
+      "cast_in_before": true,
+      "cast_power": 450,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807585
+      },
+      "before_expected": 85,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300615 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -31 + DieSides 1 = -30%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc ManaCostPercentage 37 of base mana 1535 = 568 mana). With the caster's mana set to 450 before the cast, the cast is refused without the talent (cast_failure 85, NO_POWER: 568 > 450) and goes through with it (cost about 568 x 70% = 398); the -31% amount sits between 450 and 568"
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 300611,
+      "name": "Stormcaller 300611 (Eye of the Storm cooldown -15%)",
+      "variant": "eye_cooldown",
+      "label_suffix": "eye_cooldown",
+      "quote": "Reduces the cooldown and mana cost of Eye of the Storm by $s1%.",
+      "gated_spell": 807585,
+      "resource": "cooldown",
+      "reduction": 4500,
+      "target": "dummy",
+      "observe_source": "300611 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -16 + DieSides 1 = -15%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc CategoryRecoveryTime 30000): refused at 25500 ms less the margin without the talent, through with it, refused beyond."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 300615,
+      "name": "Stormcaller 300615 (Eye of the Storm cooldown -30%)",
+      "variant": "eye_cooldown",
+      "label_suffix": "eye_cooldown",
+      "quote": "Reduces the cooldown and mana cost of Eye of the Storm by $s1%.",
+      "gated_spell": 807585,
+      "resource": "cooldown",
+      "reduction": 9000,
+      "target": "dummy",
+      "observe_source": "300615 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -31 + DieSides 1 = -30%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc CategoryRecoveryTime 30000): refused at 21000 ms less the margin without the talent, through with it, refused beyond."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 807657,
+      "name": "Washed Away (Drown cooldown -15 sec)",
+      "variant": "drown_cooldown",
+      "label_suffix": "drown_cooldown",
+      "quote": "Reduces the cooldown of Drown by $/1000;s1 sec.",
+      "gated_spell": 572764,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "target": "dummy",
+      "observe_source": "807657 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN) BasePoints -15001 + 1 = -15000 ms, class mask word 1 134217728 = Drown (572764 CategoryRecoveryTime 60000, SpellFamilyFlags[1] 134217728). Refused at 45000 ms less the margin without the talent, through with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705727,
+      "name": "Disciple of Thorim 705727 (Torrential Wrath cast time -200 ms, idle at 2900 ms)",
+      "variant": "cast_end_after",
+      "label_suffix": "cast_end_after",
+      "quote": "Reduces the cast time of your Torrential Wrath by $/1000;S1 sec",
+      "trigger_spell": 503359,
+      "gate_spell": 705727,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2900,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "game_time": {
+        "after": [
+          2840,
+          2960
+        ]
+      },
+      "observe_source": "705727 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -201 + DieSides 1 = -200 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2900 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2800 ms, so the read is idle (0). Static 100 (phase_auras) pays the 40 Static cost."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705727,
+      "name": "Disciple of Thorim 705727 (Torrential Wrath cast time -200 ms, still casting at 2700 ms)",
+      "variant": "cast_end_before",
+      "label_suffix": "cast_end_before",
+      "quote": "Reduces the cast time of your Torrential Wrath by $/1000;S1 sec",
+      "trigger_spell": 503359,
+      "gate_spell": 705727,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "game_time": {
+        "after": [
+          2640,
+          2760
+        ]
+      },
+      "observe_source": "705727 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -201 + DieSides 1 = -200 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2700 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2800 ms, so the read is still casting (1): the cut is not larger than stated. Static 100 (phase_auras) pays the 40 Static cost."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707795,
+      "name": "Disciple of Thorim 707795 (Torrential Wrath cast time -400 ms, idle at 2800 ms)",
+      "variant": "cast_end_after",
+      "label_suffix": "cast_end_after",
+      "quote": "Reduces the cast time of your Torrential Wrath by $/1000;S1 sec",
+      "trigger_spell": 503359,
+      "gate_spell": 707795,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "game_time": {
+        "after": [
+          2740,
+          2860
+        ]
+      },
+      "observe_source": "707795 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -401 + DieSides 1 = -400 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2800 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2600 ms, so the read is idle (0). Static 100 (phase_auras) pays the 40 Static cost."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707795,
+      "name": "Disciple of Thorim 707795 (Torrential Wrath cast time -400 ms, still casting at 2500 ms)",
+      "variant": "cast_end_before",
+      "label_suffix": "cast_end_before",
+      "quote": "Reduces the cast time of your Torrential Wrath by $/1000;S1 sec",
+      "trigger_spell": 503359,
+      "gate_spell": 707795,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "game_time": {
+        "after": [
+          2440,
+          2560
+        ]
+      },
+      "observe_source": "707795 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -401 + DieSides 1 = -400 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2500 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2600 ms, so the read is still casting (1): the cut is not larger than stated. Static 100 (phase_auras) pays the 40 Static cost."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707798,
+      "name": "Disciple of Thorim 707798 (Torrential Wrath cast time -600 ms, idle at 2700 ms)",
+      "variant": "cast_end_after",
+      "label_suffix": "cast_end_after",
+      "quote": "Reduces the cast time of your Torrential Wrath by $/1000;S1 sec",
+      "trigger_spell": 503359,
+      "gate_spell": 707798,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "game_time": {
+        "after": [
+          2640,
+          2760
+        ]
+      },
+      "observe_source": "707798 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -601 + DieSides 1 = -600 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2700 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2400 ms, so the read is idle (0). Static 100 (phase_auras) pays the 40 Static cost."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707798,
+      "name": "Disciple of Thorim 707798 (Torrential Wrath cast time -600 ms, still casting at 2300 ms)",
+      "variant": "cast_end_before",
+      "label_suffix": "cast_end_before",
+      "quote": "Reduces the cast time of your Torrential Wrath by $/1000;S1 sec",
+      "trigger_spell": 503359,
+      "gate_spell": 707798,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "game_time": {
+        "after": [
+          2240,
+          2360
+        ]
+      },
+      "observe_source": "707798 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -601 + DieSides 1 = -600 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2300 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2400 ms, so the read is still casting (1): the cut is not larger than stated. Static 100 (phase_auras) pays the 40 Static cost."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300616,
+      "quote": "Increases your spell critical damage by $s1%.",
+      "observe_spell": 501428,
+      "name": "Hydro Powered 300616 (Electrocute critical damage +35 percent)",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "expected": 1.116667,
+      "critical": true,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300616
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        501428
+      ],
+      "expected_source": "300616 Effect[0] aura 163 MOD_CRIT_DAMAGE_BONUS MiscValue 126 (all magic schools), BasePoints 34 + DieSides 1 = +35% ($s1). Per owner ruling Q-r1b-1 (class-conformance-rulings.md) and Unit::SpellCriticalDamageBonus the magic bonus 0.50x scales: 1 + 0.50 x 1.35 = 1.675x against 1.50x = ratio 1.116667. Forced-critical Electrocute 501428 hits with and without the talent, 823764 spell penetration.",
+      "force_crit": "spell",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 706660,
+      "quote": "Increases the critical damage of your Torrential Wrath and Electrocute by $s1%.",
+      "observe_spell": 501428,
+      "name": "Raining and Pouring 706660 (Electrocute critical damage +30 percent)",
+      "variant": "electrocute_crit_damage",
+      "label_suffix": "electrocute_crit_damage",
+      "expected": 1.1,
+      "critical": true,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706660
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        501428
+      ],
+      "expected_source": "706660 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 29 + DieSides 1 = +30% ($s1), EffectSpellClassMask[1] 2097153 = Electrocute and Torrential Wrath. Bonus 0.50x x 1.30: 1.65 / 1.50 = 1.1 (Q-r1b-1). Forced-critical Electrocute.",
+      "force_crit": "spell",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 706660,
+      "quote": "Increases the critical damage of your Torrential Wrath and Electrocute by $s1%.",
+      "observe_spell": 503359,
+      "name": "Raining and Pouring 706660 (Torrential Wrath critical damage +30 percent)",
+      "variant": "wrath_crit_damage",
+      "label_suffix": "wrath_crit_damage",
+      "expected": 1.1,
+      "critical": true,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706660
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        503359
+      ],
+      "expected_source": "706660 Effect[0] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS +30%, class mask matches Torrential Wrath 503359 (SpellFamilyFlags[1] 1). Forced-critical Torrential Wrath at Static 100 (cost 40 Static) with and without the talent: ratio (1 + 0.5 x 1.3) / 1.5 = 1.1.",
+      "force_crit": "spell",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300961,
+      "quote": "Increases all damage dealt by party and raid members by $s1%",
+      "observe_spell": 504634,
+      "name": "Conductor In Charge 300961 (all damage +3 percent on a Nature Shock hit)",
+      "variant": "shock_hit",
+      "label_suffix": "shock_hit",
+      "expected": 1.03,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300961
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        504634
+      ],
+      "expected_source": "300961 Effect[0] APPLY_AREA_AURA_RAID aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 2 + DieSides 1 = +3% ($s1; the +5% of Effect[1] is Frost only). Landed non-critical Shock 504634 (Nature) hits with and without the talent: ratio 1.03."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300619,
+      "quote": "Your Electrocute is now affected by Conductive, increasing its damage by $s1% per stack.",
+      "observe_spell": 501428,
+      "name": "Hydromatic 300619 (Electrocute +10 percent per Conductive stack, 5 stacks)",
+      "variant": "conductive_stacks",
+      "label_suffix": "conductive_stacks",
+      "expected": 1.5,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ],
+          [
+            567559,
+            5
+          ],
+          [
+            567573,
+            5
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300619
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804592,
+            1
+          ],
+          [
+            567559,
+            5
+          ],
+          [
+            567573,
+            5
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        501428
+      ],
+      "expected_source": "300619 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12, BasePoints 9 + DieSides 1 = +10% ($s1) per Conductive 567559 stack, EffectSpellClassMask word 2 2097152 = Electrocute 501428. Five Conductive 567559 stacks and their 567573 modifier aura (the 567559 Effect[1] trigger, which a set_aura does not run; Hydromatic raises Effect[1] of 567573, class mask word 0 33554432 = Electrocute) set on the caster before every trial in both arms: Electrocute landed hits rise by 5 x 10% = ratio 1.5."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 706661,
+      "quote": "Damage dealt by Deluge is increased by $s1% for each stack of Conductive.",
+      "observe_spell": 807716,
+      "name": "Voltaic Mastery 706661 (Deluge +5 percent per Conductive stack, 5 stacks)",
+      "variant": "conductive_stacks",
+      "label_suffix": "conductive_stacks",
+      "expected": 1.25,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            567559,
+            5
+          ],
+          [
+            567573,
+            5
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706661
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            567559,
+            5
+          ],
+          [
+            567573,
+            5
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        806400
+      ],
+      "expected_source": "706661 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 23, BasePoints 4 + DieSides 1 = +5% ($s1) for each Conductive 567559 stack, EffectSpellClassMask word 2 2097152 and Effect[1] aura 108 class mask word 4 49152 = Deluge 807716. Five stacks of 567559 and of its 567573 modifier aura (Effect[2] of 567573 mask word 1 49152 = Deluge is the effect this talent raises) on the caster in both arms: landed Deluge hits rise by 25% (ratio 1.25)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807196,
+      "quote": "Increases the damage of Torrential Wrath and Stormflow by $s1%.",
+      "observe_spell": 503359,
+      "name": "Torrential Rage 807196 (Torrential Wrath damage +15 percent)",
+      "variant": "wrath_hit",
+      "label_suffix": "wrath_hit",
+      "expected": 1.15,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          807196
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        503359
+      ],
+      "expected_source": "807196 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 14 + DieSides 1 = +15% ($s1), EffectSpellClassMask[1] 1 = Torrential Wrath 503359. Landed non-critical Torrential Wrath hits at Static 100 with and without the talent: ratio 1.15."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807884,
+      "quote": "Increases the damage of Torrential Wrath and Stormflow by $s1%.",
+      "observe_spell": 503359,
+      "name": "Torrential Rage 807884 (Torrential Wrath damage +30 percent)",
+      "variant": "wrath_hit",
+      "label_suffix": "wrath_hit",
+      "expected": 1.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          807884
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        503359
+      ],
+      "expected_source": "807884 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + DieSides 1 = +30% ($s1), EffectSpellClassMask[1] 1 = Torrential Wrath 503359. Landed non-critical Torrential Wrath hits at Static 100 with and without the talent: ratio 1.3."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 801859,
+      "quote": "causing them to take $s1% additional damage from your spells.",
+      "observe_spell": 504634,
+      "name": "Stormcloud 801859 (Shock takes 20 percent additional damage from the caster)",
+      "variant": "cloud_hit",
+      "label_suffix": "cloud_hit",
+      "expected": 1.2,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 801859,
+            "target": "dummy"
+          }
+        ]
+      },
+      "parts": 6,
+      "learn": [
+        504634,
+        801859
+      ],
+      "expected_source": "801859 Effect[0] aura 271 MOD_DAMAGE_FROM_CASTER MiscValue 126, BasePoints 19 + DieSides 1 = +20% ($s1). A real Stormcloud cast at the dummy before each treatment hit; landed non-critical Shock 504634 hits with and without the cloud: ratio 1.2."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801859,
+      "name": "Stormcloud (lasts 15 sec on the target), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "Summon a cloud above an enemy target's head for $d,",
+      "trigger_spell": 801859,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "metric": "aura",
+      "fields": {
+        "spell": 801859
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          14000,
+          15000
+        ],
+        "expired": [
+          15000,
+          16000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1535,
+      "observe_source": "Stormcloud 801859 DurationIndex 8 = 15000 ms (SpellDuration.dbc). The aura on the dummy is read 500 ms before 15 s (held) and 500 ms after (gone), game_time windows around the end."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0.01,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 806410,
+      "name": "Kinetic Energy (+2 percent spell critical strike chance per stack, 3 stacks)",
+      "variant": "crit_per_stack",
+      "label_suffix": "crit_per_stack",
+      "quote": "Critical strike chance increased by $s1%,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "wait_ms": 500,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 5.6051,
+      "expected": 11.6051,
+      "after_auras": [
+        [
+          806410,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806410 Effect[0] aura 290 MOD_CRIT_PCT, BasePoints 1 + DieSides 1 = +2% per application ($s1), StackAmount 3. The Nature spell critical chance read on the caster rises from 0 to +6 with three stacks held (before: none held).",
+      "expected_gain": 6
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 806410,
+      "name": "Kinetic Energy (a cast at the 3 stack cap leaves 3 stacks)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $u times,",
+      "trigger_spell": 807716,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "wait_ms": 4500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          806410,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806410
+      },
+      "before_expected": 3,
+      "expected": 3,
+      "observe_source": "806410 StackAmount 3. With three stacks held, a Deluge 807716 cast with 806409 learned (one stack per cast) leaves 3 stacks, never 4; the control arm (no talent) keeps the 3 stacks set. A real build-up to the cap needs more than 100 Static (Deluge -50, Torrential Wrath -40) inside the 12 s of a stack that is never refreshed.",
+      "gate_spell": 806409
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 806410,
+      "name": "Kinetic Energy (lasts 12 sec), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "for $d.",
+      "trigger_spell": 807716,
+      "gate_spell": 806409,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "metric": "aura",
+      "fields": {
+        "spell": 806410
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11700,
+      "expiry_wait_ms": 600,
+      "game_time": {
+        "after": [
+          11400,
+          12000
+        ],
+        "expired": [
+          12000,
+          12600
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806410 DurationIndex 29 = 12000 ms (SpellDuration.dbc). One Deluge cast with 806409 learned: the aura is held 300 ms before 12 s and gone 300 ms after."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801859,
+      "name": "Stormcloud (Torrential Wrath on a clouded enemy erupts a Geyser)",
+      "variant": "geyser",
+      "label_suffix": "geyser",
+      "quote": "causes a Geyser to erupt beneath them,",
+      "trigger_spell": 503359,
+      "gate_spell": 801859,
+      "setup_casts": [
+        801859
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "wait_ms": 4500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800374,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "801859 tooltip: Torrential Wrath on an enemy affected by Stormcloud erupts a Geyser (800374, Frost damage). Control: Torrential Wrath 503359 at Static 100 without the cloud deals no 800374 hit; treatment: a real Stormcloud cast at the dummy first, then Torrential Wrath: one Geyser hit."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801802,
+      "name": "Summon: Thunder Orb (the orb lasts 16 sec), end bracket",
+      "variant": "orb_lifetime",
+      "label_suffix": "orb_lifetime",
+      "quote": "Summon a Thunder Orb at the target location for $d",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50074
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 15500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          15000,
+          16000
+        ],
+        "expired": [
+          16000,
+          17000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "801802 DurationIndex 387 = 16000 ms (SpellDuration.dbc); the script summons the orb 50074 with TEMPSUMMON_TIMED_OR_DEAD_DESPAWN for that duration. One owned orb is present 500 ms before the end and none 500 ms after."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801868,
+      "name": "Orb Shock (the debuff stacks up to 6 times)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $u times.",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "wait_ms": 13000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801868
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "observe_source": "801868 StackAmount 6, applied by the Thunder Orb periodic 801863 (EffectAmplitude 2000 ms) on the enemy at the orb: seven pulses by 13 s leave 6 stacks, never 7."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 806374,
+      "name": "Conduit (the enemy debuff stacks up to 4 times)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking up to $806393u times.",
+      "trigger_spell": 807111,
+      "gate_spell": 806374,
+      "forced_roll": 806374,
+      "learn": [
+        560020,
+        804020
+      ],
+      "setup_casts": [
+        807111,
+        807111,
+        807111,
+        807111
+      ],
+      "setup_wait_ms": 3000,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "cast_power": 1535,
+      "wait_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806393
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "observe_source": "806393 StackAmount 4, proc of 806374 (60%, forced by forced_roll 806374 so each landed Brine proc fires): five Brine casts at the dummy leave 4 stacks of Conduit on it, never 5; none without the talent.",
+      "refill_power_after_setup_casts": {
+        "power": 0
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 524954,
+      "gate_spell": 524954,
+      "name": "Static Electricity (a Torrential Wrath critical strike spawns an Electrified Water Elemental for 20 sec), end bracket",
+      "variant": "elemental_lifetime",
+      "label_suffix": "elemental_lifetime",
+      "quote": "Critical strikes with Torrential Wrath now spawn an Electrified Water Elemental to aid you in combat for $/1000;573451s1 sec.",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 310603
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 22500,
+      "expiry_wait_ms": 1100,
+      "game_time": {
+        "after": [
+          22000,
+          23000
+        ],
+        "expired": [
+          23000,
+          24200
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "524954 Effect[0] aura 42 triggers 573451 (EffectBasePoints 19999 + 1 = 20000 ms), whose EffectTriggerSpell 573438 summons creature 310603 (rev_20260922_10_stormbringer_electrified_waters.sql). A forced-critical Torrential Wrath 503359 (3000 ms cast) summons one elemental that is still owned at 22.5 s and gone at 23.6 s (cast end about 3.0-3.3 s + 20 s).",
+      "trigger_spell": 503359,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 524954,
+      "gate_spell": 524954,
+      "name": "Static Electricity (the dissipating elemental refunds 2 sec of Drown)",
+      "variant": "elemental_refund",
+      "label_suffix": "elemental_refund",
+      "quote": "When an Electrified Water Elemental dissipates, the cooldown of your Drown is reduced by $/1000;573442S1 sec.",
+      "setup_casts": [
+        572764
+      ],
+      "setup_wait_ms": 2000,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 572764
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 24500,
+      "observe_source": "573442 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN MiscValue 806407 BasePoints -2001 + 1 = -2000 ms (Drown chain 806407..572764). Drown is cast first so it has a cooldown; one cooldown modification of Drown is seen after the elemental of a forced-critical Torrential Wrath dissipates at about 23 s.",
+      "trigger_spell": 503359,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 573436,
+      "gate_spell": 573436,
+      "name": "Electrified Waters (a critical Torrential Wrath on a Drowned enemy spawns an elemental for 20 sec), end bracket",
+      "variant": "elemental_lifetime",
+      "label_suffix": "elemental_lifetime",
+      "quote": "spawn an Electrified Water Elemental to aid you in combat for $573438d.",
+      "setup_casts": [
+        572764
+      ],
+      "setup_only_after": false,
+      "setup_wait_ms": 2000,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 310603
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 22500,
+      "expiry_wait_ms": 1100,
+      "game_time": {
+        "after": [
+          22000,
+          23000
+        ],
+        "expired": [
+          23000,
+          24200
+        ]
+      },
+      "gate_timing": "start",
+      "observe_source": "573436 Effect[0] aura 42 triggers 573437 -> 573438 (DurationIndex 18 = 20000 ms) summoning creature 310603 on a direct critical strike against an enemy under Drown. Drown 572764 is cast at the dummy first; a forced-critical Torrential Wrath leaves one elemental owned at 22.5 s and none at 23.6 s.",
+      "trigger_spell": 503359,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 573436,
+      "gate_spell": 573436,
+      "name": "Electrified Waters (the dissipating elemental refunds 2 sec of Drown)",
+      "variant": "elemental_refund",
+      "label_suffix": "elemental_refund",
+      "quote": "When an Electrified Water Elemental dissipates, the cooldown of your Drown is reduced by $/1000;573442S1 sec.",
+      "setup_casts": [
+        572764
+      ],
+      "setup_wait_ms": 2000,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 572764
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 24500,
+      "observe_source": "573442 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, -2000 ms of Drown. Same setup as the lifetime entry: one cooldown modification of Drown after the elemental dissipates.",
+      "trigger_spell": 503359,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705725,
+      "name": "Whirling Maelstrom (spell cast speed with 20 percent of Intellect as haste rating)",
+      "variant": "haste_cast_speed",
+      "label_suffix": "haste_cast_speed",
+      "quote": "Increases your spell haste by $s1% of your Intellect.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.980392,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705725 Effect[0] aura 220 MOD_RATING_FROM_STAT (CR_HASTE_SPELL from Intellect), BasePoints 19 + DieSides 1 = 20% ($s1): +20 spell haste rating at the reference Intellect 101 (sibling entry haste_rating, same run, exact). Read from the server, not from the tooltip: the cast speed multiplier is 1 before and 0.980392 = 1 / 1.02 after the learn, i.e. +2.0% haste for 20 rating (10 rating per percent at level 60, an observation of this run; direction and size: haste appears, scales with the rating read in the sibling entry)."
     }
   ],
   "player_observations": [],
