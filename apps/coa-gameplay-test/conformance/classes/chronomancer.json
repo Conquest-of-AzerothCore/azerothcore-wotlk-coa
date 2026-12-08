@@ -19281,6 +19281,1426 @@
         ]
       },
       "parts": 3
+    },
+    {
+      "spell": 520840,
+      "name": "Converge the Infinite: the next Correct the Mistake heals 30% more (both critical)",
+      "kind": "hit_ratio",
+      "variant": "cv_heal",
+      "label_suffix": "cv_heal",
+      "quote": "but heals for $520840s1% more and is guaranteed to critically strike.",
+      "expected": 1.3,
+      "cast_power": 1376,
+      "critical": true,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 520840 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 29 + 1 = 30 on Correct the Mistake (mask word 1 2048); percent damage modifiers multiply (Player::ApplySpellMod). Forced spell crits in both arms so the guaranteed critical of the buff does not separate the arms; the buff set before every treatment cast (it is spent by the cast); Correct the Mistake 2500 ms (3500 ms with the buff, Effect[2]), cast_wait_ms 4500: 1.30. Both arms carry +10000 spell power (aura 10030, amount 10000) so the heal die is a small share of the per-hit variance (the 0-spell-power pilot needed 1107 trials per arm); SPELLMOD_DAMAGE multiplies the base and the bonus alike.",
+      "observe_spell": 572360,
+      "learn": [
+        572360
+      ],
+      "force_crit": "spell",
+      "cast_wait_ms": 4500,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            10000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ],
+          [
+            520840,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            10000
+          ]
+        ]
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5
+    },
+    {
+      "spell": 520840,
+      "name": "Converge the Infinite: every heal of the empowered Correct the Mistake is critical",
+      "kind": "metric_delta",
+      "variant": "cv_crit_all",
+      "label_suffix": "cv_crit_all",
+      "quote": "but heals for $520840s1% more and is guaranteed to critically strike.",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 520840 Effect[1] aura 107 SPELLMOD_CRITICAL_CHANCE (misc 7) BasePoints 99 + 1 = +100 on Correct the Mistake. After phase only: the buff set, one Correct the Mistake at the caster with four grouped allies within 5 yd (party heal): 5 heal events, all critical. Residual: p^5 for the reference character's spell crit chance p (author reads spell_crit_chance school 2 in the run; p <= 0.25 gives <= 0.1%).",
+      "trigger_spell": 572360,
+      "learn": [
+        572360
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "after_auras": [
+        [
+          520840,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0,
+        "ally3": 4.5,
+        "ally4": 5.0
+      },
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 572360,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 4,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572360
+            },
+            "before_expected": 0,
+            "expected": 5,
+            "tolerance": 0,
+            "source": "five heal events: caster and four allies"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 520457,
+      "name": "Infinite Shield: ten charges, one lost per hit (11 hits, 10 heals)",
+      "kind": "metric_delta",
+      "variant": "charges_ten",
+      "label_suffix": "charges_ten",
+      "quote": "and lose 1 charge.",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip 'Shield an ally with 10 charges ... Each time they take damage, they will be healed ... and lose 1 charge. Can only occur once per sec.' 520457 DurationIndex 9 = 30000 ms. After phase only: shield on the caster, eleven untriggered Light of the Naaru 41394 strikes 1200 ms apart: ten heals of 520458, the eleventh strike finds no charge.",
+      "trigger_spell": 520457,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 520458,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 11,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500,
+        "triggered": false
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "before_expected": 11,
+            "expected": 22,
+            "tolerance": 0,
+            "source": "eleven strikes landed in each phase; the striker damage count is cumulative over the scenario (11 before, 22 after)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 555729,
+      "name": "Constant Recovery: Epoch heals an ally 6% more after a Reverse Wound heal",
+      "kind": "hit_ratio",
+      "variant": "cr_epoch",
+      "label_suffix": "cr_epoch",
+      "quote": "and healing done by Reverse Wound now increases all healing taken the target receives by $680843s1% for $680843d.",
+      "expected": 1.06,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 555729 Effect[1] aura 42 -> 680843 (Effect[0] aura 118 MOD_HEALING_PCT MiscValue 127 BasePoints 5 + 1 = 6, DurationIndex 1 = 10000 ms). Both arms cast Reverse Wound 572628 (2500 ms cast) at the ally and wait 2700 ms before every Epoch 504575; treatment knows 555729. Non-critical Epoch heals on the ally at 50%: 1.06. Both arms carry +10000 spell power (aura 10030 amount 10000) so the heal die is a small share of the per-hit variance (the 0-spell-power pilot found the trials needed above the 25 one scenario holds); the percent modifier multiplies the whole heal.",
+      "observe_spell": 504575,
+      "learn": [
+        504575,
+        572628
+      ],
+      "control": {
+        "casts": [
+          {
+            "spell": 572628,
+            "target": "ally"
+          }
+        ],
+        "casts_wait_ms": 2700,
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            10000
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          555729
+        ],
+        "casts": [
+          {
+            "spell": 572628,
+            "target": "ally"
+          }
+        ],
+        "casts_wait_ms": 2700,
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            10000
+          ]
+        ]
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5
+    },
+    {
+      "spell": 555729,
+      "name": "Constant Recovery: Recovering still on the ally 9.5 s after the heal",
+      "kind": "metric_delta",
+      "variant": "recovering_held",
+      "label_suffix": "recovering_held",
+      "quote": "and healing done by Reverse Wound now increases all healing taken the target receives by $680843s1% for $680843d.",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "680843 DurationIndex 1 = 10000 ms, applied when Reverse Wound (2500 ms cast) heals: on the caster 12000 ms after the cast start.",
+      "trigger_spell": 572628,
+      "gate_spell": 555729,
+      "target": "caster",
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 680843
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 12000,
+      "expire_ms": 500
+    },
+    {
+      "spell": 555729,
+      "name": "Constant Recovery: Recovering gone 10.5 s after the heal",
+      "kind": "metric_delta",
+      "variant": "recovering_gone",
+      "label_suffix": "recovering_gone",
+      "quote": "and healing done by Reverse Wound now increases all healing taken the target receives by $680843s1% for $680843d.",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "As recovering_held, read 13000 ms after the cast start: gone in both phases.",
+      "trigger_spell": 572628,
+      "gate_spell": 555729,
+      "target": "caster",
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 680843
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 13000,
+      "expire_ms": 500
+    },
+    {
+      "spell": 572378,
+      "name": "Fabric of Time (Timeblender rank 572378): critical heal follows 0.85 x 0.8 x 1.5 of the bonus healing",
+      "kind": "hit_ratio",
+      "variant": "fab_bh_slope",
+      "label_suffix": "fab_bh_slope",
+      "quote": "Alter the fabric of time, healing an ally for ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)}.",
+      "expected": 1.02,
+      "cast_power": 1376,
+      "critical": true,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Tooltip of 572378 ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)}: 0.85 x 0.8 = 0.68 per point of healing power; Timeblender 555737 makes every heal critical (Effect[0] +100 critical chance on mask word 2 256), a DmgClass 1 critical heal adds 50%: 0.68 x 1.5 = 1.02. Aura 10030 at 1000 and 3000, critical heals on a grouped ally at 50%; restore_charges (2 charges).",
+      "observe_spell": 572378,
+      "learn": [
+        555737
+      ],
+      "restore_charges": true,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 1.02,
+        "source": "tooltip of 572378: 0.85 x 0.8 class tuning x 1.5 critical heal"
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5
+    },
+    {
+      "spell": 560397,
+      "name": "Cadence of Time: a critical Epoch grants Cadence",
+      "kind": "metric_delta",
+      "variant": "cadence_grant",
+      "label_suffix": "cadence_grant",
+      "quote": "Your critical strikes with Epoch now grant Cadence of Time,",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560397 Effect[0] aura 42 -> 560398. Ideal Time 807210 (+100% critical chance) in both phases, one Epoch at the damaged caster: Cadence 0 before, 1 after the learn.",
+      "trigger_spell": 504575,
+      "gate_spell": 560397,
+      "target": "caster",
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "phase_auras": [
+        [
+          807210,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560398,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500
+    },
+    {
+      "spell": 560397,
+      "name": "Cadence of Time: one stack raises Ripple's heal by 10%",
+      "kind": "hit_ratio",
+      "variant": "cadence_ripple",
+      "label_suffix": "cadence_ripple",
+      "quote": "Your critical strikes with Epoch now grant Cadence of Time, increasing the healing of Ripple by $560398s1% for $560398d.",
+      "expected": 1.1,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 560398 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 9 + 1 = 10 on mask word 1 16 = the Ripple heal 806298. One stack set before every treatment Ripple; Ripple 806296 runs its 5000 ms channel and heals at the end (cast_spell 806296, observed 806298 on the grouped ally, cast_wait_ms 6000): 1.10.",
+      "observe_spell": 806298,
+      "cast_spell": 806296,
+      "learn": [
+        806296
+      ],
+      "cast_wait_ms": 6000,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            560398,
+            1
+          ]
+        ]
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5
+    },
+    {
+      "spell": 560397,
+      "name": "Cadence of Time still on 14.5 s after the critical Epoch",
+      "kind": "metric_delta",
+      "variant": "cadence_held",
+      "label_suffix": "cadence_held",
+      "quote": "for $560398d",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "560398 DurationIndex 8 = 15000 ms, applied at the Epoch hit (2000 ms cast): on at 16500 ms after the cast start.",
+      "trigger_spell": 504575,
+      "gate_spell": 560397,
+      "target": "caster",
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "phase_auras": [
+        [
+          807210,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 560398
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 16500,
+      "expire_ms": 500
+    },
+    {
+      "spell": 560397,
+      "name": "Cadence of Time gone 15.5 s after the critical Epoch",
+      "kind": "metric_delta",
+      "variant": "cadence_gone",
+      "label_suffix": "cadence_gone",
+      "quote": "for $560398d",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "As cadence_held read at 17500 ms: gone.",
+      "trigger_spell": 504575,
+      "gate_spell": 560397,
+      "target": "caster",
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "phase_auras": [
+        [
+          807210,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 560398
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 17500,
+      "expire_ms": 500
+    },
+    {
+      "spell": 570149,
+      "name": "Rapid Acceleration: the instant heal is 15% of the whole periodic heal",
+      "kind": "metric_delta",
+      "variant": "ra_instant",
+      "label_suffix": "ra_instant",
+      "quote": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2); Accelerated Recovery 501777 15000 ms, 1000 ms amplitude (15 ticks). After phase only: one Accelerated Recovery at a grouped ally at 10000 of 100000 health, crits removed (16255 at -100); heal of 804500 over the sum of the 15 ticks: 0.15.",
+      "trigger_spell": 501777,
+      "gate_spell": 570149,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "ally_offsets": {
+        "ally": 3.0
+      },
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 804500,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 15500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": {
+          "ally": [
+            10000,
+            100000
+          ]
+        },
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 804500,
+              "target": "ally"
+            },
+            "source": "instant heal 804500"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 501777,
+              "target": "ally"
+            },
+            "source": "15 ticks of 501777"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "expected": 0.15,
+            "tolerance": 0.005,
+            "source": "570149 Effect[1] 14+1 = 15% of the total periodic effect"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 680373,
+      "name": "Borrowed Time: the heal is 10% of the Physical hit taken",
+      "kind": "metric_delta",
+      "variant": "bt_amount",
+      "label_suffix": "bt_amount",
+      "quote": "Taking Physical damage now heals you equal to $s1% of the damage dealt.",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 680373 Effect[0] aura 354 BasePoints 9 + 1 = 10 -> 680374. After phase only: one untriggered Void Zone 92559 (SchoolMask 1) on the caster at 50000 of 100000; heal of 680374 over the strike's damage: 0.10 (lot A2 read 98 for about 980).",
+      "trigger_spell": 60235,
+      "gate_spell": 680373,
+      "cast_in_before": false,
+      "target": "caster",
+      "caster_health": [
+        50000,
+        100000
+      ],
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 92559,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "in_before": false,
+        "triggered": false
+      },
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 680374
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 680374
+            },
+            "source": "heal 680374"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 92559,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "source": "Void Zone damage taken"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "expected": 0.1,
+            "tolerance": 0.002,
+            "source": "680373 Effect[0] 9+1 = 10% of the damage dealt (floor of an integer heal)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 524856,
+      "name": "Hands of Time: Decelerate's damage reduction -5% -> -6%",
+      "kind": "taken_hit",
+      "variant": "hands_decel_taken",
+      "label_suffix": "hands_decel_taken",
+      "quote": "Increases the effectiveness of your Accelerate and Decelerate spells by $s1%.",
+      "judge": "damage_ratio",
+      "strike_spell": 41394,
+      "expected": 0.9895,
+      "arms": [
+        {
+          "name": "control",
+          "casts": [
+            [
+              572632,
+              "caster"
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            524856
+          ],
+          "casts": [
+            [
+              572632,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "trials": 3,
+      "cast_power": 1376,
+      "observe_source": "Spell.dbc 524856 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS BasePoints 24 + 1 = 25 on mask word 2 0x40000000 (Decelerate, Accelerate): -5 x 1.25 = -6.25, an integer aura amount -6 (engine rounding accepted in hands_decel_damage, G-26). Both arms cast Decelerate at the caster; treatment knows 524856: 1034 / 1045 = 0.9895 (band_points 0.5). The caster holds 100% of 20000 maximum health so the 1100 strike never kills it (author setup: the first runs died on the third trial, Creature cast failed 12).",
+      "learn": [
+        572632
+      ],
+      "band_points": 0.5,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000
+    },
+    {
+      "spell": 524856,
+      "name": "Hands of Time: Accelerate's +75 becomes +93",
+      "kind": "taken_hit",
+      "variant": "hands_accel_taken",
+      "label_suffix": "hands_accel_taken",
+      "quote": "Increases the effectiveness of your Accelerate and Decelerate spells by $s1%.",
+      "judge": "damage_ratio",
+      "strike_spell": 41394,
+      "expected": 1.0153,
+      "arms": [
+        {
+          "name": "control",
+          "casts": [
+            [
+              572635,
+              "caster"
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            524856
+          ],
+          "casts": [
+            [
+              572635,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "trials": 3,
+      "cast_power": 1376,
+      "observe_source": "75 x 1.25 = 93.75, integer aura amount 93 (G-26, hands_accel_damage): 1193 / 1175 = 1.0153 (band_points 0.5); same coefficient note as accel_taken. The caster holds 100% of 20000 maximum health so the 1100 strike never kills it (author setup: the first runs died on the third trial, Creature cast failed 12).",
+      "learn": [
+        572635
+      ],
+      "band_points": 0.5,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000
+    },
+    {
+      "spell": 572632,
+      "name": "Decelerate: a 1100 Holy strike lands for 5% less",
+      "kind": "taken_hit",
+      "variant": "decel_taken",
+      "label_suffix": "decel_taken",
+      "quote": "Reduces all spell damage taken by $S1%",
+      "judge": "damage_ratio",
+      "strike_spell": 41394,
+      "expected": 0.95,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "casts": [
+            [
+              572632,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "trials": 3,
+      "cast_power": 1376,
+      "observe_source": "Spell.dbc 572632 Effect[0] aura 87 MiscValue 126 BasePoints -6 + 1 = -5. Light of the Naaru 41394 (1100 Holy, die 1, Holy cannot be partially resisted) from the passive striker; treatment casts Decelerate at the caster before every strike: 1100 -> 1045, 0.95. The caster holds 100% of 20000 maximum health so the 1100 strike never kills it (author setup: the first runs died on the third trial, Creature cast failed 12).",
+      "learn": [
+        572632
+      ],
+      "caster_health_pct": 100,
+      "caster_max_health": 20000
+    },
+    {
+      "spell": 572632,
+      "name": "Decelerate: Epoch heals the decelerated ally 5% less",
+      "kind": "hit_ratio",
+      "variant": "decel_heal",
+      "label_suffix": "decel_heal",
+      "quote": "and reduces all healing taken by $S2%.",
+      "expected": 0.95,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 60,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 572632 Effect[1] aura 118 MOD_HEALING_PCT BasePoints -6 + 1 = -5. Treatment casts Decelerate at the ally before every Epoch 504575; non-critical heals on the ally at 50%: 0.95.",
+      "observe_spell": 504575,
+      "learn": [
+        504575,
+        572632
+      ],
+      "control": {},
+      "treatment": {
+        "casts": [
+          {
+            "spell": 572632,
+            "target": "ally"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "min_trials": 60
+    },
+    {
+      "spell": 572635,
+      "name": "Accelerate: a creature's instant Holy strike lands for 75 more",
+      "kind": "taken_hit",
+      "variant": "accel_taken",
+      "label_suffix": "accel_taken",
+      "quote": "Accelerates magic used against the targeted party member, increasing damage taken from spells by up to $s1",
+      "judge": "damage_ratio",
+      "strike_spell": 41394,
+      "expected": 1.0682,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "casts": [
+            [
+              572635,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "trials": 3,
+      "cast_power": 1376,
+      "observe_source": "Spell.dbc 572635 Effect[0] aura 14 MOD_DAMAGE_TAKEN MiscValue 126 BasePoints 74 + 1 = 75 ('up to' = the full amount at coefficient 1). Unit::GetCastingTimeForBonus returns 3500 ms for an instant creature spell (Unit.cpp:15173-15175), so the default coefficient is 1.0: 1100 -> 1175, 1.0682. Author confirms SpellDamageBonusTaken's call path before the run. The caster holds 100% of 20000 maximum health so the 1100 strike never kills it (author setup: the first runs died on the third trial, Creature cast failed 12).",
+      "learn": [
+        572635
+      ],
+      "caster_health_pct": 100,
+      "caster_max_health": 20000
+    },
+    {
+      "spell": 572635,
+      "name": "Accelerate: Correct the Mistake heals the accelerated ally for 33 more",
+      "kind": "hit_ratio",
+      "variant": "accel_heal",
+      "label_suffix": "accel_heal",
+      "quote": "and healing spells by up to $s2.",
+      "expected": 1.1028,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 33,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 572635 Effect[1] aura 115 MOD_HEALING BasePoints 79 + 1 = 80 'up to': scaled by the heal's coefficient, spell_bonus_data 572352 direct_bonus 0.42 (Correct the Mistake chain, as the existing 572635 heal entry scales by 1.611): +int(80 x 0.42) = +33 after the done factor. Control mean (Effect[0] 349 + E[1..89] 45 + 3.6969 x 2 levels) x 0.8 = 321.1: 354.1 / 321.1 = 1.1028. Treatment casts Accelerate at the ally before every cast; non-critical heals on the ally at 50%; cast_wait_ms 3000. The die of Correct the Mistake is wide: the 20-trial pilot sized 667-1280 trials per arm against the 33 one scenario holds, so 40 pooled parts of 33 (author parts).",
+      "observe_spell": 572360,
+      "learn": [
+        572360,
+        572635
+      ],
+      "cast_wait_ms": 3000,
+      "control": {},
+      "treatment": {
+        "casts": [
+          {
+            "spell": 572635,
+            "target": "ally"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "min_trials": 33,
+      "parts": 40
+    },
+    {
+      "spell": 806269,
+      "name": "Mark of Order: Reverse Wound heals 50% more at five Mark stacks",
+      "kind": "hit_ratio",
+      "variant": "mark_rw",
+      "label_suffix": "mark_rw",
+      "quote": "Increases the healing of your next Reverse Wound on the target by $s2% for $d.",
+      "expected": 1.5,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 26,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 806269 Effect[1] aura 283 BasePoints 9 + 1 = 10 per stack on Reverse Wound (mask word 1 131072), Effect[0] a stack every 1000 ms up to StackAmount 5. Both arms cast Fortify Timeline 807458 at the ally (heals and, with 704488, marks it), wait 4500 ms (cap reached), then Reverse Wound (2500 ms) at the ally; treatment knows 704488: 1.50 at five stacks. Non-critical heals on the ally at 50%. Reverse Wound carries no spell power term (the +10000 spell power read left the mean at 734), so the die variance stays: 266 trials per arm needed at the 26 one scenario holds, 12 pooled parts of 26 (author parts).",
+      "observe_spell": 572628,
+      "learn": [
+        572628,
+        807458
+      ],
+      "control": {
+        "casts": [
+          {
+            "spell": 807458,
+            "target": "ally"
+          }
+        ],
+        "casts_wait_ms": 4500
+      },
+      "treatment": {
+        "learn": [
+          704488
+        ],
+        "casts": [
+          {
+            "spell": 807458,
+            "target": "ally"
+          }
+        ],
+        "casts_wait_ms": 4500
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "min_trials": 26,
+      "parts": 12
+    },
+    {
+      "spell": 806269,
+      "name": "Mark of Order still on the ally at 19.5 s",
+      "kind": "metric_delta",
+      "variant": "mark_held",
+      "label_suffix": "mark_held",
+      "quote": "Increases the healing of your next Reverse Wound on the target by $s2% for $d.",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "806269 DurationIndex 18 = 20000 ms from the Fortify heal (instant): on the ally at 19500 ms.",
+      "trigger_spell": 807458,
+      "gate_spell": 704488,
+      "target": "caster",
+      "ally_offsets": {
+        "ally": 3.0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806269,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19500,
+      "expire_ms": 21000,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806269,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the ally keeps the Mark at 19500 ms"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 806269,
+      "name": "Mark of Order gone from the ally at 20.5 s",
+      "kind": "metric_delta",
+      "variant": "mark_gone",
+      "label_suffix": "mark_gone",
+      "quote": "Increases the healing of your next Reverse Wound on the target by $s2% for $d.",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "As mark_held at 20500 ms: gone.",
+      "trigger_spell": 807458,
+      "gate_spell": 704488,
+      "target": "caster",
+      "ally_offsets": {
+        "ally": 3.0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806269,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 20500,
+      "expire_ms": 21000,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806269,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the Mark is gone at 20500 ms"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 706102,
+      "name": "Carbon Dating: two set Sands of Time stacks against none (talent known)",
+      "kind": "hit_ratio",
+      "variant": "cd_epoch",
+      "label_suffix": "cd_epoch",
+      "quote": "Each stack of Sands of Time now also increases the healing of your Epoch by $s1%.",
+      "expected": 1.1818,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 74,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 706102 Effect[0] aura 107 SPELLMOD_EFFECT3 BasePoints 9 + 1 = 10 on Sands of Time 804488 (mask word 0 16384), whose Effect[2] is aura 108 SPELLMOD_DAMAGE 0 on Epoch (mask word 0 4): +10% per stack. Both arms know 706102; control 0 stacks, treatment 2 set before every Epoch. The cast grants one stack before its heal (OnSpellCast, Spell.cpp:4219): 1.3 / 1.1 = 1.1818; heal before the grant would read 1.2 / 1.0 = 1.20, inside the same band.",
+      "observe_spell": 504575,
+      "learn": [
+        504575,
+        706102
+      ],
+      "control": {
+        "auras": [
+          [
+            804488,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804488,
+            2
+          ]
+        ]
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "min_trials": 74
+    },
+    {
+      "spell": 706102,
+      "name": "Sands of Time stacks do not raise Epoch without Carbon Dating",
+      "kind": "hit_ratio",
+      "variant": "cd_epoch_ctrl",
+      "label_suffix": "cd_epoch_ctrl",
+      "quote": "Each stack of Sands of Time now also increases the healing of your Epoch by $s1%.",
+      "expected": 1.0,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 74,
+      "void_on_cast_failure": true,
+      "expected_source": "Control of cd_epoch without 706102: 804488 Effect[2] is 0, so two stacks read 1.00.",
+      "observe_spell": 504575,
+      "learn": [
+        504575
+      ],
+      "control": {
+        "auras": [
+          [
+            804488,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804488,
+            2
+          ]
+        ]
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "min_trials": 74
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector: one stack raises Fabric of Time's heal by 10%",
+      "kind": "hit_ratio",
+      "variant": "op_fabric",
+      "label_suffix": "op_fabric",
+      "quote": "Healing done by your Epoch now increases the healing of Fabric of Time by $704482s1% for $704482d,",
+      "expected": 1.1,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 60,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 704482 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 9 + 1 = 10 on Fabric of Time (mask word 2 256). One stack set before every treatment Fabric of Time 572361 (cooldown reset); non-critical heals on the ally at 50%: 1.10.",
+      "observe_spell": 572361,
+      "learn": [
+        572361
+      ],
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            704482,
+            1
+          ]
+        ]
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "min_trials": 60
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector still on at 9.5 s",
+      "kind": "metric_delta",
+      "variant": "op_held",
+      "label_suffix": "op_held",
+      "quote": "for $704482d",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "704482 DurationIndex 1 = 10000 ms from the Epoch heal (2000 ms cast): on at 11500 ms after the cast start.",
+      "trigger_spell": 504575,
+      "gate_spell": 806162,
+      "target": "caster",
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 704482,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11500,
+      "expire_ms": 500
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector gone at 10.5 s",
+      "kind": "metric_delta",
+      "variant": "op_gone",
+      "label_suffix": "op_gone",
+      "quote": "for $704482d",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "As op_held at 12500 ms: gone.",
+      "trigger_spell": 504575,
+      "gate_spell": 806162,
+      "target": "caster",
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 704482,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 12500,
+      "expire_ms": 500
+    },
+    {
+      "spell": 806290,
+      "name": "Aeon of Renewal: Epoch heals 25% less",
+      "kind": "hit_ratio",
+      "variant": "renewal_epoch",
+      "label_suffix": "renewal_epoch",
+      "quote": "Reduces Epoch's healing by $s2%,",
+      "expected": 0.75,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 60,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 806290 Effect[1] aura 108 SPELLMOD_DAMAGE BasePoints -26 + 1 = -25 on Epoch (mask word 0 4). Treatment casts the Aeon (learned, 5000 ms category cooldown reset) before every Epoch; non-critical heals of 504575 on the ally (the Renewal ticks are 560355): 0.75.",
+      "observe_spell": 504575,
+      "learn": [
+        504575,
+        806290
+      ],
+      "control": {},
+      "treatment": {
+        "casts": [
+          {
+            "spell": 806290,
+            "target": "caster"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "min_trials": 60
+    },
+    {
+      "spell": 806292,
+      "name": "Aeon of Protection: Epoch heals 25% more",
+      "kind": "hit_ratio",
+      "variant": "protection_epoch",
+      "label_suffix": "protection_epoch",
+      "quote": "healing done by $s3%,",
+      "expected": 1.25,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 806292 Effect[2] aura 108 SPELLMOD_DAMAGE BasePoints 24 + 1 = 25 on Epoch; Effect[1] +25% cast time (2500 ms), cast_wait_ms 3200. Treatment casts the Aeon before every Epoch: 1.25. Both arms carry +10000 spell power (aura 10030 amount 10000) so the heal die is a small share of the per-hit variance (the 0-spell-power pilot found the trials needed above the 25 one scenario holds); the percent modifier multiplies the whole heal.",
+      "observe_spell": 504575,
+      "learn": [
+        504575,
+        806292
+      ],
+      "cast_wait_ms": 3200,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            10000
+          ]
+        ]
+      },
+      "treatment": {
+        "casts": [
+          {
+            "spell": 806292,
+            "target": "caster"
+          }
+        ],
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            10000
+          ]
+        ]
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5
+    },
+    {
+      "spell": 806292,
+      "name": "Aeon of Protection: the Epoch shield absorbs 50% of the amount healed",
+      "kind": "metric_delta",
+      "variant": "protection_shield",
+      "label_suffix": "protection_shield",
+      "quote": "and Epoch now applies a damage absorption shield equal to $s1% of the amount healed",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806292 Effect[0] aura 354 BasePoints 49 + 1 = 50 -> Protection 560374 (aura 69 absorb). After phase only, Aeon set, one Epoch at the caster at full health (the amount healed includes overhealing, H1 engine answer b), crits removed; Light of the Naaru 41394 (1100 Holy) after the heal breaks the shield: absorbed over the Epoch heal 0.50.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_auras": [
+        [
+          806292,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.005,
+      "wait_ms": 1000,
+      "ratio_to_metric": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 504575,
+          "target": "caster"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "strike": {
+        "spell": 41394,
+        "health": 500000,
+        "max_health": 500000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 2800,
+        "triggered": false
+      },
+      "expire_ms": 1000
+    },
+    {
+      "spell": 806292,
+      "name": "Protection still on at 7.5 s",
+      "kind": "metric_delta",
+      "variant": "protection_held",
+      "label_suffix": "protection_held",
+      "quote": "for $560374d",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "560374 DurationIndex 31 = 8000 ms from the Epoch heal (2500 ms cast under the Aeon): on at 10000 ms after the cast start.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "cast_in_before": false,
+      "after_auras": [
+        [
+          806292,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 560374
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 10000,
+      "expire_ms": 500
+    },
+    {
+      "spell": 806292,
+      "name": "Protection gone at 8.5 s",
+      "kind": "metric_delta",
+      "variant": "protection_gone",
+      "label_suffix": "protection_gone",
+      "quote": "for $560374d",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "As protection_held at 11000 ms: gone (expected 0 in both phases; the before phase casts nothing).",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "cast_in_before": false,
+      "after_auras": [
+        [
+          806292,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 560374
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 11000,
+      "expire_ms": 500
     }
   ],
   "player_observations": [],
