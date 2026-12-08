@@ -4498,14 +4498,13 @@
     "clause": "causing them to bleed out for an additional ${$m2+0+$RAP*0.4} damage.",
     "labels": [
       "806887 effect_value e1 #3",
-      "806887 aura_amount e1 #3",
       "806887 behaviour_hit_ratio spilled_rap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c2-c2-a-fin1",
-    "reason": "Gutspiller ticks only: 704 at the reference ranged attack power and 8441 at +20000, ratio 11.99 against 11.986 (20 trials per arm), both runs (D-m11-3)."
+    "reason": "Gutspiller ticks only: 704 at the reference ranged attack power and 8441 at +20000, ratio 11.99 against 11.986 (20 trials per arm), both runs (D-m11-3). The readback label 806887 aura_amount e1 #3 (unmeasured in the c0 base: cast refused SPELL_FAILED_TOO_CLOSE) cannot be read by the tool and is dropped (precedent: rows 181 182 363 and I-9a); the spilled_rap behaviour label carries the claim."
   },
   {
     "spell": 805835,
