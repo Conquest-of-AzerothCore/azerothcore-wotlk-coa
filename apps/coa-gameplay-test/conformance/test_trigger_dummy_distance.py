@@ -2,7 +2,7 @@ import copy
 import unittest
 
 from expiry import trigger_expiry
-from profile import load_fixture_class_file
+from profile import DBC_DIR, load_fixture_class_file
 from triggers import (checked_entry, cooldown_trigger_scenario, duration_trigger_scenario, gate_absence_scenario,
                       magnitude_ratio_scenario, self_trigger_scenario, trigger_dummy_distance, trigger_scenario)
 from values import DUMMY_DISTANCE, TARGET
@@ -30,6 +30,7 @@ DUMMY_ENTRIES = [first_entry(None, 'cast', TARGET), first_entry(None, 'attack', 
                  first_entry('magnitude_ratio', 'attack', None), first_entry('self_trigger', 'cast', TARGET)]
 
 
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class TriggerDummyDistanceTest(unittest.TestCase):
     def built(self, entry: dict) -> dict:
         scenario, _ = BUILDERS[entry.get('kind')](CLASS_FILE, entry, 0)

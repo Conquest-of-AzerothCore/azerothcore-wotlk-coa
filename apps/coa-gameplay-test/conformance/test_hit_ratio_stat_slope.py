@@ -446,10 +446,7 @@ class SpellPathDoneFactorJudgeTests(unittest.TestCase):
         self.assertIn('the held done_factor differs', verdict.explanation)
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class RangedAttackPowerSlopeTests(unittest.TestCase):
     RAW = {'stat': 'ranged_attack_power', 'coefficient': 0.365, 'source': 'tooltip ${$m1+0+$RAP*.365}',
            'held': ['attack_power']}
@@ -487,3 +484,7 @@ class RangedAttackPowerSlopeTests(unittest.TestCase):
     def test_a_ranged_slope_cannot_hold_its_own_stat(self):
         with self.assertRaises(ValueError):
             hit_ratio_stat_slope.parse({**self.RAW, 'held': ['ranged_attack_power']})
+
+
+if __name__ == '__main__':
+    unittest.main()
