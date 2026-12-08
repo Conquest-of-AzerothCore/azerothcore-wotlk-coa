@@ -602,7 +602,7 @@
     },
     {
       "spell": 803564,
-      "name": "Crushing Pressure (a root on an enemy lasts 20% longer: still up 23700 ms after the cast)",
+      "name": "Crushing Pressure (a root on an enemy lasts 20% longer: up 23700 ms after the cast, gone at 24300 ms)",
       "kind": "metric_delta",
       "variant": "root_held",
       "label_suffix": "root_held",
@@ -610,7 +610,9 @@
       "trigger_spell": 47021,
       "target": "dummy",
       "measure_actor": "dummy",
-      "cast_in_before": true,
+      "cast_in_before": false,
+      "gate_timing": "start",
+      "trigger_only_after": true,
       "metric": "aura",
       "fields": {
         "spell": 47021
@@ -620,14 +622,135 @@
       "tolerance": 0,
       "wait_ms": 23700,
       "expire_ms": 500,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
       "void_on_cast_failure": true,
-      "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY aura 232 MECHANIC_DURATION_MOD (EffectRadiusIndex 9 = 20 yd) and its helper 803567 Effect[1] aura 232 misc 7 (root) BasePoints 19 + 1 = +20% ($803567s2 = 20). Net 47021 (EffectMechanic 7 root, DurationIndex 18 = 20000 ms, no damage) cast by the caster at the dummy after a real Crushing Pressure and a 1600 ms wait for its area aura to reach the dummy (treatment phase), and the same cast without Crushing Pressure (control phase): the aura on the dummy is still up 23700 ms after the root (1) only under Crushing Pressure; the control reads 0 (a plain 20000 ms root is gone).",
+      "phase_auras": [
+        [
+          43689,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
       "setup_casts": [
         803564
       ],
       "setup_target": "caster",
-      "setup_only_after": true,
-      "setup_wait_ms": 1600
+      "setup_wait_ms": 1600,
+      "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY (EffectRadiusIndex 9 = 20 yd) and its helper 803567 Effect[1] aura 232 misc 7 (root) BasePoints 19 + 1 = +20% ($803567s2 = 20). Net 47021 (EffectMechanic 7 root, DurationIndex 18 = 20000 ms) cast at the dummy (entry 36) 1600 ms after a real Crushing Pressure: the root lasts 24000 ms, so it is up at 23700 ms (1) and gone at 24300 ms (0). Lane F F-18 probe (M-7-4: 5 single runs of the fear and root probes, and two Fear trials at the same creature): a refused cast never happened; a missing crowd control was a Fear 6215 resisted on landing (cast accepted, no aura_applied in the timeline): the level-60 creature's level-based Shadow resistance reads spell_resist_chance 12, and Fear carries SPELL_ATTR0_CU_BINARY_SPELL (Unit::MagicSpellHitResult); spell penetration 823764 (Effect[0] aura 123 -9998, all magic schools) reads 0: without it 5 of 34 accepted Fears did not land, with it 21 of 21 landed. Net 47021 is SPELL_DAMAGE_CLASS_RANGED (Unit::MeleeSpellHitResult, ranged miss table, which the class file's melee and spell ratings do not reach), so the Net entries set +20% Hit Chance 43689 (aura 333, m_modRangedHitChance) on the caster instead. One crowd control per scenario (no control cast in the before phase): the before phase reads 0 with no cast; the held read proves the landing and the expiry read the upper bound."
+    },
+    {
+      "spell": 803564,
+      "name": "Crushing Pressure (a fear on an enemy lasts 15% longer: up 24200 ms after the cast starts, gone at 24800 ms)",
+      "kind": "metric_delta",
+      "variant": "fear_held",
+      "label_suffix": "fear_held",
+      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
+      "trigger_spell": 6215,
+      "target": "dummy",
+      "target_entry": 38,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 6215
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 24200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        803564
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY aura 232 misc 5 (fear) BasePoints 14 + 1 = +15% (the text's single 20% is the M-4-5 text gap; the server follows the DBC). Fear 6215 (Mechanic 5, DurationIndex 18 = 20000 ms, CastingTimeIndex 16 = 1500 ms cast) cast at creature 38 (Defias Thug, no creature_immunities; the default dummy 36 is fear-immune, immunities -93 FEAR|HORROR) 1600 ms after a real Crushing Pressure: the fear lasts 23000 ms from its landing 1500 ms into the cast, so it is up 24200 ms after the cast starts (1) and gone at 24800 ms (0). Lane F F-18 probe (M-7-4: 5 single runs of the fear and root probes, and two Fear trials at the same creature): a refused cast never happened; a missing crowd control was a Fear 6215 resisted on landing (cast accepted, no aura_applied in the timeline): the level-60 creature's level-based Shadow resistance reads spell_resist_chance 12, and Fear carries SPELL_ATTR0_CU_BINARY_SPELL (Unit::MagicSpellHitResult); spell penetration 823764 (Effect[0] aura 123 -9998, all magic schools) reads 0: without it 5 of 34 accepted Fears did not land, with it 21 of 21 landed. Net 47021 is SPELL_DAMAGE_CLASS_RANGED (Unit::MeleeSpellHitResult, ranged miss table, which the class file's melee and spell ratings do not reach), so the Net entries set +20% Hit Chance 43689 (aura 333, m_modRangedHitChance) on the caster instead. One crowd control per scenario (no control cast in the before phase): the before phase reads 0 with no cast; the held read proves the landing and the expiry read the upper bound."
+    },
+    {
+      "spell": 803564,
+      "name": "Crushing Pressure control (without it a root lasts its 20000 ms: up at 19500 ms, gone at 20500 ms)",
+      "kind": "metric_delta",
+      "variant": "root_plain_held",
+      "label_suffix": "root_plain_held",
+      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
+      "trigger_spell": 47021,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 47021
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          43689,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Control of root_held without Crushing Pressure: Net 47021 (EffectMechanic 7 root, DurationIndex 18 = 20000 ms) cast at the dummy (entry 36); the root lasts its DBC 20000 ms, up at 19500 ms (1) and gone at 20500 ms (0), so root_held's 24300 ms bound is the lengthening and not a longer base. Lane F F-18 probe (M-7-4: 5 single runs of the fear and root probes, and two Fear trials at the same creature): a refused cast never happened; a missing crowd control was a Fear 6215 resisted on landing (cast accepted, no aura_applied in the timeline): the level-60 creature's level-based Shadow resistance reads spell_resist_chance 12, and Fear carries SPELL_ATTR0_CU_BINARY_SPELL (Unit::MagicSpellHitResult); spell penetration 823764 (Effect[0] aura 123 -9998, all magic schools) reads 0: without it 5 of 34 accepted Fears did not land, with it 21 of 21 landed. Net 47021 is SPELL_DAMAGE_CLASS_RANGED (Unit::MeleeSpellHitResult, ranged miss table, which the class file's melee and spell ratings do not reach), so the Net entries set +20% Hit Chance 43689 (aura 333, m_modRangedHitChance) on the caster instead. One crowd control per scenario (no control cast in the before phase): the before phase reads 0 with no cast; the held read proves the landing and the expiry read the upper bound."
+    },
+    {
+      "spell": 803564,
+      "name": "Crushing Pressure control (without it a fear lasts its 20000 ms: up at 21000 ms after the cast starts, gone at 22000 ms)",
+      "kind": "metric_delta",
+      "variant": "fear_plain_held",
+      "label_suffix": "fear_plain_held",
+      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
+      "trigger_spell": 6215,
+      "target": "dummy",
+      "target_entry": 38,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 6215
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 21000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Control of fear_held without Crushing Pressure: Fear 6215 (Mechanic 5, DurationIndex 18 = 20000 ms, CastingTimeIndex 16 = 1500 ms cast) cast at creature 38 (Defias Thug, no creature_immunities; the default dummy 36 is fear-immune, immunities -93 FEAR|HORROR); the fear lasts its DBC 20000 ms from its landing 1500 ms into the cast, up 21000 ms after the cast starts (1) and gone at 22000 ms (0). Lane F F-18 probe (M-7-4: 5 single runs of the fear and root probes, and two Fear trials at the same creature): a refused cast never happened; a missing crowd control was a Fear 6215 resisted on landing (cast accepted, no aura_applied in the timeline): the level-60 creature's level-based Shadow resistance reads spell_resist_chance 12, and Fear carries SPELL_ATTR0_CU_BINARY_SPELL (Unit::MagicSpellHitResult); spell penetration 823764 (Effect[0] aura 123 -9998, all magic schools) reads 0: without it 5 of 34 accepted Fears did not land, with it 21 of 21 landed. Net 47021 is SPELL_DAMAGE_CLASS_RANGED (Unit::MeleeSpellHitResult, ranged miss table, which the class file's melee and spell ratings do not reach), so the Net entries set +20% Hit Chance 43689 (aura 333, m_modRangedHitChance) on the caster instead. One crowd control per scenario (no control cast in the before phase): the before phase reads 0 with no cast; the held read proves the landing and the expiry read the upper bound."
     },
     {
       "spell": 803564,
@@ -651,35 +774,6 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY triggers the helper aura 803567 (mechanic duration mods) on enemies within 20 yd: the helper 803567 is on the default dummy (3 yd) 2500 ms after a real self cast; 0 in the control phase."
-    },
-    {
-      "spell": 803564,
-      "name": "Crushing Pressure (the lengthened root is gone 24300 ms after the cast)",
-      "kind": "metric_delta",
-      "variant": "root_gone",
-      "label_suffix": "root_gone",
-      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
-      "trigger_spell": 47021,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": true,
-      "metric": "aura",
-      "fields": {
-        "spell": 47021
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 24300,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Upper bound of root_held: the same casts, read 24300 ms after the root: gone (0) under Crushing Pressure as well, so the lengthening is 20% (between 23.7 and 24.3 s), not more.",
-      "setup_casts": [
-        803564
-      ],
-      "setup_target": "caster",
-      "setup_only_after": true,
-      "setup_wait_ms": 1600
     },
     {
       "spell": 803564,
@@ -732,66 +826,6 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY aura 232 MECHANIC_DURATION_MOD misc 5 (fear) BasePoints 14 + 1 = +15%: the aura 803564 itself is on the default dummy (3 yd) 2500 ms after a real self cast (its own area aura works); 0 in the control phase. Contrast with area_aura_on_dummy: the Rank 2 helper 803567 (snare and root +20%, $803567s2) is never applied."
-    },
-    {
-      "spell": 803564,
-      "kind": "metric_delta",
-      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
-      "trigger_spell": 6215,
-      "target": "dummy",
-      "target_entry": 38,
-      "measure_actor": "dummy",
-      "cast_in_before": true,
-      "metric": "aura",
-      "fields": {
-        "spell": 6215
-      },
-      "tolerance": 0,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "setup_casts": [
-        803564
-      ],
-      "setup_target": "caster",
-      "setup_only_after": true,
-      "setup_wait_ms": 1600,
-      "name": "Crushing Pressure (a fear on an enemy lasts 15% longer: still up 24200 ms after the cast starts)",
-      "variant": "fear_held",
-      "label_suffix": "fear_held",
-      "before_expected": 0,
-      "expected": 1,
-      "wait_ms": 24200,
-      "observe_source": "Crushing Pressure 803564 Effect[2] APPLY_AREA_AURA_ENEMY aura 232 MECHANIC_DURATION_MOD misc 5 (fear) BasePoints 14 + 1 = +15% (the text's single 20% is the M-4-5 text gap; the server follows the DBC). Fear 6215 (Mechanic 5, DurationIndex 18 = 20000 ms) cast at creature 38 (Defias Thug, no creature_immunities; the default dummy 36 is fear-immune, immunities -93 FEAR|HORROR) after a real Crushing Pressure and a 1600 ms wait for its area aura (treatment phase), and the same cast without it (control phase): Fear has a 1500 ms cast (CastingTimeIndex 16; the aura landed 1496 ms after the cast in stormbringer-crushing-pressure-field), so it ends 24500 ms after the cast under Crushing Pressure (23000 ms) and 21500 ms after it without: the fear is still up 24200 ms after the cast (1) only under Crushing Pressure; the control reads 0."
-    },
-    {
-      "spell": 803564,
-      "kind": "metric_delta",
-      "quote": "Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.",
-      "trigger_spell": 6215,
-      "target": "dummy",
-      "target_entry": 38,
-      "measure_actor": "dummy",
-      "cast_in_before": true,
-      "metric": "aura",
-      "fields": {
-        "spell": 6215
-      },
-      "tolerance": 0,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "setup_casts": [
-        803564
-      ],
-      "setup_target": "caster",
-      "setup_only_after": true,
-      "setup_wait_ms": 1600,
-      "name": "Crushing Pressure (the lengthened fear is gone 24800 ms after the cast starts)",
-      "variant": "fear_gone",
-      "label_suffix": "fear_gone",
-      "before_expected": 0,
-      "expected": 0,
-      "wait_ms": 24800,
-      "observe_source": "Upper bound of fear_held: the same casts, read 24800 ms after the cast starts (1500 ms cast + 23300 ms): gone (0) under Crushing Pressure as well, so the lengthening is 15% (the fear ends between 24.2 and 24.8 s after the cast), not the 20% of the root (25.5 s)."
     },
     {
       "spell": 803564,
