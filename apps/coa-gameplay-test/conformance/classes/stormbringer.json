@@ -21825,34 +21825,6 @@
     {
       "kind": "metric_delta",
       "spell": 705689,
-      "name": "Storm Sorcery (Call of the Storm gives +37 Intellect instead of +31)",
-      "variant": "storm_int",
-      "label_suffix": "storm_int",
-      "quote": "Increases the effectiveness of Call of the Winds and Call of the Storm by $s1%.",
-      "trigger_spell": 578315,
-      "target": "ally",
-      "measure_actor": "ally",
-      "ally_player": {
-        "class": 16,
-        "power": 0
-      },
-      "cast_in_before": true,
-      "cast_power": 1535,
-      "tolerance": 0.5,
-      "void_on_cast_failure": true,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "metric": "stat",
-      "fields": {
-        "stat": 3
-      },
-      "before_expected": 132,
-      "expected": 138,
-      "observe_source": "Storm Sorcery 705689 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS), BasePoints 19 + 1 = +20% on class mask word 1 16384 = Call of the Storm 578315 (family 22, flags[1] 16384, Effect[0] aura 29 MOD_STAT Intellect BasePoints 30 + 1 = 31). The ally's Intellect (101) read after a cast without the talent (31 more: 132) and after a cast with 705689 learned (31 x 1.2 = 37.2: 138 +- 0.5)."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 705689,
       "name": "Storm Sorcery (Greater Call of the Wind restores 39 mana per 5 s instead of 33)",
       "variant": "storm_regen",
       "label_suffix": "storm_regen",
@@ -31801,6 +31773,34 @@
       "tolerance": 0,
       "observe_source": "Power Sphere 706433 summoned by Spheres of Power 706434 flies to the target of the Shock that summoned it and a Stormflow hit calls SetGUID on the unspent sphere (AscensionStormbringerSphere.cpp:128-131); Shock 504634 at the dummy 28 yd away and area1 at 12 yd (16 yd from the dummy, beyond the 5 yd explosion radius plus reach); control: the same 40 Shocks without Stormflow: area1 takes no Power Sphere hit.",
       "expected": 0
+    },
+    {
+      "kind": "effectiveness_delta",
+      "spell": 705689,
+      "name": "Storm Sorcery (Call of the Storm gives +37 Intellect instead of +31)",
+      "variant": "storm_int",
+      "label_suffix": "storm_int",
+      "quote": "Increases the effectiveness of Call of the Winds and Call of the Storm by $s1%.",
+      "trigger_spell": 578315,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": true,
+      "cast_power": 1535,
+      "tolerance": 0.5,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 1500,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 132,
+      "expected": 138,
+      "observe_source": "Storm Sorcery 705689 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS), BasePoints 19 + 1 = +20% on class mask word 1 16384 = Call of the Storm 578315 (family 22, flags[1] 16384, Effect[0] aura 29 MOD_STAT Intellect BasePoints 30 + 1 = 31). The ally's Intellect (101) read after a cast without the talent (31 more: 132) and after a cast with 705689 learned (31 x 1.2 = 37.2: 138 +- 0.5). Pass 5 (M-13): effectiveness_delta, the cast is made in both phases and 705689 is learned between them (gate_spell), so the second real cast refreshes Call of the Storm with the caster's modifiers: 101 base + 31 = 132 without, 101 + int32(31 x 1.2 = 37.2) = 138 with; the two bands (+-0.5) do not overlap, so an unmodified second cast alerts. The clause word 'effectiveness' is promised by this learned-contrast read.",
+      "gate_spell": 705689,
+      "ally_arm": {
+        "allies": 1
+      }
     }
   ],
   "player_observations": [],
