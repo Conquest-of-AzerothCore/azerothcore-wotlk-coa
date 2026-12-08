@@ -376,7 +376,8 @@ Expectations, one per measured pair: label `<passive> e<n> <metric> <target>`, c
 token text, `rule` the plan's relation, and `model` with `family`, `effect`, `metric`, `fields` (the step's fields,
 `spell` included), `relation`, `source_label` (the base-step label of a `share` source), `before_label`,
 `after_label`, `exact_before_label` and `exact_after_label` (the parallel `stat_exact` labels, `None` off a `stat`
-metric), `aura_state_label` (the `has_aura_state` label, `None` off aura 303), `target` (the spell measured, else
+metric; the class-file key `passive_stat_exact_before` makes `compare` judge a `scale` stat from them, ADR 1659),
+`aura_state_label` (the `has_aura_state` label, `None` off aura 303), `target` (the spell measured, else
 `None`), `named` and `in_mask` (spell modifier targets, else `None`), `points` (the effect's own signed points),
 `judged` and `aura_label`. Not measured, check `unmodelled`:
 

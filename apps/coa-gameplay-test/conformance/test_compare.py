@@ -12,6 +12,7 @@ from unittest import mock
 
 from block_value import BLOCK_VALUE_LABEL, BLOCK_VALUE_TERMS
 from compare import (ALERT_COLUMNS, CONFORMANT, DATA_ONLY, EFFECT_VALUE_SCOPE, ENGINE_ROUNDING, NOT_MEASURED,
+                     PASSIVE_STAT_EXACT_BEFORE,
                      PER_LEVEL_ROUNDING, PER_LEVEL_UNMODELLED, per_level_loss, per_level_unmodelled,
                      PERCENT_POINT_METRICS,
                      magnitude_excluded,
@@ -1782,6 +1783,7 @@ LIBRAM_OF_TENACITY, RECKONING, INTERDICT, SACRED_RESTRAINT = 801461, 572741, 560
 SCOURGEBANE_PASSIVE, HOLY_EDGE, SCARLET_HAMMER = 92111, 707853, 807035
 HOLY_UPHEAVAL, ZEALOTRY, JUDICATOR, CALL_OF_THE_MONASTERY, PARAGON = 572547, 500008, 706359, 560550, 706357
 BELLS_OF_LIGHT, ZEALOTRY_PASSIVE = 801204, 92108
+ARTIFICERS_EMPOWERMENT = 806167
 LEGACY, SCOURGEBANE_DAMAGE, TEMPLARS_MIGHT, RIGHTEOUS_LUNGE, CONDEMN = 806522, 801832, 705291, 570233, 567539
 UPHEAVE = 520442
 BLESSED_PADDING = 301311
@@ -1982,9 +1984,10 @@ class PassiveDeltaTest(unittest.TestCase):
         self.workspace.close()
 
     def passive_run(self, rank, measured, tokens, aura='1', fields=None, name='Passive', points=None,
-                    known_modifiers=None, extra_steps=(), **base_overrides):
+                    known_modifiers=None, extra_steps=(), class_overrides=None, **base_overrides):
         self.workspace.close()
         self.workspace = Workspace()
+        self.workspace.class_file = {**self.workspace.class_file, **(class_overrides or {})}
         steps = [step for entry, (before, after) in measured.items() if before is not None
                  for step in delta_steps(entry, before, after)]
         steps += list(extra_steps)
@@ -2204,6 +2207,33 @@ class PassiveDeltaTest(unittest.TestCase):
                  assert_step(entry.model['exact_after_label'], '32')]
         missing = self.passive_run(entry.rank_id, {entry: ('32', '32')}, token, extra_steps=absent)[entry.label]
         self.assertEqual(missing.status, 'alert')
+
+    def human_spirit(self, after, exact_after, opted=True):
+        entry = passive_expectation(ARTIFICERS_EMPOWERMENT, 0, 'stat', 'scale', '$s1', 8.0, fields={'stat': 4},
+                                    exact=True)
+        exact = [assert_step(entry.model['exact_before_label'], '135.95999145507812'),
+                 assert_step(entry.model['exact_after_label'], exact_after)]
+        overrides = {PASSIVE_STAT_EXACT_BEFORE: True} if opted else None
+        return self.passive_run(entry.rank_id, {entry: ('135', after)}, [Displayed('$s1', 8.0, 0, 'percent')],
+                                extra_steps=exact, class_overrides=overrides)[entry.label]
+
+    def test_opted_in_stat_scale_truncates_the_pre_truncation_before_times_the_factor(self):
+        verdict = self.human_spirit('146', '146.8367919921875')
+        self.assertEqual((verdict.status, verdict.measured, verdict.expected), ('ok', 11.0, 11.0))
+        self.assertIn('exact before 135.95999145507812', verdict.explanation)
+        self.assertNotIn(DATA_ONLY, verdict.detail)
+
+    def test_opted_in_stat_scale_from_the_integer_before_is_an_alert(self):
+        verdict = self.human_spirit('145', '145.83679')
+        self.assertEqual((verdict.status, verdict.expected), ('alert', 11.0))
+
+    def test_opted_in_stat_scale_with_a_neighbouring_percent_in_the_exact_reading_is_an_alert(self):
+        self.assertEqual(self.human_spirit('146', '146.7008').status, 'alert')
+
+    def test_stat_scale_without_the_opt_in_keeps_the_integer_before(self):
+        verdict = self.human_spirit('146', '146.8367919921875', opted=False)
+        self.assertEqual((verdict.status, verdict.expected), ('alert', 10.8))
+        self.assertNotIn(PASSIVE_STAT_EXACT_BEFORE, verdict.explanation)
 
     def test_damage_versus_an_established_aura_state_is_judged(self):
         entry = passive_expectation(PIOUS_SWEEP, 0, 'spell_damage_done', 'ratio', '$s1', 25.0, 572027,
