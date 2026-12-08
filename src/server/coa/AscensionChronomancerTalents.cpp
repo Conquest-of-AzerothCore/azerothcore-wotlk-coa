@@ -9,6 +9,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <cmath>
 #include <limits>
 #include <vector>
 
@@ -466,6 +467,40 @@ public:
     }
 };
 
+constexpr uint32 NullOrbsBuff = 572723;
+
+bool NullOrbsAffects(Aura const* buff, SpellInfo const* info)
+{
+    for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
+        if (AuraEffect const* effect = buff->GetEffect(i); effect && effect->IsAffectedOnSpell(info))
+            return true;
+    return false;
+}
+
+class chronomancer_null_orbs_critical_damage : public AllSpellScript
+{
+public:
+    chronomancer_null_orbs_critical_damage() : AllSpellScript("chronomancer_null_orbs_critical_damage",
+        {ALLSPELLHOOK_ON_CALCULATED_TARGET}) { }
+
+    void OnSpellCalculatedTarget(Spell* spell, Unit* target, TargetInfo& hit) override
+    {
+        if (!hit.crit || hit.damage <= 0 || !target)
+            return;
+        Unit* caster = spell->GetOriginalCaster() ? spell->GetOriginalCaster() : spell->GetCaster();
+        Player* player = caster ? caster->ToPlayer() : nullptr;
+        Aura const* buff = player ? player->GetAura(NullOrbsBuff) : nullptr;
+        SpellInfo const* info = spell->GetSpellInfo();
+        if (!buff || !NullOrbsAffects(buff, info))
+            return;
+        float const chance = std::clamp(
+            player->SpellDoneCritChance(target, info, spell->GetSpellSchoolMask(), BASE_ATTACK, false), 0.0f, 100.0f);
+        double const factor = 1.0 + chance / 100.0;
+        hit.damage = int32(std::lround(hit.damage * factor));
+        hit.damageBeforeTakenMods = int32(std::lround(hit.damageBeforeTakenMods * factor));
+    }
+};
+
 constexpr uint32 BlackHoleRank1 = 707557;
 constexpr uint32 BlackHoleRank2 = 707743;
 constexpr uint32 MeltRealityAndUnmakeFamilyFlags1 = 512 | 33554432;
@@ -554,6 +589,7 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
 void AddSC_AscensionChronomancerTalents()
 {
     new chronomancer_talent_casts();
+    new chronomancer_null_orbs_critical_damage();
     RegisterSpellScript(spell_ascension_dimensional_divergence);
     RegisterSpellScript(spell_ascension_unmaker_of_realities);
     RegisterSpellScript(spell_ascension_infinite_power);

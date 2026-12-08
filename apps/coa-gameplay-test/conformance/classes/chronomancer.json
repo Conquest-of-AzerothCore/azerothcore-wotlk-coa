@@ -11569,55 +11569,56 @@
     },
     {
       "spell": 572723,
-      "name": "Null Orbs: the critical damage bonus of the buff 572723 grows with spell critical rating",
-      "kind": "metric_delta",
-      "variant": "rating_amount",
-      "label_suffix": "rating_amount",
+      "name": "Null Orbs: a forced critical Chromatic Shard deals x(1 + spell critical strike chance), chance capped at 100 %",
+      "kind": "hit_ratio",
+      "variant": "crit_shard_capped",
+      "label_suffix": "crit_shard_capped",
       "quote": "Increases the critical damage of Chromatic Shard and Anomaly Spikes based on your spell critical strike rating.",
-      "trigger_spell": 60229,
-      "target": "caster",
-      "measure_actor": "caster",
-      "metric": "aura_amount",
-      "fields": {
-        "spell": 572723,
-        "effect": 0
+      "expected": 2.0,
+      "observe_spell": 567544,
+      "cast_power": 1376,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544
+        ]
       },
-      "before_expected": 0,
-      "expected": 1,
-      "after_at_least": 1,
-      "after_at_most": 1000,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "phase_auras": [
-        [
-          572723,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "after_auras": [
-        [
-          10036,
-          1,
-          "caster",
-          "caster"
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ],
+          [
+            572723,
+            1
+          ]
         ],
-        [
-          572723,
-          0,
-          "caster",
-          "caster"
-        ],
-        [
-          572723,
-          1,
-          "caster",
-          "caster"
+        "learn": [
+          801292,
+          567544
         ]
-      ],
-      "observe_source": "Spell.dbc 572723 Effect[0] and Effect[1] aura 107 SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) with BasePoints -1 + 1 = 0 on Anomaly Spikes (word 0 0x8000000) and Chromatic Shard (word 2 0x2000000); no script of the server reads a rating for it. The buff is set in both phases and re-set after QA Test +100 all crit rating 10036 in the second: the amount of Effect[0] should grow with the rating (any positive value; the tooltip states no formula)."
+      },
+      "critical": true,
+      "force_crit": "spell",
+      "trials": 42,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "Owner ruling Q-ch-9 B (2026-12-08), a balancing choice and not a live-derived value: while the caster has Null Orbs 572723, a critical hit of a spell its two effects name (Spell.dbc Effect[0] class mask word 0 0x8000000 = Anomaly Spike 503826, Effect[1] word 2 0x2000000 = the nine Chromatic Shard ranks) deals its critical damage x (1 + the caster's spell critical strike chance for that spell as a fraction), the chance taken at the critical roll and capped at 100 % (class ADR 0019). force_crit spell sets 100000 spell critical rating, so the capped chance is 100 % and the critical hit doubles: ratio 2.0. Both arms crit; 823764 removes resists and 503829 x10 removes the cast time in both arms."
     },
     {
       "spell": 807569,
