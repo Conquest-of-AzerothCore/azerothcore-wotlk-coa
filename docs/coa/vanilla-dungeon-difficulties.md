@@ -145,7 +145,10 @@ not reach the others:
 
 `coa_dungeon_boss_control.rules` is a mask: 1 spares tanks and healers, 2 spares a player who fights the boss alone, 4
 spares every player, and 3 is both 1 and 2. A boss without a `coa_dungeon_boss_control` row spares tanks and
-healers on every mode.
+healers on every mode. A boss can have several rows, keyed by `entry` and `modes`, whose `modes` do not overlap; the
+server ignores a row that overlaps an earlier one of the same boss, and a mode no row covers has no rule for that
+boss. Archmage Arugal (4275) spares a lone player on Normal (rules 2, modes 1) and every player in Manastorm (rules 4,
+modes 8); on Heroic and Mythic his curses take any player.
 
 A spell reach row for every mode changes the spell when spells load. A row for some modes keeps the shorter maximum
 for each target type on the spell so creature AI casts from close enough everywhere. A widening row applies its

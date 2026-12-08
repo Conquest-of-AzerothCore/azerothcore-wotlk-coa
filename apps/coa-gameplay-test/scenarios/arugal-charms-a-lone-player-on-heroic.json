@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Shadowfang Keep: Archmage Arugal charms a player who fights him alone, on Heroic",
+  "contract": [
+    "On Heroic Shadowfang Keep (map 33, expansion 0) Archmage Arugal 4275 has no coa_dungeon_boss_control row: his",
+    "rows cover only Normal (rules 2, modes 1: he spares a player who fights him alone, #15275,",
+    "arugal-never-charms-a-lone-player-on-normal) and Manastorm (rules 4, modes 8), so on Heroic his curses take any",
+    "player, a lone one included. His charms are Arugal's Curse 7621 at a random non-top-threat target (event 5) and",
+    "the Ascension kit's Curse of Arugal 2102679 at a random hostile player, the top-threat one included (event 9001,",
+    "target type 5, first after 10.2-12.2 s, then every 25-27 s; the kit's aggro event sets phase 1), both",
+    "SPELL_AURA_MOD_CHARM on effect 0, whose base points cap the target level: 40 for Arugal's Curse, 80 for Curse of",
+    "Arugal. The Heroic boss template (104275) is level 63 and the player level 60, so here only Curse of Arugal can",
+    "charm. 'solo' selects Heroic with the dungeon difficulty packet before entering, engages a summoned Arugal on a",
+    "Shadow Port 7586 landing point and stops attacking after 3 s, so he stays above the 50% health teleport that",
+    "ends phase 1; within 70 s (three event 9001 windows, so one resisted cast cannot fail the case) Arugal must",
+    "apply an aura to 'solo'. In Shadowfang Keep these are only his two charms, as Thundershock 7803 (event 4) runs",
+    "at difficulty 3 only (event flag 16) and his remaining spells only deal damage. The player is a level 60 human,",
+    "like the other Heroic dungeon scenarios, arriving facing east toward the boss that the summon step places 3 yd",
+    "along +x; a health fixture keeps the player alive."
+  ],
+  "timeout_ms": 150000,
+  "location": {"map": 0, "x": -8914, "y": -133, "z": 80.6},
+  "players": [
+    {"id": "solo", "race": 1, "class": 1, "level": 60, "allow_regeneration": false}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let the character finish logging in", "ms": 3000},
+    {"action": "dungeon_difficulty_packet", "label": "solo selects Heroic", "actor": "solo", "value": 1},
+    {"action": "wait", "ms": 250},
+    { "action": "teleport", "label": "solo enters the dungeon alone", "actor": "solo", "map": 33, "x": -84.99,
+      "y": 2151.01, "z": 155.62, "o": 0 },
+    { "action": "assert", "label": "CONTROL: solo is inside the dungeon", "actor": "solo", "metric": "map_id",
+      "equals": 33, "within_ms": 10000 },
+    { "action": "assert", "label": "CONTROL: solo is in a Heroic Shadowfang Keep", "actor": "solo",
+      "metric": "map_difficulty", "equals": 1, "within_ms": 5000 },
+    {"action": "wait", "ms": 1500},
+    {"action": "set_health", "actor": "solo", "value": 100000000, "maximum": 100000000},
+    { "action": "summon", "label": "Summon the boss in solo's instance", "actor": "solo", "entry": 4275,
+      "as": "arugal", "distance": 3 },
+    {"action": "wait", "label": "Let the boss's spawn events settle", "ms": 6000},
+    {"action": "encounter_start", "actor": "solo", "boss_entry": 4275, "radius": 6},
+    {"action": "attack", "label": "solo engages Arugal alone", "actor": "solo", "target": "arugal"},
+    { "action": "assert", "label": "CONTROL: Arugal is in combat", "actor": "arugal", "metric": "combat", "equals": 1,
+      "within_ms": 10000 },
+    {"action": "wait", "ms": 3000},
+    {"action": "stop_attack", "label": "Keep Arugal above his 50% health teleport", "actor": "solo"},
+    { "action": "assert", "label": "Arugal charms the only player fighting him", "actor": "solo",
+      "metric": "timeline_count", "event": "aura_applied", "source_entry": 4275, "target_actors": ["solo"],
+      "min": 1, "within_ms": 70000 }
+  ]
+}

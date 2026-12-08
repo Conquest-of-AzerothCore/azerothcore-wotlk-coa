@@ -8,6 +8,7 @@
 #include "SpellInfo.h"
 #include "ThreatManager.h"
 #include <unordered_map>
+#include <vector>
 
 namespace
 {
@@ -30,18 +31,26 @@ namespace
     // Doctor Theolen Krastinov's Ghoulish Potion picks a damage dealer, but its splash still reaches anyone near them.
     constexpr uint32 SPELL_KRASTINOV_GHOULISH_POTION = 92624;
 
-    std::unordered_map<uint32, BossControl::Rules> BossRules;
+    std::unordered_map<uint32, std::vector<BossControl::Rules>> BossRules;
 
     BossControl::Rules RulesFor(Unit const* caster)
     {
         auto const itr = BossRules.find(caster->GetEntry());
-        return itr != BossRules.end() ? itr->second : BossControl::Rules();
+        if (itr == BossRules.end())
+            return BossControl::Rules();
+
+        return BossControl::SelectRules(itr->second, DungeonMode::Of(caster->FindMap()));
     }
 }
 
-void BossControl::SetRules(uint32 entry, Rules const& rules)
+bool BossControl::AddRules(uint32 entry, Rules const& rules)
 {
-    BossRules[entry] = rules;
+    std::vector<Rules>& rows = BossRules[entry];
+    if (OverlapsAny(rows, rules.modes))
+        return false;
+
+    rows.push_back(rules);
+    return true;
 }
 
 void BossControl::ClearRules()
@@ -86,7 +95,7 @@ bool BossControl::Applies(Unit const* caster, SpellInfo const* spellInfo)
         return false;
 
     Rules const rules = RulesFor(caster);
-    if (!(rules.flags & RULE_ALL) || !DungeonMode::Allows(map, rules.modes))
+    if (!(rules.flags & RULE_ALL))
         return false;
 
     return IsControlSpell(spellInfo);

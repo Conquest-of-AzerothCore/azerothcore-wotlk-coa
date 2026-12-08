@@ -3,16 +3,17 @@
   "name": "Manastorm Shadowfang Keep: Archmage Arugal charms neither player of a group fighting him",
   "contract": [
     "Rule (2026-12-06): in Manastorm Archmage Arugal 4275 never mind-controls a player, alone or in a group",
-    "(coa_dungeon_boss_control rules 4, modes 8); on Normal, Heroic and Mythic his curses take any player",
-    "(arugal-charms-a-lone-player-on-normal, arugal-curse-still-takes-healer). His charms are Arugal's Curse 7621",
-    "(event 5) and the Ascension kit's Curse of Arugal 2102679 (event 9001, first after 10.2-12.2 s, then every 25-27",
-    "s), both SPELL_AURA_MOD_CHARM on effect 0 and both in event phase 1, which his 50% health teleport ends. A Duo",
-    "Manastorm segment test brings n1 and n2 into one private instance; both engage Arugal, so two players are on his",
-    "threat list, which the earlier lone-player rule (rules 2) would have let him charm. They stop attacking after 3",
-    "s, so he stays above 50% health, and a health fixture keeps them alive. Within 40 s of the engagement, two event",
-    "9001 windows, neither charm may land on either player. The case then selects Arugal and forces each charm with",
-    "'.cast back <spell> triggered', which AscensionBossControlGuard must refuse with SPELL_FAILED_BAD_TARGETS. An",
-    "evade would strip his Chaotic Link encounter aura 93459 (Unit::RemoveEvadeAuras()), so the case checks it stays."
+    "(coa_dungeon_boss_control rules 4, modes 8); on Normal they spare only a player who fights him alone (rules 2,",
+    "modes 1; arugal-never-charms-a-lone-player-on-normal, arugal-curse-still-takes-healer), and on Heroic and Mythic",
+    "they take any player (arugal-charms-a-lone-player-on-heroic). His charms are Arugal's Curse 7621 (event 5) and",
+    "the Ascension kit's Curse of Arugal 2102679 (event 9001, first after 10.2-12.2 s, then every 25-27 s), both",
+    "SPELL_AURA_MOD_CHARM on effect 0 and both in event phase 1, which his 50% health teleport ends. A Duo Manastorm",
+    "segment test brings n1 and n2 into one private instance; both engage Arugal, so two players are on his threat",
+    "list, which the earlier lone-player rule (rules 2) would have let him charm. They stop attacking after 3 s, so",
+    "he stays above 50% health, and a health fixture keeps them alive. Within 40 s of the engagement, two event 9001",
+    "windows, neither charm may land on either player. The case then selects Arugal and forces each charm with '.cast",
+    "back <spell> triggered', which AscensionBossControlGuard must refuse with SPELL_FAILED_BAD_TARGETS. An evade",
+    "would strip his Chaotic Link encounter aura 93459 (Unit::RemoveEvadeAuras()), so the case checks it stays."
   ],
   "timeout_ms": 150000,
   "players": [
