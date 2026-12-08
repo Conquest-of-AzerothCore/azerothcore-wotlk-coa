@@ -9958,6 +9958,44 @@
       "observe_source": "542728 is set before each phase; a real Unmake cast (not a Discordance) leaves it in place: 1 before the cast and 1 after."
     },
     {
+      "spell": 592008,
+      "name": "Chronological: after the first Discordance the next one takes its full cast time",
+      "kind": "metric_delta",
+      "variant": "chron_second_full",
+      "label_suffix": "chron_second_full",
+      "quote": "your next Discordance within $542728d is instant cast.",
+      "trigger_spell": 582760,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 582760
+      },
+      "before_expected": 0,
+      "expected": 1500,
+      "tolerance": 1,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          542728,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "542728 is set before each phase; the first phase reads the calculated cast time of Discordance 582760 with the buff (0 ms), the second reads it 2500 ms after a real Discordance cast spent the buff: the base 1500 ms of the next Discordance. The 10 s category cooldown of 582760 does not matter for the calculated cast time."
+    },
+    {
       "spell": 582356,
       "name": "Excruciating Discord: a Discordance used with Chronological always crits",
       "kind": "crit_rate",

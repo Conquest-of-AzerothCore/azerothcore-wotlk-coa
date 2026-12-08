@@ -57,7 +57,8 @@ enum ChronomancerSecondarySpells : uint32
     SPELL_INFINITE_SHIELD_HEAL = 520458,
     SPELL_AEON_REND = 583248,
     SPELL_TIME_LOOP_SHARD = 807989,
-    SPELL_CAVERNS_OF_TIME = 520166
+    SPELL_CAVERNS_OF_TIME = 520166,
+    SPELL_CHRONOLOGICAL_BUFF = 542728
 };
 
 constexpr uint32 ChronomancerSpellFamily = 28;
@@ -610,6 +611,9 @@ public:
 
     void OnLoadSpellCustomAttr(SpellInfo* info) override
     {
+        if (info->Id == SPELL_CHRONOLOGICAL_BUFF && info->SpellFamilyName == ChronomancerSpellFamily &&
+            info->Effects[EFFECT_0].IsAura(SPELL_AURA_ADD_PCT_MODIFIER))
+            info->ProcCharges = 1;
         if (info->Id == SPELL_GRAVITY_BOMB_EXPLOSION && info->SpellFamilyName == ChronomancerSpellFamily &&
             info->DmgClass == SPELL_DAMAGE_CLASS_MAGIC && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_SCHOOL_DAMAGE)
             info->UseRangedAttackPowerForDamage = true;
