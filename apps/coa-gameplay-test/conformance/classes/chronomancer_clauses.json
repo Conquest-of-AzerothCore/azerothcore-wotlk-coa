@@ -354,12 +354,13 @@
     "spell": 520043,
     "clause": "causing them to take $s1% more magic damage from you.",
     "labels": [
-      "520043 behaviour_metric_delta damage_taken"
+      "520043 behaviour_metric_delta damage_taken",
+      "520043 behaviour_hit_ratio pm_shard"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fC"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 520045,
@@ -383,10 +384,26 @@
   {
     "spell": 520045,
     "clause": "but heals for $520840s1% more and is guaranteed to critically strike.",
-    "labels": [
-      "520045 effect_value 520840e0 #1"
+    "labels": [],
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "but heals for $520840s1% more",
+        "labels": [
+          "520045 effect_value 520840e0 #1",
+          "520840 behaviour_hit_ratio cv_heal"
+        ]
+      },
+      {
+        "claim": "and is guaranteed to critically strike.",
+        "labels": [
+          "520840 behaviour_metric_delta cv_crit_all"
+        ]
+      }
     ],
-    "kind": "claim"
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 520045,
@@ -433,11 +450,28 @@
   {
     "spell": 520171,
     "clause": "Critical strikes with Shatter Echo now increases the enemy's damage taken from you by $520177s1% for $520177d.",
-    "labels": [
-      "520171 effect_value 520177e0 #0",
-      "520171 spell_duration 520177 #1"
+    "labels": [],
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Critical strikes with Shatter Echo now increases the enemy's damage taken from you by $520177s1%",
+        "labels": [
+          "520171 effect_value 520177e0 #0",
+          "520171 behaviour_hit_ratio ms_shard"
+        ]
+      },
+      {
+        "claim": "for $520177d.",
+        "labels": [
+          "520171 spell_duration 520177 #1",
+          "520171 behaviour_metric_delta ms_held",
+          "520171 behaviour_metric_delta ms_gone"
+        ]
+      }
     ],
-    "kind": "claim"
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 520173,
@@ -553,12 +587,13 @@
     "clause": "and lose 1 charge.",
     "labels": [
       "520457 behaviour_metric_delta charge_one",
-      "520457 behaviour_metric_delta ally_charge"
+      "520457 behaviour_metric_delta ally_charge",
+      "520457 behaviour_metric_delta charges_ten"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "h3b:h3b-is + i3e-pair"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 520457,
@@ -761,12 +796,14 @@
       "524856 behaviour_metric_delta hands_decel_damage",
       "524856 behaviour_metric_delta hands_decel_heal",
       "524856 behaviour_metric_delta hands_accel_damage",
-      "524856 behaviour_metric_delta hands_accel_heal"
+      "524856 behaviour_metric_delta hands_accel_heal",
+      "524856 behaviour_hit_ratio hands_decel_taken",
+      "524856 behaviour_hit_ratio hands_accel_taken"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "x1:xa1"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 524945,
@@ -793,15 +830,29 @@
   {
     "spell": 555729,
     "clause": "and healing done by Reverse Wound now increases all healing taken the target receives by $680843s1% for $680843d.",
-    "labels": [
-      "555729 behaviour_metric_delta taken",
-      "555729 effect_value 680843e0 #1",
-      "555729 spell_duration 680843 #2"
-    ],
+    "labels": [],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b7"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)",
+    "claims": [
+      {
+        "claim": "and healing done by Reverse Wound now increases all healing taken the target receives by $680843s1%",
+        "labels": [
+          "555729 behaviour_metric_delta taken",
+          "555729 effect_value 680843e0 #1",
+          "555729 behaviour_hit_ratio cr_epoch"
+        ]
+      },
+      {
+        "claim": "for $680843d.",
+        "labels": [
+          "555729 spell_duration 680843 #2",
+          "555729 behaviour_metric_delta recovering_held",
+          "555729 behaviour_metric_delta recovering_gone"
+        ]
+      }
+    ]
   },
   {
     "spell": 555737,
@@ -934,11 +985,29 @@
   {
     "spell": 560397,
     "clause": "Your critical strikes with Epoch now grant Cadence of Time, increasing the healing of Ripple by $560398s1% for $560398d.",
-    "labels": [
-      "560397 effect_value 560398e0 #0",
-      "560397 spell_duration 560398 #1"
+    "labels": [],
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Your critical strikes with Epoch now grant Cadence of Time, increasing the healing of Ripple by $560398s1%",
+        "labels": [
+          "560397 effect_value 560398e0 #0",
+          "560397 behaviour_metric_delta cadence_grant",
+          "560397 behaviour_hit_ratio cadence_ripple"
+        ]
+      },
+      {
+        "claim": "for $560398d.",
+        "labels": [
+          "560397 spell_duration 560398 #1",
+          "560397 behaviour_metric_delta cadence_held",
+          "560397 behaviour_metric_delta cadence_gone"
+        ]
+      }
     ],
-    "kind": "claim"
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 560397,
@@ -1123,12 +1192,29 @@
   {
     "spell": 570067,
     "clause": "In addition, your damage dealt is increased by $s3% for $d.",
-    "labels": [
-      "570067 effect_value e2 #0",
-      "570067 aura_amount e2 #0",
-      "570067 aura_duration_ms #1"
+    "labels": [],
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "In addition, your damage dealt is increased by $s3%",
+        "labels": [
+          "570067 effect_value e2 #0",
+          "570067 aura_amount e2 #0",
+          "570067 behaviour_hit_ratio ic_damage"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "570067 aura_duration_ms #1",
+          "570067 behaviour_metric_delta ic_held",
+          "570067 behaviour_metric_delta ic_gone"
+        ]
+      }
     ],
-    "kind": "claim"
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 570149,
@@ -1173,9 +1259,13 @@
     "spell": 572357,
     "clause": "Increases your magic damage dealt by $s3%",
     "labels": [
-      "572357 effect_value e2 #0"
+      "572357 effect_value e2 #0",
+      "572357 behaviour_hit_ratio tmn_discordance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 572357,
@@ -1255,34 +1345,38 @@
     "clause": "Decelerates magic used against the targeted party member.",
     "labels": [
       "572632 behaviour_metric_delta damage",
-      "572632 behaviour_metric_delta healing"
+      "572632 behaviour_metric_delta healing",
+      "572632 behaviour_hit_ratio decel_taken",
+      "572632 behaviour_hit_ratio decel_heal"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fC"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 572632,
     "clause": "Reduces all spell damage taken by $S1%",
     "labels": [
-      "572632 behaviour_metric_delta damage"
+      "572632 behaviour_metric_delta damage",
+      "572632 behaviour_hit_ratio decel_taken"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fC"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 572632,
     "clause": "and reduces all healing taken by $S2%.",
     "labels": [
-      "572632 behaviour_metric_delta healing"
+      "572632 behaviour_metric_delta healing",
+      "572632 behaviour_hit_ratio decel_heal"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fC"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 572632,
@@ -1300,12 +1394,13 @@
     "spell": 572635,
     "clause": "Accelerates magic used against the targeted party member, increasing damage taken from spells by up to $s1",
     "labels": [
-      "572635 behaviour_metric_delta damage"
+      "572635 behaviour_metric_delta damage",
+      "572635 behaviour_hit_ratio accel_taken"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fC"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 572635,
@@ -1313,12 +1408,13 @@
     "labels": [
       "572635 behaviour_metric_delta heal",
       "572635 effect_value e1 #1",
-      "572635 aura_amount e1 #1"
+      "572635 aura_amount e1 #1",
+      "572635 behaviour_hit_ratio accel_heal"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "x1:xa1"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 572635,
@@ -1598,9 +1694,13 @@
     "spell": 680373,
     "clause": "Taking Physical damage now heals you equal to $s1% of the damage dealt.",
     "labels": [
-      "680373 effect_value e0 #0"
+      "680373 effect_value e0 #0",
+      "680373 behaviour_metric_delta bt_amount"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 680373,
@@ -1838,11 +1938,28 @@
   {
     "spell": 704488,
     "clause": "Increases the healing of your next Reverse Wound on the target by $s2% for $d.",
-    "labels": [
-      "704488 effect_value 806269e1 #0",
-      "704488 spell_duration 806269 #1"
+    "labels": [],
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases the healing of your next Reverse Wound on the target by $s2%",
+        "labels": [
+          "704488 effect_value 806269e1 #0",
+          "806269 behaviour_hit_ratio mark_rw"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "704488 spell_duration 806269 #1",
+          "806269 behaviour_metric_delta mark_held",
+          "806269 behaviour_metric_delta mark_gone"
+        ]
+      }
     ],
-    "kind": "claim"
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 704488,
@@ -2006,10 +2123,26 @@
   {
     "spell": 706071,
     "clause": "Increases the damage and critical damage of your Shatter Echo by $s1%.",
-    "labels": [
-      "706071 effect_value e0 #0"
+    "labels": [],
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases the damage of your Shatter Echo by $s1%",
+        "labels": [
+          "706071 effect_value e0 #0",
+          "706071 behaviour_hit_ratio hw_damage"
+        ]
+      },
+      {
+        "claim": "and critical damage of your Shatter Echo by $s1%",
+        "labels": [
+          "706071 behaviour_hit_ratio hw_crit"
+        ]
+      }
     ],
-    "kind": "claim"
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 706076,
@@ -2139,17 +2272,26 @@
     "spell": 706100,
     "clause": "Increases the damage dealt by Gravity Bomb by $s1%.",
     "labels": [
-      "706100 effect_value e0 #0"
+      "706100 effect_value e0 #0",
+      "706100 behaviour_hit_ratio cop_bomb"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 706102,
     "clause": "Each stack of Sands of Time now also increases the healing of your Epoch by $s1%.",
     "labels": [
-      "706102 effect_value e0 #0"
+      "706102 effect_value e0 #0",
+      "706102 behaviour_hit_ratio cd_epoch",
+      "706102 behaviour_hit_ratio cd_epoch_ctrl"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 706107,
@@ -2195,17 +2337,25 @@
     "spell": 706121,
     "clause": "Singularity Core now increases the damage of Shatter Echo while its active by $s2% and allows Shatter Echo to trigger its damage.",
     "labels": [
-      "706121 effect_value e1 #0"
+      "706121 effect_value e1 #0",
+      "706121 behaviour_hit_ratio pd_se"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 706122,
     "clause": "Increases the effectiveness of your Echo Fragments by $s1%.",
     "labels": [
-      "706122 effect_value e0 #0"
+      "706122 effect_value e0 #0",
+      "706122 behaviour_hit_ratio cf_frag5"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 706128,
@@ -2389,9 +2539,14 @@
     "spell": 707551,
     "clause": "Increases the damage of Wand of Time and Artificer's Wand by $s1%.",
     "labels": [
-      "707551 effect_value e0 #0"
+      "707551 effect_value e0 #0",
+      "707551 behaviour_hit_ratio wm_wot_hit",
+      "707551 behaviour_hit_ratio wm_aw_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 707553,
@@ -2462,12 +2617,15 @@
       "707557 behaviour_metric_delta bh_timerend_slowed",
       "707557 behaviour_metric_delta bh_shard_unslowed",
       "707557 behaviour_metric_delta bh_shard_top_slowed",
-      "707557 effect_value e0 #0"
+      "707557 effect_value e0 #0",
+      "707557 behaviour_hit_ratio bh_shard_hit",
+      "707557 behaviour_hit_ratio bh_shard_unslowed_hit",
+      "707557 behaviour_hit_ratio bh_unmake_hit"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i3c-pair + fd-707557-806312"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 707656,
@@ -2536,9 +2694,14 @@
     "spell": 707831,
     "clause": "Increases the damage of Wand of Time and Artificer's Wand by $s1%.",
     "labels": [
-      "707831 effect_value e0 #0"
+      "707831 effect_value e0 #0",
+      "707831 behaviour_hit_ratio wm_wot_hit",
+      "707831 behaviour_hit_ratio wm_aw_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 803578,
@@ -3439,9 +3602,14 @@
     "spell": 572417,
     "clause": "Damage increased by $804455s3% for each Echo Fragment consumed.",
     "labels": [
-      "572417 effect_value 804455e2 #2"
+      "572417 effect_value 804455e2 #2",
+      "572417 behaviour_hit_ratio frag_3",
+      "572417 behaviour_hit_ratio frag_5"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 804505,
@@ -3473,12 +3641,13 @@
     "clause": "Your Clasp of Infinity now increases your damage dealt to the target by $s1%.",
     "labels": [
       "805844 behaviour_metric_delta clasp_damage",
-      "805844 effect_value e0 #0"
+      "805844 effect_value e0 #0",
+      "805844 behaviour_hit_ratio clasp_shard"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "x1:xb1"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 805847,
@@ -3492,12 +3661,13 @@
     "spell": 805847,
     "clause": "$?s805844[\r\n\r\nWhile rooted, targets take $s2% increased damage.][]",
     "labels": [
-      "805844 behaviour_metric_delta clasp_damage"
+      "805844 behaviour_metric_delta clasp_damage",
+      "805844 behaviour_hit_ratio clasp_shard"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c1z + i5a-pair"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 805851,
@@ -3526,11 +3696,29 @@
   {
     "spell": 806162,
     "clause": "Healing done by your Epoch now increases the healing of Fabric of Time by $704482s1% for $704482d,",
-    "labels": [
-      "806162 effect_value 704482e0 #0",
-      "806162 spell_duration 704482 #1"
+    "labels": [],
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Healing done by your Epoch now increases the healing of Fabric of Time by $704482s1%",
+        "labels": [
+          "806162 effect_value 704482e0 #0",
+          "806162 behaviour_metric_delta stack_damaged",
+          "806162 behaviour_hit_ratio op_fabric"
+        ]
+      },
+      {
+        "claim": "for $704482d,",
+        "labels": [
+          "806162 spell_duration 704482 #1",
+          "806162 behaviour_metric_delta op_held",
+          "806162 behaviour_metric_delta op_gone"
+        ]
+      }
     ],
-    "kind": "claim"
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 806162,
@@ -3753,9 +3941,13 @@
     "clause": "Reduces Epoch's healing by $s2%,",
     "labels": [
       "806290 effect_value e1 #0",
-      "806290 aura_amount e1 #0"
+      "806290 aura_amount e1 #0",
+      "806290 behaviour_hit_ratio renewal_epoch"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 806290,
@@ -3801,19 +3993,40 @@
     "clause": "healing done by $s3%,",
     "labels": [
       "806292 effect_value e2 #1",
-      "806292 aura_amount e2 #1"
+      "806292 aura_amount e2 #1",
+      "806292 behaviour_hit_ratio protection_epoch"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 806292,
     "clause": "and Epoch now applies a damage absorption shield equal to $s1% of the amount healed for $560374d.",
-    "labels": [
-      "806292 effect_value e0 #2",
-      "806292 aura_amount e0 #2",
-      "806292 spell_duration 560374 #3"
+    "labels": [],
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and Epoch now applies a damage absorption shield equal to $s1% of the amount healed",
+        "labels": [
+          "806292 effect_value e0 #2",
+          "806292 aura_amount e0 #2",
+          "806292 behaviour_metric_delta protection_shield"
+        ]
+      },
+      {
+        "claim": "for $560374d.",
+        "labels": [
+          "806292 spell_duration 560374 #3",
+          "806292 behaviour_metric_delta protection_held",
+          "806292 behaviour_metric_delta protection_gone"
+        ]
+      }
     ],
-    "kind": "claim"
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 806292,
@@ -4034,9 +4247,14 @@
     "spell": 806302,
     "clause": "Activating Aeon spells now grants you $806303s1% increased damage",
     "labels": [
-      "806302 effect_value 806303e0 #0"
+      "806302 effect_value 806303e0 #0",
+      "806302 behaviour_metric_delta shimmer_grant",
+      "806302 behaviour_hit_ratio shimmer_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 806302,
@@ -4309,9 +4527,14 @@
     "spell": 807589,
     "clause": "Increases your critical damage by $s1%.",
     "labels": [
-      "807589 effect_value e0 #0"
+      "807589 effect_value e0 #0",
+      "807589 behaviour_hit_ratio int_shard_crit",
+      "807589 behaviour_hit_ratio int_wot_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i9 pair (lots P1 P2 on merged head)"
   },
   {
     "spell": 807690,
