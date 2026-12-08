@@ -936,14 +936,13 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(step['actor'] in player_ids and 'target' not in step,
                         f'{where}: target_pet casts from a player at their current pet')
             if action == 'cast' and 'target_owner' in step:
-                require(step['actor'] not in player_ids and 'target_owned_entry' in step and 'target' not in step
-                        and step['target_owner'] in player_ids,
-                        f'{where}: target_owner casts from a creature at a creature that player owns')
+                require('target_owned_entry' in step and 'target' not in step and step['target_owner'] in player_ids,
+                        f'{where}: target_owner casts at a creature that player owns')
             if action == 'cast' and 'target_owned_entry' in step:
                 require((step['actor'] in player_ids or 'target_owner' in step) and 'target' not in step
                         and 'target_pet' not in step,
-                        f'{where}: target_owned_entry casts from a player at a creature they own, or from a creature '
-                        f'at a creature its target_owner owns')
+                        f'{where}: target_owned_entry casts from a player at a creature they own, or at a creature '
+                        f'the target_owner owns')
                 number(step['target_owned_entry'], f'{where}.target_owned_entry', 1, 2**32 - 1, True)
         for key in ('target', 'caster'):
             if key in step:

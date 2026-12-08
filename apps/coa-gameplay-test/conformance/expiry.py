@@ -625,11 +625,11 @@ def school_lockout_spec(entry: dict) -> SchoolLockoutSpec:
     if not isinstance(from_cast_end, bool):
         raise ValueError(f'{entry["spell"]} {SCHOOL_LOCKOUT} lockout_from_cast_end {from_cast_end!r} is not true or '
                          f'false')
+    talent_arm = lockout_talent_arm(entry)
     return SchoolLockoutSpec(entry['spell'], entry['name'], entry['quote'], entry['interrupt_spell'],
                              entry['cast_spell'], entry['channel_spell'], entry.get('label_suffix', ''),
                              tuple((int(spell), int(stacks)) for spell, stacks in entry.get('target_auras', ())),
-                             ten_percent_shift_of(entry), pet, cast_power, from_cast_end,
-                             lockout_talent_arm(entry))
+                             ten_percent_shift_of(entry), pet, cast_power, from_cast_end, talent_arm)
 
 
 def lockout_cast_end_arm(prefix: str, expected_ms: float, requires: tuple[tuple[str, float], ...],

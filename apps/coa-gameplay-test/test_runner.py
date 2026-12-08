@@ -1802,6 +1802,21 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 run.validate(scenario)
 
+    def test_player_cast_at_another_players_owned_creature(self):
+        self.scenario['players'].append({**self.scenario['players'][0], 'id': 'ally'})
+        self.scenario['steps'].append({'action': 'cast', 'actor': 'ally', 'spell': 572894,
+                                       'target_owner': 'caster', 'target_owned_entry': 50258})
+        self.assertIs(run.validate(self.scenario), self.scenario)
+        for change in ({'target_owner': 'target'}, {'target_owner': 'nobody'}, {'target': 'caster'},
+                       {'target_pet': True}, {'target_owned_entry': 0}):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['steps'][-1].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                run.validate(scenario)
+        del self.scenario['steps'][-1]['target_owned_entry']
+        with self.assertRaises(ValueError):
+            run.validate(self.scenario)
+
     def test_spell_duration_metric_requires_a_spell(self):
         self.scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': 'spell_duration_ms',
                                        'spell': 116, 'equals': 9000})

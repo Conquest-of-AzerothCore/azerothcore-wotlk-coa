@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Flame Step hits once, at the cast, in its DBC cone",
+  "contract": "Lane F37 (mentor M-2h-3, claim 289): Flame Step 801911 reads \"Dash $801929a1 yds in the direction you're moving, dealing ${$801929m2+$801929ppl2+$spfi*.4} Fire Damage to enemies in your path\". Spell.dbc (sha 4e4ed9ba): 801929 effect 1 and 803459 effect 0 target TARGET_UNIT_CONE_ENEMY_24 with SpellRadius 207 (20 yd); no spell_cone row names them, so the engine uses a 24 degree cone in front of the caster. Live (1,018 hits of 801929 in 56 logs): every hit lands 0-14 ms after the cast, one per enemy, 216 casts of 216: the area is resolved once, at the cast, from the start position. The class code hit each enemy within 2 yd of the segment walked at each update for 2,000 ms; it now casts 803459 once at the dash start, in both branches, with its DBC cone (the points of 801929 effect 1 stay copied, lane F26). Cone check (Spell::SelectImplicitConeTargets, WorldObjectSpellConeTargetCheck): radius 20 + the player's leeway 2.66 (GetLeewayBonusRadius returns it for a player whose run speed is above 4.97, moving or not), and a unit is inside when its centre lies within that radius plus its own combat reach (entry 36: 1.275, creature_model_info of display 367), so 23.935 yd, and its centre lies within 12 degrees of the caster's facing (no target size in the arc), unless it stands within max(bounding radius 0.796, 2) yd of the caster. One level 60 Pyromancer facing +X (orientation 0; spell penetration 823764, crits off through Cruelty 705109 at -100, Heat, Ember and Flamecasting cleared) and five stationary dummies 36: axis12 (12, 0): 12 yd, 0 degrees, inside by 11.9 yd and 12 degrees; cone18 (18, 3): 18.25 yd, 9.46 degrees, inside by 5.7 yd and 2.54 degrees (0.83 yd from the edge at x 18), outside the old 2 yd corridor by 1 yd; side8 (8, 6): 36.87 degrees, outside by 24.87 degrees; far26 (26, 0): outside the 23.935 yd reach by 2.07 yd; behind5 (-5, 0): 180 degrees and beyond 2 yd. Standing dash 1 at 0 spell power: axis12 and cone18 hold one hit each 100 ms after the cast (the lunge at 35 yd/s has covered about 3.5 yd) and still one each 2.5 s later, 159.68 x 0.8 (class aura) = 127 (band 126..129); side8, far26 and behind5 take none. The caster is moved back 20 yd, the cooldown reset and QA Test +1000 SP 10030 applied; standing dash 2: one more hit each on axis12 and cone18, (159.68 + 0.4 x 1000) x 0.8 = 447 (band 446..449), none on the others. Moving arm (the set_moving fixture of pyromancer-flame-step-dash-movement, which the server does not displace): axis12 takes one hit at the cast and no second hit within 2.5 s. Read, not run: before the fix the standing dash gave no hit at the cast, the cone18 dummy outside the corridor was never hit and the moving arm, which does not move, hit nothing.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "axis12",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 12,
+      "dy": 0
+    },
+    {
+      "id": "cone18",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 18,
+      "dy": 3
+    },
+    {
+      "id": "side8",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 8,
+      "dy": 6
+    },
+    {
+      "id": "far26",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 26,
+      "dy": 0
+    },
+    {
+      "id": "behind5",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": -5,
+      "dy": 0
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 801911
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "caster: Cruelty 705109 at -100 removes critical hits",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP: axis12 stands 12.00 yd from the caster",
+      "metric": "distance_2d",
+      "target": "axis12",
+      "min": 11.5,
+      "max": 12.5
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP: cone18 stands 18.25 yd from the caster",
+      "metric": "distance_2d",
+      "target": "cone18",
+      "min": 17.75,
+      "max": 18.75
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP: side8 stands 10.00 yd from the caster",
+      "metric": "distance_2d",
+      "target": "side8",
+      "min": 9.5,
+      "max": 10.5
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP: far26 stands 26.00 yd from the caster",
+      "metric": "distance_2d",
+      "target": "far26",
+      "min": 25.5,
+      "max": 26.5
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP: behind5 stands 5.00 yd from the caster",
+      "metric": "distance_2d",
+      "target": "behind5",
+      "min": 4.5,
+      "max": 5.5
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803459,
+      "target": "axis12",
+      "save_as": "axis12_before1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803459,
+      "target": "cone18",
+      "save_as": "cone18_before1"
+    },
+    {
+      "action": "cast_no_target",
+      "label": "caster: Flame Step dash 1 standing, 0 spell power",
+      "actor": "caster",
+      "spell": 801911
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "caster: the cast of 801911 succeeded",
+      "metric": "cast_failure",
+      "spell": 801911,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "100 ms after the cast: the lunge has covered about 3.5 yd",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING axis12: the hit of dash 1 is there 100 ms after the cast",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "axis12",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING cone18: the hit of dash 1 is there 100 ms after the cast",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "cone18",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "2.5 s later: no hit along the path",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "axis12: 1 hit(s) after dash 1 (one per dash, none on the path)",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "axis12",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING cone18: 1 hit(s) after dash 1 (one per dash, none on the path)",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "cone18",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING side8: 0 hit(s) after dash 1 (one per dash, none on the path)",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "side8",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING far26: 0 hit(s) after dash 1 (one per dash, none on the path)",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "far26",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING behind5: 0 hit(s) after dash 1 (one per dash, none on the path)",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "behind5",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING axis12: dash 1 hit for 126..129",
+      "metric": "spell_damage_total",
+      "spell": 803459,
+      "target": "axis12",
+      "relative_to": "axis12_before1",
+      "min": 126,
+      "max": 129
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING cone18: dash 1 hit for 126..129",
+      "metric": "spell_damage_total",
+      "spell": 803459,
+      "target": "cone18",
+      "relative_to": "cone18_before1",
+      "min": 126,
+      "max": 129
+    },
+    {
+      "action": "relocate",
+      "label": "Move the caster back to the start",
+      "actor": "caster",
+      "dx": -20
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 801911
+    },
+    {
+      "action": "set_aura",
+      "label": "QA Test +1000 SP 10030 on the caster",
+      "actor": "caster",
+      "spell": 10030,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the position and the aura settle",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP: the caster is back at the start (axis12 12 yd away)",
+      "metric": "distance_2d",
+      "target": "axis12",
+      "min": 11.5,
+      "max": 12.5
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803459,
+      "target": "axis12",
+      "save_as": "axis12_before2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803459,
+      "target": "cone18",
+      "save_as": "cone18_before2"
+    },
+    {
+      "action": "cast_no_target",
+      "label": "caster: Flame Step dash 2 standing, 1000 spell power",
+      "actor": "caster",
+      "spell": 801911
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "caster: the cast of 801911 succeeded",
+      "metric": "cast_failure",
+      "spell": 801911,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "100 ms after the cast: the lunge has covered about 3.5 yd",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING axis12: the hit of dash 2 is there 100 ms after the cast",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "axis12",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING cone18: the hit of dash 2 is there 100 ms after the cast",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "cone18",
+      "equals": 2
+    },
+    {
+      "action": "wait",
+      "label": "2.5 s later: no hit along the path",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "axis12: 2 hit(s) after dash 2 (one per dash, none on the path)",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "axis12",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING cone18: 2 hit(s) after dash 2 (one per dash, none on the path)",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "cone18",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING side8: 0 hit(s) after dash 2 (one per dash, none on the path)",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "side8",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING far26: 0 hit(s) after dash 2 (one per dash, none on the path)",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "far26",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING behind5: 0 hit(s) after dash 2 (one per dash, none on the path)",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "behind5",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING axis12: dash 2 hit for 446..449",
+      "metric": "spell_damage_total",
+      "spell": 803459,
+      "target": "axis12",
+      "relative_to": "axis12_before2",
+      "min": 446,
+      "max": 449
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING cone18: dash 2 hit for 446..449",
+      "metric": "spell_damage_total",
+      "spell": 803459,
+      "target": "cone18",
+      "relative_to": "cone18_before2",
+      "min": 446,
+      "max": 449
+    },
+    {
+      "action": "relocate",
+      "label": "Move the caster back to the start",
+      "actor": "caster",
+      "dx": -20
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 801911
+    },
+    {
+      "action": "wait",
+      "label": "Let the position settle",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP: the caster is back at the start (axis12 12 yd away)",
+      "metric": "distance_2d",
+      "target": "axis12",
+      "min": 11.5,
+      "max": 12.5
+    },
+    {
+      "action": "set_moving",
+      "label": "Start moving forward, as auto-run or a held key does",
+      "actor": "caster",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP: the caster is moving",
+      "metric": "moving",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "distance_2d",
+      "target": "axis12",
+      "save_as": "d_moving"
+    },
+    {
+      "action": "cast_no_target",
+      "label": "caster: Flame Step while moving",
+      "actor": "caster",
+      "spell": 801911
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "caster: the cast of 801911 succeeded",
+      "metric": "cast_failure",
+      "spell": 801911,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "100 ms after the moving cast",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING moving: axis12 takes its hit at the cast",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "axis12",
+      "equals": 3
+    },
+    {
+      "action": "wait",
+      "label": "2.5 s later",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP moving: the server did not displace the caster",
+      "metric": "distance_2d",
+      "target": "axis12",
+      "relative_to": "d_moving",
+      "min": -0.5,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING moving: no second hit on axis12 within 2.5 s",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "axis12",
+      "equals": 3
+    },
+    {
+      "action": "set_moving",
+      "label": "Stop moving",
+      "actor": "caster",
+      "enabled": false
+    }
+  ]
+}

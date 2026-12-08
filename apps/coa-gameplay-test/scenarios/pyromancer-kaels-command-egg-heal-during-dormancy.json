@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: the Phoenix Egg heal keeps its period while the Phoenix is dormant (lane F44)",
+  "contract": "Lane F44 (mentor M-2i-9): Kael's Command 800816 reads \"While dormant, it radiates healing ... every $707060t2 sec\" and is silent on the Phoenix Egg heal. Live (mentor's parse): in 83 of 84 dormant windows the same source also casts the Phoenix Egg heal 707110 on its own period, and in 73 of 73 windows with one Phoenix and at least five egg heals around the command the egg intervals stay within 0.4 s of the window's median. The Phoenix AI served both heals from one timer and suspended 707110 for the five dormant heals. It now keeps two timers: 707110 on the period read at the summon (ADR 0040), never rescheduled by Kael's Command, and the five dormant heals 706856 on 707060's amplitude (ADR 0032, 0036). Fixture: level 60 Pyromancer without haste (Heat, Ember and Flamecasting cleared, cast speed multiplier 1.00) and no Burning Crescendo, so the egg period is 5000 ms (712290 amplitude); a grouped ally at 1000 of 100000 health stays damaged. Command one second after the first egg heal: no 706856 by 1.5 s, one by 2.7 s, four by 9.3 s with at least one 707110 between 2.7 s and 9.3 s (an 8 s span of dormant heals against a 5 s period), five by 11 s, still five at 13.5 s, dormant heals 2000 ms apart (+-150 ms); every gap between consecutive 707110 heals since the Egg cast, the ones across the command included, is 5000 ms (+-150 ms, as ADR 0040).",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800816
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no haste (cast speed multiplier 1.00)",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 681128,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Phoenix Egg",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster",
+      "destination_unit": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster owns one Phoenix",
+      "actor": "caster",
+      "metric": "owned_creature_count",
+      "entry": 50258,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the first Phoenix Egg heal lands",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "ally",
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "wait",
+      "label": "One second into the egg period",
+      "ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "target": "ally",
+      "save_as": "dormant0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "ally",
+      "save_as": "egg0"
+    },
+    {
+      "action": "cast",
+      "label": "Kael's Command: the Phoenix goes dormant",
+      "actor": "caster",
+      "spell": 800816,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "No dormant heal before 2 s",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "target": "ally",
+      "relative_to": "dormant0",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "The first dormant heal lands at about 2 s",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "target": "ally",
+      "relative_to": "dormant0",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "ally",
+      "save_as": "egg_after_first"
+    },
+    {
+      "action": "wait",
+      "label": "To 9.3 s after the command, before the fifth dormant heal",
+      "ms": 6600
+    },
+    {
+      "action": "assert",
+      "label": "Four dormant heals by 9.3 s",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "target": "ally",
+      "relative_to": "dormant0",
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a Phoenix Egg heal lands between the first and the fifth dormant heal",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "ally",
+      "relative_to": "egg_after_first",
+      "min": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "Five dormant heals by 11 s (10 s / 2 s from the DBC)",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "target": "ally",
+      "relative_to": "dormant0",
+      "equals": 5
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "No sixth dormant heal",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "target": "ally",
+      "relative_to": "dormant0",
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "Dormant heals 2000 ms apart",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_heal",
+      "spell": 706856,
+      "target": "ally",
+      "since_spell": 800816,
+      "min": 1850,
+      "max": 2150
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least two Phoenix Egg heals since the command",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "ally",
+      "relative_to": "egg0",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "One more egg period",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the shortest gap between Phoenix Egg heals across the command is 5000 ms",
+      "actor": "caster",
+      "metric": "event_interval_min_ms",
+      "stream": "spell_heal",
+      "spell": 707110,
+      "target": "ally",
+      "since_spell": 800796,
+      "min": 4850,
+      "max": 5150
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the longest gap between Phoenix Egg heals across the command is 5000 ms",
+      "actor": "caster",
+      "metric": "event_interval_max_ms",
+      "stream": "spell_heal",
+      "spell": 707110,
+      "target": "ally",
+      "since_spell": 800796,
+      "min": 4850,
+      "max": 5150
+    }
+  ]
+}

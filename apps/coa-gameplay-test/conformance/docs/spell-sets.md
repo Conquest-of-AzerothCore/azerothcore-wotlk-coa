@@ -19,6 +19,12 @@
   replacement rank (`classes.talent_replacement_chains`); a header row of the same first spell wins, and a single-rank
   row never chains. An `@s:` mark of that first rank reads the rank reached at the class file level
   ([ADR 1500](../../../../docs/adr/1500-talent-replacement-ranks-are-chains-in-the-conformance-tool.md)).
+- A class file's `code_rank_chains` (`[{"first", "ranks", "citation"}]`, opt-in) declares ranks that only server code
+  groups (Pyromancer Echo of Nozdormu: `PyromancerEchoRanks` and `Refresh()`). `ranks` starts with `first`, each rank
+  is required at its `Spell.dbc` `SpellLevel` and the list follows that order; a rank a server header already chains
+  is an error. The chain joins `progression_chains` for `class_spells`, `audit-extra`, the reached rank of an `@s:`
+  mark (`classes.reached_class_ranks`) and passive modifier targets (`passives.class_code_chains`)
+  ([ADR 1653](../../../../docs/adr/1653-code-chained-rank-groups-and-lower-case-spirit-in-the-conformance-tool.md)).
 - `passive` is attribute bit 0x40 of the `Spell.dbc` record.
 - `class_spells(..., extra_spells=())` adds base spells that `CharacterAdvancement` lacks (ADR 0016), with ranks
   from the same header and `required_level` the `Spell.dbc` `BaseLevel` of the base spell. A listed spell already in

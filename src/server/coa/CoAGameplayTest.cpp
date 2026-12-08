@@ -10104,7 +10104,8 @@ private:
             }
             if (auto ownedEntry = step.get_optional<uint32>("target_owned_entry"))
             {
-                target = GetOwnedCreature(player, *ownedEntry);
+                auto const targetOwner = step.get_optional<std::string>("target_owner");
+                target = GetOwnedCreature(targetOwner ? GetPlayer(*targetOwner) : player, *ownedEntry);
                 Require(target != nullptr, "Cast at an owned creature needs a living creature of that entry");
             }
             if (auto targetItem = step.get_optional<uint32>("target_item"))

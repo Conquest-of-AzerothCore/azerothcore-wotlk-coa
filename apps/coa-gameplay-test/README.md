@@ -677,8 +677,9 @@ a previously named snapshot of the same metric; it is available on snapshots and
 `destination_unit` (a player or creature id) to send that unit's current position as the ground target; `use_item`
 and `cast_charm` accept both as well.
 `target_pet: true` in place of `target` sends a player's cast at their current pet.
-`target_owned_entry` in place of `target` sends it at the player's living creature of that entry; a creature actor's
-cast names the owning player as `target_owner` with it (test-only, ADR 0530).
+`target_owned_entry` in place of `target` sends it at the player's living creature of that entry; with `target_owner`
+(a player id) it sends it at that player's creature instead. A creature actor's cast always names the owning player as
+`target_owner` (test-only, ADR 0530 and 1656).
 
 Metrics: `health`, `max_health`, `creature_type`, `power`, `max_power`, `alive`, `map_id`, `combat`, `casting`,
 `level`, `quest_objective_count` (needs `quest`, optional `index`), `knows_spell`, `spell_rank` (the spell's rank in its chain, 1 when unranked), `first_rank_spell` (the first rank of its chain, itself when unranked), `has_talent`, `talent_points`, `active_talent_spec`,

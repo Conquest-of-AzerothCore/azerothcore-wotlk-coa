@@ -1,0 +1,1173 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Alexstrasza's Gift and Fire and Brimstone reach Firestorm and the Roaring Pyre heal (lane F43)",
+  "contract": "Lane F43 (owner ruling O-j, Q-py-5 B: every Ember spell for both talents; mentor M-2i-4): Alexstrasza's Gift 300956 (\"Increases the damage and healing of your Ember spenders by $s1%\", 15) and Fire and Brimstone 707480 (2% per stack, 5 stacks) must reach Firestorm's damage 803704 and the Roaring Pyre heal 704279. The class contract rebuilds both talents' masks from the spender roots (ADR 0016), but 803704 carries no family flag and 704279 carries word 2 bit 1048576, which the roots do not; family 30 has no free bit and that bit is Kindle's. A class GlobalScript (OnIsAffectedBySpellModCheck) now makes 803704 and 704279 affected by the SPELLMOD_DAMAGE and SPELLMOD_DOT modifiers of 300956 and 707480 only. Level 60 Pyromancers, crits off (Cruelty 705109 at -100), spell penetration 823764, 0 spell power, Heat 0, Ember 3 and Flamecasting 0 before each cast, mana 1213. (a) query from base 1000: 803704 reads 800 (class aura 887012 x0.8 applies: the tornado casts it with its owner as original caster) and gains 15% under 300956 and 10% under 707480 x5; the periodic 704279 path gains the same; Kindle 803825 (rank 7, the level 60 rank) and Lava Shard 503237 stay at ratio 1.0. (b) real hits, one Pyromancer per arm 40 yd apart, each with its own dummy 36 and grouped ally: one Firestorm 802791 on the dummy lands one 803704 hit of (312 + 1) x 0.8 = 250 plain (band 249..251), 313 x 0.8 x 1.15 = 287.96 under 300956 (band 286..289), 313 x 0.8 x 1.10 = 275.44 under 707480 x5 (band 274..276), nothing resisted. Roaring Pyre 704278 at the caster's feet, ally at 1000 of 100000 health: the pyre reads its owner's Spirit once when its aura is created, 130 before the cast (the pyre's own +10% then lifts it to 143), so each tick is 28 + 1 + (60 - 57) x 2.1 + 0.3 x 130 = 74.3, logged 74 plain, 74.3 x 1.15 = 85.4 logged 85 under 300956 and 74.3 x 1.10 = 81.7 logged 81 under 707480 x5 (three identical non-critical ticks per arm; mean ratios 1.15 and 1.10 within +-0.02). The stored F10 regression keeps every assertion.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "query",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "plain_ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "gift",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "gift_ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "brimstone",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "brimstone_ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "query_dummy",
+      "owner": "query",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "plain_dummy",
+      "owner": "plain",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 5,
+      "dy": 0
+    },
+    {
+      "id": "gift_dummy",
+      "owner": "gift",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 5,
+      "dy": 40
+    },
+    {
+      "id": "brimstone_dummy",
+      "owner": "brimstone",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 5,
+      "dy": -40
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "query",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "query",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "query",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "query: spell penetration 823764",
+      "actor": "query",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "query: Cruelty 705109 at -100 removes critical hits",
+      "actor": "query",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "query",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "snapshot",
+      "label": "query: firestorm 803704 from base 1000 without talents",
+      "save_as": "q_firestorm",
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 803704,
+      "target": "query_dummy"
+    },
+    {
+      "action": "snapshot",
+      "label": "query: pyre_tick 704279 from base 1000 without talents",
+      "save_as": "q_pyre_tick",
+      "actor": "query",
+      "metric": "spell_healing_done",
+      "spell": 704279,
+      "target": "query",
+      "periodic": true
+    },
+    {
+      "action": "snapshot",
+      "label": "query: kindle 803825 from base 1000 without talents",
+      "save_as": "q_kindle",
+      "actor": "query",
+      "metric": "spell_healing_done",
+      "spell": 803825,
+      "target": "query"
+    },
+    {
+      "action": "snapshot",
+      "label": "query: lava_shard 503237 from base 1000 without talents",
+      "save_as": "q_lava_shard",
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 503237,
+      "target": "query_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "query: Firestorm 803704 from base 1000 carries the class aura 887012 (x0.8)",
+      "min": 798,
+      "max": 802,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 803704,
+      "target": "query_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "query: the Roaring Pyre tick 704279 from base 1000 is unchanged without talents",
+      "min": 999,
+      "max": 1001,
+      "actor": "query",
+      "metric": "spell_healing_done",
+      "spell": 704279,
+      "target": "query",
+      "periodic": true
+    },
+    {
+      "action": "set_aura",
+      "label": "query: Alexstrasza's Gift 300956",
+      "actor": "query",
+      "spell": 300956,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: Firestorm 803704 +15%",
+      "ratio_to": "q_firestorm",
+      "min": 1.148,
+      "max": 1.152,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 803704,
+      "target": "query_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: Roaring Pyre tick 704279 (periodic path) +15%",
+      "ratio_to": "q_pyre_tick",
+      "min": 1.148,
+      "max": 1.152,
+      "actor": "query",
+      "metric": "spell_healing_done",
+      "spell": 704279,
+      "target": "query",
+      "periodic": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL gift: Kindle 803825 unchanged (word 2 bit 1048576, outside the talent mask)",
+      "ratio_to": "q_kindle",
+      "min": 0.998,
+      "max": 1.002,
+      "actor": "query",
+      "metric": "spell_healing_done",
+      "spell": 803825,
+      "target": "query"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL gift: Lava Shard 503237 unchanged (not an Ember spender)",
+      "ratio_to": "q_lava_shard",
+      "min": 0.998,
+      "max": 1.002,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 503237,
+      "target": "query_dummy"
+    },
+    {
+      "action": "set_aura",
+      "label": "query: remove Alexstrasza's Gift",
+      "actor": "query",
+      "spell": 300956,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "query: Fire and Brimstone 707480 at 5 stacks",
+      "actor": "query",
+      "spell": 707480,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING brimstone x5: Firestorm 803704 +10%",
+      "ratio_to": "q_firestorm",
+      "min": 1.098,
+      "max": 1.102,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 803704,
+      "target": "query_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING brimstone x5: Roaring Pyre tick 704279 (periodic path) +10%",
+      "ratio_to": "q_pyre_tick",
+      "min": 1.098,
+      "max": 1.102,
+      "actor": "query",
+      "metric": "spell_healing_done",
+      "spell": 704279,
+      "target": "query",
+      "periodic": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL brimstone x5: Kindle 803825 unchanged (word 2 bit 1048576, outside the talent mask)",
+      "ratio_to": "q_kindle",
+      "min": 0.998,
+      "max": 1.002,
+      "actor": "query",
+      "metric": "spell_healing_done",
+      "spell": 803825,
+      "target": "query"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL brimstone x5: Lava Shard 503237 unchanged (not an Ember spender)",
+      "ratio_to": "q_lava_shard",
+      "min": 0.998,
+      "max": 1.002,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 503237,
+      "target": "query_dummy"
+    },
+    {
+      "action": "set_aura",
+      "label": "query: remove Fire and Brimstone",
+      "actor": "query",
+      "spell": 707480,
+      "stacks": 0
+    },
+    {
+      "action": "group",
+      "actor": "plain",
+      "target": "plain_ally"
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 802791
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 704278
+    },
+    {
+      "action": "set_aura",
+      "label": "plain: spell penetration 823764",
+      "actor": "plain",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "plain: Cruelty 705109 at -100 removes critical hits",
+      "actor": "plain",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "group",
+      "actor": "gift",
+      "target": "gift_ally"
+    },
+    {
+      "action": "relocate",
+      "label": "gift: move to its own dummy",
+      "actor": "gift",
+      "dy": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "gift_ally",
+      "dy": 20
+    },
+    {
+      "action": "relocate",
+      "label": "gift: move to its own dummy",
+      "actor": "gift",
+      "dy": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "gift_ally",
+      "dy": 20
+    },
+    {
+      "action": "learn",
+      "actor": "gift",
+      "spell": 802791
+    },
+    {
+      "action": "learn",
+      "actor": "gift",
+      "spell": 704278
+    },
+    {
+      "action": "set_aura",
+      "label": "gift: spell penetration 823764",
+      "actor": "gift",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "gift: Cruelty 705109 at -100 removes critical hits",
+      "actor": "gift",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "gift: Alexstrasza's Gift 300956",
+      "actor": "gift",
+      "spell": 300956,
+      "stacks": 1
+    },
+    {
+      "action": "group",
+      "actor": "brimstone",
+      "target": "brimstone_ally"
+    },
+    {
+      "action": "relocate",
+      "label": "brimstone: move to its own dummy",
+      "actor": "brimstone",
+      "dy": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "brimstone_ally",
+      "dy": -20
+    },
+    {
+      "action": "relocate",
+      "label": "brimstone: move to its own dummy",
+      "actor": "brimstone",
+      "dy": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "brimstone_ally",
+      "dy": -20
+    },
+    {
+      "action": "learn",
+      "actor": "brimstone",
+      "spell": 802791
+    },
+    {
+      "action": "learn",
+      "actor": "brimstone",
+      "spell": 704278
+    },
+    {
+      "action": "set_aura",
+      "label": "brimstone: spell penetration 823764",
+      "actor": "brimstone",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "brimstone: Cruelty 705109 at -100 removes critical hits",
+      "actor": "brimstone",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "plain",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "plain: Firestorm 802791 on its dummy",
+      "actor": "plain",
+      "spell": 802791,
+      "destination_unit": "plain_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "gift",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "gift: Firestorm 802791 on its dummy",
+      "actor": "gift",
+      "spell": 802791,
+      "destination_unit": "gift_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "brimstone",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "label": "brimstone: fresh Fire and Brimstone 707480 at 5 stacks (10 s)",
+      "actor": "brimstone",
+      "spell": 707480,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 707480,
+      "stacks": 5
+    },
+    {
+      "action": "cast",
+      "label": "brimstone: Firestorm 802791 on its dummy",
+      "actor": "brimstone",
+      "spell": 802791,
+      "destination_unit": "brimstone_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "plain: the cast of 802791 succeeded",
+      "actor": "plain",
+      "metric": "cast_failure",
+      "spell": 802791,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "gift: the cast of 802791 succeeded",
+      "actor": "gift",
+      "metric": "cast_failure",
+      "spell": 802791,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "brimstone: the cast of 802791 succeeded",
+      "actor": "brimstone",
+      "metric": "cast_failure",
+      "spell": 802791,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "plain: one Firestorm hit 803704 on its dummy",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 803704,
+      "target": "plain_dummy",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "gift: one Firestorm hit 803704 on its dummy",
+      "actor": "gift",
+      "metric": "spell_damage_count",
+      "spell": 803704,
+      "target": "gift_dummy",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "brimstone: one Firestorm hit 803704 on its dummy",
+      "actor": "brimstone",
+      "metric": "spell_damage_count",
+      "spell": 803704,
+      "target": "brimstone_dummy",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Let the hit logs settle",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "plain: still one Firestorm hit on its dummy",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 803704,
+      "target": "plain_dummy",
+      "critical": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "plain: Firestorm hit in 249..251",
+      "actor": "plain",
+      "metric": "spell_damage_total",
+      "spell": 803704,
+      "target": "plain_dummy",
+      "critical": false,
+      "min": 249,
+      "max": 251
+    },
+    {
+      "action": "assert",
+      "label": "plain: nothing resisted",
+      "actor": "plain",
+      "metric": "spell_resist_total",
+      "spell": 803704,
+      "target": "plain_dummy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: still one Firestorm hit on its dummy",
+      "actor": "gift",
+      "metric": "spell_damage_count",
+      "spell": 803704,
+      "target": "gift_dummy",
+      "critical": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: Firestorm hit in 286..289",
+      "actor": "gift",
+      "metric": "spell_damage_total",
+      "spell": 803704,
+      "target": "gift_dummy",
+      "critical": false,
+      "min": 286,
+      "max": 289
+    },
+    {
+      "action": "assert",
+      "label": "gift: nothing resisted",
+      "actor": "gift",
+      "metric": "spell_resist_total",
+      "spell": 803704,
+      "target": "gift_dummy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING brimstone: still one Firestorm hit on its dummy",
+      "actor": "brimstone",
+      "metric": "spell_damage_count",
+      "spell": 803704,
+      "target": "brimstone_dummy",
+      "critical": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING brimstone: Firestorm hit in 274..276",
+      "actor": "brimstone",
+      "metric": "spell_damage_total",
+      "spell": 803704,
+      "target": "brimstone_dummy",
+      "critical": false,
+      "min": 274,
+      "max": 276
+    },
+    {
+      "action": "assert",
+      "label": "brimstone: nothing resisted",
+      "actor": "brimstone",
+      "metric": "spell_resist_total",
+      "spell": 803704,
+      "target": "brimstone_dummy",
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "plain_ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP plain: the caster's Spirit before the pyre is 130",
+      "actor": "plain",
+      "metric": "stat",
+      "stat": 4,
+      "equals": 130
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "plain",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "plain: Roaring Pyre 704278 at its feet",
+      "actor": "plain",
+      "spell": 704278,
+      "destination_unit": "plain"
+    },
+    {
+      "action": "set_health",
+      "actor": "gift_ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP gift: the caster's Spirit before the pyre is 130",
+      "actor": "gift",
+      "metric": "stat",
+      "stat": 4,
+      "equals": 130
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "gift",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "gift: Roaring Pyre 704278 at its feet",
+      "actor": "gift",
+      "spell": 704278,
+      "destination_unit": "gift"
+    },
+    {
+      "action": "set_health",
+      "actor": "brimstone_ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP brimstone: the caster's Spirit before the pyre is 130",
+      "actor": "brimstone",
+      "metric": "stat",
+      "stat": 4,
+      "equals": 130
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "brimstone",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "label": "brimstone: fresh Fire and Brimstone 707480 at 5 stacks (10 s)",
+      "actor": "brimstone",
+      "spell": 707480,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 707480,
+      "stacks": 5
+    },
+    {
+      "action": "cast",
+      "label": "brimstone: Roaring Pyre 704278 at its feet",
+      "actor": "brimstone",
+      "spell": 704278,
+      "destination_unit": "brimstone"
+    },
+    {
+      "action": "assert",
+      "label": "plain: the cast of 704278 succeeded",
+      "actor": "plain",
+      "metric": "cast_failure",
+      "spell": 704278,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "plain: the ally is under its pyre's periodic heal 704279",
+      "actor": "plain_ally",
+      "metric": "aura",
+      "spell": 704279,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "gift: the cast of 704278 succeeded",
+      "actor": "gift",
+      "metric": "cast_failure",
+      "spell": 704278,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "gift: the ally is under its pyre's periodic heal 704279",
+      "actor": "gift_ally",
+      "metric": "aura",
+      "spell": 704279,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "brimstone: the cast of 704278 succeeded",
+      "actor": "brimstone",
+      "metric": "cast_failure",
+      "spell": 704278,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "brimstone: the ally is under its pyre's periodic heal 704279",
+      "actor": "brimstone_ally",
+      "metric": "aura",
+      "spell": 704279,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let each pyre tick at least three times (2 s period)",
+      "ms": 6500
+    },
+    {
+      "action": "assert",
+      "label": "plain: the pyre raises the caster's Spirit by 10% (130 to 143); its tick kept the Spirit read at the summon",
+      "actor": "plain",
+      "metric": "stat",
+      "stat": 4,
+      "equals": 143
+    },
+    {
+      "action": "assert",
+      "label": "plain: at least three non-critical pyre ticks on the ally",
+      "min": 3,
+      "actor": "plain",
+      "metric": "spell_heal_count",
+      "spell": 704279,
+      "target": "plain_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "plain: smallest pyre tick is 74",
+      "min": 74,
+      "max": 74,
+      "actor": "plain",
+      "metric": "spell_heal_min",
+      "spell": 704279,
+      "target": "plain_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "plain: largest pyre tick is 74",
+      "min": 74,
+      "max": 74,
+      "actor": "plain",
+      "metric": "spell_heal_max",
+      "spell": 704279,
+      "target": "plain_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "snapshot",
+      "label": "plain: pyre tick count",
+      "save_as": "plain_n",
+      "actor": "plain",
+      "metric": "spell_heal_count",
+      "spell": 704279,
+      "target": "plain_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "gift: the pyre raises the caster's Spirit by 10% (130 to 143); its tick kept the Spirit read at the summon",
+      "actor": "gift",
+      "metric": "stat",
+      "stat": 4,
+      "equals": 143
+    },
+    {
+      "action": "assert",
+      "label": "gift: at least three non-critical pyre ticks on the ally",
+      "min": 3,
+      "actor": "gift",
+      "metric": "spell_heal_count",
+      "spell": 704279,
+      "target": "gift_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: smallest pyre tick is 85",
+      "min": 85,
+      "max": 85,
+      "actor": "gift",
+      "metric": "spell_heal_min",
+      "spell": 704279,
+      "target": "gift_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: largest pyre tick is 85",
+      "min": 85,
+      "max": 85,
+      "actor": "gift",
+      "metric": "spell_heal_max",
+      "spell": 704279,
+      "target": "gift_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "snapshot",
+      "label": "gift: pyre tick count",
+      "save_as": "gift_n",
+      "actor": "gift",
+      "metric": "spell_heal_count",
+      "spell": 704279,
+      "target": "gift_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "brimstone: the pyre raises the caster's Spirit by 10% (130 to 143); its tick kept the Spirit read at the summon",
+      "actor": "brimstone",
+      "metric": "stat",
+      "stat": 4,
+      "equals": 143
+    },
+    {
+      "action": "assert",
+      "label": "brimstone: at least three non-critical pyre ticks on the ally",
+      "min": 3,
+      "actor": "brimstone",
+      "metric": "spell_heal_count",
+      "spell": 704279,
+      "target": "brimstone_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING brimstone: smallest pyre tick is 81",
+      "min": 81,
+      "max": 81,
+      "actor": "brimstone",
+      "metric": "spell_heal_min",
+      "spell": 704279,
+      "target": "brimstone_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING brimstone: largest pyre tick is 81",
+      "min": 81,
+      "max": 81,
+      "actor": "brimstone",
+      "metric": "spell_heal_max",
+      "spell": 704279,
+      "target": "brimstone_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "snapshot",
+      "label": "brimstone: pyre tick count",
+      "save_as": "brimstone_n",
+      "actor": "brimstone",
+      "metric": "spell_heal_count",
+      "spell": 704279,
+      "target": "brimstone_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "snapshot",
+      "label": "plain: mean pyre tick",
+      "ratio_to": "plain_n",
+      "save_as": "plain_mean",
+      "actor": "plain",
+      "metric": "spell_heal_total",
+      "spell": 704279,
+      "target": "plain_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "snapshot",
+      "label": "gift: pyre total over the plain mean (= count x ratio)",
+      "ratio_to": "plain_mean",
+      "save_as": "gift_q",
+      "actor": "gift",
+      "metric": "spell_heal_total",
+      "spell": 704279,
+      "target": "gift_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: mean pyre tick is x1.15 the plain mean (asserted as plain/arm, integer rounding band +-0.02)",
+      "ratio_to": "gift_q",
+      "min": 0.8547,
+      "max": 0.885,
+      "actor": "gift",
+      "metric": "spell_heal_count",
+      "spell": 704279,
+      "target": "gift_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "snapshot",
+      "label": "brimstone: pyre total over the plain mean (= count x ratio)",
+      "ratio_to": "plain_mean",
+      "save_as": "brimstone_q",
+      "actor": "brimstone",
+      "metric": "spell_heal_total",
+      "spell": 704279,
+      "target": "brimstone_ally",
+      "caster_entry": 50359,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING brimstone: mean pyre tick is x1.10 the plain mean (asserted as plain/arm, integer rounding band +-0.02)",
+      "ratio_to": "brimstone_q",
+      "min": 0.8929,
+      "max": 0.9259,
+      "actor": "brimstone",
+      "metric": "spell_heal_count",
+      "spell": 704279,
+      "target": "brimstone_ally",
+      "caster_entry": 50359,
+      "critical": false
+    }
+  ]
+}

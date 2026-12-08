@@ -563,7 +563,7 @@ STATE_PROMISES = {
     'melee_crit_taken_chance': rf'{CRIT_WORDS}|critically strike',
     'display_of_creature': r'transform\w*|take on the form',
     'carried_aura_count': r'empower\w*|steal(?:s|ing)?|stolen',
-    'loot_count': r'pocket\w*|loot\w*|open\w*(?: \w+){0,2} locked|smash\w*(?: \w+){0,2} open',
+    'loot_count': r'pocket\w*|loot\w*|unlock\w*|open\w*(?: \w+){0,2} locked|smash\w*(?: \w+){0,2} open',
     'forced_forward': r'roll forward|forc(?:e[ds]?|ing)\s+(?:you|the target|them|to move)\s+forward|moves? forward'
                       r'|forc(?:e[ds]?|ing)\s+players\s+to\s+move',
     'position_y': r'teleport\w*',

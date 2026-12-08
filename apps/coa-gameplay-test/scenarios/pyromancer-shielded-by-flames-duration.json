@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Shielded by Flames lasts its DBC 8 seconds after a critical heal",
+  "contract": "Shielded by Flames 704275 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): 'Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.' The shield 704277 has DurationIndex 31 (SpellDuration 31: 8000 ms, MaxDuration 8000, no per-level growth). aura_ascension_pyromancer_event::Check (AscensionPyromancerEvents.cpp) case 704275 accepts a critical outgoing heal and Handle casts 704277 on the healed unit with $s1% of the whole heal plus 30% of the caster's total Spirit, the engine adding the shield's 46 level points (ADR 0013, ADR 0038). ApplyContracts used to replace 704277's duration entry with SpellDuration 1 (10000 ms); live logs (three logs of 2026-07-12 and 2026-08-08, 256 unrefreshed applications) end at 8.0-8.5 s at most. The caster carries 10000 spell critical strike rating so Kindle 803819 always crits; the control asserts the critical heal. The ally is damaged first so the heal is effective and nothing damages it afterwards, so the shield can only end by expiry. Asserts the shield's remaining duration right after it appears is between 7000 and 8000 ms, that it is still present 7 s after the heal resolved, and that it is gone 9 s after (the former 10 s duration fails both the first and the last assertion).",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_crit_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "group", "actor": "caster", "target": "ally" },
+    { "action": "learn", "actor": "caster", "spell": 803819 },
+    { "action": "learn", "actor": "caster", "spell": 704275 },
+    { "action": "assert", "label": "CONTROL: the ally carries no Shielded by Flames before the heal", "actor": "ally", "metric": "aura", "spell": 704277, "caster": "caster", "equals": 0 },
+    { "action": "set_health", "actor": "ally", "value": 100 },
+    { "action": "cast", "label": "Kindle on the damaged ally", "actor": "caster", "spell": 803819, "target": "ally" },
+    { "action": "assert", "label": "CONTROL: the Kindle cast succeeded", "actor": "caster", "metric": "cast_failure", "spell": 803819, "equals": 0, "within_ms": 3000 },
+    { "action": "assert", "label": "Shielded by Flames appears on the ally after the heal", "actor": "ally", "metric": "aura", "spell": 704277, "caster": "caster", "equals": 1, "within_ms": 4000 },
+    { "action": "assert", "label": "CONTROL: the Kindle heal on the ally is critical", "actor": "caster", "metric": "spell_heal_count", "spell": 803819, "target": "ally", "critical": true, "min": 1 },
+    { "action": "assert", "label": "The shield starts with at most its DBC 8000 ms", "actor": "ally", "metric": "aura_duration_ms", "spell": 704277, "caster": "caster", "min": 7000, "max": 8000 },
+    { "action": "wait", "label": "Reach about 7 s after the heal", "ms": 6000 },
+    { "action": "assert", "label": "The shield is still present about 7 s after the heal", "actor": "ally", "metric": "aura", "spell": 704277, "caster": "caster", "equals": 1 },
+    { "action": "wait", "label": "Reach about 9 s after the heal", "ms": 2000 },
+    { "action": "assert", "label": "The shield has expired about 9 s after the heal", "actor": "ally", "metric": "aura", "spell": 704277, "caster": "caster", "equals": 0 }
+  ]
+}

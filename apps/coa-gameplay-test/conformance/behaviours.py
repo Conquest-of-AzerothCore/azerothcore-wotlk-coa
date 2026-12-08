@@ -6127,6 +6127,7 @@ def cast_combat_scenario(class_file: dict, spec: CastCombatSpec) -> tuple[dict, 
                {'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.cast_spell}]
             + cast_gate_power_step(facts)
             + required_aura_steps(facts)
+            + reagent_steps(records, spec.cast_spell)
             + [{'action': 'cast', 'actor': CASTER, 'spell': spec.cast_spell, 'target': ALLY},
                {'action': 'wait', 'ms': facts.cast_time_ms + CAST_GATE_WAIT_MS},
                measurement(cast_label, CASTER, 'cast_failure', spell=spec.cast_spell),

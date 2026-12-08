@@ -1,0 +1,454 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Spirit of the Phoenix rebirth restores half health and mana after the immunity",
+  "contract": "Spirit of the Phoenix 92126 and its transformation 573220 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): 'At the end of the duration, you will be reborn.' 573220 lasts 15 s (DurationIndex 8); its effects are 0 aura 137 (Spirit +100%), 1 aura 56 (transform) and 2 aura 39 (school immunity, MiscValue 127), and its AttributesEx holds SPELL_ATTR1_IMMUNITY_TO_HOSTILE_AND_FRIENDLY_EFFECTS, so its immunity also refuses friendly spells. The rebirth 573231 is effect 136 (heal 50% of maximum health, BasePoints 49) and effect 137 (energize 50% of maximum power, BasePoints 49), school mask 1. Live (mentor record M-2f-1, 46 ends of 573220 by 3 players, 2026-07-12 to 2026-08-31): every end is followed by the SPELL_ENERGIZE and SPELL_HEAL of 573231. The lifecycle script used to cast 573231 from the removal of effect 0, while effect 2's immunity was still applied: the cast happened and restored nothing. Regeneration is off for the caster, so health and mana only move by the rebirth. Arm 1: at 10 of 100000 health and 100 mana, a lethal hit from the striker transforms the caster at 1 health; after the 15 s the caster is alive, 573231 is cast once, health rises by 50% of maximum health and mana by 50% of maximum mana (ratios read against the maxima after the rebirth, 0.4999 to 0.5001 for integer rounding). Arm 2: 573220 set by fixture at 1000 health and 100 mana expires with the same rebirth. Arm 3 (lane F30, mentor M-2g-11): live shows the rebirth after the 4 measured early ends of the form too (4.3 to 11.6 s, all followed within 10 ms by 573231), so the expiry condition is gone and the rebirth comes whenever the form ends while the Pyromancer is alive. 573220 set by fixture at 1000 health and 100 mana is cancelled by the player (cancel_aura, CMSG_CANCEL_AURA; 573220 is positive and has no SPELL_ATTR0_NO_AURA_CANCEL) 5 s later: 573231 is cast once and health and mana each rise by half their maximum.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "striker",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "reaction": 0,
+      "spell_hit_bonus": 100,
+      "melee_hit_bonus": 100
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 92126
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 573230,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 573220,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "save_as": "lethal_casts",
+      "spell": 573231
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 10,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 100
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "power",
+      "save_as": "lethal_mana_low",
+      "power": 0
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 23583,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "strike",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Lethal hit: Spirit of the Phoenix 573220 transforms the caster",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 573220,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Lethal hit: the caster survives at 1 health",
+      "actor": "caster",
+      "metric": "health",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "health",
+      "save_as": "lethal_health_low"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no rebirth while transformed",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 573231,
+      "relative_to": "lethal_casts",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "lethal: the transformation ends after its 15 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 573220,
+      "equals": 0,
+      "within_ms": 17000
+    },
+    {
+      "action": "wait",
+      "label": "let the rebirth resolve",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "lethal: the caster is alive",
+      "actor": "caster",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "lethal: the rebirth 573231 is cast once",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 573231,
+      "relative_to": "lethal_casts",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "max_health",
+      "save_as": "lethal_max_health"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "max_power",
+      "save_as": "lethal_max_mana",
+      "power": 0
+    },
+    {
+      "action": "assert",
+      "label": "lethal: the rebirth restores 50% of maximum health (573231 effect 136, BasePoints 49)",
+      "actor": "caster",
+      "metric": "health",
+      "relative_to": "lethal_health_low",
+      "ratio_to": "lethal_max_health",
+      "min": 0.4999,
+      "max": 0.5001
+    },
+    {
+      "action": "assert",
+      "label": "lethal: the rebirth restores 50% of maximum mana (573231 effect 137, BasePoints 49)",
+      "actor": "caster",
+      "metric": "power",
+      "power": 0,
+      "relative_to": "lethal_mana_low",
+      "ratio_to": "lethal_max_mana",
+      "min": 0.4999,
+      "max": 0.5001
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 573220,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "save_as": "fixture_casts",
+      "spell": 573231
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 100
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "health",
+      "save_as": "fixture_health_low"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "power",
+      "save_as": "fixture_mana_low",
+      "power": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 573220,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Fixture: 573220 is on the caster at 1000 health",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 573220,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "fixture: the transformation ends after its 15 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 573220,
+      "equals": 0,
+      "within_ms": 17000
+    },
+    {
+      "action": "wait",
+      "label": "let the rebirth resolve",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "fixture: the caster is alive",
+      "actor": "caster",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "fixture: the rebirth 573231 is cast once",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 573231,
+      "relative_to": "fixture_casts",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "max_health",
+      "save_as": "fixture_max_health"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "max_power",
+      "save_as": "fixture_max_mana",
+      "power": 0
+    },
+    {
+      "action": "assert",
+      "label": "fixture: the rebirth restores 50% of maximum health (573231 effect 136, BasePoints 49)",
+      "actor": "caster",
+      "metric": "health",
+      "relative_to": "fixture_health_low",
+      "ratio_to": "fixture_max_health",
+      "min": 0.4999,
+      "max": 0.5001
+    },
+    {
+      "action": "assert",
+      "label": "fixture: the rebirth restores 50% of maximum mana (573231 effect 137, BasePoints 49)",
+      "actor": "caster",
+      "metric": "power",
+      "power": 0,
+      "relative_to": "fixture_mana_low",
+      "ratio_to": "fixture_max_mana",
+      "min": 0.4999,
+      "max": 0.5001
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 573220,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "save_as": "cancel_casts",
+      "spell": 573231
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 100
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "health",
+      "save_as": "cancel_health_low"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "power",
+      "save_as": "cancel_mana_low",
+      "power": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 573220,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Cancel: 573220 is on the caster at 1000 health",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 573220,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the form run 5 s",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL cancel: no rebirth while transformed",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 573231,
+      "relative_to": "cancel_casts",
+      "equals": 0
+    },
+    {
+      "action": "cancel_aura",
+      "label": "cancel: the player cancels the form at 5 s",
+      "actor": "caster",
+      "spell": 573220
+    },
+    {
+      "action": "assert",
+      "label": "cancel: the form is gone",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 573220,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "let the rebirth resolve",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "cancel: the caster is alive",
+      "actor": "caster",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING cancel: the rebirth 573231 is cast once after an early end",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 573231,
+      "relative_to": "cancel_casts",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "max_health",
+      "save_as": "cancel_max_health"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "max_power",
+      "save_as": "cancel_max_mana",
+      "power": 0
+    },
+    {
+      "action": "assert",
+      "label": "cancel: the rebirth restores 50% of maximum health (573231 effect 136, BasePoints 49)",
+      "actor": "caster",
+      "metric": "health",
+      "relative_to": "cancel_health_low",
+      "ratio_to": "cancel_max_health",
+      "min": 0.4999,
+      "max": 0.5001
+    },
+    {
+      "action": "assert",
+      "label": "cancel: the rebirth restores 50% of maximum mana (573231 effect 137, BasePoints 49)",
+      "actor": "caster",
+      "metric": "power",
+      "power": 0,
+      "relative_to": "cancel_mana_low",
+      "ratio_to": "cancel_max_mana",
+      "min": 0.4999,
+      "max": 0.5001
+    }
+  ]
+}

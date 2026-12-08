@@ -108,6 +108,7 @@ MAP_UPDATE_INTERVAL_MS = 10.0
 MAP_UPDATE_CARRY_IN_MS = MAP_UPDATE_INTERVAL_MS - 1.0
 CARRY_IN_MAX_RELATIVE = 0.01
 AURA_DURATION_MAP_UPDATE_CARRY_IN_KEY = 'aura_duration_map_update_carry_in'
+ROLLED_DONE_DAMAGE_FOLD_KEY = 'rolled_done_damage_fold'
 MINIMUM_BETWEEN_PARTS = 10
 ARMOR_PROBE_DAMAGE = 1000.0
 MAGNITUDE_RATIO_TOLERANCE = 0.05
@@ -629,6 +630,15 @@ def aura_duration_map_update_carry_in(class_file: dict | None) -> bool:
     return enabled
 
 
+def rolled_done_damage_fold(class_file: dict | None) -> bool:
+    if not class_file or ROLLED_DONE_DAMAGE_FOLD_KEY not in class_file:
+        return False
+    enabled = class_file[ROLLED_DONE_DAMAGE_FOLD_KEY]
+    if type(enabled) is not bool:
+        raise ValueError(f'{ROLLED_DONE_DAMAGE_FOLD_KEY} must be a boolean')
+    return enabled
+
+
 def map_update_carry_in_ms(max_step_ms: float) -> float:
     return MAP_UPDATE_CARRY_IN_MS if max_step_ms < MAP_UPDATE_INTERVAL_MS else 0.0
 
@@ -737,7 +747,7 @@ def planned_reads(expectation: Expectation, tokens: Tokens, tooltips: TooltipSou
 
 
 def judge_roll(base: Verdict, expectation: Expectation, run: Run, measured: float, tokens: Tokens,
-               tooltips: TooltipSource, index: int, rolls: range) -> Verdict:
+               tooltips: TooltipSource, index: int, rolls: range, fold: 'DoneDamageFold | None' = None) -> Verdict:
     token = tokens.readout.values[index]
     plain = PLAIN_TOKEN.fullmatch(token.text)
     spell_id, effect = token_effect(expectation)
@@ -806,23 +816,32 @@ def judge_roll(base: Verdict, expectation: Expectation, run: Run, measured: floa
             values = unpowered_values
     truncated_terms = terms.truncated if terms else 0
     allowance = TRUNCATED_READ * (1 + truncated_terms)
+    fold = fold if not terms else None
+    factor = fold.factor if fold else 1.0
+    fold_note = fold.text if fold else ''
+    if fold:
+        values = [value * factor for value in values]
+        allowance = allowance * factor + TRUNCATED_READ
     mean, expected, sigma = fmean(reads), fmean(values), pstdev(values)
     needed = mean_samples(values)
     if needed is not None and placeholder_sample_count(tooltips, spell_id, effect):
         needed = min(needed, planned_reads(expectation, tokens, tooltips, index, spell_id, effect, rolls))
     per_tick_note = f' (divided by {ticks:g} ticks)' if ticks else ''
     roll = (f'{token.text}{trigger_note}{per_tick_note} over the roll {rolls.start}..{rolls.stop - 1} of effect {effect}: '
-            f'{min(values):g} to {max(values):g}{block_note}, uniform mean {expected:.3f} sigma {sigma:.3f}; '
+            f'{min(values):g} to {max(values):g}{block_note}{fold_note}, uniform mean {expected:.3f} '
+            f'sigma {sigma:.3f}; '
             f'{len(reads)} spell_effect_value reads '
             f'(each one SpellEffectInfo::CalcValue roll{"; " + terms.text() if terms else ""}), mean {mean:.3f}')
     detail = {'reads': len(reads), 'reads_needed': needed,
               **({BONUS_DATA: terms.detail()} if terms else {}),
-              **({TRIGGER_WITH_VALUE: trigger_detail} if trigger_detail is not None else {})}
+              **({TRIGGER_WITH_VALUE: trigger_detail} if trigger_detail is not None else {}),
+              **({DONE_DAMAGE_FOLD: {'factor': fold.factor, 'modifiers': fold.labels}} if fold else {})}
     per_level = per_level_loss(tooltips, spell_id, effect, tokens.caster.level)
     unmodelled = (per_level_model_gap(base.label, run, tooltips, expectation, tokens, index, rolls.start, per_level)
                   if per_level and per_level.loss else None)
-    engine = [value - per_level.loss for value in values] if per_level and per_level.loss and not unmodelled else None
-    rounded, outside = truncation_reads(values, reads, allowance, not truncated_terms)
+    engine = ([value - per_level.loss * factor for value in values]
+              if per_level and per_level.loss and not unmodelled else None)
+    rounded, outside = truncation_reads(values, reads, allowance, not truncated_terms and not fold)
     lowered = {read: value for read, value in zip(map(engine_truncation, engine), engine)} if engine else {}
     if engine and set(lowered) == {engine_truncation(value) for value in values}:
         engine, lowered = None, {}
@@ -877,8 +896,8 @@ def judge_roll(base: Verdict, expectation: Expectation, run: Run, measured: floa
     tolerated_note = '; outside the 99% interval but within 5% of expected: tolerated' if status == 'tolerated' else ''
     rounding_note = ('; known engine rounding, int32 truncation: ' + ', '.join(
         f'{value:g} truncates to {read:g}' for read, value in sorted(rounded.items()))
-        + ' at SpellEffectInfo::CalcValue (SpellInfo.cpp:592)') if rounded and not truncated_terms else ''
-    if rounded and truncated_terms:
+        + ' at SpellEffectInfo::CalcValue (SpellInfo.cpp:592)') if rounded and not truncated_terms and not fold else ''
+    if rounded and (truncated_terms or fold):
         rounding_note = (f'; known engine rounding: reads {sorted(rounded)} lie below the formula range by at most '
                          f'{allowance:g}')
     return replace(base, status=status, measured=mean, expected=expected, low=low, high=high, detail=detail,
@@ -1071,8 +1090,10 @@ def judge_token(base: Verdict, expectation: Expectation, run: Run, measured: flo
     if effect is not None:
         base_points, die_sides = tooltips.effect_points(*effect)
         if die_sides not in FIXED_DIE_SIDES:
+            roll_fold = (done_damage_fold(expectation, run, tooltips, effect, known_modifiers)
+                         if rolled_done_damage_fold(getattr(tooltips, 'class_file', None)) else None)
             return judge_roll(base, expectation, run, measured, tokens, tooltips, index,
-                              roll_range(base_points, die_sides))
+                              roll_range(base_points, die_sides), roll_fold)
         if not ticks:
             carried = judge_trigger_with_value(base, expectation, measured, tokens, tooltips, index, effect)
             if carried is not None:

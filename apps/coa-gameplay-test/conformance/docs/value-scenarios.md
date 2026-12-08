@@ -122,7 +122,9 @@ names, which `spell_effect_value`/`spell_effect_radius` refuse). A class file's 
 rank's first effect for its unreadable tokens (Runic Harvest 562210-562213, effect 0); since ADR 1140 an own
 `$aN` of such an effect is `unmeasurable` and an own `$d` skips it when it picks the aura (Voodoo Cauldron 804684,
 effect 2); since ADR 1501 an own value token (`$sN`/`$mN`, also an aura amount) of such an effect is `unmeasurable:
-value of an effect a class contract removes (removed_own_effects)` (Chop Shop 704953 and Darkrider 704980, effect 1).
+value of an effect a class contract removes (removed_own_effects)` (Chop Shop 704953 and Darkrider 704980, effect 1);
+since ADR 1654 another spell's value or radius token of such an effect is `unmeasurable` in the same words, under its
+foreign label (`520937 effect_value 802804e0 #1`, `802780 effect_value 807402e1 #4`).
 Only `unmeasurable` expectations may lack a
 measurement step. The rank's own radius (`$aN`), own period (`$tN`/`$TN` after an instant cast) and own stack count
 (`$u`) are measured, through `spell_effect_radius`, `aura_amplitude_ms` and `spell_max_stacks`; `$i`
@@ -153,6 +155,13 @@ amplitude) and `compare` expects the token divided by it, with the total's flat 
 one point off per tick alerts. A listed effect whose points roll, or whose token is not a
 total over its ticks, stops generation. Felsworn lists Felstrike 802678 effect 0: Malice of Gul'dan 800214 and Fel
 Apprentice 92088 show `${($d*1000/$T1)*($m1+0+$SP*.05)}`, 54 over six ticks at SP 0, judged as 9 per tick.
+A class file's `per_tick_literal_totals` (`{spell, effect, reason}`, ADR 1658) does the same for an own
+effect of the rank `spell` whose text writes the tick count as a literal (`${$m1*7+$spfi*0.09*7}`): the period probe
+sees no total there. The `effect_value` and `aura_amount` reads keep their labels and steps, their model carries
+`ticks` and `compare` expects the token divided by it. Generation stops on a malformed, duplicated or unreasoned
+entry, an effect that is no ticking aura with an integer tick count of at least 2, an effect no token of the rank
+shows, a token with its own periodic route, or a token that is not its per-tick text times that literal (the text
+without its `*<ticks>` factors must read the token's value divided by `ticks`).
 A class file's `value_read_effects` (`{spell, token: [spell, effect], read: [spell, effect], reason}`, ADR 1445,
 provisional) moves the read of one token of the rank `spell` to the effect a server contract adds the coefficients
 to: the token is the effect the reader resolved (own `$mN`/`$sN` or `$<id>mN`), `read` the effect `spell_effect_value`
