@@ -197,6 +197,68 @@ class aura_worldforged_corrupted_essence : public AuraScript
     }
 };
 
+class aura_worldforged_shadows_strength : public AuraScript
+{
+    PrepareAuraScript(aura_worldforged_shadows_strength);
+
+    void HandlePeriodic(AuraEffect const*)
+    {
+        if (!GetTarget()->HasStealthAura())
+            PreventDefaultAction();
+    }
+
+    void Register() override
+    {
+        OnEffectPeriodic += AuraEffectPeriodicFn(aura_worldforged_shadows_strength::HandlePeriodic, EFFECT_0,
+            SPELL_AURA_PERIODIC_TRIGGER_SPELL);
+    }
+};
+
+class spell_worldforged_rapid_mutation : public SpellScript
+{
+    PrepareSpellScript(spell_worldforged_rapid_mutation);
+
+    static constexpr uint32 MutationCount = 7;
+
+    static uint32 FirstMutation(uint32 tickSpellId)
+    {
+        switch (tickSpellId)
+        {
+            case 201036: return 201037;
+            case 312261: return 312262;
+            case 316261: return 316262;
+            case 320261: return 320262;
+            default: return 0;
+        }
+    }
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        uint32 const first = FirstMutation(spellInfo->Id);
+        if (!first)
+            return false;
+
+        for (uint32 offset = 0; offset < MutationCount; ++offset)
+            if (!ValidateSpellInfo({ first + offset }))
+                return false;
+        return true;
+    }
+
+    void HandleRandomMutation(SpellEffIndex effIndex)
+    {
+        PreventHitDefaultEffect(effIndex);
+        if (Unit* caster = GetCaster())
+            caster->CastSpell(caster, FirstMutation(GetSpellInfo()->Id) + urand(0, MutationCount - 1),
+                TRIGGERED_FULL_MASK);
+    }
+
+    void Register() override
+    {
+        OnEffectHit += SpellEffectFn(spell_worldforged_rapid_mutation::HandleRandomMutation, EFFECT_0,
+            SPELL_EFFECT_ASCENSION_TRIGGER_RANDOM_SPELL);
+    }
+};
+
 class worldforged_item_spell_contracts : public GlobalScript
 {
 public:
@@ -217,4 +279,6 @@ void AddSC_AscensionWorldforgedItemProcs()
     RegisterSpellScript(aura_worldforged_whetstone_marker);
     RegisterSpellScript(aura_worldforged_whetstone_enchant);
     RegisterSpellScript(aura_worldforged_corrupted_essence);
+    RegisterSpellScript(aura_worldforged_shadows_strength);
+    RegisterSpellScript(spell_worldforged_rapid_mutation);
 }
