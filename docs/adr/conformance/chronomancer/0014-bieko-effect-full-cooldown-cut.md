@@ -40,3 +40,23 @@ of the chain, as `Spell::EffectAscensionModifyCooldownPct` does. The text does n
   fresh Temporal Focus cooldown, six ticks -72000 ms; Temporal Anomaly started 60 s earlier ends ready (0) after the
   six ticks (the control keeps 46.4 s); Timeguard, not in `707312`'s list, keeps the control's cooldown.
 - Claims 186 and 253.
+
+## Shared script (lane FB2, 2026-12-08)
+
+`spell_ascension_the_bieko_effect` is not The Bieko Effect's alone. `spell_script_names` also binds it to Infinite
+Power's proc `503946` (`rev_20260928_80_chronomancer_infinite_power_proc.sql`, effects 192 on `801291`, `801292`,
+`806335`) and to Runemaster Wind Walker's helpers `807529`, `807746` and `807991`
+(`rev_20260930_72_runemaster_wind_walker.sql`; Runemaster is a finished class). The first version of this decision
+changed the script for every bound spell, so Infinite Power cut 10 % of the full cooldown (the merged head read
+`92118 ip_cut_timerend` 11788 against 12370 for the remaining time) and Wind Walker would have cut 5 % of the full
+Rune cooldown. The Decision's Infinite Power line above is therefore inexact: Infinite Power runs this script, not
+the engine's effect 192.
+
+- Decision: the script cuts the share of the full DBC cooldown only when the triggering spell is `707312`; every
+  other bound spell takes the effect value % of the chain's remaining time, the arithmetic it had before commit
+  `6b35770830`. No binding row changes (no SQL).
+- Rejected: a separate Bieko-only script, because moving `707312` to it needs a `spell_script_names` change.
+- Verification: `chronomancer-bieko-effect-cooldowns` keeps -12000 per tick and -72000 per Hasten; Infinite Power's
+  `ip_cut_timerend` / `_half` / `_shard` / `_melt` read the remaining-time values again (ok in two runs); Runemaster
+  `runemaster-wind-walker-3670` and the class file's `807376` entries (`rune_cooldown` 108216-108217,
+  `no_air_contrast` 113994, `rune_ready_early` -67) match Runemaster's count of record in two runs.
