@@ -69,3 +69,14 @@ INSERT INTO `coa_ctf_battleground_object` (`BattlemasterListId`, `Slot`, `Kind`,
 (35, 13, 1, 179904, 2, 1110.451, 1353.656, 316.5181, -0.6806787, 0, 0, 0.333807, -0.9426414, 15),
 (35, 14, 1, 179905, 2, 1320.09, 1378.79, 314.7532, 1.186824, 0, 0, 0.5591929, 0.8290376, 15),
 (35, 15, 1, 179905, 2, 1139.688, 1560.288, 306.8432, -2.443461, 0, 0, 0.9396926, -0.3420201, 15);
+
+DELETE FROM `areatable_dbc` WHERE `ID` = 8508;
+INSERT INTO `areatable_dbc` (`ID`, `ContinentID`, `ParentAreaID`, `AreaBit`, `Flags`, `SoundProviderPref`,
+    `SoundProviderPrefUnderwater`, `AmbienceID`, `ZoneMusic`, `IntroSound`, `ExplorationLevel`, `AreaName_Lang_enUS`,
+    `AreaName_Lang_enGB`, `AreaName_Lang_koKR`, `AreaName_Lang_frFR`, `AreaName_Lang_deDE`, `AreaName_Lang_enCN`,
+    `AreaName_Lang_zhCN`, `AreaName_Lang_enTW`, `AreaName_Lang_zhTW`, `AreaName_Lang_esES`, `AreaName_Lang_esMX`,
+    `AreaName_Lang_ruRU`, `AreaName_Lang_ptPT`, `AreaName_Lang_ptBR`, `AreaName_Lang_itIT`, `AreaName_Lang_Unk`,
+    `AreaName_Lang_Mask`, `FactionGroupMask`, `LiquidTypeID_1`, `LiquidTypeID_2`, `LiquidTypeID_3`, `LiquidTypeID_4`,
+    `MinElevation`, `Ambient_Multiplier`, `Lightid`) VALUES
+(8508, 1681, 3358, 1044, 1073758208, 0, 1, 37, 219, 0, 0, 'Arathi Basin', '', '', '', '', '', '', '', '', '', '', '', '',
+    '', '', '', 16712190, 0, 0, 0, 0, 0, -500, 0, 0);

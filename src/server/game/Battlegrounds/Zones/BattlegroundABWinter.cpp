@@ -4,7 +4,6 @@
 #include "Log.h"
 #include "ObjectMgr.h"
 #include "Player.h"
-#include "WorldStatePackets.h"
 #include <utility>
 #include <vector>
 
@@ -16,24 +15,13 @@ namespace
     {
         return new BattlegroundABWinter(*static_cast<BattlegroundABWinter*>(bg));
     }
-
-    void FillWorldStates(Battleground* bg, WorldPackets::WorldState::InitWorldStates& packet)
-    {
-        if (bg && bg->GetCreditTypeID() == BATTLEGROUND_AB)
-            bg->FillInitialWorldStates(packet);
-    }
 }
 
 void BattlegroundABWinter::Register()
 {
     if (sBattlegroundMgr->RegisterCustomBattlegroundType(BATTLEGROUND_AB_WINTER, new BattlegroundABWinter,
         &CloneTemplate) == BATTLEGROUND_QUEUE_NONE)
-    {
         LOG_ERROR("bg.battleground", "No free battleground queue for Arathi Basin (Winter), it is not registered.");
-        return;
-    }
-
-    Player::bgZoneIdToFillWorldStates.try_emplace(AREA_AB_WINTER_UNLISTED, &FillWorldStates);
 }
 
 GraveyardStruct const* BattlegroundABWinter::GetClosestGraveyard(Player* player)
