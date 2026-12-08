@@ -16531,7 +16531,7 @@
       "enemy_casts": [
         9840
       ],
-      "enemy_cast_wait_ms": 7500,
+      "enemy_cast_wait_ms": 6500,
       "relocate_before_trigger": {
         "dx": -10
       },
@@ -16558,9 +16558,9 @@
       "before_expected": 0,
       "expected": 124.8,
       "tolerance": 1.5,
-      "wait_ms": 2000,
+      "wait_ms": 500,
       "expire_ms": 9000,
-      "observe_source": "Drown 572764 Effect[0] aura 319 ASCENSION_MOD_HEALING_RECEIVED_PCT, BasePoints -21 + 1 = -20 ($s1). An enemy Orc player (race 2) casts Rejuvenation 9840 on itself after Drown: Effect[0] periodic heal BasePoints 77 + 1 = 78 per 3000 ms tick, the 2000 ms read after the cast holds the ticks the harness sees (156 = 2 x 78 in the Hex of Death 706557 heal_cut control phase on the same spell, no reduction); with Drown 2 x 78 x 0.8 = 124.8. A missing reduction reads 156.",
+      "observe_source": "Drown 572764 Effect[0] aura 319 ASCENSION_MOD_HEALING_RECEIVED_PCT, BasePoints -21 + 1 = -20 ($s1). An enemy Orc player (race 2) casts Rejuvenation 9840 on itself after Drown: Effect[0] periodic heal BasePoints 77 + 1 = 78 per 3000 ms tick, Rejuvenation is cast 500 ms after Drown (8000 ms), its ticks fall at 3500 and 6500 ms, the read at 7000 ms holds both and no tick on Drown's expiry instant (156 = 2 x 78 in the Hex of Death 706557 heal_cut control phase on the same spell, no reduction); with Drown 2 x 78 x 0.8 = 124.8. A missing reduction reads 156.",
       "cast_in_before": false
     },
     {
@@ -27412,6 +27412,243 @@
         "dy": 3,
         "grouped": true
       }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807849,
+      "trigger_spell": 807849,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Thunderkeg (the Thunderkeg stands 175 sec after it appears and is gone 185 sec after)",
+      "variant": "keg_ends",
+      "label_suffix": "keg_ends",
+      "quote": "Conjures a Thunderkeg in front of you for $d.",
+      "measure_actor": "caster",
+      "metric": "owned_gameobject_count",
+      "fields": {
+        "entry": 195002
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 176500,
+      "expiry_wait_ms": 10000,
+      "game_time": {
+        "after": [
+          172500,
+          181500
+        ],
+        "expired": [
+          181500,
+          190500
+        ]
+      },
+      "observe_source": "Conjure Thunderkeg 807849 (CastingTimeIndex 16 = 1500 ms, DurationIndex 25 = 180000 ms = $d, read from the server DBC): Effect[0] TRANS_DOOR summons gameobject 195002. Read 176500 ms after the cast start (175000 ms after the keg appears at the 1500 ms cast end) and again 10000 ms later: present, then gone, so the despawn lies inside the G-19 band of 180000 ms (+-9000 ms), both reads stamped in game time (Witch Doctor Mojo Cauldron 807908 lasts, same cast time and duration index)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 654545,
+      "name": "Call of the Maelstrom (a banished elemental player is immune to Physical damage)",
+      "variant": "physical_immune",
+      "label_suffix": "physical_immune",
+      "quote": "Banish the target hostile elemental for up to $d (8 sec vs players), making it immune to all Physical Damage.",
+      "trigger_spell": 92559,
+      "target": "enemy",
+      "enemy_player_race": 6,
+      "enemy_casts_before": [
+        33891
+      ],
+      "setup_casts": [
+        654545
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2500,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 92559,
+        "caster": "caster",
+        "target": "enemy"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "Call of the Maelstrom 654545 (server DBC set): Effect[1] aura 40 SPELL_AURA_DAMAGE_IMMUNITY, EffectMiscValue[1] 1 (Physical), on the target; DurationIndex 64, CastingTimeIndex 5 (2000 ms). Owner ruling Q-c7-1 (2026-11-13, as Necromancer Entomb 500341 physical_immune and Templar Shackle The Unrepentant 560963): partial-school damage immunity is dropped on NPCs by design, so the claim is measured on an enemy player; the player is made a valid elemental target by Tree of Life 33891 (enemy_casts_before, as the single_target_enemy and player_ends entries). Void Zone 92559 (SchoolMask 1 Physical, instant) is cast at the player before the banish (control: one damage log) and again after a real Call of the Maelstrom (the cumulative spell_damage_count stays 1: no new damage log for an immune hit); a target that is not immune reads 2."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "gate_spell": 92098,
+      "setup_casts": [
+        504634,
+        504634,
+        504634,
+        504634,
+        504634
+      ],
+      "setup_wait_ms": 2300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0.075,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "name": "Deluge (the Conduction hit with five real Conductive stacks)",
+      "variant": "conduction_stacks",
+      "label_suffix": "conduction_stacks",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 1,
+      "expected_ratio": 3.5,
+      "expected": 3.5,
+      "wait_ms": 900,
+      "observe_source": "Conductive 92098 learned between the phases (the gate): each Shock 504634 cast at the dummy casts Conductive 567559 on the caster (AscensionStormbringerTalents.cpp:332-335), whose Effect[1] triggers 567573 (aura 108 ADD_PCT_MODIFIER, BasePoints 29 + 1 = +30% per stack, EffectSpellClassMask 0x8000 = Conduction 567560, StackAmount 10, DurationIndex 9 = 30000 ms). The same five Shocks are cast in both phases, only 92098 differs: before it the Conduction hit of Deluge reads H0 (0 stacks), after it H0 + H0 x (1 + 5 x 0.30) because spell_damage_total is cumulative: ratio after / before = 2 + 1.5 = 3.5, G-19 band 5% of the +150% = 0.075. Spell penetration 823764 and crits off (16255 -100%), the hit at 0 stacks is the conduction_sp0 base (456 of the lot X pass 1 reads). Replaces the held e16 arm, whose aura fixture set 567559 without running its trigger effect (mentor M-10-2)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 808073,
+      "name": "Conjure Thunder Ale (the tankards survive 14.5 min offline and are gone after 15.5 min)",
+      "variant": "logout_expiry",
+      "label_suffix": "logout_expiry",
+      "quote": "Conjured items disappear if logged out for more than 15 minutes.",
+      "trigger_spell": 808073,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "item_count",
+      "fields": {
+        "item": 2000405
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "relog_before_read": {
+        "before_offline_s": 870,
+        "after_offline_s": 930
+      },
+      "observe_source": "Cask-Strength Thunder Ale 2000405 is conjured (item_template Flags 2097154 holds ITEM_FLAG_CONJURED 0x2, read from the slot world database 2026-12-08); Player::_LoadInventory removes a conjured item at login when the time since the stored logout exceeds 15 * MINUTE (PlayerStorage.cpp:6189). Conjure Thunder Ale 808073 conjures the tankards in both phases; before each reading the caster is relogged with the stored logout time moved back 870 s (control) or 930 s (treatment), both inside the 45 s G-19 band of 900 s, and the tankard count after the login is read over the count before the logout (relog_before_read, ADR 1133): 1 (kept) and 0 (removed). Twin of Witch Doctor Brew Cocktail 807076 logout_expiry."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 808073,
+      "name": "Conjure Thunder Ale (a conjured tankard can be drunk)",
+      "variant": "tankard_drink",
+      "label_suffix": "tankard_drink",
+      "quote": "providing the Stormbringer and $ghis:her; allies with something to drink.",
+      "trigger_spell": 808081,
+      "trigger_item": 2000405,
+      "target": "caster",
+      "measure_actor": "caster",
+      "setup_casts": [
+        808073
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 4500,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 808081
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Conjure Thunder Ale 808073 creates item 2000405 (Cask-Strength Thunder Ale, item_template spellid_1 808081 on use, bonding 0: tradeable to allies, read from the slot world database 2026-12-08). The treatment phase casts the spell, then uses one conjured tankard; the control phase uses none: Cask-Strength Thunder Ale 808081 (Effect[0] aura 84 MOD_REGEN 718 + 1, Effect[1] aura 85 MOD_POWER_REGEN 698 + 1, DurationIndex 85) is on the drinker only after the use. Twin of Necromancer Create Frozen Reliquary 803777 restore and Witch Doctor Concoct Rejuvenating Mojo 572415 mojo_heal."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680334,
+      "trigger_spell": 680334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Tempest Aegis (lasts 30 min: held at 29 min 50 s, gone at 30 min 10 s)",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "Lasts $d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 680334
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 1790000,
+      "expiry_wait_ms": 20000,
+      "game_time": {
+        "after": [
+          1710000,
+          1800000
+        ],
+        "expired": [
+          1800000,
+          1890000
+        ]
+      },
+      "observe_source": "Tempest Aegis 680334 (CastingTimeIndex 1 = instant, DurationIndex 30 = 1800000 ms = $d, read from the server DBC): the aura is read 1790000 ms after the cast and again 20000 ms later, present then gone, so the end lies inside the G-19 band of 1800000 ms (+-90000 ms), both reads stamped in game time (the same method as Thunderkeg 807849 keg_ends and Witch Doctor Mojo Cauldron 807908 lasts)."
     }
   ],
   "player_observations": [],
