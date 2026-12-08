@@ -545,6 +545,13 @@ public:
 
 constexpr uint32 SplittingTime = 706130;
 constexpr uint32 CrystalCannonDamageFamilyFlag2 = 0x00001000;
+constexpr uint32 FluxEmitter = 804435;
+
+bool SplittingTimeAddsPrimaryTarget()
+{
+    SpellInfo const* cannon = sSpellMgr->GetSpellInfo(SPELL_CRYSTAL_CANNON_DAMAGE);
+    return cannon && !cannon->Effects[EFFECT_0].ChainTarget;
+}
 
 void ApplySplittingTimeTargetContract(SpellInfo* info)
 {
@@ -559,10 +566,57 @@ void ApplySplittingTimeTargetContract(SpellInfo* info)
         return;
     }
 
-    SpellInfo const* cannon = sSpellMgr->GetSpellInfo(SPELL_CRYSTAL_CANNON_DAMAGE);
-    if (cannon && !cannon->Effects[EFFECT_0].ChainTarget)
+    if (SplittingTimeAddsPrimaryTarget())
         ++effect.BasePoints;
 }
+
+bool FluxEmitterReachesCrystalCannon(Player* player)
+{
+    SpellInfo const* cannon = sSpellMgr->GetSpellInfo(SPELL_CRYSTAL_CANNON_DAMAGE);
+    if (!cannon)
+        return false;
+    for (AuraEffect const* effect : player->GetAuraEffectsByType(SPELL_AURA_ADD_FLAT_MODIFIER))
+        if (effect->GetId() == FluxEmitter && effect->GetMiscValue() == SPELLMOD_JUMP_TARGETS &&
+            effect->IsAffectedOnSpell(cannon))
+            return true;
+    return false;
+}
+
+void SyncSplittingTimeTargets(Player* player)
+{
+    AuraEffect* split = player->GetAuraEffect(SplittingTime, EFFECT_0);
+    if (!split || !SplittingTimeAddsPrimaryTarget())
+        return;
+    int32 const amount = split->GetSpellInfo()->Effects[EFFECT_0].CalcValue(player);
+    split->ChangeAmount(FluxEmitterReachesCrystalCannon(player) ? amount - 1 : amount);
+}
+
+class chronomancer_splitting_time_targets : public UnitScript
+{
+public:
+    chronomancer_splitting_time_targets() : UnitScript("chronomancer_splitting_time_targets", true,
+        {UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE}) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (aura)
+            Sync(unit, aura->GetId());
+    }
+
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
+    {
+        if (application)
+            Sync(unit, application->GetBase()->GetId());
+    }
+
+private:
+    static void Sync(Unit* unit, uint32 spellId)
+    {
+        Player* player = unit ? unit->ToPlayer() : nullptr;
+        if (player && player->getClass() == CLASS_CHRONOMANCER && (spellId == FluxEmitter || spellId == SplittingTime))
+            SyncSplittingTimeTargets(player);
+    }
+};
 
 constexpr uint32 BlackHoleRank1 = 707557;
 constexpr uint32 BlackHoleRank2 = 707743;
@@ -666,6 +720,7 @@ void AddSC_AscensionChronomancerTalents()
 {
     new chronomancer_talent_casts();
     new chronomancer_null_orbs_critical_damage();
+    new chronomancer_splitting_time_targets();
     RegisterSpellScript(spell_ascension_dimensional_divergence);
     RegisterSpellScript(spell_ascension_unmaker_of_realities);
     RegisterSpellScript(spell_ascension_infinite_power);
