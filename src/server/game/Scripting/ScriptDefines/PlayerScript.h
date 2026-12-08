@@ -281,7 +281,6 @@ enum PlayerHook
     PLAYERHOOK_ON_AFTER_TAKE_MAIL_MONEY,
     PLAYERHOOK_ON_AFTER_TRADE_ITEM,
     PLAYERHOOK_ON_AFTER_TRADE_MONEY,
-    PLAYERHOOK_ON_PLAYER_DEATH_STATE_ENTERED,
     PLAYERHOOK_END
 };
 
@@ -328,9 +327,6 @@ protected:
 public:
     // Called when a player dies
     virtual void OnPlayerJustDied(Player* /*player*/) { }
-
-    // Called on the transition from alive to JustDied or Corpse, before death cleanup.
-    virtual void OnPlayerDeathStateEntered(Player* /*player*/) { }
 
     // Called player talent points are calculated
     virtual void OnPlayerCalculateTalentsPoints(Player const* /*player*/, uint32& /*talentPointsForLevel*/) { }

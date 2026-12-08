@@ -1578,27 +1578,7 @@ class coa_mythic_plus_player : public PlayerScript
 public:
     coa_mythic_plus_player() : PlayerScript("coa_mythic_plus_player",
         { PLAYERHOOK_ON_PLAYER_RESURRECT, PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_MAP_CHANGED,
-          PLAYERHOOK_ON_PLAYER_DEATH_STATE_ENTERED, PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT }) { }
-
-    void OnPlayerDeathStateEntered(Player* player) override
-    {
-        Map* map = player->FindMap();
-        if (!Enabled() || !map || !map->IsDungeon() || map->IsRaid())
-            return;
-        std::lock_guard<std::recursive_mutex> guard(g_lock);
-        Run* run = RunFor(map);
-        if (!run || run->state != STATE_RUNNING)
-            return;
-        ++run->deaths;
-        uint32 const penaltyMs = DeathPenaltySeconds() * IN_MILLISECONDS;
-        run->elapsedMs += penaltyMs;
-        run->deathPenaltyMs += penaltyMs;
-        ForEachPlayer(map, [run](Player* p)
-        {
-            SendTimer(p, *run);
-            SendDeaths(p, *run);
-        });
-    }
+          PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT }) { }
 
     bool OnPlayerCanUseChat(Player* player, uint32 type, uint32 language, std::string& message, Player* receiver) override
     {
@@ -1844,8 +1824,33 @@ public:
         return RefusesToFight(target);
     }
 
+    void ChargeDeath(Player* player)
+    {
+        Map* map = player->FindMap();
+        if (!Enabled() || !map || !map->IsDungeon() || map->IsRaid())
+            return;
+        std::lock_guard<std::recursive_mutex> guard(g_lock);
+        Run* run = RunFor(map);
+        if (!run || run->state != STATE_RUNNING)
+            return;
+        uint32 const penaltyMs = DeathPenaltySeconds() * IN_MILLISECONDS;
+        ++run->deaths;
+        run->elapsedMs += penaltyMs;
+        run->deathPenaltyMs += penaltyMs;
+        ForEachPlayer(map, [run](Player* p)
+        {
+            SendTimer(p, *run);
+            SendDeaths(p, *run);
+        });
+    }
+
     void OnUnitDeath(Unit* unit, Unit* /*killer*/) override
     {
+        if (Player* player = unit->ToPlayer())
+        {
+            ChargeDeath(player);
+            return;
+        }
         Creature* creature = unit->ToCreature();
         if (!creature || !Enabled())
             return;
