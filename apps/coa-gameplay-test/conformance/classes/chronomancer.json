@@ -15966,7 +15966,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 520386 Effect[0] aura 42 -> 300157 (Effect[0] aura ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -24 + 1 = -23, RealPointsPerLevel -3.85, DurationIndex 28); spell_proc 520386 (pending rev_20260918_38): family 28 mask 0/1048576/512 (Wand of Time and Artificer's Wand damage), ProcFlags 256, Chance 100. "
+      "observe_source": "Spell.dbc 520386 Effect[0] aura 42 -> 300157 (Effect[0] aura ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -24 + 1 = -23, RealPointsPerLevel -3.85, DurationIndex 28); spell_proc 520386 (rev_20261208_03, owner card Q-ch-11 = A, replacing rev_20260918_38's mask 0/1048576/512): family 28 mask 0/1048576/4628 (Wand of Time, Artificer's Wand, Crystal Cannon 560134 and Shatter Echo, the Elder Wand set of rev_20261126_12461), ProcFlags 256, AttributesMask 2 (PROC_ATTR_TRIGGERED_CAN_PROC), Chance 100. "
     },
     {
       "spell": 520386,
@@ -15998,7 +15998,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 520386 Effect[0] aura 42 -> 300157 (Effect[0] aura ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -24 + 1 = -23, RealPointsPerLevel -3.85, DurationIndex 28); spell_proc 520386 (pending rev_20260918_38): family 28 mask 0/1048576/512 (Wand of Time and Artificer's Wand damage), ProcFlags 256, Chance 100. ",
+      "observe_source": "Spell.dbc 520386 Effect[0] aura 42 -> 300157 (Effect[0] aura ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -24 + 1 = -23, RealPointsPerLevel -3.85, DurationIndex 28); spell_proc 520386 (rev_20261208_03, owner card Q-ch-11 = A, replacing rev_20260918_38's mask 0/1048576/512): family 28 mask 0/1048576/4628 (Wand of Time, Artificer's Wand, Crystal Cannon 560134 and Shatter Echo, the Elder Wand set of rev_20261126_12461), ProcFlags 256, AttributesMask 2 (PROC_ATTR_TRIGGERED_CAN_PROC), Chance 100. ",
       "learn": [
         806204
       ]
