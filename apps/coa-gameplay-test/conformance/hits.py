@@ -16,7 +16,7 @@ from profile import (CASTER, DBC_DIR, OFF_HAND, RANGED_DAMAGE_CLASS, REQUIRES_OF
                      WEAPON_REQUIREMENT_FIELDS, armed,
                      attack_hand, base_steps,
                      caster_stats_from, known_aura_label, measurement, player_fixture, ranged_weapon_spell,
-                     spec_weapon_set, unfit_reason, weapon_set_unfit_reason)
+                     reference_bonus_healing_steps, spec_weapon_set, unfit_reason, weapon_set_unfit_reason)
 from streamed import streamed_texts
 from tooltip import (MIXED_PERIOD, OVER_TICKS, CasterStats, Displayed, ForcedPoints, Readout, Records, Tooltip,
                      UnscaledForcedPoints, Unreadable, mixed_period_reason, period_reading, read_tooltip)
@@ -1700,9 +1700,10 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
     event_filter = None if rank_hit_effect(class_file, rank_id, check) is None else check == 'periodic_total'
     if event_filter is not None and not hostile:
         raise ValueError(f'{RANK_HIT_EFFECTS} {rank_id} splits damage events only, not a {model.kind} hit')
+    healing_power_reads = reference_bonus_healing_steps(armed_file, model.displayed)
     parts = []
     for part, performed in enumerate(shares):
-        steps = (learn + [dict(step) for step in target]
+        steps = (learn + healing_power_reads + [dict(step) for step in target]
                  + required_target_health_steps(hit.facts)
                  + with_cast_aura_reads(cast_steps(hit.facts, rank_id, cast_target, interval, performed,
                                                    cast_fixtures), cast_read_auras)

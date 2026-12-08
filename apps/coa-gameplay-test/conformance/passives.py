@@ -928,6 +928,10 @@ def plan_probes(class_file: dict, records: Records, effect: PassiveEffect, plan:
             if plan.metric == 'spell_effect_value' and (target.spell_id, plan.fields['effect']) in disabled:
                 reason = UNMODELLED + (f'effect {plan.fields["effect"]} of target {target.spell_id} is disabled by a '
                                        'server correction (class file disabled_foreign_effects)')
+            elif plan.metric == 'spell_effect_value' and effect_removed(class_file, {target.spell_id},
+                                                                        plan.fields['effect']):
+                reason = (UNMODELLED
+                          + f'effect {plan.fields["effect"]} of target {target.spell_id} is an {REMOVED_EFFECT}')
             elif plan.metric == 'spell_effect_value' and not records.field(
                     'Spell', target.spell_id, f'Effect[{plan.fields["effect"]}]'):
                 reason = UNMODELLED + f'target {target.spell_id} has no effect {plan.fields["effect"]}'

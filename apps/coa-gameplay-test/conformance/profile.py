@@ -6,8 +6,8 @@ import re
 from typing import Mapping
 
 from classes import PROGRESSION_HEADER, reached_class_ranks
-from tooltip import (BONUS_HEALING, BONUS_HEALING_READER, DAMAGE_MULTIPLIER_READER, MAX_MANA_VARIABLE,
-                     SKILL_PER_LEVEL, TOKEN_READS, CasterStats)
+from tooltip import (BONUS_HEALING, BONUS_HEALING_READER, DAMAGE_MULTIPLIER_READER, KNOWN_AURA_FACTORS,
+                     MAX_MANA_VARIABLE, SKILL_PER_LEVEL, TOKEN_READS, CasterStats)
 
 CLASSES_DIR = Path(__file__).resolve().parent / 'classes'
 FIXTURE_CLASSES_DIR = Path(__file__).resolve().parent / 'fixtures' / 'classes'
@@ -498,11 +498,14 @@ def bonus_healing_label(class_file: dict) -> str | None:
 
 
 def character_of(class_file: dict, skills: dict[int, float]) -> dict:
+    reads = token_reads(class_file)
     return {'level': class_file['level'], 'skills': skills, 'weapon_subclass': weapon_subclass(class_file),
             'race': class_file.get('race'), 'class_id': class_file.get('class_id'),
-            'token_reads': token_reads(class_file), 'readers': frozenset(tooltip_readers(class_file)),
+            'token_reads': reads, 'readers': frozenset(tooltip_readers(class_file)),
             'replacement_ranks': reached_class_ranks(class_file.get('dbc_dir', DBC_DIR), PROGRESSION_HEADER,
-                                                     class_file)}
+                                                     class_file),
+            'known_auras': (frozenset(class_file.get('known_auras', [])) if KNOWN_AURA_FACTORS in reads
+                            else frozenset())}
 
 
 def caster_stats_from(measured: Mapping[str, float], class_file: dict,
@@ -526,9 +529,21 @@ def max_mana_steps(texts) -> list[dict]:
     return [measurement(MAX_MANA_LABEL, CASTER, 'max_power', power=POWER_MANA)]
 
 
-def bonus_healing_steps(class_file: dict, texts) -> list[dict]:
+def reader_healing_power_steps(class_file: dict) -> list[dict]:
     label = bonus_healing_label(class_file)
-    if label is None or not any(BONUS_HEALING_TOKEN.search(text) for text in texts):
+    if label is None:
         return []
     school = tooltip_readers(class_file)[BONUS_HEALING_READER]['school']
     return [measurement(label, CASTER, 'healing_power', school=school)]
+
+
+def bonus_healing_steps(class_file: dict, texts) -> list[dict]:
+    if not any(BONUS_HEALING_TOKEN.search(text) for text in texts):
+        return []
+    return reader_healing_power_steps(class_file)
+
+
+def reference_bonus_healing_steps(class_file: dict, texts) -> list[dict]:
+    if bonus_healing_label(class_file) not in class_file.get('reference_stats', {}):
+        return []
+    return bonus_healing_steps(class_file, texts)

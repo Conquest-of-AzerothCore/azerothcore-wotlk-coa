@@ -1238,12 +1238,14 @@ class DisabledForeignEffectProbeTest(unittest.TestCase):
         def field(self, table_name, identity, name):
             return 64
 
-    def probes(self, disabled, effect=1):
+    def probes(self, disabled, effect=1, removed=()):
         from passives import PassiveEffect, plan_probes
         passive = PassiveEffect(spell_id=42, effect=0, aura=108, misc=0, misc_b=0, family='P1', token=None, plans=(),
                                 targets=(PassiveTarget(self.TARGET_SPELL, 'Target', True, True),), reason='')
         class_file = {'disabled_foreign_effects': [{'spell': spell, 'effect': index, 'reason': 'seeded'}
-                                                   for spell, index in disabled]}
+                                                   for spell, index in disabled],
+                      'removed_own_effects': [{'spell': spell, 'effect': index, 'reason': 'seeded'}
+                                              for spell, index in removed]}
         return plan_probes(class_file, self.EveryEffectExists(), passive,
                            MetricPlan('spell_effect_value', {'effect': effect}, 'add'))
 
@@ -1255,9 +1257,13 @@ class DisabledForeignEffectProbeTest(unittest.TestCase):
     def test_without_the_entry_the_target_effect_is_read(self):
         for disabled in (set(), {(self.TARGET_SPELL, 2)}, {(self.TARGET_SPELL + 1, 1)}):
             with self.subTest(disabled=disabled):
-                (probe,) = self.probes(disabled)
+                (probe,) = self.probes(disabled, removed=disabled)
                 self.assertEqual(probe.reason, '')
                 self.assertEqual(probe.fields, {'effect': 1, 'spell': self.TARGET_SPELL})
+
+    def test_a_removed_target_effect_is_not_read(self):
+        (probe,) = self.probes(set(), removed={(self.TARGET_SPELL, 1)})
+        self.assertEqual(probe.reason, f'unmodelled: effect 1 of target {self.TARGET_SPELL} is an ' + REMOVED_EFFECT)
 
 
 
