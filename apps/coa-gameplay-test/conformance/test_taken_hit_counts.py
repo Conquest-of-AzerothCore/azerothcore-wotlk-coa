@@ -263,6 +263,50 @@ class CountsJudgeTests(unittest.TestCase):
             behaviour_scenario(CLASS_FILE, capped_entry(arms=[{'name': 'control', 'absorb': 'none', 'strikes': 0}]))
 
     @NEEDS_DBC
+    def test_a_sum_band_holds_the_total_over_the_judged_trials_of_an_arm_not_each_trial(self):
+        arms = [{'name': 'one', 'casts': [[804823, 'caster']], 'strikes': 1, 'counts': {'pain': 0},
+                 'sum_bands': {'blast': [400, 410]}}]
+        scenario, [expectation] = behaviour_scenario(CLASS_FILE, leech_entry(arms=arms, rising=[], equal=[]))
+        run.validate(scenario)
+        self.assertEqual(expectation.model['arms'][0]['sum_bands'], {'blast': [400.0, 410.0]})
+        self.assertNotIn('bands', expectation.model['arms'][0])
+        self.assertIn('the sum over the judged trials of each arm must also read one blast 400 to 410',
+                      scenario['contract'])
+        spread = {'one': [{'hits': 1, 'blast': 150}, {'hits': 1, 'blast': 255}]}
+        self.assertEqual(counts_verdict(expectation, spread).status, 'ok')
+        for total in (399, 411):
+            with self.subTest(total=total):
+                low = {'one': [{'hits': 1, 'blast': 200}, {'hits': 1, 'blast': total - 200}]}
+                verdict = counts_verdict(expectation, low)
+                self.assertEqual(verdict.status, 'alert')
+                self.assertIn(f'blast {total} over 2 judged trials (must be 400 to 410)', verdict.explanation)
+
+    @NEEDS_DBC
+    def test_the_sum_covers_only_the_judged_trials(self):
+        arms = [{'name': 'one', 'casts': [[804823, 'caster']], 'strikes': 1, 'counts': {'pain': 0},
+                 'sum_bands': {'blast': [100, 110]}}]
+        _, [expectation] = behaviour_scenario(CLASS_FILE, leech_entry(arms=arms, rising=[], equal=[], trials=4))
+        trials = {'one': [{'hits': 1, 'blast': 100}, {'hits': 0, 'blast': 900}, {'hits': 1, 'blast': 5},
+                          {'hits': 0, 'blast': 900}]}
+        self.assertEqual(counts_verdict(expectation, trials).status, 'ok')
+
+    @NEEDS_DBC
+    def test_an_entry_without_sum_bands_keeps_its_model(self):
+        _, [expectation] = behaviour_scenario(CLASS_FILE, leech_entry())
+        self.assertTrue(all('sum_bands' not in arm for arm in expectation.model['arms']))
+
+    @NEEDS_DBC
+    def test_a_sum_band_reversed_unknown_on_a_state_or_without_the_counts_judge_is_refused(self):
+        for bands in ({'blast': [411, 400]}, {'missing': [0, 1]}, {'pain': [0, 1]}):
+            arms = [{'name': 'one', 'casts': [[804823, 'caster']], 'strikes': 1, 'counts': {'hits': 1},
+                     'sum_bands': bands}]
+            with self.subTest(bands=bands), self.assertRaises(ValueError):
+                behaviour_scenario(CLASS_FILE, leech_entry(arms=arms, rising=[], equal=[]))
+        with self.assertRaises(ValueError):
+            behaviour_scenario(CLASS_FILE, capped_entry(
+                arms=[{'name': 'control', 'absorb': 'none', 'sum_bands': {'blast': [0, 1]}}]))
+
+    @NEEDS_DBC
     def test_counts_without_reads_or_naming_an_unknown_read_is_refused(self):
         for broken in (reflect_entry(count_reads={}), reflect_entry(count_total=['missing']),
                        reflect_entry(rising=['missing']), reflect_entry(judge='absorb'),

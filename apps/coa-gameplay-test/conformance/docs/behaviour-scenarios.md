@@ -1869,6 +1869,11 @@ needs a magic-class strike: a melee-class spell goes to `MeleeSpellHitResult`, w
   arm's `counts` exactly, `equal` pairs equal, and `rising` reads rise strictly from arm to arm in the listed order.
   Fewer than half the trials judged in an arm leaves the verdict `unmeasured`. Felbane 525001 (reflected strikes),
   Warlock Training 560641 (critical strikes under Crippling Pain), Tyrannical Resolve 804823 (closing leech).
+  An arm `bands` (`{name: [low, high]}`) holds the delta of a read, not counted exactly, inside the edges in every
+  judged trial. An arm `sum_bands` (same shape; ADR 1646, provisional) holds the sum over the arm's judged trials
+  instead, so a chance spread over many short trials is judged by its pooled total and not trial by trial; a state
+  read has no sum. Both refuse a read the arm counts exactly. Stormcloak 804833 `half_counts`: the absorbed total of
+  the half-damage hits.
 
 The control arm is the negative arm: without the talent nothing is absorbed or reduced.
 

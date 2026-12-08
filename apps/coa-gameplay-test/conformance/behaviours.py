@@ -9186,6 +9186,7 @@ class TakenArm:
     counts: tuple[tuple[str, int], ...] = ()
     require: tuple[tuple[str, int], ...] = ()
     bands: tuple[tuple[str, float, float], ...] = ()
+    sum_bands: tuple[tuple[str, float, float], ...] = ()
 
 
 TAKEN_HIT_AURA_CASTERS = (TARGET,)
@@ -9590,12 +9591,14 @@ def taken_extension_validate(spec: TakenHitSpec):
             raise ValueError(f'{spec.spell} taken_hit count read {name!r} needs a new name and a metric')
     stated = set(spec.count_total) | set(spec.rising) | {name for pair in spec.equal for name in pair}
     stated |= {name for arm in spec.arms for name, _ in (*arm.counts, *arm.require)}
-    stated |= {name for arm in spec.arms for name, _, _ in arm.bands}
+    stated |= {name for arm in spec.arms for name, _, _ in (*arm.bands, *arm.sum_bands)}
     if any(not counting or low > high or name in dict(arm.counts) or name in dict(arm.require)
-           for arm in spec.arms for name, low, high in arm.bands):
-        raise ValueError(f'{spec.spell} taken_hit arm bands go with the counts judge, as a low edge not above its '
-                         f'high edge, on a read the arm does not count exactly')
+           for arm in spec.arms for name, low, high in (*arm.bands, *arm.sum_bands)):
+        raise ValueError(f'{spec.spell} taken_hit arm bands and sum_bands go with the counts judge, as a low edge not '
+                         f'above its high edge, on a read the arm does not count exactly')
     states = {name for name, fields in spec.count_reads if dict(fields).get('state')}
+    if any(name in states for arm in spec.arms for name, _, _ in arm.sum_bands):
+        raise ValueError(f'{spec.spell} taken_hit arm sum_bands sum count reads, not the state reads {sorted(states)}')
     if any(name not in states for arm in spec.arms for name, _ in arm.require) or states & set(spec.count_total):
         raise ValueError(f'{spec.spell} taken_hit arm requirements name state reads, which count_total leaves out')
     if not stated <= set(names) or any(len(set(pair)) != 2 for pair in spec.equal) or (
@@ -9786,6 +9789,7 @@ def taken_counts_expectation(spec: TakenHitSpec, entry, label: str) -> Expectati
     arms = [{'name': arm.name, 'strikes': taken_arm_strikes(spec, arm), 'counts': dict(arm.counts),
              **({'require': dict(arm.require)} if arm.require else {}),
              **({'bands': {name: [low, high] for name, low, high in arm.bands}} if arm.bands else {}),
+             **({'sum_bands': {name: [low, high] for name, low, high in arm.sum_bands}} if arm.sum_bands else {}),
              'marks': {str(mark): {name: taken_hit_mark(spec, arm.name, mark, name) for name in names}
                        for mark in ('start', *range(1, spec.trials + 1))}} for arm in spec.arms]
     model = {'kind': 'taken_counts', 'arms': arms, 'trials': spec.trials,
@@ -9813,6 +9817,10 @@ def taken_counts_contract(spec: TakenHitSpec) -> str:
         text += '; each judged trial must also read ' + '; '.join(
             f'{arm.name} ' + ', '.join(f'{name} {low:g} to {high:g}' for name, low, high in arm.bands)
             for arm in spec.arms if arm.bands)
+    if any(arm.sum_bands for arm in spec.arms):
+        text += '; the sum over the judged trials of each arm must also read ' + '; '.join(
+            f'{arm.name} ' + ', '.join(f'{name} {low:g} to {high:g}' for name, low, high in arm.sum_bands)
+            for arm in spec.arms if arm.sum_bands)
     if spec.rising:
         text += f'; every judged {", ".join(spec.rising)} rises strictly from arm to arm in the listed order'
     if spec.equal:
@@ -9831,7 +9839,8 @@ def taken_arm(raw: dict) -> TakenArm:
     unknown = set(raw) - {'name', 'auras', 'casts', 'after_casts', 'absorb', 'share_pct', 'debt_removed_pct',
                           'strikes', 'opening_casts', 'select', 'select_settle_ms', 'checks', 'reduction',
                           'returned_pct', 'refresh', 'learn', 'unlearn', 'transfer_pct', 'striker_casts',
-                          'opening_settle_ms', 'prime_gap_ms', 'cap_pct', 'counts', 'require', 'bands'}
+                          'opening_settle_ms', 'prime_gap_ms', 'cap_pct', 'counts', 'require', 'bands',
+                          'sum_bands'}
     if unknown:
         raise ValueError(f'taken_hit arm fields {sorted(unknown)} are not known')
     return TakenArm(raw['name'], tuple((int(aura[0]), int(aura[1]), *(str(by) for by in aura[2:]))
@@ -9851,7 +9860,9 @@ def taken_arm(raw: dict) -> TakenArm:
                     None if raw.get('prime_gap_ms') is None else int(raw['prime_gap_ms']), int(raw.get('cap_pct', 0)),
                     tuple((str(name), int(count)) for name, count in raw.get('counts', {}).items()),
                     tuple((str(name), int(value)) for name, value in raw.get('require', {}).items()),
-                    tuple((str(name), float(low), float(high)) for name, (low, high) in raw.get('bands', {}).items()))
+                    tuple((str(name), float(low), float(high)) for name, (low, high) in raw.get('bands', {}).items()),
+                    tuple((str(name), float(low), float(high))
+                          for name, (low, high) in raw.get('sum_bands', {}).items()))
 
 
 def absorb_term(raw: dict) -> AbsorbTerm:
