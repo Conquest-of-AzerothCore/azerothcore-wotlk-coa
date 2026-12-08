@@ -2970,6 +2970,9 @@ Options with a module:
   strike (ADR 0735)
 - [`expiry_below_after`](metric_delta_options/expiry_below_after.md): the expired reading judged below the after
   reading and at or above its floor, for a decay without a stated rate (ADR 0738)
+- [`before_at_least`](metric_delta_options/before_at_least.md): the before reading judged as at least a floor at or
+  below `before_expected`, the mirror of `after_at_least`, for a before value the tooltip does not state (ADR 1673,
+  provisional)
 - [`refill_power_after_setup_casts`](metric_delta_options/refill_power_after_setup_casts.md): the caster's power set to
   `cast_power` after every setup cast, refused for a claim about a resource (ADR 1207)
 - [`summoned_pet_power`](metric_delta_options/summoned_pet_power.md): the current pet's power set after the last setup

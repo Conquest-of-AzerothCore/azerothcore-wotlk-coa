@@ -17812,6 +17812,44 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "520936 DurationIndex 32 = 6000 ms (SpellDuration.dbc); the roll is forced to 100 % (forced_roll); the remaining duration is read 1900 ms after the Unmake cast (its last periodic tick refreshes the buff)."
+    },
+    {
+      "spell": 561310,
+      "name": "Resynchronization blocks health regeneration (no gain in 5 s with 561388, a gain without)",
+      "kind": "metric_delta",
+      "variant": "resync_no_regen",
+      "label_suffix": "resync_no_regen",
+      "quote": "Upon removal, they are resynced, preventing them from regenerating their health for $561388d.",
+      "trigger_spell": 806291,
+      "learn": [
+        806291
+      ],
+      "gate_spell": 561310,
+      "gate_timing": "start",
+      "target": "caster",
+      "measure_actor": "caster",
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "after_auras": [
+        [
+          561388,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "health",
+      "fields": {},
+      "before_at_least": 5001,
+      "before_expected": 5001,
+      "expected": 5000,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561388 Effect[0] aura 294 MiscValue -2 (POWER_HEALTH): Player::RegenerateHealth returns while it is held (Player.cpp:2130-2132). Caster at 5000 of 10000, out of combat, Aeon of Resilience 806291 as a neutral self cast; before phase (no 561388) the caster gains health (at least 1), after phase (561388 set by the caster, 6000 ms) it stays at 5000 through 5000 ms."
     }
   ],
   "player_observations": [],

@@ -4155,7 +4155,8 @@ def judged_metric_delta(base: Verdict, run: Run, model: dict) -> Verdict:
     if 'expected_ratio' in model:
         return metric_ratio_verdict(base, model, before, after, before_expected, float(model['expected_ratio']),
                                     tolerance)
-    before_ok = abs(before - before_expected) <= tolerance
+    floor = model.get('before_at_least')
+    before_ok = before >= float(floor) if floor is not None else abs(before - before_expected) <= tolerance
     at_least = model.get('after_at_least')
     at_most = model.get('after_at_most')
     after_ok = after >= float(at_least) if at_least is not None else abs(after - expected) <= tolerance
@@ -4179,8 +4180,9 @@ def judged_metric_delta(base: Verdict, run: Run, model: dict) -> Verdict:
     after_text = f'at least {float(at_least):g}' if at_least is not None else f'{expected:g}'
     if at_most is not None:
         after_text += f' and at most {float(at_most):g}'
+    before_text = f'at least {float(floor):g}' if floor is not None else f'{before_expected:g}'
     explanation = (f'{model["metric"]} measured {before:g} before the learn (expected '
-                   f'{before_expected:g}) and {after:g} after (expected {after_text}); match within '
+                   f'{before_text}) and {after:g} after (expected {after_text}); match within '
                    f'{tolerance:g} required' + expired_explanation)
     explanation += (', wide enough to absorb IEEE-754 float32 round-trip noise on a ratio metric '
                     '(observed ~1e-7) but far below any real defect in this family of checks, with no '
