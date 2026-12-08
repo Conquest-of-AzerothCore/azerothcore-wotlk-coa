@@ -23,7 +23,6 @@ namespace BossControl
         std::uint8_t modes = DungeonMode::All;
     };
 
-    // A boss without rows keeps the default rules on every mode; a boss with rows has no rule on a mode none covers.
     inline Rules SelectRules(std::vector<Rules> const& rows, std::uint8_t mode)
     {
         if (rows.empty())
