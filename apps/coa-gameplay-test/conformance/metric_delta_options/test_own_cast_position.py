@@ -59,7 +59,7 @@ class OwnCastPositionTests(unittest.TestCase):
         clause = 'You may speak to an Innkeeper in a different place to change your home location.'
 
         def inn_verdict(item):
-            _, [expectation] = self.built(item)
+            _, expectation = self.built(item)
             values = {expectation.model['before_label']: -8949.95, expectation.model['after_label']: -9458.0,
                       '583403 binder_activate start x before': -9498.0, '583403 binder_activate start x after': -9498.0}
             return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
