@@ -2710,6 +2710,61 @@
       ],
       "after_at_least": 32000,
       "after_at_most": 33800
+    },
+    {
+      "spell": 572303,
+      "name": "Calm the Storm (depletes 10 Static)",
+      "kind": "metric_delta",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 10 Static",
+      "trigger_spell": 572303,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          706668,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          8599,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 90,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "DBC 572303: CasterAuraSpell 706668 (Static at least 10); cost rule {16, 572303, 572303, 803102, 10, Fixed} in AscensionCustomResourceData.h (lane F F-17, mentor M-7-3; lot X measured 100 -> 100 before it, fix note 01). Static 100 from the phase aura, read after the cast.",
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      }
     }
   ],
   "player_observations": [],
