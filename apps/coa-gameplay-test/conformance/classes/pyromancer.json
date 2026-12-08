@@ -65458,7 +65458,10 @@
       "interrupt_spell": 800808,
       "cast_spell": 800808,
       "channel_spell": 12051,
-      "duration_mod_effect": 1,
+      "talent_arm": {
+        "effect": 1,
+        "source": "707126 Effect[1] aura 107 SPELLMOD_DURATION BP 999+1 = +1000 ms on mask word 0 = 8 (800808 SpellFamilyFlags[0])"
+      },
       "observe_source": "800808 DurationIndex 28 = 5000 ms; 707126 Effect[1] aura 107 SPELLMOD_DURATION BP 999+1 = +1000 ms on mask word 0 = 8 (800808 SpellFamilyFlags[0]): locked before and free after 6000 ms."
     },
     {

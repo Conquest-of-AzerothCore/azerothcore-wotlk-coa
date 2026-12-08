@@ -547,7 +547,8 @@ def generate(class_id: int, out: Path, spells: list[int] | None = None, procs: l
     chosen_learned_hits = learned_hit_entries(class_file, learned_hits) \
         if everything or learned_hits is not None else []
     generated_passives: set[int] = set()
-    skipped_ranks = (ranks_above_level(dbc_dir, class_file['class_id'], PROGRESSION_HEADER, class_file['level'])
+    skipped_ranks = (ranks_above_level(dbc_dir, class_file['class_id'], PROGRESSION_HEADER, class_file['level'],
+                                       code_rank_chains(dbc_dir, class_file))
                      if skip_ranks_above_level(class_file) else frozenset())
     if everything or spells is not None:
         for spell in selected_spells(class_file, dbc_dir, spells):

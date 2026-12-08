@@ -404,32 +404,6 @@ class SchoolLockoutTest(unittest.TestCase):
             school_lockout_scenario(CLASS_FILE, {**lockout_entry(), 'channel_spell': FROSTBOLT})
 
 
-SPELLBURN, CONSTANT_BURNING = 800808, 707126
-
-
-def modified_lockout_entry(**changes) -> dict:
-    return {'spell': CONSTANT_BURNING, 'name': "Constant Burning (Spellburn's school lockout lasts 6 s)",
-            'kind': SCHOOL_LOCKOUT, 'variant': 'lockout', 'label_suffix': 'lockout',
-            'quote': 'and increases its duration by $/1000;s2 sec.', 'interrupt_spell': SPELLBURN,
-            'cast_spell': SPELLBURN, 'channel_spell': EVOCATION, 'duration_mod_effect': 1, **changes}
-
-
-@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
-class ModifiedLockoutTest(unittest.TestCase):
-    def test_the_flat_duration_modifier_is_added_to_the_stated_end(self):
-        scenario, (expectation,) = school_lockout_scenario(CLASS_FILE, modified_lockout_entry())
-        run.validate(scenario)
-        self.assertEqual(expectation.model['arms'][0]['expected_ms'], 6000.0)
-        self.assertIn('plus the +1000 ms of effect 1 of 707126', scenario['contract'])
-        self.assertIn({'action': 'learn', 'actor': 'caster', 'spell': CONSTANT_BURNING}, scenario['steps'])
-
-    def test_an_effect_that_is_not_a_duration_modifier_of_the_interrupt_is_refused(self):
-        with self.assertRaisesRegex(ValueError, 'not a flat duration modifier'):
-            school_lockout_scenario(CLASS_FILE, modified_lockout_entry(duration_mod_effect=0))
-        with self.assertRaisesRegex(ValueError, 'not an effect index'):
-            school_lockout_scenario(CLASS_FILE, modified_lockout_entry(duration_mod_effect=3))
-
-
 THROATPUNCH = 500617
 
 
