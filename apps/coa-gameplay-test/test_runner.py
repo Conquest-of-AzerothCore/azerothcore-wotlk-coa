@@ -355,6 +355,13 @@ class RunnerTests(unittest.TestCase):
         self.assert_step_rejected({'action': 'set_combat_avoidance', 'actor': 'caster', 'dodge': 10,
                                    'rejected': True})
 
+    def test_clear_diminishing_takes_its_actor_and_an_optional_scenario_unit_target(self):
+        self.assert_step_validates({'action': 'clear_diminishing', 'actor': 'caster'})
+        self.assert_step_validates({'action': 'clear_diminishing', 'actor': 'caster', 'target': 'target'})
+        self.assert_step_rejected({'action': 'clear_diminishing'})
+        self.assert_step_rejected({'action': 'clear_diminishing', 'actor': 'caster', 'group': 5})
+        self.assert_step_rejected({'action': 'clear_diminishing', 'actor': 'caster', 'target': 'nobody'})
+
     def test_ignore_gcd_is_a_boolean_on_a_player_cast(self):
         step = {'action': 'cast', 'actor': 'caster', 'spell': 116, 'target': 'target', 'ignore_gcd': True}
         self.assert_step_validates(step)

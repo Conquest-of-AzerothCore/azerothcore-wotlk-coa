@@ -387,6 +387,10 @@ int32 GetDiminishingReturnsLimitDuration(DiminishingGroup group, SpellInfo const
     if (spellproto->SpellFamilyName == 33 && spellproto->Id == 570125)
         return 8 * IN_MILLISECONDS;
 
+    // Skull Smash's tooltip specifies eight seconds against players, before diminishing returns.
+    if (spellproto->SpellFamilyName == 18 && spellproto->Id == 560532)
+        return 8 * IN_MILLISECONDS;
+
     // Explicit diminishing duration
     switch (spellproto->SpellFamilyName)
     {

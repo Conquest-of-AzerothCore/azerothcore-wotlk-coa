@@ -116,6 +116,54 @@ class SummonedPetGenerationTests(unittest.TestCase):
         self.assertNotIn('pet_auras', plain_expectation.model[summoned_pet.NAME])
         self.assertNotIn('set on it', plain['contract'])
 
+    def test_pet_health_is_set_on_the_pet_in_each_phase_before_the_trigger(self):
+        scenario, [expectation] = behaviour_scenario(knight(), cast_entry(**{summoned_pet.NAME: {
+            **OPTION, 'pet_attack_ms': 3000, 'pet_health': [500]}}))
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        healths = indices(steps, 'set_health', pet=True)
+        triggers = indices(steps, 'cast', spell=TRIGGER)
+        self.assertEqual(len(healths), 2)
+        self.assertEqual(len(triggers), 2)
+        summon = indices(steps, 'cast', spell=SUMMON)[0]
+        for health, trigger in zip(healths, triggers):
+            self.assertLess(summon, health)
+            self.assertLess(health, trigger)
+            self.assertEqual(steps[health], {'action': 'set_health', 'actor': CASTER, 'value': 500, 'pet': True})
+        self.assertLess(triggers[0], healths[1])
+        self.assertEqual(expectation.model[summoned_pet.NAME]['pet_health'], [500])
+        self.assertIn("the pet's health is set to 500 (set_health with pet)", scenario['contract'])
+
+    def test_pet_health_with_a_maximum_sets_both(self):
+        scenario, [expectation] = behaviour_scenario(knight(), cast_entry(**{summoned_pet.NAME: {
+            **OPTION, 'pet_attack_ms': 3000, 'pet_health': [500, 2000]}}))
+        steps = scenario['steps']
+        for health in indices(steps, 'set_health', pet=True):
+            self.assertEqual(steps[health], {'action': 'set_health', 'actor': CASTER, 'value': 500, 'maximum': 2000,
+                                             'pet': True})
+        self.assertEqual(expectation.model[summoned_pet.NAME]['pet_health'], [500, 2000])
+        self.assertIn('set to 500 of a maximum set to 2000', scenario['contract'])
+
+    def test_pet_health_under_attack_swings_precedes_each_pet_attack(self):
+        scenario, _ = behaviour_scenario(knight(), slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_health': [500]}}))
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        healths = indices(steps, 'set_health', pet=True)
+        attacks = indices(steps, 'attack', pet=True)
+        self.assertEqual(len(healths), 2)
+        for health, attack in zip(healths, attacks):
+            self.assertLess(health, attack)
+
+    def test_pet_health_only_adds_its_set_health_step(self):
+        plain, [plain_expectation] = behaviour_scenario(knight(), cast_entry())
+        with_health, _ = behaviour_scenario(knight(), cast_entry(**{summoned_pet.NAME: {
+            **OPTION, 'pet_attack_ms': 3000, 'pet_health': [500]}}))
+        self.assertEqual([step for step in with_health['steps']
+                          if not (step['action'] == 'set_health' and step.get('pet'))], plain['steps'])
+        self.assertEqual(indices(plain['steps'], 'set_health', pet=True), [])
+        self.assertNotIn('pet_health', plain_expectation.model[summoned_pet.NAME])
+        self.assertNotIn("pet's health", plain['contract'])
+
     def test_without_the_option_the_scenario_is_unchanged(self):
         entry = slap_entry()
         del entry[summoned_pet.NAME]
@@ -138,6 +186,10 @@ class SummonedPetGenerationTests(unittest.TestCase):
                    slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_auras': [[HIT_CHANCE, 0]]}}),
                    slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_auras': [[HIT_CHANCE, 1, 'caster']]}}),
                    slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_auras': [[HIT_CHANCE, 1], [HIT_CHANCE, 2]]}}),
+                   slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_health': []}}),
+                   slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_health': [0]}}),
+                   slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_health': [500, 400]}}),
+                   slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_health': [500, 600, 700]}}),
                    slap_entry(target='caster', attack_swings=0, **{summoned_pet.NAME: {**OPTION,
                                                                                       'pet_attack_ms': 3000}}))
         for entry in refused:

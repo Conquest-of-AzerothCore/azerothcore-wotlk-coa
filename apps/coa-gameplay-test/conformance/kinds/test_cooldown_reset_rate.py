@@ -357,3 +357,56 @@ class CooldownResetRateTwoRateTests(unittest.TestCase):
         self.assertNotIn('control_chance_pct', expectation.model)
         self.assertNotIn('control_minimum_trials', expectation.model)
         self.assertNotIn('disjoint G-20', scenario['contract'])
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CooldownResetRatePrimeCastTests(unittest.TestCase):
+    PRIMED = {**ENTRY, 'casts': 800, 'parts': 4, 'trial_casts': True, 'prime_casts': [ENTRY['reset_spell']],
+              'prime_wait_ms': 1600}
+
+    def judged(self, resets: float, control_resets: float):
+        from kinds.cooldown_reset_rate import POOLED_JUDGE
+        _, [expectation] = behaviour_scenario(load_fixture_class_file(23), self.PRIMED)
+        reads = expectation.model['reads']
+        runs = [FakeRun({reads['control hits']: 200.0, reads['control resets']: control_resets,
+                         reads['treatment hits']: 1000.0, reads['treatment resets']: control_resets + resets})
+                for _ in range(4)]
+        return POOLED_JUDGE(base_verdict(expectation), runs, expectation.model)
+
+    def test_every_trigger_cast_follows_a_fixture_reset_and_a_cast_of_each_prime(self):
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), self.PRIMED)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        triggers = [index for index, step in enumerate(steps)
+                    if step['action'] == 'cast' and step['spell'] == ENTRY['trigger_spell']]
+        self.assertEqual(len(triggers), 1000)
+        for index in triggers:
+            self.assertEqual([(step['action'], step.get('spell')) for step in steps[index - 3:index]],
+                             [('reset_cooldown', 533236), ('cast', 533236), ('wait', None)])
+            self.assertEqual(steps[index - 1]['ms'], 1600)
+        self.assertEqual(expectation.model['fixture_resets'], {'control': 200, 'treatment': 800})
+        self.assertIn('so they are on cooldown when', scenario['contract'])
+
+    def test_the_fixture_packets_of_a_primed_reset_spell_are_subtracted(self):
+        self.assertEqual(self.judged(40.0 + 800.0, control_resets=200.0).status, 'ok')
+        self.assertEqual(self.judged(40.0 + 800.0, control_resets=199.0).status, 'alert')
+
+    def test_a_prime_that_is_not_the_reset_spell_adds_no_fixture_packets(self):
+        entry = {**self.PRIMED, 'prime_casts': [FLAT_COST_TRIGGER]}
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), entry)
+        self.assertNotIn('fixture_resets', expectation.model)
+        self.assertIn({'action': 'learn', 'actor': 'caster', 'spell': FLAT_COST_TRIGGER}, scenario['steps'])
+
+    def test_prime_casts_need_trial_casts_a_wait_and_spells_other_than_the_trigger(self):
+        bad = [{**self.PRIMED, 'trial_casts': False}, {**self.PRIMED, 'prime_wait_ms': 0},
+               {key: value for key, value in self.PRIMED.items() if key != 'prime_wait_ms'},
+               {**self.PRIMED, 'prime_casts': []}, {**self.PRIMED, 'prime_casts': [ENTRY['trigger_spell']]},
+               {**self.PRIMED, 'prime_casts': [533236, 533236]}, {**ENTRY, 'prime_wait_ms': 1600}]
+        for entry in bad:
+            with self.subTest(entry=entry), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), entry)
+
+    def test_without_prime_casts_no_prime_step_is_added(self):
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23), ENTRY)
+        self.assertFalse(any(step.get('label') == 'prime' for step in scenario['steps']))
+        self.assertNotIn('on cooldown when', scenario['contract'])

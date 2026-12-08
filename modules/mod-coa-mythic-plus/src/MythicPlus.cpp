@@ -154,6 +154,7 @@ namespace
     // dungeons show 2191077's Rallying Cry 2191074 and 2191080.
     constexpr uint32 AFFIX_AVENGER = 80044;
     constexpr uint32 AFFIX_PACK_TACTICS = 80054;
+    constexpr uint32 SPELL_PACK_TACTICS_ALLIES = 80055;
     constexpr std::array<uint32, 3> AVENGER_BY_EXPANSION = { 2191077, 2191078, 2191079 };
 
     struct Run
@@ -519,7 +520,7 @@ namespace
     float WingForcesFactor(uint32 lfgId)
     {
         std::istringstream in(sConfigMgr->GetOption<std::string>("MythicPlus.Forces.WingFactor",
-            "3320:0.626 2038:1.333"));
+            "3320:0.626 2038:1.333 2032:1.05"));
         std::string pair;
         while (in >> pair)
         {
@@ -698,6 +699,7 @@ namespace
         for (uint32 affix : run.affixes)
             if (uint32 spell = PlayerAffixSpell(affix))
                 player->RemoveAurasDueToSpell(spell);
+        player->RemoveOwnedAura(SPELL_PACK_TACTICS_ALLIES, player->GetGUID());
     }
 
     // ---------------------------------------------------------------- wings
