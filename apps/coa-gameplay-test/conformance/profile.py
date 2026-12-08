@@ -2,6 +2,7 @@ from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
+import pickle
 import re
 from typing import Mapping
 
@@ -87,6 +88,7 @@ def probe_aura_label(spell_id: int) -> str:
 CLAUSE_LEDGER_SUFFIX = '_clauses'
 CONSUMPTION_SUFFIX = '_consumption'
 SPELL_DBC = 'Spell.dbc'
+PARSED_CLASS_FILES: dict[Path, tuple[str, object, bytes]] = {}
 
 
 class DbcSetMismatch(ValueError):
@@ -252,10 +254,21 @@ def server_requirement(class_file: dict, spell_id: int, requirement: Mapping[str
     return {**requirement, INVENTORY_TYPE_MASK_FIELD: entry['mask']}
 
 
+def parsed_class_file(path: Path) -> tuple[str, object, bytes]:
+    text = path.read_text(encoding='utf-8')
+    parsed = PARSED_CLASS_FILES.get(path)
+    if parsed is None or parsed[0] != text:
+        class_file = json.loads(text)
+        parsed = (text, class_file['class_id'], pickle.dumps(class_file, protocol=pickle.HIGHEST_PROTOCOL))
+        PARSED_CLASS_FILES[path] = parsed
+    return parsed
+
+
 def class_file_among(paths: list[Path], class_id: int) -> dict:
     for path in paths:
-        class_file = json.loads(path.read_text(encoding='utf-8'))
-        if class_file['class_id'] == class_id:
+        _, file_class_id, pickled = parsed_class_file(path)
+        if file_class_id == class_id:
+            class_file = pickle.loads(pickled)
             if 'dbc_dir' in class_file:
                 server_dbc_dir(class_file['dbc_dir'])
             if 'weapon_sets' in class_file:
