@@ -44,7 +44,8 @@ enum ChronomancerTalentSpells : uint32
     SPELL_THE_VAST_INFINITE_SHARE = 707600,
     SPELL_THE_VAST_INFINITE_HEAL = 707601,
     SPELL_DISCOVERY_STACK = 704197,
-    SPELL_DISCOVERY_CONSUME = 524963
+    SPELL_DISCOVERY_CONSUME = 524963,
+    SPELL_THE_BIEKO_EFFECT_CUT = 707312
 };
 
 constexpr uint32 TimeguardHeavyHitPercent = 20;
@@ -291,29 +292,34 @@ class spell_ascension_the_bieko_effect : public SpellScript
 {
     PrepareSpellScript(spell_ascension_the_bieko_effect);
 
-    void ReduceCooldownByFullCooldownPct(SpellEffIndex effIndex)
+    uint32 CooldownBase(uint32 spellId, uint32 remaining)
+    {
+        if (GetSpellInfo()->Id != SPELL_THE_BIEKO_EFFECT_CUT)
+            return remaining;
+        SpellInfo const* reduced = sSpellMgr->GetSpellInfo(spellId);
+        return reduced && remaining ? reduced->GetRecoveryTime() : 0;
+    }
+
+    void ReduceCooldown(SpellEffIndex effIndex)
     {
         PreventHitDefaultEffect(effIndex);
         Player* player = GetHitUnit() ? GetHitUnit()->ToPlayer() : nullptr;
         int32 const spellId = GetSpellInfo()->Effects[effIndex].MiscValue;
-        SpellInfo const* reduced = spellId > 0 ? sSpellMgr->GetSpellInfo(uint32(spellId)) : nullptr;
-        if (!player || !reduced)
+        if (!player || spellId <= 0)
             return;
-        uint32 remaining = 0;
+        uint32 remaining = player->GetSpellCooldownDelay(uint32(spellId));
         for (uint32 rankId = sSpellMgr->GetFirstSpellInChain(uint32(spellId)); rankId;
             rankId = sSpellMgr->GetNextSpellInChain(rankId))
             remaining = std::max(remaining, player->GetSpellCooldownDelay(rankId));
-        if (!remaining)
-            return;
-        if (int32 const reduction = int32(CalculatePct(reduced->GetRecoveryTime(),
+        if (int32 const reduction = int32(CalculatePct(CooldownBase(uint32(spellId), remaining),
             std::clamp(GetEffectValue(), 0, 100))))
             ModifyAscensionCooldown(player, uint32(spellId), -reduction, false);
     }
 
     void Register() override
     {
-        OnEffectHitTarget += SpellEffectFn(spell_ascension_the_bieko_effect::ReduceCooldownByFullCooldownPct,
-            EFFECT_ALL, AscensionReduceRemainingCooldownPctEffect);
+        OnEffectHitTarget += SpellEffectFn(spell_ascension_the_bieko_effect::ReduceCooldown, EFFECT_ALL,
+            AscensionReduceRemainingCooldownPctEffect);
     }
 };
 
