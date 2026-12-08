@@ -30524,6 +30524,137 @@
     {
       "kind": "metric_delta",
       "spell": 712431,
+      "name": "Aurat Scripts (a real proc of 500019 triples the next Gale)",
+      "variant": "gale_real_proc",
+      "label_suffix": "gale_real_proc",
+      "quote": "increasing its damage by 200%.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570141,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 1860,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1535,
+      "after_at_least": 1780,
+      "after_at_most": 1940,
+      "observe_source": "Real proc, no fixture aura: the Air Elemental (stance 2) attacks the dummy until the caster holds 500019 (AscensionStormbringerPet.cpp:164-169: a 15% roll per pet damage event casts 500019 and sets its charge to 1; ProcChance 15 of 712488), then is set passive and 500 ms pass before the Gale. 570141 Effect[0] SCHOOL_DAMAGE BasePoints 423 + DieSides 36 (424..459) + 1.564 per level above SpellLevel 56 (6.3) = 430..465 raw, crits off 16255, spell penetration 823764, class tuning 887004 x PvE power about x1.386: plain 596..645 (observed 603, 608, 609, 610, 642). 500019 Effect[0] ADD_PCT_MODIFIER 199 + 1 = +200% on Gale: x3 = 1788..1935. One Gale after the real proc reads 1780..1940; an unconsumed empowerment or a missing proc reads outside it (none 595..648).",
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 2,
+        "summon_wait_ms": 24000,
+        "attack_until_aura": {
+          "spell": 500019,
+          "timeout_ms": 90000
+        }
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 712431,
+      "name": "Aurat Scripts (the empowerment from a real proc is consumed by the next Gale only)",
+      "variant": "gale_next_only",
+      "label_suffix": "gale_next_only",
+      "quote": "increasing its damage by 200%.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570141,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 2486,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1535,
+      "after_at_least": 2380,
+      "after_at_most": 2592,
+      "observe_source": "Real proc, no fixture aura: the Air Elemental (stance 2) attacks the dummy until the caster holds 500019 (AscensionStormbringerPet.cpp:164-169: a 15% roll per pet damage event casts 500019 and sets its charge to 1; ProcChance 15 of 712488), then is set passive and 500 ms pass before the Gale. 570141 Effect[0] SCHOOL_DAMAGE BasePoints 423 + DieSides 36 (424..459) + 1.564 per level above SpellLevel 56 (6.3) = 430..465 raw, crits off 16255, spell penetration 823764, class tuning 887004 x PvE power about x1.386: plain 596..645 (observed 603, 608, 609, 610, 642). 500019 Effect[0] ADD_PCT_MODIFIER 199 + 1 = +200% on Gale: x3 = 1788..1935. Two Gales 1600 ms apart (the second with its cooldown reset, 3 charges): x3 + x1 = 2384..2580 raw bands, read 2380..2592; an empowerment not consumed by the first Gale would read 3570..3888, none 1190..1296.",
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 2,
+        "summon_wait_ms": 24000,
+        "attack_until_aura": {
+          "spell": 500019,
+          "timeout_ms": 90000
+        }
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 570141,
+          "target": "dummy",
+          "delay_ms": 1600
+        }
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 712431,
       "name": "Aurat Scripts (pet damage has a 15% chance to empower the next Gale, 20 pooled parts)",
       "variant": "chance",
       "label_suffix": "chance",
