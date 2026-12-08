@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Discovery stacks from casting Artificer's Wand or Wand of Time (#537)",
-  "contract": "Discovery 500116 applies aura 42 (proc trigger spell) twice, on Discovery 704197 and 806201, but Spell.dbc gives it ProcFlags 0 and no spell_proc row existed, so it never procced. With a spell_proc row gated on the ranged class damage of Wand of Time or Artificer's Wand (100% chance), a single Artificer's Wand hit should apply the Discovery stack (704197) to the caster.",
+  "contract": "Discovery 500116 applies aura 42 (proc trigger spell) twice, on Discovery 704197 and 806201, but Spell.dbc gives it ProcFlags 0 and no spell_proc row existed, so it never procced. With a spell_proc row gated on the ranged class damage of Wand of Time or Artificer's Wand (100% chance), a single Artificer's Wand cast (561357) should apply the Discovery stack (704197) to the caster.",
   "timeout_ms": 60000,
   "players": [
     {
@@ -18,7 +18,10 @@
   "steps": [
     { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
     { "action": "learn", "actor": "chronomancer", "spell": 500116 },
-    { "action": "learn", "actor": "chronomancer", "spell": 561064 },
+    { "action": "add_item", "actor": "chronomancer", "item": 5239 },
+    { "action": "equip", "actor": "chronomancer", "item": 5239, "slot": 17 },
+    { "action": "learn", "actor": "chronomancer", "spell": 561357 },
+    { "action": "learn", "actor": "chronomancer", "spell": 804478 },
     {
       "action": "assert",
       "label": "No Discovery stack before any cast",
@@ -28,10 +31,10 @@
       "caster": "chronomancer",
       "equals": 0
     },
-    { "action": "cast", "actor": "chronomancer", "spell": 561064, "target": "dummy" },
+    { "action": "cast", "actor": "chronomancer", "spell": 561357, "target": "dummy" },
     {
       "action": "assert",
-      "label": "Artificer's Wand hit applies a Discovery stack",
+      "label": "Artificer's Wand cast applies a Discovery stack",
       "actor": "chronomancer",
       "metric": "aura_stacks",
       "spell": 704197,
