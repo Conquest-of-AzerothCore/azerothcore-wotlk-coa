@@ -7000,6 +7000,73 @@
     },
     {
       "spell": 681110,
+      "name": "Storm Ascendance (a real cast applies 681187: Magic damage taken -50%)",
+      "kind": "taken_hit",
+      "variant": "magic_taken_cast",
+      "label_suffix": "magic_taken_cast",
+      "judge": "damage_ratio",
+      "expected": 0.5,
+      "quote": "reducing your Magic damage taken by $681187s2%.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "cast_power": 1535,
+      "trials": 20,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 681187,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            681110
+          ],
+          "auras": [
+            [
+              681110,
+              0
+            ]
+          ],
+          "refresh": true,
+          "opening_casts": [
+            [
+              681110,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 681110,
+              "equals": 1
+            },
+            {
+              "metric": "aura",
+              "spell": 681187,
+              "equals": 1
+            }
+          ],
+          "casts": [
+            [
+              681110,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "681110 itself has no effect that applies 681187 (Effect[0] aura 42, [1] aura 79, [2] aura 107); the -50% is 681187 Effect[1] aura 87 MOD_DAMAGE_PERCENT_TAKEN misc 126, BasePoints -51 + 1 = -50 ($681187s2), reached only through the spell_linked_spell row (681110, 681187, type 2 SPELL_LINK_AURA) of rev_20260922_06_stormbringer_storm_ascendance.sql. No fixture places 681187 here: the treatment arm learns 681110 and casts it for real (cooldown reset by the harness), and the arm-start checks read 681110 and 681187 on the caster after that cast; before every trial the arm removes 681110 (set_aura 0, which removes the linked 681187 too) and casts 681110 again, so each strike meets a fresh aura from a real cast. Light of the Naaru 41394 (Holy, a magic school, fixed 1100) strikes the caster, control (681187 absent, checked) against treatment: mean damage taken ratio 0.5. The aura-set entry magic_taken stays as the effect read."
+    },
+    {
+      "spell": 681110,
       "name": "Storm Ascendance (lasts 15 sec)",
       "kind": "metric_delta",
       "variant": "duration",

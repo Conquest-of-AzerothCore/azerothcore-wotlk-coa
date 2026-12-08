@@ -45,7 +45,7 @@ Source key (paths are relative to P unless they start with `docs/`, `src/`, `app
 **418 claims, 418 behaviour, 0 data, 0 unproven; not_measured 16; tool_gaps_pending 0** (P `final/coverage-r1.json`,
 reproduced from the archived verdict set, section 8).
 
-`conformance.py audit --build 0e302eb9361b18479c10487681c62bf4ca6a76e369d639d4be1f679a72ea18ce` merges twelve compare
+`conformance.py audit --build 0e302eb9361b18479c10487681c62bf4ca6a76e369d639d4be1f679a72ea18ce` merges seventeen compare
 outputs in this order (a later result replaces the labels of an earlier one), all measured on that build:
 
 | Part | Content | Runs |
@@ -53,9 +53,10 @@ outputs in this order (a later result replaces the labels of an earlier one), al
 | P-1 class-end pair | 3100 generated scenarios, twice, all passed; 2739 verdicts each; audit 407 / 0 / 11 | 20261208-134500, 20261208-135824 |
 | R-1 focused reruns | 662 scenarios, five times, all passed: the eleven unproven claims and their siblings | 20261208-144353, -145110, -145808, -150517, -151226 |
 | F-1 step 0 | 390 scenarios, five times, all passed: `705663 low_health_crit_30` resized, with its sibling `above_20_no_bonus` | 20261208-152158, -152648, -152904, -153129, -153349 |
+| I-4 (O-g review) | 7 scenarios of Storm Ascendance 681110, five times, all passed: the new `magic_taken_cast` entry of claim 160 (a real cast applies 681187), with its siblings | 20261208-162951, -163046, -163128, -163211, -163253 |
 
-The build was made at `3d10532463`; `932bd868b7` (R-1) and `52382af552` (F-1 step 0) changed the class file and the
-ledger only, so the build id did not change and every compare reports `judged commit 3d1053246321`. No long rerun of
+The build was made at `3d10532463`; `932bd868b7` (R-1), `52382af552` (F-1 step 0) and the I-4 commit changed the class
+file and the ledger only, so the build id did not change and every compare reports `judged commit 3d1053246321`. No long rerun of
 the finished classes ran (owner rule O-e, section 3.3).
 
 ### 2.2 Counts by evidence
@@ -69,7 +70,7 @@ the finished classes ran (owner rule O-e, section 3.3).
 
 The guide's five final statuses have no ledger field (guide 9.4); this report counts by the audit's evidence. The
 behaviour claims are status 1. No claim is a status-3 candidate and none needed an owner status ruling (owner rule
-O-a). Of the 1067 labels the ledger cites, 1061 are ok and 6 tolerated (`hit_mean` of 501395, 501428, 504634, 567520,
+O-a). Of the 1068 labels the ledger cites, 1062 are ok and 6 tolerated (`hit_mean` of 501395, 501428, 504634, 567520,
 582304 and 807259: conformant); no cited label alerts. Five labels disagree across the merged results, each a P-1
 status against ok in all five R-1 reruns: 300610 `rooted_dmg`, 705675 `disorient_held`, 707796 `burst_crit_50`,
 800699 `ascendance_surge`, 807884 `wrath_hit`.
@@ -383,6 +384,9 @@ Unknown: any agent run outside the controller's transcript folder.
 - Verdict set: `~/coa-resources/conformance-archives/stormbringer/stormbringer-final-verdict-set.tar.zst` (1429342
   bytes, sha256 `8642579dbef54b45621d9bfc145e65d494a705f509abd44ee59832eb80ae169b`); re-audit command in the
   [README](README.md). Re-audited from the unpacked archive on 2026-12-08: 418 / 0 / 0.
+- The archive predates the I-4 change of the O-g review: it holds neither the `681110 magic_taken_cast` entry and its
+  ledger label nor the five I-4 compare outputs (P `final/i4-run1` to `i4-run5`). Re-auditing it still gives
+  418 / 0 / 0; the live audit with the I-4 runs (P `final/coverage-r1.json`) gives the same count with that label ok.
 - Class 16 added to `FINISHED_CLASSES` and `GENERATIONS` with `snapshots/stormbringer.json`; no file owned by another
   class names class 16 (`check_source.classification_errors()` empty), so `tools/coa_file_classes.json` is unchanged.
 - Records map: `stormbringer/all` in the `coa-conformance-records` repository is the P-1 run 1 compare output

@@ -50,6 +50,7 @@ the ledger only. Server DBC set: Spell.dbc sha256 `4e4ed9ba...`. The audit merge
 | P-1: class-end pair | 20261208-134500, 20261208-135824 (3100 generated scenarios each, all passed) | 407 behaviour, 11 unproven |
 | R-1: unproven claims and flips | 20261208-144353 to -151226 (662 scenarios, five times, all passed) | the eleven claims (48, 88, 195, 288, 310, 313, 316, 319, 345, 376, 415) |
 | F-1 step 0: one thin label resized | 20261208-152158 to -153349 (390 scenarios, five times, all passed) | none moved; `705663 low_health_crit_30` at 280 parts |
+| I-4 (O-g review): claim 160 by a real cast | 20261208-162951 to -163253 (7 scenarios, five times, all passed) | none moved; `681110 magic_taken_cast` added to claim 160 |
 
 P-1 alone read 407 / 0 / 11. Seven claims lacked a landed hit at spell power after the `spell_bonus_data` rows of the
 branch (the earlier audits had kept a value verdict judged before those rows), three hit-ratio entries were sized
@@ -57,7 +58,7 @@ below their proved size, and one fixture could miss; the [class report](report.m
 fix. No server change was made after P-1.
 
 Class 16 is registered in `FINISHED_CLASSES` and `GENERATIONS` with its digest file `snapshots/stormbringer.json`
-(3350 digest entries, the manifest included). The record `stormbringer/all` of the `coa-conformance-records`
+(3351 digest entries, the manifest included). The record `stormbringer/all` of the `coa-conformance-records`
 repository is the P-1 run 1 compare output (owner rule O-e).
 
 ## Re-auditable verdict set
@@ -84,3 +85,5 @@ python -B apps/coa-gameplay-test/conformance/conformance.py audit --class 16 \
 ```
 
 It reproduces 418 claims, 418 behaviour, 0 data, 0 unproven (checked on 2026-12-08 from the unpacked archive).
+The archive predates the I-4 change of the O-g review (the `681110 magic_taken_cast` entry, its ledger label and the
+five I-4 compare outputs are not in it); the count is the same with or without them.

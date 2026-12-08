@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "8ecbe5ce72dd0473a629431153ecd508e21af80e77582500cd33097fb45f73d0",
+        "manifest.json": "78aa0d3acaa77edaff71296df42dbad4debd5bec78241462bb32182c41622e9b",
         "scenarios/conformance-stormbringer-behaviour-300593-metric-delta-ds-cap.json": "9599ab560d22de974da269e71ace3680f116440f9bb44dffe4bf0b4d96063832",
         "scenarios/conformance-stormbringer-behaviour-300593-metric-delta-ds-crit-removes.json": "19a4b3c28371aa1aa659083d0e58fe26d8f33f7b22eed9c2f6e648811ea488df",
         "scenarios/conformance-stormbringer-behaviour-300593-metric-delta-ds-stack.json": "d10f62f861e1c1ce30561256f981ad752d61b577da3c31645156f9fde7132576",
@@ -371,6 +371,7 @@
         "scenarios/conformance-stormbringer-behaviour-681110-metric-delta-duration.json": "09c644e52e298df90d7d18bb86c814938d65e48618d85f04f50b133a986a0a4f",
         "scenarios/conformance-stormbringer-behaviour-681110-metric-delta-static-gain.json": "1b9a7357525cfbb7076f41be6b05f6e364fdd2a98b375bceda44206885b2df8b",
         "scenarios/conformance-stormbringer-behaviour-681110-metric-delta-static-ics.json": "c3e7f89caa7bc45cd1e9406a43f4ecf194c72743e8802c8d724bf5717f3bf12c",
+        "scenarios/conformance-stormbringer-behaviour-681110-taken-hit-magic-taken-cast.json": "2524951a433f570ccb83142be14ed2a11d1919c947f7d30d886329cb8a0e428d",
         "scenarios/conformance-stormbringer-behaviour-681110-taken-hit-magic-taken.json": "c1267cd6f07d8e6dcb4f9c7de4ec426b166d5c992dd6937b43ca656b0d7e718a",
         "scenarios/conformance-stormbringer-behaviour-704149-metric-delta-conduit-keeps-static.json": "f520e8e1a85b28eae3aec2361b16bcbb7255b9171263c076357f7d498a4d86c3",
         "scenarios/conformance-stormbringer-behaviour-704149-metric-delta-ec-conduit.json": "6faf5ba80324d22e733608d5ef9fc07a3017606ddf54baae26ee27bbbe2f4f1f",

@@ -2045,7 +2045,8 @@
     "clause": "and reducing your Magic damage taken by $681187s2%.",
     "labels": [
       "681110 effect_value 681187e1 #2",
-      "681110 behaviour_hit_ratio magic_taken"
+      "681110 behaviour_hit_ratio magic_taken",
+      "681110 behaviour_hit_ratio magic_taken_cast"
     ],
     "kind": "claim",
     "evidence": "behaviour",
