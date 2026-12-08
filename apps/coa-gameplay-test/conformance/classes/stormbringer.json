@@ -16678,6 +16678,718 @@
       "expected": 5,
       "wait_ms": 3500,
       "observe_source": "Thunderkeg 195002 is a SPELLCASTER gameobject (Data0 807850, party only): Conjure Thunderale 807850 Effect[0] CREATE_ITEM, BasePoints 4 + 1 = 5 ($s1); spell_ascension_thunderkeg_ale (AscensionThunderkeg.cpp:30-55) replaces the item by the rank for the player's level, the item of Conjure Thunder Ale 808073 for a level-60 player: 2000405 (the same item as the 808073 tankards entry). A grouped ally uses the caster's keg and holds 5 of 2000405 afterwards (0 before)."
+    },
+    {
+      "spell": 804833,
+      "name": "Stormcloak (50% chance to deal half damage: absorbed total of 44 strikes per trial)",
+      "kind": "taken_hit",
+      "variant": "half_counts",
+      "label_suffix": "half_damage",
+      "judge": "counts",
+      "quote": "causing all attacks against you to have a $h% chance to deal half damage",
+      "strike_spell": 41394,
+      "striker_spell_hit": true,
+      "caster_health_pct": 100,
+      "caster_max_health": 200000,
+      "trials": 8,
+      "settle_ms": 500,
+      "count_reads": {
+        "hits": {
+          "metric": "spell_log_count",
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "absorbed": {
+          "metric": "spell_absorb_total",
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        }
+      },
+      "count_total": [
+        "hits"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "strikes": 10,
+          "counts": {
+            "hits": 10,
+            "absorbed": 0
+          }
+        },
+        {
+          "name": "treatment",
+          "strikes": 44,
+          "auras": [
+            [
+              804833,
+              1
+            ]
+          ],
+          "refresh": true,
+          "counts": {
+            "hits": 44
+          },
+          "bands": {
+            "absorbed": [
+              5390,
+              18326
+            ]
+          }
+        }
+      ],
+      "observe_source": "Stormcloak 804833 Effect[2] SPELL_AURA_DUMMY BasePoints 49+1 = 50% (the half), ProcChance 50 = $h, DurationIndex 8 = 15000 ms; aura_ascension_stormcloak (AscensionStormbringerTalents.cpp:744-770) absorbs 50% of each non-DoT hit on a roll of ProcChance. Light of the Naaru 41394 lands 1079 on this caster (p12 control mean per hit; p27: 27 half-damage hits absorbed 14553 = 27 x 539 exactly), a half-damage hit therefore absorbs 539. The aura lasts 15 s and set_aura does not renew it, strikes are 300 ms apart: 44 strikes (13.2 s) per trial, a fresh aura each trial (refresh). K = half-damage hits of a trial ~ Binomial(44, 0.5), mean 22, sd 3.32; 8 trials, each judged inside +-3.83 sd (0.0125% per trial, 0.1% over the 8) K 10 to 34: absorbed 5390 to 18326. striker_spell_hit removes the 4% creature miss (p27 read 767 of 800 logs), so every trial reads exactly 44 hits. The control arm (no aura, 10 strikes) absorbs exactly 0. A coarse band (excludes a chance of 30% or below and of 70% or above): a tighter test needs pooled trials (gaps.md 4, lane T). W4 chance."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707053,
+      "name": "Altered Course (stacks at most 2 times: three Discharges leave 2 stacks)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $707219u times.",
+      "trigger_spell": 807259,
+      "gate_spell": 707053,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        807259,
+        807259
+      ],
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707219
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Altered Course 707053 Effect[0] PROC_TRIGGER_SPELL 707219 (StackAmount 2, DurationIndex 32 = 6000 ms, $707219u). Static 100 and the threshold marker 681016 are set, 707053 is known throughout, and Discharge 807259 (20 Static each, 1600 ms apart: the global cooldown) is cast three times inside the 6 s duration (two setup casts then the trigger cast): the stacks of 707219 read 0 before any cast and 2, not 3, 500 ms after the third."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 681110,
+      "name": "Storm Ascendance (Magic damage dealt +20%, the transform recast before every trial)",
+      "variant": "magic_done",
+      "label_suffix": "magic_done",
+      "quote": "increasing your Magic damage dealt by $s2%",
+      "expected": 1.2,
+      "observe_spell": 504634,
+      "cast_power": 1535,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          681110
+        ],
+        "casts": [
+          {
+            "spell": 681110,
+            "target": "caster",
+            "power": 1535
+          }
+        ]
+      },
+      "trials": 30,
+      "parts": 2,
+      "critical": false,
+      "expected_source": "Storm Ascendance 681110 Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE misc 126 (every magic school), BasePoints 19 + 1 = 20 ($s2); DurationIndex 8 = 15000 ms. Shock 504634 (Nature) landed hits with 823764 and no crit at 20000 spell power in both arms; the treatment arm casts 681110 for real before every trial (cooldown reset by the harness), so the 15 s aura never lapses inside the arm (M-5-7: a set_aura held once lapsed every fifth trial and read +16%); the control arm has no aura: the mean ratio is 1.2 (the 887004 tuning and the aura-79 multiplier multiply, Unit.cpp:9509-9544)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705668,
+      "trigger_spell": 705669,
+      "gate_spell": 705668,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "name": "Magic Elimination (Stormbreaker removes 2 beneficial magic effects)",
+      "variant": "removes_two",
+      "label_suffix": "removes_two",
+      "quote": "Increases the amount of beneficial magic effects purged by your Stormbreaker by $s1",
+      "measure_actor": "dummy",
+      "void_on_cast_failure": true,
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 1459
+      },
+      "fields_sum": {
+        "spell": 21562
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 800,
+      "observe_source": "Magic Elimination 705668 Effect[0] ADD_FLAT_MODIFIER misc 3 (SPELLMOD_EFFECT1: Stormbreaker's $m1), BasePoints 0 + 1 = +1. In Elwynn (the Northshire sanctuary refuses Stormbreaker), Arcane Intellect 1459 and Prayer of Fortitude 21562 (Dispel 1, magic) on the dummy and 823764 on the caster in each phase: a cast without the talent removes one of the two (1 left), a cast after learning 705668 removes both (0 left)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705668,
+      "trigger_spell": 705669,
+      "gate_spell": 705668,
+      "target": "dummy",
+      "dummy_distance": 28,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 705669
+      },
+      "cast_in_before": true,
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 500,
+      "name": "Magic Elimination (Stormbreaker reaches 28 yd)",
+      "variant": "range_in",
+      "label_suffix": "range_in",
+      "quote": "and its range by $s2 yds.",
+      "observe_source": "Magic Elimination 705668 Effect[1] ADD_FLAT_MODIFIER misc 5 (SPELLMOD_RANGE), BasePoints 9 + 1 = +10 yd on Stormbreaker 705669 (RangeIndex 207 = 20 yd). The dummy stands 28 yd away in Elwynn with two beneficial magic auras: the cast without the talent is refused SPELL_FAILED_OUT_OF_RANGE 97, the cast after learning 705668 goes through (0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705668,
+      "trigger_spell": 705669,
+      "gate_spell": 705668,
+      "target": "dummy",
+      "dummy_distance": 36,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 705669
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expected": 97,
+      "expected_gain": 97,
+      "wait_ms": 500,
+      "name": "Magic Elimination (and no farther than 10 yd)",
+      "variant": "range_out",
+      "label_suffix": "range_out",
+      "quote": "and its range by $s2 yds.",
+      "observe_source": "Magic Elimination 705668 Effect[1] SPELLMOD_RANGE +10 yd on Stormbreaker (20 yd): with 705668 known throughout, the dummy 36 yd away (more than 20 + 10 plus the two combat reaches; at 32 yd the cast was accepted) in Elwynn: the cast is refused SPELL_FAILED_OUT_OF_RANGE 97, so the bonus is not larger."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705675,
+      "trigger_spell": 804826,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "tolerance": 0,
+      "expire_ms": 20000,
+      "name": "Airing Out (a 10 s Blind ends at 8 s)",
+      "variant": "disorient_ends",
+      "label_suffix": "disorient_ends",
+      "quote": "Reduces the duration of incapacitate and disorient effects by $s1%.",
+      "fields": {
+        "spell": 2094,
+        "caster": "striker"
+      },
+      "strike": {
+        "spell": 2094,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "melee_hit_bonus": true
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 8900,
+      "observe_source": "Airing Out 705675 Effect[0..2] SPELL_AURA_MECHANIC_DURATION_MOD (aura 232) mechanics 30, 2 (disorient) and 14 (knockout / incapacitate), BasePoints -21 + 1 = -20 ($s1 = 20). Blind 2094 (Mechanic 2, DurationIndex 1) from a hostile striker lasts 10000 ms; the aura on the caster is read 9000 ms after the strike (strike wait 100 ms + wait_ms 8900), once before and once after learning 705675 (20000 ms between the phases: the diminishing-returns reset, 15 s after the first application fades)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705675,
+      "trigger_spell": 804826,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "tolerance": 0,
+      "expire_ms": 20000,
+      "name": "Airing Out (and holds past 7 s)",
+      "variant": "disorient_held",
+      "label_suffix": "disorient_held",
+      "quote": "Reduces the duration of incapacitate and disorient effects by $s1%.",
+      "fields": {
+        "spell": 2094,
+        "caster": "striker"
+      },
+      "strike": {
+        "spell": 2094,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "melee_hit_bonus": true
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 6900,
+      "observe_source": "Airing Out 705675 Effect[0..2] SPELL_AURA_MECHANIC_DURATION_MOD (aura 232) mechanics 30, 2 (disorient) and 14 (knockout / incapacitate), BasePoints -21 + 1 = -20 ($s1 = 20). Blind 2094 (Mechanic 2, DurationIndex 1) from a hostile striker lasts 10000 ms; the aura on the caster is read 7000 ms after the strike (strike wait 100 ms + wait_ms 6900), once before and once after learning 705675 (20000 ms between the phases: the diminishing-returns reset, 15 s after the first application fades)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705675,
+      "trigger_spell": 804826,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "tolerance": 0,
+      "expire_ms": 20000,
+      "name": "Airing Out (an 8 s Repentance ends at 6.4 s)",
+      "variant": "incapacitate_ends",
+      "label_suffix": "incapacitate_ends",
+      "quote": "Reduces the duration of incapacitate and disorient effects by $s1%.",
+      "fields": {
+        "spell": 32779,
+        "caster": "striker"
+      },
+      "strike": {
+        "spell": 32779,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "melee_hit_bonus": true
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 6900,
+      "observe_source": "Airing Out 705675 Effect[0..2] SPELL_AURA_MECHANIC_DURATION_MOD (aura 232) mechanics 30, 2 (disorient) and 14 (knockout / incapacitate), BasePoints -21 + 1 = -20 ($s1 = 20). Repentance 32779 (Mechanic 14, DurationIndex 8000 ms) from a hostile striker lasts 8000 ms; the aura on the caster is read 7000 ms after the strike (strike wait 100 ms + wait_ms 6900), once before and once after learning 705675 (20000 ms between the phases: the diminishing-returns reset, 15 s after the first application fades)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705675,
+      "trigger_spell": 804826,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "tolerance": 0,
+      "expire_ms": 20000,
+      "name": "Airing Out (and holds past 5.8 s)",
+      "variant": "incapacitate_held",
+      "label_suffix": "incapacitate_held",
+      "quote": "Reduces the duration of incapacitate and disorient effects by $s1%.",
+      "fields": {
+        "spell": 32779,
+        "caster": "striker"
+      },
+      "strike": {
+        "spell": 32779,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "melee_hit_bonus": true
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 5700,
+      "observe_source": "Airing Out 705675 Effect[0..2] SPELL_AURA_MECHANIC_DURATION_MOD (aura 232) mechanics 30, 2 (disorient) and 14 (knockout / incapacitate), BasePoints -21 + 1 = -20 ($s1 = 20). Repentance 32779 (Mechanic 14, DurationIndex 8000 ms) from a hostile striker lasts 8000 ms; the aura on the caster is read 5800 ms after the strike (strike wait 100 ms + wait_ms 5700), once before and once after learning 705675 (20000 ms between the phases: the diminishing-returns reset, 15 s after the first application fades)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705689,
+      "name": "Storm Sorcery (Call of the Storm gives +37 Intellect instead of +31)",
+      "variant": "storm_int",
+      "label_suffix": "storm_int",
+      "quote": "Increases the effectiveness of Call of the Winds and Call of the Storm by $s1%.",
+      "trigger_spell": 578315,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_player": {
+        "class": 16,
+        "power": 0
+      },
+      "cast_in_before": true,
+      "cast_power": 1535,
+      "tolerance": 0.5,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 132,
+      "expected": 138,
+      "observe_source": "Storm Sorcery 705689 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS), BasePoints 19 + 1 = +20% on class mask word 1 16384 = Call of the Storm 578315 (family 22, flags[1] 16384, Effect[0] aura 29 MOD_STAT Intellect BasePoints 30 + 1 = 31). The ally's Intellect (101) read after a cast without the talent (31 more: 132) and after a cast with 705689 learned (31 x 1.2 = 37.2: 138 +- 0.5)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705689,
+      "name": "Storm Sorcery (Greater Call of the Wind restores 39 mana per 5 s instead of 33)",
+      "variant": "storm_regen",
+      "label_suffix": "storm_regen",
+      "quote": "Increases the effectiveness of Call of the Winds and Call of the Storm by $s1%.",
+      "trigger_spell": 680291,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "gate_spell": 705689,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "tolerance": 0.25,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 7.8,
+      "expected_gain": 7.8,
+      "ally_arm": {
+        "allies": 1
+      },
+      "observe_source": "Storm Sorcery 705689 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) +20% on class mask word 1 16384 = Greater Call of the Wind 680291 (family 22, flags[1] 16384, Effect[0] aura 85 MOD_POWER_REGEN BasePoints 32 + 1 = 33 per 5 s = 6.6 per second: the regen_caster entry reads that gain without the talent). With 705689 known throughout, the caster's mana_regen gain after a real cast (33 x 1.2 = 39.6, 39 or 40 per 5 s: 7.8 to 8.0 per second, band 0.25)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705693,
+      "trigger_spell": 500041,
+      "gate_spell": 705693,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        500041
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500041
+      },
+      "before_expected": 0,
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            803102,
+            100,
+            "caster",
+            "caster"
+          ],
+          [
+            681126,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      },
+      "quote": "Reduces the cooldown of your Body of Lightning by $/1000;s1 sec.",
+      "name": "Improved Body of Lightning (Body of Lightning is still on cooldown 50 s after a cast)",
+      "variant": "cooldown_held",
+      "label_suffix": "cooldown_held",
+      "setup_wait_ms": 50000,
+      "expected": 67,
+      "expected_gain": 67,
+      "observe_source": "Improved Body of Lightning 705693 Effect[0] ADD_FLAT_MODIFIER misc 11 (SPELLMOD_COOLDOWN) BasePoints -30001 + 1 = -30000 ms on Body of Lightning 500041 (RecoveryTime 90000): 705693 known throughout, a first cast of 500041, 50 s later a second cast is refused SPELL_FAILED_NOT_READY 67 (the cooldown of 60 s has not ended)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705693,
+      "trigger_spell": 500041,
+      "gate_spell": 705693,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        500041
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500041
+      },
+      "before_expected": 0,
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            803102,
+            100,
+            "caster",
+            "caster"
+          ],
+          [
+            681126,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      },
+      "quote": "Reduces the cooldown of your Body of Lightning by $/1000;s1 sec.",
+      "name": "Improved Body of Lightning (Body of Lightning is ready again 61 s after a cast)",
+      "variant": "cooldown_over",
+      "label_suffix": "cooldown_over",
+      "setup_wait_ms": 61000,
+      "expected": 0,
+      "observe_source": "Improved Body of Lightning 705693 SPELLMOD_COOLDOWN -30000 ms on Body of Lightning (90000 -> 60000): 705693 known throughout, a first cast of 500041, 61 s later a second cast is accepted (cast_failure 0), where the unreduced 90 s cooldown would refuse it."
+    },
+    {
+      "spell": 680594,
+      "name": "Whirlwind Aegis (lasts 30 min)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 680594,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 680594
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1799300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expiry_wait_ms": 1300,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          1799000,
+          1799600
+        ],
+        "expired": [
+          1800300,
+          1801300
+        ]
+      },
+      "cast_power": 1535,
+      "observe_source": "Whirlwind Aegis 680594 DurationIndex 30 = 1800000 ms. Expiry read on the caster."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707365,
+      "trigger_spell": 707365,
+      "name": "Overload Mechanical (a player in a Mechanical form is disoriented for 8 sec), end bracket",
+      "variant": "player_ends",
+      "label_suffix": "player_ends",
+      "quote": "Overload all Mechanical enemies in a target area, disorienting them for $d (8 sec vs players).",
+      "target": "enemy",
+      "enemy_player_race": 1,
+      "enemy_player_class": 28,
+      "enemy_casts_before": [
+        803451
+      ],
+      "measure_actor": "enemy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 707365,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          7000,
+          7900
+        ],
+        "expired": [
+          8100,
+          9000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "Mechanical player fixture: an enemy player (Human, Tinker class 28) casts Build: Mechsuit 803451 (Effect[2] SHAPESHIFT misc 49 = SpellShapeshiftForm 49, creatureType 9 Mechanical) before the trigger (enemy_casts_before), so the player is a Mechanical enemy for Overload Mechanical 707365 (Effect[0] MOD_CONFUSE, DurationIndex 64, '(8 sec vs players)'). The aura is read held at about 7.5 s and gone about 1 s later."
     }
   ],
   "player_observations": [],
