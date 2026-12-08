@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "name": "The Bieko Effect cuts 10 % of the full cooldown every 2 s while Hasten is active (class ADR 0008)",
+  "name": "The Bieko Effect cuts 10 % of the full cooldown every 2 s while Hasten is active (class ADR 0014)",
   "contract": [
     "The Bieko Effect 706099 reads \"While Hasten is active the cooldowns of Dimensional Divergence, Temporal",
     "Anomaly, and Temporal Focus are reduced by $707312s1% every $712371t1 sec.\" Spell.dbc: 706099 effect 0 is",
@@ -8,7 +8,7 @@
     "801304's duration), which triggers 707312: three effects 192 with BasePoints 9 + 1 = 10 on 802790, 806315",
     "and 806165 (RecoveryTime 120000 each). The owner's answer Q-ch-2 = B (2026-12-08): the cut is a share of the",
     "full cooldown, so one tick cuts 12 s and the six ticks of one Hasten 72 s (spell_ascension_the_bieko_effect,",
-    "class ADR 0008; before it, 10 % of the remaining time per tick). Arms: one tick right after the cooldown",
+    "class ADR 0014; before it, 10 % of the remaining time per tick). Arms: one tick right after the cooldown",
     "starts -12 s against the control caster; six ticks -72 s (the remaining reading gives about -51 s); Temporal",
     "Anomaly started 60 s earlier is ready after the six ticks (the remaining reading leaves about 25 s).",
     "Timeguard 804441 is a negative control: the stale Hasten text names it, 707312 does not. Dimensional",

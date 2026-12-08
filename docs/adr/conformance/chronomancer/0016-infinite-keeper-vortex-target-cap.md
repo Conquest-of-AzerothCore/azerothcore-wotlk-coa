@@ -1,7 +1,8 @@
-# 0006. The Infinite Keeper vortex affects at most eight enemies
+# 0016. The Infinite Keeper vortex affects at most eight enemies
 
 - Status: accepted
 - Date: 2026-12-08
+- Renumbered: 0006 -> 0016 at integration (lane FD wrote it as 0006; commit d44d7178dd cites it as ADR 0006)
 - Mentor rulings: M-1d-4 (confirmed defect, owner card Q-ch-6, lane F11)
 - Owner answer: Q-ch-6 A (2026-12-08, one `pending_db_world` file with one `spell_script_names` row)
 - Claim: 359

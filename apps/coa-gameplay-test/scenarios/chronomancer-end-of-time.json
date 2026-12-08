@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "name": "End of Time adds 6 % periodic damage taken per Mind Melt stack once (#2292, class ADR 0005)",
+  "name": "End of Time adds 6 % periodic damage taken per Mind Melt stack once (#2292, class ADR 0011)",
   "contract": [
     "End of Time 704490 reads \"Mind Melt now also increases the target's periodic damage taken from you by $s1% per",
     "stack.\" Spell.dbc: 704490 effect 0 is aura 107 (MiscValue 3, BasePoints 5 + 1 = 6) on class mask word 2 262144,",
@@ -8,7 +8,7 @@
     "StackAmount 5: five stacks carry 30 with the talent, 0 without. The engine reader of aura 214",
     "(Unit::SpellDamageBonusTaken, DOT branch: MiscValueB 1, the tick's caster owns the aura, school match) applies",
     "it to every periodic damage tick. The class script chronomancer_mind_melt_taken (#2292) added the same amount a",
-    "second time; it was removed (class ADR 0005), so the 30 % counts once: Timerend 572578's 131 tick becomes 170 at",
+    "second time; it was removed (class ADR 0011), so the 30 % counts once: Timerend 572578's 131 tick becomes 170 at",
     "five stacks (220 with the duplicate), 138 or 139 at one stack. Another caster's stacks do not count. Melt",
     "Reality 572835's first tick (779 at level 60) grows to 1012-1013 on the same five-stack target: periodic damage,",
     "not only Timerend. Anomaly Spike 503826 (no die roll) is a direct hit: its smallest of three hits on the five-",

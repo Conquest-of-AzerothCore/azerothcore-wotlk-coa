@@ -1,7 +1,8 @@
-# 0008. The Bieko Effect cuts a share of the full cooldown
+# 0014. The Bieko Effect cuts a share of the full cooldown
 
 - Status: accepted
 - Date: 2026-12-08
+- Renumbered: 0008 -> 0014 at integration (lane FB wrote it as 0008; commit 6b35770830 cites it as ADR 0008)
 - Mentor rulings: M-1b-3 (card Q-ch-2; lane F4 on answer B)
 - Owner ruling: Q-ch-2 = B (2026-12-08): Converge the Infinite and The Bieko Effect cut a share of the full
   cooldown; Infinite Power keeps "remaining"

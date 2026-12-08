@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "name": "Bronze Timeways grants 2 Endless Sands per Correct the Mistake cast, whatever the targets healed (class ADR 0006)",
+  "name": "Bronze Timeways grants 2 Endless Sands per Correct the Mistake cast, whatever the targets healed (class ADR 0012)",
   "contract": [
     "Bronze Timeways 807309 reads \"Casting Correct the Mistake now grants 2 stacks of Endless Sands.\" Spell.dbc:",
     "two aura 42 effects, both triggering Endless Sands 806728 (StackAmount 5, 15 s). The hit-phase spell_proc",
@@ -8,7 +8,7 @@
     "(lot H2). Live log 94 (2026-08-08) shows casts healing 5 units end at 4 stacks from 2 and from 1, never at",
     "the cap. The class contract turns both proc effects into dummies and the class cast hook casts Endless Sands",
     "once per neutralised effect (two) after each completed, non-triggered Correct the Mistake cast (every rank",
-    "of the 572352 chain) by a caster who has the talent (class ADR 0006). Arms: no talent 0; 1 ally 2; 3 allies",
+    "of the 572352 chain) by a caster who has the talent (class ADR 0012). Arms: no talent 0; 1 ally 2; 3 allies",
     "2; from 4 stacks 5 (cap). Each arm checks that every grouped ally was healed; the caster is healed too. The",
     "0-ally cast (2) is chronomancer-bronze-timeways-endless-sands."
   ],

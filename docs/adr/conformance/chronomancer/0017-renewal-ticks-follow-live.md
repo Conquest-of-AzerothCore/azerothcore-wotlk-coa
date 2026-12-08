@@ -1,7 +1,8 @@
-# 0005. Every Renewal tick heals 25 % of the Epoch heal, as on live
+# 0017. Every Renewal tick heals 25 % of the Epoch heal, as on live
 
 - Status: accepted
 - Date: 2026-12-08
+- Renumbered: 0005 -> 0017 at integration (lane FC wrote it as 0005; commit 7b77377195 cites it as ADR 0005)
 - Owner ruling: Q-ch-1 = B (follow live), answered 2026-12-08
 - Mentor rulings: M-1b-1 (scope of the fix for answers A and B, the id-guarded engine line)
 - Engine impact: one id-guarded line in `SpellAuraEffects.cpp` (`AuraEffect::HandlePeriodicHealAurasTick`); it

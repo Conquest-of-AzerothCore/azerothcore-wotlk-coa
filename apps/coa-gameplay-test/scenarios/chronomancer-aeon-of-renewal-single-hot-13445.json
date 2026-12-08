@@ -3,7 +3,7 @@
   "name": "Chronomancer: Aeon of Renewal stacks as a single rolling HoT (#13445)",
   "contract": [
     "Issue #13445: Aeon of Renewal (806290) applies Renewal (560355), whose every tick heals for 25% of Epoch's",
-    "healing (806290 Effect[0] = 25, owner answer Q-ch-1 = B, class ADR 0005). Previously",
+    "healing (806290 Effect[0] = 25, owner answer Q-ch-1 = B, class ADR 0017). Previously",
     "AscensionRenewalContributions stored each Epoch as a separately timed periodic contribution, so stacking",
     "3 Epochs on one target caused 3 ticks/sec (~9 ticks over 3 s) and procced",
     "Timeline Tether (804505) ~9 times in 3 s instead of ~3. Live Ascension logs confirm Renewal rolls remaining",

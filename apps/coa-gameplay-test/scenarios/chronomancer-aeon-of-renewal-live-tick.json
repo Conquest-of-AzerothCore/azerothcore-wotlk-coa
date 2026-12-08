@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "Chronomancer: Aeon of Renewal ticks for 25% of the Epoch heal on every tick of its duration",
   "contract": [
-    "Owner answer Q-ch-1 = B (follow live, mentor M-1b-1; class ADR 0005). Aeon of Renewal 806290 Effect[0] is",
+    "Owner answer Q-ch-1 = B (follow live, mentor M-1b-1; class ADR 0017). Aeon of Renewal 806290 Effect[0] is",
     "EffectBasePoints 24 + 1 = 25. Every live Renewal 560355 tick at level 60 heals floor(25% of the gross Epoch heal),",
     "and Time Beacon (574310 +4000 ms, 574362 +8000 ms, SPELLMOD_DURATION) adds ticks of that size: Renewal's",
     "DurationIndex 27 = 3000 ms with a 1000 ms amplitude gives 3, 7 and 11 ticks. A level 60 Chronomancer with",

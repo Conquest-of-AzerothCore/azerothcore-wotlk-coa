@@ -1,7 +1,8 @@
-# 0005. End of Time's Mind Melt bonus applies once
+# 0011. End of Time's Mind Melt bonus applies once
 
 - Status: accepted
 - Date: 2026-12-08
+- Renumbered: 0005 -> 0011 at integration (lane FB wrote it as 0005; commit bc1f7d932a cites it as ADR 0005)
 - Mentor rulings: M-1d-2 (confirmed defect, lane F10, no owner card)
 - Issues: #2292 (the original script)
 

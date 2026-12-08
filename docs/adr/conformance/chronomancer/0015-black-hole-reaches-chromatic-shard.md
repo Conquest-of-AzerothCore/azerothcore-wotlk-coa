@@ -1,7 +1,8 @@
-# 0005. Black Hole also raises Chromatic Shard against slowed enemies
+# 0015. Black Hole also raises Chromatic Shard against slowed enemies
 
 - Status: accepted
 - Date: 2026-12-08
+- Renumbered: 0005 -> 0015 at integration (lane FD wrote it as 0005; commit 213e934223 cites it as ADR 0005)
 - Mentor rulings: M-1d-3 (uncertain expectation, owner card Q-ch-5, lane F12 on answer A)
 - Owner answer: Q-ch-5 A (2026-12-08, follow the text)
 - Claim: 217

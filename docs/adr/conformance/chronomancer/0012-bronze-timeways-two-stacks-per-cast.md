@@ -1,7 +1,8 @@
-# 0006. Bronze Timeways grants 2 Endless Sands per Correct the Mistake cast
+# 0012. Bronze Timeways grants 2 Endless Sands per Correct the Mistake cast
 
 - Status: accepted
 - Date: 2026-12-08
+- Renumbered: 0006 -> 0012 at integration (lane FB wrote it as 0006; commit cc20fc9c8d cites it as ADR 0006)
 - Mentor rulings: M-1e-3 H2-1 (confirmed defect, lane F13, no owner card)
 
 ## Context
@@ -24,7 +25,7 @@ would end at the cap. Live excludes the per-target rule and fits "+2 per cast" o
 - Keep the hit-phase proc. Rejected: it gives 2 per healed unit.
 - Move the row to the cast phase (a new `pending_db_world` file). Not chosen: SQL is not authorised for this change.
 - Neutralise the two proc effects in the class contract and grant the stacks from the class cast hook. Chosen (the
-  shape of class ADR 0007 on the Caverns of Time branch).
+  shape of class ADR 0007, Caverns of Time).
 
 ## Decision
 

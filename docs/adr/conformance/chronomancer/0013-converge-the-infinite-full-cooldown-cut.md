@@ -1,7 +1,8 @@
-# 0007. Converge the Infinite cuts Fortify Timeline's cooldown by a share of its full cooldown
+# 0013. Converge the Infinite cuts Fortify Timeline's cooldown by a share of its full cooldown
 
 - Status: accepted
 - Date: 2026-12-08
+- Renumbered: 0007 -> 0013 at integration (lane FB wrote it as 0007; commit 401cb1a406 cites it as ADR 0007)
 - Mentor rulings: M-1e-3 H2-4 (confirmed defect, lane F16), M-1b-3 (card Q-ch-2)
 - Owner ruling: Q-ch-2 = B (2026-12-08): Converge the Infinite and The Bieko Effect cut a share of the full
   cooldown; Infinite Power keeps "remaining"

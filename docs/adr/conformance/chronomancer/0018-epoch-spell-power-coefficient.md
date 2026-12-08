@@ -1,7 +1,8 @@
-# 0006. Epoch heals for 0.5 of the spell power through one spell_bonus_data row
+# 0018. Epoch heals for 0.5 of the spell power through one spell_bonus_data row
 
 - Status: accepted
 - Date: 2026-12-08
+- Renumbered: 0006 -> 0018 at integration (lane FC wrote it as 0006; commit fc5f4b04f4 names no ADR number)
 - Owner ruling: Q-ch-4 = A (the Epoch `spell_bonus_data` row is authorized; the PR carries `sql-change-authorized`)
 - Mentor rulings: M-1c-5 (confirmed defect, lane F8), M-1e-2 (fix note H2-5 was an incorrect test; F8 unchanged)
 
