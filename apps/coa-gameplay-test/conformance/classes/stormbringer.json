@@ -13994,6 +13994,336 @@
       "expire_ms": 500,
       "cast_power": 1535,
       "observe_source": "Waterfall 806412 Effect[0] aura 42 proc trigger of 807661, whose three Effect aura 165 (ASCENSION_MODIFY_COOLDOWN) points -501 + 1 = -500 ms list spells 707365 (Overload Mechanical, a Tinker spell), 500932 (Gust of Wind, RecoveryTime 35000) and 503352 (Torrential Wrath). Gust of Wind is cast (setup, GCD 1600 ms), a forced-critical Brine 807111 follows, and 33000 ms after it Gust of Wind is cast again without a cooldown reset: refused without the talent (cast_failure 67 NOT_READY), cast with it (0). The same attempt at 33500 ms is cast in both phases (probe y23: 33000 ok, 33500 / 34000 / 34500 alert), so the cooldown ends between those times and the talent shortens it by at most 500 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 526362,
+      "trigger_spell": 526362,
+      "target": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535,
+      "measure_actor": "dummy",
+      "name": "Whirlpool (pulls an enemy inside its radius toward the centre)",
+      "variant": "pull_in",
+      "label_suffix": "pull_in",
+      "quote": "pulling all nearby enemies in and slowing their movement speed by $526367s1% for $d.",
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 8,
+      "expected": 0,
+      "after_at_least": 0,
+      "after_at_most": 2,
+      "wait_ms": 1500,
+      "observe_source": "Whirlpool 526362 Effect[0] SPELL_EFFECT_PULL_TOWARDS_DEST (target DEST_AREA_ENEMY, radius index 13 = 10 yd) cast at the caster's own position: a dummy 8 yd away is inside the 10 yd radius and ends within 2 yd of the centre (read 0 at 1500 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 526362,
+      "trigger_spell": 526362,
+      "target": "caster",
+      "dummy_distance": 14,
+      "cast_in_before": false,
+      "tolerance": 0.5,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535,
+      "measure_actor": "dummy",
+      "name": "Whirlpool (an enemy outside its 10 yd radius is not pulled)",
+      "variant": "pull_outside",
+      "label_suffix": "pull_outside",
+      "quote": "Summon a whirlpool in a $a1 yd radius,",
+      "metric": "point_distance_2d",
+      "fields": {
+        "x": -8949.95,
+        "y": -132.493
+      },
+      "before_expected": 14,
+      "expected": 14,
+      "wait_ms": 1500,
+      "observe_source": "Radius index 13 of Whirlpool 526362 (SpellRadius.dbc 13: RadiusMin = RadiusMax = 10 yd, $a1): a dummy 14 yd from the centre stays at 14 yd (the 8 yd dummy of pull_in is pulled in)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 526362,
+      "trigger_spell": 526362,
+      "target": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0.002,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535,
+      "measure_actor": "dummy",
+      "name": "Whirlpool (slows the movement speed of enemies in it)",
+      "variant": "slow_in",
+      "label_suffix": "slow_in",
+      "quote": "pulling all nearby enemies in and slowing their movement speed by $526367s1% for $d.",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 0.45714,
+      "wait_ms": 1500,
+      "observe_source": "Whirlpool 526362 Effect[1] triggers 526367 (persistent area aura 33 MOD_DECREASE_SPEED, BasePoints -61 + 1 = -60%, $526367s1): the dummy's run speed rate read 1.14286 before and 1.14286 x 0.4 = 0.45714 after 1500 ms in the whirlpool."
+    },
+    {
+      "spell": 572764,
+      "kind": "metric_delta",
+      "variant": "heal_cut",
+      "label_suffix": "heal_cut",
+      "name": "Drown (the enemy receives 20% less healing)",
+      "quote": "reducing their healing received by $s1% for $d.",
+      "trigger_spell": 572764,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        9840
+      ],
+      "enemy_cast_wait_ms": 7500,
+      "relocate_before_trigger": {
+        "dx": -10
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 9840,
+        "target": "enemy"
+      },
+      "cast_power": 1535,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 124.8,
+      "tolerance": 1.5,
+      "wait_ms": 2000,
+      "expire_ms": 9000,
+      "observe_source": "Drown 572764 Effect[0] aura 319 ASCENSION_MOD_HEALING_RECEIVED_PCT, BasePoints -21 + 1 = -20 ($s1). An enemy Orc player (race 2) casts Rejuvenation 9840 on itself after Drown: Effect[0] periodic heal BasePoints 77 + 1 = 78 per 3000 ms tick, the 2000 ms read after the cast holds the ticks the harness sees (156 = 2 x 78 in the Hex of Death 706557 heal_cut control phase on the same spell, no reduction); with Drown 2 x 78 x 0.8 = 124.8. A missing reduction reads 156.",
+      "cast_in_before": false
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572764,
+      "trigger_spell": 572764,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Drown (the creature from the depths hits once at the end of the duration)",
+      "variant": "burst_base",
+      "label_suffix": "burst_base",
+      "quote": "At the end of the duration, unleash a creature from the depths dealing ${$cond($gt($spfr, $spn), $m3+0+$spfr*1, $m3+0+$spn*1)} Frost Damage.",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806408,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 509,
+      "wait_ms": 8600,
+      "observe_source": "Drown 572764 Effect[2] aura 227 periodic trigger with value (BasePoints 373 + 1 = 374 = $m3, amplitude 7900 ms) triggers 806408 (Effect[0] SCHOOL_DAMAGE, so the value reaches the damage effect); no spell power on the caster, class tuning 887004 x1.36, crits off (16255 -100%), no partial resist (823764); band top raw x 1.40. 374 x 1.36 = 508.6, observed 519 (the usual ~2% over the 1.36 model).",
+      "after_at_least": 500,
+      "after_at_most": 530
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572764,
+      "trigger_spell": 572764,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Drown (one Drowning stack raises the burst by 80 percent)",
+      "variant": "burst_stack1",
+      "label_suffix": "burst_stack1",
+      "quote": "Each time you generate a stack of Conductive you increase their damage taken from this effect, stacking up to $806406u times.",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806408,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 916,
+      "wait_ms": 8600,
+      "observe_source": "Drown 572764 Effect[2] aura 227 periodic trigger with value (BasePoints 373 + 1 = 374 = $m3, amplitude 7900 ms) triggers 806408 (Effect[0] SCHOOL_DAMAGE, so the value reaches the damage effect); no spell power on the caster, class tuning 887004 x1.36, crits off (16255 -100%), no partial resist (823764); band top raw x 1.40. Drowning 806406 (aura 271 MOD_DAMAGE_FROM_CASTER, BasePoints 79 + 1 = +80% per stack, StackAmount 8) set on the dummy by the caster right after the Drown cast (after_trigger_auras, it lasts 8000 ms): 374 x 1.8 x 1.36 = 915.6, observed 935.",
+      "after_trigger_auras": [
+        [
+          806406,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_at_least": 900,
+      "after_at_most": 950
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572764,
+      "trigger_spell": 572764,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Drown (four Drowning stacks raise the burst by 320 percent)",
+      "variant": "burst_stack4",
+      "label_suffix": "burst_stack4",
+      "quote": "Each time you generate a stack of Conductive you increase their damage taken from this effect, stacking up to $806406u times.",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806408,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 2136,
+      "wait_ms": 8600,
+      "observe_source": "Drown 572764 Effect[2] aura 227 periodic trigger with value (BasePoints 373 + 1 = 374 = $m3, amplitude 7900 ms) triggers 806408 (Effect[0] SCHOOL_DAMAGE, so the value reaches the damage effect); no spell power on the caster, class tuning 887004 x1.36, crits off (16255 -100%), no partial resist (823764); band top raw x 1.40. Drowning 806406, 4 stacks at +80% each: 374 x 4.2 x 1.36 = 2136, observed 2182.",
+      "after_trigger_auras": [
+        [
+          806406,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_at_least": 2120,
+      "after_at_most": 2210
     }
   ],
   "player_observations": [],
