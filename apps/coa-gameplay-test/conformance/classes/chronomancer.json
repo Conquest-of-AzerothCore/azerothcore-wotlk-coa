@@ -48,8 +48,54 @@
   "log_queries": {},
   "alternate_weapons": [],
   "off_hand_weapons": [],
-  "known_auras": [],
-  "probe_auras": [],
+  "known_auras": [
+    887010
+  ],
+  "probe_auras": [
+    887053,
+    887054,
+    887055
+  ],
+  "removed_own_effects": [
+    {
+      "spell": 804491,
+      "effect": 1,
+      "reason": "AscensionChronomancerTime.cpp:428-429 sets Effects[1].Effect = 0 for the Fortify Timeline ranks; the extension is done in ExtendRecovery, AscensionChronomancerTime.cpp:130-150 (M-1-2a)"
+    },
+    {
+      "spell": 807455,
+      "effect": 1,
+      "reason": "AscensionChronomancerTime.cpp:428-429 sets Effects[1].Effect = 0 for the Fortify Timeline ranks; the extension is done in ExtendRecovery, AscensionChronomancerTime.cpp:130-150 (M-1-2a)"
+    },
+    {
+      "spell": 807456,
+      "effect": 1,
+      "reason": "AscensionChronomancerTime.cpp:428-429 sets Effects[1].Effect = 0 for the Fortify Timeline ranks; the extension is done in ExtendRecovery, AscensionChronomancerTime.cpp:130-150 (M-1-2a)"
+    },
+    {
+      "spell": 807457,
+      "effect": 1,
+      "reason": "AscensionChronomancerTime.cpp:428-429 sets Effects[1].Effect = 0 for the Fortify Timeline ranks; the extension is done in ExtendRecovery, AscensionChronomancerTime.cpp:130-150 (M-1-2a)"
+    },
+    {
+      "spell": 807458,
+      "effect": 1,
+      "reason": "AscensionChronomancerTime.cpp:428-429 sets Effects[1].Effect = 0 for the Fortify Timeline ranks; the extension is done in ExtendRecovery, AscensionChronomancerTime.cpp:130-150 (M-1-2a)"
+    }
+  ],
+  "base_mana": {
+    "power": 0,
+    "value": 1376,
+    "source": "player_class_stats class 22 level 60 BaseMana 1376, read in acore_world of the in-RAM test MySQL (port 3706) on 2026-12-08; set before every cast of a rank whose cost is a percentage of base mana (hits.base_mana_steps)"
+  },
+  "base_mana_power_cost": true,
+  "tooltip_readers": [
+    {
+      "token": "BH",
+      "school": 2,
+      "reason": "$BH/$bh read the healing power of the Holy school (school mask 2, the SchoolMask of Accelerated Recovery 501777/800857, Correct the Mistake 572360, Fabric of Time 572361, Reverse Wound 572628, Fortify Timeline 804491, Infinite Shield 520458 and Rippling Protection 560394): the heals go through the engine's healing bonus of the spell's school (Unit::SpellBaseHealingBonusDone), and the reference character has the same healing power in every school (M-1-3)"
+    }
+  ],
   "extra_spells": [
     {
       "spell": 503875,
@@ -147,6 +193,11 @@
       "citation": "2026-05-16 11:36:11.066, spell 501779 Epoch, Ascension combat log, private archive"
     },
     {
+      "spell": 801294,
+      "name": "Rewind",
+      "citation": "2026-08-02 20:28:45.848, spell 801294 Rewind, Ascension combat log, private archive"
+    },
+    {
       "spell": 801303,
       "name": "Reverse Wound",
       "citation": "2026-05-16 11:36:20.088, spell 501806 Reverse Wound, Ascension combat log, private archive"
@@ -204,7 +255,14 @@
   ],
   "disabled_foreign_effects": [],
   "foreign_aura_grants": [],
-  "effect_overrides": [],
+  "effect_overrides": [
+    {
+      "spell": 806201,
+      "effect": 0,
+      "base_points": 62,
+      "citation": "G-44 (the server follows the DBC value at the cap level; the tooltip token omits the per-level points) and 806201 Effect[0] BasePoints 0 + (level 60 with MaxLevel 0 uncapped, minus max(BaseLevel 10, SpellLevel 10) = 50 levels) x RealPointsPerLevel 1.25 = +62 (int32 truncation of 62.5) -> 62; DieSides 1 adds the 1 the client shows, 63 (M-1-2e, C0 measured 63); SpellInfo.cpp:480-498"
+    }
+  ],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],
   "literal_tokens": [],
