@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "name": "Blackfathom Deeps: Voidwalker Minions have 35 % of their Shadowmage's health",
+  "contract": [
+    "The Voidwalker Minions (8996) of the Twilight Shadowmages (4813) had no coa_dungeon_health row and kept",
+    "their template health (335 on Mythic). They now have 35 % of the Shadowmage's Mythic health, 15398, and",
+    "Heroic keeps the Mythic/1.30 derivation (11845)."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "mythic",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 48,
+      "x": -799.32,
+      "y": -108.703,
+      "z": -25.7868
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: heroic is in a Heroic Blackfathom Deeps",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "label": "Spawn a Voidwalker Minion on Heroic",
+      "actor": "heroic",
+      "as": "voidwalker_heroic",
+      "entry": 8996,
+      "distance": 5
+    },
+    {
+      "action": "assert",
+      "label": "Voidwalker Minion has 11845 health on Heroic",
+      "actor": "heroic",
+      "metric": "nearby_creature_max_health",
+      "entry": 8996,
+      "equals": 11845,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 48,
+      "x": -799.32,
+      "y": -108.703,
+      "z": -25.7868
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: mythic is in a Mythic Blackfathom Deeps",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "summon",
+      "label": "Spawn a Voidwalker Minion on Mythic",
+      "actor": "mythic",
+      "as": "voidwalker_mythic",
+      "entry": 8996,
+      "distance": 5
+    },
+    {
+      "action": "assert",
+      "label": "Voidwalker Minion has 15398 health on Mythic",
+      "actor": "mythic",
+      "metric": "nearby_creature_max_health",
+      "entry": 8996,
+      "equals": 15398,
+      "within_ms": 5000
+    }
+  ]
+}
