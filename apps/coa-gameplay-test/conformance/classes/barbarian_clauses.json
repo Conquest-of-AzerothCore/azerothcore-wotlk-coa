@@ -227,15 +227,27 @@
     "spell": 500060,
     "clause": "Reduces the cast time of $?s707661[Sen'jin's Guidance][Throw Weapon] by $s1% and removes your spell pushback suffered from taking damage.",
     "labels": [
-      "500060 effect_value e0 #0"
+      "500060 effect_value e0 #0",
+      "500060 behaviour_metric_delta throw_cast_cut",
+      "500060 behaviour_metric_delta throw_pushback"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-c-fin",
+    "reason": "Throw Weapon cast ends 1998-2000 ms without and 1602 ms with Sen'jin's Guidance 500060 (-19.9%, 99% interval 19.6 to 20.1 against 20%), and a strike 1010 ms into the cast delays the hit cast by 497 ms without the talent and not at all with it (pushback -101%), both runs. Baseline cast 2000 ms on the server (DBC 2500 ms), the cut is the ratio."
   },
   {
     "spell": 501001,
     "clause": "Your next attack causes you to swing violently at an enemy and up to 2 nearby enemies,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "501001 behaviour_metric_delta swing_targets"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-c-fin",
+    "reason": "Brutal Swing 501001 hits 3 enemies per swing with four creatures in reach (gain 3 over the two phases), both runs."
   },
   {
     "spell": 501001,
@@ -502,10 +514,15 @@
     "spell": 520539,
     "clause": "Melee attacks now have an $h% chance to heal you for $s1% of the damage dealt",
     "labels": [
-      "520539 effect_value #0",
-      "520539 effect_value e0 #1"
+      "520539 effect_value e0 #1",
+      "520539 behaviour_metric_delta heal_amount",
+      "520539 behaviour_metric_delta heal_proc"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f9/f9b + c2-c2-c-fin",
+    "reason": "Sustaining Swings 520539: the heal proc (heal_proc, lane F9 prove f9b, ok in both runs) and the heal 524675 over the 802450 damage of the same window reading 0.1000 against 0.10 +-0.006 with the roll forced (heal_amount, C2-C fin, ok in both runs, D-m11-4b, C-103, C-107). The unmodelled readback label 520539 effect_value #0 cannot be read by the tool and is dropped (precedent: rows 181 182 of C2-B1, 363 of TL-A); the behaviour labels carry the claim."
   },
   {
     "spell": 520539,
@@ -694,12 +711,16 @@
     "spell": 561013,
     "clause": "and rooting them for $560553d, then leap backwards.",
     "labels": [
-      "561013 behaviour_cast_applies_aura root"
+      "561013 behaviour_cast_applies_aura root",
+      "561013 behaviour_metric_delta leap_back",
+      "561013 behaviour_metric_delta root_ends",
+      "561013 behaviour_metric_delta rooted_target"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "r4"
+    "source_prove": "c2-c2-c-fin",
+    "reason": "Berserker Rush 561013: the dummy is rooted 0 -> 1 at 1 s and 0 at 2.8 s, and the leap packet SMSG_MOVE_KNOCK_BACK carries speed -18 (backwards along the facing) against -1 without it, both runs. The socketless harness player has no client, so the leap is read in the packet, not in a displacement."
   },
   {
     "spell": 560532,
@@ -918,12 +939,14 @@
     "spell": 560558,
     "clause": "and reducing their healing received by $560879s1% for $560879d.",
     "labels": [
-      "560558 behaviour_cast_applies_aura healing_reduced"
+      "560558 behaviour_cast_applies_aura healing_reduced",
+      "560558 behaviour_metric_delta heal_cut"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "r4"
+    "source_prove": "c2-c2-c-fin",
+    "reason": "Gift of Life 23783 on the healer creature 1500 -> 1050 (-30%) with Barbed Spear debuff 560879 set on it, both runs."
   },
   {
     "spell": 560558,
@@ -1217,7 +1240,6 @@
     "clause": "Casting Unbridled Rage now causes you to begin swinging your weapon around you, dealing ${$560932m1+$560932ppl1+$AP*.3} Physical damage to up to $560932i nearby enemies every second for $560933d.",
     "labels": [
       "561359 effect_value 560932e0 #0",
-      "561359 spell_duration 560933 #2",
       "561359 behaviour_metric_delta whirl_ticks",
       "561359 behaviour_metric_delta whirl_target_cap"
     ],
@@ -1235,7 +1257,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c2-c2-b3-fin3",
-    "reason": "Unbridled Rage with the talent: 7 hits of 560932 on a dummy over the aura, and 5 hits at most with six units in range, both runs. 7 ticks (6 s aura plus the talent 1 s, designs-m10 D-m10-3); the spell_duration 560933 alert (7000 against 6000) stays a class-report reason, no owner card."
+    "reason": "Unbridled Rage with the talent: 7 hits of 560932 on a dummy over the aura, and 5 hits at most with six units in range, both runs. 7 ticks (6 s aura plus the talent 1 s, designs-m10 D-m10-3); the spell_duration 560933 alert (7000 against 6000) stays a class-report reason, no owner card. The readback label 561359 spell_duration 560933 #2 (7000 against 6000: the granting talent's own +1000 ms duration modifier is not modelled, D-m10-3 / M-10-5; live windows end at 7 s) cannot be read by the tool and is dropped (precedent: row 358 in I-9b, rows 57 81 143 148 in I-9a); whirl_ticks 7 ticks and whirl_target_cap carry the claim."
   },
   {
     "spell": 561360,
@@ -1437,8 +1459,13 @@
   {
     "spell": 570242,
     "clause": "Damage dealt by Throw Weapon now scales with your Agility.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "570242 behaviour_metric_delta agility_direction"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-tl-d"
   },
   {
     "spell": 572799,
@@ -1630,9 +1657,15 @@
     "spell": 705152,
     "clause": "and its range by $s2 yds.",
     "labels": [
-      "705152 effect_value e1 #1"
+      "705152 effect_value e1 #1",
+      "705152 behaviour_metric_delta range_capped",
+      "705152 behaviour_metric_delta range_extended"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-c-fin",
+    "reason": "Keg Smash at 10.5 yd is accepted and at 13.5 yd refused with Trip to the Alehouse 705152 (+3 yd), both runs."
   },
   {
     "spell": 705153,
@@ -2121,12 +2154,14 @@
     "spell": 705221,
     "clause": "Increases the amount of attacks that can trigger your Ale of The God-King by $s1.",
     "labels": [
-      "705221 behaviour_metric_delta ally_ale_charges"
+      "705221 behaviour_metric_delta ally_ale_charges",
+      "705221 behaviour_metric_delta ale_procs"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p1-m7b"
+    "source_prove": "c2-c2-c-fin",
+    "reason": "Rage of the North 705221: Ale hits (casts of 805785 by the Honored Ancestor) 10 without the talent and 30 after it (10 + 20), both runs."
   },
   {
     "spell": 705221,
@@ -2157,13 +2192,14 @@
     "labels": [
       "705227 effect_value e0 #0",
       "705227 behaviour_hit_ratio damage_572614",
-      "705227 behaviour_hit_ratio damage_520577"
+      "705227 behaviour_hit_ratio damage_520577",
+      "705227 behaviour_hit_ratio damage_806887"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c2-c2-b2-fin2",
-    "reason": "Increases the damage of Throw Weapon and Guts Spilled by 10%: Throw Weapon 572614 ratio 1.0987/1.0972 (390 trials per arm) and Guts Spilled 520577 ratio 1.0972, both runs (fin2); Gutspiller (the third named spell) has no entry: partial coverage, see gaps.md. Kept partial (C-101, C-105): Gutspiller 806887 has no damage-percent entry (the 358 entry spilled_rap reads the RAP term, not the 10%)."
+    "source_prove": "c2-c2-e-fin1",
+    "reason": "Increases the damage of Throw Weapon, Gutspiller and Guts Spilled by 10%: Throw Weapon 572614 ratio 1.0945 / 1.1017 (390 trials per arm), Guts Spilled 520577 ratio 1.0972 and Gutspiller 806887 ticks ratio 1.1008 (20 trials per arm), +-2 points, both runs (fin1)."
   },
   {
     "spell": 705232,
@@ -2472,9 +2508,14 @@
     "spell": 707541,
     "clause": "You now emanate an aura around you, increasing the Armor of party and raid members by ${$m1}.",
     "labels": [
-      "707541 effect_value e0 #0"
+      "707541 effect_value e0 #0",
+      "707541 behaviour_party_stat_ratio party_armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-c-fin",
+    "reason": "Raid ally armor +1140 with 707541, both runs."
   },
   {
     "spell": 707541,
@@ -2716,9 +2757,15 @@
     "spell": 707766,
     "clause": "and its range by $s2 yds.",
     "labels": [
-      "707766 effect_value e1 #1"
+      "707766 effect_value e1 #1",
+      "707766 behaviour_metric_delta range_capped",
+      "707766 behaviour_metric_delta range_extended"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-c-fin",
+    "reason": "Keg Smash at 12 yd is accepted and at 16.5 yd refused with 707766 (+6 yd), both runs."
   },
   {
     "spell": 707775,
@@ -3449,8 +3496,19 @@
   {
     "spell": 802792,
     "clause": "$?s705196[\r\n\r\nSuccessfully interrupting a target increases your haste by $804862s1% for $804862d and refunds half the cost of this ability.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705196 behaviour_metric_delta haste",
+      "705196 behaviour_metric_delta haste_ends",
+      "705196 behaviour_metric_delta refund",
+      "705196 behaviour_metric_delta no_interrupt_haste",
+      "705196 behaviour_metric_delta no_interrupt_refund"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "I-8 (route b, label attach, not rerun)",
+    "reason": "I-8 statuses: 705196 behaviour_metric_delta haste / haste_ends / refund / no_interrupt_haste / no_interrupt_refund are ok in the class file; the clause is the 705196 text inside 802792 ($?s705196). Label-only attach.",
+    "route": "b"
   },
   {
     "spell": 803085,
@@ -3656,9 +3714,17 @@
     "spell": 503413,
     "clause": "Hurl two axes at an enemy, each dealing ${$m1+0+$RAP*.4} Physical damage",
     "labels": [
-      "503413 effect_value e0 #0"
+      "503413 effect_value e0 #0",
+      "503413 behaviour_metric_delta axes_base",
+      "503413 behaviour_metric_delta axes_rap",
+      "503413 behaviour_metric_delta stacks_at_launch",
+      "503413 behaviour_metric_delta dummy_armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-e-fin1",
+    "reason": "Berserker Axe: both axes land on a dummy carrying two stacks of 561020 (stacks_at_launch 0 -> 2, dummy_armor 528 -> 485): axes_rap 15973-15975 against 15974.69 +-19.9 and axes_base 386-389 against 389.06 +-4.31, both runs (fin1; D-m13-2, model armor 485). Closes F-c2a-1 as an incorrect test (model)."
   },
   {
     "spell": 503413,
@@ -3803,17 +3869,27 @@
     "labels": [
       "804456 effect_value e0 #0",
       "804456 aura_amount e0 #0",
-      "804456 aura_duration_ms #1"
+      "804456 aura_duration_ms #1",
+      "804456 behaviour_metric_delta ally_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-c-fin",
+    "reason": "A grouped ally main-hand attack time 3200 -> 2461.54 ms (+30% haste) with 804456, both runs."
   },
   {
     "spell": 804456,
     "clause": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
     "labels": [
-      "804456 spell_duration 804457 #2"
+      "804456 spell_duration 804457 #2",
+      "804456 behaviour_metric_delta worn_out"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-c-fin",
+    "reason": "Worn Out 804457 appears on the grouped ally (0 -> 1), both runs."
   },
   {
     "spell": 804728,
@@ -3966,23 +4042,29 @@
     "spell": 804737,
     "clause": "Drop the Clanlord's Totem at the target location where it will remain for $d.",
     "labels": [
-      "804737 behaviour_cast_applies_aura totem_duration"
+      "804737 behaviour_cast_applies_aura totem_duration",
+      "804737 behaviour_expiry totem_duration"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a8"
+    "source_prove": "I-8 (route b, label attach, not rerun)",
+    "reason": "I-8 status of 804737 behaviour_expiry totem_duration (ok); behaviour_expiry is BEHAVIOUR (coverage.evidence_classes); Ranger 707534 precedent. Label-only attach.",
+    "route": "b"
   },
   {
     "spell": 804737,
     "clause": "The totem emanates an aura for $560530d,",
     "labels": [
-      "804737 behaviour_cast_applies_aura aura_duration"
+      "804737 behaviour_cast_applies_aura aura_duration",
+      "804737 behaviour_expiry aura_duration"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a8"
+    "source_prove": "I-8 (route b, label attach, not rerun)",
+    "reason": "I-8 status of 804737 behaviour_expiry aura_duration (ok); as row 313. Label-only attach.",
+    "route": "b"
   },
   {
     "spell": 804737,
@@ -4010,12 +4092,15 @@
     "spell": 804737,
     "clause": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
     "labels": [
-      "804737 behaviour_cast_applies_aura exhaustion_duration"
+      "804737 behaviour_cast_applies_aura exhaustion_duration",
+      "804737 behaviour_expiry exhaustion_duration"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a8"
+    "source_prove": "I-8 (route b, label attach, not rerun)",
+    "reason": "I-8 status of 804737 behaviour_expiry exhaustion_duration (ok); as row 313. Label-only attach.",
+    "route": "b"
   },
   {
     "spell": 804745,
@@ -4168,9 +4253,15 @@
     "clause": "Lasts for $d or $n attacks.",
     "labels": [
       "573064 aura_duration_ms #0",
-      "573064 effect_value #1"
+      "573064 behaviour_metric_delta ale_charges",
+      "573064 behaviour_metric_delta ale_ends",
+      "573064 behaviour_metric_delta ale_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-c-fin",
+    "reason": "Ale 573064 on the Ancestor held at 19.5 s, gone at 20.5 s, and the hits capped at 10 (10 casts of 805785 with the Ancestor hasted by fixtures), both runs. The unmodelled readback label 573064 effect_value #1 cannot be read by the tool and is dropped (precedent: rows 181 182 of C2-B1, 363 of TL-A); the behaviour labels carry the claim."
   },
   {
     "spell": 573064,
@@ -4241,9 +4332,14 @@
     "spell": 805804,
     "clause": "Melee auto attacks extend the duration of this effect by $/1000;805806S1 sec,",
     "labels": [
-      "805804 effect_value 805806e0 #4"
+      "805804 effect_value 805806e0 #4",
+      "805804 behaviour_metric_delta swing_extends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-c-fin",
+    "reason": "Ramhorn Rage 805804: one auto attack inside the aura holds it at 4.6 s and it is gone at 5.3 s after the cast (2000 ms extension), swing timing read 2 then 3 swings first (D-m12-3), both runs."
   },
   {
     "spell": 805804,
@@ -4377,9 +4473,16 @@
     "clause": "Damage dealt by Keg Smash now reduces enemies' casting speed by $583020s1% for $583020d.",
     "labels": [
       "805811 effect_value 583020e0 #0",
-      "805811 spell_duration 583020 #1"
+      "805811 spell_duration 583020 #1",
+      "805811 behaviour_metric_delta cast_speed_slow",
+      "805811 behaviour_metric_delta aura_enemy",
+      "805811 behaviour_metric_delta slow_expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-e-fin1",
+    "reason": "Blind Stupor: the slow 583020 is a missile (Speed 30) that lands after the 500 ms read of the old entry; read 1500 ms after the cast the enemy player carries 583020 (aura 0 -> 1) and cast_speed_multiplier 1 -> 1.30, and on the dummy the aura is held at 13.5-14.7 s and gone at 15.3-16.5 s (15000 ms), both runs (fin1). Closes the old fix note as an incorrect test (D-m13-1)."
   },
   {
     "spell": 805812,
@@ -4443,8 +4546,14 @@
   {
     "spell": 807809,
     "clause": "Stunned enemies are considered Frozen.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807809 behaviour_hit_ratio stun_frozen",
+      "807809 behaviour_hit_ratio stun_no_talent"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-tl-d"
   },
   {
     "spell": 805821,
@@ -4747,8 +4856,13 @@
     "spell": 926591,
     "clause": "Axe Twirling now lets you strike $s1 additional enemy.",
     "labels": [
-      "926591 effect_value e0 #0"
+      "926591 effect_value e0 #0",
+      "926591 behaviour_metric_delta twirl_targets"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-c-fin",
+    "reason": "Throw Weapon hits 3 -> 4 with Axe Twirling 926591 and five creatures in reach (7 over the two phases, gain 4), both runs."
   }
 ]
