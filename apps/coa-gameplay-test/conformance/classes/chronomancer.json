@@ -21043,7 +21043,6 @@
       "variant": "correct_radius",
       "name": "Correct the Mistake (the heal reaches party members within 30 yd of the target)",
       "quote": "Retell the fate of party members within $a1 yds,",
-      "gate_spell": 572360,
       "allies": [
         {
           "id": "correct_near",
