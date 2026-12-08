@@ -425,7 +425,8 @@ bool InstanceScript::SetBossState(uint32 id, EncounterState state)
             SaveToDB();
 
             if (instance && instance->IsCombatLoggingEnabled()
-                && (state == IN_PROGRESS || state == DONE || previousState == IN_PROGRESS))
+                && (state == IN_PROGRESS || state == DONE
+                    || (previousState == IN_PROGRESS && (state == FAIL || state == NOT_STARTED))))
                 sScriptMgr->OnCombatLogEncounterState(instance, id, 0, nullptr, uint8(state));
         }
 

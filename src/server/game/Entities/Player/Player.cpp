@@ -921,8 +921,9 @@ uint32 Player::EnvironmentalDamage(EnviromentalDamage type, uint32 damage)
     {
         uint32 const schoolMask = type == DAMAGE_LAVA ? SPELL_SCHOOL_MASK_FIRE
             : type == DAMAGE_SLIME ? SPELL_SCHOOL_MASK_NATURE : SPELL_SCHOOL_MASK_NORMAL;
-        sScriptMgr->OnCombatLogDamage(map, nullptr, this, 0, schoolMask, CombatLogDamageKind::Environment, damage,
-            damage > GetHealth() ? damage - GetHealth() : 0, absorb, resist, 0, false);
+        sScriptMgr->OnCombatLogDamage(map, nullptr, ObjectGuid::Empty, this, 0, schoolMask,
+            CombatLogDamageKind::Environment, damage, damage > GetHealth() ? damage - GetHealth() : 0, absorb, resist,
+            0, false);
     }
 
     uint32 final_damage = Unit::DealDamage(this, this, damage, nullptr, SELF_DAMAGE, SPELL_SCHOOL_MASK_NORMAL, nullptr, false);

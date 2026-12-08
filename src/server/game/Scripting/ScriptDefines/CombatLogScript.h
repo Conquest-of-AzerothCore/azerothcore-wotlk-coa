@@ -18,6 +18,7 @@
 #ifndef SCRIPT_OBJECT_COMBAT_LOG_SCRIPT_H_
 #define SCRIPT_OBJECT_COMBAT_LOG_SCRIPT_H_
 
+#include "ObjectGuid.h"
 #include "ScriptObject.h"
 #include <vector>
 
@@ -71,12 +72,16 @@ public:
     /**
      * @brief Called for direct, periodic, melee, damage shield and environmental damage.
      *
+     * @param source nullptr when the source is unknown or no longer on the map (periodic damage from a departed caster)
+     * @param sourceGuid The source GUID carried by the client packet, set even when source is nullptr;
+     *        ObjectGuid::Empty for environmental damage
      * @param amount Damage taken after absorb, resist and block, overkill included (3.3.5a combat log convention)
      * @param overkill Part of amount beyond the target's remaining health
      */
-    virtual void OnCombatLogDamage(Map* /*map*/, Unit const* /*source*/, Unit const* /*target*/, uint32 /*spellId*/,
-        uint32 /*schoolMask*/, CombatLogDamageKind /*kind*/, uint32 /*amount*/, uint32 /*overkill*/,
-        uint32 /*absorbed*/, uint32 /*resisted*/, uint32 /*blocked*/, bool /*crit*/) { }
+    virtual void OnCombatLogDamage(Map* /*map*/, Unit const* /*source*/, ObjectGuid /*sourceGuid*/,
+        Unit const* /*target*/, uint32 /*spellId*/, uint32 /*schoolMask*/, CombatLogDamageKind /*kind*/,
+        uint32 /*amount*/, uint32 /*overkill*/, uint32 /*absorbed*/, uint32 /*resisted*/, uint32 /*blocked*/,
+        bool /*crit*/) { }
 
     /**
      * @param missInfo A SpellMissInfo value, melee outcomes included
@@ -86,18 +91,22 @@ public:
         bool /*isSpell*/, uint8 /*missInfo*/, uint32 /*absorbed*/) { }
 
     /**
+     * @param sourceGuid The source GUID carried by the client packet, set even when source is nullptr
      * @param amount Healing after heal absorb, overheal included
      */
-    virtual void OnCombatLogHeal(Map* /*map*/, Unit const* /*source*/, Unit const* /*target*/, uint32 /*spellId*/,
-        bool /*isPeriodic*/, uint32 /*amount*/, uint32 /*overheal*/, uint32 /*absorbed*/, bool /*crit*/) { }
+    virtual void OnCombatLogHeal(Map* /*map*/, Unit const* /*source*/, ObjectGuid /*sourceGuid*/,
+        Unit const* /*target*/, uint32 /*spellId*/, bool /*isPeriodic*/, uint32 /*amount*/, uint32 /*overheal*/,
+        uint32 /*absorbed*/, bool /*crit*/) { }
 
     /**
      * @brief Called from the client update of a visible aura.
      *
+     * @param caster nullptr when the caster is no longer on the map
+     * @param casterGuid The aura caster GUID, set even when caster is nullptr
      * @param stacks The count shown to the client: stack amount for stacking auras, charges otherwise
      */
-    virtual void OnCombatLogAura(Map* /*map*/, Unit const* /*caster*/, Unit const* /*target*/, uint32 /*spellId*/,
-        CombatLogAuraOp /*op*/, uint16 /*stacks*/, bool /*isDebuff*/) { }
+    virtual void OnCombatLogAura(Map* /*map*/, Unit const* /*caster*/, ObjectGuid /*casterGuid*/,
+        Unit const* /*target*/, uint32 /*spellId*/, CombatLogAuraOp /*op*/, uint16 /*stacks*/, bool /*isDebuff*/) { }
 
     virtual void OnCombatLogCast(Map* /*map*/, Unit const* /*caster*/, Unit const* /*target*/, uint32 /*spellId*/,
         bool /*isGo*/) { }
@@ -109,15 +118,16 @@ public:
         uint32 /*extraSpellId*/, CombatLogDispelOp /*op*/) { }
 
     /**
+     * @param sourceGuid The source GUID carried by the client packet, set even when source is nullptr
      * @param powerType A Powers value
      */
-    virtual void OnCombatLogEnergize(Map* /*map*/, Unit const* /*source*/, Unit const* /*target*/, uint32 /*spellId*/,
-        uint8 /*powerType*/, uint32 /*amount*/) { }
+    virtual void OnCombatLogEnergize(Map* /*map*/, Unit const* /*source*/, ObjectGuid /*sourceGuid*/,
+        Unit const* /*target*/, uint32 /*spellId*/, uint8 /*powerType*/, uint32 /*amount*/) { }
 
     virtual void OnCombatLogDeath(Map* /*map*/, Unit const* /*victim*/, Unit const* /*killer*/) { }
 
     /**
-     * @brief Called when a boss state enters or leaves IN_PROGRESS, or becomes DONE.
+     * @brief Called when a boss state enters IN_PROGRESS or DONE, or leaves IN_PROGRESS for FAIL or NOT_STARTED.
      *
      * BossAI reports a wipe as NOT_STARTED rather than FAIL.
      *

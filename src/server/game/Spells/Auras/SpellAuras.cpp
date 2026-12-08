@@ -251,7 +251,8 @@ void AuraApplication::ClientUpdate(bool remove)
             : stacks != _combatLogStacks ? CombatLogAuraOp::Dose : CombatLogAuraOp::Refreshed;
         _combatLogShown = !remove;
         _combatLogStacks = stacks;
-        sScriptMgr->OnCombatLogAura(map, aura->GetCaster(), _target, aura->GetId(), op, stacks, !IsPositive());
+        sScriptMgr->OnCombatLogAura(map, aura->GetCaster(), aura->GetCasterGUID(), _target, aura->GetId(), op, stacks,
+            !IsPositive());
     }
 }
 

@@ -2480,9 +2480,9 @@ void Unit::DealDamageShieldDamage(Unit* victim)
         victim->SendMessageToSet(&data, true);
 
         if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
-            sScriptMgr->OnCombatLogDamage(map, victim, this, i_spellProto->Id, i_spellProto->GetSchoolMask(),
-                CombatLogDamageKind::Shield, damage, overkill > 0 ? overkill : 0, absorb, dmgInfo.GetResist(), 0,
-                false);
+            sScriptMgr->OnCombatLogDamage(map, victim, victim->GetGUID(), this, i_spellProto->Id,
+                i_spellProto->GetSchoolMask(), CombatLogDamageKind::Shield, damage, overkill > 0 ? overkill : 0, absorb,
+                dmgInfo.GetResist(), 0, false);
 
         Unit::DealDamage(victim, this, damage, 0, SPELL_DIRECT_DAMAGE, i_spellProto->GetSchoolMask(), i_spellProto, true);
     }
@@ -7789,9 +7789,9 @@ void Unit::SendSpellNonMeleeDamageLog(SpellNonMeleeDamage* log)
     SendMessageToSet(&data, true);
 
     if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
-        sScriptMgr->OnCombatLogDamage(map, log->attacker, log->target, log->spellInfo->Id, log->schoolMask,
-            CombatLogDamageKind::Spell, damage, overkill > 0 ? overkill : 0, absorb, log->resist, log->blocked,
-            (log->HitInfo & SPELL_HIT_TYPE_CRIT) != 0);
+        sScriptMgr->OnCombatLogDamage(map, log->attacker, log->attacker ? log->attacker->GetGUID() : ObjectGuid::Empty,
+            log->target, log->spellInfo->Id, log->schoolMask, CombatLogDamageKind::Spell, damage,
+            overkill > 0 ? overkill : 0, absorb, log->resist, log->blocked, (log->HitInfo & SPELL_HIT_TYPE_CRIT) != 0);
 }
 
 void Unit::SendSpellNonMeleeDamageLog(Unit* target, SpellInfo const* spellInfo, uint32 Damage, SpellSchoolMask damageSchoolMask, uint32 AbsorbedDamage, uint32 Resist, bool PhysicalDamage, uint32 Blocked, bool CriticalHit /*= false*/, bool Split /*= false*/)
@@ -7879,7 +7879,7 @@ void Unit::SendPeriodicAuraLog(SpellPeriodicAuraLogInfo* pInfo)
                 data << uint8(pInfo->critical);                 // new 3.1.2 critical tick
 
                 if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
-                    sScriptMgr->OnCombatLogDamage(map, aura->GetCaster(), this, aura->GetId(),
+                    sScriptMgr->OnCombatLogDamage(map, aura->GetCaster(), aura->GetCasterGUID(), this, aura->GetId(),
                         aura->GetSpellInfo()->GetSchoolMask(), CombatLogDamageKind::Periodic, damage, pInfo->overDamage,
                         absorb, pInfo->resist, 0, pInfo->critical);
             }
@@ -7891,15 +7891,15 @@ void Unit::SendPeriodicAuraLog(SpellPeriodicAuraLogInfo* pInfo)
             data << uint32(pInfo->absorb);                  // absorb
             data << uint8(pInfo->critical);                 // new 3.1.2 critical tick
             if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
-                sScriptMgr->OnCombatLogHeal(map, aura->GetCaster(), this, aura->GetId(), true, pInfo->damage,
-                    pInfo->overDamage, pInfo->absorb, pInfo->critical);
+                sScriptMgr->OnCombatLogHeal(map, aura->GetCaster(), aura->GetCasterGUID(), this, aura->GetId(), true,
+                    pInfo->damage, pInfo->overDamage, pInfo->absorb, pInfo->critical);
             break;
         case SPELL_AURA_OBS_MOD_POWER:
         case SPELL_AURA_PERIODIC_ENERGIZE:
             data << uint32(aura->GetMiscValue());           // power type
             data << uint32(pInfo->damage);                  // damage
             if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
-                sScriptMgr->OnCombatLogEnergize(map, aura->GetCaster(), this, aura->GetId(),
+                sScriptMgr->OnCombatLogEnergize(map, aura->GetCaster(), aura->GetCasterGUID(), this, aura->GetId(),
                     uint8(aura->GetMiscValue()), pInfo->damage);
             break;
         case SPELL_AURA_PERIODIC_MANA_LEECH:
@@ -8082,7 +8082,8 @@ void Unit::SendAttackStateUpdate(CalcDamageInfo* damageInfo)
             sScriptMgr->OnCombatLogMiss(map, damageInfo->attacker, damageInfo->target, 0, false, uint8(missInfo),
                 missInfo == SPELL_MISS_ABSORB ? absorbed : 0);
         else
-            sScriptMgr->OnCombatLogDamage(map, damageInfo->attacker, damageInfo->target, 0,
+            sScriptMgr->OnCombatLogDamage(map, damageInfo->attacker,
+                damageInfo->attacker ? damageInfo->attacker->GetGUID() : ObjectGuid::Empty, damageInfo->target, 0,
                 damageInfo->damages[0].damageSchoolMask | (count > 1 ? damageInfo->damages[1].damageSchoolMask : 0),
                 CombatLogDamageKind::Swing, damage, overkill < 0 ? 0 : overkill, absorbed,
                 damageInfo->damages[0].resist + damageInfo->damages[1].resist, damageInfo->blocked_amount,
@@ -9506,7 +9507,7 @@ void Unit::SendHealSpellLog(HealInfo const& healInfo, bool critical)
     SendMessageToSet(&data, true);
 
     if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
-        sScriptMgr->OnCombatLogHeal(map, this, healInfo.GetTarget(), healInfo.GetSpellInfo()->Id, false,
+        sScriptMgr->OnCombatLogHeal(map, this, GetGUID(), healInfo.GetTarget(), healInfo.GetSpellInfo()->Id, false,
             healInfo.GetHeal(), overheal, healInfo.GetAbsorb(), critical);
 }
 
@@ -9539,7 +9540,7 @@ void Unit::SendEnergizeSpellLog(Unit* victim, uint32 spellID, uint32 damage, Pow
     SendMessageToSet(&data, true);
 
     if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
-        sScriptMgr->OnCombatLogEnergize(map, this, victim, spellID, uint8(powerType), damage);
+        sScriptMgr->OnCombatLogEnergize(map, this, GetGUID(), victim, spellID, uint8(powerType), damage);
 }
 
 void Unit::EnergizeBySpell(Unit* victim, uint32 spellID, uint32 damage, Powers powerType)

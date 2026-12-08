@@ -26,15 +26,18 @@ namespace
     {
     public:
         RecordingCombatLogScript()
-            : CombatLogScript("RecordingCombatLogScript", { COMBATLOGHOOK_ON_DAMAGE, COMBATLOGHOOK_ON_AURA,
-                COMBATLOGHOOK_ON_DISPEL, COMBATLOGHOOK_ON_ENCOUNTER_STATE, COMBATLOGHOOK_ON_MYTHIC_PLUS_START,
+            : CombatLogScript("RecordingCombatLogScript", { COMBATLOGHOOK_ON_DAMAGE, COMBATLOGHOOK_ON_HEAL,
+                COMBATLOGHOOK_ON_AURA, COMBATLOGHOOK_ON_DISPEL, COMBATLOGHOOK_ON_ENERGIZE,
+                COMBATLOGHOOK_ON_ENCOUNTER_STATE, COMBATLOGHOOK_ON_MYTHIC_PLUS_START,
                 COMBATLOGHOOK_ON_MYTHIC_PLUS_END }) { }
 
-        void OnCombatLogDamage(Map* map, Unit const* /*source*/, Unit const* /*target*/, uint32 spellId,
-            uint32 schoolMask, CombatLogDamageKind kind, uint32 amount, uint32 overkill, uint32 absorbed,
-            uint32 resisted, uint32 blocked, bool crit) override
+        void OnCombatLogDamage(Map* map, Unit const* source, ObjectGuid sourceGuid, Unit const* /*target*/,
+            uint32 spellId, uint32 schoolMask, CombatLogDamageKind kind, uint32 amount, uint32 overkill,
+            uint32 absorbed, uint32 resisted, uint32 blocked, bool crit) override
         {
             ++damageCalls;
+            damageSource = source;
+            damageSourceGuid = sourceGuid;
             lastMap = map;
             damageSpellId = spellId;
             damageSchoolMask = schoolMask;
@@ -47,9 +50,28 @@ namespace
             damageCrit = crit;
         }
 
-        void OnCombatLogAura(Map* /*map*/, Unit const* /*caster*/, Unit const* /*target*/, uint32 spellId,
-            CombatLogAuraOp op, uint16 stacks, bool isDebuff) override
+        void OnCombatLogHeal(Map* /*map*/, Unit const* source, ObjectGuid sourceGuid, Unit const* /*target*/,
+            uint32 spellId, bool /*isPeriodic*/, uint32 /*amount*/, uint32 /*overheal*/, uint32 /*absorbed*/,
+            bool /*crit*/) override
         {
+            healSource = source;
+            healSourceGuid = sourceGuid;
+            healSpellId = spellId;
+        }
+
+        void OnCombatLogEnergize(Map* /*map*/, Unit const* source, ObjectGuid sourceGuid, Unit const* /*target*/,
+            uint32 spellId, uint8 /*powerType*/, uint32 /*amount*/) override
+        {
+            energizeSource = source;
+            energizeSourceGuid = sourceGuid;
+            energizeSpellId = spellId;
+        }
+
+        void OnCombatLogAura(Map* /*map*/, Unit const* caster, ObjectGuid casterGuid, Unit const* /*target*/,
+            uint32 spellId, CombatLogAuraOp op, uint16 stacks, bool isDebuff) override
+        {
+            auraCaster = caster;
+            auraCasterGuid = casterGuid;
             auraSpellId = spellId;
             auraOp = op;
             auraStacks = stacks;
@@ -109,7 +131,19 @@ namespace
         uint32 damageResisted = 0;
         uint32 damageBlocked = 0;
         bool damageCrit = false;
+        Unit const* damageSource = nullptr;
+        ObjectGuid damageSourceGuid;
 
+        Unit const* healSource = nullptr;
+        ObjectGuid healSourceGuid;
+        uint32 healSpellId = 0;
+
+        Unit const* energizeSource = nullptr;
+        ObjectGuid energizeSourceGuid;
+        uint32 energizeSpellId = 0;
+
+        Unit const* auraCaster = nullptr;
+        ObjectGuid auraCasterGuid;
         uint32 auraSpellId = 0;
         CombatLogAuraOp auraOp = CombatLogAuraOp::Removed;
         uint16 auraStacks = 0;
@@ -169,7 +203,7 @@ TEST_F(CombatLogScriptTest, DamageHookForwardsEveryField)
     RecordingCombatLogScript& recorder = Recorder();
     uint32 const callsBefore = recorder.damageCalls;
 
-    sScriptMgr->OnCombatLogDamage(GetTestMap(), nullptr, nullptr, 133, SPELL_SCHOOL_MASK_FIRE,
+    sScriptMgr->OnCombatLogDamage(GetTestMap(), nullptr, ObjectGuid::Empty, nullptr, 133, SPELL_SCHOOL_MASK_FIRE,
         CombatLogDamageKind::Periodic, 1200, 200, 30, 40, 50, true);
 
     EXPECT_EQ(recorder.damageCalls, callsBefore + 1);
@@ -189,7 +223,7 @@ TEST_F(CombatLogScriptTest, AuraAndDispelHooksForwardOperations)
 {
     RecordingCombatLogScript& recorder = Recorder();
 
-    sScriptMgr->OnCombatLogAura(GetTestMap(), nullptr, nullptr, 774, CombatLogAuraOp::Dose, 3, true);
+    sScriptMgr->OnCombatLogAura(GetTestMap(), nullptr, ObjectGuid::Empty, nullptr, 774, CombatLogAuraOp::Dose, 3, true);
     EXPECT_EQ(recorder.auraSpellId, 774u);
     EXPECT_EQ(recorder.auraOp, CombatLogAuraOp::Dose);
     EXPECT_EQ(recorder.auraStacks, 3);
@@ -199,6 +233,58 @@ TEST_F(CombatLogScriptTest, AuraAndDispelHooksForwardOperations)
     EXPECT_EQ(recorder.dispelSpellId, 2139u);
     EXPECT_EQ(recorder.dispelExtraSpellId, 118u);
     EXPECT_EQ(recorder.dispelOp, CombatLogDispelOp::Interrupt);
+}
+
+TEST_F(CombatLogScriptTest, SourceGuidSurvivesDepartedSource)
+{
+    RecordingCombatLogScript& recorder = Recorder();
+    // A periodic or aura caster that left the map: no Unit pointer, but the packet GUID is still known.
+    ObjectGuid const departedGuid = ObjectGuid::Create<HighGuid::Player>(4242);
+
+    sScriptMgr->OnCombatLogDamage(GetTestMap(), nullptr, departedGuid, nullptr, 589, SPELL_SCHOOL_MASK_SHADOW,
+        CombatLogDamageKind::Periodic, 500, 0, 0, 0, 0, false);
+    EXPECT_EQ(recorder.damageSource, nullptr);
+    EXPECT_EQ(recorder.damageSourceGuid, departedGuid);
+
+    sScriptMgr->OnCombatLogHeal(GetTestMap(), nullptr, departedGuid, nullptr, 774, true, 300, 50, 0, false);
+    EXPECT_EQ(recorder.healSource, nullptr);
+    EXPECT_EQ(recorder.healSourceGuid, departedGuid);
+    EXPECT_EQ(recorder.healSpellId, 774u);
+
+    sScriptMgr->OnCombatLogEnergize(GetTestMap(), nullptr, departedGuid, nullptr, 29166, uint8(POWER_MANA), 900);
+    EXPECT_EQ(recorder.energizeSource, nullptr);
+    EXPECT_EQ(recorder.energizeSourceGuid, departedGuid);
+    EXPECT_EQ(recorder.energizeSpellId, 29166u);
+
+    sScriptMgr->OnCombatLogAura(GetTestMap(), nullptr, departedGuid, nullptr, 589, CombatLogAuraOp::Removed, 0,
+        true);
+    EXPECT_EQ(recorder.auraCaster, nullptr);
+    EXPECT_EQ(recorder.auraCasterGuid, departedGuid);
+}
+
+TEST_F(CombatLogScriptTest, SourcePointerAndGuidForwardTogether)
+{
+    RecordingCombatLogScript& recorder = Recorder();
+    TestPlayer* source = CreateTestPlayer(7);
+    ObjectGuid const sourceGuid = source->GetGUID();
+    ASSERT_FALSE(sourceGuid.IsEmpty());
+
+    sScriptMgr->OnCombatLogDamage(GetTestMap(), source, sourceGuid, nullptr, 133, SPELL_SCHOOL_MASK_FIRE,
+        CombatLogDamageKind::Spell, 1000, 0, 0, 0, 0, false);
+    EXPECT_EQ(recorder.damageSource, source);
+    EXPECT_EQ(recorder.damageSourceGuid, sourceGuid);
+
+    sScriptMgr->OnCombatLogHeal(GetTestMap(), source, sourceGuid, nullptr, 2061, false, 2000, 0, 0, true);
+    EXPECT_EQ(recorder.healSource, source);
+    EXPECT_EQ(recorder.healSourceGuid, sourceGuid);
+
+    sScriptMgr->OnCombatLogEnergize(GetTestMap(), source, sourceGuid, nullptr, 29166, uint8(POWER_MANA), 900);
+    EXPECT_EQ(recorder.energizeSource, source);
+    EXPECT_EQ(recorder.energizeSourceGuid, sourceGuid);
+
+    sScriptMgr->OnCombatLogAura(GetTestMap(), source, sourceGuid, nullptr, 774, CombatLogAuraOp::Applied, 1, false);
+    EXPECT_EQ(recorder.auraCaster, source);
+    EXPECT_EQ(recorder.auraCasterGuid, sourceGuid);
 }
 
 TEST_F(CombatLogScriptTest, EncounterAndMythicPlusHooksForwardRunData)

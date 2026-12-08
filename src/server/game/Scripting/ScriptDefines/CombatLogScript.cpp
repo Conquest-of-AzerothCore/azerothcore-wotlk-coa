@@ -19,12 +19,12 @@
 #include "ScriptMgr.h"
 #include "ScriptMgrMacros.h"
 
-void ScriptMgr::OnCombatLogDamage(Map* map, Unit const* source, Unit const* target, uint32 spellId,
-    uint32 schoolMask, CombatLogDamageKind kind, uint32 amount, uint32 overkill, uint32 absorbed, uint32 resisted,
-    uint32 blocked, bool crit)
+void ScriptMgr::OnCombatLogDamage(Map* map, Unit const* source, ObjectGuid sourceGuid, Unit const* target,
+    uint32 spellId, uint32 schoolMask, CombatLogDamageKind kind, uint32 amount, uint32 overkill, uint32 absorbed,
+    uint32 resisted, uint32 blocked, bool crit)
 {
-    CALL_ENABLED_HOOKS(CombatLogScript, COMBATLOGHOOK_ON_DAMAGE, script->OnCombatLogDamage(map, source, target,
-        spellId, schoolMask, kind, amount, overkill, absorbed, resisted, blocked, crit));
+    CALL_ENABLED_HOOKS(CombatLogScript, COMBATLOGHOOK_ON_DAMAGE, script->OnCombatLogDamage(map, source, sourceGuid,
+        target, spellId, schoolMask, kind, amount, overkill, absorbed, resisted, blocked, crit));
 }
 
 void ScriptMgr::OnCombatLogMiss(Map* map, Unit const* source, Unit const* target, uint32 spellId, bool isSpell,
@@ -34,18 +34,18 @@ void ScriptMgr::OnCombatLogMiss(Map* map, Unit const* source, Unit const* target
         isSpell, missInfo, absorbed));
 }
 
-void ScriptMgr::OnCombatLogHeal(Map* map, Unit const* source, Unit const* target, uint32 spellId, bool isPeriodic,
-    uint32 amount, uint32 overheal, uint32 absorbed, bool crit)
+void ScriptMgr::OnCombatLogHeal(Map* map, Unit const* source, ObjectGuid sourceGuid, Unit const* target,
+    uint32 spellId, bool isPeriodic, uint32 amount, uint32 overheal, uint32 absorbed, bool crit)
 {
-    CALL_ENABLED_HOOKS(CombatLogScript, COMBATLOGHOOK_ON_HEAL, script->OnCombatLogHeal(map, source, target, spellId,
-        isPeriodic, amount, overheal, absorbed, crit));
+    CALL_ENABLED_HOOKS(CombatLogScript, COMBATLOGHOOK_ON_HEAL, script->OnCombatLogHeal(map, source, sourceGuid,
+        target, spellId, isPeriodic, amount, overheal, absorbed, crit));
 }
 
-void ScriptMgr::OnCombatLogAura(Map* map, Unit const* caster, Unit const* target, uint32 spellId, CombatLogAuraOp op,
-    uint16 stacks, bool isDebuff)
+void ScriptMgr::OnCombatLogAura(Map* map, Unit const* caster, ObjectGuid casterGuid, Unit const* target,
+    uint32 spellId, CombatLogAuraOp op, uint16 stacks, bool isDebuff)
 {
-    CALL_ENABLED_HOOKS(CombatLogScript, COMBATLOGHOOK_ON_AURA, script->OnCombatLogAura(map, caster, target, spellId,
-        op, stacks, isDebuff));
+    CALL_ENABLED_HOOKS(CombatLogScript, COMBATLOGHOOK_ON_AURA, script->OnCombatLogAura(map, caster, casterGuid,
+        target, spellId, op, stacks, isDebuff));
 }
 
 void ScriptMgr::OnCombatLogCast(Map* map, Unit const* caster, Unit const* target, uint32 spellId, bool isGo)
@@ -61,11 +61,11 @@ void ScriptMgr::OnCombatLogDispel(Map* map, Unit const* caster, Unit const* targ
         spellId, extraSpellId, op));
 }
 
-void ScriptMgr::OnCombatLogEnergize(Map* map, Unit const* source, Unit const* target, uint32 spellId,
-    uint8 powerType, uint32 amount)
+void ScriptMgr::OnCombatLogEnergize(Map* map, Unit const* source, ObjectGuid sourceGuid, Unit const* target,
+    uint32 spellId, uint8 powerType, uint32 amount)
 {
-    CALL_ENABLED_HOOKS(CombatLogScript, COMBATLOGHOOK_ON_ENERGIZE, script->OnCombatLogEnergize(map, source, target,
-        spellId, powerType, amount));
+    CALL_ENABLED_HOOKS(CombatLogScript, COMBATLOGHOOK_ON_ENERGIZE, script->OnCombatLogEnergize(map, source,
+        sourceGuid, target, spellId, powerType, amount));
 }
 
 void ScriptMgr::OnCombatLogDeath(Map* map, Unit const* victim, Unit const* killer)

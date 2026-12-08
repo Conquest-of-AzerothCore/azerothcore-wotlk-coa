@@ -4932,7 +4932,8 @@ void Spell::SendSpellStart()
 
     m_caster->SendMessageToSet(&data, true);
 
-    if (Map* map = m_caster->FindMap(); map && map->IsCombatLoggingEnabled())
+    // The client combat log only shows SPELL_CAST_START for spells with a cast time.
+    if (Map* map = m_caster->FindMap(); m_casttime > 0 && map && map->IsCombatLoggingEnabled())
         sScriptMgr->OnCombatLogCast(map, m_caster, m_targets.GetUnitTarget(), m_spellInfo->Id, false);
 
     if (!m_spellInfo->IsChanneled() && m_caster->IsPlayer() && m_caster->ToPlayer()->NeedSendSpectatorData())
