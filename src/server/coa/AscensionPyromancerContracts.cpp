@@ -203,7 +203,7 @@ void ApplyContracts(SpellInfo* info)
     {
         info->AscensionIgnoreAbsorbAndResistance = true;
     }
-    if (Named(info, 802107) || id == 520019)
+    if (Named(info, 802107) || id == 520019 || id == 803547)
         info->AttributesEx4 |= SPELL_ATTR4_NO_CAST_LOG;
     if (id == 680370 || id == 680371)
         info->Attributes |= SPELL_ATTR0_NO_IMMUNITIES;
