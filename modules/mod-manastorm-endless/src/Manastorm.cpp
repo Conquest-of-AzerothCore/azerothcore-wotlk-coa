@@ -1257,6 +1257,12 @@ public:
             ManastormMgr::Instance().FindActiveRunForMap(casterUnit->FindMap());
         if (!run)
         {
+            // No run owns this map any more (it ended with players still inside,
+            // or moved on to the next stage's instance), so the per-run helper
+            // caps below cannot apply. A leftover creature must not summon
+            // helpers without them.
+            if (casterCreature && helperEntry)
+                result = SPELL_FAILED_DONT_REPORT;
             return;
         }
 
