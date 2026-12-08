@@ -3,7 +3,6 @@
 - Status: accepted
 - Date: 2026-12-08
 - Mentor rulings: M-2-14 (lane F19, cause before fix)
-- Number: provisional (cycle 2 lane LD); the integrator renumbers it if another lane took 0023
 - Engine impact: none; class file `AscensionChronomancerRenewal.cpp` only
 
 ## Context

@@ -1,4 +1,4 @@
-# 0023. Displacement dispels snares through its own DBC effect
+# 0024. Displacement dispels snares through its own DBC effect
 
 - Status: accepted
 - Date: 2026-12-08

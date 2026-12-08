@@ -1,4 +1,4 @@
-# 0024. Fray Magic silences the unit it interrupted
+# 0025. Fray Magic silences the unit it interrupted
 
 - Status: accepted
 - Date: 2026-12-08

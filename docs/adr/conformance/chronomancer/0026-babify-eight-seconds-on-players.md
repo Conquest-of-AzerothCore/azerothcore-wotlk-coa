@@ -1,4 +1,4 @@
-# 0025. Babify and Mass Babify last 8 sec on players
+# 0026. Babify and Mass Babify last 8 sec on players
 
 - Status: accepted
 - Date: 2026-12-08
