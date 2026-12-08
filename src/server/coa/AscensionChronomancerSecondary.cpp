@@ -518,6 +518,22 @@ class spell_ascension_time_loop_shard : public SpellScript
     }
 };
 
+class aura_ascension_infinite_keeper_vortex : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_infinite_keeper_vortex);
+
+    bool CheckTarget(Unit* target)
+    {
+        return GetAura()->GetApplicationOfTarget(target->GetGUID()) ||
+            GetAura()->GetApplicationMap().size() < GetSpellInfo()->MaxAffectedTargets;
+    }
+
+    void Register() override
+    {
+        DoCheckAreaTarget += AuraCheckAreaTargetFn(aura_ascension_infinite_keeper_vortex::CheckTarget);
+    }
+};
+
 class chronomancer_secondary_casts : public AllSpellScript
 {
 public:
@@ -675,4 +691,5 @@ void AddSC_AscensionChronomancerSecondary()
     RegisterSpellScript(aura_ascension_temporal_anomaly);
     RegisterSpellScript(aura_ascension_aeon_rend);
     RegisterSpellScript(spell_ascension_time_loop_shard);
+    RegisterSpellScript(aura_ascension_infinite_keeper_vortex);
 }

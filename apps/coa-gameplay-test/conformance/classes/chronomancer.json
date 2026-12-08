@@ -4722,6 +4722,89 @@
       "observe_source": "Spell.dbc 806313 MaxAffectedTargets 8 ($806313i), EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms, radius index 14 = 8 yd. Ten enemies stand inside the vortex (the dummy and nine area dummies at 2 to 6 yd): at most 8 take the periodic damage, so 8 x 6 = 48 damage events of 806313 in total (60 if the cap fails)."
     },
     {
+      "spell": 806312,
+      "name": "Infinite Keeper vortex hits all of eight enemies",
+      "kind": "metric_delta",
+      "variant": "keeper_cap_eight",
+      "label_suffix": "keeper_cap_eight",
+      "quote": "to up to $806313i enemies",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806313
+      },
+      "before_expected": 0,
+      "expected": 48,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "area_dummies": [
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806313 MaxAffectedTargets 8 ($806313i), EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms, radius index 14 = 8 yd; aura_ascension_infinite_keeper_vortex lets a new unit enter only while fewer than 8 hold the aura. Eight enemies stand inside the vortex (the dummy and seven area dummies at 2 to 5 yd): all eight take the periodic damage, 8 x 6 = 48 damage events of 806313 in total."
+    },
+    {
+      "spell": 806312,
+      "name": "Infinite Keeper vortex hits all of three enemies",
+      "kind": "metric_delta",
+      "variant": "keeper_cap_three",
+      "label_suffix": "keeper_cap_three",
+      "quote": "to up to $806313i enemies",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806313
+      },
+      "before_expected": 0,
+      "expected": 18,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "area_dummies": [
+        2.0,
+        2.5
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806313 MaxAffectedTargets 8 ($806313i), EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms, radius index 14 = 8 yd; aura_ascension_infinite_keeper_vortex lets a new unit enter only while fewer than 8 hold the aura. Three enemies stand inside the vortex (the dummy and two area dummies at 2 and 2.5 yd): all three take the periodic damage, 3 x 6 = 18 damage events of 806313 in total."
+    },
+    {
       "spell": 572771,
       "name": "Mind Melt: one stack after the first Melt Reality tick",
       "kind": "metric_delta",
