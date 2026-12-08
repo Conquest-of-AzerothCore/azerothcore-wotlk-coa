@@ -559,8 +559,8 @@
         }
       ],
       "base_mana_per_attempt": true,
-      "proc_spell_source": "Electrocute 501428 (instant, DmgClass 1): the script (AscensionStormbringerTalents.cpp:292-295) recasts the spell that hit with the triggered flag when the caster knows 804828, so the proc spell is Electrocute itself and the events are its casts less the completed player casts of the trigger. A triggered recast is excluded from the roll (spell->IsTriggered()), so a recast never rolls and never chains (M-1-5 W2 loops, W4 chance, W5 once per cast). Electrocute has TargetAuraState 13 (below 35% health) and no Electrocutioner is held: target_state_before_trials holds the dummy at 30% so the triggered recast is accepted (M-6-3 design 1).",
-      "handler": "AscensionStormbringerTalents.cpp:292-295: a landed non-triggered Electrocute (first rank of the chain 501428) with damage, caster knowing 804828, roll_chance_i(TalentProcChance(804828)) = the DBC ProcChance 25 (no spell_proc row, ProcFlags 0: the PROC_TRIGGER_SPELL effect never procs natively); CastSpell(target, same spell, triggered).",
+      "proc_spell_source": "Electrocute 501428 (instant, DmgClass 1): the script (AscensionStormbringerTalents.cpp OnSpellHitResult) recasts the spell that hit with the triggered flag when the caster knows 804828, so the proc spell is Electrocute itself and the events are its casts less the completed player casts of the trigger. A triggered recast is excluded from the roll (spell->IsTriggered()), so a recast never rolls and never chains (M-1-5 W2 loops, W4 chance, W5 once per cast). Design 2 (M-6-3, owner answer Q-sb-10 A): Electrocutioner 804592 is set before every attempt on a full-health dummy; the script rolls and recasts while 804592 is still held (lane F round 11, F-15), so the recast is accepted above 35% health and carries Fast as Lightning when known. Replaces design 1 (the dummy held at 30% health without Electrocutioner), which the tool cannot keep beside it (same proc key); the below-35% recast stays covered by scenario stormbringer-fix-random-chance-procs-never-strikes-twice.",
+      "handler": "AscensionStormbringerTalents.cpp OnSpellHitResult (before ConsumeElectrocutioner): a landed non-triggered Electrocute (first rank of the chain 501428) with damage, caster knowing 804828, roll_chance_i(TalentProcChance(804828)) = the DBC ProcChance 25 (no spell_proc row, ProcFlags 0: the PROC_TRIGGER_SPELL effect never procs natively); CastSpell(target, same spell, triggered).",
       "dbc": {
         "804828": {
           "ProcChance": 25,
@@ -578,11 +578,13 @@
           "spell": 823764,
           "stacks": 1,
           "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist"
+        },
+        {
+          "spell": 804592,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Electrocutioner 804592 lifts the 35% target health gate of Electrocute for one cast (M-1-5 W1), set before every attempt"
         }
-      ],
-      "target_state_before_trials": {
-        "wait_ms": 1000
-      }
+      ]
     },
     {
       "aura": 92096,
@@ -29039,6 +29041,276 @@
       "learn": [
         801802
       ]
+    },
+    {
+      "spell": 707204,
+      "name": "Storm Barrier (Magic damage taken -25% while Lightning Cage is active)",
+      "kind": "taken_hit",
+      "variant": "cage_magic_taken",
+      "label_suffix": "cage_magic_taken",
+      "judge": "damage_ratio",
+      "expected": 0.75,
+      "quote": "your Magic Damage taken is now reduced by",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 20,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            707204
+          ],
+          "casts": [
+            [
+              560030,
+              "caster"
+            ]
+          ],
+          "auras": [
+            [
+              560030,
+              0
+            ]
+          ],
+          "refresh": true
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            707204
+          ],
+          "casts": [
+            [
+              560030,
+              "caster"
+            ]
+          ],
+          "auras": [
+            [
+              560030,
+              0
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "observe_source": "Storm Barrier 707204 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 3 (SPELLMOD_EFFECT1) BasePoints -26 + 1 = -25 ($s1) on the barrier aura of Lightning Cage 560032, which aura_ascension_lightning_cage (AscensionStormbringerTalents.cpp:803-830) adds to the owner when 560030 applies and the owner knows 707204; 560032 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN misc 126 (all schools) BasePoints -1 + 1 = 0, so the learn moves it to -25%. Light of the Naaru 41394 (Holy, fixed damage) strikes the caster once per trial after a real Lightning Cage cast, without and with the passive learned: damage ratio 0.75. Lightning Cage costs 47% of base mana (ManaCostPercentage 47): cast_power 1535 (base_mana) is set before every cage cast; without it every cage cast after the third failed SPELL_FAILED_NO_POWER (85), so no treatment trial held the barrier (lane F round 11, F-32). Repair (M-11 fix note 05 was a test error): the cage is cancelled before every trial cast of both arms (auras [560030, 0] with refresh), so each real cast runs the apply hook with the talent state of its arm; a recast over a live cage does not run it.",
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (strike amount at 0 spell power)",
+      "variant": "strike_sp0",
+      "label_suffix": "strike_sp0",
+      "quote": "dealing ${$807133m1+$807133ppl1+$spa*1} Nature damage",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807133,
+        "target": "dummy",
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 3573,
+      "wait_ms": 1000,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false,
+        "pet_auras": [
+          [
+            680918,
+            10
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "807133 Effect[0] SCHOOL_DAMAGE BasePoints 2667 + DieSides 1 = 2668, RealPointsPerLevel 15 above BaseLevel/SpellLevel 59, so 2683 on the level-60 owner; the class script (ADR 0013, F-31) casts it from the pet with base points = that value + the owner's Arcane spell power x 1 ($spa*1), the Flurry branch's route. Pet held at Invigoration 680918 x10 (StackAmount 10, +3% each, so each pet hit keeps it at 10), Blessed Resilience 33143 (6 s) removed and set again on the dummy right before the cast (no crit; set_aura alone does not renew it). Measured (lane F round 11, after the fix): 3573 at 0 and 30067 at 20000 spell power, slope 1.3247 per spell-power point = coefficient 1.0 x the strike's done multiplier (1.30 Invigoration x 1.019, by arithmetic; the 1.019 and a +19 constant at 0 spell power are not traced). Before the fix the strike was flat (2815 at 0, no gain at +1000). Coefficient 0.95 / 1.05 would read 28742 / 31392.",
+      "after_at_least": 3540,
+      "after_at_most": 3610
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (strike amount at 20000 spell power)",
+      "variant": "strike_sp20000",
+      "label_suffix": "strike_sp20000",
+      "quote": "dealing ${$807133m1+$807133ppl1+$spa*1} Nature damage",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807133,
+        "target": "dummy",
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 30067,
+      "wait_ms": 1000,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false,
+        "pet_auras": [
+          [
+            680918,
+            10
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "807133 Effect[0] SCHOOL_DAMAGE BasePoints 2667 + DieSides 1 = 2668, RealPointsPerLevel 15 above BaseLevel/SpellLevel 59, so 2683 on the level-60 owner; the class script (ADR 0013, F-31) casts it from the pet with base points = that value + the owner's Arcane spell power x 1 ($spa*1), the Flurry branch's route. Pet held at Invigoration 680918 x10 (StackAmount 10, +3% each, so each pet hit keeps it at 10), Blessed Resilience 33143 (6 s) removed and set again on the dummy right before the cast (no crit; set_aura alone does not renew it). Measured (lane F round 11, after the fix): 3573 at 0 and 30067 at 20000 spell power, slope 1.3247 per spell-power point = coefficient 1.0 x the strike's done multiplier (1.30 Invigoration x 1.019, by arithmetic; the 1.019 and a +19 constant at 0 spell power are not traced). Before the fix the strike was flat (2815 at 0, no gain at +1000). Coefficient 0.95 / 1.05 would read 28742 / 31392.",
+      "after_at_least": 29700,
+      "after_at_most": 30450,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "before_expected": 0,
+      "after_at_least": 13000,
+      "after_at_most": 13500,
+      "spell": 804591,
+      "name": "Thunder King (Thunder Fist at +20000 spell power)",
+      "variant": "thunder_fist_sp",
+      "label_suffix": "thunder_fist_sp",
+      "quote": "damaging critical strikes deal bonus Spellstorm Damage scaling with your spell power, and grant",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800020,
+        "target": "dummy"
+      },
+      "expected": 13248,
+      "force_crit": "spell",
+      "setup_casts": [
+        804591
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "gate_spell": 804591,
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_spell": 501395,
+      "wait_ms": 2600,
+      "observe_source": "Thunder Fist 800020 (BasePoints 372, DieSides 2: 373..374) forced critical at +20000 spell power. Owner answer Q-sb-11 B (2026-12-08): spell_bonus_data direct_bonus 0.3 (rev_20261207_05; school mask Nature + Arcane, SpellLevel 59, MaxLevel 0, no level penalty): (373..374 + 6000) x 1.36 (887004) x 1.019 (the fixture gear's PvE power, lane F round 8) x 1.5 critical = 13248..13250; read 13248, then 13246 in both prove runs (lane F round 11). Without the row the hit read 775 at +20000 (lot X); coefficient 0.29 / 0.31 would read about 12833 / 13664."
     }
   ],
   "player_observations": [],

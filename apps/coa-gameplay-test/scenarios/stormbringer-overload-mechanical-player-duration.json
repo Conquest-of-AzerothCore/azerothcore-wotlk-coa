@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "name": "Stormbringer: Overload Mechanical disorients a player for 8 sec, a creature for 40 sec",
+  "contract": "Overload Mechanical 707365 says 'Overload all Mechanical enemies in a target area, disorienting them for $d (8 sec vs players).' (Spell.dbc: Effect[0] aura 5 SPELL_AURA_MOD_CONFUSE, TargetCreatureType 256 Mechanical, DurationIndex 64 = 40000 ms). The spell has no diminishing returns group, so the engine's player limit never applied and a player stayed disoriented for 40 s (lane T td01: still held at 8.5 s). The class script stormbringer_overload_mechanical_player_duration caps the aura's maximum duration at 8000 ms when its owner is a player. Fixture: an enemy Tauren Tinker (class 28) with Scrap 801816 x100 casts Build: Mechsuit 801384 on itself, so it is a Mechanical target; both players have PvP on. Expected: the player's aura reads 7000..8000 ms right after it lands, is present at 7.5 s and gone at 9 s; a Mechanical creature (Harvest Golem, entry 36) still reads 38000..40000 ms. Spell penetration 823764 on the caster keeps a resist out of the reads.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "enemy",
+      "race": 6,
+      "class": 28,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "golem",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 8.0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "pvp",
+      "actor": "caster",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "enemy",
+      "enabled": true
+    },
+    {
+      "action": "wait",
+      "label": "pvp settle",
+      "ms": 500
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 707365
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 801816,
+      "stacks": 100,
+      "target": "enemy"
+    },
+    {
+      "action": "learn",
+      "actor": "enemy",
+      "spell": 801384
+    },
+    {
+      "action": "cast",
+      "actor": "enemy",
+      "spell": 801384,
+      "target": "enemy"
+    },
+    {
+      "action": "wait",
+      "label": "Build: Mechsuit settles",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "BASELINE: the Tinker player is not disoriented before the cast",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 707365,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 801816,
+      "stacks": 100,
+      "target": "enemy"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 707365
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 707365,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Overload Mechanical disorients the Mechsuit Tinker player",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 707365,
+      "caster": "caster",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: on a player the disorient lasts at most 8 s (the creature duration is 40 s)",
+      "actor": "enemy",
+      "metric": "aura_duration_ms",
+      "spell": 707365,
+      "caster": "caster",
+      "min": 7000,
+      "max": 8000
+    },
+    {
+      "action": "wait",
+      "label": "7.5 s after the cast",
+      "ms": 6500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the player is still disoriented at 7.5 s",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 707365,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "past the 8 s player duration",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the player is free 9 s after the cast",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 707365,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 707365
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 707365,
+      "target": "golem"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a Mechanical creature keeps the 40 s duration",
+      "actor": "golem",
+      "metric": "aura_duration_ms",
+      "spell": 707365,
+      "caster": "caster",
+      "min": 38000,
+      "max": 40000,
+      "within_ms": 1500
+    }
+  ]
+}
