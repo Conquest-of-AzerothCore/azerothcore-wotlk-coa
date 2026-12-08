@@ -26,6 +26,11 @@ def main():
     assert 'CachedCharChallenges' in reapply_one
     assert 'LoadActiveChallengeRows' not in reapply_one
 
+    initial_packets = extract(scripts, 'void OnPlayerSendInitialPacketsBeforeAddToMap(Player* player, WorldPacket& /*data*/) override')
+    assert 'PlayerLoading()' in initial_packets
+    teleport_branch = initial_packets.split('PlayerLoading()', 1)[1].split('PushLoginState', 1)[0]
+    assert 'CompleteAtLevelCap(player)' in teleport_branch and 'return;' in teleport_branch
+
     credit_kill = extract(scripts, 'static void CreditKill(Player* player, Creature* killed)')
     assert 'PlayerHasAnyChallenge' in credit_kill
     shared_prefix = credit_kill.split('Kill credit shared:', 1)[0].rsplit('LOG_', 1)[1]

@@ -1639,10 +1639,19 @@ namespace CoAChallenges
             PreloadLoginChallengeRows(player->GetGUID().GetCounter());
         }
 
-        // Runs on BOTH login paths (full + re-login-to-in-world; see
-        // CharacterHandler.cpp:901 and :1215). Batch is idempotent.
+        // Runs on BOTH login paths (full + re-login-to-in-world). Batch is idempotent.
+        // The core also calls this hook on every far teleport (HandleMoveWorldportAck),
+        // where nothing changed: skip it there, or every dungeon entry and every
+        // Manastorm floor re-reads the challenge tables and re-sends all lists.
         void OnPlayerSendInitialPacketsBeforeAddToMap(Player* player, WorldPacket& /*data*/) override
         {
+            if (!player->GetSession())
+                return;
+            if (!player->GetSession()->PlayerLoading())
+            {
+                CompleteAtLevelCap(player);
+                return;
+            }
             PushLoginState(player);
         }
 
