@@ -30064,7 +30064,7 @@
       },
       "before_expected": 0,
       "expected": 1000,
-      "wait_ms": 16000,
+      "wait_ms": 22000,
       "dummy_distance": 8,
       "measure_actor": "caster",
       "select_dummy": true,
@@ -30073,7 +30073,7 @@
         "entry": 500941,
         "pet_stance": 0,
         "summon_wait_ms": 24000,
-        "pet_attack_ms": 8000,
+        "pet_attack_ms": 10000,
         "pet_attack_in_before": false
       },
       "phase_auras": [
@@ -30122,7 +30122,7 @@
       ],
       "after_at_least": 800,
       "after_at_most": 825,
-      "observe_source": "807555 Effect[0] PERIODIC_DAMAGE every 3000 ms for 21000 ms = 7 ticks, BasePoints 58 + DieSides 1 + 2.5 per level above SpellLevel 40 (109 at level 60, tooltip m1 + ppl1) plus the owner's Nature spell power x 0.2 (tooltip $spn*.2); the DoT is cast by the pet with that amount, the level term counted once (ADR 0016, F-33). Measured (lane F round 13, after F-33 and F-34): 7 ticks of 116 at 0 spell power and 7 ticks of 4398 at 20000 (812 / 30786). A tick is floor(floor(floor((109 + 0.2 x SP) x 1.03) x 1.019) x 1.02): Invigorate casts Generate Invigoration 500348 before the DoT, so its Invigoration 680918 (aura 79, misc 126, +3% a stack) is on the pet at the snapshot, one stack after a cleared start; 1.019 is the fixture gear's PvE power and 1.02 the curse (mentor M-16b-1, ADR 0016 amendment; 330 at 1000 spell power, 2310 = 7 x 330 in the hand scenario); no pet-side spell-power term. The Flurry curse 807464 lands on the dummy with the DoT and raises its Magic damage taken by 2% (owner Q-sb-12 A, ADR 0018). Round 12 read 111 and 4225 a tick (777 / 29575) under the curse's DBC -2%: ratio 1.02 / 0.98. Before F-33 the level term was added twice: 162 and 4276 a tick (1134 / 29932) under the -2% curse. Crits off 16255; spell penetration 823764. Pet spell-hit fixture (R-6, lane F round 12): the dummy holds Raid Debuff 14 (60) 530414 (aura 186 MOD_ATTACKER_SPELL_HIT_CHANCE, misc 127) set to +100, so the pet's spell cannot miss; without it a level-60 pet's spell hits a level-60 dummy 96% of the time (Unit::MagicSpellHitResult), and a lane F probe read 5 consumed markers without a strike in 119 (4.2%)."
+      "observe_source": "Window of M-18-2: Invigorate runs only on a pet hit that deals damage and a swing fails about 11% of the time, so the first hit is a whole number of 2 s swings late; the pet attacks 10000 ms (5 swings, the whole life of the Flurry Ready marker, 10 s) and the final wait of 22000 ms puts the read at 32 s, after the latest possible 7th tick (31.1 s). A run where no swing lands in 10 s (0.11^5) reads 0: an alert, never a false ok. 807555 Effect[0] PERIODIC_DAMAGE every 3000 ms for 21000 ms = 7 ticks, BasePoints 58 + DieSides 1 + 2.5 per level above SpellLevel 40 (109 at level 60, tooltip m1 + ppl1) plus the owner's Nature spell power x 0.2 (tooltip $spn*.2); the DoT is cast by the pet with that amount, the level term counted once (ADR 0016, F-33). Measured (lane F round 13, after F-33 and F-34): 7 ticks of 116 at 0 spell power and 7 ticks of 4398 at 20000 (812 / 30786). A tick is floor(floor(floor((109 + 0.2 x SP) x 1.03) x 1.019) x 1.02): Invigorate casts Generate Invigoration 500348 before the DoT, so its Invigoration 680918 (aura 79, misc 126, +3% a stack) is on the pet at the snapshot, one stack after a cleared start; 1.019 is the fixture gear's PvE power and 1.02 the curse (mentor M-16b-1, ADR 0016 amendment; 330 at 1000 spell power, 2310 = 7 x 330 in the hand scenario); no pet-side spell-power term. The Flurry curse 807464 lands on the dummy with the DoT and raises its Magic damage taken by 2% (owner Q-sb-12 A, ADR 0018). Round 12 read 111 and 4225 a tick (777 / 29575) under the curse's DBC -2%: ratio 1.02 / 0.98. Before F-33 the level term was added twice: 162 and 4276 a tick (1134 / 29932) under the -2% curse. Crits off 16255; spell penetration 823764. Pet spell-hit fixture (R-6, lane F round 12): the dummy holds Raid Debuff 14 (60) 530414 (aura 186 MOD_ATTACKER_SPELL_HIT_CHANCE, misc 127) set to +100, so the pet's spell cannot miss; without it a level-60 pet's spell hits a level-60 dummy 96% of the time (Unit::MagicSpellHitResult), and a lane F probe read 5 consumed markers without a strike in 119 (4.2%)."
     },
     {
       "kind": "metric_delta",
@@ -30146,7 +30146,7 @@
       },
       "before_expected": 0,
       "expected": 1000,
-      "wait_ms": 16000,
+      "wait_ms": 22000,
       "dummy_distance": 8,
       "measure_actor": "caster",
       "select_dummy": true,
@@ -30155,7 +30155,7 @@
         "entry": 500941,
         "pet_stance": 0,
         "summon_wait_ms": 24000,
-        "pet_attack_ms": 8000,
+        "pet_attack_ms": 10000,
         "pet_attack_in_before": false
       },
       "phase_auras": [
@@ -30204,7 +30204,7 @@
       ],
       "after_at_least": 30610,
       "after_at_most": 30960,
-      "observe_source": "807555 Effect[0] PERIODIC_DAMAGE every 3000 ms for 21000 ms = 7 ticks, BasePoints 58 + DieSides 1 + 2.5 per level above SpellLevel 40 (109 at level 60, tooltip m1 + ppl1) plus the owner's Nature spell power x 0.2 (tooltip $spn*.2); the DoT is cast by the pet with that amount, the level term counted once (ADR 0016, F-33). Measured (lane F round 13, after F-33 and F-34): 7 ticks of 116 at 0 spell power and 7 ticks of 4398 at 20000 (812 / 30786). A tick is floor(floor(floor((109 + 0.2 x SP) x 1.03) x 1.019) x 1.02): Invigorate casts Generate Invigoration 500348 before the DoT, so its Invigoration 680918 (aura 79, misc 126, +3% a stack) is on the pet at the snapshot, one stack after a cleared start; 1.019 is the fixture gear's PvE power and 1.02 the curse (mentor M-16b-1, ADR 0016 amendment; 330 at 1000 spell power, 2310 = 7 x 330 in the hand scenario); no pet-side spell-power term. The Flurry curse 807464 lands on the dummy with the DoT and raises its Magic damage taken by 2% (owner Q-sb-12 A, ADR 0018). Round 12 read 111 and 4225 a tick (777 / 29575) under the curse's DBC -2%: ratio 1.02 / 0.98. Before F-33 the level term was added twice: 162 and 4276 a tick (1134 / 29932) under the -2% curse. Crits off 16255; spell penetration 823764. Pet spell-hit fixture (R-6, lane F round 12): the dummy holds Raid Debuff 14 (60) 530414 (aura 186 MOD_ATTACKER_SPELL_HIT_CHANCE, misc 127) set to +100, so the pet's spell cannot miss; without it a level-60 pet's spell hits a level-60 dummy 96% of the time (Unit::MagicSpellHitResult), and a lane F probe read 5 consumed markers without a strike in 119 (4.2%).",
+      "observe_source": "Window of M-18-2: Invigorate runs only on a pet hit that deals damage and a swing fails about 11% of the time, so the first hit is a whole number of 2 s swings late; the pet attacks 10000 ms (5 swings, the whole life of the Flurry Ready marker, 10 s) and the final wait of 22000 ms puts the read at 32 s, after the latest possible 7th tick (31.1 s). A run where no swing lands in 10 s (0.11^5) reads 0: an alert, never a false ok. 807555 Effect[0] PERIODIC_DAMAGE every 3000 ms for 21000 ms = 7 ticks, BasePoints 58 + DieSides 1 + 2.5 per level above SpellLevel 40 (109 at level 60, tooltip m1 + ppl1) plus the owner's Nature spell power x 0.2 (tooltip $spn*.2); the DoT is cast by the pet with that amount, the level term counted once (ADR 0016, F-33). Measured (lane F round 13, after F-33 and F-34): 7 ticks of 116 at 0 spell power and 7 ticks of 4398 at 20000 (812 / 30786). A tick is floor(floor(floor((109 + 0.2 x SP) x 1.03) x 1.019) x 1.02): Invigorate casts Generate Invigoration 500348 before the DoT, so its Invigoration 680918 (aura 79, misc 126, +3% a stack) is on the pet at the snapshot, one stack after a cleared start; 1.019 is the fixture gear's PvE power and 1.02 the curse (mentor M-16b-1, ADR 0016 amendment; 330 at 1000 spell power, 2310 = 7 x 330 in the hand scenario); no pet-side spell-power term. The Flurry curse 807464 lands on the dummy with the DoT and raises its Magic damage taken by 2% (owner Q-sb-12 A, ADR 0018). Round 12 read 111 and 4225 a tick (777 / 29575) under the curse's DBC -2%: ratio 1.02 / 0.98. Before F-33 the level term was added twice: 162 and 4276 a tick (1134 / 29932) under the -2% curse. Crits off 16255; spell penetration 823764. Pet spell-hit fixture (R-6, lane F round 12): the dummy holds Raid Debuff 14 (60) 530414 (aura 186 MOD_ATTACKER_SPELL_HIT_CHANCE, misc 127) set to +100, so the pet's spell cannot miss; without it a level-60 pet's spell hits a level-60 dummy 96% of the time (Unit::MagicSpellHitResult), and a lane F probe read 5 consumed markers without a strike in 119 (4.2%).",
       "player_spell_power": {
         "amount": 20000,
         "hit_arm": true
@@ -31426,6 +31426,7 @@
       "trigger_only_after": true,
       "trigger_spell": 504634,
       "setup_casts": [
+        572866,
         504634,
         572866,
         504634,
@@ -31508,6 +31509,7 @@
         572866
       ],
       "setup_cast_targets": [
+        "area1",
         "dummy",
         "area1",
         "dummy",
@@ -31598,7 +31600,7 @@
       ],
       "void_on_cast_failure": true,
       "expire_ms": 500,
-      "wait_ms": 4000,
+      "wait_ms": 2000,
       "phase_auras": [
         [
           803102,
@@ -31643,7 +31645,7 @@
       },
       "before_expected": 0,
       "tolerance": 0,
-      "observe_source": "Power Sphere 706433 summoned by Spheres of Power 706434 flies to the target of the Shock that summoned it and a Stormflow hit calls SetGUID on the unspent sphere (AscensionStormbringerSphere.cpp:128-131); Shock 504634 at the dummy 28 yd away and area1 at 12 yd (16 yd from the dummy, beyond the 5 yd explosion radius plus reach); 40 pairs of Shock at the dummy and Stormflow 572866 at area1 (setup_cast_targets): area1 takes at least one Power Sphere hit.",
+      "observe_source": "Layout of M-18-1: one Stormflow 572866 at area1 opens the setup so every Shock of the entry is cast inside its channel (a Shock is instant while the channel runs; outside it the first Shock takes 2000 ms of cast plus about 660 ms of flight and its sphere is born after the first Stormflow cast, so no Stormflow cast can redirect it). The trailing Shock after the 40 pairs hits about 0.66 s after its cast and no Stormflow follows: its sphere needs at least 3 s to fly the 28 yd, so the read at 2000 ms cannot see it reach the dummy. Power Sphere 706433 summoned by Spheres of Power 706434 flies to the target of the Shock that summoned it and a Stormflow hit calls SetGUID on the unspent sphere (AscensionStormbringerSphere.cpp:128-131); Shock 504634 at the dummy 28 yd away and area1 at 12 yd (16 yd from the dummy, beyond the 5 yd explosion radius plus reach); a first Stormflow then 40 pairs of Shock at the dummy and Stormflow 572866 at area1 (setup_cast_targets): area1 takes at least one Power Sphere hit.",
       "expected": 20,
       "after_at_least": 1,
       "after_at_most": 40
@@ -31661,6 +31663,7 @@
       "trigger_only_after": true,
       "trigger_spell": 504634,
       "setup_casts": [
+        572866,
         504634,
         572866,
         504634,
@@ -31743,6 +31746,7 @@
         572866
       ],
       "setup_cast_targets": [
+        "area1",
         "dummy",
         "area1",
         "dummy",
@@ -31833,7 +31837,7 @@
       ],
       "void_on_cast_failure": true,
       "expire_ms": 500,
-      "wait_ms": 4000,
+      "wait_ms": 2000,
       "phase_auras": [
         [
           803102,
@@ -31878,7 +31882,7 @@
       },
       "before_expected": 0,
       "tolerance": 0,
-      "observe_source": "Power Sphere 706433 summoned by Spheres of Power 706434 flies to the target of the Shock that summoned it and a Stormflow hit calls SetGUID on the unspent sphere (AscensionStormbringerSphere.cpp:128-131); Shock 504634 at the dummy 28 yd away and area1 at 12 yd (16 yd from the dummy, beyond the 5 yd explosion radius plus reach); same 40 pairs: the dummy that took the Shocks takes no Power Sphere hit.",
+      "observe_source": "Layout of M-18-1: one Stormflow 572866 at area1 opens the setup so every Shock of the entry is cast inside its channel (a Shock is instant while the channel runs; outside it the first Shock takes 2000 ms of cast plus about 660 ms of flight and its sphere is born after the first Stormflow cast, so no Stormflow cast can redirect it). The trailing Shock after the 40 pairs hits about 0.66 s after its cast and no Stormflow follows: its sphere needs at least 3 s to fly the 28 yd, so the read at 2000 ms cannot see it reach the dummy. Power Sphere 706433 summoned by Spheres of Power 706434 flies to the target of the Shock that summoned it and a Stormflow hit calls SetGUID on the unspent sphere (AscensionStormbringerSphere.cpp:128-131); Shock 504634 at the dummy 28 yd away and area1 at 12 yd (16 yd from the dummy, beyond the 5 yd explosion radius plus reach); same 40 pairs: the dummy that took the Shocks takes no Power Sphere hit.",
       "expected": 0
     },
     {
@@ -32256,6 +32260,12 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          270035,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "dummy_casts_at_caster": {
@@ -32265,8 +32275,20 @@
         "lead_ms": 300,
         "hit": true
       },
-      "observe_source": "Windsurf 500042 Effect[0] FORCE_CAST 537152 on the pet; 537152 (ProcFlags 680 = taken melee, taken melee spell, taken ranged, taken ranged spell; 1 charge) Effect[1] aura 111 ADD_CASTER_HIT_TRIGGER on the master. The dummy casts Shoot 6660 (DmgClass 3, ranged) at the caster once, with +100 spell hit; landed hits are read as spell_log_count of 6660 on the caster. The shot is made in both phases (the before phase has no Windsurf and its shot lands: 1), the second shot after Windsurf is intercepted (still 1 landed in total, 2 shots made); the control entry casts nothing in the after phase and both shots land (2).",
-      "dummy_distance": 15
+      "observe_source": "Windsurf 500042 Effect[0] FORCE_CAST 537152 on the pet; 537152 (ProcFlags 680 = taken melee, taken melee spell, taken ranged, taken ranged spell; 1 charge) Effect[1] aura 111 ADD_CASTER_HIT_TRIGGER on the master. The dummy casts Shoot 6660 (DmgClass 3, a ranged-class spell) at the caster; its miss roll is Unit::MeleeSpellMissChance with the ranged hit chance, base 5% minus the victim's SPELL_AURA_MOD_ATTACKER_RANGED_HIT_CHANCE, so the dummy's \"hit\": true (spell hit only) does not cover it (M-18-3). Fixture on the caster: Phasing 270035 (DurationIndex 6 = 10 min, effect 1 aura 185 forced to +100, effect 0 aura 184 forced to 0), so the dummy's shots cannot miss. Landed hits are read as spell_log_count of 6660 on the caster. One shot in each phase: the shot before Windsurf lands (1), the second shot after Windsurf is intercepted (still 1 landed in total, 2 shots made); the control entry makes 20 shots a phase and all land (40).",
+      "dummy_distance": 15,
+      "phase_aura_amounts": [
+        [
+          270035,
+          0,
+          0
+        ],
+        [
+          270035,
+          1,
+          100
+        ]
+      ]
     },
     {
       "kind": "metric_delta",
@@ -32306,6 +32328,12 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          270035,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "dummy_casts_at_caster": {
@@ -32315,8 +32343,20 @@
         "lead_ms": 300,
         "hit": true
       },
-      "observe_source": "Windsurf 500042 Effect[0] FORCE_CAST 537152 on the pet; 537152 (ProcFlags 680 = taken melee, taken melee spell, taken ranged, taken ranged spell; 1 charge) Effect[1] aura 111 ADD_CASTER_HIT_TRIGGER on the master. The dummy casts Shoot 6660 (DmgClass 3, ranged) at the caster once, with +100 spell hit; landed hits are read as spell_log_count of 6660 on the caster. The shot is made in both phases (the before phase has no Windsurf and its shot lands: 1), the second shot after Windsurf is intercepted (still 1 landed in total, 2 shots made); the control entry casts nothing in the after phase and both shots land (2).",
-      "dummy_distance": 15
+      "observe_source": "Windsurf 500042 Effect[0] FORCE_CAST 537152 on the pet; 537152 (ProcFlags 680 = taken melee, taken melee spell, taken ranged, taken ranged spell; 1 charge) Effect[1] aura 111 ADD_CASTER_HIT_TRIGGER on the master. The dummy casts Shoot 6660 (DmgClass 3, a ranged-class spell) at the caster; its miss roll is Unit::MeleeSpellMissChance with the ranged hit chance, base 5% minus the victim's SPELL_AURA_MOD_ATTACKER_RANGED_HIT_CHANCE, so the dummy's \"hit\": true (spell hit only) does not cover it (M-18-3). Fixture on the caster: Phasing 270035 (DurationIndex 6 = 10 min, effect 1 aura 185 forced to +100, effect 0 aura 184 forced to 0), so the dummy's shots cannot miss. Landed hits are read as spell_log_count of 6660 on the caster. One shot in each phase: the shot before Windsurf lands (1), the second shot after Windsurf is intercepted (2 shots made in total: the cast event is read, not the landing); the control entry makes 20 shots a phase and all land (40).",
+      "dummy_distance": 15,
+      "phase_aura_amounts": [
+        [
+          270035,
+          0,
+          0
+        ],
+        [
+          270035,
+          1,
+          100
+        ]
+      ]
     },
     {
       "kind": "metric_delta",
@@ -32337,9 +32377,9 @@
         "caster": "dummy",
         "target": "caster"
       },
-      "before_expected": 1,
-      "expected": 2,
-      "wait_ms": 2500,
+      "before_expected": 20,
+      "expected": 40,
+      "wait_ms": 21500,
       "measure_actor": "caster",
       "select_dummy": true,
       "cast_power": 1400,
@@ -32357,17 +32397,46 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          270035,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          34206,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "dummy_casts_at_caster": {
         "spell": 6660,
-        "casts": 1,
+        "casts": 20,
         "gap_ms": 1000,
         "lead_ms": 300,
         "hit": true
       },
-      "observe_source": "Windsurf 500042 Effect[0] FORCE_CAST 537152 on the pet; 537152 (ProcFlags 680 = taken melee, taken melee spell, taken ranged, taken ranged spell; 1 charge) Effect[1] aura 111 ADD_CASTER_HIT_TRIGGER on the master. The dummy casts Shoot 6660 (DmgClass 3, ranged) at the caster once, with +100 spell hit; landed hits are read as spell_log_count of 6660 on the caster. The shot is made in both phases (the before phase has no Windsurf and its shot lands: 1), the second shot after Windsurf is intercepted (still 1 landed in total, 2 shots made); the control entry casts nothing in the after phase and both shots land (2).",
-      "dummy_distance": 15
+      "observe_source": "Windsurf 500042 Effect[0] FORCE_CAST 537152 on the pet; 537152 (ProcFlags 680 = taken melee, taken melee spell, taken ranged, taken ranged spell; 1 charge) Effect[1] aura 111 ADD_CASTER_HIT_TRIGGER on the master. The dummy casts Shoot 6660 (DmgClass 3, a ranged-class spell) at the caster; its miss roll is Unit::MeleeSpellMissChance with the ranged hit chance, base 5% minus the victim's SPELL_AURA_MOD_ATTACKER_RANGED_HIT_CHANCE, so the dummy's \"hit\": true (spell hit only) does not cover it (M-18-3). Fixture on the caster: Phasing 270035 (DurationIndex 6 = 10 min, effect 1 aura 185 forced to +100, effect 0 aura 184 forced to 0), so the dummy's shots cannot miss. Landed hits are read as spell_log_count of 6660 on the caster. Sized proof of the fixture: 20 shots 1000 ms apart in each phase, all 20 land before Windsurf (20) and all 20 land again after it (40, no Windsurf in this entry); the caster also holds Physical Protection 34206 (aura 69 SCHOOL_ABSORB, misc 1 physical, DurationIndex 42 = 1 h, no proc, no interrupt flag) with its effect forced to 1000000, so 20 Shoot hits a phase (physical) cannot kill it (a first design without it lost the caster before the 20th shot: Creature cast failed 12); an absorbed hit is still a logged hit; without the fixture a run would pass with 0.95^40 = 13%, five runs with 4e-5.",
+      "dummy_distance": 15,
+      "phase_aura_amounts": [
+        [
+          270035,
+          0,
+          0
+        ],
+        [
+          270035,
+          1,
+          100
+        ],
+        [
+          34206,
+          0,
+          1000000
+        ]
+      ]
     },
     {
       "kind": "metric_delta",
@@ -33451,6 +33520,61 @@
         ]
       ],
       "observe_source": "Windpelt 806016 (the Air Elemental's autocast damage spell, Nature, family 22 flags[2] 16384) is the pet spell the class mask of Effect[0] covers (the only damage spell of the pet's list with that bit: 300836 Breath of Air and 804022 Blessing of Air carry it too but are a knockback and a haste aura): Effect[0] of 707799 is aura 108 ADD_PCT_MODIFIER misc 0 (damage), class mask word 2 = 16384, +20% (none for the control). Invigoration 680918 is pinned at its cap of 10 stacks on the pet (+3% each, the pet's own hits keep it there), so the read no longer depends on how many melee swings landed before the first Windpelt (at 0 stacks it read 86 / 94 / 103, one stack more 88 / 97 / 106); the smallest non-critical, unresisted Windpelt hit at the cap is 112 / 123 / 134 (86 x 1.30, +10%, +20%), the same three states read on the same first cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804833,
+      "name": "Stormcloak (each attack at you generates 10 Static: Static gained per Add Static cast)",
+      "variant": "static_per_proc",
+      "label_suffix": "static_per_proc",
+      "quote": "and generate 10",
+      "trigger_spell": 804833,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 5500,
+      "measure_actor": "caster",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 10,
+        "wait_ms": 400,
+        "after_trigger_ms": 500,
+        "triggered": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535,
+      "ratio_to_metric": {
+        "metric": "spell_cast_count",
+        "fields": {
+          "spell": 804084
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "observe_source": "Stormcloak 804833 aura 42 PROC_TRIGGER_SPELL, EffectTriggerSpell[1] 804084 (ProcChance 50, ProcFlags 1048576 taken damage): each cast of the helper 804084 adds 10 Static 803102 (Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS, MiscValue 10, M-18-9). Static starts at 0 in both phases (set_aura 0 from the start; no other Static source is learned); the after phase casts Stormcloak and then 10 untriggered Light of the Naaru 41394 strikes at the caster 400 ms apart (each a damaging attack, caster health 100000); the judged value is the Static stacks read right after the last strike divided by the increase of the cast count of 804084 over the phase = 10 exactly (10 attacks at 50% give at most 10 procs = the cap of 100 Static and 0 procs only 0.1% of runs, then the base is 0 and the run reads unmeasured). The before phase casts nothing: no Stormcloak, no strike, 0 Static and 0 casts, judged as the Static total itself (0)."
     }
   ],
   "player_observations": [],
