@@ -623,6 +623,51 @@ public:
     }
 };
 
+enum WeaponTermSpells : uint32
+{
+    ShatterEcho = 804503,
+    DiscoveryHit = 806201
+};
+
+class chronomancer_weapon_power_terms : public UnitScript
+{
+public:
+    chronomancer_weapon_power_terms() : UnitScript("chronomancer_weapon_power_terms", true,
+        {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE}) { }
+
+    void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
+    {
+        Player* player = caster && caster->IsPlayer() ? caster->GetSpellModOwner() : nullptr;
+        if (!player || player->getClass() != CLASS_CHRONOMANCER || !info || index != EFFECT_0 ||
+            info->Effects[EFFECT_0].Effect != SPELL_EFFECT_NORMALIZED_WEAPON_DMG)
+            return;
+        bool const shatterEcho = IsRank(info->Id, ShatterEcho);
+        if (!shatterEcho && info->Id != DiscoveryHit)
+            return;
+        AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+        float const arcane = float(std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_ARCANE)));
+        if (shatterEcho)
+            value += std::max(arcane, float(std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_HOLY)))) * 0.3f;
+        else
+            value += arcane * 0.212f + std::max(0.0f, terms.Stat(STAT_SPIRIT)) * 0.25f +
+                std::max(0.0f, terms.AttackPower(RANGED_ATTACK)) * 0.1f;
+        value = std::clamp(value, 0.0f, float(std::numeric_limits<int32>::max() / 2));
+    }
+};
+
+class chronomancer_weapon_term_contracts : public GlobalScript
+{
+public:
+    chronomancer_weapon_term_contracts() : GlobalScript("chronomancer_weapon_term_contracts",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info && info->SpellFamilyName == 28 && IsRank(info->Id, ShatterEcho))
+            info->AscensionFlatAfterWeaponPercent = true;
+    }
+};
+
 class chronomancer_time_contracts : public GlobalScript
 {
 public:
@@ -643,6 +688,8 @@ void AddSC_AscensionChronomancerTime()
     new chronomancer_time_contracts();
     new chronomancer_threads_of_eternity();
     new chronomancer_thread_contracts();
+    new chronomancer_weapon_power_terms();
+    new chronomancer_weapon_term_contracts();
     RegisterSpellScript(aura_ascension_timeline_tether);
     RegisterSpellScript(aura_ascension_time_out_break);
     RegisterSpellScript(aura_ascension_borrowed_time);
