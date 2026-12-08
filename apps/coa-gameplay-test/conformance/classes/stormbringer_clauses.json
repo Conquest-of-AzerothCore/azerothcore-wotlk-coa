@@ -85,6 +85,7 @@
       "680918 behaviour_metric_delta hit_gone"
     ],
     "kind": "claim",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p14"
   },
@@ -271,7 +272,8 @@
     "labels": [
       "300609 behaviour_metric_delta spread_rate_static0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 300609,
@@ -1002,7 +1004,7 @@
       "520087 behaviour_metric_delta slow_after_expiry"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p07",
     "promise_of": "Read from your ancient lexicon, causing your next Summon: Air Elemental to be instant cast and cost no mana."
@@ -2135,7 +2137,8 @@
       "704209 max_stacks 584237 #2",
       "704209 behaviour_metric_delta pet_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 704209,
@@ -2159,7 +2162,8 @@
       "704209 max_stacks 584237 #5",
       "704209 behaviour_metric_delta owner_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 704211,
@@ -2651,7 +2655,7 @@
       "705689 behaviour_metric_delta storm_regen_effectiveness"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p31"
   },
@@ -2710,7 +2714,8 @@
       "705692 effect_value 504900e0 #2",
       "707220 behaviour_hit_ratio volt_bonus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 705693,
@@ -2749,6 +2754,7 @@
       "680918 behaviour_metric_delta hit_gone"
     ],
     "kind": "claim",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p14"
   },
@@ -2785,7 +2791,7 @@
       "705702 behaviour_metric_delta strike_effective"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p14",
     "effectiveness_of": 706625
@@ -2884,6 +2890,7 @@
       "804033 behaviour_metric_delta strike_gift"
     ],
     "kind": "claim",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p14"
   },
@@ -2983,6 +2990,7 @@
       "705721 behaviour_metric_delta windpelt_r1"
     ],
     "kind": "claim",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p17"
   },
@@ -3094,7 +3102,8 @@
     "labels": [
       "706434 behaviour_metric_delta one_sphere_pressed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 706434,
@@ -3158,6 +3167,7 @@
       "706625 behaviour_metric_delta strike_unshackle"
     ],
     "kind": "claim",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p14"
   },
@@ -3335,7 +3345,8 @@
       "707204 behaviour_hit_ratio cage_magic_taken",
       "707204 behaviour_taken_hit cage_ranged_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 707365,
@@ -3512,7 +3523,7 @@
       "707546 behaviour_metric_delta no_stack"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p09",
     "promise_of": "Additionally, you now emanate an aura around you, increasing the Armor of party and raid members by ${$707547m1}."
@@ -3840,6 +3851,7 @@
       "707799 behaviour_metric_delta windpelt_r2"
     ],
     "kind": "claim",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p17"
   },
@@ -3915,6 +3927,7 @@
       "712431 behaviour_metric_delta strike_aurat_s10"
     ],
     "kind": "claim",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p18"
   },
@@ -4836,7 +4849,8 @@
       "804830 behaviour_metric_delta strike_sp0",
       "804830 behaviour_metric_delta strike_sp20000"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 804830,
@@ -4896,7 +4910,8 @@
       "804833 effect_value 805161e1 #2",
       "804833 behaviour_metric_delta resist_cast"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 807259,
