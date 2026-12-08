@@ -21230,6 +21230,49 @@
         ]
       },
       "observe_source": "520084 Effect[1] TRIGGER_SPELL 573255 Exhaustion, DurationIndex 3 = 60000 ms ($573255d): aura 573255 on the caster is held at 59 s after the cast and gone by 61 s."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704201,
+      "name": "Raging Zephyr (the zephyr 4078281 stands 12 sec with an enemy in its pull area)",
+      "variant": "zephyr_duration_enemy",
+      "label_suffix": "zephyr_duration_enemy",
+      "quote": "Summon a Raging Zephyr at the targeted location for $d.",
+      "trigger_spell": 704201,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 4078281
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 12300,
+      "dummy_distance": 8,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 2200,
+      "game_time": {
+        "after": [
+          11500,
+          12800
+        ],
+        "expired": [
+          13200,
+          14700
+        ]
+      },
+      "measure_actor": "caster",
+      "destination_unit": "caster",
+      "learn": [
+        704222,
+        704201
+      ],
+      "observe_source": "Raging Zephyr 704201 Effect[0] SUMMON of creature 4078281 (AscensionStormbringerZephyr.cpp Summon, TEMPSUMMON_TIMED_DESPAWN since ADR 0012), DurationIndex 29 = 12000 ms ($d), cast time index 16 = 1500 ms. The hostile dummy stands 8 yd away, inside the 10 yd pull 704210, so the zephyr pulls it and is in combat; the timer still runs: one owned creature 4078281 is read at about 12.3 s and none at about 14.5 s (no cast in the control phase: 0). Before ADR 0012 the in-combat zephyr was still there at 14.5 s (lot W fix note 03)."
     }
   ],
   "player_observations": [],
