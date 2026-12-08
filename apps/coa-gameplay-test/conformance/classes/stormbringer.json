@@ -626,6 +626,99 @@
         }
       ],
       "sized_attempts": 8700
+    },
+    {
+      "aura": 92096,
+      "name": "Electrocutioner (chance with 100 Static, Q-sb-7 A)",
+      "tooltip": "Dealing spell damage now has a $92096h% chance to grant you |cffffffffElectrocutioner|r.",
+      "chance_token": "$92096h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "trigger": {
+        "action": "cast",
+        "spell": 504634
+      },
+      "trigger_text": "Dealing spell damage",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 804592,
+      "events_per_proc": 1,
+      "base_mana_per_attempt": true,
+      "proc_spell_source": "Electrocutioner 804592 is cast on the caster by the script (AscensionStormbringerTalents.cpp:268-271, CastSpell(player, 804592, true)) after a landed non-triggered damaging hit of a Stormbringer spell when the caster knows 92096 or 500068 and roll_chance_i(StaticScaledChance) succeeds; StaticScaledChance = ProcChance 5 + Static / 5, so with Static 0 the chance is the DBC ProcChance 5. The events are the casts of 804592.",
+      "handler": "AscensionStormbringerTalents.cpp:268-271 (OnSpellHitResult, no spell_proc row: the PROC_TRIGGER_SPELL aura of 92096 never procs natively, ProcFlags 0). One roll per landed Shock 504634. Thunder Ward 800098 held as a precondition keeps Static at 0 (it blocks gains, M-1-4), so both the DBC reading and the Static-scaled reading give 5% (M-5-5, claim 0 now; the rise with Static is claim 2, lane F F-13). Lane F F-13: StaticScaledChance = ProcChance x (1 + Static 803102 Effect[1] 5% x stacks), 5 x (1 + 5 x 100 / 100) = 30% at 100 Static (M-8-1).",
+      "dbc": {
+        "92096": {
+          "ProcChance": 5,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist"
+        },
+        {
+          "spell": 800098,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Thunder Ward 800098 blocks Static gains so Static stays 0 and the rolled chance is the base ProcChance (M-5-5)"
+        },
+        {
+          "spell": 803102,
+          "stacks": 100,
+          "source": "the stack aura of per_stack_chance: 100 Static held before every attempt"
+        }
+      ],
+      "sized_attempts": 38200,
+      "per_stack_chance": {
+        "mode": "percent_of_base",
+        "aura": 803102,
+        "effect": 1,
+        "added": 0,
+        "source": "Thunder Ward 800098 blocks Static gains, so the Shock trigger adds no stack before the roll (M-1-4)"
+      }
+    },
+    {
+      "aura": 705692,
+      "name": "Thunder Wave",
+      "tooltip": "Damage dealt by |cFFFFFFFFForked Lightning|r has a $h% chance to transform it into |cFFFFFFFFThunder Wave|r.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "trigger": {
+        "action": "cast",
+        "spell": 582304
+      },
+      "trigger_text": "Damage dealt by Forked Lightning",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 707220,
+      "events_per_proc": 1,
+      "base_mana_per_attempt": true,
+      "proc_spell_source": "Thunder Wave 707220 is cast on the target by the script (AscensionStormbringerLightning.cpp StrikeThunderWave, CastSpell(target, 707220, true)) after a landed damaging non-triggered hit of Forked Lightning (first rank of the chain 582304) when the caster knows 705692, once per cast (script value), with roll_chance_i(ProcChance of 705692). The events are the casts of 707220.",
+      "handler": "AscensionStormbringerLightning.cpp:229-239 (OnSpellHitResult, StrikeThunderWave): no spell_proc row, the PROC_TRIGGER_SPELL aura of 705692 never procs natively. M-1-5: chance, once per cast, not triggered.",
+      "dbc": {
+        "705692": {
+          "ProcChance": 5,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist"
+        }
+      ],
+      "sized_attempts": 8700
     }
   ],
   "triggers": [],
@@ -8256,7 +8349,7 @@
         ]
       },
       "expected_source": "707859 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = +30% ($s2 reads effect 2 in the client; the server effects 0 and 1 carry it), class mask 33554432 = Electrocute's family flags word 0. Electrocute hits with Electrocutioner 804592 held, 823764, non-critical.",
-      "parts": 3,
+      "parts": 6,
       "learn": [
         501428
       ]
@@ -9384,14 +9477,15 @@
           ]
         ]
       },
-      "expected_source": "705646 Effect[0] is turned into a SPELL_AURA_DUMMY of 1 percent per Static by resource_talent_contracts (AscensionResourceTalents.cpp ResourceTalentPercentPerStack = 1; DBC Effect[0] BasePoints 0 + DieSides 1 = $s1 = 1); stormbringer_superconductor (OnSpellCalculatedTarget) multiplies the Arm of Thorim hit by 1 + Static x 1 / 100 (code is no expectation: the tooltip reads +1% per Static depleted, and Arm of Thorim 567520 depletes all Static, AscensionCustomResourceData.h:521). Arm hits at the dummy with Static 100 held (803102 set before each cast), 823764, non-critical, +20000 spell power so the stat part dominates the die, without and with 705646 learned: ratio 2.0.",
+      "expected_source": "705646 Effect[0] is turned into a SPELL_AURA_DUMMY of 1 percent per Static by resource_talent_contracts (AscensionResourceTalents.cpp ResourceTalentPercentPerStack = 1; DBC Effect[0] BasePoints 0 + DieSides 1 = $s1 = 1); stormbringer_superconductor (OnSpellCalculatedTarget) multiplies the Arm of Thorim hit by 1 + Static x 1 / 100 (code is no expectation: the tooltip reads +1% per Static depleted, and Arm of Thorim 567520 depletes all Static, AscensionCustomResourceData.h:521). Arm hits at the dummy with Static 100 held (803102 set before each cast), 823764, non-critical, +20000 spell power so the stat part dominates the die, without and with 705646 learned: ratio 2.0. Static 100 makes a 3000 ms cast (F-4), 2000 ms above the 1000 ms DBC cast time the trial wait counts, so each cast waits 1000 ms more (cast_wait_ms), as the Arm of Thorim static_1_100 entry.",
       "parts": 3,
       "learn": [
         567520
       ],
       "fixture": {
         "spell_power": 20000
-      }
+      },
+      "cast_wait_ms": 1000
     },
     {
       "kind": "hit_ratio",
@@ -17094,6 +17188,794 @@
         33891
       ],
       "observe_source": "Elemental player fixture: an enemy Tauren (race 6) casts Tree of Life 33891 on itself before the trigger (enemy_casts_before; SpellShapeshiftForm 2 Tree of Life has creatureType 4 Elemental, Unit::GetCreatureType returns the form creatureType for a player, Unit.cpp:13534-13537), so the player is a valid target of 654545 (TargetCreatureType 8 = Elemental). Precedent: Hir'eek's Jinx 803325 jinx_player_lasts (Cat Form). Player limit 8 s from GetDiminishingReturnsLimitDuration (SpellMgr.cpp, family 22 id 654545; lane F F-22, mentor M-10); before it the generic 10 s applied (lot X fix note 04)."
+    },
+    {
+      "spell": 570191,
+      "name": "High Voltage 570191 (the Arm of Thorim stun is still up 2500 ms after the cast start)",
+      "kind": "metric_delta",
+      "variant": "stun_held_2500",
+      "label_suffix": "stun_held_2500",
+      "quote": "Increases the duration of",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570339
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Arm of Thorim 567520 stun aura 570339 (DurationIndex 36 = 1000 ms, Effect[0] aura 12 MOD_STUN); High Voltage 570191 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 999 + 1 = +1000 ms ($/1000;s1 = 1 sec) on the stun spell's family flags word 2 = 16777216: with the passive the stun lasts 2000 ms. The cast takes 1000 ms (lot C observation), so the stun is held 2500 ms and gone 3800 ms after the cast start; without the passive a 1000 ms stun is already gone at 2500 ms. Retimed to Static 1 (M-9-2, lot L pass 4): at Static 100 the cast takes 3000 ms since F-4 (ADR 0003), the reads were sized for the old 1000 ms cast; at Static 1 the cast takes about 1020 ms.",
+      "gate_spell": 570191,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 570191,
+      "name": "High Voltage 570191 (the Arm of Thorim stun is gone 3800 ms after the cast start)",
+      "kind": "metric_delta",
+      "variant": "stun_gone_3800",
+      "label_suffix": "stun_gone_3800",
+      "quote": "Increases the duration of",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570339
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Arm of Thorim 567520 stun aura 570339 (DurationIndex 36 = 1000 ms, Effect[0] aura 12 MOD_STUN); High Voltage 570191 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 999 + 1 = +1000 ms ($/1000;s1 = 1 sec) on the stun spell's family flags word 2 = 16777216: with the passive the stun lasts 2000 ms. The cast takes 1000 ms (lot C observation), so the stun is held 2500 ms and gone 3800 ms after the cast start; without the passive a 1000 ms stun is already gone at 2500 ms. Retimed to Static 1 (M-9-2, lot L pass 4): at Static 100 the cast takes 3000 ms since F-4 (ADR 0003), the reads were sized for the old 1000 ms cast; at Static 1 the cast takes about 1020 ms.",
+      "gate_spell": 570191,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705643,
+      "name": "Flux Arc 705643 (Arm of Thorim marks the enemy it hits)",
+      "kind": "metric_delta",
+      "variant": "mark_arm",
+      "label_suffix": "mark_arm",
+      "quote": "now marks enemies for",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804832
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Flux Arc 705643 (aura_stormbringer lightning procs, AscensionStormbringerLightning.cpp MarkFluxArc): a damaging hit of Forked Lightning or Arm of Thorim by a player holding 705643 casts the mark 804832 (DurationIndex 1 = 10000 ms, Effect[0] DUMMY) on the target; Effect[1] ADD_FLAT_MODIFIER SPELLMOD_DURATION BasePoints 9999 + 1 = 10000 ms is the $s2 of the tooltip (10 sec). Arm of Thorim 567520 (Static 803102 held as its CasterAuraSpell) hits the dummy: the mark is on it 1500 ms after the cast, absent without the passive. Retimed to Static 1 (M-9-2, lot L pass 4): at Static 100 the cast takes 3000 ms since F-4 (ADR 0003), the reads were sized for the old 1000 ms cast; at Static 1 the cast takes about 1020 ms.",
+      "gate_spell": 705643,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 570173,
+      "name": "Thorim's Gift 570173 (the patch deals 15% of the Arm of Thorim hit each second: one tick (1000 ms) after the hit: 0.15)",
+      "kind": "metric_delta",
+      "variant": "tick_1",
+      "label_suffix": "tick_1",
+      "quote": "Your Arm of Thorim now leaves unstable electricity beneath the target, dealing damage equal to",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570174,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.02,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thorim's Gift 570173 Effect[0] aura 354 BasePoints 14 + 1 = 15% ($s1); aura_ascension_thorims_gift (AscensionStormbringerTalents.cpp) casts the patch 570174 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, Amplitude 1000 ms, DurationIndex 27 = 3000 ms) with the base points of 15% of the Arm of Thorim hit, so each second of the 3000 ms patch the enemy standing in it takes 15% of the hit. The damage of 570174 on the dummy is read over the damage of the Arm of Thorim 567520 hit (increments, zero base before), crits off (16255 -100%) and 823764, Static 100 held (CasterAuraSpell of Arm of Thorim). one tick (1000 ms) after the hit: 0.15 Retimed to Static 1 (M-9-2, lot L pass 4): at Static 100 the cast takes 3000 ms since F-4 (ADR 0003), the reads were sized for the old 1000 ms cast; at Static 1 the cast takes about 1020 ms.",
+      "gate_spell": 570173,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 567520,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
+    },
+    {
+      "spell": 570173,
+      "name": "Thorim's Gift 570173 (the patch deals 15% of the Arm of Thorim hit each second: after the whole 3000 ms patch (3 ticks): 0.45)",
+      "kind": "metric_delta",
+      "variant": "total_3",
+      "label_suffix": "total_3",
+      "quote": "Your Arm of Thorim now leaves unstable electricity beneath the target, dealing damage equal to",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570174,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.45,
+      "tolerance": 0.02,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thorim's Gift 570173 Effect[0] aura 354 BasePoints 14 + 1 = 15% ($s1); aura_ascension_thorims_gift (AscensionStormbringerTalents.cpp) casts the patch 570174 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, Amplitude 1000 ms, DurationIndex 27 = 3000 ms) with the base points of 15% of the Arm of Thorim hit, so each second of the 3000 ms patch the enemy standing in it takes 15% of the hit. The damage of 570174 on the dummy is read over the damage of the Arm of Thorim 567520 hit (increments, zero base before), crits off (16255 -100%) and 823764, Static 100 held (CasterAuraSpell of Arm of Thorim). after the whole 3000 ms patch (3 ticks): 0.45 Retimed to Static 1 (M-9-2, lot L pass 4): at Static 100 the cast takes 3000 ms since F-4 (ADR 0003), the reads were sized for the old 1000 ms cast; at Static 1 the cast takes about 1020 ms.",
+      "gate_spell": 570173,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 567520,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300610,
+      "quote": "affected enemies now take $s1% increased damage from you",
+      "observe_spell": 504634,
+      "name": "Thundershocker 300610 (a rooted enemy takes 30 percent more damage from the caster)",
+      "variant": "rooted_dmg",
+      "label_suffix": "rooted_dmg",
+      "expected": 1.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts_wait_ms": 1000
+      },
+      "treatment": {
+        "learn": [
+          300610
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts_wait_ms": 1000
+      },
+      "expected_source": "Thundershocker 300610 Effect[0] ADD_FLAT_MODIFIER MiscValue 23 (SPELLMOD_EFFECT3) BasePoints 29 + 1 = +30 ($s1) on SpellClassMask word 2 = 2, the family flags of the Eye of the Storm root 807712 (the contract's SPELL_EYE_OF_THE_STORM_ROOT) whose Effect[2] is aura 271 MOD_DAMAGE_FROM_CASTER MiscValue 127 BasePoints -1 + 1 = 0 percent without the passive: a dummy holding that root from the caster takes 30 percent more from the caster's Shock 504634 hits, with the passive learned in the treatment only; 823764 on the caster, the root set on the dummy by the caster (target_auras) before every cast. Lead wait (M-8-2): casts_wait_ms 1000 in both arms makes a trial 4600 ms, longer than the 4000 ms root, so every trial sets a fresh root (set_aura keeps an aura already held) and the 2000 ms Shock hit lands 3000 ms into it.",
+      "parts": 5,
+      "learn": [
+        504634
+      ],
+      "target_auras": [
+        [
+          807712,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300610,
+      "quote": "affected enemies now take $s1% increased damage from you",
+      "observe_spell": 504634,
+      "name": "Thundershocker 300610 (control: an enemy not rooted takes the same damage with the passive)",
+      "variant": "unrooted_ctl",
+      "label_suffix": "unrooted_ctl",
+      "expected": 1.0,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300610
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Control of rooted_dmg: the same Shock hits on a dummy without the root 807712, with and without the passive: ratio 1.0.",
+      "parts": 3,
+      "learn": [
+        504634
+      ]
+    },
+    {
+      "spell": 560568,
+      "name": "Electrifying Aura group stack cap with N'zoth's Cunning 300888",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300888,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.0001,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "observe_source": "Electrifying Aura 560568 and N'zoth's Cunning 300888 are both Effect[0] APPLY_AREA_AURA_RAID aura 290 MOD_CRIT_PCT BasePoints 2 + 1 = +3% in spell_group 2000181 (stack_rule 3) and 2113015 (CoA class auras crit, stack_rule 1; pending_db_world/rev_20260908_05_guardian_completion.sql, read in lot L pass 1). The caster Nature spell critical chance is read with neither passive, after learning 560568 alone (+3 points) and after also learning 300888: it must stay at +3 points, not +6 (relation additive, as the Necromancer Chilling Presence 300958 entry)."
+    },
+    {
+      "spell": 578302,
+      "name": "Piercing Lightning 578302 (the dummy Nature resist chance falls from 12 to 0)",
+      "kind": "metric_delta",
+      "variant": "nature_resist",
+      "label_suffix": "nature_resist",
+      "quote": "Increases your Nature spell penetration by",
+      "trigger_spell": 60229,
+      "target": "dummy",
+      "cast_in_before": true,
+      "measure_actor": "caster",
+      "metric": "spell_resist_chance",
+      "fields": {
+        "school": 3,
+        "target": "dummy"
+      },
+      "before_expected": 12.0,
+      "expected": 0.0,
+      "tolerance": 0.05,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_spell": 578302,
+      "observe_source": "Piercing Lightning 578302 Effect[0] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE MiscValue 127, BasePoints -21 with EffectRealPointsPerLevel -1 (Spell.dbc): a penetration of 61 or more at level 60 (the value the tooltip shows as $m1 negated). The dummy is a level 60 creature: CoA.MonsterResistance (PerLevel 1.0, PerPercent 5.0) gives it 60 resistance (Unit.cpp:2656-2670) and an average resist chance of 60 / 5 = 12% (spell_resist_chance of the caster against the dummy, Unit::GetEffectiveResistChance), as the Tinker Blazewrought Titan 681306 titan_resist read; the penetration of at least 60 lowers it to 0 (resistance clamped at 0, Unit.cpp:2694). The read is taken around a real timed self cast of Greatness 60229 before and after a real learn of the passive."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578302,
+      "trigger_spell": 705669,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "name": "Piercing Lightning 578302 (Stormbreaker dispels a second beneficial magic effect)",
+      "variant": "dispels_two",
+      "label_suffix": "dispels_two",
+      "gate_spell": 578302,
+      "quote": "Stormbreaker now dispels $s2 additional magic effect",
+      "metric": "aura",
+      "fields": {
+        "spell": 1459
+      },
+      "fields_sum": {
+        "spell": 21562
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 800,
+      "observe_source": "Piercing Lightning 578302 Effect[1] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1 is the modifier type 3 of the DBC; the $s2 of the tooltip is its BasePoints 0 + 1 = 1) on the family mask of Stormbreaker 705669 (EffectSpellClassMask[4] 4 as read in the DBC). Arcane Intellect 1459 and Prayer of Fortitude 21562 (Dispel 1, magic) are set on the dummy before a real Stormbreaker cast (Elwynn, the location of the Stormbreaker entries): one of the two remains without the passive, none remains with it."
+    },
+    {
+      "spell": 707220,
+      "name": "Thunder Wave (strike damage at 0 spell power)",
+      "kind": "metric_delta",
+      "variant": "wave_hit",
+      "label_suffix": "wave_hit",
+      "quote": "Bring lightning down upon an enemy",
+      "trigger_spell": 707220,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 707220,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 620,
+      "after_at_least": 588,
+      "after_at_most": 671,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thunder Wave 707220: Effect[0] BasePoints 405 DieSides 48 (m1 406..453) plus EffectRealPointsPerLevel 1.65 x (60 - SpellLevel 44) = +26.4 (the tooltip writes $m1+0, M-1-5 text gap), raw 432..479, times the class tuning 887004 (+36%) = 588..652 at exactly 1.36; the band's top is raw x 1.40 = 671 (every Stormbringer landed-hit mean carries about +2% over the 1.36 model, an observation). The spell power half of the clause ($spa*.65) is the held wave_sp entry: no spell_bonus_data row and no EffectBonusMultiplier for 707220, fix-notes/04. 823764 removes the dummy's partial resist and 16255 -100% removes spell crits. Control (before) is the uncast read 0."
+    },
+    {
+      "spell": 707220,
+      "name": "Thunder Wave (refreshes the duration of Volt on the enemy struck)",
+      "kind": "metric_delta",
+      "variant": "volt_refresh",
+      "label_suffix": "volt_refresh",
+      "quote": "refreshing the duration of",
+      "trigger_spell": 707220,
+      "setup_casts": [
+        501409
+      ],
+      "setup_wait_ms": 12000,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 501409
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thunder Wave 707220 Effect[1] SPELL_EFFECT_ASCENSION_REFRESH_AURA misc 500928 BasePoints 17999 + 1 = 18000 ms on the enemies struck; Volt 501409 (level 60 rank, chain 500928 of the refresh misc; DurationIndex 85) is cast on the dummy and 12000 ms later Thunder Wave strikes it: the Volt aura is read 8000 ms after the strike, 20000 ms after its cast, which a Volt that is not refreshed has already left (it lasts at most 18000 ms); present means it was refreshed. Control: the same read without the strike is 0."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705667,
+      "quote": "Increases the spell power scaling of",
+      "observe_spell": 504634,
+      "name": "Invoking Storms 705667 (Shock spell power term +15 percent)",
+      "variant": "shock_sp",
+      "label_suffix": "shock_sp",
+      "expected": 1.1434,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "parts": 3,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "learn": [
+        504634
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705667
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "705667 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 41 (SPELLMOD_BONUS_MULTIPLIER, the spell power coefficient) BasePoints 14 + 1 = +15% ($s1) on a class mask of Shock (word 0 2048); Shock 504634 tooltip $m1+0+$spn*.55: Effect[0] BasePoints 481 DieSides 50 (m1 482..531, mean 506.5, no per-level term) plus 0.55 x 20000 spell power = 11000 (spell_bonus_data row 504634 direct 0.55). The class tuning factor cancels in the ratio. Without the talent the mean hit is 506.5 + 11000 = 11506.5; with it the term grows by 15%: (506.5 + 11000 x 1.15) / 11506.5 = 1.1434. 823764 on the caster (no partial resist), non-critical hits, +20000 spell power in both arms. The flat part alone (a talent without effect on spell power) would read 1.0."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707793,
+      "quote": "Increases the spell power scaling of",
+      "observe_spell": 504634,
+      "name": "Invoking Storms 707793 (Shock spell power term +30 percent)",
+      "variant": "shock_sp",
+      "label_suffix": "shock_sp",
+      "expected": 1.2868,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "parts": 3,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "learn": [
+        504634
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707793
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "707793 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 41 (SPELLMOD_BONUS_MULTIPLIER, the spell power coefficient) BasePoints 29 + 1 = +30% ($s1) on a class mask of Shock (word 0 2048); Shock 504634 tooltip $m1+0+$spn*.55: Effect[0] BasePoints 481 DieSides 50 (m1 482..531, mean 506.5, no per-level term) plus 0.55 x 20000 spell power = 11000 (spell_bonus_data row 504634 direct 0.55). The class tuning factor cancels in the ratio. Without the talent the mean hit is 506.5 + 11000 = 11506.5; with it the term grows by 30%: (506.5 + 11000 x 1.3) / 11506.5 = 1.2868. 823764 on the caster (no partial resist), non-critical hits, +20000 spell power in both arms. The flat part alone (a talent without effect on spell power) would read 1.0."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 801841,
+      "quote": "Increases the damage dealt by",
+      "observe_spell": 501395,
+      "name": "Lord of Lightning 707618 (Call Lightning damage +30 percent while Storm Ascendance grants Lord of Lightning)",
+      "variant": "call_dmg",
+      "label_suffix": "call_dmg",
+      "expected": 1.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "parts": 4,
+      "learn": [
+        501395
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ],
+        "casts": [
+          681110
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707618
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ],
+        "casts": [
+          681110
+        ]
+      },
+      "expected_source": "Lord of Lightning 801841 (granted by 707618 Effect[0] PROC_TRIGGER_SPELL when Storm Ascendance 681110 is cast) Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 (SPELLMOD_DAMAGE) BasePoints 29 + 1 = +30% ($s1) on the class mask of Forked Lightning, Call Lightning and Electrocute. Call Lightning hits on a dummy after a real Storm Ascendance cast in both arms, without and with 707618 learned: ratio 1.30 (the Storm Ascendance effects themselves are in both arms and cancel). 823764 on the caster, non-critical."
+    },
+    {
+      "spell": 801841,
+      "name": "Lord of Lightning 707618 (Electrocute strikes 3 additional enemies: 1 of 5 dummies without, 4 with)",
+      "kind": "metric_delta",
+      "variant": "electrocute_plus_three",
+      "label_suffix": "electrocute_plus_three",
+      "quote": "allows",
+      "trigger_spell": 501428,
+      "setup_casts": [
+        681110
+      ],
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804592,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501428,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_spell": 707618,
+      "observe_source": "Lord of Lightning 801841 Effect[1] aura 107 ADD_FLAT_MODIFIER misc 17 (SPELLMOD_JUMP_TARGETS) BasePoints 2 + 1 = 3 ($s2) on the class mask of Electrocute (Effect[1] mask word 0 33554432). A real Storm Ascendance 681110 cast precedes Electrocute in both phases; the dummies stand in the chain radius, Electrocutioner 804592 held lifts the health gate. Electrocute strikes its target plus the extra enemies in range: damage hits of 501428 summed over the dummies."
+    },
+    {
+      "spell": 801869,
+      "name": "Titanstorm 801869 (an Electrocute cast takes 1.5 s off the Arm of Thorim cooldown: the 20 s cooldown is over 19.8 s after its cast)",
+      "kind": "metric_delta",
+      "variant": "arm_cut",
+      "label_suffix": "arm_cut",
+      "quote": "Casting",
+      "trigger_spell": 501428,
+      "setup_casts": [
+        567520
+      ],
+      "setup_wait_ms": 1600,
+      "gate_spell": 801869,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804592,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 567520,
+          "target": "dummy",
+          "delay_ms": 18200,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567520
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 25000,
+      "observe_source": "Titanstorm 801869 Effect[0] PROC_TRIGGER_SPELL 801854 (ProcFlags 327680), whose Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 801847 (Arm of Thorim chain) BasePoints -1501 = -1500 ms ($/1000;801854S1 = 1.5 s) and Effect[1] the same on Lightning Cage 560030. Arm of Thorim 567520 has RecoveryTime 20000: a real Arm cast (Static 1, about 1020 ms cast), then Electrocute 1600 ms later (Electrocutioner 804592 held lifts the health gate), then a second Arm cast 19800 ms after the first: refused as not ready without the passive (the cooldown ends at 20000 ms or later), accepted with it (ends 18500 ms or later 19500)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800099,
+      "quote": "dealing",
+      "trigger_spell": 800099,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800099,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Ride the Lightning 800099 (the blink strikes the enemy in its path for the flat part at 0 spell power)",
+      "variant": "ride_hit",
+      "label_suffix": "ride_hit",
+      "expected": 745,
+      "after_at_least": 735,
+      "after_at_most": 770,
+      "observe_source": "Ride the Lightning 800099 Effect[2] SCHOOL_DAMAGE cone enemy: BasePoints 539 + DieSides 1 = 540, EffectRealPointsPerLevel 4.0 x (60 - SpellLevel 58) = +8: raw 548, times the class tuning 887004 (+36%) = 745; the band's top is raw x 1.40 = 767 (every Stormbringer landed-hit mean carries about +2% over the 1.36 model, an observation). 823764 removes the partial resist, 16255 -100% removes crits, Static 100 held for the 40 Static cost. The $SP*.5 half of the clause is the held ride_sp entry (fix-notes/06). Control (before) is the uncast read 0."
     }
   ],
   "player_observations": [],
