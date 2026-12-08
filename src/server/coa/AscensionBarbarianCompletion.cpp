@@ -607,7 +607,18 @@ class barbarian_casts : public AllSpellScript
 public:
     barbarian_casts() : AllSpellScript("barbarian_casts", { ALLSPELLHOOK_ON_CAST, ALLSPELLHOOK_ON_CALCULATED_TARGET,
         ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT, ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_BEFORE_EFFECTS,
-        ALLSPELLHOOK_ON_CALC_MAX_DURATION }) { }
+        ALLSPELLHOOK_ON_CALC_MAX_DURATION, ALLSPELLHOOK_ON_GLOBAL_COOLDOWN }) { }
+
+    void OnSpellGlobalCooldown(Spell* spell, int32& duration) override
+    {
+        Player* player = Owner(spell->GetCaster());
+        SpellInfo const* info = spell->GetSpellInfo();
+        if (!player || spell->IsTriggered() || !Family(info, 1, 524288) || !info->StartRecoveryTime)
+            return;
+        if (AuraEffect const* rage = player->GetAuraEffect(SPELL_BARBARIC_RAGE, EFFECT_0, player->GetGUID()))
+            if (rage->GetAmount() < 0 && rage->IsAffectedOnSpell(info))
+                duration = std::min(duration, std::max(0, int32(info->StartRecoveryTime) + rage->GetAmount()));
+    }
 
     void OnCalcMaxDuration(Aura const* aura, int32& duration) override
     {

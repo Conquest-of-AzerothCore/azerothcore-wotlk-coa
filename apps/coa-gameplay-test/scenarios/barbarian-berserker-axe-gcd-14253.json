@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "name": "Berserker Axe benefits from Barbaric Rage to reach a 500 ms global cooldown (#14253)",
+  "contract": [
+    "Berserker Axe (rank 1: 804138, rank 5: 503411; SpellFamilyName 18, SpellFamilyFlags[1] 524288) has a",
+    "1000 ms base StartRecoveryTime in category 133. Barbaric Rage (804337) grants -500 ms SPELLMOD_GLOBAL_COOLDOWN",
+    "while Enraged (AURA_STATE_ENRAGE), so an enraged Barbarian with Barbaric Rage gets a 500 ms category-133",
+    "global cooldown on Berserker Axe across ranks instead of being clamped to MIN_GCD (1000 ms). This allows",
+    "spending all 3 charges in quick (~500 ms interval) succession and casting another category-133 ability",
+    "(Headhunter's Spear 804137) right after the 500 ms window. Meanwhile, Break (560934, StartRecoveryTime 1250)",
+    "and Whirling Advance (500919, StartRecoveryTime 1000) stay clamped at 1000 ms while enraged, and an enraged",
+    "control Barbarian without Barbaric Rage keeps the 1000 ms base global cooldown on Berserker Axe."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "raged",
+      "race": 1,
+      "class": 12,
+      "level": 45,
+      "ranged_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "raged_r5",
+      "race": 1,
+      "class": 12,
+      "level": 45,
+      "ranged_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 12,
+      "level": 45,
+      "ranged_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy_ranged",
+      "owner": "raged",
+      "entry": 36,
+      "level": 45,
+      "health": 500000,
+      "distance": 15,
+      "stationary": true
+    },
+    {
+      "id": "enemy_r5_ranged",
+      "owner": "raged_r5",
+      "entry": 36,
+      "level": 45,
+      "health": 500000,
+      "distance": 15,
+      "stationary": true
+    },
+    {
+      "id": "enemy_r5_melee",
+      "owner": "raged_r5",
+      "entry": 36,
+      "level": 45,
+      "health": 500000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "enemy_plain",
+      "owner": "plain",
+      "entry": 36,
+      "level": 45,
+      "health": 500000,
+      "distance": 15,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "raged",
+      "item": 585
+    },
+    {
+      "action": "equip",
+      "actor": "raged",
+      "item": 585,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "raged",
+      "spell": 804337
+    },
+    {
+      "action": "learn",
+      "actor": "raged",
+      "spell": 804138
+    },
+    {
+      "action": "learn",
+      "actor": "raged",
+      "spell": 804137
+    },
+    {
+      "action": "assert",
+      "label": "raged: knows Barbaric Rage (804337)",
+      "actor": "raged",
+      "metric": "knows_spell",
+      "spell": 804337,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "raged: Berserker Axe starts with 3 charges",
+      "actor": "raged",
+      "metric": "spell_charges",
+      "spell": 804138,
+      "equals": 3
+    },
+    {
+      "action": "add_item",
+      "actor": "raged_r5",
+      "item": 585
+    },
+    {
+      "action": "equip",
+      "actor": "raged_r5",
+      "item": 585,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "raged_r5",
+      "spell": 804337
+    },
+    {
+      "action": "learn",
+      "actor": "raged_r5",
+      "spell": 503411
+    },
+    {
+      "action": "learn",
+      "actor": "raged_r5",
+      "spell": 560934
+    },
+    {
+      "action": "learn",
+      "actor": "raged_r5",
+      "spell": 500919
+    },
+    {
+      "action": "assert",
+      "label": "raged_r5: knows Barbaric Rage (804337)",
+      "actor": "raged_r5",
+      "metric": "knows_spell",
+      "spell": 804337,
+      "equals": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "plain",
+      "item": 585
+    },
+    {
+      "action": "equip",
+      "actor": "plain",
+      "item": 585,
+      "slot": 17
+    },
+    {
+      "action": "unlearn",
+      "actor": "plain",
+      "spell": 804337
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 804138
+    },
+    {
+      "action": "assert",
+      "label": "plain: does not know Barbaric Rage (control)",
+      "actor": "plain",
+      "metric": "knows_spell",
+      "spell": 804337,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "raged",
+      "spell": 801761,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "raged",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "raged: 1st Berserker Axe (804138) cast while enraged",
+      "actor": "raged",
+      "spell": 804138,
+      "target": "enemy_ranged"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: enraged Berserker Axe with Barbaric Rage triggers a 500 ms global cooldown",
+      "actor": "raged",
+      "metric": "global_cooldown_ms",
+      "spell": 804138,
+      "min": 350,
+      "max": 500
+    },
+    {
+      "action": "assert",
+      "label": "raged: 1st cast spends 1st charge",
+      "actor": "raged",
+      "metric": "spell_charges",
+      "spell": 804138,
+      "equals": 2,
+      "within_ms": 300
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "set_power",
+      "actor": "raged",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "raged: 2nd Berserker Axe (804138) cast after 550 ms wait",
+      "actor": "raged",
+      "spell": 804138,
+      "target": "enemy_ranged"
+    },
+    {
+      "action": "assert",
+      "label": "raged: 2nd cast triggers a 500 ms global cooldown",
+      "actor": "raged",
+      "metric": "global_cooldown_ms",
+      "spell": 804138,
+      "min": 350,
+      "max": 500
+    },
+    {
+      "action": "assert",
+      "label": "raged: 2nd cast spends 2nd charge",
+      "actor": "raged",
+      "metric": "spell_charges",
+      "spell": 804138,
+      "equals": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "set_power",
+      "actor": "raged",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "raged: 3rd Berserker Axe (804138) cast after 550 ms wait",
+      "actor": "raged",
+      "spell": 804138,
+      "target": "enemy_ranged"
+    },
+    {
+      "action": "assert",
+      "label": "raged: 3rd cast spends 3rd charge",
+      "actor": "raged",
+      "metric": "spell_charges",
+      "spell": 804138,
+      "equals": 0,
+      "within_ms": 300
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "set_power",
+      "actor": "raged",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "raged: Headhunter's Spear (804137) casts 550 ms after 3rd Berserker Axe",
+      "actor": "raged",
+      "spell": 804137,
+      "target": "enemy_ranged"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Headhunter's Spear went on cooldown because Berserker Axe's 500 ms GCD already ended",
+      "actor": "raged",
+      "metric": "cooldown_ms",
+      "spell": 804137,
+      "min": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 801761,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "plain",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "plain: Berserker Axe (804138) cast while enraged without Barbaric Rage",
+      "actor": "plain",
+      "spell": 804138,
+      "target": "enemy_plain"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Barbaric Rage, enraged Berserker Axe keeps its 1000 ms base global cooldown",
+      "actor": "plain",
+      "metric": "global_cooldown_ms",
+      "spell": 804138,
+      "min": 850,
+      "max": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "raged_r5",
+      "spell": 801761,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "raged_r5",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "raged_r5: Berserker Axe rank 5 (503411) cast while enraged",
+      "actor": "raged_r5",
+      "spell": 503411,
+      "target": "enemy_r5_ranged"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: higher rank Berserker Axe (503411) also triggers a 500 ms global cooldown",
+      "actor": "raged_r5",
+      "metric": "global_cooldown_ms",
+      "spell": 503411,
+      "min": 350,
+      "max": 500
+    },
+    {
+      "action": "assert",
+      "label": "raged_r5: wait for Berserker Axe global cooldown to end",
+      "actor": "raged_r5",
+      "metric": "global_cooldown_ms",
+      "spell": 503411,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "raged_r5",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "raged_r5: Break (560934) cast while enraged",
+      "actor": "raged_r5",
+      "spell": 560934,
+      "target": "enemy_r5_melee"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Break (StartRecoveryTime 1250) stays clamped at 1000 ms while enraged",
+      "actor": "raged_r5",
+      "metric": "global_cooldown_ms",
+      "spell": 560934,
+      "min": 850,
+      "max": 1000
+    },
+    {
+      "action": "assert",
+      "label": "raged_r5: wait for Break global cooldown to end",
+      "actor": "raged_r5",
+      "metric": "global_cooldown_ms",
+      "spell": 560934,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "raged_r5",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "raged_r5: Whirling Advance (500919) cast last while enraged",
+      "actor": "raged_r5",
+      "spell": 500919,
+      "target": "enemy_r5_melee"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Whirling Advance (StartRecoveryTime 1000) stays clamped at 1000 ms while enraged",
+      "actor": "raged_r5",
+      "metric": "global_cooldown_ms",
+      "spell": 500919,
+      "min": 850,
+      "max": 1000
+    }
+  ]
+}
