@@ -14,6 +14,13 @@
 
 namespace
 {
+enum ChronomancerCorrectTheMistakeSpells : uint32
+{
+    SPELL_CORRECT_THE_MISTAKE = 572352,
+    SPELL_BRONZE_TIMEWAYS = 807309,
+    SPELL_ENDLESS_SANDS = 806728
+};
+
 enum ChronomancerSecondarySpells : uint32
 {
     SPELL_MELT_REALITY = 806335,
@@ -627,6 +634,37 @@ public:
         }
         if (IsChromaticShardRank(info->Id))
             info->InterruptFlags |= SPELL_INTERRUPT_FLAG_MOVEMENT;
+        if (info->Id == SPELL_BRONZE_TIMEWAYS && info->SpellFamilyName == ChronomancerSpellFamily)
+            for (SpellEffectInfo& effect : info->Effects)
+                if (effect.IsAura(SPELL_AURA_PROC_TRIGGER_SPELL) && effect.TriggerSpell == SPELL_ENDLESS_SANDS)
+                {
+                    effect.ApplyAuraName = SPELL_AURA_DUMMY;
+                    effect.TriggerSpell = 0;
+                }
+    }
+};
+
+bool IsCorrectTheMistake(uint32 id)
+{
+    return sSpellMgr->GetFirstSpellInChain(id) == SPELL_CORRECT_THE_MISTAKE;
+}
+
+class chronomancer_bronze_timeways : public AllSpellScript
+{
+public:
+    chronomancer_bronze_timeways() : AllSpellScript("chronomancer_bronze_timeways", {ALLSPELLHOOK_ON_CAST}) { }
+
+    void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
+    {
+        Player* player = SecondaryChronomancer(caster);
+        if (!player || spell->IsTriggered() || !IsCorrectTheMistake(info->Id))
+            return;
+        Aura const* talent = player->GetAura(SPELL_BRONZE_TIMEWAYS, player->GetGUID());
+        if (!talent)
+            return;
+        for (SpellEffectInfo const& effect : talent->GetSpellInfo()->GetEffects())
+            if (effect.IsAura(SPELL_AURA_DUMMY))
+                player->CastSpell(player, SPELL_ENDLESS_SANDS, true);
     }
 };
 }
@@ -637,6 +675,7 @@ void AddSC_AscensionChronomancerSecondary()
     new chronomancer_secondary_casts();
     new chronomancer_secondary_hits();
     new chronomancer_secondary_metadata();
+    new chronomancer_bronze_timeways();
     RegisterSpellScript(spell_ascension_melt_copy);
     RegisterSpellScript(aura_ascension_desynchronization);
     RegisterSpellScript(aura_ascension_infinite_shield);
