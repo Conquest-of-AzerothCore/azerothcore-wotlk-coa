@@ -28,6 +28,15 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 | [0019](0019-unbound-elementalist-applies-once-the-air-elemental-exists.md) | Unbound Elementalist applies once the Air Elemental exists | accepted |
 | [0020](0020-the-air-elemental-casts-the-aurat-scripts-empowerment.md) | The Air Elemental casts the Aurat Scripts empowerment | accepted |
 | [0021](0021-stormbringer-owner-rulings-q-sb-1-to-q-sb-13.md) | Stormbringer owner rulings Q-sb-1 to Q-sb-13 and owner rules O-a to O-g | accepted |
+| [0022](0022-stormfury-spends-its-static-while-casting.md) | Stormfury spends its Static while another spell is being cast | accepted (shared CoA file `AscensionCompat.cpp`) |
+| [0023](0023-kiss-of-the-clouds-shield-adds-intellect.md) | Kiss of the Clouds' shield adds the caster's Intellect | accepted |
+| [0024](0024-kinetic-energy-keeps-its-first-duration.md) | Kinetic Energy keeps the duration of its first application | accepted |
+| [0025](0025-crushing-pressure-applies-its-fields.md) | Crushing Pressure applies its fields 803567 and 803569 | accepted |
+| [0026](0026-avianas-blessing-lowers-threat.md) | Aviana's Blessing lowers the threat generated | accepted |
+| [0027](0027-fast-as-lightning-reaches-the-electrocute.md) | Fast as Lightning reaches the Electrocute that uses up Electrocutioner | accepted |
+| [0028](0028-critical-circuit-refunds-after-the-spend.md) | Critical Circuit refunds its Static after the spender's cost | accepted |
+| [0029](0029-calm-the-storm-spends-ten-static.md) | Calm the Storm spends 10 Static | accepted (shared CoA file `AscensionCustomResourceData.h`) |
+| [0030](0030-crushing-pressure-lengthens-crowd-control-of-every-caster.md) | Crushing Pressure lengthens the crowd control of every caster on a target in its field | accepted (class-end ADR, M-4-4) |
 
 ## Count of record
 

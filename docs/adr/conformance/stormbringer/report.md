@@ -144,22 +144,22 @@ regression through `tools/verify_all.py`. Commits are on lane F and merged into 
 
 | Fix | Change (files, commit) | Regression |
 |---|---|---|
-| F-1 | Stormfury 532751 spends its 50 Static: the cost rule no longer skips a cast-while-casting spell of a class-16 player (`AscensionCompat.cpp`; `ca63f0c457`) | `stormbringer-stormfury-depletes-static`; entries `depletes_static`, `consumes_static` |
+| F-1 | Stormfury 532751 spends its 50 Static: the cost rule no longer skips a cast-while-casting spell of a class-16 player (`AscensionCompat.cpp`; `ca63f0c457`) [ADR 0022] | `stormbringer-stormfury-depletes-static`; entries `depletes_static`, `consumes_static` |
 | F-2 | spell-power coefficients from the tooltips for class spells without a `spell_bonus_data` row, Gale 0.42 (SQL `rev_20261207_05`; `44b3b0f72d`; Q-sb-3 A) | `stormbringer-spell-power-coefficients`; R-1's seven `*_sp` entries |
-| F-3 | Kiss of the Clouds shield adds the caster's Intellect (`AscensionStormbringerKissOfTheClouds.cpp`, new; `7dcc5f44cd`) | `stormbringer-kiss-of-the-clouds-intellect-shield` |
+| F-3 | Kiss of the Clouds shield adds the caster's Intellect (`AscensionStormbringerKissOfTheClouds.cpp`, new; `7dcc5f44cd`) [ADR 0023] | `stormbringer-kiss-of-the-clouds-intellect-shield` |
 | F-4, F-4b | Arm of Thorim cast time 1.0 to 3.0 s and damage up to +12% with the Static held at cast start; the modifier is dropped on every prepare exit (`AscensionStormbringerLightning.cpp`; `9c6d401b5e`, `d4d443b192`; Q-sb-4 B) [ADR 0003] | `stormbringer-arm-of-thorim-static-scaling`; entries `static_1_100`, `static_1_50` |
-| F-5 | Kinetic Energy 806410 keeps its first duration (`AscensionStormbringerTalents.cpp`; `1e72aca4a3`) | `stormbringer-kinetic-energy-keeps-first-duration` |
-| F-6, F-6b | Crushing Pressure 803564 applies its fields 803567 and 803569 and lengthens crowd control on targets in them (`AscensionStormbringerTalents.cpp`; `1e72aca4a3`, `5e38bc07ad`) | `stormbringer-crushing-pressure-field` |
+| F-5 | Kinetic Energy 806410 keeps its first duration (`AscensionStormbringerTalents.cpp`; `1e72aca4a3`) [ADR 0024] | `stormbringer-kinetic-energy-keeps-first-duration` |
+| F-6, F-6b | Crushing Pressure 803564 applies its fields 803567 and 803569 and lengthens crowd control on targets in them (`AscensionStormbringerTalents.cpp`; `1e72aca4a3`, `5e38bc07ad`) [ADR 0025, ADR 0030] | `stormbringer-crushing-pressure-field` |
 | F-7 | Brine, Torrential Wrath, Deluge take the higher of Frost and Nature spell power (`AscensionStormbringerWaterSpellPower.cpp`, new; `2cd923220d`; Q-sb-5 A) [ADR 0004] | `stormbringer-water-spells-higher-school-spell-power` |
 | F-8 | Brine takes the seven Shock-only talents (`AscensionStormbringerContracts.cpp`; `128f36442d`; Q-sb-6 A) [ADR 0005] | `stormbringer-brine-shock-modifier-talents` |
-| F-9 | Aviana's Blessing 705720 lowers threat (aura 103 -> 10) (`AscensionStormbringerContracts.cpp`; `5e38bc07ad`) | `stormbringer-aviana-blessing-threat-multiplier` |
+| F-9 | Aviana's Blessing 705720 lowers threat (aura 103 -> 10) (`AscensionStormbringerContracts.cpp`; `5e38bc07ad`) [ADR 0026] | `stormbringer-aviana-blessing-threat-multiplier` |
 | F-10 | Storm Alert Rank 3 707906 chained after Rank 2 (`AscensionSpellProgressionData.h`, SQL `rev_20261207_06`; `e68a051c16`; Q-sb-1 A) | `stormbringer-storm-alert-rank-3-chain` |
-| F-11 | Fast as Lightning's +20% reaches the Electrocute that uses Electrocutioner (`AscensionStormbringerTalents.cpp`; `394f9981b0`) | `stormbringer-fast-as-lightning`; entry `570057 electrocute_dmg` |
-| F-12 | Critical Circuit refunds its Static after the spender's cost (`AscensionStormbringerTalents.cpp`; `e3681238b4`) | `stormbringer-fix-escalating-stack-procs-critical-circuit` |
+| F-11 | Fast as Lightning's +20% reaches the Electrocute that uses Electrocutioner (`AscensionStormbringerTalents.cpp`; `394f9981b0`) [ADR 0027] | `stormbringer-fast-as-lightning`; entry `570057 electrocute_dmg` |
+| F-12 | Critical Circuit refunds its Static after the spender's cost (`AscensionStormbringerTalents.cpp`; `e3681238b4`) [ADR 0028] | `stormbringer-fix-escalating-stack-procs-critical-circuit` |
 | F-13 | Electrocutioner and Lightning Rod chances scale by Static's DBC modifier (`AscensionStormbringerTalents.cpp`; `85f2c6d1ad`; Q-sb-7 A) [ADR 0006] | `stormbringer-electrocutioner-static-chance`, `stormbringer-lightning-rod-static-chance` |
 | F-14 | Shocking Aegis lowers crit taken by 5 points (`AscensionStormbringerContracts.cpp`; `dae9a88e26`; Q-sb-8 A) [ADR 0007] | `stormbringer-shocking-aegis-crit-taken`; entry `680316 taken_crit` |
 | F-15 | Never Strikes Twice? strikes again after an Electrocutioner cast, identical to the first (`AscensionStormbringerTalents.cpp`; `405e17dc2f`; Q-sb-10 A) [ADR 0015] | `stormbringer-never-strikes-twice-electrocutioner` |
-| F-17 | Calm the Storm 572303 spends 10 Static (`AscensionCustomResourceData.h`; `797050713d`) | `stormbringer-calm-the-storm-depletes-static` |
+| F-17 | Calm the Storm 572303 spends 10 Static (`AscensionCustomResourceData.h`; `797050713d`) [ADR 0029] | `stormbringer-calm-the-storm-depletes-static` |
 | F-19 | Updraft (0.0683) and Stormflow (0.2) ticks, Volt ticks 0.19 (SQL `rev_20261207_05`; `f73bec4647`, `755965331e`; Q-sb-3 A) | `stormbringer-spell-power-coefficients`; `updraft_tick_sp`, `damage_sp_total` |
 | F-20 | Eye of the Storm tick and end hit, Drown's burst, Conduction take the higher-school term (`AscensionStormbringerWaterSpellPower.cpp`; `9b6241b7e3`) [ADR 0008] | `stormbringer-two-school-spell-power-eye-drown-conduction` |
 | F-21 | Eye of the Storm's end hit deals its amount (`AscensionStormbringerLightning.cpp`; `180658f271`) [ADR 0009] | `stormbringer-eye-of-the-storm-end-hit-amount` |
