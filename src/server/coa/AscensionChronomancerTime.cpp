@@ -12,6 +12,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <cmath>
 #include <limits>
 
 namespace
@@ -66,6 +67,8 @@ enum TimeSpells : uint32
     ReverseWound = 801303,
     ReverseWoundExtension = 804679,
     Saviour = 706109,
+    ClassTuning = 887010,
+    OrderlyReset = 712444,
     SpellRangeThirtyYards = 4
 };
 
@@ -174,16 +177,42 @@ void ExtendContinuum(Unit* caster, Unit* target, uint32 continuum, int32 extensi
     aura->SetDuration(int32(std::min<int64>(duration, std::numeric_limits<int32>::max())));
 }
 
+double ClassHealingFactor(Player* player)
+{
+    AuraEffect const* tuning = player->GetAuraEffect(ClassTuning, EFFECT_2);
+    if (!tuning || tuning->GetAuraType() != SPELL_AURA_MOD_HEALING_DONE_PERCENT)
+        return 1.0;
+    return std::max(0.0, 1.0 + tuning->GetAmount() / 100.0);
+}
+
 void ApplyRapidAcceleration(Player* player, Unit* target, Aura* recovery)
 {
     AuraEffect const* periodic = recovery->GetEffect(EFFECT_0);
-    if (!periodic || !player->HasAura(RapidAcceleration))
+    int32 const amplitude = recovery->GetSpellInfo()->Effects[EFFECT_0].Amplitude;
+    if (!periodic || amplitude <= 0 || !player->HasAura(RapidAcceleration))
         return;
-    uint64 total = uint64(std::max(0, periodic->GetAmount())) * uint64(std::max(0, periodic->GetTotalTicks()));
-    uint64 heal = total * uint64(std::clamp(Amount(RapidAcceleration, EFFECT_1), 0, 100)) / 100;
+    uint64 const ticks = uint64(std::max(0, recovery->GetSpellInfo()->GetDuration())) / uint64(amplitude);
+    int32 const tick = int32(float(std::max(0, periodic->GetAmount())) *
+        player->GetTotalAuraMultiplier(SPELL_AURA_MOD_HEALING_DONE_PERCENT));
+    double const total = double(std::max(0, tick)) * double(ticks) * ClassHealingFactor(player);
+    uint64 const heal = uint64(std::llround(total * std::clamp(Amount(RapidAcceleration, EFFECT_1), 0, 100) / 100.0));
     if (heal)
         player->CastCustomSpell(RapidAccelerationHeal, SPELLVALUE_BASE_POINT0,
             int32(std::min<uint64>(heal, uint64(std::numeric_limits<int32>::max()))), target, true);
+}
+
+void RollOrderlyReset(Player* player, SpellInfo const* info)
+{
+    SpellInfo const* orderly = sSpellMgr->GetSpellInfo(Orderly);
+    if (!orderly || !player->HasAura(OrderlyTalent) || info->SpellFamilyName != orderly->SpellFamilyName ||
+        !(info->SpellFamilyFlags & orderly->Effects[EFFECT_0].SpellClassMask))
+        return;
+    Aura const* stacks = player->GetAura(Orderly);
+    AuraEffect const* perStack = stacks ? stacks->GetEffect(EFFECT_1) : nullptr;
+    float chance = perStack ? float(std::max(0, perStack->GetAmount())) : 0.0f;
+    player->ApplySpellMod(OrderlyTalent, SPELLMOD_CHANCE_OF_SUCCESS, chance);
+    if (roll_chance_f(chance))
+        player->CastSpell(player, OrderlyReset, true);
 }
 
 void ApplyEpochAeon(Player* player, Unit* target, uint32 healing, uint32 healingIncludingOverheal)
@@ -280,6 +309,8 @@ public:
         Player* player = Chronomancer(caster);
         if (!player)
             return;
+        if (!spell->IsTriggered())
+            RollOrderlyReset(player, info);
         if (info->Id == CheatingTimeExtension)
             ExtendContinuum(player, player, info->Effects[EFFECT_0].MiscValue,
                 spell->CalculateSpellDamage(EFFECT_0, nullptr));

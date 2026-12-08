@@ -7421,6 +7421,134 @@
       "observe_source": "806162 Effect[0] dummy (contract) and AscensionChronomancerTime.cpp OnSpellHitResult: casts Orderly Protector 704482 when the Epoch hit healed (`healing` is the effective heal). Caster at 500000 of 500000 health, one Epoch cast at the caster: the tooltip says 'healing done'; the entry expects a stack only when something was healed (observation, not a fix request if it differs)."
     },
     {
+      "spell": 806162,
+      "name": "Orderly Protector: with one stack and the roll forced, Fabric of Time resets its own cooldown",
+      "kind": "metric_delta",
+      "variant": "reset_forced",
+      "label_suffix": "reset_forced",
+      "quote": "Each stack gives you a $704482s2% chance when you cast Fabric of Time to reset its own cooldown.",
+      "gate_spell": 806162,
+      "target": "caster",
+      "cast_power": 1376,
+      "measure_actor": "caster",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 572361,
+      "forced_roll": {
+        "talent": 806162,
+        "forced_percent": 5000
+      },
+      "phase_auras": [
+        [
+          704482,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572361
+      },
+      "before_expected": 14500,
+      "expected": 0,
+      "tolerance": 1000,
+      "observe_source": "Orderly Protector stack 704482 Effect[1] aura 107 misc 18 (SPELLMOD_CHANCE_OF_SUCCESS) BasePoints 1 + 1 = 2 per stack ($704482s2); 712444 Effect[0] SPELL_EFFECT_ASCENSION_RESET_COOLDOWN MiscValue 806299 (chain 806299 ... 572361, MiscValueB 1 also clears Category 19), Effect[1] restores 1 charge of category 328. The class hook (AscensionChronomancerTime.cpp RollOrderlyReset, on the completed non-triggered cast of a spell 704482 Effect[0] names, class mask word 2 0x100) rolls the 704482 Effect[1] amount (2 x stacks) through the talent's SPELLMOD_CHANCE_OF_SUCCESS and casts 712444. One stack set in both phases; the roll is forced (2% x 51 = 102%). Fabric of Time 572361 RecoveryTime 15000: about 14500 read 500 ms after the cast without the talent, 0 with it."
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector: with no stack Fabric of Time never resets, even with the roll forced",
+      "kind": "metric_delta",
+      "variant": "reset_zero_stacks",
+      "label_suffix": "reset_zero_stacks",
+      "quote": "Each stack gives you a $704482s2% chance when you cast Fabric of Time to reset its own cooldown.",
+      "gate_spell": 806162,
+      "target": "caster",
+      "cast_power": 1376,
+      "measure_actor": "caster",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 572361,
+      "forced_roll": {
+        "talent": 806162,
+        "forced_percent": 5000
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572361
+      },
+      "before_expected": 14500,
+      "expected": 14500,
+      "tolerance": 1000,
+      "observe_source": "Control of reset_forced without the 704482 stack: the chance is 2% x 0 stacks = 0, and a percent modifier (the forcing mutant) leaves a 0 base at 0 (Player::ApplySpellMod skips percent modifiers on a null base), so the cooldown stays: about 14500 read 500 ms after the cast with and without the talent."
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector: with Timeblender's charged Fabric of Time a forced reset gives back the spent charge",
+      "kind": "metric_delta",
+      "variant": "reset_charge",
+      "label_suffix": "reset_charge",
+      "quote": "Each stack gives you a $704482s2% chance when you cast Fabric of Time to reset its own cooldown.",
+      "gate_spell": 806162,
+      "target": "caster",
+      "cast_power": 1376,
+      "measure_actor": "caster",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 572378,
+      "forced_roll": {
+        "talent": 806162,
+        "forced_percent": 5000
+      },
+      "phase_auras": [
+        [
+          704482,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 572378
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "Timeblender's Fabric of Time 572378 (SpellCharges 572378 -> SpellChargesCategory 328, 2 charges, 15000 ms recharge; the same class mask word 2 0x100). One stack of 704482 in both phases, roll forced as in reset_forced: 712444 Effect[1] SPELL_EFFECT_ASCENSION_RESTORE_SPELL_CHARGES category 328, 1 charge. The charge is spent when the cast starts its cooldown (Player::AddSpellAndCategoryCooldowns -> ConsumeSpellCharge, Spell.cpp SendSpellCooldown, before the cast hook) and the harness reset_cooldown fixture clears the cooldown only, not charges (CoAGameplayTest.cpp reset_cooldown -> RemoveSpellCooldown). Charges read 500 ms after each cast, cumulative over the phases: 2 - 1 = 1 before (talent not learned); the after cast spends the second charge and the reset gives it back: 1 after; without the restore it would read 0 (control reset_charge_zero_stacks)."
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector: with no stack Timeblender's Fabric of Time charge is not given back, even with the roll forced",
+      "kind": "metric_delta",
+      "variant": "reset_charge_zero_stacks",
+      "label_suffix": "reset_charge_zero_stacks",
+      "quote": "Each stack gives you a $704482s2% chance when you cast Fabric of Time to reset its own cooldown.",
+      "gate_spell": 806162,
+      "target": "caster",
+      "cast_power": 1376,
+      "measure_actor": "caster",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 572378,
+      "forced_roll": {
+        "talent": 806162,
+        "forced_percent": 5000
+      },
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 572378
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "observe_source": "Control of reset_charge without the 704482 stack: chance 2% x 0 = 0 (a percent modifier leaves a 0 base at 0, Player::ApplySpellMod). 572378 charges read 500 ms after each cast, cumulative: 2 - 1 = 1 before, 1 - 1 = 0 after (the harness reset_cooldown clears no charge; 15000 ms recharge)."
+    },
+    {
       "spell": 707657,
       "name": "Overcorrection (Correct the Mistake on a overheal caster)",
       "kind": "metric_delta",
@@ -12695,7 +12823,7 @@
     },
     {
       "spell": 570149,
-      "name": "Rapid Acceleration: the instant heal 804500 follows 15% of the 15 ticks of Accelerated Recovery",
+      "name": "Rapid Acceleration: the instant heal 804500 follows 15% of the 15 ticks the target receives, times the class factor",
       "kind": "hit_ratio",
       "variant": "rapid_heal_slope",
       "label_suffix": "rapid_heal_slope",
@@ -12714,7 +12842,7 @@
       "target_health_pct": 50,
       "ally_distance": 5,
       "trials": 20,
-      "expected": 0.4761,
+      "expected": 0.38088,
       "control": {
         "auras": [
           [
@@ -12748,10 +12876,145 @@
       "stat_slope": {
         "stat": "spell_power",
         "school": 2,
-        "coefficient": 0.4761,
-        "source": "Rapid Acceleration 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2): on every Accelerated Recovery hit the class hook (AscensionChronomancerTime.cpp ApplyRapidAcceleration) casts 804500 for 15% of the periodic amount x the total ticks (DurationIndex 8 15000 ms / amplitude 1000 ms = 15); 804500 takes no power term of its own (BonusMultiplier 0, no spell_bonus_data row) and ignores caster modifiers, so it grows only through the tick: 0.15 x 15 x 0.2116 (row 800857 dot_bonus 0.23 x 1.15 of $s1 x 0.8 of 887010) = 0.4761 per point of bonus healing; aura 10030 at 1000 (control) and 3000 (treatment); one 804500 heal per Accelerated Recovery cast on a grouped ally at 50% health."
+        "coefficient": 0.38088,
+        "source": "Rapid Acceleration 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2): on every Accelerated Recovery hit the class hook (AscensionChronomancerTime.cpp ApplyRapidAcceleration) casts 804500 for 15% x the 15 ticks of the rank (DurationIndex 8 15000 ms / amplitude 1000 ms) x the tick after the caster's healing done modifiers x the class factor of 887010 Effect[2] (-20% at 60, 0.8): mentor M-3-10, live median 1.789 x the received tick on 2,197 pairs (2026-08-09 to 08-24) = 0.15 x 15 x 0.8. 804500 takes no power term of its own (BonusMultiplier 0, no spell_bonus_data row) and ignores caster modifiers, so it grows only through the tick: 0.15 x 15 x 0.8 x 0.2116 (the received tick slope: row 800857 dot_bonus 0.23 x 1.15 of $s1 x 0.8 of 887010) = 0.38088 per point of bonus healing (+761.8 for +2000); aura 10030 at 1000 (control) and 3000 (treatment); one 804500 heal per Accelerated Recovery cast on a grouped ally at 50% health."
       },
-      "expected_source": "Rapid Acceleration 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2): on every Accelerated Recovery hit the class hook (AscensionChronomancerTime.cpp ApplyRapidAcceleration) casts 804500 for 15% of the periodic amount x the total ticks (DurationIndex 8 15000 ms / amplitude 1000 ms = 15); 804500 takes no power term of its own (BonusMultiplier 0, no spell_bonus_data row) and ignores caster modifiers, so it grows only through the tick: 0.15 x 15 x 0.2116 (row 800857 dot_bonus 0.23 x 1.15 of $s1 x 0.8 of 887010) = 0.4761 per point of bonus healing; aura 10030 at 1000 (control) and 3000 (treatment); one 804500 heal per Accelerated Recovery cast on a grouped ally at 50% health.",
+      "expected_source": "Rapid Acceleration 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2): on every Accelerated Recovery hit the class hook (AscensionChronomancerTime.cpp ApplyRapidAcceleration) casts 804500 for 15% x the 15 ticks of the rank (DurationIndex 8 15000 ms / amplitude 1000 ms) x the tick after the caster's healing done modifiers x the class factor of 887010 Effect[2] (-20% at 60, 0.8): mentor M-3-10, live median 1.789 x the received tick on 2,197 pairs (2026-08-09 to 08-24) = 0.15 x 15 x 0.8. 804500 takes no power term of its own (BonusMultiplier 0, no spell_bonus_data row) and ignores caster modifiers, so it grows only through the tick: 0.15 x 15 x 0.8 x 0.2116 (the received tick slope: row 800857 dot_bonus 0.23 x 1.15 of $s1 x 0.8 of 887010) = 0.38088 per point of bonus healing (+761.8 for +2000); aura 10030 at 1000 (control) and 3000 (treatment); one 804500 heal per Accelerated Recovery cast on a grouped ally at 50% health.",
+      "observe_source": "",
+      "cast_wait_ms": 1600,
+      "cast_spell": 501777
+    },
+    {
+      "spell": 570149,
+      "name": "Rapid Acceleration at 0 bonus healing: Accelerated Recovery ticks are the same with Eternal learned",
+      "kind": "hit_ratio",
+      "variant": "rapid_tick_p0",
+      "label_suffix": "rapid_tick_p0",
+      "quote": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+      "observe_spell": 501777,
+      "cast_power": 1376,
+      "learn": [
+        501777,
+        570149
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 15,
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            0
+          ]
+        ],
+        "learn": [
+          706777
+        ]
+      },
+      "expected_source": "Eternal 706777 Effect[0] aura 107 misc 1 (SPELLMOD_DURATION) +6000 ms on class mask word 1 0x10000000 (Accelerated Recovery) changes the duration only, not the tick amount: control (aura 10030 at 0) and treatment (the same, Eternal learned) read the same non-critical tick of 501777 at 0 bonus healing. Partner of the 804500 ratio entry rapid_heal_p0 (each cast lands 15 ticks inside the 15500 ms cast wait without Eternal).",
+      "observe_source": "",
+      "cast_wait_ms": 15500
+    },
+    {
+      "spell": 570149,
+      "name": "Rapid Acceleration at 0 bonus healing: 804500 is 15% x 15 ticks x 0.8 = 1.8 ticks, and Eternal does not raise it",
+      "kind": "hit_ratio",
+      "variant": "rapid_heal_p0",
+      "label_suffix": "rapid_heal_p0",
+      "quote": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+      "observe_spell": 804500,
+      "cast_power": 1376,
+      "learn": [
+        501777,
+        570149
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 20,
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            0
+          ]
+        ],
+        "learn": [
+          706777
+        ]
+      },
+      "mean_ratio": {
+        "of": "570149 behaviour_hit_ratio rapid_tick_p0",
+        "arm": "control",
+        "expected": 0.12,
+        "per_cast": {
+          "hits": 1,
+          "of_hits": 15,
+          "source": "one 804500 heal per Accelerated Recovery cast (ApplyRapidAcceleration on the hit); 15 ticks per cast of 501777 (DurationIndex 8 15000 ms / amplitude 1000 ms) inside the 15500 ms cast wait of rapid_tick_p0",
+          "shared_auras": [
+            [
+              10030,
+              1
+            ]
+          ]
+        }
+      },
+      "expected_source": "Mentor M-3-10: 804500 = $s2 15% x 15 (DBC duration / amplitude of the rank, not the extended count) x the received tick x the class factor 0.8 of 887010 Effect[2] (live median 1.789 x the received tick). Per cast: 804500 over 15 received ticks = 0.15 x 0.8 = 0.12 (1.80 ticks) at 0 bonus healing (aura 10030 at 0); the treatment arm learns Eternal 706777 (+6000 ms, 21 ticks), and 804500 stays the same (ratio 1.0): the count is the rank's 15, not the extended one.",
       "observe_source": "",
       "cast_wait_ms": 1600,
       "cast_spell": 501777
@@ -17720,6 +17983,56 @@
       "observe_source": "Spell.dbc 806216 (Wand Mastery, learned in both phases, its roll forced on a Wand of Time) Effect[0] aura 42 -> 704481 (Crystal Cannon: 560134 every 500 ms, two attacks); 706130 Effect[0] aura 107 misc 17 (SPELLMOD_JUMP_TARGETS) BasePoints 1 + 1 = +2 ($s1) on class mask word 2 4096 (560134, EffectChainTarget 0). The hits of 560134 are read on the dummy and on each area dummy and summed, cumulative over the phases: 2 before (2 attacks x 1 target), 2 + 6 after (2 attacks x 3 targets: the target and $s1 = 2 additional)."
     },
     {
+      "spell": 706130,
+      "name": "Splitting Time with Flux Emitter: each Crystal Cannon attack strikes the target and 4 additional nearby enemies (hits of 560134 summed over six dummies)",
+      "kind": "metric_delta",
+      "variant": "st_targets_flux",
+      "label_suffix": "st_targets_flux",
+      "quote": "Your Crystal Cannon now strikes $s1 additional nearby enemies.",
+      "trigger_spell": 704481,
+      "gate_spell": 706130,
+      "setup_casts": [
+        804435
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560134,
+        "target": "dummy"
+      },
+      "before_expected": 6,
+      "expected": 16,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "area_dummies": [
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Flux Emitter 804435 Effect[0] aura 107 misc 17 (SPELLMOD_JUMP_TARGETS) BasePoints 2 + 1 = 3 on class mask word 2 0x1404, which holds Crystal Cannon 560134 (SpellFamilyFlags[2] 0x1000, EffectChainTarget 0): 'up to ${$m1-1} additional' = 2. Splitting Time 706130 Effect[0] the same modifier, $s1 = 2 additional. Together the two texts give the target and 4 additional = 5 targets (M-3-15); Spell::SelectImplicitChainTargets (Spell.cpp:1938-1940) sums ChainTarget 0 and the flat modifiers. Flux Emitter is cast as a setup cast with one Echo Fragment 804455 in both phases; the Crystal Cannon aura 704481 (560134 every 500 ms, two attacks) is cast at the dummy as the trigger (learned by the harness), so one cannon runs per phase. Five more dummies stand 3 to 7 yd from the caster on the dummy's line (at most 4 yd from the primary, inside the 7.5 yd ranged jump of Spell.cpp:2223-2225), so a sixth target is available. The hits of 560134 are read on every dummy and summed, cumulative over the phases: 6 before (2 attacks x 3 targets, Flux Emitter alone), 6 + 10 after (2 attacks x 5 targets)."
+    },
+    {
       "spell": 520386,
       "name": "Erode Armaments: the attack power debuff lasts 5 s",
       "kind": "metric_delta",
@@ -17816,6 +18129,60 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "520936 DurationIndex 32 = 6000 ms (SpellDuration.dbc); the roll is forced to 100 % (forced_roll); the remaining duration is read 1900 ms after the Unmake cast (its last periodic tick refreshes the buff)."
+    },
+    {
+      "spell": 572527,
+      "name": "Timewalking: Waves of Time cooldown 20 s cut by 4 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "tw_gate",
+      "label_suffix": "tw_gate",
+      "quote": "Reduces the cooldown of Waves of Time by $/1000;s1 sec.",
+      "gated_spell": 801277,
+      "resource": "cooldown",
+      "reduction": 4000,
+      "target": "dummy",
+      "cast_power": 1376,
+      "cast_auras": [
+        {
+          "spell": 801277,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        }
+      ],
+      "observe_source": "572527 Effect[0] aura 107 SPELLMOD_COOLDOWN BasePoints -4001 + 1 = -4000 ms on class mask word 0 4096 / word 1 8; Waves of Time 801277 SpellFamilyFlags[1] 8, RecoveryTime and CategoryRecoveryTime 20000, instant frontal cone. Arms at 16500 ms (refused without, through with) and 15500 ms (refused with)."
+    },
+    {
+      "spell": 572527,
+      "name": "Timewalking: the level-1 Wand of Time rank keeps its 5 s cooldown (mask spill control)",
+      "kind": "metric_delta",
+      "variant": "tw_wand_rank1",
+      "label_suffix": "tw_wand_rank1",
+      "quote": "Reduces the cooldown of Waves of Time by $/1000;s1 sec.",
+      "trigger_spell": 520175,
+      "gate_spell": 572527,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 520175
+      },
+      "before_expected": 3000,
+      "expected": 3000,
+      "tolerance": 700,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Wand of Time rank 1 520175 (RecoveryTime 5000) SpellFamilyFlags[0] 16781312 = 0x1001000 holds bit 4096 of the Timewalking mask 572527 (word 0 4096): a mask spill beyond Waves of Time (planner flag, row 108). The tooltip names Waves of Time only: 3000 ms remaining 2000 ms after the cast with and without the talent; a 4000 ms cut would read 0."
     },
     {
       "spell": 707555,
