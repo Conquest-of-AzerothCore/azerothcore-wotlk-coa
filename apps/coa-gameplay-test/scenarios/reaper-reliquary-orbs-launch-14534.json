@@ -5,14 +5,14 @@
     "#14534 and #11637: Reliquary of the Lost 500631 'transforms' stored Reaped Souls into Soul Bolts that",
     "'launch forward over 5 seconds'; the reports saw orbs that stay still and do nothing. The PR author's review",
     "of original Ascension footage on 2026-12-08: the first bolt leaves after 1-2 sec, from the orb above the left",
-    "shoulder, then the right shoulder, then above the head, each with a visible projectile. Client data: orb",
-    "500622 sits 1 yd to the left (SpellVisualKitModelAttach offset +1), 500621 1 yd to the right (-1) and 500623",
-    "above the head; the Visual Only bolts 500636 (left), 500635 (right) and 500637 carry the projectile models",
-    "and name Soul Bolt 500627 as their missile trigger, which is cleared so they stay visual. The damage stays on",
-    "Attack Reaper Skull Bolt 500618-500620 (cone, missile 500627). Launch times 1.5, 3.25 and 5 sec are the PR",
-    "author's call inside the footage's 1-2 sec start and the tooltip's 5 sec. Expected with 3 souls: no bolt in",
-    "the first second; left orb and 500636 at 1.5 sec, right orb and 500635 at 3.25, head orb and 500637 at 5;",
-    "exactly three Soul Bolt hits."
+    "shoulder, then the right shoulder, then above the head, each with a visible projectile. In game on this",
+    "branch the PR author saw orb 500621 above the left shoulder, 500622 above the right (their client offsets",
+    "are -1 and +1 yd) and 500623 above the head. Each orb pairs with the Visual Only bolt of its number (500635,",
+    "500636, 500637), which carries the projectile and names Soul Bolt 500627 as its missile trigger; that trigger",
+    "is cleared so they stay visual. Damage stays on Attack Reaper Skull Bolt 500618-500620 (cone, missile",
+    "500627). Launch times 1.5, 3.25 and 5 sec are the PR author's call inside the footage's 1-2 sec start and the",
+    "tooltip's 5 sec. Expected with 3 souls: no bolt in the first second; left orb 500621 and 500635 at 1.5 sec,",
+    "right orb 500622 and 500636 at 3.25, head orb 500623 and 500637 at 5; exactly three Soul Bolt hits."
   ],
   "players": [
     {
@@ -77,7 +77,7 @@
       "label": "The left orb is created by the cast",
       "actor": "reaper",
       "metric": "aura",
-      "spell": 500622,
+      "spell": 500621,
       "equals": 1
     },
     {
@@ -85,7 +85,7 @@
       "label": "The right orb is created by the cast",
       "actor": "reaper",
       "metric": "aura",
-      "spell": 500621,
+      "spell": 500622,
       "equals": 1
     },
     {
@@ -98,7 +98,7 @@
       "label": "REGRESSION no bolt leaves in the first second: the right orb is still up",
       "actor": "reaper",
       "metric": "aura",
-      "spell": 500621,
+      "spell": 500622,
       "equals": 1
     },
     {
@@ -106,7 +106,7 @@
       "label": "REGRESSION no bolt leaves in the first second: the left orb is still up",
       "actor": "reaper",
       "metric": "aura",
-      "spell": 500622,
+      "spell": 500621,
       "equals": 1
     },
     {
@@ -114,7 +114,7 @@
       "label": "No projectile yet",
       "actor": "reaper",
       "metric": "spell_cast_count",
-      "spell": 500636,
+      "spell": 500635,
       "equals": 0
     },
     {
@@ -122,16 +122,16 @@
       "label": "REGRESSION the left orb leaves first, at 1.5 sec",
       "actor": "reaper",
       "metric": "aura",
-      "spell": 500622,
+      "spell": 500621,
       "equals": 0,
       "within_ms": 1500
     },
     {
       "action": "assert",
-      "label": "REGRESSION the left orb's projectile 500636 is launched",
+      "label": "REGRESSION the left orb's projectile 500635 is launched",
       "actor": "reaper",
       "metric": "spell_cast_count",
-      "spell": 500636,
+      "spell": 500635,
       "equals": 1
     },
     {
@@ -139,7 +139,7 @@
       "label": "The right projectile waits for its turn",
       "actor": "reaper",
       "metric": "spell_cast_count",
-      "spell": 500635,
+      "spell": 500636,
       "equals": 0
     },
     {
@@ -147,7 +147,7 @@
       "label": "The right orb waits for its turn",
       "actor": "reaper",
       "metric": "aura",
-      "spell": 500621,
+      "spell": 500622,
       "equals": 1
     },
     {
@@ -155,16 +155,16 @@
       "label": "REGRESSION the right orb leaves second, at 3.25 sec",
       "actor": "reaper",
       "metric": "aura",
-      "spell": 500621,
+      "spell": 500622,
       "equals": 0,
       "within_ms": 2500
     },
     {
       "action": "assert",
-      "label": "REGRESSION the right orb's projectile 500635 is launched",
+      "label": "REGRESSION the right orb's projectile 500636 is launched",
       "actor": "reaper",
       "metric": "spell_cast_count",
-      "spell": 500635,
+      "spell": 500636,
       "equals": 1
     },
     {
