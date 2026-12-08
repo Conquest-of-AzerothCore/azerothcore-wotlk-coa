@@ -1,4 +1,4 @@
-# 0019. Null Orbs multiplies critical Chromatic Shard and Anomaly Spike damage by 1 + spell critical chance
+# 0022. Null Orbs multiplies critical Chromatic Shard and Anomaly Spike damage by 1 + spell critical chance
 
 - Status: accepted
 - Date: 2026-12-08
@@ -6,6 +6,7 @@
   strike chance, critical damage is increased by 25 % (x1.25)"
 - Mentor rulings: M-1g-4 (card Q-ch-9 put to the owner), lot N1 fix note fn-n1-2
 - Claim: 118
+- Number: renumbered from 0019 at integration; the commit message and the scenario text cite "class ADR 0019".
 - Nature: a balancing choice made by the owner, not a value derived from live or from the data
 
 ## Context
