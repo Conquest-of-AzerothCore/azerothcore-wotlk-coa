@@ -278,12 +278,15 @@
       "300956 behaviour_hit_ratio echo",
       "300956 behaviour_hit_ratio ember_touch_heal",
       "300956 behaviour_hit_ratio blaze_tick",
-      "300956 behaviour_hit_ratio lava_shard_unchanged"
+      "300956 behaviour_hit_ratio lava_shard_unchanged",
+      "300956 behaviour_metric_delta firestorm",
+      "300956 behaviour_metric_delta pyre_heal",
+      "300956 behaviour_hit_ratio kindle_unchanged"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b5",
+    "source_prove": "g4-a",
     "reason": "Q-py-5 B (F10): Explode and Blaze ticks +15%."
   },
   {
@@ -1132,7 +1135,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g3-ward2"
+    "source_prove": "g4-ward"
   },
   {
     "spell": 520488,
@@ -2718,12 +2721,14 @@
       "704849 behaviour_metric_delta lava_gain",
       "704849 behaviour_metric_delta rollover_gain",
       "704849 behaviour_metric_delta duration",
-      "704849 behaviour_metric_delta gain_at_cap"
+      "704849 behaviour_metric_delta gain_at_cap",
+      "704849 behaviour_metric_delta firestorm_5",
+      "704849 behaviour_metric_delta pyre_heal_5"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g3-a",
+    "source_prove": "g4-a",
     "reason": "F10: Blaze ticks +10% at 5 stacks."
   },
   {
@@ -2735,7 +2740,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b5",
+    "source_prove": "g4-a",
     "reason": "Re-proved on F10."
   },
   {
@@ -3325,7 +3330,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g2-rest"
+    "source_prove": "g4-lock"
   },
   {
     "spell": 707217,
@@ -3804,7 +3809,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g3-b"
+    "source_prove": "g4-b"
   },
   {
     "spell": 800796,
@@ -3816,7 +3821,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a1"
+    "source_prove": "g4-b"
   },
   {
     "spell": 502052,
@@ -3952,7 +3957,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a1"
+    "source_prove": "g4-b"
   },
   {
     "spell": 800816,
@@ -3960,12 +3965,13 @@
     "labels": [
       "800816 behaviour_metric_delta dormant_one_at_3s",
       "800816 behaviour_metric_delta dormant_four_at_9s",
-      "800816 behaviour_metric_delta dormant_five_at_13s"
+      "800816 behaviour_metric_delta dormant_five_at_13s",
+      "800816 behaviour_metric_delta egg_heal_during_dormancy"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g1-w2"
+    "source_prove": "g4-b"
   },
   {
     "spell": 800816,
@@ -3982,7 +3988,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a1"
+    "source_prove": "g4-b"
   },
   {
     "spell": 572894,
@@ -4585,7 +4591,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g2-sn"
+    "source_prove": "g4-c"
   },
   {
     "spell": 803546,
@@ -4835,7 +4841,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g3-b"
+    "source_prove": "g4-b"
   },
   {
     "spell": 805448,

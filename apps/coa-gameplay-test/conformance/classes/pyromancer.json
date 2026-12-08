@@ -7537,7 +7537,10 @@
       },
       "expected_source": "DBC 707480 aura 108 2% per stack ($707480s1): 1 stack(s) set on the caster, Explode 570750.",
       "critical": false,
-      "cast_power": 1213
+      "cast_power": 1213,
+      "control_excluded": {
+        "residual": 0.0001
+      }
     },
     {
       "spell": 704849,
@@ -65982,6 +65985,424 @@
       },
       "cast_power": 1213,
       "expected_source": "Rekindle 805474 cast twice on the ally before each Ignis Ultimatus heal 680370: 2 stacks x 5% ($805474s1); 1 stack would read 1.05, none 1.00. 680370 is outside the DBC mask of 805474 (M-2-9, lane F41)."
+    },
+    {
+      "spell": 300956,
+      "name": "Alexstrasza's Gift +15%: Firestorm hit",
+      "kind": "metric_delta",
+      "variant": "firestorm",
+      "label_suffix": "firestorm",
+      "quote": "Increases the damage and healing of your Ember spenders by $s1%.",
+      "trigger_spell": 802791,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 287,
+      "observe_source": "DBC 300956 aura 108: 15% ($s1), learned between the phases. 803704 313 x 0.8 class aura = 250.4 plain (802791 amount_sp0). Q-py-5 B, M-2i-4 (lane F43).",
+      "void_on_cast_failure": true,
+      "wait_ms": 2600,
+      "tolerance": 2,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "learn": [
+        802791
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 300956,
+      "name": "Alexstrasza's Gift +15%: Roaring Pyre tick",
+      "kind": "metric_delta",
+      "variant": "pyre_heal",
+      "label_suffix": "pyre_heal",
+      "quote": "Increases the damage and healing of your Ember spenders by $s1%.",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 85,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_at_least": 84,
+      "after_at_most": 86,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "DBC 300956 aura 108: 15% ($s1), learned between the phases. 704279 29 + 6.3 + 0.3 x Spirit 130 = 74.3 plain (704278 amount_sp0). Q-py-5 B, M-2i-4 (lane F43).",
+      "learn": [
+        704278
+      ]
+    },
+    {
+      "spell": 704849,
+      "name": "Fire and Brimstone at 5 stacks +10%: Firestorm hit",
+      "kind": "metric_delta",
+      "variant": "firestorm_5",
+      "label_suffix": "firestorm_5",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "trigger_spell": 802791,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 275,
+      "observe_source": "DBC 707480 2% per stack ($707480s1), 5 stacks set. 803704 313 x 0.8 class aura = 250.4 plain (802791 amount_sp0). Q-py-5 B, M-2i-4 (lane F43).",
+      "void_on_cast_failure": true,
+      "wait_ms": 2600,
+      "tolerance": 2,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707480,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          707480,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "learn": [
+        802791
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 704849,
+      "name": "Fire and Brimstone at 5 stacks +10%: Roaring Pyre tick",
+      "kind": "metric_delta",
+      "variant": "pyre_heal_5",
+      "label_suffix": "pyre_heal_5",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "trigger_spell": 704278,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 704279,
+        "target": "ally",
+        "caster_entry": 50359
+      },
+      "before_expected": 0,
+      "expected": 81,
+      "wait_ms": 2800,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "after_at_least": 80,
+      "after_at_most": 82,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          707480,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          707480,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "destination_unit": "caster",
+      "expire_ms": 500,
+      "observe_source": "DBC 707480 2% per stack ($707480s1), 5 stacks set. 704279 29 + 6.3 + 0.3 x Spirit 130 = 74.3 plain (704278 amount_sp0). Q-py-5 B, M-2i-4 (lane F43).",
+      "learn": [
+        704278
+      ]
+    },
+    {
+      "spell": 300956,
+      "name": "Alexstrasza's Gift: Kindle (no Ember spender) unchanged",
+      "kind": "hit_ratio",
+      "variant": "kindle_unchanged",
+      "label_suffix": "kindle_unchanged",
+      "quote": "Increases the damage and healing of your Ember spenders by $s1%.",
+      "observe_spell": 803825,
+      "expected": 1.0,
+      "learn": [
+        803825
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            0
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            300956,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "Negative control (M-2i-4, lane F43): Kindle 803825 shares family word 2 bit 1048576 with the Roaring Pyre heal 704279 and spends no Ember.",
+      "critical": false,
+      "cast_power": 1213,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "target_health_pct": 20,
+      "ally_distance": 10
+    },
+    {
+      "spell": 800816,
+      "name": "Kael's Command: the Phoenix Egg heal keeps its period while dormant",
+      "kind": "metric_delta",
+      "variant": "egg_heal_during_dormancy",
+      "label_suffix": "egg_heal_during_dormancy",
+      "quote": "Command your Phoenix to go dormant for $707060d.",
+      "trigger_spell": 800816,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 707110,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 9600,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        800796
+      ],
+      "setup_wait_ms": 3000,
+      "learn": [
+        800796
+      ],
+      "cast_power": 1213,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 706856,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "the dormancy runs"
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "M-2i-9 (lane F44, live 83 of 84 windows): egg period $712290t1 5 s, so two 707110 heals in the 9.6 s after the command; a suspended egg heal gives 0."
     }
   ],
   "player_observations": [],
