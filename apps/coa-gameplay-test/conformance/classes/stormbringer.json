@@ -480,6 +480,51 @@
         }
       ],
       "proc_spell": 706434
+    },
+    {
+      "aura": 300612,
+      "name": "Storm Chaser",
+      "tooltip": "Dealing direct spell damage now has a $h% chance to reduce the cast time of your next $?s707615|s560020[][|cFFFFFFFFCall Lightning|r]$?s707615[|cFFFFFFFFAeroblast|r][]$?s560020[|cFFFFFFFFTorrential Wrath|r][] by $300915s1% for $300915d, stacking $300915u times.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 504634
+      },
+      "trigger_text": "Dealing direct spell damage",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 300915,
+      "events_per_proc": 1,
+      "proc_spell_source": "EffectTriggerSpell[0] of 300612 (aura 42 PROC_TRIGGER_SPELL): Storm Chaser 300915 (aura 108 ADD_PCT_MODIFIER cast time, StackAmount 2, applied to the caster)",
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 300612 (ProcFlags 65536, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, HitMask 3, Chance 0 so the DBC ProcChance 33 applies). Trigger: a landed Shock 504634, one direct damage event and one roll per cast; M-1-5 W4 chance, W5 once per cast.",
+      "dbc": {
+        "300612": {
+          "ProcChance": 33,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "300612": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist (monster linear magic resistance, standing fact of the plan)"
+        }
+      ]
     }
   ],
   "triggers": [],
@@ -11608,6 +11653,1918 @@
       ],
       "after_at_least": 32000,
       "after_at_most": 33800
+    },
+    {
+      "spell": 572303,
+      "name": "Calm the Storm (removes the enrage effect)",
+      "kind": "metric_delta",
+      "variant": "enrage_removed",
+      "label_suffix": "enrage_removed",
+      "quote": "removing $s1 enrage effect from them.",
+      "trigger_spell": 572303,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          706668,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          8599,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "measure_actor": "dummy",
+      "fields": {
+        "spell": 8599
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "DBC 572303 Effect[0] SPELL_EFFECT_DISPEL EffectMiscValue 9 (dispel type enrage), die sides 1; stock Enrage 8599 has Dispel 9; held on the dummy from the phase aura, gone after the cast.",
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572866,
+      "trigger_spell": 572866,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Stormflow (depletes 20 Static)",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 20 Static",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 80,
+      "wait_ms": 500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572866,
+      "trigger_spell": 572866,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Stormflow (eight damage ticks over the channel)",
+      "variant": "channel_ticks",
+      "label_suffix": "channel_ticks",
+      "quote": "Channel a storm beam upon an enemy, dealing ${($d*1000/$T1)*($m1+0+$SP*.2)} Frost Damage over $d,",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "wait_ms": 9500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572866,
+      "trigger_spell": 572866,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Stormflow (the channel ends after 8 s), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "Channel a storm beam upon an enemy, dealing ${($d*1000/$T1)*($m1+0+$SP*.2)} Frost Damage over $d,",
+      "metric": "aura",
+      "fields": {
+        "spell": 572866
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          7000,
+          8000
+        ],
+        "expired": [
+          8000,
+          9000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572866,
+      "trigger_spell": 572866,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Stormflow (a Bloodlust 2825 haste aura shortens the channel: the beam is gone before 7300 ms)",
+      "variant": "haste_duration",
+      "label_suffix": "haste_duration",
+      "quote": "scaling with your spell haste.",
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 572866
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 7300,
+      "after_auras": [
+        [
+          2825,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572866,
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 3000,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Stormflow (Shock lands at once during the channel, not outside it)",
+      "variant": "shock_instant",
+      "label_suffix": "shock_instant",
+      "quote": "can be instantly cast while channeling",
+      "setup_casts": [
+        572866
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "cast_in_before": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504634,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 700,
+      "observe_source": "Shock 504634 has CastingTimeIndex 5 (SpellCastTimes 2000 ms): read 700 ms after the cast outside a channel it has not landed (0). The read is cumulative over the scenario: the first Shock lands during the 3000 ms gap (1), the second is cast 2000 ms into a Stormflow channel and lands within 700 ms (2); a Shock that were not instant while channeling would read 1."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707905,
+      "name": "Storm Alert (fear for 15 sec after its 1800 ms cast), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "Disturb an enemy with a vision of the coming storm, fearing them for $d.",
+      "trigger_spell": 707905,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 707905,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 16300,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          16000,
+          16800
+        ],
+        "expired": [
+          16800,
+          17800
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_in_before": false,
+      "target_entry": 6
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 567533,
+      "name": "Storm Warning (Storm Alert completes 500 ms sooner)",
+      "variant": "cast_sooner",
+      "label_suffix": "cast_sooner",
+      "quote": "Reduces the cast time of Storm Alert by $/1000;S1 sec.",
+      "trigger_spell": 707905,
+      "gate_spell": 567533,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 707905,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1550,
+      "expire_ms": 16500,
+      "observe_source": "Storm Alert 707905 CastingTimeIndex 23 (1800 ms); Storm Warning 567533 Effect[0] aura 107 flat modifier misc 10 (cast time), base points -501 (die sides 1: -500 ms). Read 1550 ms after the cast starts: the fear is not yet on the dummy at 1800 ms, it is at 1300 ms.",
+      "target_entry": 6
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707905,
+      "name": "Storm Alert (a second enemy frees the first)",
+      "variant": "single_target_enemy",
+      "label_suffix": "single_target_enemy",
+      "quote": "Can only affect 1 enemy at a time.",
+      "trigger_spell": 707905,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "setup_target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        707905
+      ],
+      "setup_wait_ms": 2300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 707905,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "target_entry": 6,
+      "select_dummy": true,
+      "dummy_distance": 8
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707905,
+      "name": "Storm Alert (a big hit breaks the fear)",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        707905
+      ],
+      "setup_wait_ms": 2300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": 20000,
+      "metric": "aura",
+      "fields": {
+        "spell": 707905,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "target_entry": 6
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Thunder King (lasts 20 sec), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "For $d,",
+      "trigger_spell": 804591,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804591
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          19000,
+          20000
+        ],
+        "expired": [
+          20000,
+          21000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tolerance": 0.001,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Thunder King (movement speed +25%)",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "your movement speed is increased by $800046s1%,",
+      "trigger_spell": 804591,
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.25,
+      "wait_ms": 500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Thunder King (generates 5 Static every second, 1_tick)",
+      "variant": "static_1_tick",
+      "label_suffix": "static_1_tick",
+      "quote": "and you generate 5 Static every $t2 sec.",
+      "trigger_spell": 804591,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 1500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Thunder King (generates 5 Static every second, 3_ticks)",
+      "variant": "static_3_ticks",
+      "label_suffix": "static_3_ticks",
+      "quote": "and you generate 5 Static every $t2 sec.",
+      "trigger_spell": 804591,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "wait_ms": 3500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "name": "Thunder King (Call Lightning strikes 3 additional nearby enemies)",
+      "variant": "extra_targets",
+      "label_suffix": "extra_targets",
+      "quote": "strikes $s3 additional nearby enemies,",
+      "trigger_spell": 501395,
+      "gate_spell": 804591,
+      "setup_casts": [
+        804591
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "dummy_distance": 8,
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "area_sum": true,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501395,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "wait_ms": 2600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "name": "Thunder King (a critical Call Lightning casts Thunder Fist)",
+      "variant": "thunder_fist",
+      "label_suffix": "thunder_fist",
+      "quote": "damaging critical strikes deal bonus Spellstorm Damage scaling with your spell power, and grant",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800020,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "force_crit": "spell",
+      "setup_casts": [
+        804591
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "gate_spell": 804591,
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_spell": 501395,
+      "wait_ms": 2600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804591,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "name": "Thunder King (a critical Call Lightning grants one Raging Storm stack)",
+      "variant": "raging_storm",
+      "label_suffix": "raging_storm",
+      "quote": "damaging critical strikes deal bonus Spellstorm Damage scaling with your spell power, and grant",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800014
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "force_crit": "spell",
+      "setup_casts": [
+        804591
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "gate_spell": 804591,
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_spell": 501395,
+      "wait_ms": 2600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800014,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "name": "Thunder King (Raging Storm stops at 10 stacks)",
+      "variant": "storm_cap",
+      "label_suffix": "storm_cap",
+      "quote": "stacking $u times.",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800014
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "after_auras": [
+        [
+          800014,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell",
+      "setup_casts": [
+        804591
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "gate_spell": 804591,
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_spell": 501395,
+      "wait_ms": 2600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800014,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tolerance": 0.0005,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Raging Storm (spell haste +3% per stack, 10 stacks)",
+      "variant": "spell_haste",
+      "label_suffix": "spell_haste",
+      "quote": "Increases spell haste by $s1%,",
+      "trigger_spell": 804591,
+      "cast_in_before": true,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.769231,
+      "wait_ms": 500,
+      "after_auras": [
+        [
+          800014,
+          10,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705669,
+      "trigger_spell": 705669,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "name": "Stormbreaker (removes one of two beneficial magic effects)",
+      "variant": "removes_one",
+      "label_suffix": "removes_one",
+      "quote": "removing $m1 beneficial magic $leffect:effects;.",
+      "metric": "aura",
+      "fields": {
+        "spell": 1459
+      },
+      "fields_sum": {
+        "spell": 21562
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705669,
+      "trigger_spell": 705669,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "name": "Stormbreaker (3 charges: one cast leaves 2)",
+      "variant": "charges_three",
+      "label_suffix": "charges_three",
+      "quote": "3 Charges,",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 705669
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "wait_ms": 500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705669,
+      "trigger_spell": 705669,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "name": "Stormbreaker (a spent charge returns 15 s after the cast: SpellChargesCategory 40 RecoveryTime 15000; the tooltip says 12 sec), end bracket",
+      "variant": "recharge_ends",
+      "label_suffix": "recharge_ends",
+      "quote": "12 sec recharge",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 705669
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "after_expiry_expected": 3,
+      "wait_ms": 14500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          14000,
+          15000
+        ],
+        "expired": [
+          15000,
+          16000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "SpellCharges 705669 -> category 40 (MaxCharges 3, RecoveryTime 15000) in the server DBC set; live log 2026-08-31-18.59.52: casts at 19:12:57.080, 19:13:00.138, 19:13:03.287 and the next at 19:13:12.161, 15.08 s after the first. Tooltip text 12 sec differs: text-align."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707619,
+      "trigger_spell": 705669,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "name": "Pulse Conversion (a Stormbreaker dispel heals 3% of maximum health)",
+      "variant": "heals",
+      "label_suffix": "heals",
+      "gate_spell": 707619,
+      "quote": "Dispelling a magic effect with Stormbreaker now heals you for $504830s1% of your maximum health.",
+      "caster_health_pct": 50,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504830
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Deluge (depletes 50 Static)",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 50 Static",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 50,
+      "wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Deluge (strikes the primary enemy and one more in the area)",
+      "variant": "area_hits",
+      "label_suffix": "area_hits",
+      "quote": "Envelop enemies in the target area in water, dealing",
+      "area_dummies": [
+        7,
+        9
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807716,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Deluge (triggers one Conduction hit)",
+      "variant": "conduction_hit",
+      "label_suffix": "conduction_hit",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Deluge (reduces the attack power of the enemy)",
+      "variant": "ap_debuff",
+      "label_suffix": "ap_debuff",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 806399
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Deluge (the attack power reduction lasts 10 sec), end bracket",
+      "variant": "ap_debuff_ends",
+      "label_suffix": "ap_debuff_ends",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 806399
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          9000,
+          10000
+        ],
+        "expired": [
+          10000,
+          11000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Eye of the Storm (marks the enemy for 4 sec), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "Mark an enemy for $d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 807585
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 3500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          3000,
+          4000
+        ],
+        "expired": [
+          4000,
+          5000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Eye of the Storm (one nearby enemy takes one hit after the first second)",
+      "variant": "tick_one",
+      "label_suffix": "tick_one",
+      "quote": "Every $t2 sec,",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806308,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Eye of the Storm (a nearby enemy takes three hits in 3.5 seconds)",
+      "variant": "tick_three",
+      "label_suffix": "tick_three",
+      "quote": "enemies near them take ${$cond($gt($spfr, $spn), $m2+0+$spfr*0.42, $m2+0+$spn*0.42)} Nature damage.",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806308,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 3500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Eye of the Storm (at the end a nearby enemy takes the final hit)",
+      "variant": "end_hit",
+      "label_suffix": "end_hit",
+      "quote": "At the end of the duration, enemies near them also take ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.64, $m1+0+$spn*0.64)} Nature damage",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806455,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "target": "dummy",
+      "measure_actor": "area1",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Eye of the Storm (a nearby enemy is rooted at the end)",
+      "variant": "root_landed",
+      "label_suffix": "root_landed",
+      "quote": "and are rooted for $d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 807712
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "target": "dummy",
+      "measure_actor": "area1",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Eye of the Storm (the root lasts 4 sec), end bracket",
+      "variant": "root_ends",
+      "label_suffix": "root_ends",
+      "quote": "and are rooted for $d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 807712
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          7000,
+          8000
+        ],
+        "expired": [
+          8000,
+          9000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680334,
+      "trigger_spell": 680334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Tempest Aegis (spell power +10% of Intellect)",
+      "variant": "sp_gain",
+      "label_suffix": "sp_gain",
+      "quote": "Increases your spell power by $s1% of your Intellect",
+      "metric": "spell_power",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680334,
+      "trigger_spell": 680334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Tempest Aegis (Nature resistance up)",
+      "variant": "nature_resist",
+      "label_suffix": "nature_resist",
+      "quote": "and increases your Nature and Frost Resistance by ${$m2+0}.",
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 31,
+      "expected_gain": 31
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680334,
+      "trigger_spell": 680334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Tempest Aegis (Frost resistance up)",
+      "variant": "frost_resist",
+      "label_suffix": "frost_resist",
+      "quote": "and increases your Nature and Frost Resistance by ${$m2+0}.",
+      "metric": "resistance",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 31,
+      "expected_gain": 31
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680334,
+      "trigger_spell": 680334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Tempest Aegis (only 1 Aegis: Whirlwind Aegis replaced)",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Can only have 1 Aegis up at a time.",
+      "metric": "aura",
+      "fields": {
+        "spell": 680594
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "setup_casts": [
+        680594
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578315,
+      "trigger_spell": 578315,
+      "cast_in_before": false,
+      "tolerance": 0.5,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "name": "Call of the Storm (Intellect +31 on an ally)",
+      "variant": "int_ally",
+      "label_suffix": "int_ally",
+      "quote": "increasing their Intellect by $s1 for $d.",
+      "target": "ally",
+      "measure_actor": "ally",
+      "before_expected": 101,
+      "expected": 132,
+      "expected_gain": 31,
+      "ally_player": {
+        "class": 16,
+        "power": 0
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578316,
+      "trigger_spell": 578316,
+      "cast_in_before": false,
+      "tolerance": 0.5,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "name": "Greater Call of the Storm (Intellect +31 on the caster)",
+      "variant": "int_caster",
+      "label_suffix": "int_caster",
+      "quote": "increasing their Intellect by $s1 for $d.",
+      "target": "caster",
+      "measure_actor": "caster",
+      "before_expected": 101,
+      "expected": 132,
+      "expected_gain": 31
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300618,
+      "name": "Arcane Lightning (Intellect +5%)",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Intellect and Spirit by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300618,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 101,
+      "expected": 106,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300618,
+      "name": "Arcane Lightning (Spirit +5%)",
+      "variant": "spirit",
+      "label_suffix": "spirit",
+      "quote": "Increases your Intellect and Spirit by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300618,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 418,
+      "expected": 439,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705652,
+      "name": "Lingering Storm (Body of Lightning lasts 30% longer than its 12 sec)",
+      "variant": "duration_extended",
+      "label_suffix": "duration_extended",
+      "quote": "Increases the duration of your Stormcloak, Conjure Storm and Body of Lightning by $s1%.",
+      "trigger_spell": 500041,
+      "gate_spell": 705652,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500041
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 15300,
+      "expiry_wait_ms": 1300,
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "game_time": {
+        "after": [
+          15000,
+          15600
+        ],
+        "expired": [
+          16400,
+          17000
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300612,
+      "name": "Storm Chaser (two stacks of 300915 let Call Lightning land before its 2000 ms cast ends)",
+      "variant": "cast_two_stacks",
+      "label_suffix": "cast_two_stacks",
+      "quote": "stacking $300915u times.",
+      "trigger_spell": 501395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          300915,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501395,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 1650,
+      "expire_ms": 3000,
+      "observe_source": "Call Lightning 501395 CastingTimeIndex 5 (2000 ms); Storm Chaser 300915 aura 108 pct cast time, base points -16 (-15% per stack), StackAmount 2: 2 stacks -30% = 1400 ms. Cumulative read: the first (unmodified) cast lands in the 3000 ms gap (1), the second with two stacks lands before 1650 ms (2)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 654545,
+      "trigger_spell": 654545,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "name": "Call of the Maelstrom (an elemental is banished for 40 sec), end bracket",
+      "variant": "elemental_ends",
+      "label_suffix": "elemental_ends",
+      "quote": "Banish the target hostile elemental for up to $d (8 sec vs players), making it immune to all Physical Damage.",
+      "target": "dummy",
+      "target_entry": 5889,
+      "dummy_distance": 8,
+      "measure_actor": "dummy",
+      "fields": {
+        "spell": 654545,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 41500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          41000,
+          42000
+        ],
+        "expired": [
+          42000,
+          43000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 808073,
+      "name": "Conjure Thunder Ale (five tankards of Cask-Strength Thunder Ale)",
+      "variant": "tankards",
+      "label_suffix": "tankards",
+      "quote": "Conjures $s1 tankards of Cask-Strength Thunder Ale,",
+      "trigger_spell": 808073,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "metric": "item_count",
+      "fields": {
+        "item": 2000405
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "observe_source": "Conjure Thunder Ale 808073 Effect[0] SPELL_EFFECT_CREATE_ITEM item 2000405, base points 4 die sides 1 (5); CastingTimeIndex 14."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807233,
+      "name": "Predictable Weather (the first Storm Alert is instant cast)",
+      "variant": "first_instant",
+      "label_suffix": "first_instant",
+      "quote": "Every 30 sec, your next Storm Alert or Torrential Wrath is instant cast.",
+      "trigger_spell": 707905,
+      "gate_spell": 807233,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 707905,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 600,
+      "expire_ms": 16500
     }
   ],
   "player_observations": [],
