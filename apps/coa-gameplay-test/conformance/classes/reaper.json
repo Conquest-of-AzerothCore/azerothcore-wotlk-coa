@@ -6310,7 +6310,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 2500 ms apart (BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
     },
     {
       "spell": 500631,
@@ -6341,7 +6341,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 2500 ms apart (BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
     },
     {
       "spell": 500631,
@@ -6372,7 +6372,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 2500 ms apart (BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
     },
     {
       "spell": 803998,
@@ -14552,10 +14552,10 @@
     },
     {
       "spell": 500631,
-      "name": "Reliquary of the Lost (2 Soul Bolt hits 4000 ms after the cast)",
+      "name": "Reliquary of the Lost (2 Soul Bolt hits 5000 ms after the cast)",
       "kind": "metric_delta",
-      "variant": "bolts_by_4s",
-      "label_suffix": "bolts_by_4s",
+      "variant": "bolts_by_5s",
+      "label_suffix": "bolts_by_5s",
       "quote": "Soul Bolts launch forward over 5 seconds,",
       "trigger_spell": 500631,
       "cast_in_before": false,
@@ -14568,7 +14568,7 @@
       "before_expected": 0,
       "expected": 2,
       "tolerance": 0,
-      "wait_ms": 4000,
+      "wait_ms": 5000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "phase_auras": [
@@ -14579,7 +14579,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another 2500 ms apart (BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after. Bolts at about 0, 2500 and 5000 ms after the cast (plus missile travel): 2 hits by 4000 ms, 3 by 7000 ms, so the launches span about 5 seconds."
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after. Bolts launch 1500, 3250 and 5000 ms after the cast (FIRST_BOLT_MS, #15250), plus missile travel: 2 hits by 5000 ms, 3 by 7000 ms, so the launches span about 5 seconds."
     },
     {
       "spell": 500631,
@@ -14610,7 +14610,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another 2500 ms apart (BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
     },
     {
       "spell": 801337,
@@ -17205,7 +17205,7 @@
       },
       "critical": false,
       "trials": 10,
-      "expected_source": "Soul Bolt 500627 Effect[0] SCHOOL_DAMAGE BasePoints 649 + 1..5 = 650-654 ($500627m1), SchoolMask 32, DmgClass 1; AscensionScalingBaseData.h:125 lists 500627 effect 0, so ascension_scaling_base (AscensionScalingBase.cpp:13-16, 36-53) multiplies the base by ScalingBase(60) = 0.0267292 + 0.0048541 x 60 + 0.00018596 x 3600 = 0.98743 ($<scalingbp>): 641-645, mean 643. spell_bonus_data (500627, ap_bonus 0.4) of rev_20260919_34_reaper_reliquary_of_the_lost.sql adds int32(0.4 x AP): 157 at the reference 394, 557 at 1394 (QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only): 800 against 1200, ratio 1.5 (+50%, band 2.5 points). Without the term 1.0; without the scaling (652 base) 1.4944. One Reliquary 500631 per trial with 3 Reaped Souls set before it (CasterAuraSpell 500363) launches its Soul Bolts 2500 ms apart (AscensionReaperReliquary.cpp:17-37); the per-hit mean is judged, so the bolt count (claim 56, Q-r3-1) does not enter. beeg spellpen 823764 in both arms (no partial resists). Non-critical hits on the dummy."
+      "expected_source": "Soul Bolt 500627 Effect[0] SCHOOL_DAMAGE BasePoints 649 + 1..5 = 650-654 ($500627m1), SchoolMask 32, DmgClass 1; AscensionScalingBaseData.h:125 lists 500627 effect 0, so ascension_scaling_base (AscensionScalingBase.cpp:13-16, 36-53) multiplies the base by ScalingBase(60) = 0.0267292 + 0.0048541 x 60 + 0.00018596 x 3600 = 0.98743 ($<scalingbp>): 641-645, mean 643. spell_bonus_data (500627, ap_bonus 0.4) of rev_20260919_34_reaper_reliquary_of_the_lost.sql adds int32(0.4 x AP): 157 at the reference 394, 557 at 1394 (QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only): 800 against 1200, ratio 1.5 (+50%, band 2.5 points). Without the term 1.0; without the scaling (652 base) 1.4944. One Reliquary 500631 per trial with 3 Reaped Souls set before it (CasterAuraSpell 500363) launches its Soul Bolts 1750 ms apart, the first at 1500 ms (AscensionReaperReliquary.cpp); the per-hit mean is judged, so the bolt count (claim 56, Q-r3-1) does not enter. beeg spellpen 823764 in both arms (no partial resists). Non-critical hits on the dummy."
     },
     {
       "spell": 805719,
