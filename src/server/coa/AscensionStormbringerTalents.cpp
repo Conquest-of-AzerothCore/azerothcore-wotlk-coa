@@ -76,10 +76,12 @@ enum StormbringerTalentSpells : uint32
     SPELL_CONDUCTIVE = 567559,
     SPELL_CONDUCTION = 567560,
     SPELL_AEROBLAST_ECHO = 802750,
-    SPELL_CHARGE = 804826
+    SPELL_CHARGE = 804826,
+    SPELL_OVERLOAD_MECHANICAL = 707365
 };
 
 constexpr int32 ASCENSION_SPELLMOD_BONUS_MULTIPLIER = 41;
+constexpr int32 OVERLOAD_MECHANICAL_PLAYER_DURATION_MS = 8000;
 constexpr uint64 ELECTROCUTIONER_PENDING = 1;
 constexpr uint64 ELECTROCUTIONER_CONSUMED = 2;
 constexpr uint32 CONJURE_STORM_FAMILY_FLAG_TWO = 16;
@@ -550,6 +552,21 @@ public:
     }
 };
 
+class stormbringer_overload_mechanical_player_duration : public AllSpellScript
+{
+public:
+    stormbringer_overload_mechanical_player_duration() : AllSpellScript(
+        "stormbringer_overload_mechanical_player_duration", {ALLSPELLHOOK_ON_CALC_MAX_DURATION}) { }
+
+    void OnCalcMaxDuration(Aura const* aura, int32& duration) override
+    {
+        if (aura->GetId() != SPELL_OVERLOAD_MECHANICAL || !aura->GetOwner() || !aura->GetOwner()->IsPlayer() ||
+            duration <= OVERLOAD_MECHANICAL_PLAYER_DURATION_MS)
+            return;
+        duration = OVERLOAD_MECHANICAL_PLAYER_DURATION_MS;
+    }
+};
+
 class stormbringer_pressure_crowd_control_duration : public AllSpellScript
 {
 public:
@@ -901,6 +918,7 @@ void AddSC_AscensionStormbringerTalents()
         aura_ascension_stormbringer_aether_current);
     RegisterSpellScript(aura_ascension_barometric_pressure);
     new stormbringer_crushing_pressure_field();
+    new stormbringer_overload_mechanical_player_duration();
     new stormbringer_pressure_crowd_control_duration();
     new stormbringer_kinetic_energy_duration();
     RegisterSpellScript(aura_ascension_electrical_charge);
