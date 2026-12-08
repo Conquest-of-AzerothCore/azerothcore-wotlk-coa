@@ -43,8 +43,13 @@ Measured on this route before the amendment: the strike read 2815 at 0 and no ga
 owner, so the text's `${$807133m1+$807133ppl1+$spa*1}` lost its `$spa*1` term. The Flurry branch of the same handler
 already puts the owner's spell power into its cast value. The Skyfall branch now does the same: the pet casts 807133
 with `SPELLVALUE_BASE_POINT0` = 807133 Effect[0] `CalcValue(owner)` (2668 + 15 per level above 59, so 2683 at level
-60) + the owner's Arcane spell power x 1. A `spell_bonus_data` row would not reach the owner's spell power, since the
-pet casts the strike. Measured after it, with Invigoration 680918 held at 10 stacks on the pet and crits excluded:
-3573 at 0 and 30067 at 20000 spell power (slope 1.3247 per point: coefficient 1.0 times the strike's done
-multiplier); the base moved from the pet's level (2668) to the owner's (2683). Class file `strike_sp0` /
-`strike_sp20000` (claim 368) and the spell-power arm of scenario `stormbringer-skyfall-strike` hold it.
+60) + the owner's Arcane spell power x 1 (corrected by ADR 0016: the engine adds the caster's level term to a custom
+base point again, so this route counted it twice). A `spell_bonus_data` row would not reach the owner's spell power,
+since the pet casts the strike. Measured after it, with Invigoration 680918 held at 10 stacks on the pet and crits
+excluded: 3573 at 0 and 30067 at 20000 spell power (slope 1.3247 per point: coefficient 1.0 times the strike's done
+multiplier). Correction (M-15, F-33): the base did not move from the pet's level to the owner's. Before this amendment
+the strike already started from 2683, the DBC amount at level 60 (2815 / 3143 / 3471 = floor(floor(2683 x (1 + 0.03
+n)) x 1.019) for n = 1, 5, 9 Invigoration stacks); after it the level term was counted twice, 2698 (3573 =
+floor(floor(2698 x 1.30) x 1.019)). ADR 0016 removes the second term: 3553 at 0 and 30047 at 20000 spell power. Class
+file `strike_sp0` / `strike_sp20000` (claim 368) and the spell-power arm of scenario `stormbringer-skyfall-strike`
+hold it.

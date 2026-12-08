@@ -53,6 +53,11 @@ Player* AirElementalOwner(Unit* unit)
         owner->HasActiveSpell(SPELL_SUMMON_AIR_ELEMENTAL) ? owner : nullptr;
 }
 
+int32 AmountBeforeCasterLevel(uint32 spellId)
+{
+    return sSpellMgr->GetSpellInfo(spellId)->Effects[EFFECT_0].CalcValue();
+}
+
 Player* StormbringerProcActor(Unit* target, ProcEventInfo& event)
 {
     Player* owner = target ? target->ToPlayer() : nullptr;
@@ -143,7 +148,7 @@ class aura_ascension_air_invigoration : public AuraScript
         if (owner && GetTarget()->HasAura(SPELL_FLURRY_READY, GetTarget()->GetGUID()))
         {
             GetTarget()->RemoveAurasDueToSpell(SPELL_FLURRY_READY, GetTarget()->GetGUID());
-            int32 amount = sSpellMgr->GetSpellInfo(SPELL_FLURRY_DOT)->Effects[EFFECT_0].CalcValue(owner) +
+            int32 amount = AmountBeforeCasterLevel(SPELL_FLURRY_DOT) +
                 int32(owner->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_NATURE) * 0.2f);
             GetTarget()->CastCustomSpell(SPELL_FLURRY_DOT, SPELLVALUE_BASE_POINT0, amount,
                 event.GetActionTarget(), true);
@@ -151,7 +156,7 @@ class aura_ascension_air_invigoration : public AuraScript
         if (owner && GetTarget()->HasAura(SPELL_SKYFALL_READY, GetTarget()->GetGUID()))
         {
             GetTarget()->RemoveAurasDueToSpell(SPELL_SKYFALL_READY, GetTarget()->GetGUID());
-            int32 amount = sSpellMgr->GetSpellInfo(SPELL_SKYFALL_STRIKE)->Effects[EFFECT_0].CalcValue(owner) +
+            int32 amount = AmountBeforeCasterLevel(SPELL_SKYFALL_STRIKE) +
                 owner->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_ARCANE);
             GetTarget()->CastCustomSpell(SPELL_SKYFALL_STRIKE, SPELLVALUE_BASE_POINT0, amount,
                 event.GetActionTarget(), true);
@@ -291,7 +296,7 @@ public:
 
     void OnLoadSpellCustomAttr(SpellInfo* info) override
     {
-        if (info && info->Id == SPELL_FLURRY_DEBUFF && info->SpellFamilyName == 22 &&
+        if (info && info->Id == SPELL_FLURRY_DEBUFF &&
             info->Effects[EFFECT_1].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN)
             info->Effects[EFFECT_1].BasePoints = info->Effects[EFFECT_1].CalcBaseValue(2);
         if (info && info->Id == SPELL_FLURRY_DOT && info->SpellFamilyName == 22)
