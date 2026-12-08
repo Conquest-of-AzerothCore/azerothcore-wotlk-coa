@@ -25314,6 +25314,2104 @@
         ]
       ],
       "observe_source": "The pet's next damage (Invigoration proc 806020 on the Air Elemental) removes 807134 and casts 807133 at the victim (ADR 0013): after 6000 ms of pet attacks the marker is gone. Pair with marker_armed (1 before the first hit)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 570128,
+      "name": "Flow (Invigoration stacks 5 additional times: cap 15)",
+      "variant": "cap_fifteen",
+      "label_suffix": "cap_fifteen",
+      "quote": "Your Invigoration now stacks $s1 additional times.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 680918
+      },
+      "before_expected": 13,
+      "expected": 15,
+      "wait_ms": 500,
+      "dummy_distance": 8,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 9000,
+        "pet_attack_in_before": false,
+        "pet_auras": [
+          [
+            680918,
+            13
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706628,
+      "name": "Everlasting Invigoration (Invigoration lasts 5 sec longer: still held)",
+      "variant": "ext_held",
+      "label_suffix": "ext_held",
+      "quote": "Increases the duration of Invigoration by $/1000;s1 sec.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 680918
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 12000,
+      "dummy_distance": 8,
+      "after_at_least": 1,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706628,
+      "name": "Everlasting Invigoration (Invigoration lasts 5 sec longer: gone after)",
+      "variant": "ext_gone",
+      "label_suffix": "ext_gone",
+      "quote": "Increases the duration of Invigoration by $/1000;s1 sec.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 680918
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 18000,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707800,
+      "name": "Everlasting Invigoration (Invigoration lasts 10 sec longer: still held)",
+      "variant": "ext_held",
+      "label_suffix": "ext_held",
+      "quote": "Increases the duration of Invigoration by $/1000;s1 sec.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 680918
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 16000,
+      "dummy_distance": 8,
+      "after_at_least": 1,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707800,
+      "name": "Everlasting Invigoration (Invigoration lasts 10 sec longer: gone after)",
+      "variant": "ext_gone",
+      "label_suffix": "ext_gone",
+      "quote": "Increases the duration of Invigoration by $/1000;s1 sec.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 680918
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 24000,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520087,
+      "name": "Lexicon of Servitude (the next Summon: Air Elemental is instant cast)",
+      "variant": "instant_summon",
+      "label_suffix": "instant_summon",
+      "quote": "Read from your ancient lexicon, causing your next Summon: Air Elemental to be instant cast and cost no mana.",
+      "trigger_spell": 804019,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 500941,
+      "wait_ms": 300,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        520087
+      ],
+      "setup_wait_ms": 1700
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520087,
+      "name": "Lexicon of Servitude (control: Summon: Air Elemental without it is not yet summoned at 300 ms)",
+      "variant": "slow_summon",
+      "label_suffix": "slow_summon",
+      "quote": "Read from your ancient lexicon, causing your next Summon: Air Elemental to be instant cast and cost no mana.",
+      "trigger_spell": 804019,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 300,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520087,
+      "name": "Lexicon of Servitude (control: Summon: Air Elemental without it is summoned after its cast time)",
+      "variant": "slow_summon_done",
+      "label_suffix": "slow_summon_done",
+      "quote": "Read from your ancient lexicon, causing your next Summon: Air Elemental to be instant cast and cost no mana.",
+      "trigger_spell": 804019,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 500941,
+      "wait_ms": 5600,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520087,
+      "name": "Lexicon of Servitude (the next Summon: Air Elemental costs no mana)",
+      "variant": "no_mana",
+      "label_suffix": "no_mana",
+      "quote": "Read from your ancient lexicon, causing your next Summon: Air Elemental to be instant cast and cost no mana.",
+      "trigger_spell": 804019,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2770,
+      "expected": 1535,
+      "wait_ms": 5600,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        520087
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1535,
+      "disable_regeneration": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520087,
+      "name": "Lexicon of Servitude (control: Summon: Air Elemental without it costs mana)",
+      "variant": "mana_cost_control",
+      "label_suffix": "mana_cost_control",
+      "quote": "Read from your ancient lexicon, causing your next Summon: Air Elemental to be instant cast and cost no mana.",
+      "trigger_spell": 804019,
+      "target": "caster",
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2770,
+      "expected": 384,
+      "wait_ms": 5600,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1535,
+      "disable_regeneration": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704209,
+      "name": "Comforting Winds (owner damage hastes the Air Elemental)",
+      "variant": "pet_haste",
+      "label_suffix": "pet_haste",
+      "quote": "Your damage dealt now increases the haste of your Air Elemental by $584237s1% for $584237d,",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 500941
+      },
+      "before_expected": 1.0,
+      "expected": 0.95,
+      "wait_ms": 3000,
+      "dummy_distance": 8,
+      "after_at_most": 0.985,
+      "after_at_least": 0.88,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704209,
+      "name": "Comforting Winds (owner damage gives the Air Elemental a stack)",
+      "variant": "pet_stack",
+      "label_suffix": "pet_stack",
+      "quote": "Your damage dealt now increases the haste of your Air Elemental by $584237s1% for $584237d,",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 584235
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "dummy_distance": 8,
+      "after_at_least": 1,
+      "after_at_most": 2,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704209,
+      "name": "Comforting Winds (owner damage stacks on the Air Elemental up to the cap)",
+      "variant": "pet_cap",
+      "label_suffix": "pet_cap",
+      "quote": "Your damage dealt now increases the haste of your Air Elemental by $584237s1% for $584237d,",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 584235
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 3000,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        }
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704209,
+      "name": "Comforting Winds (pet damage hastes you)",
+      "variant": "owner_haste",
+      "label_suffix": "owner_haste",
+      "quote": "Damage dealt by your Air Elemental now increases your haste by $584237s1% for $584237d,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.9,
+      "wait_ms": 500,
+      "after_at_most": 0.985,
+      "after_at_least": 0.88,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 2200,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704209,
+      "name": "Comforting Winds (pet damage gives you a stack)",
+      "variant": "owner_stack",
+      "label_suffix": "owner_stack",
+      "quote": "Damage dealt by your Air Elemental now increases your haste by $584237s1% for $584237d,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 584237
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 2200,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 1
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704209,
+      "name": "Comforting Winds (pet damage stacks your haste up to the cap)",
+      "variant": "owner_cap",
+      "label_suffix": "owner_cap",
+      "quote": "Damage dealt by your Air Elemental now increases your haste by $584237s1% for $584237d,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 584237
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 500,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 16000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705708,
+      "name": "Aeromancy (the Air Elemental casts its own Updraft)",
+      "variant": "pet_updraft",
+      "label_suffix": "pet_updraft",
+      "quote": "Casting Updraft will now cause your Air Elemental to cast its own Updraft beneath you.",
+      "trigger_spell": 570166,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "cast_in_before": true,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 802354,
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "dummy_distance": 8,
+      "learn": [
+        570166
+      ],
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705708,
+      "name": "Aeromancy (the damage of Updraft is increased)",
+      "variant": "damage_ratio",
+      "label_suffix": "damage_ratio",
+      "quote": "In addition, the damage of Updraft is increased by $s2%.",
+      "trigger_spell": 570166,
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570166,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 324,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "learn": [
+        570166
+      ],
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 315,
+      "after_at_most": 332,
+      "observe_source": "Contrast with the same fixture without Aeromancy: Tempest Calling 570166 updraft_tick reads 259 (an observation of the 887004-scaled tick, not a code constant); Aeromancy 705708 Effect[1] ADD_PCT_MODIFIER misc 22 (DOT) 24 + 1 = 25 percent: 259 x 1.25 = 323.75, read within 315..332."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705715,
+      "name": "Gift of Air (a critical strike extends Tailwind: still active at 15.8 s)",
+      "variant": "tailwind_extend",
+      "label_suffix": "tailwind_extend",
+      "quote": "In addition, your critical strikes now extend the duration of your Tailwind by $/1000;583254S1 sec.",
+      "trigger_spell": 804035,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 16500,
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 804035
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3800,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "force_crit": "spell",
+      "learn": [
+        504634
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 12000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        }
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705715
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500042,
+      "name": "Windsurf (Shock may be cast while moving)",
+      "variant": "moving_shock",
+      "label_suffix": "moving_shock",
+      "quote": "Command your Air Elemental to windsurf to you, intercepting the next melee or ranged attac",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "wait_ms": 3000,
+      "dummy_distance": 17.5,
+      "setup_casts": [
+        500042
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500042,
+      "name": "Windsurf (Aeroblast may be cast while moving)",
+      "variant": "moving_aeroblast",
+      "label_suffix": "moving_aeroblast",
+      "quote": "Command your Air Elemental to windsurf to you, intercepting the next melee or ranged attac",
+      "trigger_spell": 501455,
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501455
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "wait_ms": 3600,
+      "dummy_distance": 17.5,
+      "setup_casts": [
+        500042
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500042,
+      "name": "Windsurf (the moving cast ends with the aura: Shock refused again after 16 s)",
+      "variant": "moving_gone",
+      "label_suffix": "moving_gone",
+      "quote": "Command your Air Elemental to windsurf to you, intercepting the next melee or ranged attac",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "wait_ms": 3000,
+      "dummy_distance": 17.5,
+      "setup_casts": [
+        500042
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 16000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500042,
+      "name": "Windsurf (the moving cast still works at 11.5 s)",
+      "variant": "moving_late",
+      "label_suffix": "moving_late",
+      "quote": "Command your Air Elemental to windsurf to you, intercepting the next melee or ranged attac",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504634
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "wait_ms": 3000,
+      "dummy_distance": 17.5,
+      "setup_casts": [
+        500042
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 11500,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300839,
+      "name": "Hurricanes (casting Unshackle unshackles you)",
+      "variant": "hurricane_aura",
+      "label_suffix": "hurricane_aura",
+      "quote": "Casting Unshackle now unshackles you, increasing your damage dealt by $570129s1% for $570129d.",
+      "trigger_spell": 706625,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570129
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 700,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300839,
+      "name": "Hurricanes (the unshackled state lasts 15 sec: held at 14 s)",
+      "variant": "hurricane_held",
+      "label_suffix": "hurricane_held",
+      "quote": "Casting Unshackle now unshackles you, increasing your damage dealt by $570129s1% for $570129d.",
+      "trigger_spell": 706625,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570129
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14000,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300839,
+      "name": "Hurricanes (the unshackled state lasts 15 sec: gone by 16.5 s)",
+      "variant": "hurricane_gone",
+      "label_suffix": "hurricane_gone",
+      "quote": "Casting Unshackle now unshackles you, increasing your damage dealt by $570129s1% for $570129d.",
+      "trigger_spell": 706625,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570129
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 16500,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705702,
+      "name": "Unbound Elementalist (Unshackle haste is more effective)",
+      "variant": "effective_haste",
+      "label_suffix": "effective_haste",
+      "quote": "Increases the effectiveness of your Unshackle by $s2%.",
+      "trigger_spell": 706625,
+      "target": "caster",
+      "tolerance": 0.003,
+      "void_on_cast_failure": true,
+      "expire_ms": 16000,
+      "cast_in_before": true,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 500941
+      },
+      "before_expected": 0.769231,
+      "expected": 0.735294,
+      "wait_ms": 700,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300834,
+      "name": "Wrath of Al'Akir (a Static depletion extends the Unshackle form: still transformed at 17.5 s)",
+      "variant": "extend_held",
+      "label_suffix": "extend_held",
+      "quote": "Depleting Static extends the duration of your Unshackle by $/1000;300835S1 sec.",
+      "trigger_spell": 706625,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 16000,
+      "cast_in_before": true,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 706625
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 15200,
+      "dummy_distance": 8,
+      "after_trigger_casts": [
+        {
+          "spell": 707543,
+          "target": "dummy",
+          "delay_ms": 2000,
+          "reset_cooldown": true,
+          "in_before": true
+        }
+      ],
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300834,
+      "name": "Wrath of Al'Akir (a Static depletion extends the Unshackle form: reverted by 21 s)",
+      "variant": "extend_gone",
+      "label_suffix": "extend_gone",
+      "quote": "Depleting Static extends the duration of your Unshackle by $/1000;300835S1 sec.",
+      "trigger_spell": 706625,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 16000,
+      "cast_in_before": true,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 706625
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 19000,
+      "dummy_distance": 8,
+      "after_trigger_casts": [
+        {
+          "spell": 707543,
+          "target": "dummy",
+          "delay_ms": 2000,
+          "reset_cooldown": true,
+          "in_before": true
+        }
+      ],
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705715,
+      "name": "Gift of Air (Kiss of the Clouds empowers the Air Elemental)",
+      "variant": "gift_aura",
+      "label_suffix": "gift_aura",
+      "quote": "Casting Kiss of the Clouds now empowers your Air Elemental with Gift of Air for $804033d.",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 804033
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 700,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705715,
+      "name": "Gift of Air (the empowerment lasts 30 sec: held at 29 s)",
+      "variant": "gift_held",
+      "label_suffix": "gift_held",
+      "quote": "Casting Kiss of the Clouds now empowers your Air Elemental with Gift of Air for $804033d.",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 804033
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 29000,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705715,
+      "name": "Gift of Air (the empowerment lasts 30 sec: gone by 31.5 s)",
+      "variant": "gift_gone",
+      "label_suffix": "gift_gone",
+      "quote": "Casting Kiss of the Clouds now empowers your Air Elemental with Gift of Air for $804033d.",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 804033
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 31500,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804033,
+      "name": "Gift of Air (spell haste of the Air Elemental)",
+      "variant": "gift_haste",
+      "label_suffix": "gift_haste",
+      "quote": "spell haste by $s1%,",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "tolerance": 0.003,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 500941
+      },
+      "before_expected": 1.0,
+      "expected": 0.869565,
+      "wait_ms": 700,
+      "gate_spell": 705715,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804033,
+      "name": "Gift of Air (heals the Air Elemental each tick)",
+      "variant": "gift_heal",
+      "label_suffix": "gift_heal",
+      "quote": "and heals for $s3 every $t3 sec.",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 804033,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "expected": 88,
+      "wait_ms": 2600,
+      "gate_spell": 705715,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804033,
+      "name": "Gift of Air (heals every 2 sec: two ticks at 4.6 s)",
+      "variant": "gift_heal_period",
+      "label_suffix": "gift_heal_period",
+      "quote": "and heals for $s3 every $t3 sec.",
+      "trigger_spell": 501446,
+      "target": "caster",
+      "tolerance": 2,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 804033,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "expected": 176,
+      "wait_ms": 4600,
+      "gate_spell": 705715,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705721,
+      "quote": "and your Nature damage dealt by $s2%.",
+      "name": "Power the Elements 705721 (Nature damage dealt +2%: the Shock hit with and without it)",
+      "observe_spell": 504634,
+      "variant": "nature_hit",
+      "label_suffix": "nature_hit",
+      "expected": 1.02,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 8,
+      "learn": [
+        504634
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705721
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Power the Elements 705721 Effect[1] SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 8 (Nature), $s2 = 2 (tooltip); Shock 504634 is a Nature hit."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707799,
+      "quote": "and your Nature damage dealt by $s2%.",
+      "name": "Power the Elements 707799 (Nature damage dealt +4%: the Shock hit with and without it)",
+      "observe_spell": 504634,
+      "variant": "nature_hit",
+      "label_suffix": "nature_hit",
+      "expected": 1.04,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 8,
+      "learn": [
+        504634
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707799
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Power the Elements 707799 Effect[1] SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 8 (Nature), $s2 = 4 (tooltip); Shock 504634 is a Nature hit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520087,
+      "name": "Lexicon of Servitude (lasts 15 sec: Summon is still instant 13.5 s after it)",
+      "variant": "instant_late",
+      "label_suffix": "instant_late",
+      "quote": "Lasts $d.",
+      "trigger_spell": 804019,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 500941,
+      "wait_ms": 300,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        520087
+      ],
+      "setup_wait_ms": 13500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520087,
+      "name": "Lexicon of Servitude (lasts 15 sec: Summon is not instant after 16 s)",
+      "variant": "slow_after_expiry",
+      "label_suffix": "slow_after_expiry",
+      "quote": "Lasts $d.",
+      "trigger_spell": 804019,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 300,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        520087
+      ],
+      "setup_wait_ms": 16000
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707543,
+      "name": "Flurry (the flurry applies its debuff to the target)",
+      "variant": "debuff_aura",
+      "label_suffix": "debuff_aura",
+      "quote": "and reducing their resistances by ${-($807464m1+$807464ppl1)},",
+      "trigger_spell": 707543,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 807464
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "dummy_distance": 8,
+      "measure_actor": "dummy",
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          706668,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707546,
+      "name": "Enveloping Winds (the Air Elemental casts Gale)",
+      "variant": "pet_gale",
+      "label_suffix": "pet_gale",
+      "quote": "Casting Gale now causes your Air Elemental to cast Gale.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 3000,
+      "cast_in_before": true,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 570141,
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707546,
+      "name": "Enveloping Winds (you emanate an armor aura: on yourself)",
+      "variant": "armor_aura_self",
+      "label_suffix": "armor_aura_self",
+      "quote": "Additionally, you now emanate an aura around you, increasing the Armor of party and raid members by ${$707547m1}.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 707547
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707546,
+      "name": "Enveloping Winds (you emanate an armor aura: on a grouped ally)",
+      "variant": "armor_aura_ally",
+      "label_suffix": "armor_aura_ally",
+      "quote": "Additionally, you now emanate an aura around you, increasing the Armor of party and raid members by ${$707547m1}.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 707547
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5600,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      }
     }
   ],
   "player_observations": [],
