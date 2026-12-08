@@ -32359,6 +32359,12 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          270035,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "dummy_casts_at_caster": {
@@ -32368,8 +32374,20 @@
         "lead_ms": 300,
         "hit": true
       },
-      "observe_source": "Windsurf 500042 Effect[0] FORCE_CAST 537152 on the pet; 537152 (ProcFlags 680 = taken melee, taken melee spell, taken ranged, taken ranged spell; 1 charge) Effect[1] aura 111 ADD_CASTER_HIT_TRIGGER on the master. The dummy casts Shoot 6660 (DmgClass 3, ranged) at the caster once, with +100 spell hit; landed hits are read as spell_log_count of 6660 on the caster. The shot is made in both phases (the before phase has no Windsurf and its shot lands: 1), the second shot after Windsurf is intercepted (still 1 landed in total, 2 shots made); the control entry casts nothing in the after phase and both shots land (2).",
-      "dummy_distance": 15
+      "observe_source": "Windsurf 500042 Effect[0] FORCE_CAST 537152 on the pet; 537152 (ProcFlags 680 = taken melee, taken melee spell, taken ranged, taken ranged spell; 1 charge) Effect[1] aura 111 ADD_CASTER_HIT_TRIGGER on the master. The dummy casts Shoot 6660 (DmgClass 3, a ranged-class spell) at the caster; its miss roll is Unit::MeleeSpellMissChance with the ranged hit chance, base 5% minus the victim's SPELL_AURA_MOD_ATTACKER_RANGED_HIT_CHANCE, so the dummy's \"hit\": true (spell hit only) does not cover it (M-18-3). Fixture on the caster: Phasing 270035 (DurationIndex 6 = 10 min, effect 1 aura 185 forced to +100, effect 0 aura 184 forced to 0), so the dummy's shots cannot miss. Landed hits are read as spell_log_count of 6660 on the caster. One shot in each phase: the shot before Windsurf lands (1), the second shot after Windsurf is intercepted (still 1 landed in total, 2 shots made); the control entry makes 20 shots a phase and all land (40).",
+      "dummy_distance": 15,
+      "phase_aura_amounts": [
+        [
+          270035,
+          0,
+          0
+        ],
+        [
+          270035,
+          1,
+          100
+        ]
+      ]
     },
     {
       "kind": "metric_delta",
@@ -32409,6 +32427,12 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          270035,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "dummy_casts_at_caster": {
@@ -32418,8 +32442,20 @@
         "lead_ms": 300,
         "hit": true
       },
-      "observe_source": "Windsurf 500042 Effect[0] FORCE_CAST 537152 on the pet; 537152 (ProcFlags 680 = taken melee, taken melee spell, taken ranged, taken ranged spell; 1 charge) Effect[1] aura 111 ADD_CASTER_HIT_TRIGGER on the master. The dummy casts Shoot 6660 (DmgClass 3, ranged) at the caster once, with +100 spell hit; landed hits are read as spell_log_count of 6660 on the caster. The shot is made in both phases (the before phase has no Windsurf and its shot lands: 1), the second shot after Windsurf is intercepted (still 1 landed in total, 2 shots made); the control entry casts nothing in the after phase and both shots land (2).",
-      "dummy_distance": 15
+      "observe_source": "Windsurf 500042 Effect[0] FORCE_CAST 537152 on the pet; 537152 (ProcFlags 680 = taken melee, taken melee spell, taken ranged, taken ranged spell; 1 charge) Effect[1] aura 111 ADD_CASTER_HIT_TRIGGER on the master. The dummy casts Shoot 6660 (DmgClass 3, a ranged-class spell) at the caster; its miss roll is Unit::MeleeSpellMissChance with the ranged hit chance, base 5% minus the victim's SPELL_AURA_MOD_ATTACKER_RANGED_HIT_CHANCE, so the dummy's \"hit\": true (spell hit only) does not cover it (M-18-3). Fixture on the caster: Phasing 270035 (DurationIndex 6 = 10 min, effect 1 aura 185 forced to +100, effect 0 aura 184 forced to 0), so the dummy's shots cannot miss. Landed hits are read as spell_log_count of 6660 on the caster. One shot in each phase: the shot before Windsurf lands (1), the second shot after Windsurf is intercepted (2 shots made in total: the cast event is read, not the landing); the control entry makes 20 shots a phase and all land (40).",
+      "dummy_distance": 15,
+      "phase_aura_amounts": [
+        [
+          270035,
+          0,
+          0
+        ],
+        [
+          270035,
+          1,
+          100
+        ]
+      ]
     },
     {
       "kind": "metric_delta",
@@ -32440,9 +32476,9 @@
         "caster": "dummy",
         "target": "caster"
       },
-      "before_expected": 1,
-      "expected": 2,
-      "wait_ms": 2500,
+      "before_expected": 20,
+      "expected": 40,
+      "wait_ms": 21500,
       "measure_actor": "caster",
       "select_dummy": true,
       "cast_power": 1400,
@@ -32460,17 +32496,46 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          270035,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          34206,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "dummy_casts_at_caster": {
         "spell": 6660,
-        "casts": 1,
+        "casts": 20,
         "gap_ms": 1000,
         "lead_ms": 300,
         "hit": true
       },
-      "observe_source": "Windsurf 500042 Effect[0] FORCE_CAST 537152 on the pet; 537152 (ProcFlags 680 = taken melee, taken melee spell, taken ranged, taken ranged spell; 1 charge) Effect[1] aura 111 ADD_CASTER_HIT_TRIGGER on the master. The dummy casts Shoot 6660 (DmgClass 3, ranged) at the caster once, with +100 spell hit; landed hits are read as spell_log_count of 6660 on the caster. The shot is made in both phases (the before phase has no Windsurf and its shot lands: 1), the second shot after Windsurf is intercepted (still 1 landed in total, 2 shots made); the control entry casts nothing in the after phase and both shots land (2).",
-      "dummy_distance": 15
+      "observe_source": "Windsurf 500042 Effect[0] FORCE_CAST 537152 on the pet; 537152 (ProcFlags 680 = taken melee, taken melee spell, taken ranged, taken ranged spell; 1 charge) Effect[1] aura 111 ADD_CASTER_HIT_TRIGGER on the master. The dummy casts Shoot 6660 (DmgClass 3, a ranged-class spell) at the caster; its miss roll is Unit::MeleeSpellMissChance with the ranged hit chance, base 5% minus the victim's SPELL_AURA_MOD_ATTACKER_RANGED_HIT_CHANCE, so the dummy's \"hit\": true (spell hit only) does not cover it (M-18-3). Fixture on the caster: Phasing 270035 (DurationIndex 6 = 10 min, effect 1 aura 185 forced to +100, effect 0 aura 184 forced to 0), so the dummy's shots cannot miss. Landed hits are read as spell_log_count of 6660 on the caster. Sized proof of the fixture: 20 shots 1000 ms apart in each phase, all 20 land before Windsurf (20) and all 20 land again after it (40, no Windsurf in this entry); the caster also holds Physical Protection 34206 (aura 69 SCHOOL_ABSORB, misc 1 physical, DurationIndex 42 = 1 h, no proc, no interrupt flag) with its effect forced to 1000000, so 20 Shoot hits a phase (physical) cannot kill it (a first design without it lost the caster before the 20th shot: Creature cast failed 12); an absorbed hit is still a logged hit; without the fixture a run would pass with 0.95^40 = 13%, five runs with 4e-5.",
+      "dummy_distance": 15,
+      "phase_aura_amounts": [
+        [
+          270035,
+          0,
+          0
+        ],
+        [
+          270035,
+          1,
+          100
+        ],
+        [
+          34206,
+          0,
+          1000000
+        ]
+      ]
     },
     {
       "kind": "metric_delta",
