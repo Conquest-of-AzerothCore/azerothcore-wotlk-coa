@@ -78,3 +78,11 @@ caster instead of the dummy, for a trigger that only accepts a friendly unit (TA
 `trial_casts` (no hit lands on the dummy) and states the target in the contract and in the model; without the key the
 scenario is unchanged. Chronomancer: Orderly Protector 806162 on Fabric of Time 806299 (TargetA 21), 2 % per stack
 of 704482.
+
+An optional `clear_packets_per_reset` (an integer of at least 2, ADR 1674, provisional) is the number of
+`SMSG_CLEAR_COOLDOWN` of `reset_spell` one reset sends, for a reset spell that also clears the reset spell's category
+(`SPELL_EFFECT_ASCENSION_RESET_COOLDOWN` with MiscValueB 1: `ResetAscensionCooldown` sends one packet for the spell and
+`Player::RemoveCategoryCooldown` one more for every spell of the category, the reset spell included). In every case the
+packets beyond the fixture resets must be a multiple of it (else alert), and the judge counts one reset per that many
+packets. The contract and the model state it; without the key the scenario, the model and the judge are unchanged.
+Chronomancer: Orderly Protector 806162 (`712444` resets 806299 with MiscValueB 1, category 19: 2 packets per reset).
