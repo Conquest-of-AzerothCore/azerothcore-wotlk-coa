@@ -8348,7 +8348,7 @@
         ]
       },
       "expected_source": "707859 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = +30% ($s2 reads effect 2 in the client; the server effects 0 and 1 carry it), class mask 33554432 = Electrocute's family flags word 0. Electrocute hits with Electrocutioner 804592 held, 823764, non-critical.",
-      "parts": 3,
+      "parts": 6,
       "learn": [
         501428
       ]
