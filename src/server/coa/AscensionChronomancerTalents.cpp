@@ -463,6 +463,7 @@ public:
 constexpr uint32 BlackHoleRank1 = 707557;
 constexpr uint32 BlackHoleRank2 = 707743;
 constexpr uint32 MeltRealityAndUnmakeFamilyFlags1 = 512 | 33554432;
+constexpr uint32 ChromaticShardRanksFamilyFlags2 = 33554432;
 
 void ApplyBlackHoleSlowedDamageContract(SpellInfo* info)
 {
@@ -475,7 +476,8 @@ void ApplyBlackHoleSlowedDamageContract(SpellInfo* info)
     bool const converted = effect.ApplyAuraName == SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE &&
         effect.MiscValue == ASCENSION_TARGET_SLOWED && effect.MiscValueB == ASCENSION_CLASSMASK_AURASTATE_DAMAGE;
     if (effect.Effect != SPELL_EFFECT_APPLY_AURA || (!copied && !converted) ||
-        effect.SpellClassMask != flag96(0, MeltRealityAndUnmakeFamilyFlags1, 0) ||
+        (effect.SpellClassMask != flag96(0, MeltRealityAndUnmakeFamilyFlags1, 0) &&
+            effect.SpellClassMask != flag96(0, MeltRealityAndUnmakeFamilyFlags1, ChromaticShardRanksFamilyFlags2)) ||
         effect.TargetA.GetTarget() != TARGET_UNIT_CASTER || effect.TargetB.GetTarget())
     {
         LOG_ERROR("coa", "Skipped unexpected Black Hole record {}", info->Id);
@@ -485,6 +487,7 @@ void ApplyBlackHoleSlowedDamageContract(SpellInfo* info)
     effect.ApplyAuraName = SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE;
     effect.MiscValue = ASCENSION_TARGET_SLOWED;
     effect.MiscValueB = ASCENSION_CLASSMASK_AURASTATE_DAMAGE;
+    effect.SpellClassMask = flag96(0, MeltRealityAndUnmakeFamilyFlags1, ChromaticShardRanksFamilyFlags2);
 }
 }
 

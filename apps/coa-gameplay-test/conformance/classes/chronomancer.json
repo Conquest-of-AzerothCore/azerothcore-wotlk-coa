@@ -4722,6 +4722,89 @@
       "observe_source": "Spell.dbc 806313 MaxAffectedTargets 8 ($806313i), EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms, radius index 14 = 8 yd. Ten enemies stand inside the vortex (the dummy and nine area dummies at 2 to 6 yd): at most 8 take the periodic damage, so 8 x 6 = 48 damage events of 806313 in total (60 if the cap fails)."
     },
     {
+      "spell": 806312,
+      "name": "Infinite Keeper vortex hits all of eight enemies",
+      "kind": "metric_delta",
+      "variant": "keeper_cap_eight",
+      "label_suffix": "keeper_cap_eight",
+      "quote": "to up to $806313i enemies",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806313
+      },
+      "before_expected": 0,
+      "expected": 48,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "area_dummies": [
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806313 MaxAffectedTargets 8 ($806313i), EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms, radius index 14 = 8 yd; aura_ascension_infinite_keeper_vortex lets a new unit enter only while fewer than 8 hold the aura. Eight enemies stand inside the vortex (the dummy and seven area dummies at 2 to 5 yd): all eight take the periodic damage, 8 x 6 = 48 damage events of 806313 in total."
+    },
+    {
+      "spell": 806312,
+      "name": "Infinite Keeper vortex hits all of three enemies",
+      "kind": "metric_delta",
+      "variant": "keeper_cap_three",
+      "label_suffix": "keeper_cap_three",
+      "quote": "to up to $806313i enemies",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806313
+      },
+      "before_expected": 0,
+      "expected": 18,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "area_dummies": [
+        2.0,
+        2.5
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806313 MaxAffectedTargets 8 ($806313i), EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms, radius index 14 = 8 yd; aura_ascension_infinite_keeper_vortex lets a new unit enter only while fewer than 8 hold the aura. Three enemies stand inside the vortex (the dummy and two area dummies at 2 and 2.5 yd): all three take the periodic damage, 3 x 6 = 18 damage events of 806313 in total."
+    },
+    {
       "spell": 572771,
       "name": "Mind Melt: one stack after the first Melt Reality tick",
       "kind": "metric_delta",
@@ -5204,6 +5287,78 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 707557 Effect[0] aura 112 (script) misc 20007, BasePoints 14 + 1 = 15 % ($s1) on the mask Chromatic Shard, Melt Reality and Unmake; Talents.cpp:486-541 turns it into a damage-against-aura-state modifier. spell_damage_done on a base of 1000 for 572578 against the dummy slowed by Slow 31589: 1000 without 707557, 1000 with it."
+    },
+    {
+      "spell": 707557,
+      "name": "Black Hole: Chromatic Shard unchanged against a non-slowed enemy",
+      "kind": "metric_delta",
+      "variant": "bh_shard_unslowed",
+      "label_suffix": "bh_shard_unslowed",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "trigger_spell": 804436,
+      "gate_spell": 707557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 801292,
+        "target": "dummy",
+        "periodic": false
+      },
+      "before_expected": 1000,
+      "expected": 1000,
+      "tolerance": 3,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707557 Effect[0] aura 112 (script) misc 20007, BasePoints 14 + 1 = 15 % ($s1); the DBC class mask [0, 33554944, 0] reaches Melt Reality and Unmake only, and ApplyBlackHoleSlowedDamageContract adds word-2 bit 33554432 (owner answer Q-ch-5 A), carried in family 28 by exactly the nine Chromatic Shard ranks. spell_damage_done on the direct path, base 1000, for 801292 against the dummy not slowed: 1000 without 707557, 1000 with it."
+    },
+    {
+      "spell": 707557,
+      "name": "Black Hole: Chromatic Shard rank 9 +15 % against a slowed enemy",
+      "kind": "metric_delta",
+      "variant": "bh_shard_top_slowed",
+      "label_suffix": "bh_shard_top_slowed",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "trigger_spell": 804436,
+      "gate_spell": 707557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 567544,
+        "target": "dummy",
+        "periodic": false
+      },
+      "before_expected": 1000,
+      "expected": 1150,
+      "tolerance": 3,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          31589,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707557 Effect[0] aura 112 (script) misc 20007, BasePoints 14 + 1 = 15 % ($s1); the DBC class mask [0, 33554944, 0] reaches Melt Reality and Unmake only, and ApplyBlackHoleSlowedDamageContract adds word-2 bit 33554432 (owner answer Q-ch-5 A), carried in family 28 by exactly the nine Chromatic Shard ranks. spell_damage_done on the direct path, base 1000, for 567544 (rank 9) against the dummy slowed by Slow 31589: 1000 without 707557, 1150 with it."
     },
     {
       "spell": 504602,
