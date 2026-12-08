@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "name": "Eye of the Storm's end hit carries its amount and both hits gain spell power",
+  "contract": "Mentor M-10 (lane F F-21 with F-20): Eye of the Storm 807585 (rank 7, level 60) triggers its end hit 806455 from Effect[0], an aura 227 (periodic trigger with value, BasePoints 248 + DieSides 28, 4000 ms) that passes the amount as SPELLVALUE_BASE_POINT0 (AuraEffect::HandlePeriodicTriggerSpellWithValueAuraTick). 806455 holds a dummy in Effect[0] and its SCHOOL_DAMAGE in Effect[1] (BasePoints 0 + DieSides 1), so the end hit read 1 (lot X fix note 03; live end hits average 111 to 2872 per log, never 1). spell_ascension_eye_of_the_storm_pulse now moves the passed amount to Effect[1] before the cast; the root 807712 (Effect[2]) is unchanged. The tooltip end hit is $m1 + 0.64 x the higher school power and the tick $m2 + 0.42 x it (F-20 table rows). Fixture: level 60 Stormbringer, Reg's Test Aura 823764 (no partial resist), Thundering Strikes 16255 at -100 (no crits), spell hit rating 10000, a target dummy (entry 36); the full starting mana pays both casts (17% of base mana each). Windows: the rolled $m1 249..276 times the done multipliers (class tuning 887004, about 1.36), between 1.0 and 1.45; an unchanged server reads 1 (and 1 + 0 at spell power 1000). Ticks: Effect[1] 64 + 1 + per-level, at most about 100 each at spell power 0; with 1000 spell power at least 66 + 420 = 486 each before multipliers.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "s",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "s",
+      "entry": 36,
+      "health": 10000000,
+      "distance": 5
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 807585
+    },
+    {
+      "action": "set_aura",
+      "actor": "s",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "s",
+      "spell": 16255,
+      "stacks": 1,
+      "amount": -100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power 0",
+      "actor": "s",
+      "metric": "spell_power",
+      "school": 3,
+      "min": -0.5,
+      "max": 0.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 807585,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let Eye of the Storm run its 1 s ticks and the 4 s end hit",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one end hit 806455 landed at spell power 0",
+      "actor": "s",
+      "metric": "spell_damage_count",
+      "spell": 806455,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the end hit still roots the target (807712)",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807712,
+      "caster": "s",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: end hit 806455 at spell power 0 carries 807585's $m1 (249..276, times the done multipliers 1.0..1.45), not Effect[1]'s own 1",
+      "actor": "s",
+      "metric": "spell_damage_total",
+      "spell": 806455,
+      "target": "dummy",
+      "min": 240,
+      "max": 410
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least three ticks 806308 landed at spell power 0",
+      "actor": "s",
+      "metric": "spell_damage_count",
+      "spell": 806308,
+      "target": "dummy",
+      "min": 3
+    },
+    {
+      "action": "snapshot",
+      "actor": "s",
+      "metric": "spell_damage_total",
+      "spell": 806455,
+      "target": "dummy",
+      "save_as": "end_sp0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "s",
+      "metric": "spell_damage_total",
+      "spell": 806308,
+      "target": "dummy",
+      "save_as": "tick_total_sp0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "s",
+      "metric": "spell_damage_count",
+      "spell": 806308,
+      "target": "dummy",
+      "save_as": "tick_count_sp0"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the root ends before the second cast",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807712,
+      "caster": "s",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "set_aura",
+      "actor": "s",
+      "spell": 10030,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power 1000",
+      "actor": "s",
+      "metric": "spell_power",
+      "school": 3,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s",
+      "spell": 807585
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 807585,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let the second Eye of the Storm run its ticks and end hit",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one more end hit 806455 landed at spell power 1000",
+      "actor": "s",
+      "metric": "spell_damage_count",
+      "spell": 806455,
+      "target": "dummy",
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: end hit 806455 at spell power 1000 adds 0.64 x 1000 = 640 on Effect[1]: (889..916) times 1.0..1.45",
+      "actor": "s",
+      "metric": "spell_damage_total",
+      "spell": 806455,
+      "target": "dummy",
+      "relative_to": "end_sp0",
+      "min": 880,
+      "max": 1330
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least three more ticks 806308 landed at spell power 1000",
+      "actor": "s",
+      "metric": "spell_damage_count",
+      "spell": 806308,
+      "target": "dummy",
+      "relative_to": "tick_count_sp0",
+      "min": 3
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the ticks 806308 at spell power 1000, whose amount 807585 passes as a triggered value, carry 0.42 x 1000 = 420 each: three ticks at least 3 x 486 = 1458",
+      "actor": "s",
+      "metric": "spell_damage_total",
+      "spell": 806308,
+      "target": "dummy",
+      "relative_to": "tick_total_sp0",
+      "min": 1458
+    }
+  ]
+}

@@ -16989,6 +16989,61 @@
       },
       "after_at_least": 27200,
       "after_at_most": 28600
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "before_expected": 0,
+      "after_at_least": 17500,
+      "after_at_most": 18400,
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "name": "Eye of the Storm (end hit at +20000 spell power)",
+      "variant": "end_sp_total",
+      "label_suffix": "end_sp_total",
+      "quote": "At the end of the duration, enemies near them also take ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.64, $m1+0+$spn*0.64)} Nature damage",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806455,
+        "target": "area1"
+      },
+      "expected": 17760,
+      "wait_ms": 4500,
+      "observe_source": "Eye of the Storm 807585 Effect[0] (aura 227, BasePoints 248, DieSides 28, no per-level term) triggers 806455 at the end with its amount as SPELLVALUE_BASE_POINT0; spell_ascension_eye_of_the_storm_pulse moves it to Effect[1], the SCHOOL_DAMAGE effect (lane F F-21, mentor M-10), and stormbringer_higher_school_spell_power adds 0.64 x the higher school power there (F-20): tooltip $m1 + 0.64 x 20000 = 12800: raw 13049..13076, x1.36 = 17747..17783, band top x1.40. Before F-21 the end hit read 1 (lot X fix note 03)."
     }
   ],
   "player_observations": [],
