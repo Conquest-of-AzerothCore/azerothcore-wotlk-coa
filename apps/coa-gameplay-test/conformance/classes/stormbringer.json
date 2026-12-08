@@ -21982,6 +21982,1787 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Aether Current 531512 (TARGET_UNIT_TARGET_RAID, self cast) Effect[1] aura 106 SPELL_AURA_HOVER: the server tells the caster's client the new movement state, opcode 244 (SMSG_MOVE_SET_HOVER 0x0F4), counted by the harness session (server_packets): 0 before the cast, 1 after it. The first half of the clause (control your direction) is client movement and not observable server-side."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "before_expected": 0,
+      "after_at_least": 9500,
+      "after_at_most": 10400,
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "name": "Deluge via lot M (Conduction hit at +20000 spell power, 0 Conductive, pass 5)",
+      "variant": "conduction_m_sp0b",
+      "label_suffix": "conduction_m_sp0b",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy",
+        "critical": false
+      },
+      "expected": 9976,
+      "wait_ms": 900,
+      "observe_source": "Conduction 567560 tooltip $567560m1 x $<scalingbp> + 0.35 x the higher of Nature spell power (spfr equals spn at +20000, so spn x 0.35 = 7000): flat part 334 + 1 = 335 observed, raw 7335, x1.36 = 9976, band top x1.40; 0 Conductive."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "before_expected": 0,
+      "after_at_least": 38000,
+      "after_at_most": 42000,
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "name": "Deluge via lot M (Conduction hit at +20000 spell power, 10 Conductive and 567573, pass 5)",
+      "variant": "conduction_m_sp10b",
+      "label_suffix": "conduction_m_sp10b",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          567559,
+          10,
+          "caster",
+          "caster"
+        ],
+        [
+          567573,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy",
+        "critical": false
+      },
+      "expected": 39900,
+      "wait_ms": 900,
+      "observe_source": "Conduction 567560 'increased for each stack of Conductive' 567559; 567573 (the 567559 Effect[1] trigger, which set_aura does not run) ADD_PCT_MODIFIER 29+1 = +30 per stack on Conduction mask word 0 32768, 10 stacks of both: 1 + 0.30 x 10 = 4.0 x the 0-stack hit about 9976 (M-10-2, M-11-3)."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "after_at_least": 15600,
+      "after_at_most": 17600,
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "name": "Deluge via lot M (Conduction hit at +20000 Frost spell power only, 0 Conductive, pass 5)",
+      "variant": "conduction_m_frostb",
+      "label_suffix": "conduction_m_frostb",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          7697,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          7697,
+          0,
+          20000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy",
+        "critical": false
+      },
+      "expected": 16600,
+      "wait_ms": 900,
+      "observe_source": "Conduction 567560 tooltip: when Frost spell power (spfr) is higher than Nature (spn) the term is spfr x .585: 334 + 1 + 0.585 x 20000 = 12035 raw, x about 1.385 (the 0-stack arm's measured landed / raw 10157 / 7335) = 16668, Frost power only (aura 7697 amount 20000), 0 Conductive."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (area search control, aura on the dummy at 10 yd 1 s after the cast)",
+      "variant": "aura_10yd",
+      "label_suffix": "aura_10yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "area1",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 532751
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control 1 (M-11-3): the Stormfury area aura on a dummy 10 yd from the caster 1000 ms after the cast, before any tick: held inside / outside 30 yd."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (area search control, aura on the dummy at 20 yd 1 s after the cast)",
+      "variant": "aura_20yd",
+      "label_suffix": "aura_20yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "area2",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 532751
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control 1 (M-11-3): the Stormfury area aura on a dummy 20 yd from the caster 1000 ms after the cast, before any tick: held inside / outside 30 yd."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (area search control, aura on the dummy at 28.5 yd 1 s after the cast)",
+      "variant": "aura_28yd",
+      "label_suffix": "aura_28yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "area3",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 532751
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control 1 (M-11-3): the Stormfury area aura on a dummy 28.5 yd from the caster 1000 ms after the cast, before any tick: held inside / outside 30 yd."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (area search control, aura on the dummy at 34 yd 1 s after the cast)",
+      "variant": "aura_34yd",
+      "label_suffix": "aura_34yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "area4",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 532751
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control 1 (M-11-3): the Stormfury area aura on a dummy 34 yd from the caster 1000 ms after the cast, before any tick: absent inside / outside 30 yd."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (zap control, zaps on the dummy at 10 yd by 2500 ms)",
+      "variant": "zap_10yd",
+      "label_suffix": "zap_10yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 532753,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control: zaps 532753 on the dummy 10 yd from the caster by 2500 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (zap control, zaps on the dummy at 34 yd by 2500 ms)",
+      "variant": "zap_34yd",
+      "label_suffix": "zap_34yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 532753,
+        "target": "area4"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control: zaps 532753 on the dummy 34 yd from the caster by 2500 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572310,
+      "quote": "Increases the damage of Stormflow by $s2%.",
+      "name": "Shockingly Powerful 572310 (Stormflow damage +50 percent)",
+      "variant": "stormflow_total",
+      "label_suffix": "stormflow_total",
+      "trigger_spell": 572866,
+      "gate_spell": 572310,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy",
+        "critical": false
+      },
+      "tolerance": 1300,
+      "before_expected": 45360,
+      "expected": 113400,
+      "wait_ms": 9600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572310 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 22 (SPELLMOD_DOT), BasePoints 49 + DieSides 1 = +50% ($s2), mask word 4 65536 = Stormflow. Eight Stormflow ticks at +20000 spell power (damage_sp_total of 572866 read 45360 in lane F round 7): the after read is cumulative: 45360 before the talent  plus 45360 x 1.5 = 68040 with it = 113400 ."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807196,
+      "quote": "Increases the damage of Torrential Wrath and Stormflow by $s1%.",
+      "name": "Torrential Rage 807196 (Stormflow damage +15 percent)",
+      "variant": "stormflow_total",
+      "label_suffix": "stormflow_total",
+      "trigger_spell": 572866,
+      "gate_spell": 807196,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy",
+        "critical": false
+      },
+      "tolerance": 1300,
+      "before_expected": 45360,
+      "expected": 97524,
+      "wait_ms": 9600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807196 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 22 (SPELLMOD_DOT), BasePoints 14 + DieSides 1 = +15% ($s1), mask word 4 65536 = Stormflow. Eight Stormflow ticks at +20000 spell power read 45360 without it (lane F round 7), the after read is cumulative: 45360 + 45360 x 1.15 = 97524 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807884,
+      "quote": "Increases the damage of Torrential Wrath and Stormflow by $s1%.",
+      "name": "Torrential Rage 807884 (Stormflow damage +30 percent)",
+      "variant": "stormflow_total",
+      "label_suffix": "stormflow_total",
+      "trigger_spell": 572866,
+      "gate_spell": 807884,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy",
+        "critical": false
+      },
+      "tolerance": 1300,
+      "before_expected": 45360,
+      "expected": 104328,
+      "wait_ms": 9600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807884 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 22 (SPELLMOD_DOT), BasePoints 29 + DieSides 1 = +30% ($s1), mask word 4 65536 = Stormflow. Eight Stormflow ticks at +20000 spell power read 45360 without it (lane F round 7), the after read is cumulative: 45360 + 45360 x 1.3 = 104328 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 400,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 524954,
+      "gate_spell": 524954,
+      "name": "Static Electricity (the dissipating elemental cuts the Drown cooldown by exactly 2000 ms)",
+      "variant": "refund_amount",
+      "label_suffix": "refund_amount",
+      "quote": "When an Electrified Water Elemental dissipates, the cooldown of your Drown is reduced by $/1000;573442S1 sec.",
+      "setup_casts": [
+        572764
+      ],
+      "setup_wait_ms": 2000,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572764
+      },
+      "before_expected": 33500,
+      "expected": 31500,
+      "wait_ms": 24500,
+      "observe_source": "573442 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms on Drown (CategoryRecoveryTime 60000). Drown is cast 2000 ms before the forced-critical Torrential Wrath and read 24500 ms after the cast: 60000 - 2000 - 24500 = 33500 ms left without the talent (before), 31500 ms with it once the elemental has dissipated (cut of 2000 ms); tolerance 400 excludes the 0 and 4000 ms cuts.",
+      "trigger_spell": 503359,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 400,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 573436,
+      "gate_spell": 573436,
+      "name": "Electrified Waters (the dissipating elemental cuts the Drown cooldown by exactly 2000 ms)",
+      "variant": "refund_amount",
+      "label_suffix": "refund_amount",
+      "quote": "When an Electrified Water Elemental dissipates, the cooldown of your Drown is reduced by $/1000;573442S1 sec.",
+      "setup_casts": [
+        572764
+      ],
+      "setup_wait_ms": 2000,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572764
+      },
+      "before_expected": 33500,
+      "expected": 31500,
+      "wait_ms": 24500,
+      "observe_source": "573442 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms on Drown (CategoryRecoveryTime 60000). Drown is cast 2000 ms before the forced-critical Torrential Wrath and read 24500 ms after the cast: 60000 - 2000 - 24500 = 33500 ms left without the talent (before), 31500 ms with it once the elemental has dissipated (cut of 2000 ms); tolerance 400 excludes the 0 and 4000 ms cuts.",
+      "trigger_spell": 503359,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806397,
+      "trigger_spell": 572764,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 60,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Bursting 806397 (Drowning stack value +20, 1 stack on the Drown burst)",
+      "variant": "bursting_stack1",
+      "label_suffix": "bursting_stack1",
+      "quote": "Increases the stack value of Drowning by $s1%.",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806408,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 935,
+      "expected": 1974,
+      "wait_ms": 8600,
+      "observe_source": "806397 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1), BasePoints 19 + DieSides 1 = +20 ($s1), mask word 2 262144 = Drowning 806406 whose Effect[0] is MOD_DAMAGE_FROM_CASTER 79 + 1 = 80 per stack: flat +20 makes 100 per stack, so 1 stack(s) multiply the Drown burst 806408 by 2 instead of 1.8 (a multiplicative +20% of 80 would give 96 per stack, 1.96). The after read is cumulative: the untalented burst (935) plus the talented one.",
+      "after_trigger_auras": [
+        [
+          806406,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "gate_spell": 806397
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806397,
+      "trigger_spell": 572764,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 30,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Bursting 806397 (Drowning stack value +20, 4 stacks on the Drown burst)",
+      "variant": "bursting_stack4",
+      "label_suffix": "bursting_stack4",
+      "quote": "Increases the stack value of Drowning by $s1%.",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806408,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 2182,
+      "expected": 4779,
+      "wait_ms": 8600,
+      "observe_source": "806397 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1), BasePoints 19 + DieSides 1 = +20 ($s1), mask word 2 262144 = Drowning 806406 whose Effect[0] is MOD_DAMAGE_FROM_CASTER 79 + 1 = 80 per stack: flat +20 makes 100 per stack, so 4 stack(s) multiply the Drown burst 806408 by 5 instead of 4.2 (a multiplicative +20% of 80 would give 96 per stack, 4.84). The after read is cumulative: the untalented burst (2182) plus the talented one.",
+      "after_trigger_auras": [
+        [
+          806406,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "gate_spell": 806397
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 801855,
+      "variant": "drown_crit_15",
+      "label_suffix": "drown_crit_15",
+      "name": "Flow of Wrath 801855 (Electrocute critical strike chance +15 points against an enemy with Drown)",
+      "quote": "Increases your critical strike chance by $s1% against enemies affected by Drown.",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "rate": "critical",
+      "expected_points": 15,
+      "observe_spell": 501428,
+      "cast_power": 1535,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 30
+      },
+      "treatment": {
+        "learn": [
+          801855
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 30
+      },
+      "target_auras": [
+        [
+          572764,
+          1
+        ]
+      ],
+      "trials": 125,
+      "parts": 170,
+      "expected_source": "Flow of Wrath 801855 Effect[0] aura 107 ADD_FLAT_MODIFIER, rewritten by AscensionStormbringerContracts.cpp:120-123 to SPELLMOD_EFFECT2 on the Drown family mask (word 1 134217728): Effect[1] of Drown 572764 (aura 308 MOD_CRIT_CHANCE_FOR_CASTER, BasePoints -1 + 1 = 0) rises by BasePoints 14 + DieSides 1 = 15 ($s1). Electrocute 501428 at a dummy set to 30% health (its target aura state; Lethal Current 705663 is not learned and its threshold is 20%) holding the caster's own Drown (target_auras), 823764 in both arms, no forced crit: the treatment critical share exceeds the control share (the caster's own crit chance) by 15 points."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 504846,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            2061,
+            40
+          ],
+          [
+            2061,
+            105
+          ]
+        ]
+      },
+      "expire_ms": 500,
+      "trigger_spell": 504846,
+      "cast_in_before": false,
+      "target_casts_before": [
+        2061
+      ],
+      "metric": "aura",
+      "name": "Mystic Thunder 504846 (marks the interrupted target: aura 505214)",
+      "variant": "mark",
+      "label_suffix": "mark",
+      "quote": "Interrupt the target's current spell cast and then mark them for $505214d.",
+      "fields": {
+        "spell": 505214
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "observe_source": "504846 Effect[0] SPELL_EFFECT_INTERRUPT_CAST, Effect[1] triggers 505214 (the mark, DurationIndex 28 = 5000 ms). An enemy player casts Flash Heal 2061 (a 1500 ms cast) (target_casts_before) when Mystic Thunder is cast: the mark is on the enemy player 1500 ms later (none before the cast; the mark lands after the cast delay, probes at 1000 ms read none, 1500 / 2000 / 3000 ms read it)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 504846,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            2061,
+            40
+          ],
+          [
+            2061,
+            105
+          ]
+        ]
+      },
+      "expire_ms": 500,
+      "trigger_spell": 504846,
+      "cast_in_before": false,
+      "target_casts_before": [
+        2061
+      ],
+      "metric": "aura",
+      "name": "Mystic Thunder 505214 (the mark lasts 5 sec), end bracket",
+      "variant": "mark_ends",
+      "label_suffix": "mark_ends",
+      "quote": "Interrupt the target's current spell cast and then mark them for $505214d.",
+      "fields": {
+        "spell": 505214
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4600,
+      "expiry_wait_ms": 800,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          4400,
+          5000
+        ],
+        "expired": [
+          5000,
+          5600
+        ]
+      },
+      "observe_source": "505214 DurationIndex 28 = 5000 ms (SpellDuration.dbc). The mark on the enemy player is read 400 ms before 5 s (held) and 400 ms after (gone)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 504846,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            2061,
+            40
+          ],
+          [
+            2061,
+            105
+          ]
+        ]
+      },
+      "expire_ms": 500,
+      "trigger_spell": 504846,
+      "cast_in_before": false,
+      "target_casts_before": [
+        2061
+      ],
+      "metric": "aura",
+      "name": "Mystic Thunder 505347 (a marked target that casts again is silenced)",
+      "variant": "silence",
+      "label_suffix": "silence",
+      "quote": "If they cast again while marked they are silenced for $505347d.",
+      "enemy_casts": [
+        9840
+      ],
+      "enemy_cast_wait_ms": 1000,
+      "fields": {
+        "spell": 505347
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "observe_source": "AscensionStormbringerMysticThunder.cpp: a non-triggered cast of a unit holding 505214 removes the mark and casts 505347 (aura 27 MOD_SILENCE, DurationIndex 27 = 3000 ms) on it. The enemy player casts Rejuvenation 9840 at itself 1500 ms after the Mystic Thunder cast (enemy_casts, once the mark is on it, a real non-triggered cast): the silence is on the enemy player 1000 ms later."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 504846,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            2061,
+            40
+          ],
+          [
+            2061,
+            105
+          ]
+        ]
+      },
+      "expire_ms": 500,
+      "trigger_spell": 504846,
+      "cast_in_before": false,
+      "target_casts_before": [
+        2061
+      ],
+      "metric": "aura",
+      "name": "Mystic Thunder 505347 (the silence lasts 3 sec), end bracket",
+      "variant": "silence_ends",
+      "label_suffix": "silence_ends",
+      "quote": "If they cast again while marked they are silenced for $505347d.",
+      "enemy_casts": [
+        9840
+      ],
+      "enemy_cast_wait_ms": 2400,
+      "fields": {
+        "spell": 505347
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 1500,
+      "expiry_wait_ms": 1200,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          3600,
+          4400
+        ],
+        "expired": [
+          4600,
+          5800
+        ]
+      },
+      "observe_source": "505347 DurationIndex 27 = 3000 ms (SpellDuration.dbc). The silence on the enemy player is read before 3 s from the enemy's second cast (held) and after it (gone)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705723,
+      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Unstable 705723 (a critical Shock grants Unstable 707222)",
+      "variant": "crit_grants",
+      "label_suffix": "crit_grants",
+      "gate_spell": 705723,
+      "trigger_spell": 504634,
+      "cast_in_before": true,
+      "force_crit": "spell",
+      "wait_ms": 2400,
+      "metric": "aura",
+      "fields": {
+        "spell": 707222
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Unstable 705723 (script AscensionStormbringerStormflow.cpp: a critical direct hit of a family 22 spell casts 707222 on the player while 705723 is held). A forced-critical Shock 504634 (force_crit spell): 707222 is not on the caster without the talent (before) and is held 2400 ms after the cast with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705723,
+      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Unstable 707222 (lasts 3 sec), end bracket",
+      "variant": "period_aura_3s",
+      "label_suffix": "period_aura_3s",
+      "trigger_spell": 504634,
+      "cast_in_before": false,
+      "after_auras": [
+        [
+          707222,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2700,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "metric": "aura",
+      "fields": {
+        "spell": 707222
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          2500,
+          3000
+        ],
+        "expired": [
+          3000,
+          3600
+        ]
+      },
+      "observe_source": "707222 DurationIndex 27 = 3000 ms (SpellDuration.dbc). The aura set on the caster is held 300 ms before 3 s and gone 300 ms after; crits are off (16255 -100, the talent is learned in this arm and a natural Shock crit would grant 707222 again and extend it)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705723,
+      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Unstable 707222 (Stormflow ticks 20 percent faster), ticks in the first 2600 ms with it",
+      "variant": "tick_faster",
+      "label_suffix": "tick_faster",
+      "trigger_spell": 572866,
+      "cast_in_before": false,
+      "wait_ms": 2600,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707222,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707222 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20, mask word 1 65536 = Stormflow 572866 (EffectAmplitude 1000 ms). Stormflow cast once at Static 100 (marker 681016), with 707222 held at the cast: ticks at about 800, 1600 and 2400 ms (probe run t71 stamped 798, 1596, 2394 ms with it, then about 1000 ms again once the 3 s aura ended)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705723,
+      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Unstable 707222 (Stormflow ticks 20 percent faster), ticks in the first 2600 ms without it",
+      "variant": "tick_control",
+      "label_suffix": "tick_control",
+      "trigger_spell": 572866,
+      "cast_in_before": false,
+      "wait_ms": 2600,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707222 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20, mask word 1 65536 = Stormflow 572866 (EffectAmplitude 1000 ms). Stormflow cast once at Static 100 (marker 681016), without it: ticks at 1000 and 2000 ms (probe run t71 stamped 798, 1596, 2394 ms with it, then about 1000 ms again once the 3 s aura ended)."
+    },
+    {
+      "kind": "aura_tick_period",
+      "spell": 801868,
+      "name": "Orb Shock (the orb pulses every 2 sec for 16 sec)",
+      "variant": "pulse_period",
+      "label_suffix": "pulse_period",
+      "quote": "Deals ${$m1+0+$spn*0.04} Nature Damage",
+      "amplitude": [
+        801863,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 801868,
+      "on": "dummy",
+      "trigger_spell": 801802,
+      "trigger_target": "dummy",
+      "learn": [
+        801802
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "window_ms": 17500,
+      "events": 8,
+      "poll_ms": 20
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801868,
+      "name": "Orb Shock (the debuff lasts 8 sec after the orb's last pulse), end bracket",
+      "variant": "debuff_ends",
+      "label_suffix": "debuff_ends",
+      "quote": "for $d, stacking $u times.",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 801868
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 23500,
+      "expiry_wait_ms": 1000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          23300,
+          23800
+        ],
+        "expired": [
+          24300,
+          24900
+        ]
+      },
+      "observe_source": "801868 DurationIndex 31 = 8000 ms (SpellDuration.dbc). The Thunder Orb 801802 pulses Orb Shock at 0, 2000, ... 16005 ms after the cast (pulse_period probe, 9 pulses stamped by aura_tick_period), so the last application is at about 16005 ms and the debuff ends at about 24005 ms: held 500 ms before (game time 23300..23800 after the cast) and gone 500 ms after (24300..24900)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706434,
+      "quote": "Upon reaching the target, it deals ${$cond($gt($spa, $spn), $706433m1+$706433ppl1+$spa*.485, $706433m1+$706433ppl1+$spn*.485)} Spellstorm Damage to them and enemies within $706433a1 yds.",
+      "gate_spell": 706434,
+      "trigger_spell": 504634,
+      "setup_casts": [
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634
+      ],
+      "setup_wait_ms": 2600,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 90,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "wait_ms": 6000,
+      "cast_power": 1535,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "name": "Spheres of Power 706434 (Power Sphere hit amount at 0 spell power)",
+      "variant": "sphere_hit_sp0",
+      "label_suffix": "sphere_hit_sp0",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706433,
+        "target": "dummy",
+        "critical": false
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 706433,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 1472,
+      "observe_source": "Power Sphere 706433 Effect[0] SCHOOL_DAMAGE BasePoints 996 + 1, EffectRealPointsPerLevel 8.25, DieSides 1; the sphere script (AscensionStormbringerSphere.cpp:84-94) sets the hit to CalcValue + 0.485 x the higher of Arcane and Nature spell power. Thirty Shock casts at a dummy 2600 ms apart with 706434 learned (25% each, one sphere at a time): the mean per hit, spell_damage_total of 706433 over its hit count on the dummy, is the hit amount (0 before the learn: no sphere without the talent). Expected values are observations of the run: 1472 at 0 spell power (about 1030 raw times the class tuning 887004 of about 1.4), and the slope (14916 - 1472) / 20000 = 0.672 = 0.485 x 1.386, the factor 887004 reads on Stormflow ticks (lane F round 7). 823764 and crits off (16255 -100)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706434,
+      "quote": "Upon reaching the target, it deals ${$cond($gt($spa, $spn), $706433m1+$706433ppl1+$spa*.485, $706433m1+$706433ppl1+$spn*.485)} Spellstorm Damage to them and enemies within $706433a1 yds.",
+      "gate_spell": 706434,
+      "trigger_spell": 504634,
+      "setup_casts": [
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634
+      ],
+      "setup_wait_ms": 2600,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 400,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "wait_ms": 6000,
+      "cast_power": 1535,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "name": "Spheres of Power 706434 (Power Sphere hit amount at 20000 spell power)",
+      "variant": "sphere_hit_sp20000",
+      "label_suffix": "sphere_hit_sp20000",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706433,
+        "target": "dummy",
+        "critical": false
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 706433,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 14916,
+      "observe_source": "Power Sphere 706433 Effect[0] SCHOOL_DAMAGE BasePoints 996 + 1, EffectRealPointsPerLevel 8.25, DieSides 1; the sphere script (AscensionStormbringerSphere.cpp:84-94) sets the hit to CalcValue + 0.485 x the higher of Arcane and Nature spell power. Thirty Shock casts at a dummy 2600 ms apart with 706434 learned (25% each, one sphere at a time): the mean per hit, spell_damage_total of 706433 over its hit count on the dummy, is the hit amount (0 before the learn: no sphere without the talent). Expected values are observations of the run: 1472 at 0 spell power (about 1030 raw times the class tuning 887004 of about 1.4), and the slope (14916 - 1472) / 20000 = 0.672 = 0.485 x 1.386, the factor 887004 reads on Stormflow ticks (lane F round 7). 823764 and crits off (16255 -100).",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706434,
+      "quote": "Upon reaching the target, it deals ${$cond($gt($spa, $spn), $706433m1+$706433ppl1+$spa*.485, $706433m1+$706433ppl1+$spn*.485)} Spellstorm Damage to them and enemies within $706433a1 yds.",
+      "gate_spell": 706434,
+      "trigger_spell": 504634,
+      "setup_casts": [
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634
+      ],
+      "setup_wait_ms": 2600,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "wait_ms": 6000,
+      "cast_power": 1535,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "name": "Spheres of Power 706434 (the explosion strikes enemies within 5 yd of the target: inside the edge)",
+      "variant": "sphere_radius_in",
+      "label_suffix": "sphere_radius_in",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 706433,
+        "target": "dummy"
+      },
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 8.0,
+            "dy": 4.5,
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 19
+          },
+          {
+            "dx": 8.0,
+            "dy": 7.5,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "after_at_least": 1,
+      "after_at_most": 40,
+      "observe_source": "Power Sphere 706433 Effect[0] EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc), MaxAffectedTargets 10. Thirty Shock casts at a dummy with 706434 learned (one sphere at a time, 25% each): the sphere creature 503201 explodes on the dummy at least once, and two placed dummies, one 4.5 yd from the dummy (inside 5 yd) and one 7.5 yd from it (beyond the 5 yd plus the dummy's combat reach 1.275 = 6.275): the first is struck at least once and never the second."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706434,
+      "quote": "Upon reaching the target, it deals ${$cond($gt($spa, $spn), $706433m1+$706433ppl1+$spa*.485, $706433m1+$706433ppl1+$spn*.485)} Spellstorm Damage to them and enemies within $706433a1 yds.",
+      "gate_spell": 706434,
+      "trigger_spell": 504634,
+      "setup_casts": [
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634
+      ],
+      "setup_wait_ms": 2600,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "wait_ms": 6000,
+      "cast_power": 1535,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "name": "Spheres of Power 706434 (the explosion edge: 5.6 yd struck, 6.9 yd not)",
+      "variant": "sphere_radius_edge",
+      "label_suffix": "sphere_radius_edge",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 706433,
+        "target": "dummy"
+      },
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 8.0,
+            "dy": 5.6,
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 19
+          },
+          {
+            "dx": 8.0,
+            "dy": 6.9,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "after_at_least": 1,
+      "after_at_most": 40,
+      "observe_source": "Power Sphere 706433 Effect[0] EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc), MaxAffectedTargets 10. Thirty Shock casts at a dummy with 706434 learned: two placed dummies 5.6 yd and 6.9 yd from the dummy, either side of 5 yd plus the dummy's combat reach 1.275 = 6.275 (the area search adds the target's reach): the first is struck at least once and never the second."
     }
   ],
   "player_observations": [],
