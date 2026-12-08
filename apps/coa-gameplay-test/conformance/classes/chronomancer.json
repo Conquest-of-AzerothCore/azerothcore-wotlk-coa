@@ -274,14 +274,2211 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 707430,
+      "name": "Timerend transforms Wand of Time (572578 at level 60)",
+      "kind": "metric_delta",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Transforms your Wand of Time into Timerend.",
+      "specialization": 32,
+      "unlearn_after_specialization": [
+        707430
+      ],
+      "learn": [
+        520175
+      ],
+      "trigger_spell": 804436,
+      "gate_spell": 707430,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 520175
+      },
+      "before_expected": 520175,
+      "expected": 572578,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionTalentReplacementData.h:60-62 ({22, 32, 707430, 520175, rank 572578 from level 52}); Wand of Time 520175 is learned in both phases; in specialization 32 without 707430 temporary_spell_replacement(520175) reads 520175, with it learned 572578 (Timerend, the level 60 rank)."
+    },
+    {
+      "spell": 572578,
+      "name": "Timerend deals its total over its duration (6 ticks of 131)",
+      "kind": "metric_delta",
+      "variant": "timerend_total",
+      "label_suffix": "timerend_total",
+      "quote": "Rend the fabric of time, dealing $o1 Chromatic Damage over $d.",
+      "trigger_spell": 572578,
+      "target": "dummy",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572578,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 786,
+      "tolerance": 0,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572578 EffectBasePoints[0] 100, EffectRealPointsPerLevel 3.75348, BaseLevel 52, level 60: 100 + 3.75348 x 8 = 130.03, +1 = 131 per tick (DieSides 1), EffectAmplitude 1000 ms ($t1), DurationIndex 32 = 6000 ms ($d): $o1 = 6 x 131 = 786 at spell power 0. Spell penetration 823764 on the caster, crits off (no periodic crit aura), no cast in the before phase (reads 0)."
+    },
+    {
+      "spell": 572578,
+      "name": "Timerend ticks once per second for its duration (6 ticks)",
+      "kind": "metric_delta",
+      "variant": "timerend_ticks",
+      "label_suffix": "timerend_ticks",
+      "quote": "Rend the fabric of time, dealing $o1 Chromatic Damage over $d.",
+      "trigger_spell": 572578,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572578,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572578 EffectAmplitude[0] 1000 ms, DurationIndex 32 = 6000 ms: 6 damage events from one cast (no EXTRA_INITIAL_PERIOD attribute)."
+    },
+    {
+      "spell": 572578,
+      "name": "Timerend keeps its duration under haste (aura left 500 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "timerend_haste_duration",
+      "label_suffix": "timerend_haste_duration",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 572578,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572578,
+        "caster": "caster"
+      },
+      "measure_actor": "dummy",
+      "before_expected": 5500,
+      "expected": 5500,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 6500,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572578 DurationIndex 32 = 6000 ms: read 500 ms after the cast, 5500 ms remain without haste and with QA Test +100 Haste Rating 10033 at 5 stacks (second phase only)."
+    },
+    {
+      "spell": 572578,
+      "name": "Timerend deals more instances of damage under haste (count)",
+      "kind": "metric_delta",
+      "variant": "timerend_haste_count",
+      "label_suffix": "timerend_haste_count",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 572578,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572578,
+        "target": "dummy"
+      },
+      "before_expected": 6,
+      "expected": 13,
+      "after_at_least": 13,
+      "tolerance": 0,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Timerend 572578 lasts 6000 ms with a 1000 ms period: 6 ticks without haste. QA Test +100 Haste Rating 10033 at 5 stacks is set in the second phase only; the counter is cumulative over both casts, so at least 6 + 7 = 13 events must have been logged (more instances in the same duration)."
+    },
+    {
+      "spell": 572835,
+      "name": "Melt Reality lasts its duration (aura left 500 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "melt_duration",
+      "label_suffix": "melt_duration",
+      "quote": "Melt the target's reality, dealing $o1 Chromatic Damage over $d.",
+      "trigger_spell": 572835,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572835,
+        "caster": "caster"
+      },
+      "measure_actor": "dummy",
+      "before_expected": 0,
+      "expected": 35500,
+      "tolerance": 600,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572835 DurationIndex 325 = 36000 ms ($d): 35500 ms remain 500 ms after the cast, nothing before it."
+    },
+    {
+      "spell": 572835,
+      "name": "Melt Reality ticks every 4 seconds (9 ticks over its duration)",
+      "kind": "metric_delta",
+      "variant": "melt_ticks",
+      "label_suffix": "melt_ticks",
+      "quote": "Melt the target's reality, dealing $o1 Chromatic Damage over $d.",
+      "trigger_spell": 572835,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572835,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 9,
+      "tolerance": 0,
+      "wait_ms": 39500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572835 EffectAmplitude[0] 4000 ms, DurationIndex 325 = 36000 ms: 9 damage events from one cast (no EXTRA_INITIAL_PERIOD attribute)."
+    },
+    {
+      "spell": 572835,
+      "name": "Melt Reality keeps its duration under haste",
+      "kind": "metric_delta",
+      "variant": "melt_haste_duration",
+      "label_suffix": "melt_haste_duration",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 572835,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572835,
+        "caster": "caster"
+      },
+      "measure_actor": "dummy",
+      "before_expected": 35500,
+      "expected": 35500,
+      "tolerance": 1500,
+      "wait_ms": 3000,
+      "expire_ms": 36500,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572835 DurationIndex 325 = 36000 ms: 35500 ms remain 500 ms after the cast without haste and with QA Test +100 Haste Rating 10033 at 5 stacks (second phase only); the 2500 ms cast time shortens under haste, so the read 3000 ms after the cast start finds up to about 1000 ms less remaining (34660 measured), hence the tolerance 1500: a shortened aura (a 5 % cut is 1800 ms) would read below 33700."
+    },
+    {
+      "spell": 572835,
+      "name": "Melt Reality deals more instances of damage under haste (count)",
+      "kind": "metric_delta",
+      "variant": "melt_haste_count",
+      "label_suffix": "melt_haste_count",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 572835,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572835,
+        "target": "dummy"
+      },
+      "before_expected": 9,
+      "expected": 19,
+      "after_at_least": 19,
+      "tolerance": 0,
+      "wait_ms": 39500,
+      "expire_ms": 500,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Melt Reality 572835 lasts 36000 ms with a 4000 ms period: 9 ticks without haste. QA Test +100 Haste Rating 10033 at 5 stacks is set in the second phase only; the counter is cumulative over both casts, so at least 9 + 10 = 19 events must have been logged (more instances in the same duration)."
+    },
+    {
+      "spell": 574345,
+      "name": "Unmake deals 7 ticks of 79 to 85 (total 553 to 595 at spell power 0)",
+      "kind": "metric_delta",
+      "variant": "unmake_total",
+      "label_suffix": "unmake_total",
+      "quote": "Unmake an enemy, dealing ${$m1+0+$SP*0.12+($d*1000/$t1)*($m1+0+$SP*0.12)} Chromatic Damage over $d.",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574345,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 574,
+      "after_at_least": 553,
+      "after_at_most": 595,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 574345 EffectBasePoints[0] 78, EffectDieSides 7, BaseLevel 60: a tick is 79 to 85 at level 60, EffectAmplitude 250 ms ($t1), DurationIndex 65 = 1500 ms ($d), SPELL_ATTR5_EXTRA_INITIAL_PERIOD: ($d x 1000 / $t1) = 6, so the tooltip total is (1 + 6) x ($m1 + 0 + $SP x 0.12) = 7 ticks, at spell power 0 between 553 and 595. Spell penetration 823764 on the caster, crits off, no cast in the before phase."
+    },
+    {
+      "spell": 574345,
+      "name": "Unmake deals 7 ticks of 199 to 205 each with +1000 spell power (total 1393 to 1435)",
+      "kind": "metric_delta",
+      "variant": "unmake_total_sp",
+      "label_suffix": "unmake_total_sp",
+      "quote": "Unmake an enemy, dealing ${$m1+0+$SP*0.12+($d*1000/$t1)*($m1+0+$SP*0.12)} Chromatic Damage over $d.",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574345,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1414,
+      "after_at_least": 1393,
+      "after_at_most": 1435,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "As unmake_total with QA Test +1000 SP 10030 (aura 345, BasePoints 999 + 1 = 1000 spell power): a tick is 79 to 85 plus 0.12 x 1000 = 120, 199 to 205, times 7 ticks is 1393 to 1435 (the coefficient 0.12 is written in the tooltip; issue #12124 fixed the server table)."
+    },
+    {
+      "spell": 574345,
+      "name": "Unmake ticks 7 times over its 1500 ms duration",
+      "kind": "metric_delta",
+      "variant": "unmake_ticks",
+      "label_suffix": "unmake_ticks",
+      "quote": "Unmake an enemy, dealing ${$m1+0+$SP*0.12+($d*1000/$t1)*($m1+0+$SP*0.12)} Chromatic Damage over $d.",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 574345,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 7,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 574345 EffectAmplitude[0] 250 ms, DurationIndex 65 = 1500 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD: one tick at the cast and 6 more, 7 damage events from one cast."
+    },
+    {
+      "spell": 704487,
+      "name": "Gift of the Timeways: casting Melt Reality grants the haste aura 503903",
+      "kind": "metric_delta",
+      "variant": "gift_grant",
+      "label_suffix": "gift_grant",
+      "quote": "Casting Melt Reality now causes your Timerend and Unmake's periodic damage to benefit from haste for $503903d.",
+      "trigger_spell": 572835,
+      "gate_spell": 704487,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 503903
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503903,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 704487 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, EffectTriggerSpell 503903 (SPELL_AURA_PERIODIC_HASTE, EffectSpellClassMask[1] 50331648 = Timerend 0x01000000 + Unmake 0x02000000), caster aura. One Melt Reality 572835 at the dummy leaves 503903 absent on the caster with 704487 unlearned (control) and present with it learned."
+    },
+    {
+      "spell": 704487,
+      "name": "Gift of the Timeways lasts 10 seconds",
+      "kind": "metric_delta",
+      "variant": "gift_duration",
+      "label_suffix": "gift_duration",
+      "quote": "Casting Melt Reality now causes your Timerend and Unmake's periodic damage to benefit from haste for $503903d.",
+      "trigger_spell": 572835,
+      "gate_spell": 704487,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 503903,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 600,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503903,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 503903 DurationIndex 1 = 10000 ms ($503903d): 9500 ms remain 500 ms after the Melt Reality cast with 704487 learned, nothing without it."
+    },
+    {
+      "spell": 704487,
+      "name": "Gift of the Timeways: Timerend ticks faster than under haste alone",
+      "kind": "metric_delta",
+      "variant": "gift_timerend_interval",
+      "label_suffix": "gift_timerend_interval",
+      "quote": "Casting Melt Reality now causes your Timerend and Unmake's periodic damage to benefit from haste for $503903d.",
+      "trigger_spell": 572578,
+      "target": "dummy",
+      "metric": "event_interval_min_ms",
+      "fields": {
+        "spell": 572578,
+        "stream": "spell_damage",
+        "target": "dummy"
+      },
+      "before_expected": 1000,
+      "expected": 900,
+      "after_at_least": 1,
+      "after_at_most": 950,
+      "tolerance": 100,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          503903,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572578 EffectAmplitude 1000 ms; Gift of the Timeways aura 503903 (SPELL_AURA_PERIODIC_HASTE, mask Timerend 0x01000000) shortens the period by the caster's cast speed (SpellAuraEffects.cpp:729). QA Test +100 Haste Rating 10033 at 5 stacks is on the caster in both phases; 503903 is set in the second phase only (the real grant is the gift_grant entry). The shortest gap between two damage events of 572578 on the dummy: 1000 ms without 503903, at most 950 ms (G-19 band) with it."
+    },
+    {
+      "spell": 704487,
+      "name": "Gift of the Timeways: Unmake ticks faster than under haste alone",
+      "kind": "metric_delta",
+      "variant": "gift_unmake_interval",
+      "label_suffix": "gift_unmake_interval",
+      "quote": "Casting Melt Reality now causes your Timerend and Unmake's periodic damage to benefit from haste for $503903d.",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "metric": "event_interval_min_ms",
+      "fields": {
+        "spell": 574345,
+        "stream": "spell_damage",
+        "target": "dummy"
+      },
+      "before_expected": 250,
+      "expected": 225,
+      "after_at_least": 1,
+      "after_at_most": 237,
+      "tolerance": 40,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          503903,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 574345 EffectAmplitude 250 ms; Gift of the Timeways aura 503903 (mask Unmake 0x02000000) shortens the period by the caster's cast speed. QA Test +100 Haste Rating 10033 at 5 stacks on the caster in both phases; 503903 set in the second phase only. The shortest gap between two damage events of 574345 on the dummy: 250 ms without 503903, at most 237 ms (5 % band) with it."
+    },
+    {
+      "spell": 560528,
+      "name": "Infinite Horizon group stack cap (same group as 300944)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300944,
+      "partner_effect": 0,
+      "metric": "spell_damage_done",
+      "fields": {
+        "target": "dummy",
+        "spell": 133
+      },
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260922_27_raid_damage_percent_group.sql spell_group 2000184 (stack_rule 3, exclusive same effect) lists 560528 with 300944, 300929, 560534 and the other raid damage-percent spells, all SPELL_AURA_MOD_DAMAGE_PERCENT_DONE (79) at effect 0, Effect 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, MiscValue 127; 560528 Effect[0] BasePoints 2 + 1 = 3 ($s1). Unit::GetHighestExclusiveSameEffectSpellGroupValue caps same-group same-effect auras at the single highest magnitude; spell_damage_done against Fireball 133 (Fire) on the dummy is read with each source alone and with both."
+    },
+    {
+      "spell": 560528,
+      "name": "Infinite Horizon (party damage, grouped ally)",
+      "kind": "hit_ratio",
+      "variant": "party_damage",
+      "label_suffix": "party_damage",
+      "quote": "Increases all damage dealt by party and raid members by $s1%.",
+      "expected": 1.03,
+      "control": {},
+      "treatment": {
+        "learn": [
+          560528
+        ]
+      },
+      "expected_source": "data/sql/updates/pending_db_world/rev_20260922_27_raid_damage_percent_group.sql spell_group 2000184 (stack_rule 3, exclusive same effect) lists 560528 with 300944, 300929, 560534 and the other raid damage-percent spells, all SPELL_AURA_MOD_DAMAGE_PERCENT_DONE (79) at effect 0, Effect 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, MiscValue 127; 560528 Effect[0] BasePoints 2 + 1 = 3 ($s1). Treatment: 560528 learned on the Chronomancer; control not learned; the grouped ally casts Gavel of Wrath 802561 at the dummy (same fixture as Sun Cleric 560534 party_damage); only non-critical hits are read; expected 1.03 from $s1 = 3.",
+      "observe_spell": 802561,
+      "caster": "ally",
+      "ally_distance": 0,
+      "critical": false,
+      "trials": 20,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "cast_power": 1360
+    },
+    {
+      "spell": 560528,
+      "name": "Infinite Horizon (partner alone)",
+      "kind": "hit_ratio",
+      "variant": "partner_alone",
+      "label_suffix": "partner_alone",
+      "quote": "Does not stack with similar effects.",
+      "expected": 1.03,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            300944,
+            1
+          ]
+        ]
+      },
+      "expected_source": "data/sql/updates/pending_db_world/rev_20260922_27_raid_damage_percent_group.sql spell_group 2000184 (stack_rule 3, exclusive same effect) lists 560528 with 300944, 300929, 560534 and the other raid damage-percent spells, all SPELL_AURA_MOD_DAMAGE_PERCENT_DONE (79) at effect 0, Effect 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, MiscValue 127; 560528 Effect[0] BasePoints 2 + 1 = 3 ($s1). The partner 300944 (3 %) alone reaches the ally: the stack-cap arm has two working sources.",
+      "observe_spell": 802561,
+      "caster": "ally",
+      "ally_distance": 0,
+      "critical": false,
+      "trials": 20,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "cast_power": 1360
+    },
+    {
+      "spell": 560528,
+      "name": "Infinite Horizon (stack cap)",
+      "kind": "hit_ratio",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "expected": 1.03,
+      "control": {},
+      "treatment": {
+        "learn": [
+          560528
+        ],
+        "auras": [
+          [
+            300944,
+            1
+          ]
+        ]
+      },
+      "expected_source": "data/sql/updates/pending_db_world/rev_20260922_27_raid_damage_percent_group.sql spell_group 2000184 (stack_rule 3, exclusive same effect) lists 560528 with 300944, 300929, 560534 and the other raid damage-percent spells, all SPELL_AURA_MOD_DAMAGE_PERCENT_DONE (79) at effect 0, Effect 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, MiscValue 127; 560528 Effect[0] BasePoints 2 + 1 = 3 ($s1). 560528 learned together with 300944 (both 3 %, one spell group): the ally's hit grows by the single 3 %, 1.03; summed it would read 1.0609.",
+      "observe_spell": 802561,
+      "caster": "ally",
+      "ally_distance": 0,
+      "critical": false,
+      "trials": 20,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "cast_power": 1360
+    },
+    {
+      "spell": 680971,
+      "name": "Destabilize Time: a stack gained does not extend the duration",
+      "kind": "metric_delta",
+      "variant": "no_extend",
+      "label_suffix": "no_extend",
+      "quote": "Gaining stacks does not extend the duration of the spell.",
+      "trigger_spell": 680971,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        168
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 680971,
+        "caster": "caster"
+      },
+      "before_expected": 11700,
+      "expected": 11700,
+      "tolerance": 700,
+      "wait_ms": 8000,
+      "expire_ms": 21000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 680971 DurationIndex 18 = 20000 ms ($d), StackAmount 10; AscensionChronomancerTalents.cpp GainStackOnCast adds one stack when the enemy casts. A hostile player (race 2) casts Frost Armor 168 (instant self-buff) once after the trigger, then 8000 ms pass: the debuff must have about 20000 - 8000 - the delay of the enemy cast left (about 11700 ms read at the scenario clock); an extension by the stack would leave nearly 19000."
+    },
+    {
+      "spell": 680971,
+      "name": "Destabilize Time: an enemy cast adds a stack",
+      "kind": "metric_delta",
+      "variant": "stack_gain",
+      "label_suffix": "stack_gain",
+      "quote": "increasing by $570761s1% every time they cast.",
+      "trigger_spell": 680971,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        168
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680971,
+        "caster": "caster"
+      },
+      "before_expected": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 680971 StackAmount 10 and the one-stack-per-enemy-cast script (GainStackOnCast): the debuff has 1 stack on application; the enemy casts Frost Armor 168 once after the trigger in both phases (no gate here, both reads are the same state): 2 stacks after one enemy cast, the precondition of the no_extend read."
+    },
+    {
+      "spell": 806312,
+      "name": "Infinite Keeper: Unmake on an enemy with the caster's Timerend erupts a vortex",
+      "kind": "metric_delta",
+      "variant": "keeper_erupts",
+      "label_suffix": "keeper_erupts",
+      "quote": "Using Unmake on an enemy affected by your Timerend now causes the enemy to erupt in a vortex of sand,",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 806313
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806312 Effect[0] aura 42 -> 806314 -> 806313 (SPELL_EFFECT_PERSISTENT_AREA_AURA periodic damage, EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms, radius index 14, MaxAffectedTargets 8). The caster's Timerend 572578 is cast at the dummy before Unmake in both phases; without 806312 learned the vortex aura 806313 is absent on the dummy, with it learned it is present."
+    },
+    {
+      "spell": 806312,
+      "name": "Infinite Keeper: no vortex without a Timerend on the enemy",
+      "kind": "metric_delta",
+      "variant": "keeper_no_timerend",
+      "label_suffix": "keeper_no_timerend",
+      "quote": "Using Unmake on an enemy affected by your Timerend now causes the enemy to erupt in a vortex of sand,",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 806313
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806312 Effect[0] aura 42 -> 806314 -> 806313 (SPELL_EFFECT_PERSISTENT_AREA_AURA periodic damage, EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms, radius index 14, MaxAffectedTargets 8). Control arm: Unmake with 806312 learned on an enemy that carries no Timerend: no vortex aura on the dummy."
+    },
+    {
+      "spell": 806312,
+      "name": "Infinite Keeper: another caster's Timerend does not erupt a vortex",
+      "kind": "metric_delta",
+      "variant": "keeper_other_caster",
+      "label_suffix": "keeper_other_caster",
+      "quote": "Using Unmake on an enemy affected by your Timerend now causes the enemy to erupt in a vortex of sand,",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 806313
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572578,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806312 Effect[0] aura 42 -> 806314 -> 806313 (SPELL_EFFECT_PERSISTENT_AREA_AURA periodic damage, EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms, radius index 14, MaxAffectedTargets 8). The dummy carries a Timerend 572578 it cast itself (another caster than the Chronomancer, set_aura with by dummy); the tooltip says 'your Timerend': no vortex aura."
+    },
+    {
+      "spell": 806312,
+      "name": "Infinite Keeper vortex tick (141 at spell power 0)",
+      "kind": "metric_delta",
+      "variant": "keeper_tick",
+      "label_suffix": "keeper_tick",
+      "quote": "dealing ${$806313m1+$806313ppl1)$SP*0.12} Chromatic Damage every $806313t1 sec",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 806313,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 141,
+      "tolerance": 2,
+      "wait_ms": 4800,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806313 EffectBasePoints[0] 140 (+1 = 141), EffectRealPointsPerLevel 1.5, SpellLevel 60 (no growth at level 60), DieSides 1; the tooltip token $806313ppl1 is the 1.5 per level. Largest vortex tick at spell power 0 (the tooltip's $SP*0.12 term is 0); recorded with the measured value in progress.md."
+    },
+    {
+      "spell": 806312,
+      "name": "Infinite Keeper vortex tick with 1000 spell power (261)",
+      "kind": "metric_delta",
+      "variant": "keeper_tick_sp",
+      "label_suffix": "keeper_tick_sp",
+      "quote": "dealing ${$806313m1+$806313ppl1)$SP*0.12} Chromatic Damage every $806313t1 sec",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 806313,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 261,
+      "tolerance": 2,
+      "wait_ms": 4800,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806313 EffectBasePoints[0] 140 (+1 = 141) and the tooltip term $SP*0.12: with QA Test +1000 Spell Power 10030 the largest vortex tick is 141 + 0.12 x 1000 = 261 (the same 0.12 reads as 120 on the Unmake total of unmake_total_sp)."
+    },
+    {
+      "spell": 806312,
+      "name": "Infinite Keeper vortex hits up to 8 enemies",
+      "kind": "metric_delta",
+      "variant": "keeper_cap",
+      "label_suffix": "keeper_cap",
+      "quote": "to up to $806313i enemies",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806313
+      },
+      "before_expected": 0,
+      "expected": 48,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "area_dummies": [
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        6.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806313 MaxAffectedTargets 8 ($806313i), EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms, radius index 14 = 8 yd. Ten enemies stand inside the vortex (the dummy and nine area dummies at 2 to 6 yd): at most 8 take the periodic damage, so 8 x 6 = 48 damage events of 806313 in total (60 if the cap fails)."
+    },
+    {
+      "spell": 572771,
+      "name": "Mind Melt: one stack after the first Melt Reality tick",
+      "kind": "metric_delta",
+      "variant": "mm_first",
+      "label_suffix": "mm_first",
+      "quote": "stacking $572851u times.",
+      "trigger_spell": 572835,
+      "gate_spell": 572771,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572851,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572835 Effect[1] aura 23 triggers Mind Melt 572851 every 4000 ms (StackAmount 5); 572771 adds 15000 ms to its duration (SPELLMOD_DURATION, 14999 + 1). Melt Reality (2500 ms cast) then its first tick at 4000 ms: 1 stack with 572771 learned, none without."
+    },
+    {
+      "spell": 572771,
+      "name": "Mind Melt: stacks cap at 5",
+      "kind": "metric_delta",
+      "variant": "mm_cap",
+      "label_suffix": "mm_cap",
+      "quote": "stacking $572851u times.",
+      "trigger_spell": 572835,
+      "gate_spell": 572771,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572851,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 31500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572851 StackAmount 5 ($572851u). Melt Reality 572835 ticks every 4000 ms after its 2500 ms cast: 7 ticks by 31500 ms, one stack each up to the cap; the stacks read 5, never 6 or 7."
+    },
+    {
+      "spell": 704490,
+      "name": "End of Time: five Mind Melt stacks carry 30 % (6 per stack)",
+      "kind": "metric_delta",
+      "variant": "eot_amount",
+      "label_suffix": "eot_amount",
+      "quote": "Mind Melt now also increases the target's periodic damage taken from you by $s1% per stack.",
+      "trigger_spell": 804436,
+      "gate_spell": 704490,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 572851,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572851,
+          5,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 704490 Effect[0] BasePoints 5 (+1 = 6 per stack, $s1) flat-modifies effect 0 of Mind Melt 572851 (BasePoints -1: 0 without the talent). Five stacks of 572851 set on the dummy by the caster after the learn read 30 with 704490 and 0 without."
+    },
+    {
+      "spell": 704490,
+      "name": "End of Time: the caster's periodic damage taken grows by 6 % per stack (5 stacks: 131 -> 170)",
+      "kind": "metric_delta",
+      "variant": "eot_taken",
+      "label_suffix": "eot_taken",
+      "quote": "Mind Melt now also increases the target's periodic damage taken from you by $s1% per stack.",
+      "trigger_spell": 572578,
+      "gate_spell": 704490,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 572578,
+        "target": "dummy"
+      },
+      "before_expected": 131,
+      "expected": 170,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 6500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572851,
+          5,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionChronomancerSecondary.cpp chronomancer_mind_melt_taken: the Mind Melt amount (6 x 5 stacks = 30) percent more periodic damage from the aura's caster. The largest Timerend 572578 tick (131 at level 60, spell power 0, crits off) on the dummy carrying five Mind Melt stacks cast by the Chronomancer: 131 without 704490, 131 + 30 % = 170 with it."
+    },
+    {
+      "spell": 704490,
+      "name": "End of Time: another caster's Mind Melt stacks do not boost the Chronomancer's ticks (from you)",
+      "kind": "metric_delta",
+      "variant": "eot_other_caster",
+      "label_suffix": "eot_other_caster",
+      "quote": "Mind Melt now also increases the target's periodic damage taken from you by $s1% per stack.",
+      "trigger_spell": 572578,
+      "gate_spell": 704490,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 572578,
+        "target": "dummy"
+      },
+      "before_expected": 131,
+      "expected": 131,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 6500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572851,
+          5,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Same read with the five Mind Melt stacks on the dummy cast by the dummy itself (another caster): the clause says 'from you', the Chronomancer's Timerend tick stays 131 with 704490 learned."
+    },
+    {
+      "spell": 572835,
+      "name": "Melt Reality replicates 20 % of each periodic tick to a nearby enemy (first tick 779 -> 155)",
+      "kind": "metric_delta",
+      "variant": "repl_tick",
+      "label_suffix": "repl_tick",
+      "quote": "While active, periodic damage dealt to the target is replicated for $504727s1% of the value to all enemies near them.",
+      "trigger_spell": 572835,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807570,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 155,
+      "tolerance": 1,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        4.0,
+        5.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 504727 Effect[0] BasePoints 19 (+1 = 20, $504727s1); AscensionChronomancerSecondary.cpp chronomancer_melt_periodic casts the copy 807570 (SPELL_EFFECT_SCHOOL_DAMAGE, TARGET_DEST_TARGET_ENEMY, radius index 8, MaxAffectedTargets 5) for 20 % of each periodic damage tick on a Melt Reality target; the copy cannot crit. Two more dummies stand within 5 yd of the primary dummy; Melt Reality (2500 ms cast, first tick at 4000 ms, 779 per tick at level 60: 770 + 2.20086 x 4 + 1) is read 7200 ms after the cast: the copy dealt to the first extra dummy is 20 % of 779 = 155 (integer percent of the tick)."
+    },
+    {
+      "spell": 572835,
+      "name": "Melt Reality: the copy of a Timerend tick on the target is 20 % (131 -> 26)",
+      "kind": "metric_delta",
+      "variant": "repl_timerend",
+      "label_suffix": "repl_timerend",
+      "quote": "While active, periodic damage dealt to the target is replicated for $504727s1% of the value to all enemies near them.",
+      "trigger_spell": 572578,
+      "setup_casts": [
+        572835
+      ],
+      "setup_wait_ms": 4200,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 807570,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 26,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        4.0,
+        5.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 504727 Effect[0] BasePoints 19 (+1 = 20, $504727s1); AscensionChronomancerSecondary.cpp chronomancer_melt_periodic casts the copy 807570 (SPELL_EFFECT_SCHOOL_DAMAGE, TARGET_DEST_TARGET_ENEMY, radius index 8, MaxAffectedTargets 5) for 20 % of each periodic damage tick on a Melt Reality target; the copy cannot crit. Melt Reality is cast first (its first tick is 4000 ms after its own cast completes, past this read), then Timerend 572578 (131 per tick): the largest copy on the extra dummy within 1500 ms is the first Timerend tick, 20 % of 131 = 26 (the copy of the Melt tick, 155, would read later)."
+    },
+    {
+      "spell": 572835,
+      "name": "Melt Reality: a direct hit of the caster is not replicated",
+      "kind": "metric_delta",
+      "variant": "repl_direct",
+      "label_suffix": "repl_direct",
+      "quote": "While active, periodic damage dealt to the target is replicated for $504727s1% of the value to all enemies near them.",
+      "trigger_spell": 520707,
+      "setup_casts": [
+        572835
+      ],
+      "setup_wait_ms": 4200,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807570,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "area_dummies": [
+        4.0,
+        5.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 504727 Effect[0] BasePoints 19 (+1 = 20, $504727s1); AscensionChronomancerSecondary.cpp chronomancer_melt_periodic casts the copy 807570 (SPELL_EFFECT_SCHOOL_DAMAGE, TARGET_DEST_TARGET_ENEMY, radius index 8, MaxAffectedTargets 5) for 20 % of each periodic damage tick on a Melt Reality target; the copy cannot crit. Melt Reality is on the dummy; a direct Wand of Time 520707 hit (not periodic) is read within 1500 ms, before the first Melt tick: no copy event on the extra dummy."
+    },
+    {
+      "spell": 707557,
+      "name": "Black Hole: Unmake +15 % against a slowed enemy",
+      "kind": "metric_delta",
+      "variant": "bh_unmake_slowed",
+      "label_suffix": "bh_unmake_slowed",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "trigger_spell": 804436,
+      "gate_spell": 707557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 574345,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 1000,
+      "expected": 1150,
+      "tolerance": 3,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          31589,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707557 Effect[0] aura 112 (script) misc 20007, BasePoints 14 + 1 = 15 % ($s1) on the mask Chromatic Shard, Melt Reality and Unmake; Talents.cpp:486-541 turns it into a damage-against-aura-state modifier. spell_damage_done on a base of 1000 for 574345 against the dummy slowed by Slow 31589: 1000 without 707557, 1150 with it."
+    },
+    {
+      "spell": 707557,
+      "name": "Black Hole: Melt Reality +15 % against a slowed enemy",
+      "kind": "metric_delta",
+      "variant": "bh_melt_slowed",
+      "label_suffix": "bh_melt_slowed",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "trigger_spell": 804436,
+      "gate_spell": 707557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 572835,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 1000,
+      "expected": 1150,
+      "tolerance": 3,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          31589,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707557 Effect[0] aura 112 (script) misc 20007, BasePoints 14 + 1 = 15 % ($s1) on the mask Chromatic Shard, Melt Reality and Unmake; Talents.cpp:486-541 turns it into a damage-against-aura-state modifier. spell_damage_done on a base of 1000 for 572835 against the dummy slowed by Slow 31589: 1000 without 707557, 1150 with it."
+    },
+    {
+      "spell": 707557,
+      "name": "Black Hole: Chromatic Shard +15 % against a slowed enemy",
+      "kind": "metric_delta",
+      "variant": "bh_shard_slowed",
+      "label_suffix": "bh_shard_slowed",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "trigger_spell": 804436,
+      "gate_spell": 707557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 801292,
+        "target": "dummy",
+        "periodic": false
+      },
+      "before_expected": 1000,
+      "expected": 1150,
+      "tolerance": 3,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          31589,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707557 Effect[0] aura 112 (script) misc 20007, BasePoints 14 + 1 = 15 % ($s1) on the mask Chromatic Shard, Melt Reality and Unmake; Talents.cpp:486-541 turns it into a damage-against-aura-state modifier. spell_damage_done on a base of 1000 for 801292 against the dummy slowed by Slow 31589: 1000 without 707557, 1150 with it."
+    },
+    {
+      "spell": 707557,
+      "name": "Black Hole: Unmake unchanged against a non-slowed enemy",
+      "kind": "metric_delta",
+      "variant": "bh_unmake_unslowed",
+      "label_suffix": "bh_unmake_unslowed",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "trigger_spell": 804436,
+      "gate_spell": 707557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 574345,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 1000,
+      "expected": 1000,
+      "tolerance": 3,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707557 Effect[0] aura 112 (script) misc 20007, BasePoints 14 + 1 = 15 % ($s1) on the mask Chromatic Shard, Melt Reality and Unmake; Talents.cpp:486-541 turns it into a damage-against-aura-state modifier. spell_damage_done on a base of 1000 for 574345 against the dummy not slowed: 1000 without 707557, 1000 with it."
+    },
+    {
+      "spell": 707557,
+      "name": "Black Hole: Timerend (not named) unchanged against a slowed enemy",
+      "kind": "metric_delta",
+      "variant": "bh_timerend_slowed",
+      "label_suffix": "bh_timerend_slowed",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "trigger_spell": 804436,
+      "gate_spell": 707557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 572578,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 1000,
+      "expected": 1000,
+      "tolerance": 3,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          31589,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707557 Effect[0] aura 112 (script) misc 20007, BasePoints 14 + 1 = 15 % ($s1) on the mask Chromatic Shard, Melt Reality and Unmake; Talents.cpp:486-541 turns it into a damage-against-aura-state modifier. spell_damage_done on a base of 1000 for 572578 against the dummy slowed by Slow 31589: 1000 without 707557, 1000 with it."
+    },
+    {
+      "spell": 504602,
+      "name": "Warping Reality: casting Waves of Time grants Warped Reality",
+      "kind": "metric_delta",
+      "variant": "wr_grant",
+      "label_suffix": "wr_grant",
+      "quote": "Casting Waves of Time now grants you Warped Reality for $504603d.",
+      "trigger_spell": 801277,
+      "gate_spell": 504602,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 504603
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          504603,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 504602 Effect[0] aura 42 proc trigger of 504603 (Warped Reality, DurationIndex 1 = 10000 ms); one Waves of Time cast 801277 leaves 504603 on the caster with 504602 learned and none without."
+    },
+    {
+      "spell": 504602,
+      "name": "Warping Reality: Warped Reality lasts 10 seconds",
+      "kind": "metric_delta",
+      "variant": "wr_duration",
+      "label_suffix": "wr_duration",
+      "quote": "Casting Waves of Time now grants you Warped Reality for $504603d.",
+      "trigger_spell": 801277,
+      "gate_spell": 504602,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 504603,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          504603,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 504603 DurationIndex 1 = 10000 ms ($504603d): 9500 ms remain 500 ms after the Waves of Time cast with 504602 learned, nothing without."
+    },
+    {
+      "spell": 504603,
+      "name": "Warped Reality: Unmake can be cast while moving",
+      "kind": "metric_delta",
+      "variant": "wr_unmake_moving",
+      "label_suffix": "wr_unmake_moving",
+      "quote": "Allows you to cast Unmake and Melt Reality while moving for $504603d.",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 574345
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          504603,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 504603 Effect[0] aura 313 (cast while moving) on the mask Unmake and Melt Reality (EffectSpellClassMask[1] 33554944 = 0x02000200). The caster moves forward during each cast of 574345: cast_failure reads 51 (SPELL_FAILED_MOVING = 51 means refused) without the buff and 0 with Warped Reality 504603 set in the second phase."
+    },
+    {
+      "spell": 504603,
+      "name": "Warped Reality: Melt Reality can be cast while moving",
+      "kind": "metric_delta",
+      "variant": "wr_melt_moving",
+      "label_suffix": "wr_melt_moving",
+      "quote": "Allows you to cast Unmake and Melt Reality while moving for $504603d.",
+      "trigger_spell": 572835,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572835
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          504603,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 504603 Effect[0] aura 313 (cast while moving) on the mask Unmake and Melt Reality (EffectSpellClassMask[1] 33554944 = 0x02000200). The caster moves forward during each cast of 572835: cast_failure reads 51 (SPELL_FAILED_MOVING = 51 means refused) without the buff and 0 with Warped Reality 504603 set in the second phase."
+    },
+    {
+      "spell": 504603,
+      "name": "Warped Reality: Chromatic Shard (not named) still cannot be cast while moving",
+      "kind": "metric_delta",
+      "variant": "wr_shard_control",
+      "label_suffix": "wr_shard_control",
+      "quote": "Allows you to cast Unmake and Melt Reality while moving for $504603d.",
+      "trigger_spell": 801292,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801292
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          504603,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 504603 Effect[0] aura 313 (cast while moving) on the mask Unmake and Melt Reality (EffectSpellClassMask[1] 33554944 = 0x02000200). The caster moves forward during each cast of 801292: cast_failure reads 51 (SPELL_FAILED_MOVING = 51 means refused) without the buff and 51 with Warped Reality 504603 set in the second phase."
+    },
+    {
+      "spell": 805854,
+      "name": "Crown of Power: Melt Reality ticks every 3 seconds",
+      "kind": "metric_delta",
+      "variant": "crown_period",
+      "label_suffix": "crown_period",
+      "quote": "Increases the tick rate of Melt Reality by $s1%.",
+      "trigger_spell": 572835,
+      "gate_spell": 805854,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 572835,
+        "caster": "caster",
+        "effect": 0
+      },
+      "before_expected": 4000,
+      "expected": 3000,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 37000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572835 EffectAmplitude[0] 4000 ms; 805854 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME (misc 19), BasePoints -26 + 1 = -25 % ($s1): 4000 x 0.75 = 3000 ms. The periodic effect amplitude of the Melt Reality aura on the dummy: 4000 without the talent, 3000 with it."
+    },
+    {
+      "spell": 680946,
+      "name": "Paradox: casting Melt Reality grants the Paradox aura 680947",
+      "kind": "metric_delta",
+      "variant": "pd_grant",
+      "label_suffix": "pd_grant",
+      "quote": "Casting Melt Reality now causes your next Unmake or Reverse Wound within $680947d to become instant",
+      "trigger_spell": 572835,
+      "gate_spell": 680946,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 680947
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680947,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 680946 Effect[0] aura 42 proc trigger of 680947 (DurationIndex 32 = 6000 ms): Melt Reality 572835 (2500 ms cast) leaves 680947 on the caster with 680946 learned and none without."
+    },
+    {
+      "spell": 680946,
+      "name": "Paradox: the next Unmake is instant",
+      "kind": "metric_delta",
+      "variant": "pd_instant",
+      "label_suffix": "pd_instant",
+      "quote": "Casting Melt Reality now causes your next Unmake or Reverse Wound within $680947d to become instant",
+      "trigger_spell": 804436,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 574345
+      },
+      "before_expected": 2000,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          680947,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 574345 CastingTimeIndex 5 = 2000 ms; 680947 Effect[1] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -101 + 1 = -100 % on Unmake (EffectSpellClassMask[4] 0x02000000) and Reverse Wound (mask word 5 bit 1): the calculated cast time of Unmake is 2000 ms without the aura and 0 with it (set in the second phase)."
+    },
+    {
+      "spell": 680946,
+      "name": "Paradox: the next Unmake costs 100 % less mana",
+      "kind": "metric_delta",
+      "variant": "pd_cost",
+      "label_suffix": "pd_cost",
+      "quote": "and cost $680947s1% less mana.",
+      "trigger_spell": 804436,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 574345
+      },
+      "before_expected": 165,
+      "expected": 0,
+      "tolerance": 1,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          680947,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 574345 ManaCostPercentage 12 of base mana 1376 = 165 (c0 read); 680947 Effect[0] aura 108 SPELLMOD_COST (misc 14) BasePoints -101 + 1 = -100 % ($680947s1) on Unmake: the calculated cost is 165 without the aura and 0 with it."
+    },
+    {
+      "spell": 680946,
+      "name": "Paradox: the Unmake cast consumes the aura",
+      "kind": "metric_delta",
+      "variant": "pd_consumed",
+      "label_suffix": "pd_consumed",
+      "quote": "Casting Melt Reality now causes your next Unmake or Reverse Wound within $680947d to become instant",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 680947
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680947,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "680947 is set on the caster before each phase (read 1 with no cast), then one real Unmake 574345 is cast: the aura is gone after the cast."
+    },
+    {
+      "spell": 707553,
+      "name": "Distorted Time: Decomposition lasts 3 seconds longer",
+      "kind": "metric_delta",
+      "variant": "dt_decomp",
+      "label_suffix": "dt_decomp",
+      "quote": "and increases the duration of Decomposition by $/1000;s1 sec.",
+      "trigger_spell": 802597,
+      "gate_spell": 707553,
+      "learn": [
+        92120
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 802597,
+        "caster": "caster"
+      },
+      "before_expected": 20500,
+      "expected": 23500,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 22000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 802597 DurationIndex 86 = 21000 ms; 707553 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 2999 + 1 = 3000 ms ($/1000;s1 = 3) on mask word 1 bit 0x00080000: 20500 ms remain 500 ms after the cast without the talent and 23500 with it."
+    },
+    {
+      "spell": 707553,
+      "name": "Distorted Time: Timerend's cooldown is 2 seconds shorter",
+      "kind": "metric_delta",
+      "variant": "dt_cooldown",
+      "label_suffix": "dt_cooldown",
+      "quote": "Reduces the cooldown of Timerend by $/1000;s2 sec",
+      "trigger_spell": 572578,
+      "gate_spell": 707553,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572578
+      },
+      "before_expected": 19500,
+      "expected": 17500,
+      "tolerance": 200,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572578 CategoryRecoveryTime 20000 ms (Category 887); 707553 Effect[1] aura 107 SPELLMOD_COOLDOWN (misc 11) BasePoints -2001 + 1 = -2000 ms ($/1000;s2 = 2) on mask word 4 bit 0x01000000: the cooldown read 500 ms after the cast is about 19500 ms without the talent and about 17500 ms with it."
+    },
+    {
+      "spell": 707556,
+      "name": "Warpstriker 707556: Epoch costs 5 % less",
+      "kind": "metric_delta",
+      "variant": "ws_cost_r1",
+      "label_suffix": "ws_cost_r1",
+      "quote": "Reduces the cost of your spells by $s2%",
+      "trigger_spell": 804436,
+      "gate_spell": 707556,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501779
+      },
+      "before_expected": 1,
+      "expected": 0.95,
+      "expected_ratio": 0.95,
+      "tolerance": 0.01,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707556 Effect[1] aura 108 (cost percent, school mask 127), 5 per tooltip $s2: the calculated cost of Epoch 501779 after learning 707556 is 0.95 times its cost without it (a percentage cost of base mana 1376)."
+    },
+    {
+      "spell": 707830,
+      "name": "Warpstriker 707830: Epoch costs 10 % less",
+      "kind": "metric_delta",
+      "variant": "ws_cost_r2",
+      "label_suffix": "ws_cost_r2",
+      "quote": "Reduces the cost of your spells by $s2%",
+      "trigger_spell": 804436,
+      "gate_spell": 707830,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501779
+      },
+      "before_expected": 1,
+      "expected": 0.9,
+      "expected_ratio": 0.9,
+      "tolerance": 0.01,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707830 Effect[1] aura 108 (cost percent, school mask 127), 10 per tooltip $s2: the calculated cost of Epoch 501779 after learning 707830 is 0.9 times its cost without it (a percentage cost of base mana 1376)."
+    },
+    {
+      "spell": 706046,
+      "name": "Magic Erosion: Decomposition applies Magic Erosion to the target",
+      "kind": "metric_delta",
+      "variant": "me_applies",
+      "label_suffix": "me_applies",
+      "quote": "and applies Magic Erosion to the target, increasing attackers chance to hit the target with spells by $570060s1% for $570060d.",
+      "trigger_spell": 802597,
+      "gate_spell": 706046,
+      "learn": [
+        92120
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 570060
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 706046 Effect[1] aura 42 proc trigger of 570060 (SPELL_AURA_MOD_ATTACKER_SPELL_HIT_CHANCE, DurationIndex 9 = 30000 ms) on the Decomposition mask (EffectSpellClassMask[1] 0x00080000): one Decomposition cast leaves 570060 on the dummy with 706046 learned and none without."
+    },
+    {
+      "spell": 706046,
+      "name": "Magic Erosion lasts 30 seconds",
+      "kind": "metric_delta",
+      "variant": "me_duration",
+      "label_suffix": "me_duration",
+      "quote": "and applies Magic Erosion to the target, increasing attackers chance to hit the target with spells by $570060s1% for $570060d.",
+      "trigger_spell": 802597,
+      "gate_spell": 706046,
+      "learn": [
+        92120
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 570060
+      },
+      "before_expected": 0,
+      "expected": 29500,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 570060 DurationIndex 9 = 30000 ms ($570060d): 29500 ms remain 500 ms after the Decomposition cast with 706046 learned, nothing without."
+    },
+    {
+      "spell": 706046,
+      "name": "Magic Erosion: Decomposition's tick is 10 % higher",
+      "kind": "metric_delta",
+      "variant": "me_damage",
+      "label_suffix": "me_damage",
+      "quote": "Your Decomposition now deals $s1% more damage",
+      "trigger_spell": 802597,
+      "gate_spell": 706046,
+      "learn": [
+        92120
+      ],
+      "target": "dummy",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 802597,
+        "target": "dummy"
+      },
+      "before_expected": 100,
+      "expected": 110,
+      "expected_ratio": 1.1,
+      "tolerance": 0.02,
+      "wait_ms": 4600,
+      "expire_ms": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 706046 Effect[0] aura 108 SPELLMOD_DAMAGE (misc 22 = SPELLMOD_DOT) BasePoints 9 + 1 = 10 % ($s1): the largest tick of the first 4600 ms after one Decomposition cast with 706046 learned is 1.10 times the one without it (spell penetration 823764 on the caster, crits off, no fragment)."
+    },
+    {
+      "spell": 806312,
+      "name": "Infinite Keeper vortex deals 6 ticks over its 6 seconds (one per second)",
+      "kind": "metric_delta",
+      "variant": "keeper_interval",
+      "label_suffix": "keeper_interval",
+      "quote": "dealing ${$806313m1+$806313ppl1)$SP*0.12} Chromatic Damage every $806313t1 sec",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806313,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806313 EffectAmplitude[0] 1000 ms ($806313t1): 6 vortex damage events (6000 ms / 1000 ms, one enemy) on the dummy after one Unmake with 806312 learned and the caster's Timerend on the dummy."
+    },
+    {
+      "spell": 572578,
+      "name": "Timerend's period under haste (diagnostic)",
+      "kind": "metric_delta",
+      "variant": "timerend_haste_amplitude",
+      "label_suffix": "timerend_haste_amplitude",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 572578,
+      "target": "dummy",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 572578,
+        "caster": "caster",
+        "effect": 0
+      },
+      "measure_actor": "dummy",
+      "before_expected": 1000,
+      "expected": 500,
+      "after_at_least": 1,
+      "after_at_most": 950,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 6500,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Timerend 572578 EffectAmplitude 1000 ms; with QA Test +100 Haste Rating 10033 at 5 stacks (second phase) the applied aura's effect amplitude must fall at least 5 % (950 ms or less) if haste raises the number of instances; 1000 ms means no haste effect on the period."
+    },
+    {
+      "spell": 572835,
+      "name": "Melt Reality's period under haste (diagnostic)",
+      "kind": "metric_delta",
+      "variant": "melt_haste_amplitude",
+      "label_suffix": "melt_haste_amplitude",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 572835,
+      "target": "dummy",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 572835,
+        "caster": "caster",
+        "effect": 0
+      },
+      "measure_actor": "dummy",
+      "before_expected": 4000,
+      "expected": 2000,
+      "after_at_least": 1,
+      "after_at_most": 3800,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 36500,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Melt Reality 572835 EffectAmplitude 4000 ms; with QA Test +100 Haste Rating 10033 at 5 stacks (second phase) the applied aura's effect amplitude must fall at least 5 % (3800 ms or less) if haste raises the number of instances; 4000 ms means no haste effect on the period."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
   "conditional_spells": [],
   "weapon_percent_before_flat": [],
   "passive_stat_exact_before": true,
-  "token_reads": ["known_aura_factors"],
+  "token_reads": [
+    "known_aura_factors"
+  ],
   "self_stack_bonus": [],
   "dual_target_effects": [],
   "target_aura_gates": [],
