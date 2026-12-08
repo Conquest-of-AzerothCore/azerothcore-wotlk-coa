@@ -39,6 +39,8 @@ constexpr uint8 BANK_SLOTS = GUILD_BANK_MAX_SLOTS;
 constexpr uint8 OWNER_CHARACTER = 0;
 constexpr uint8 OWNER_REALM = 1;
 
+constexpr uint32 REFUND_MAIL_MONEY_LIMIT = MAX_MONEY_AMOUNT / 2;
+
 [[nodiscard]] uint64 BankOwnerId(Player const* player, uint8 kind)
 {
     return kind == AscensionPersonalBank::REALM
@@ -1295,7 +1297,7 @@ uint32 RefundStoredMoney()
         CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
         for (uint64 left = money; left > 0;)
         {
-            uint32 const part = uint32(std::min<uint64>(left, MAX_MONEY_AMOUNT));
+            uint32 const part = uint32(std::min<uint64>(left, REFUND_MAIL_MONEY_LIMIT));
             MailDraft("Bank gold returned", body)
                 .AddMoney(part)
                 .SendMailTo(trans, MailReceiver(ObjectAccessor::FindPlayerByLowGUID(guid), guid),
