@@ -16793,7 +16793,7 @@
         "critical": false
       },
       "before_expected": 0,
-      "expected": 2146,
+      "expected": 2118,
       "wait_ms": 900,
       "dummy_distance": 8,
       "learn": [
@@ -16836,9 +16836,9 @@
         "amount": 20000,
         "hit_arm": true
       },
-      "after_at_least": 2060,
-      "after_at_most": 2230,
-      "observe_source": "First tick at +20000 spell power: m1 190 (BasePoints 189 + DieSides 1, 0.349 per level) + 0.0683 x 20000 = 1366 per tick from the spell_bonus_data dot_bonus row (rev_20261207_05, lane F F-19, mentor M-10-1 FN-W-1; the client 0.07 is cleared at load, StockCoefficientSpells). The spell-power-0 tick reads 262 (updraft_tick): 262 x (190 + 1366) / 190 = 2146; with 887004 x1.36 alone (190 + 1366) x 1.36 = 2116. Band 2060..2230 covers both; before the row the tick read 262 at +20000 (lot W p01)."
+      "after_at_least": 2100,
+      "after_at_most": 2140,
+      "observe_source": "First tick at +20000 spell power: m1 190 (BasePoints 189 + DieSides 1, 0.349 per level) + 0.0683 x 20000 = 1366 per tick from the spell_bonus_data dot_bonus row (rev_20261207_05, lane F F-19, mentor M-10-1 FN-W-1; the client 0.07 is cleared at load, StockCoefficientSpells): (190 + 1366) x 1.36 (887004) = 2116. No die roll, so the tick is fixed: r7-a read 2120 in both runs, and 2116 with the fixture's gear broken (lane F round 8: the gear's PvE power adds only those 4 to this tick). Band 2100..2140 around 2118 (mentor M-11-1 R-5) holds the row's 0.0683 and leaves out the client's 0.07, (190 + 1400) x 1.36 = 2162; the row's value is the tooltip's, a choice the PR states. Before the row the tick read 262 at +20000 (lot W p01)."
     },
     {
       "kind": "metric_delta",
@@ -19418,6 +19418,151 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "705725 Effect[0] aura 220 MOD_RATING_FROM_STAT (CR_HASTE_SPELL from Intellect), BasePoints 19 + DieSides 1 = 20% ($s1): +20 spell haste rating at the reference Intellect 101 (sibling entry haste_rating, same run, exact). Read from the server, not from the tooltip: the cast speed multiplier is 1 before and 0.980392 = 1 / 1.02 after the learn, i.e. +2.0% haste for 20 rating (10 rating per percent at level 60, an observation of this run; direction and size: haste appears, scales with the rating read in the sibling entry)."
+    },
+    {
+      "spell": 707220,
+      "name": "Thunder Wave (strike damage at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "wave_sp",
+      "label_suffix": "wave_sp",
+      "quote": "Bring lightning down upon an enemy",
+      "trigger_spell": 707220,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 707220,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 18300,
+      "after_at_least": 18200,
+      "after_at_most": 18900,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thunder Wave 707220 tooltip ${$m1+0+$spa*.65}: Effect[0] BasePoints 405 DieSides 48 (m1 406..453) plus EffectRealPointsPerLevel 1.65 x (60 - SpellLevel 44) = +26.4 (the server adds it; the tooltip writes $m1+0, text gap of M-1-5), plus 0.65 x 20000 spell power = 13000: raw 13432..13479, times the class tuning 887004 (+36%) = 18267..18331, the band's top is raw x 1.40 = 18871 (every Stormbringer landed-hit mean carries about +2% over the 1.36 model, an observation). player_spell_power 20000 raises every school; 823764 removes the dummy's partial resist and 16255 -100% removes spell crits. A coefficient of 0.55 would read at most 16250, 0.75 about 20800. Control (before) is the uncast read 0."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800099,
+      "quote": "dealing",
+      "trigger_spell": 800099,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800099,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Ride the Lightning 800099 (the blink strike at +20000 spell power)",
+      "variant": "ride_sp",
+      "label_suffix": "ride_sp",
+      "expected": 14345,
+      "after_at_least": 14300,
+      "after_at_most": 14900,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "observe_source": "Ride the Lightning 800099 tooltip ${$m3+0+$SP*.5}: raw 548 + 0.5 x 20000 = 10548, x1.36 = 14345, band top raw x 1.40 = 14767 (limit 14900)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707220,
+      "quote": "increased damage to enemies affected by",
+      "observe_spell": 707220,
+      "name": "Thunder Wave (50 percent more damage to an enemy affected by Volt)",
+      "variant": "volt_bonus",
+      "label_suffix": "volt_bonus",
+      "expected": 1.5,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "learn": [
+        707220
+      ],
+      "parts": 5,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          501409
+        ],
+        "casts_wait_ms": 1600
+      },
+      "expected_source": "Volt 501409 Effect[2] (the $504900s1 of the tooltip, same mask word 2 = 4) aura 271 MOD_DAMAGE_FROM_CASTER; 504900 Effect[0] aura 271 MOD_DAMAGE_FROM_CASTER BasePoints 49 + 1 = +50% ($504900s1) with the class mask word 2 = 4 shared by Thunder Wave 707220 (SpellFamilyFlags[2] 36): Thunder Wave hits on a dummy without and with a real Volt 501409 cast on it, 823764 on the caster, non-critical: ratio 1.5."
     }
   ],
   "player_observations": [],

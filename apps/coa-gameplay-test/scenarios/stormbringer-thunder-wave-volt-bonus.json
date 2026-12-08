@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "name": "Stormbringer Thunder Wave deals 50% more damage to a target affected by the caster's Volt",
+  "contract": "Mentor M-11-2 (lane F F-25, lot L fix note 04 item 2, claim 203): Thunder Wave 707220's tooltip says \"Deals $504900s1% increased damage to enemies affected by Volt\". 504900 \"Volt\" holds Effect[0] aura 271 MOD_DAMAGE_FROM_CASTER, BasePoints 49 + DieSides 1 = 50, class mask word 2 = 4, which Thunder Wave matches (SpellFamilyFlags[2] 36); in family 22 only Razorwind 806223 also holds that bit, and it deals no damage. Nothing applied 504900, and every Volt rank's own aura 271 is 0 with no class mask, so Thunder Wave hit a Volt target for x1.0047 (lot L, 200 trials). stormbringer_volt_damage_from_caster (a damage-taken UnitScript, ADR 0011) now multiplies a spell 504900's class mask affects by 1 + 504900's Effect[0] value while the target holds a Volt rank from the attacker; the read follows Volt's own removal and every refresh, Thunder Wave's 18 s refresh (Effect[1] 173, BasePoints 17999 + 1) included. script_spell_damage_dealt runs the registered spell damage-taken hooks on a fixed 1000 (README); a level-60 player's starter gear adds its PvE power there (AscensionPvePower.cpp: 1019 measured, 1000 at level 59 or with broken gear), so the reads are ratios to the read without Volt: 1.5 with the bonus, 1.0 without it (window +-0.003 for the integer truncation). Landed hits: Thunder Wave rolls 406..453 plus 1.65 x 16 levels = 432..479 before the done multipliers, which are the same in both arms; Reg's Test Aura 823764 removes the partial resist and Thundering Strikes 16255 at -100 removes crits, spell hit rating 10000. Four hits without and four with Volt: (plain + Volt) / plain is 2.353..2.663 with the bonus and 1.902..2.109 without it, so the 2.3..2.7 window holds every roll. Volt 501409 (the rank learned at level 58) lasts 18 s (SpellDuration 85); the last Thunder Wave lands about 4 s after it, so 15.5 s later Volt is held only by that refresh. Thunder Wave is instant, has no global cooldown and costs 22% of base mana: mana is set to 1535 before each cast.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "s",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "s",
+      "entry": 36,
+      "health": 10000000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 707220
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 501409
+    },
+    {
+      "action": "set_aura",
+      "actor": "s",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "s",
+      "spell": 16255,
+      "stacks": 1,
+      "amount": -100
+    },
+    {
+      "action": "snapshot",
+      "label": "Thunder Wave 707220 through the damage-taken hooks without Volt",
+      "actor": "s",
+      "metric": "script_spell_damage_dealt",
+      "spell": 707220,
+      "target": "dummy",
+      "save_as": "wave_hooks_plain"
+    },
+    {
+      "action": "set_power",
+      "actor": "s",
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 707220,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let Thunder Wave 1 land without Volt",
+      "ms": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "s",
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 707220,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let Thunder Wave 2 land without Volt",
+      "ms": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "s",
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 707220,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let Thunder Wave 3 land without Volt",
+      "ms": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "s",
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 707220,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let Thunder Wave 4 land without Volt",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: four Thunder Wave hits landed without Volt",
+      "actor": "s",
+      "metric": "spell_damage_count",
+      "spell": 707220,
+      "target": "dummy",
+      "equals": 4,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "s",
+      "metric": "spell_damage_total",
+      "spell": 707220,
+      "target": "dummy",
+      "save_as": "wave_plain"
+    },
+    {
+      "action": "set_power",
+      "actor": "s",
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 501409,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster's Volt 501409 is on the dummy",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 501409,
+      "caster": "s",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with the caster's Volt the damage-taken hooks raise Thunder Wave 707220 by $504900s1 = 50% over its read without Volt",
+      "actor": "s",
+      "metric": "script_spell_damage_dealt",
+      "spell": 707220,
+      "target": "dummy",
+      "ratio_to": "wave_hooks_plain",
+      "min": 1.497,
+      "max": 1.503
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Forked Lightning 582304 (no class mask bit of 504900) reads the same as Thunder Wave without Volt",
+      "actor": "s",
+      "metric": "script_spell_damage_dealt",
+      "spell": 582304,
+      "target": "dummy",
+      "ratio_to": "wave_hooks_plain",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "set_power",
+      "actor": "s",
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 707220,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let Thunder Wave 1 land on the Volt target",
+      "ms": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "s",
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 707220,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let Thunder Wave 2 land on the Volt target",
+      "ms": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "s",
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 707220,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let Thunder Wave 3 land on the Volt target",
+      "ms": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "s",
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 707220,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let Thunder Wave 4 land on the Volt target",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: four more Thunder Wave hits landed on the Volt target",
+      "actor": "s",
+      "metric": "spell_damage_count",
+      "spell": 707220,
+      "target": "dummy",
+      "equals": 8,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: landed hits: (plain + Volt) / plain is 1 + 1.5 x (432..479 / 479..432) = 2.35..2.66 with the bonus, 1.90..2.11 without it",
+      "actor": "s",
+      "metric": "spell_damage_total",
+      "spell": 707220,
+      "target": "dummy",
+      "ratio_to": "wave_plain",
+      "min": 2.3,
+      "max": 2.7
+    },
+    {
+      "action": "wait",
+      "label": "Pass Volt's own 18 s from its cast; the last Thunder Wave refreshed it to 18 s about 4 s later",
+      "ms": 15500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Thunder Wave's refresh kept the caster's Volt past its own 18 s",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 501409,
+      "caster": "s",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the 50% lasts as long as the refreshed Volt",
+      "actor": "s",
+      "metric": "script_spell_damage_dealt",
+      "spell": 707220,
+      "target": "dummy",
+      "ratio_to": "wave_hooks_plain",
+      "min": 1.497,
+      "max": 1.503
+    },
+    {
+      "action": "set_aura",
+      "actor": "s",
+      "target": "dummy",
+      "spell": 501409,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Volt is gone from the dummy",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 501409,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Volt Thunder Wave 707220 is back to its read without Volt",
+      "actor": "s",
+      "metric": "script_spell_damage_dealt",
+      "spell": 707220,
+      "target": "dummy",
+      "ratio_to": "wave_hooks_plain",
+      "min": 0.999,
+      "max": 1.001
+    }
+  ]
+}

@@ -30,6 +30,7 @@ enum StormbringerLightningSpells : uint32
     SPELL_ELECTROCUTE_FIRST_RANK = 801844,
     SPELL_VOLT_FIRST_RANK = 500928,
     SPELL_VOLT_HIGH_VOLTAGE = 500936,
+    SPELL_VOLT_DAMAGE_FROM_CASTER = 504900,
     SPELL_BODY_OF_LIGHTNING = 500041,
     SPELL_BODY_OF_LIGHTNING_DAMAGE = 800406,
     SPELL_STATIC = 803102
@@ -239,6 +240,28 @@ private:
     }
 };
 
+class stormbringer_volt_damage_from_caster : public UnitScript
+{
+public:
+    stormbringer_volt_damage_from_caster() : UnitScript("stormbringer_volt_damage_from_caster", true,
+        {UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN}) { }
+
+    void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& amount, SpellInfo const* info) override
+    {
+        if (!info || info->SpellFamilyName != 22 || amount <= 0 || !target || !attacker)
+            return;
+        SpellInfo const* bonus = sSpellMgr->GetSpellInfo(SPELL_VOLT_DAMAGE_FROM_CASTER);
+        if (!bonus || !info->IsAffected(bonus->SpellFamilyName, bonus->Effects[EFFECT_0].SpellClassMask) ||
+            !target->GetAuraOfRankedSpell(SPELL_VOLT_FIRST_RANK, attacker->GetGUID()))
+            return;
+        int32 const pct = bonus->Effects[EFFECT_0].CalcValue(attacker);
+        if (pct <= 0)
+            return;
+        uint64 const result = uint64(amount) * (100 + uint64(pct)) / 100;
+        amount = int32(std::min<uint64>(result, std::numeric_limits<int32>::max()));
+    }
+};
+
 class spell_ascension_eye_of_the_storm_pulse : public SpellScript
 {
     PrepareSpellScript(spell_ascension_eye_of_the_storm_pulse);
@@ -327,6 +350,7 @@ class aura_ascension_body_of_lightning : public AuraScript
 void AddSC_AscensionStormbringerLightning()
 {
     new stormbringer_lightning_procs();
+    new stormbringer_volt_damage_from_caster();
     new stormbringer_arm_of_thorim_static();
     new stormbringer_arm_of_thorim_static_owner();
     RegisterSpellScript(spell_ascension_eye_of_the_storm_pulse);
