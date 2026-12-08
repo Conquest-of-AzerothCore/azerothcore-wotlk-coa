@@ -20734,6 +20734,73 @@
         ]
       ],
       "observe_source": "707222 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20, mask word 1 65536 = Stormflow 572866 (EffectAmplitude 1000 ms). Stormflow cast once at Static 100 (marker 681016), without it: ticks at 1000 and 2000 ms (probe run t71 stamped 798, 1596, 2394 ms with it, then about 1000 ms again once the 3 s aura ended)."
+    },
+    {
+      "kind": "aura_tick_period",
+      "spell": 801868,
+      "name": "Orb Shock (the orb pulses every 2 sec for 16 sec)",
+      "variant": "pulse_period",
+      "label_suffix": "pulse_period",
+      "quote": "Deals ${$m1+0+$spn*0.04} Nature Damage",
+      "amplitude": [
+        801863,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 801868,
+      "on": "dummy",
+      "trigger_spell": 801802,
+      "trigger_target": "dummy",
+      "learn": [
+        801802
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "window_ms": 17500,
+      "events": 8,
+      "poll_ms": 20
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801868,
+      "name": "Orb Shock (the debuff lasts 8 sec after the orb's last pulse), end bracket",
+      "variant": "debuff_ends",
+      "label_suffix": "debuff_ends",
+      "quote": "for $d, stacking $u times.",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 801868
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 23500,
+      "expiry_wait_ms": 1000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          23300,
+          23800
+        ],
+        "expired": [
+          24300,
+          24900
+        ]
+      },
+      "observe_source": "801868 DurationIndex 31 = 8000 ms (SpellDuration.dbc). The Thunder Orb 801802 pulses Orb Shock at 0, 2000, ... 16005 ms after the cast (pulse_period probe, 9 pulses stamped by aura_tick_period), so the last application is at about 16005 ms and the debuff ends at about 24005 ms: held 500 ms before (game time 23300..23800 after the cast) and gone 500 ms after (24300..24900)."
     }
   ],
   "player_observations": [],
