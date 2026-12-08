@@ -132,7 +132,7 @@
   },
   {
     "spell": 92128,
-    "clause": "Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
+    "clause": "Unleash your wrath, dealing ${$m1+$ppl1+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
     "labels": [
       "802173 behaviour_metric_delta wrath_sp0",
       "802173 behaviour_metric_delta wrath_sp1000",
@@ -143,7 +143,17 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "a4",
-    "note": "text-align: judged on the server per-level base (Q-py-2 A)"
+    "dbc_clause": "Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 802173,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 300751,
@@ -348,12 +358,17 @@
       "301286 behaviour_hit_ratio crit_neltharion",
       "301286 behaviour_hit_ratio noncrit_explode",
       "301286 behaviour_hit_ratio crit_flare_unchanged",
-      "301286 behaviour_metric_delta crit_chance_unchanged"
+      "301286 behaviour_metric_delta crit_chance_unchanged",
+      "301286 behaviour_hit_ratio crit_echo",
+      "301286 behaviour_hit_ratio noncrit_echo",
+      "301286 behaviour_metric_delta crit_firestorm",
+      "301286 behaviour_metric_delta crit_firestorm_without",
+      "301286 behaviour_metric_delta noncrit_firestorm"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b1"
+    "source_prove": "p-ars"
   },
   {
     "spell": 301350,
@@ -440,7 +455,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "x1"
+    "source_prove": "x1",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 502056,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 502056,
@@ -452,7 +477,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "x1"
+    "source_prove": "x1",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 502056,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 502056,
@@ -466,7 +501,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "x1"
+    "source_prove": "x1",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 502056,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 502056,
@@ -478,11 +523,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "x1"
+    "source_prove": "x1",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 502056,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 502056,
-    "clause": "Direct damage dealt will break the effect.",
+    "clause": "Enough direct damage will break the effect.",
     "labels": [
       "502056 behaviour_metric_delta break_direct_large",
       "502056 behaviour_metric_delta keep_periodic",
@@ -492,7 +547,17 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "a1",
-    "note": "text-align (M-2a-1): propose \"Enough direct damage will break the effect.\" at class end"
+    "dbc_clause": "Direct damage dealt will break the effect.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 502056,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500166,
@@ -972,7 +1037,7 @@
   },
   {
     "spell": 520218,
-    "clause": "Launch into the air, dealing $520220s3 Fire damage,",
+    "clause": "Launch into the air, dealing ${$520220m3+$520220ppl3} Fire damage,",
     "labels": [
       "520218 behaviour_metric_delta launch"
     ],
@@ -980,7 +1045,18 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "a4",
-    "reason": "Q-py-2 A: server per-level value, text-align note."
+    "reason": "Q-py-2 A: server per-level value, text-align note.",
+    "dbc_clause": "Launch into the air, dealing $520220s3 Fire damage,",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 520218,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 520218,
@@ -993,7 +1069,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a4"
+    "source_prove": "a4",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 520218,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 520218,
@@ -1005,11 +1091,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p1b"
+    "source_prove": "p1b",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 520218,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 520218,
-    "clause": "Upon landing, deal $520219s2 Fire damage,",
+    "clause": "Upon landing, deal ${$520219m2+$520219ppl2} Fire damage,",
     "labels": [
       "520218 behaviour_metric_delta landing"
     ],
@@ -1017,7 +1113,18 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "a4",
-    "reason": "Q-py-2 A: server per-level value, text-align note."
+    "reason": "Q-py-2 A: server per-level value, text-align note.",
+    "dbc_clause": "Upon landing, deal $520219s2 Fire damage,",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 520218,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 520218,
@@ -1030,7 +1137,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a4"
+    "source_prove": "a4",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 520218,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 520218,
@@ -1042,7 +1159,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p1b"
+    "source_prove": "p1b",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 520218,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 520381,
@@ -1080,11 +1207,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b3"
+    "source_prove": "b3",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 520402,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520402,
-    "clause": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
+    "clause": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every 1 sec to enemies beneath you for $520404d.",
     "labels": [
       "520402 behaviour_metric_delta ticks",
       "520402 behaviour_metric_delta tick_sp0",
@@ -1096,7 +1233,18 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "d2b-1",
-    "reason": "M-2b-3: 9 ticks in 22 s and no 520403 area at 12 s (F9). Text-align candidate on the period: the tooltip reads the emitter 0.5 s ($520404T2), the area amplitude and live are 1.0 s; proposed text \"every 1 sec\"."
+    "reason": "M-2b-3: 9 ticks in 22 s and no 520403 area at 12 s (F9). Text-align candidate on the period: the tooltip reads the emitter 0.5 s ($520404T2), the area amplitude and live are 1.0 s; proposed text \"every 1 sec\".",
+    "dbc_clause": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 520402,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520485,
@@ -1121,11 +1269,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a4"
+    "source_prove": "a4",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 520488,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520488,
-    "clause": "The next fear effect used against the target will fail, using up the ward.",
+    "clause": "The next fear effect used against a warded party member will fail, using up the ward of the whole party.",
     "labels": [
       "520488 behaviour_metric_delta first_fear_fails",
       "520488 behaviour_metric_delta ward_used_up",
@@ -1135,7 +1293,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g4-ward"
+    "source_prove": "g4-ward",
+    "dbc_clause": "The next fear effect used against the target will fail, using up the ward.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 520488,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520488,
@@ -1147,7 +1316,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a4"
+    "source_prove": "a4",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 520488,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520546,
@@ -2210,12 +2389,23 @@
   },
   {
     "spell": 704275,
-    "clause": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
-    "labels": [],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "g2-sbf",
+    "clause": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done,",
+    "dbc_clause": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 704275,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
+    "labels": [],
     "claims": [
       {
         "claim": "Healing critical strikes now apply an absorption shield to allies",
@@ -2225,22 +2415,86 @@
         ]
       },
       {
-        "claim": "equal to $s1% of the healing done",
+        "claim": "equal to $s1% of the healing done,",
         "labels": [
           "704275 effect_value e0 #0",
           "704275 behaviour_metric_delta shield_share",
           "704275 behaviour_metric_delta overheal_share",
           "704275 behaviour_metric_delta absorbed_share"
         ]
-      },
-      {
-        "claim": "for $704277d",
-        "labels": [
-          "704275 behaviour_metric_delta on_at_7s",
-          "704275 behaviour_metric_delta off_at_9s",
-          "704275 spell_duration 704277 #1"
-        ]
       }
+    ]
+  },
+  {
+    "spell": 704275,
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2-sbf",
+    "clause": "plus ${$floor($704277ppl1)}",
+    "dbc_clause": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 704275,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
+    "labels": [
+      "704275 behaviour_metric_delta shield_share",
+      "704275 behaviour_metric_delta overheal_share",
+      "704275 behaviour_metric_delta absorbed_share"
+    ]
+  },
+  {
+    "spell": 704275,
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2-sbf",
+    "clause": "and 30% of your Spirit,",
+    "dbc_clause": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 704275,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
+    "labels": [
+      "704275 behaviour_metric_delta shield_share",
+      "704275 behaviour_metric_delta overheal_share",
+      "704275 behaviour_metric_delta absorbed_share"
+    ]
+  },
+  {
+    "spell": 704275,
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2-sbf",
+    "clause": "for $704277d.",
+    "dbc_clause": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 704275,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
+    "labels": [
+      "704275 behaviour_metric_delta on_at_7s",
+      "704275 behaviour_metric_delta off_at_9s",
+      "704275 spell_duration 704277 #1"
     ]
   },
   {
@@ -2608,7 +2862,9 @@
       "704823 behaviour_metric_delta refund_explode",
       "704823 behaviour_metric_delta refund_neltharion",
       "704823 behaviour_metric_delta no_refund_without_buff",
-      "704823 behaviour_metric_delta refund_rate"
+      "704823 behaviour_metric_delta refund_rate",
+      "704823 behaviour_metric_delta instant_firestorm",
+      "704823 behaviour_metric_delta cast_time_firestorm"
     ],
     "kind": "claim",
     "text_source": {
@@ -2623,7 +2879,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b10"
+    "source_prove": "p-spend"
   },
   {
     "spell": 704823,
@@ -2723,12 +2979,15 @@
       "704849 behaviour_metric_delta duration",
       "704849 behaviour_metric_delta gain_at_cap",
       "704849 behaviour_metric_delta firestorm_5",
-      "704849 behaviour_metric_delta pyre_heal_5"
+      "704849 behaviour_metric_delta pyre_heal_5",
+      "704849 behaviour_metric_delta invocation_none_0",
+      "704849 behaviour_metric_delta invocation_none_4",
+      "704849 behaviour_metric_delta invocation_none_5"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g4-a",
+    "source_prove": "p-gen",
     "reason": "F10: Blaze ticks +10% at 5 stacks."
   },
   {
@@ -2831,12 +3090,15 @@
       "704862 behaviour_metric_delta on_at_7s",
       "704862 behaviour_metric_delta off_at_9s",
       "704862 behaviour_hit_ratio healing_bonus",
-      "704862 behaviour_metric_delta gain_at_cap"
+      "704862 behaviour_metric_delta gain_at_cap",
+      "704862 behaviour_metric_delta invocation_none_0",
+      "704862 behaviour_metric_delta invocation_none_4",
+      "704862 behaviour_metric_delta invocation_none_5"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g3-a",
+    "source_prove": "p-gen",
     "reason": "F14."
   },
   {
@@ -3700,11 +3962,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a2"
+    "source_prove": "a2",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 502029,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 502029,
-    "clause": "Burn an enemy, inflicting $o Fire damage over $d.",
+    "clause": "Burn an enemy, inflicting ${$m1*7+$spfi*0.09*7} to ${$M1*7+$spfi*0.09*7} Fire damage over $d.",
     "labels": [
       "502029 behaviour_metric_delta ticks",
       "502029 behaviour_metric_delta total_sp0",
@@ -3716,11 +3988,22 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a2"
+    "source_prove": "a2",
+    "dbc_clause": "Burn an enemy, inflicting $o Fire damage over $d.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 502029,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 502029,
-    "clause": "If Ignite is dispelled it will cause ${$803455m2+$spfi*1.5} Fire damage to the dispeller.",
+    "clause": "If Ignite is dispelled it will cause ${$803455m2+$803455ppl2+$spfi*1.5} Fire damage to the dispeller.",
     "labels": [
       "502029 behaviour_metric_delta backlash_sp0",
       "502029 behaviour_metric_delta backlash_sp1000",
@@ -3731,7 +4014,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a2"
+    "source_prove": "a2",
+    "dbc_clause": "If Ignite is dispelled it will cause ${$803455m2+$spfi*1.5} Fire damage to the dispeller.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 502029,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 502029,
@@ -3743,7 +4037,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a2"
+    "source_prove": "a2",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 502029,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 570750,
@@ -4274,7 +4578,7 @@
   },
   {
     "spell": 802167,
-    "clause": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants them stun,",
+    "clause": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants nearby allies stun,",
     "labels": [
       "802167 behaviour_metric_delta self_root_burned",
       "802167 behaviour_metric_delta self_slow_burned",
@@ -4284,7 +4588,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a3"
+    "source_prove": "a3",
+    "dbc_clause": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants them stun,",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 802167,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 802167,
@@ -4301,7 +4616,17 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "g1-c1",
-    "reason": "M-2g-5, text-align: the immunity 803411 targets allies in the DBC, so a friendly player outside the party gets it too; the burn stays party and raid."
+    "reason": "M-2g-5, text-align: the immunity 803411 targets allies in the DBC, so a friendly player outside the party gets it too; the burn stays party and raid.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_05_pyromancer_client_texts.sql",
+      "commit": "7b61878cfb",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling Q-py-9 A (2026-12-07), validated at O-n / O-o (Q-py-10 B, Q-py-10b A, 2026-12-08): the client text states what the server does (rev_20261207_05_pyromancer_client_texts.sql).",
+      "spell": 802167,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 802168,

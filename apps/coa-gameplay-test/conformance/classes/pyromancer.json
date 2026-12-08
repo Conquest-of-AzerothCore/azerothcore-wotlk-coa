@@ -250,32 +250,7 @@
   ],
   "disabled_foreign_effects": [],
   "foreign_aura_grants": [],
-  "effect_overrides": [
-    {
-      "spell": 802173,
-      "effect": 0,
-      "base_points": 108,
-      "citation": "G-44 (the server follows the DBC value; the tooltip token omits the per-level points) and 802173 Dragon's Wrath Effect[0] BasePoints 8 + (level 60, MaxLevel 0, minus max(BaseLevel 10, SpellLevel 10) = 50 levels) x RealPointsPerLevel 2.0 = +100 -> 108; DieSides 1, value 109 (M-1-2c); SpellInfo.cpp:480-498"
-    },
-    {
-      "spell": 803455,
-      "effect": 1,
-      "base_points": 1050,
-      "citation": "G-44 (the server follows the DBC value; the tooltip token omits the per-level points) and 803455 Ignited Effect[1] BasePoints 110 + (level 60, MaxLevel 0, minus max(13, 13) = 47 levels) x RealPointsPerLevel 20.0 = +940 -> 1050; DieSides 1, value 1051 (M-1-2c); SpellInfo.cpp:480-498"
-    },
-    {
-      "spell": 520219,
-      "effect": 1,
-      "base_points": 114,
-      "citation": "G-44 (the server follows the DBC value; the tooltip token omits the per-level points) and 520219 Cataclysm Effect[1] BasePoints 10 + (level 60, MaxLevel 0, minus max(8, 8) = 52 levels) x RealPointsPerLevel 2.0 = +104 -> 114; DieSides 1, value 115 (M-1-2c); SpellInfo.cpp:480-498"
-    },
-    {
-      "spell": 520220,
-      "effect": 2,
-      "base_points": 130,
-      "citation": "G-44 (the server follows the DBC value; the tooltip token omits the per-level points) and 520220 Cataclysm Effect[2] BasePoints 10 + (level 60, MaxLevel 0, minus max(0, 0) = 60 levels) x RealPointsPerLevel 2.0 = +120 -> 130; DieSides 1, value 131 (M-1-2c); SpellInfo.cpp:480-498"
-    }
-  ],
+  "effect_overrides": [],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],
   "literal_tokens": [],
@@ -9454,22 +9429,26 @@
       "variant": "stack_cap",
       "label_suffix": "stack_cap",
       "quote": "stacking $707480u times.",
-      "trigger_spell": 802119,
+      "trigger_spell": 572806,
       "metric": "aura_stacks",
       "fields": {
         "spell": 707480
       },
-      "before_expected": 0,
+      "before_expected": 4,
       "expected": 5,
-      "observe_source": "DBC 707480 StackAmount 5 ($707480u). Draconic Invocation fills 5 Embers; with 4 stacks already on, 5 more gains leave 5.",
-      "after_auras": [
-        [
-          707480,
-          4,
-          "caster",
-          "caster"
-        ]
+      "observe_source": "DBC 707480 StackAmount 5 ($707480u). With 4 stacks on, two single-Ember generations (572806 twice) leave 5; without the cap they would read 6. Draconic Invocation generates none (Q-py-11 A, Pyromancer ADR 0045).",
+      "after_trigger_casts": [
+        {
+          "spell": 572806,
+          "delay_ms": 1600,
+          "target": "caster",
+          "reset_cooldown": true
+        }
       ],
+      "learn": [
+        704849
+      ],
+      "cast_in_before": false,
       "phase_auras": [
         [
           807389,
@@ -9484,20 +9463,21 @@
           "caster"
         ],
         [
-          804301,
+          707480,
           0,
           "caster",
           "caster"
         ],
         [
           707480,
-          0,
+          4,
           "caster",
           "caster"
         ]
       ],
       "void_on_cast_failure": true,
-      "wait_ms": 1000
+      "wait_ms": 1000,
+      "expire_ms": 500
     },
     {
       "spell": 704816,
@@ -65867,7 +65847,7 @@
       "kind": "metric_delta",
       "variant": "ward_used_up_caster",
       "label_suffix": "ward_used_up_caster",
-      "quote": "The next fear effect used against the target will fail, using up the ward.",
+      "quote": "The next fear effect used against a warded party member will fail, using up the ward of the whole party.",
       "trigger_spell": 520488,
       "metric": "aura",
       "fields": {
@@ -66403,6 +66383,813 @@
       ],
       "expire_ms": 500,
       "observe_source": "M-2i-9 (lane F44, live 83 of 84 windows): egg period $712290t1 5 s, so two 707110 heals in the 9.6 s after the command; a suspended egg heal gives 0."
+    },
+    {
+      "spell": 704849,
+      "kind": "metric_delta",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "trigger_spell": 802119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707480
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "learn": [
+        704849
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          707480,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Draconic Invocation at 0 Embers gives no 707480 stack",
+      "variant": "invocation_none_0",
+      "observe_source": "Owner ruling O-n Q-py-11 A (Pyromancer ADR 0045): the Embers of Draconic Invocation are not generated Embers. A single-Ember generation (572806, gain_at_cap) gives one 707480.",
+      "label_suffix": "invocation_none_0"
+    },
+    {
+      "spell": 704849,
+      "kind": "metric_delta",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "trigger_spell": 802119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707480
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "learn": [
+        704849
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          707480,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Draconic Invocation at 4 Embers gives no 707480 stack",
+      "variant": "invocation_none_4",
+      "observe_source": "Owner ruling O-n Q-py-11 A (Pyromancer ADR 0045): the Embers of Draconic Invocation are not generated Embers. A single-Ember generation (572806, gain_at_cap) gives one 707480.",
+      "label_suffix": "invocation_none_4"
+    },
+    {
+      "spell": 704849,
+      "kind": "metric_delta",
+      "quote": "Generating an Ember now increases the damage and healing of Ember spenders by $707480s1% for $707480d,",
+      "trigger_spell": 802119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707480
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "learn": [
+        704849
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          707480,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Draconic Invocation at 5 Embers gives no 707480 stack",
+      "variant": "invocation_none_5",
+      "observe_source": "Owner ruling O-n Q-py-11 A (Pyromancer ADR 0045): the Embers of Draconic Invocation are not generated Embers. A single-Ember generation (572806, gain_at_cap) gives one 707480.",
+      "label_suffix": "invocation_none_5"
+    },
+    {
+      "spell": 704862,
+      "kind": "metric_delta",
+      "quote": "Generating an Ember now increases your healing done by $680367s1% for $680367d,",
+      "trigger_spell": 802119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680367
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "learn": [
+        704862
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Draconic Invocation at 0 Embers gives no 680367 stack",
+      "variant": "invocation_none_0",
+      "observe_source": "Owner ruling O-n Q-py-11 A (Pyromancer ADR 0045): the Embers of Draconic Invocation are not generated Embers. A single-Ember generation (572806, gain_at_cap) gives one 680367.",
+      "label_suffix": "invocation_none_0"
+    },
+    {
+      "spell": 704862,
+      "kind": "metric_delta",
+      "quote": "Generating an Ember now increases your healing done by $680367s1% for $680367d,",
+      "trigger_spell": 802119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680367
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "learn": [
+        704862
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Draconic Invocation at 4 Embers gives no 680367 stack",
+      "variant": "invocation_none_4",
+      "observe_source": "Owner ruling O-n Q-py-11 A (Pyromancer ADR 0045): the Embers of Draconic Invocation are not generated Embers. A single-Ember generation (572806, gain_at_cap) gives one 680367.",
+      "label_suffix": "invocation_none_4"
+    },
+    {
+      "spell": 704862,
+      "kind": "metric_delta",
+      "quote": "Generating an Ember now increases your healing done by $680367s1% for $680367d,",
+      "trigger_spell": 802119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680367
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "learn": [
+        704862
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          680367,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Draconic Invocation at 5 Embers gives no 680367 stack",
+      "variant": "invocation_none_5",
+      "observe_source": "Owner ruling O-n Q-py-11 A (Pyromancer ADR 0045): the Embers of Draconic Invocation are not generated Embers. A single-Ember generation (572806, gain_at_cap) gives one 680367.",
+      "label_suffix": "invocation_none_5"
+    },
+    {
+      "spell": 704823,
+      "name": "Fired Up! instant_firestorm",
+      "kind": "metric_delta",
+      "variant": "instant_firestorm",
+      "label_suffix": "instant_firestorm",
+      "quote": "Your Ember spenders are now instant and have a $h% chance to refund their cost",
+      "trigger_spell": 802791,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802791
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Read 400 ms after the cast request: Firestorm 802791 is instant (DBC cast time 1500 ms). Q-py-12 A, Pyromancer ADR 0046.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 400,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "learn": [
+        802791
+      ],
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 704823,
+      "name": "Fired Up! cast_time_firestorm",
+      "kind": "metric_delta",
+      "variant": "cast_time_firestorm",
+      "label_suffix": "cast_time_firestorm",
+      "quote": "Your Ember spenders are now instant and have a $h% chance to refund their cost",
+      "trigger_spell": 802791,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802791
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Read 400 ms after the cast request: Firestorm 802791 is still casting (DBC cast time 1500 ms). Q-py-12 A, Pyromancer ADR 0046.",
+      "target": "dummy",
+      "cast_in_before": false,
+      "wait_ms": 400,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704823,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "learn": [
+        802791
+      ],
+      "destination_unit": "dummy"
+    },
+    {
+      "spell": 301286,
+      "name": "Arsonist crit_echo",
+      "kind": "hit_ratio",
+      "variant": "crit_echo",
+      "label_suffix": "crit_echo",
+      "quote": "Increases the critical damage of your Ember spenders by $s1%.",
+      "observe_spell": 567590,
+      "expected": 1.03333,
+      "learn": [
+        520937,
+        567590
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            301286,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 301286 e0 aura 108 SPELLMOD_CRIT_DAMAGE_BONUS BasePoints 9 + 1 = 10 ($s1): the 50% spell critical bonus becomes 55%, a critical hit 1.55x instead of 1.5x (+3.33%). Echo of Nozdormu is an Ember spender (Q-py-12 A, Pyromancer ADR 0046).",
+      "critical": true,
+      "cast_power": 1213,
+      "force_crit": "spell"
+    },
+    {
+      "spell": 301286,
+      "name": "Arsonist noncrit_echo",
+      "kind": "hit_ratio",
+      "variant": "noncrit_echo",
+      "label_suffix": "noncrit_echo",
+      "quote": "Increases the critical damage of your Ember spenders by $s1%.",
+      "observe_spell": 567590,
+      "expected": 1.0,
+      "learn": [
+        520937,
+        567590
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807389,
+            0
+          ],
+          [
+            807533,
+            3
+          ],
+          [
+            804301,
+            0
+          ],
+          [
+            301286,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "expected_source": "DBC 301286 e0 aura 108 SPELLMOD_CRIT_DAMAGE_BONUS BasePoints 9 + 1 = 10 ($s1): the 50% spell critical bonus becomes 55%, a critical hit 1.55x instead of 1.5x (+3.33%). Echo of Nozdormu is an Ember spender (Q-py-12 A, Pyromancer ADR 0046).",
+      "critical": false,
+      "cast_power": 1213
+    },
+    {
+      "spell": 301286,
+      "name": "Arsonist crit_firestorm",
+      "kind": "metric_delta",
+      "variant": "crit_firestorm",
+      "label_suffix": "crit_firestorm",
+      "quote": "Increases the critical damage of your Ember spenders by $s1%.",
+      "trigger_spell": 802791,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 884,
+      "observe_source": "803704 at 1000 spell power: (313 + 400) x 0.8 = 570.4; a critical hit 1.5x = 855, with Arsonist 301286 ($s1 10) 1.55x = 884. 802791 amount_sp1000 reads 570. One cast per arm: Firestorm's knockback pushes the dummy out of range over repeated casts. Q-py-12 A, Pyromancer ADR 0046.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2600,
+      "tolerance": 2,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          301286,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "learn": [
+        802791
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "player_spell_power": 1000
+    },
+    {
+      "spell": 301286,
+      "name": "Arsonist crit_firestorm_without",
+      "kind": "metric_delta",
+      "variant": "crit_firestorm_without",
+      "label_suffix": "crit_firestorm_without",
+      "quote": "Increases the critical damage of your Ember spenders by $s1%.",
+      "trigger_spell": 802791,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 855,
+      "observe_source": "803704 at 1000 spell power: (313 + 400) x 0.8 = 570.4; a critical hit 1.5x = 855, with Arsonist 301286 ($s1 10) 1.55x = 884. 802791 amount_sp1000 reads 570. One cast per arm: Firestorm's knockback pushes the dummy out of range over repeated casts. Q-py-12 A, Pyromancer ADR 0046.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2600,
+      "tolerance": 2,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          301286,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          100
+        ]
+      ],
+      "learn": [
+        802791
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "player_spell_power": 1000
+    },
+    {
+      "spell": 301286,
+      "name": "Arsonist noncrit_firestorm",
+      "kind": "metric_delta",
+      "variant": "noncrit_firestorm",
+      "label_suffix": "noncrit_firestorm",
+      "quote": "Increases the critical damage of your Ember spenders by $s1%.",
+      "trigger_spell": 802791,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 570,
+      "observe_source": "803704 at 1000 spell power: (313 + 400) x 0.8 = 570.4; a critical hit 1.5x = 855, with Arsonist 301286 ($s1 10) 1.55x = 884. 802791 amount_sp1000 reads 570. One cast per arm: Firestorm's knockback pushes the dummy out of range over repeated casts. Q-py-12 A, Pyromancer ADR 0046.",
+      "void_on_cast_failure": true,
+      "wait_ms": 2600,
+      "tolerance": 2,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          301286,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "learn": [
+        802791
+      ],
+      "target": "dummy",
+      "destination_unit": "dummy",
+      "player_spell_power": 1000
     }
   ],
   "player_observations": [],
