@@ -19847,6 +19847,104 @@
       "quote": "Killing blows extend the duration of your Unbridled Rage by $/1000;577978S1 sec.",
       "name": "807861 kill_extends",
       "observe_source": "577978 e0 177 BasePoints 499+1=500 ms on 801761; 801761 DurationIndex 31=8000 ms (Spell.dbc, /srv/coa/server-data/dbc); kill path AscensionBarbarianEvents.cpp:203-204 Fixture: void_on_cast_failure removed (the off-hand companion cast is refused 27 in every Smash, as in C2-B1 300879 and C2-B2)."
+    },
+    {
+      "spell": 573064,
+      "kind": "metric_delta",
+      "label_suffix": "ale_hits",
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "trigger_spell": 573064,
+      "learn": [
+        573064
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false,
+        "pet_auras": [
+          [
+            62531,
+            1
+          ],
+          [
+            6560,
+            1
+          ]
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 805785,
+        "target": "dummy",
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "void_on_cast_failure": true,
+      "variant": "ale_hits",
+      "quote": "Empower your Honored Ancestor's melee attacks to deal additional Frost damage scaling with your attack power.",
+      "name": "573064 ale_hits",
+      "observe_source": "code value base + 0.2 AP (AscensionBarbarianEvents.cpp:340-352); tooltip states no coefficient, so attack_power_arms (direction only)"
+    },
+    {
+      "spell": 573064,
+      "kind": "metric_delta",
+      "label_suffix": "ale_ap",
+      "tolerance": 30,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "trigger_spell": 573064,
+      "learn": [
+        573064
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false,
+        "pet_auras": [
+          [
+            62531,
+            1
+          ],
+          [
+            6560,
+            1
+          ]
+        ]
+      },
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 805785,
+        "target": "dummy",
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "void_on_cast_failure": true,
+      "attack_power_arms": {
+        "aura": 10031,
+        "wait_ms": 500,
+        "recast": true,
+        "source": "QA Test +1000 Melee and Ranged AP 10031"
+      },
+      "variant": "ale_ap",
+      "quote": "Empower your Honored Ancestor's melee attacks to deal additional Frost damage scaling with your attack power.",
+      "name": "573064 ale_ap",
+      "observe_source": "tooltip states no coefficient: direction only. The Barbarian's melee attack power is read at each proc (AscensionBarbarianEvents.cpp:339-353, base + 0.2 x AP, a local choice, not judged); the learned arm recasts at the raised attack power; largest non-critical 805785 hit of the pet on the dummy; the rank helper 573065 rolls 25..27 and the code adds 200 per 1000 attack power, so a gain of 30 is far above a flat hit's spread and far below the stated term."
     }
   ],
   "player_observations": [],
