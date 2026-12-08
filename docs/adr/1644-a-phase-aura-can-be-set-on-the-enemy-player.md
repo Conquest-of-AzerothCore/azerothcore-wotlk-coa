@@ -2,7 +2,8 @@
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08
-- **Decided by:** Stormbringer lane T brief T-D item 1 (mentor M-13-1, claim 253 design 3); shared tool change under O-12
+- **Decided by:** Stormbringer lane T brief T-D item 1 (mentor M-13-1, claim 253 design 3);
+  shared tool change under O-12
 - **Extends:** ADR 0170 (`phase_auras`), ADR 1624 (phase auras on an area dummy)
 
 ## Context

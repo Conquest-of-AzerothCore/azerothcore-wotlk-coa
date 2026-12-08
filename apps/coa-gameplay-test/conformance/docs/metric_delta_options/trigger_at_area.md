@@ -1,6 +1,7 @@
 # Trigger at area (`metric_delta` `trigger_at_area`, ADR 1649, provisional)
 
-`trigger_at_area` is an area dummy id (`area1`, `area2`, ...). The trigger cast of the entry (and only that cast) is made
+`trigger_at_area` is an area dummy id (`area1`, `area2`, ...). The trigger cast of the entry (and only that cast)
+is made
 at that creature instead of the dummy. The entry needs `area_dummies` with a creature of that id and a cast trigger
 (no `attack_swings`, no `trigger_item`); a malformed id or an id the entry does not create is refused. The contract
 says where the trigger is cast. The setup casts keep their targets (`setup_cast_targets` aims one of them at an area

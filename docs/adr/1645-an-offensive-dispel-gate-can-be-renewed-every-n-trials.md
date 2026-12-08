@@ -29,6 +29,7 @@
 ## Consequences
 
 - Absent key: unchanged scenario, model and verdict. Runemaster and Starcaller regenerate byte-identical.
-- Test: `kinds/test_offensive_dispel_resist_rate.py` `GateRenewalTests`. Doc: `docs/kinds/offensive_dispel_resist_rate.md`.
+- Test: `kinds/test_offensive_dispel_resist_rate.py` `GateRenewalTests`.
+  Doc: `docs/kinds/offensive_dispel_resist_rate.md`.
 - No Stormbringer entry proves it yet: the 373 entry needs a control arm without the gate, and a gate equal to the
   entry's `spell` is refused (lot C pass 5 decides the shape).
