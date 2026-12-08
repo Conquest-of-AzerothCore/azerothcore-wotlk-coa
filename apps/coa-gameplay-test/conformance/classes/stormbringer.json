@@ -29039,6 +29039,64 @@
       "learn": [
         801802
       ]
+    },
+    {
+      "spell": 707204,
+      "name": "Storm Barrier (Magic damage taken -25% while Lightning Cage is active)",
+      "kind": "taken_hit",
+      "variant": "cage_magic_taken",
+      "label_suffix": "cage_magic_taken",
+      "judge": "damage_ratio",
+      "expected": 0.75,
+      "quote": "your Magic Damage taken is now reduced by",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 20,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            707204
+          ],
+          "casts": [
+            [
+              560030,
+              "caster"
+            ]
+          ],
+          "auras": [
+            [
+              560030,
+              0
+            ]
+          ],
+          "refresh": true
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            707204
+          ],
+          "casts": [
+            [
+              560030,
+              "caster"
+            ]
+          ],
+          "auras": [
+            [
+              560030,
+              0
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "observe_source": "Storm Barrier 707204 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 3 (SPELLMOD_EFFECT1) BasePoints -26 + 1 = -25 ($s1) on the barrier aura of Lightning Cage 560032, which aura_ascension_lightning_cage (AscensionStormbringerTalents.cpp:803-830) adds to the owner when 560030 applies and the owner knows 707204; 560032 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN misc 126 (all schools) BasePoints -1 + 1 = 0, so the learn moves it to -25%. Light of the Naaru 41394 (Holy, fixed damage) strikes the caster once per trial after a real Lightning Cage cast, without and with the passive learned: damage ratio 0.75. Lightning Cage costs 47% of base mana (ManaCostPercentage 47): cast_power 1535 (base_mana) is set before every cage cast; without it every cage cast after the third failed SPELL_FAILED_NO_POWER (85), so no treatment trial held the barrier (lane F round 11, F-32). Repair (M-11 fix note 05 was a test error): the cage is cancelled before every trial cast of both arms (auras [560030, 0] with refresh), so each real cast runs the apply hook with the talent state of its arm; a recast over a live cage does not run it.",
+      "cast_power": 1535
     }
   ],
   "player_observations": [],
