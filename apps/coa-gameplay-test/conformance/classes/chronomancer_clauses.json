@@ -309,9 +309,16 @@
     "spell": 510236,
     "clause": "Successfully interrupting an enemy will additionally silence them for $510237d.",
     "labels": [
+      "510236 behaviour_metric_delta silence",
+      "510236 behaviour_metric_delta silence_held",
+      "510236 behaviour_metric_delta silence_gone",
+      "510236 behaviour_metric_delta silence_none",
       "510236 spell_duration 510237 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i6-lc (merged head pair)"
   },
   {
     "spell": 520042,
@@ -592,9 +599,15 @@
     "spell": 520855,
     "clause": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
     "labels": [
-      "520855 aura_duration_ms #0"
+      "520855 behaviour_metric_delta player_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i6-lc (merged head pair)",
+    "dropped_labels": [
+      "520855 aura_duration_ms #0"
+    ]
   },
   {
     "spell": 520855,
@@ -3175,9 +3188,13 @@
     "spell": 804461,
     "clause": "Transform the enemy into a baby, preventing it from acting for $520499d (8 sec vs players), damage dealt will interrupt this effect.",
     "labels": [
+      "804461 behaviour_metric_delta player_held",
       "804461 spell_duration 520499 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i6-lc (merged head pair)"
   },
   {
     "spell": 804461,
@@ -4113,8 +4130,15 @@
   {
     "spell": 806727,
     "clause": "Displaces a party or raid member and pulls them to you, dispelling root and snare effects from them.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806727 behaviour_metric_delta pull_root",
+      "806727 behaviour_metric_delta pull_snare",
+      "806727 behaviour_metric_delta pull_snare2"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i6-lc (merged head pair)"
   },
   {
     "spell": 806753,
