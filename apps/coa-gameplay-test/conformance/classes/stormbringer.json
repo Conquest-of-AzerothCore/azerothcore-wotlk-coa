@@ -8567,7 +8567,7 @@
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Arm of Thorim 567520 stun aura 570339 (DurationIndex 36 = 1000 ms, Effect[0] aura 12 MOD_STUN); High Voltage 570191 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 999 + 1 = +1000 ms ($/1000;s1 = 1 sec) on the stun spell's family flags word 2 = 16777216: with the passive the stun lasts 2000 ms. The cast takes 1000 ms (lot C observation), so the stun is held 2500 ms and gone 3800 ms after the cast start; without the passive a 1000 ms stun is already gone at 2500 ms.",
+      "observe_source": "Arm of Thorim 567520 stun aura 570339 (DurationIndex 36 = 1000 ms, Effect[0] aura 12 MOD_STUN); High Voltage 570191 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 999 + 1 = +1000 ms ($/1000;s1 = 1 sec) on the stun spell's family flags word 2 = 16777216: with the passive the stun lasts 2000 ms. The cast takes 1000 ms (lot C observation), so the stun is held 2500 ms and gone 3800 ms after the cast start; without the passive a 1000 ms stun is already gone at 2500 ms. Retimed to Static 1 (M-9-2, lot L pass 4): at Static 100 the cast takes 3000 ms since F-4 (ADR 0003), the reads were sized for the old 1000 ms cast; at Static 1 the cast takes about 1020 ms.",
       "gate_spell": 570191,
       "phase_auras": [
         [
@@ -8578,7 +8578,7 @@
         ],
         [
           803102,
-          100,
+          1,
           "caster",
           "caster"
         ]
@@ -8605,7 +8605,7 @@
       "wait_ms": 3800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Arm of Thorim 567520 stun aura 570339 (DurationIndex 36 = 1000 ms, Effect[0] aura 12 MOD_STUN); High Voltage 570191 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 999 + 1 = +1000 ms ($/1000;s1 = 1 sec) on the stun spell's family flags word 2 = 16777216: with the passive the stun lasts 2000 ms. The cast takes 1000 ms (lot C observation), so the stun is held 2500 ms and gone 3800 ms after the cast start; without the passive a 1000 ms stun is already gone at 2500 ms.",
+      "observe_source": "Arm of Thorim 567520 stun aura 570339 (DurationIndex 36 = 1000 ms, Effect[0] aura 12 MOD_STUN); High Voltage 570191 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 999 + 1 = +1000 ms ($/1000;s1 = 1 sec) on the stun spell's family flags word 2 = 16777216: with the passive the stun lasts 2000 ms. The cast takes 1000 ms (lot C observation), so the stun is held 2500 ms and gone 3800 ms after the cast start; without the passive a 1000 ms stun is already gone at 2500 ms. Retimed to Static 1 (M-9-2, lot L pass 4): at Static 100 the cast takes 3000 ms since F-4 (ADR 0003), the reads were sized for the old 1000 ms cast; at Static 1 the cast takes about 1020 ms.",
       "gate_spell": 570191,
       "phase_auras": [
         [
@@ -8616,7 +8616,7 @@
         ],
         [
           803102,
-          100,
+          1,
           "caster",
           "caster"
         ]
@@ -9497,14 +9497,15 @@
           ]
         ]
       },
-      "expected_source": "705646 Effect[0] is turned into a SPELL_AURA_DUMMY of 1 percent per Static by resource_talent_contracts (AscensionResourceTalents.cpp ResourceTalentPercentPerStack = 1; DBC Effect[0] BasePoints 0 + DieSides 1 = $s1 = 1); stormbringer_superconductor (OnSpellCalculatedTarget) multiplies the Arm of Thorim hit by 1 + Static x 1 / 100 (code is no expectation: the tooltip reads +1% per Static depleted, and Arm of Thorim 567520 depletes all Static, AscensionCustomResourceData.h:521). Arm hits at the dummy with Static 100 held (803102 set before each cast), 823764, non-critical, +20000 spell power so the stat part dominates the die, without and with 705646 learned: ratio 2.0.",
+      "expected_source": "705646 Effect[0] is turned into a SPELL_AURA_DUMMY of 1 percent per Static by resource_talent_contracts (AscensionResourceTalents.cpp ResourceTalentPercentPerStack = 1; DBC Effect[0] BasePoints 0 + DieSides 1 = $s1 = 1); stormbringer_superconductor (OnSpellCalculatedTarget) multiplies the Arm of Thorim hit by 1 + Static x 1 / 100 (code is no expectation: the tooltip reads +1% per Static depleted, and Arm of Thorim 567520 depletes all Static, AscensionCustomResourceData.h:521). Arm hits at the dummy with Static 100 held (803102 set before each cast), 823764, non-critical, +20000 spell power so the stat part dominates the die, without and with 705646 learned: ratio 2.0. Static 100 makes a 3000 ms cast (F-4), 2000 ms above the 1000 ms DBC cast time the trial wait counts, so each cast waits 1000 ms more (cast_wait_ms), as the Arm of Thorim static_1_100 entry.",
       "parts": 3,
       "learn": [
         567520
       ],
       "fixture": {
         "spell_power": 20000
-      }
+      },
+      "cast_wait_ms": 1000
     },
     {
       "kind": "hit_ratio",
@@ -9747,7 +9748,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Flux Arc 705643 (aura_stormbringer lightning procs, AscensionStormbringerLightning.cpp MarkFluxArc): a damaging hit of Forked Lightning or Arm of Thorim by a player holding 705643 casts the mark 804832 (DurationIndex 1 = 10000 ms, Effect[0] DUMMY) on the target; Effect[1] ADD_FLAT_MODIFIER SPELLMOD_DURATION BasePoints 9999 + 1 = 10000 ms is the $s2 of the tooltip (10 sec). Arm of Thorim 567520 (Static 803102 held as its CasterAuraSpell) hits the dummy: the mark is on it 1500 ms after the cast, absent without the passive.",
+      "observe_source": "Flux Arc 705643 (aura_stormbringer lightning procs, AscensionStormbringerLightning.cpp MarkFluxArc): a damaging hit of Forked Lightning or Arm of Thorim by a player holding 705643 casts the mark 804832 (DurationIndex 1 = 10000 ms, Effect[0] DUMMY) on the target; Effect[1] ADD_FLAT_MODIFIER SPELLMOD_DURATION BasePoints 9999 + 1 = 10000 ms is the $s2 of the tooltip (10 sec). Arm of Thorim 567520 (Static 803102 held as its CasterAuraSpell) hits the dummy: the mark is on it 1500 ms after the cast, absent without the passive. Retimed to Static 1 (M-9-2, lot L pass 4): at Static 100 the cast takes 3000 ms since F-4 (ADR 0003), the reads were sized for the old 1000 ms cast; at Static 1 the cast takes about 1020 ms.",
       "gate_spell": 705643,
       "phase_auras": [
         [
@@ -9758,7 +9759,7 @@
         ],
         [
           803102,
-          100,
+          1,
           "caster",
           "caster"
         ]
@@ -9923,7 +9924,7 @@
       "wait_ms": 2700,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Thorim's Gift 570173 Effect[0] aura 354 BasePoints 14 + 1 = 15% ($s1); aura_ascension_thorims_gift (AscensionStormbringerTalents.cpp) casts the patch 570174 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, Amplitude 1000 ms, DurationIndex 27 = 3000 ms) with the base points of 15% of the Arm of Thorim hit, so each second of the 3000 ms patch the enemy standing in it takes 15% of the hit. The damage of 570174 on the dummy is read over the damage of the Arm of Thorim 567520 hit (increments, zero base before), crits off (16255 -100%) and 823764, Static 100 held (CasterAuraSpell of Arm of Thorim). one tick (1000 ms) after the hit: 0.15",
+      "observe_source": "Thorim's Gift 570173 Effect[0] aura 354 BasePoints 14 + 1 = 15% ($s1); aura_ascension_thorims_gift (AscensionStormbringerTalents.cpp) casts the patch 570174 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, Amplitude 1000 ms, DurationIndex 27 = 3000 ms) with the base points of 15% of the Arm of Thorim hit, so each second of the 3000 ms patch the enemy standing in it takes 15% of the hit. The damage of 570174 on the dummy is read over the damage of the Arm of Thorim 567520 hit (increments, zero base before), crits off (16255 -100%) and 823764, Static 100 held (CasterAuraSpell of Arm of Thorim). one tick (1000 ms) after the hit: 0.15 Retimed to Static 1 (M-9-2, lot L pass 4): at Static 100 the cast takes 3000 ms since F-4 (ADR 0003), the reads were sized for the old 1000 ms cast; at Static 1 the cast takes about 1020 ms.",
       "gate_spell": 570173,
       "phase_auras": [
         [
@@ -9934,7 +9935,7 @@
         ],
         [
           803102,
-          100,
+          1,
           "caster",
           "caster"
         ],
@@ -9984,7 +9985,7 @@
       "wait_ms": 4500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Thorim's Gift 570173 Effect[0] aura 354 BasePoints 14 + 1 = 15% ($s1); aura_ascension_thorims_gift (AscensionStormbringerTalents.cpp) casts the patch 570174 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, Amplitude 1000 ms, DurationIndex 27 = 3000 ms) with the base points of 15% of the Arm of Thorim hit, so each second of the 3000 ms patch the enemy standing in it takes 15% of the hit. The damage of 570174 on the dummy is read over the damage of the Arm of Thorim 567520 hit (increments, zero base before), crits off (16255 -100%) and 823764, Static 100 held (CasterAuraSpell of Arm of Thorim). after the whole 3000 ms patch (3 ticks): 0.45",
+      "observe_source": "Thorim's Gift 570173 Effect[0] aura 354 BasePoints 14 + 1 = 15% ($s1); aura_ascension_thorims_gift (AscensionStormbringerTalents.cpp) casts the patch 570174 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, Amplitude 1000 ms, DurationIndex 27 = 3000 ms) with the base points of 15% of the Arm of Thorim hit, so each second of the 3000 ms patch the enemy standing in it takes 15% of the hit. The damage of 570174 on the dummy is read over the damage of the Arm of Thorim 567520 hit (increments, zero base before), crits off (16255 -100%) and 823764, Static 100 held (CasterAuraSpell of Arm of Thorim). after the whole 3000 ms patch (3 ticks): 0.45 Retimed to Static 1 (M-9-2, lot L pass 4): at Static 100 the cast takes 3000 ms since F-4 (ADR 0003), the reads were sized for the old 1000 ms cast; at Static 1 the cast takes about 1020 ms.",
       "gate_spell": 570173,
       "phase_auras": [
         [
@@ -9995,7 +9996,7 @@
         ],
         [
           803102,
-          100,
+          1,
           "caster",
           "caster"
         ],
