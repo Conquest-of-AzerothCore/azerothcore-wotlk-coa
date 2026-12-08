@@ -17882,6 +17882,83 @@
       "setup_target": "caster",
       "setup_wait_ms": 1800,
       "observe_source": "Raging Zephyr 725390 PERIODIC_TRIGGER_SPELL 704210 every 4000 ms from the zephyr's birth (about 1500 ms after the cast start): the owned zephyr 4078281 has cast 704210 once at about 6.6 s after the cast start (one tick at 5.5 s) and twice at about 10.6 s (ticks at 5.5 s and 9.5 s). The control phase repeats the same cast and read (the count belongs to the zephyr alive at the read), so it reads the same count."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520083,
+      "name": "Surge of Might (the aura 520084 lasts 15 sec on the ally)",
+      "variant": "aura_duration",
+      "label_suffix": "aura_duration",
+      "quote": "Emanate an aura around you for $520084d,",
+      "trigger_spell": 520083,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 520084
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14500,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1500,
+      "game_time": {
+        "after": [
+          14000,
+          15000
+        ],
+        "expired": [
+          15000,
+          16500
+        ]
+      },
+      "observe_source": "520084 DurationIndex 8 = 15000 ms ($520084d): the aura 520084 on the grouped ally is held at 14.5 s after the cast and gone by 16 s."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520083,
+      "name": "Surge of Might (Exhaustion 573255 on the caster for 60 sec)",
+      "variant": "exhaustion",
+      "label_suffix": "exhaustion",
+      "quote": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
+      "trigger_spell": 520083,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 573255
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 59000,
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 2000,
+      "game_time": {
+        "after": [
+          58600,
+          59800
+        ],
+        "expired": [
+          60200,
+          61400
+        ]
+      },
+      "observe_source": "520084 Effect[1] TRIGGER_SPELL 573255 Exhaustion, DurationIndex 3 = 60000 ms ($573255d): aura 573255 on the caster is held at 59 s after the cast and gone by 61 s."
     }
   ],
   "player_observations": [],
