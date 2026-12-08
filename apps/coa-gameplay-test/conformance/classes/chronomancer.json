@@ -20701,6 +20701,1055 @@
       "tolerance": 0,
       "wait_ms": 11000,
       "expire_ms": 500
+    },
+    {
+      "spell": 574310,
+      "name": "Time Beacon rank 1: Renewal lasts 7 s (held at 8800 ms)",
+      "kind": "metric_delta",
+      "variant": "beacon_4_held",
+      "label_suffix": "beacon_4_held",
+      "quote": "Increases the duration of effects applied by your Aeons by $/1000;s1 sec.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560355,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8800,
+      "game_time": {
+        "after": [
+          8650,
+          8999
+        ]
+      },
+      "gate_spell": 574310,
+      "expire_ms": 10500,
+      "phase_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "learn": [
+        806290
+      ],
+      "observe_source": "Aeon of Renewal 806290 (set as an aura) Effect[0] aura 354 -> Renewal 560355 (DurationIndex 27 = 3000 ms, amplitude 1000, $560355d) after the Epoch 504575 heal; Epoch casts 2000 ms (SpellCastTimes 5) on the caster (health 20000 of 500000, renewal_no_crit fixture). 574310 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 3999 + 1 = +4000 ms on class mask word 2 32768 (Renewal SpellFamilyFlags[2]): 2000 + 3000 = 5000 ms without, 9000 with. Read 8800 ms after the trigger cast starts: without the gate the effect ends about 5000 ms after it (reads 0), with the gate about 9000 ms (reads 1). The held and gone pair brackets the treatment end in (8800, 9200] ms; an end outside it fails. Author change: the before-phase Epoch grants a Sands of Time stack 804488 (DurationIndex 1 = 10000 ms, Epoch cast time -20 %), which would shorten the after-phase Epoch cast from 2000 to 1600 ms (diagnostics d2adiag5 / d2adiag7: heal 3615 ms after a Timeguard cast before, 3215 after) and end the aura 400 ms early; expire_ms 10500 lets the stack expire between the phases.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 574310,
+      "name": "Time Beacon rank 1: Renewal lasts 7 s (gone at 9200 ms)",
+      "kind": "metric_delta",
+      "variant": "beacon_4_gone",
+      "label_suffix": "beacon_4_gone",
+      "quote": "Increases the duration of effects applied by your Aeons by $/1000;s1 sec.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560355,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9200,
+      "game_time": {
+        "after": [
+          9001,
+          9500
+        ]
+      },
+      "gate_spell": 574310,
+      "expire_ms": 10500,
+      "phase_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "learn": [
+        806290
+      ],
+      "observe_source": "Aeon of Renewal 806290 (set as an aura) Effect[0] aura 354 -> Renewal 560355 (DurationIndex 27 = 3000 ms, amplitude 1000, $560355d) after the Epoch 504575 heal; Epoch casts 2000 ms (SpellCastTimes 5) on the caster (health 20000 of 500000, renewal_no_crit fixture). 574310 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 3999 + 1 = +4000 ms on class mask word 2 32768 (Renewal SpellFamilyFlags[2]): 2000 + 3000 = 5000 ms without, 9000 with. Read 9200 ms after the trigger cast starts: without the gate the effect ends about 5000 ms after it (reads 0), with the gate about 9000 ms (reads 0). The held and gone pair brackets the treatment end in (8800, 9200] ms; an end outside it fails. Author change: the before-phase Epoch grants a Sands of Time stack 804488 (DurationIndex 1 = 10000 ms, Epoch cast time -20 %), which would shorten the after-phase Epoch cast from 2000 to 1600 ms (diagnostics d2adiag5 / d2adiag7: heal 3615 ms after a Timeguard cast before, 3215 after) and end the aura 400 ms early; expire_ms 10500 lets the stack expire between the phases.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 574362,
+      "name": "Time Beacon rank 2: Renewal lasts 11 s (held at 12600 ms)",
+      "kind": "metric_delta",
+      "variant": "beacon_8_held",
+      "label_suffix": "beacon_8_held",
+      "quote": "Increases the duration of effects applied by your Aeons by $/1000;s1 sec.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560355,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 12600,
+      "game_time": {
+        "after": [
+          12450,
+          12850
+        ]
+      },
+      "gate_spell": 574362,
+      "expire_ms": 10500,
+      "phase_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "learn": [
+        806290
+      ],
+      "observe_source": "Aeon of Renewal 806290 (set as an aura) Effect[0] aura 354 -> Renewal 560355 (DurationIndex 27 = 3000 ms, amplitude 1000, $560355d) after the Epoch 504575 heal; Epoch casts 2000 ms (SpellCastTimes 5) on the caster (health 20000 of 500000, renewal_no_crit fixture). 574362 Effect[0] +8000 ms on the same mask: 5000 ms without, 13000 with. Read 12600 ms after the trigger cast starts: without the gate the effect ends about 5000 ms after it (reads 0), with the gate about 13000 ms (reads 1). The held and gone pair brackets the treatment end in (12600, 13400] ms; an end outside it fails. Author change: the before-phase Epoch grants a Sands of Time stack 804488 (DurationIndex 1 = 10000 ms, Epoch cast time -20 %), which would shorten the after-phase Epoch cast from 2000 to 1600 ms (diagnostics d2adiag5 / d2adiag7: heal 3615 ms after a Timeguard cast before, 3215 after) and end the aura 400 ms early; expire_ms 10500 lets the stack expire between the phases.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 574362,
+      "name": "Time Beacon rank 2: Renewal lasts 11 s (gone at 13400 ms)",
+      "kind": "metric_delta",
+      "variant": "beacon_8_gone",
+      "label_suffix": "beacon_8_gone",
+      "quote": "Increases the duration of effects applied by your Aeons by $/1000;s1 sec.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560355,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 13400,
+      "game_time": {
+        "after": [
+          13150,
+          13700
+        ]
+      },
+      "gate_spell": 574362,
+      "expire_ms": 10500,
+      "phase_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "learn": [
+        806290
+      ],
+      "observe_source": "Aeon of Renewal 806290 (set as an aura) Effect[0] aura 354 -> Renewal 560355 (DurationIndex 27 = 3000 ms, amplitude 1000, $560355d) after the Epoch 504575 heal; Epoch casts 2000 ms (SpellCastTimes 5) on the caster (health 20000 of 500000, renewal_no_crit fixture). 574362 Effect[0] +8000 ms on the same mask: 5000 ms without, 13000 with. Read 13400 ms after the trigger cast starts: without the gate the effect ends about 5000 ms after it (reads 0), with the gate about 13000 ms (reads 0). The held and gone pair brackets the treatment end in (12600, 13400] ms; an end outside it fails. Author change: the before-phase Epoch grants a Sands of Time stack 804488 (DurationIndex 1 = 10000 ms, Epoch cast time -20 %), which would shorten the after-phase Epoch cast from 2000 to 1600 ms (diagnostics d2adiag5 / d2adiag7: heal 3615 ms after a Timeguard cast before, 3215 after) and end the aura 400 ms early; expire_ms 10500 lets the stack expire between the phases.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706134,
+      "name": "Chronicler: Fortify Timeline extends Accelerated Recovery by 5 s more (held at 23100 ms)",
+      "kind": "metric_delta",
+      "variant": "chron_ext_held",
+      "label_suffix": "chron_ext_held",
+      "quote": "Each cast of Fortify Timeline will now extend Accelerated Recovery by an additional $/1000;s1 seconds,",
+      "trigger_spell": 807458,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 23100,
+      "game_time": {
+        "after": [
+          22950,
+          23350
+        ]
+      },
+      "gate_spell": 706134,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "setup_casts": [
+        501777
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "observe_source": "Accelerated Recovery 501777 DurationIndex = 15000 ms; Fortify Timeline 807458 Effect[1] +5000 ms ($/1000;s2), cap Effect[2] BasePoints 14999 + 1 = 15000 ms per Accelerated Recovery cast (chron_1 / ext_1 fixture: Accelerated Recovery set up 1600 ms before each next cast, power refilled). 706134 Effect[0] +5000 ms per cast ($/1000;s1): 15000 - 1600 + 5000 = 18400 ms left after Fortify Timeline without the talent, 23400 with it. Read 23100 ms after the trigger cast starts: without the gate the effect ends about 18400 ms after it (reads 0), with the gate about 23400 ms (reads 1). The held and gone pair brackets the treatment end in (23100, 23700] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706134,
+      "name": "Chronicler: Fortify Timeline extends Accelerated Recovery by 5 s more (gone at 23700 ms)",
+      "kind": "metric_delta",
+      "variant": "chron_ext_gone",
+      "label_suffix": "chron_ext_gone",
+      "quote": "Each cast of Fortify Timeline will now extend Accelerated Recovery by an additional $/1000;s1 seconds,",
+      "trigger_spell": 807458,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 23700,
+      "game_time": {
+        "after": [
+          23450,
+          24000
+        ]
+      },
+      "gate_spell": 706134,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "setup_casts": [
+        501777
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "observe_source": "Accelerated Recovery 501777 DurationIndex = 15000 ms; Fortify Timeline 807458 Effect[1] +5000 ms ($/1000;s2), cap Effect[2] BasePoints 14999 + 1 = 15000 ms per Accelerated Recovery cast (chron_1 / ext_1 fixture: Accelerated Recovery set up 1600 ms before each next cast, power refilled). 706134 Effect[0] +5000 ms per cast ($/1000;s1): 15000 - 1600 + 5000 = 18400 ms left after Fortify Timeline without the talent, 23400 with it. Read 23700 ms after the trigger cast starts: without the gate the effect ends about 18400 ms after it (reads 0), with the gate about 23400 ms (reads 0). The held and gone pair brackets the treatment end in (23100, 23700] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706134,
+      "name": "Chronicler: the Fortify Timeline cap rises from 15 s to 30 s (held at 37850 ms)",
+      "kind": "metric_delta",
+      "variant": "chron_cap_held",
+      "label_suffix": "chron_cap_held",
+      "quote": "and the maximum length that Fortify Timeline can extend Accelerated Recovery by is increased by $/1000;s2 seonds.",
+      "trigger_spell": 807458,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 37850,
+      "game_time": {
+        "after": [
+          37700,
+          38100
+        ]
+      },
+      "gate_spell": 706134,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "setup_casts": [
+        501777,
+        807458,
+        807458,
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "observe_source": "Accelerated Recovery 501777 DurationIndex = 15000 ms; Fortify Timeline 807458 Effect[1] +5000 ms ($/1000;s2), cap Effect[2] BasePoints 14999 + 1 = 15000 ms per Accelerated Recovery cast (chron_1 / ext_1 fixture: Accelerated Recovery set up 1600 ms before each next cast, power refilled). 706134 Effect[1] +15000 ms on the cap ($/1000;s2). Accelerated Recovery then three Fortify Timeline set-ups and the fourth as the trigger (6400 ms elapsed): without the talent 15000 + 15000 (capped) - 6400 = 23600; with it +10000 per cast, cap 30000: 15000 + 30000 - 6400 = 38600; an unchanged 15000 cap would give 23600, no cap 48600. Read 37850 ms after the trigger cast starts: without the gate the effect ends about 23600 ms after it (reads 0), with the gate about 38600 ms (reads 1). The held and gone pair brackets the treatment end in (37850, 39350] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706134,
+      "name": "Chronicler: the Fortify Timeline cap rises from 15 s to 30 s (gone at 39350 ms)",
+      "kind": "metric_delta",
+      "variant": "chron_cap_gone",
+      "label_suffix": "chron_cap_gone",
+      "quote": "and the maximum length that Fortify Timeline can extend Accelerated Recovery by is increased by $/1000;s2 seonds.",
+      "trigger_spell": 807458,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 39350,
+      "game_time": {
+        "after": [
+          39100,
+          39650
+        ]
+      },
+      "gate_spell": 706134,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "setup_casts": [
+        501777,
+        807458,
+        807458,
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "observe_source": "Accelerated Recovery 501777 DurationIndex = 15000 ms; Fortify Timeline 807458 Effect[1] +5000 ms ($/1000;s2), cap Effect[2] BasePoints 14999 + 1 = 15000 ms per Accelerated Recovery cast (chron_1 / ext_1 fixture: Accelerated Recovery set up 1600 ms before each next cast, power refilled). 706134 Effect[1] +15000 ms on the cap ($/1000;s2). Accelerated Recovery then three Fortify Timeline set-ups and the fourth as the trigger (6400 ms elapsed): without the talent 15000 + 15000 (capped) - 6400 = 23600; with it +10000 per cast, cap 30000: 15000 + 30000 - 6400 = 38600; an unchanged 15000 cap would give 23600, no cap 48600. Read 39350 ms after the trigger cast starts: without the gate the effect ends about 23600 ms after it (reads 0), with the gate about 38600 ms (reads 0). The held and gone pair brackets the treatment end in (37850, 39350] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706777,
+      "name": "Eternal: Accelerated Recovery lasts 6 s longer (held at 20700 ms)",
+      "kind": "metric_delta",
+      "variant": "eternal_ar_held",
+      "label_suffix": "eternal_ar_held",
+      "quote": "Increases the duration of your Accelerated Recovery by $/1000;s1 sec",
+      "trigger_spell": 501777,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 20700,
+      "game_time": {
+        "after": [
+          20550,
+          20950
+        ]
+      },
+      "gate_spell": 706777,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "observe_source": "706777 Effect[0] aura 107 SPELLMOD_DURATION +6000 ms ($/1000;s1) on Accelerated Recovery 501777 (15000 ms, instant, self): 15000 without, 21000 with. Read 20700 ms after the trigger cast starts: without the gate the effect ends about 15000 ms after it (reads 0), with the gate about 21000 ms (reads 1). The held and gone pair brackets the treatment end in (20700, 21300] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706777,
+      "name": "Eternal: Accelerated Recovery lasts 6 s longer (gone at 21300 ms)",
+      "kind": "metric_delta",
+      "variant": "eternal_ar_gone",
+      "label_suffix": "eternal_ar_gone",
+      "quote": "Increases the duration of your Accelerated Recovery by $/1000;s1 sec",
+      "trigger_spell": 501777,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 21300,
+      "game_time": {
+        "after": [
+          21050,
+          21600
+        ]
+      },
+      "gate_spell": 706777,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "observe_source": "706777 Effect[0] aura 107 SPELLMOD_DURATION +6000 ms ($/1000;s1) on Accelerated Recovery 501777 (15000 ms, instant, self): 15000 without, 21000 with. Read 21300 ms after the trigger cast starts: without the gate the effect ends about 15000 ms after it (reads 0), with the gate about 21000 ms (reads 0). The held and gone pair brackets the treatment end in (20700, 21300] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706109,
+      "name": "Reverse Wound extends Accelerated Recovery by 2 s (held at 15000 ms)",
+      "kind": "metric_delta",
+      "variant": "rw_ext_held",
+      "label_suffix": "rw_ext_held",
+      "quote": "Reverse Wound now extends the duration of Accelerated Recovery by $/1000;804679s1 sec.",
+      "trigger_spell": 572628,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 15000,
+      "game_time": {
+        "after": [
+          14850,
+          15250
+        ]
+      },
+      "gate_spell": 706109,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "setup_casts": [
+        501777
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "observe_source": "rw_extend fixture: Accelerated Recovery 1600 ms before Reverse Wound 572628 (cast 2500 ms); with 706109 it triggers 804679 (+2000 ms, $/1000;804679s1) at the cast end: 15000 - 1600 = 13400 ms left without, 15400 with. Read 15000 ms after the trigger cast starts: without the gate the effect ends about 13400 ms after it (reads 0), with the gate about 15400 ms (reads 1). The held and gone pair brackets the treatment end in (15000, 15800] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706109,
+      "name": "Reverse Wound extends Accelerated Recovery by 2 s (gone at 15800 ms)",
+      "kind": "metric_delta",
+      "variant": "rw_ext_gone",
+      "label_suffix": "rw_ext_gone",
+      "quote": "Reverse Wound now extends the duration of Accelerated Recovery by $/1000;804679s1 sec.",
+      "trigger_spell": 572628,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 15800,
+      "game_time": {
+        "after": [
+          15550,
+          16100
+        ]
+      },
+      "gate_spell": 706109,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "setup_casts": [
+        501777
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "observe_source": "rw_extend fixture: Accelerated Recovery 1600 ms before Reverse Wound 572628 (cast 2500 ms); with 706109 it triggers 804679 (+2000 ms, $/1000;804679s1) at the cast end: 15000 - 1600 = 13400 ms left without, 15400 with. Read 15800 ms after the trigger cast starts: without the gate the effect ends about 13400 ms after it (reads 0), with the gate about 15400 ms (reads 0). The held and gone pair brackets the treatment end in (15000, 15800] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804441,
+      "name": "Timeguard lasts 120 s",
+      "kind": "metric_delta",
+      "variant": "timeguard_lasts",
+      "label_suffix": "timeguard_lasts",
+      "quote": "Place a magical guard on an ally for $d,",
+      "trigger_spell": 804441,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804441,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 119000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          118850,
+          119250
+        ],
+        "expired": [
+          120750,
+          121300
+        ]
+      },
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "observe_source": "Spell.dbc 804441 DurationIndex = 120000 ms ($d), instant; no hit is taken, so no charge is spent (big_hit fixture without the strike). Read with no cast (0), 119000 ms after the cast starts (1) and 121000 ms after it (0): the end lies in (119000, 121000] ms against the stated 120000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807458,
+      "name": "Fortify Timeline extends Accelerated Recovery by 5 s",
+      "kind": "metric_delta",
+      "variant": "fort_ext_1",
+      "label_suffix": "fort_ext_1",
+      "quote": "and extending the duration of Accelerated Recovery on them by $/1000;s2 sec.",
+      "trigger_spell": 807458,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 18100,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          17950,
+          18350
+        ],
+        "expired": [
+          18450,
+          19000
+        ]
+      },
+      "expire_ms": 500,
+      "gate_spell": 807458,
+      "cast_power": 1376,
+      "setup_casts": [
+        501777
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "observe_source": "Accelerated Recovery 501777 DurationIndex = 15000 ms; Fortify Timeline 807458 Effect[1] +5000 ms ($/1000;s2), cap Effect[2] BasePoints 14999 + 1 = 15000 ms per Accelerated Recovery cast (chron_1 / ext_1 fixture: Accelerated Recovery set up 1600 ms before each next cast, power refilled). One Fortify Timeline 1600 ms after Accelerated Recovery: 13400 + 5000 = 18400 ms left; unextended it would end at 13400. Read with no cast (0), 18100 ms after the cast starts (1) and 18700 ms after it (0): the end lies in (18100, 18700] ms against the stated 18400 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807458,
+      "name": "Two Fortify Timeline casts extend Accelerated Recovery by 10 s",
+      "kind": "metric_delta",
+      "variant": "fort_ext_2",
+      "label_suffix": "fort_ext_2",
+      "quote": "and extending the duration of Accelerated Recovery on them by $/1000;s2 sec.",
+      "trigger_spell": 807458,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 21500,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          21350,
+          21750
+        ],
+        "expired": [
+          21850,
+          22400
+        ]
+      },
+      "expire_ms": 500,
+      "gate_spell": 807458,
+      "cast_power": 1376,
+      "setup_casts": [
+        501777,
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "observe_source": "Accelerated Recovery 501777 DurationIndex = 15000 ms; Fortify Timeline 807458 Effect[1] +5000 ms ($/1000;s2), cap Effect[2] BasePoints 14999 + 1 = 15000 ms per Accelerated Recovery cast (chron_1 / ext_1 fixture: Accelerated Recovery set up 1600 ms before each next cast, power refilled). Accelerated Recovery, one Fortify Timeline set-up, the second as the trigger (3200 ms elapsed): 15000 + 10000 - 3200 = 21800 ms left. Read with no cast (0), 21500 ms after the cast starts (1) and 22100 ms after it (0): the end lies in (21500, 22100] ms against the stated 21800 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807458,
+      "name": "Fortify Timeline extension stops at 15 s per Accelerated Recovery",
+      "kind": "metric_delta",
+      "variant": "fort_cap_4",
+      "label_suffix": "fort_cap_4",
+      "quote": "Each cast of Accelerated Recovery can be extended by up to $/1000;s3 sec.",
+      "trigger_spell": 807458,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 23100,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          22950,
+          23350
+        ],
+        "expired": [
+          23850,
+          24400
+        ]
+      },
+      "expire_ms": 500,
+      "gate_spell": 807458,
+      "cast_power": 1376,
+      "setup_casts": [
+        501777,
+        807458,
+        807458,
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "observe_source": "Accelerated Recovery 501777 DurationIndex = 15000 ms; Fortify Timeline 807458 Effect[1] +5000 ms ($/1000;s2), cap Effect[2] BasePoints 14999 + 1 = 15000 ms per Accelerated Recovery cast (chron_1 / ext_1 fixture: Accelerated Recovery set up 1600 ms before each next cast, power refilled). Accelerated Recovery, three Fortify Timeline set-ups, the fourth as the trigger (6400 ms elapsed): 15000 + 15000 (cap) - 6400 = 23600 ms; uncapped 28600. Read with no cast (0), 23100 ms after the cast starts (1) and 24100 ms after it (0): the end lies in (23100, 24100] ms against the stated 23600 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807458,
+      "name": "A new Accelerated Recovery cast can be extended again",
+      "kind": "metric_delta",
+      "variant": "fort_fresh",
+      "label_suffix": "fort_fresh",
+      "quote": "Each cast of Accelerated Recovery can be extended by up to $/1000;s3 sec.",
+      "trigger_spell": 807458,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 18100,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          17950,
+          18350
+        ],
+        "expired": [
+          18450,
+          19000
+        ]
+      },
+      "expire_ms": 500,
+      "gate_spell": 807458,
+      "cast_power": 1376,
+      "setup_casts": [
+        501777,
+        807458,
+        807458,
+        807458,
+        807458,
+        501777
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "observe_source": "Accelerated Recovery 501777 DurationIndex = 15000 ms; Fortify Timeline 807458 Effect[1] +5000 ms ($/1000;s2), cap Effect[2] BasePoints 14999 + 1 = 15000 ms per Accelerated Recovery cast (chron_1 / ext_1 fixture: Accelerated Recovery set up 1600 ms before each next cast, power refilled). Accelerated Recovery, four Fortify Timeline (cap spent), a new Accelerated Recovery, then Fortify Timeline (9600 ms elapsed, the new cast at 8000): 15000 - 1600 + 5000 = 18400 ms left; a cap carried over from the first cast would leave 13400. Read with no cast (0), 18100 ms after the cast starts (1) and 18700 ms after it (0): the end lies in (18100, 18700] ms against the stated 18400 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806290,
+      "name": "Aeon of Renewal: Epoch heals again over 3 s (Renewal) (held at 4850 ms)",
+      "kind": "metric_delta",
+      "variant": "renewal_lasts_held",
+      "label_suffix": "renewal_lasts_held",
+      "quote": "and Epoch now heals for an additional 75% of the amount healed over $560355d.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560355,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4850,
+      "game_time": {
+        "after": [
+          4700,
+          4999
+        ]
+      },
+      "expire_ms": 10500,
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "learn": [
+        806290
+      ],
+      "after_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Aeon of Renewal 806290 (set as an aura) Effect[0] aura 354 -> Renewal 560355 (DurationIndex 27 = 3000 ms, amplitude 1000, $560355d) after the Epoch 504575 heal; Epoch casts 2000 ms (SpellCastTimes 5) on the caster (health 20000 of 500000, renewal_no_crit fixture). Before phase without Aeon of Renewal (no Renewal), after phase with it: Renewal on the caster from the heal at 2000 ms to 5000 ms. Read 4850 ms after the trigger cast starts: without the gate the effect ends about 0 ms after it (reads 0), with the gate about 5000 ms (reads 1). The held and gone pair brackets the treatment end in (4850, 5150] ms; an end outside it fails. Author change: the before-phase Epoch grants a Sands of Time stack 804488 (DurationIndex 1 = 10000 ms, Epoch cast time -20 %), which would shorten the after-phase Epoch cast from 2000 to 1600 ms (diagnostics d2adiag5 / d2adiag7: heal 3615 ms after a Timeguard cast before, 3215 after) and end the aura 400 ms early; expire_ms 10500 lets the stack expire between the phases.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806290,
+      "name": "Aeon of Renewal: Epoch heals again over 3 s (Renewal) (gone at 5150 ms)",
+      "kind": "metric_delta",
+      "variant": "renewal_lasts_gone",
+      "label_suffix": "renewal_lasts_gone",
+      "quote": "and Epoch now heals for an additional 75% of the amount healed over $560355d.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560355,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5150,
+      "game_time": {
+        "after": [
+          5001,
+          5450
+        ]
+      },
+      "expire_ms": 10500,
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "learn": [
+        806290
+      ],
+      "after_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Aeon of Renewal 806290 (set as an aura) Effect[0] aura 354 -> Renewal 560355 (DurationIndex 27 = 3000 ms, amplitude 1000, $560355d) after the Epoch 504575 heal; Epoch casts 2000 ms (SpellCastTimes 5) on the caster (health 20000 of 500000, renewal_no_crit fixture). Before phase without Aeon of Renewal (no Renewal), after phase with it: Renewal on the caster from the heal at 2000 ms to 5000 ms. Read 5150 ms after the trigger cast starts: without the gate the effect ends about 0 ms after it (reads 0), with the gate about 5000 ms (reads 0). The held and gone pair brackets the treatment end in (4850, 5150] ms; an end outside it fails. Author change: the before-phase Epoch grants a Sands of Time stack 804488 (DurationIndex 1 = 10000 ms, Epoch cast time -20 %), which would shorten the after-phase Epoch cast from 2000 to 1600 ms (diagnostics d2adiag5 / d2adiag7: heal 3615 ms after a Timeguard cast before, 3215 after) and end the aura 400 ms early; expire_ms 10500 lets the stack expire between the phases.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520188,
+      "name": "Buy Time banishes the enemy for 6 s",
+      "kind": "metric_delta",
+      "variant": "buytime_lasts",
+      "label_suffix": "buytime_lasts",
+      "quote": "banishing them for $520186d, making them invulnerable to all effects but unable to move.",
+      "trigger_spell": 520188,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 520186,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 5700,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          5550,
+          5950
+        ],
+        "expired": [
+          6050,
+          6600
+        ]
+      },
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Buy Time 520188 (instant) Effect[1] 64 TRIGGER_SPELL -> 520186 at the destination (TargetA 87, radius index 14); 520186 DurationIndex 32 = 6000 ms ($520186d), aura 40 school immunity and aura 12 stun on the dummy. Read with no cast (0), 5700 ms after the cast starts (1) and 6300 ms after it (0): the end lies in (5700, 6300] ms against the stated 6000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 561310,
+      "name": "Desynchronization: Resynchronization starts when Desynchronization ends",
+      "kind": "metric_delta",
+      "variant": "resync_start",
+      "label_suffix": "resync_start",
+      "quote": "Upon removal, they are resynced, preventing them from regenerating their health for $561388d.",
+      "trigger_spell": 561310,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 561388,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 6950,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 1,
+      "game_time": {
+        "after": [
+          6800,
+          7200
+        ],
+        "expired": [
+          7300,
+          7850
+        ]
+      },
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Desynchronization 561310 casts 1250 ms (SpellCastTimes 206), DurationIndex 32 = 6000 ms on the dummy; aura_ascension_desynchronization::End casts Resynchronization 561388 at removal (AscensionChronomancerSecondary.cpp:241-249): starts 7250 ms after the cast start. Read with no cast (0), 6950 ms after the cast starts (0) and 7550 ms after it (1): the end lies in (6950, 7550] ms against the stated 7250 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 561310,
+      "name": "Resynchronization lasts 6 s",
+      "kind": "metric_delta",
+      "variant": "resync_lasts",
+      "label_suffix": "resync_lasts",
+      "quote": "Upon removal, they are resynced, preventing them from regenerating their health for $561388d.",
+      "trigger_spell": 561310,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 561388,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 12950,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          12800,
+          13200
+        ],
+        "expired": [
+          13300,
+          13850
+        ]
+      },
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "561388 DurationIndex 32 = 6000 ms ($561388d), applied at 7250 ms: ends 13250 ms after the Desynchronization cast start. Read with no cast (0), 12950 ms after the cast starts (1) and 13550 ms after it (0): the end lies in (12950, 13550] ms against the stated 13250 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806296,
+      "name": "Ripple channels for 5 s",
+      "kind": "metric_delta",
+      "variant": "ripple_lasts",
+      "label_suffix": "ripple_lasts",
+      "quote": "Channel for up to $d.",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 806296,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 4750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4600,
+          4999
+        ],
+        "expired": [
+          5001,
+          5550
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 806296 DurationIndex = 5000 ms ($d) channel, instant start (heal_full fixture). Read with no cast (0), 4750 ms after the cast starts (1) and 5250 ms after it (0): the end lies in (4750, 5250] ms against the stated 5000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806290,
+      "name": "Aeon of Renewal: Renewal heals 75% of the Epoch heal in total (3 ticks of 25%)",
+      "kind": "metric_delta",
+      "variant": "renewal_total",
+      "label_suffix": "renewal_total",
+      "quote": "and Epoch now heals for an additional 75% of the amount healed over $560355d.",
+      "trigger_spell": 504575,
+      "gate_spell": 806290,
+      "gate_timing": "start",
+      "target": "caster",
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "learn": [
+        806290
+      ],
+      "after_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560355
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 560355
+            },
+            "source": "Renewal 560355 ticks on the caster"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 504575
+            },
+            "source": "Epoch heal 504575 on the caster, including overhealing (none at 20000 of 500000)"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "expected": 0.75,
+            "tolerance": 0.01,
+            "source": "806290 text: an additional 75% of the amount healed over $560355d; Q-ch-1 = B: 3 ticks (DurationIndex 27 = 3000 ms, amplitude 1000) of 25% (806290 Effect[0] BasePoints 24 + 1)"
+          }
+        ]
+      },
+      "observe_source": "Aeon of Renewal set as an aura in the after phase only; one Epoch 504575 (2000 ms cast) at the damaged caster; Renewal 560355: 0 ticks without the Aeon, 3 with it, their total 0.75 of the Epoch heal."
     }
   ],
   "player_observations": [],
