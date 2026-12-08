@@ -170,14 +170,10 @@ void ApplyEpochAeon(Player* player, Unit* target, uint32 healing, uint32 healing
         return;
     if (player->HasAura(RenewalAeon))
     {
-        SpellInfo const* info = sSpellMgr->GetSpellInfo(Renewal);
-        if (!info)
-            return;
-        int32 duration = player->CalcSpellDuration(info);
-        player->ApplySpellMod(Renewal, SPELLMOD_DURATION, duration);
-        uint32 ticks = std::max(1, duration / int32(std::max(1u, info->Effects[EFFECT_0].Amplitude)));
-        int32 tick = int32(std::min<uint64>(uint64(healing) * 75 / 100 / ticks, INT32_MAX));
-        player->CastCustomSpell(Renewal, SPELLVALUE_BASE_POINT0, tick, target, true);
+        uint64 tick = uint64(healing) * uint64(std::max(0, Amount(RenewalAeon))) / 100;
+        if (tick)
+            player->CastCustomSpell(Renewal, SPELLVALUE_BASE_POINT0,
+                int32(std::min<uint64>(tick, INT32_MAX)), target, true);
     }
     else if (player->HasAura(ProtectionAeon))
     {
@@ -453,7 +449,7 @@ void ApplyTimeContracts(SpellInfo* info)
     }
     if (info->Id == Renewal)
         info->AttributesCu |= SPELL_ATTR0_CU_AURA_CANNOT_BE_SAVED;
-    if (info->Id == OvercorrectionHeal)
+    if (info->Id == OvercorrectionHeal || info->Id == Renewal)
         info->AscensionInheritsResolvedAmount = true;
     if (info->Id == Protection)
         info->AscensionInheritsPowerScaling = true;
