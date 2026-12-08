@@ -1257,7 +1257,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c2-c2-b3-fin3",
-    "reason": "Unbridled Rage with the talent: 7 hits of 560932 on a dummy over the aura, and 5 hits at most with six units in range, both runs. 7 ticks (6 s aura plus the talent 1 s, designs-m10 D-m10-3); the spell_duration 560933 alert (7000 against 6000) stays a class-report reason, no owner card. The readback label 561359 spell_duration 560933 #2 (7000 against 6000: the granting talent's own +1000 ms duration modifier is not modelled, D-m10-3 / M-10-5; live windows end at 7 s) cannot be read by the tool and is dropped (precedent: row 358 in I-9b, rows 57 81 143 148 in I-9a); whirl_ticks 7 ticks and whirl_target_cap carry the claim."
+    "reason": "Unbridled Rage with the talent: 7 hits of 560932 on a dummy over the aura, and 5 hits at most with six units in range, both runs. 7 ticks (6 s aura plus the talent 1 s, designs-m10 D-m10-3); the spell_duration 560933 alert (7000 against 6000) stays a class-report reason, no owner card. The readback label 561359 spell_duration 560933 #2 (7000 against 6000: the granting talent's own +1000 ms duration modifier is not modelled, D-m10-3 / M-10-5; live windows end at 7 s) cannot be read by the tool and is dropped (precedent: row 358 in I-9b, rows 57 81 143 148 in I-9a); whirl_ticks 7 ticks and whirl_target_cap carry the claim. The readback label 561359 spell_duration 560933 #2 (6000 expected, 7000 read in the c0 base) is dropped (C-112, D-m10-3 / M-10-5: the 7th tick is Brutality 561359 itself adding 1000 ms, no defect); whirl_ticks and whirl_target_cap carry the claim."
   },
   {
     "spell": 561360,
