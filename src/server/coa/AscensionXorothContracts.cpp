@@ -682,7 +682,23 @@ class xoroth_scaling : public UnitScript
     void OnPeriodicDamageResult(Unit* target, Unit* caster, uint32 damage, SpellInfo const* info) override
     {
         Player* player = Owner(caster);
-        if (player && target && player->HasAura(802619) && Named(info, 806965))
+        if (!player || !target || !info || !Named(info, 806965))
+            return;
+        auto& state = State(player);
+        if (state.mawTickTarget == target->GetGUID() && state.mawTickSpell == info->Id)
+        {
+            state.mawTickTarget.Clear();
+            state.mawTickSpell = 0;
+            if (state.mawDeferredDetonate)
+            {
+                uint64 total = state.mawDeferredDamage + damage;
+                state.mawDeferredDamage = 0;
+                state.mawDeferredDetonate = false;
+                DetonateMaw(player, target, total);
+                return;
+            }
+        }
+        if (player->HasAura(802619))
             if (Aura* aura = target->GetAura(info->Id, player->GetGUID()))
                 aura->SetScriptValue(802619, aura->GetScriptValue(802619) + damage);
     }

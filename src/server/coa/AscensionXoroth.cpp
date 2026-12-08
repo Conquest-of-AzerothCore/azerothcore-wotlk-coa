@@ -156,6 +156,17 @@ void Copy(Unit* caster, Unit* target, uint32 id, uint32 amount)
     if (caster && target && target->IsAlive() && amount)
         caster->CastCustomSpell(id, SPELLVALUE_BASE_POINT0, int32(std::min<uint32>(amount, INT32_MAX)), target, true);
 }
+void DetonateMaw(Player* player, Unit* center, uint64 periodicDamage)
+{
+    if (!player || !center || !player->HasAura(802619))
+        return;
+    uint64 amount = periodicDamage * std::max(0, Amount(802619)) / 100;
+    if (!amount)
+        return;
+    for (Unit* target : Nearby(center, 8))
+        if (player->IsValidAttackTarget(target))
+            Copy(player, target, 802620, uint32(std::min<uint64>(INT32_MAX, amount)));
+}
 void Gain(Player* player, uint32 count)
 {
     if (!player || !player->IsAlive() || !count)
@@ -276,7 +287,8 @@ void Refresh(Player* player)
             {
                 int32 apBonus = int32(std::max(0.0f, player->GetTotalAttackPowerValue(BASE_ATTACK)));
                 int32 stamBonus = int32(std::max(0.0f, std::floor(player->GetStat(STAT_STAMINA) * 0.75f)));
-                bool wasFullHealth = pet->GetHealth() >= pet->GetMaxHealth();
+                uint32 prevHealth = pet->GetHealth();
+                bool wasFullHealth = prevHealth >= pet->GetMaxHealth();
                 if (AuraEffect* apEff = scaling->GetEffect(EFFECT_0); apEff && apEff->GetAmount() != apBonus)
                     apEff->ChangeAmount(apBonus);
                 if (AuraEffect* stamEff = scaling->GetEffect(EFFECT_1); stamEff && stamEff->GetAmount() != stamBonus)
@@ -284,6 +296,8 @@ void Refresh(Player* player)
                     stamEff->ChangeAmount(stamBonus);
                     if (wasFullHealth)
                         pet->SetFullHealth();
+                    else
+                        pet->SetHealth(std::min(prevHealth, pet->GetMaxHealth()));
                 }
             }
             PetLevelInfo const* levelInfo = sObjectMgr->GetPetLevelInfo(pet->GetEntry(), pet->GetLevel());
@@ -300,11 +314,18 @@ void Refresh(Player* player)
             pet->ToggleAutocast(sSpellMgr->GetSpellInfo(800444), false);
             pet->removeSpell(800444, false);
         }
+        if (state.impGuid != pet->GetGUID())
+        {
+            state.impGuid = pet->GetGUID();
+            state.impInitMask = 0;
+        }
         bool learned = false;
-        auto ensurePetSpell = [&](uint32 id) {
+        auto ensurePetSpell = [&](uint8 bit) {
+            uint32 id = GreaterImpSpells[bit];
             if (!pet->HasSpell(id))
             {
                 pet->learnSpell(id);
+                state.impInitMask |= uint8(1u << bit);
                 if (SpellInfo const* info = sSpellMgr->GetSpellInfo(id))
                 {
                     pet->ToggleAutocast(info, true);
@@ -314,12 +335,12 @@ void Refresh(Player* player)
                 learned = true;
             }
         };
-        for (uint32 id : {630930u, 630931u})
-            ensurePetSpell(id);
+        ensurePetSpell(0);
+        ensurePetSpell(1);
         if (pet->GetLevel() >= 40)
-            ensurePetSpell(630933);
+            ensurePetSpell(2);
         if (pet->GetLevel() >= 58)
-            ensurePetSpell(520666);
+            ensurePetSpell(3);
         if (learned)
         {
             player->PetSpellInitialize();
@@ -501,12 +522,11 @@ public:
             state.impInitMask = 0;
         }
         bool changed = false;
-        constexpr uint32 spells[4] = {630930u, 630931u, 630933u, 520666u};
         for (uint8 bit = 0; bit < 4; ++bit)
         {
             if (state.impInitMask & (1u << bit))
                 continue;
-            uint32 id = spells[bit];
+            uint32 id = AscensionXoroth::GreaterImpSpells[bit];
             if (auto it = pet->m_spells.find(id); it != pet->m_spells.end() && it->second.state == PETSPELL_NEW)
             {
                 state.impInitMask |= uint8(1u << bit);
