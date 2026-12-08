@@ -35,5 +35,6 @@
 - Absent key: unchanged. Runemaster, Starcaller, Knight of Xoroth, Witch Doctor and Guardian (the latter two hold
   most `flat_chance_rate` entries) regenerate byte-identical.
 - Test: `kinds/test_flat_chance_rate.py` `FlatChanceSpareTests`. Doc: `docs/kinds/flat_chance_rate.md`.
-- Lightning Rod `spread_rate_static0` (Thunder Ward held, Static 0): 15%, read 0.1499 and 0.1475; `spread_rate_static100`
-  (Static 100): 90% (owner ruling Q-sb-7 A, base x (1 + 5% per Static)), read 0.9028 and 0.8966; ok in both runs.
+- Lightning Rod `spread_rate_static0` (Thunder Ward held, Static 0): 15%, read 0.1499 and 0.1475;
+  `spread_rate_static100` (Static 100): 90% (owner ruling Q-sb-7 A, base x (1 + 5% per Static)), read 0.9028 and
+  0.8966; ok in both runs.

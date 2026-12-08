@@ -10,8 +10,8 @@ from compare import (CONTRAST, FLOAT_EPSILON, Verdict, Run, describe_failures, f
 from hits import MAX_ACCELERATED_SCENARIO_MS, creature_fixture, timed
 from kinds.stack_chance_rate import (CONTROL_MINIMUM_TRIALS, DUMMY_DISTANCE, PILOT_TRIALS, SCHEMA_ONE_PLAYERS,
                                      STATUS_ORDER, STREAM_COPIED_ACTIONS, STREAM_TOLERANCE_YD, STREAM_UNIT_REACH_YD,
-                                     Isolation, Stream, arm_trials_needed, bounded, control_reading, crossing_steps, each_stream,
-                                     interval_name, isolation_bounds, isolation_of, isolation_reading,
+                                     Isolation, Stream, arm_trials_needed, bounded, control_reading, crossing_steps,
+                                     each_stream, interval_name, isolation_bounds, isolation_of, isolation_reading,
                                      minimum_wait_ms, on_stream, placement_steps, relocation, stream_base_steps,
                                      stream_scenario, stream_spacing, streams_of, treatment_reading, triggered_spells,
                                      ward_hit_steps, ward_placement_steps)
