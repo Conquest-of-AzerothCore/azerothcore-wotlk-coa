@@ -843,6 +843,13 @@
         "cursed-sickness-picks-helper"
       ],
       "args": []
+    },
+    {
+      "script": "check_tinker_defibrillate_cap.py",
+      "scenarios": [
+        "tinker-defibrillate-explicit-target-cap"
+      ],
+      "args": []
     }
   ]
 }

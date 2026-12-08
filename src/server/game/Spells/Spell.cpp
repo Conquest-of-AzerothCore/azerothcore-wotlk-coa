@@ -1346,6 +1346,22 @@ void Spell::SelectImplicitConeTargets(SpellEffIndex effIndex, SpellImplicitTarge
     }
 }
 
+// SelectEffectTypeImplicitTargets adds the explicit target of a corpse effect (resurrection) after its area
+// targets, so an area resurrection's MaxAffectedTargets must count that target when it is dead.
+static Unit* DeadExplicitCorpseEffectTarget(SpellInfo const* spellInfo, SpellCastTargets const& targets,
+    uint8 effIndex)
+{
+    SpellEffectInfo const& effect = spellInfo->Effects[effIndex];
+    if (effect.GetImplicitTargetType() != EFFECT_IMPLICIT_TARGET_EXPLICIT ||
+        !(effect.GetMissingTargetMask() & TARGET_FLAG_CORPSE_MASK))
+        return nullptr;
+    Unit* target = targets.GetUnitTarget();
+    if (!target)
+        if (Corpse* corpse = targets.GetCorpseTarget())
+            target = ObjectAccessor::FindPlayer(corpse->GetOwnerGUID());
+    return target && !target->IsAlive() ? target : nullptr;
+}
+
 void Spell::SelectImplicitAreaTargets(SpellEffIndex effIndex, SpellImplicitTargetInfo const& targetType, uint32 effMask)
 {
     Unit* referer = nullptr;
@@ -1424,6 +1440,11 @@ void Spell::SelectImplicitAreaTargets(SpellEffIndex effIndex, SpellImplicitTarge
             maxTargets += m_caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, m_spellInfo);
             if (Player* modOwner = m_caster->GetSpellModOwner())
                 modOwner->ApplySpellMod(m_spellInfo->Id, SPELLMOD_MAX_TARGETS, maxTargets, this);
+            if (Unit* explicitTarget = DeadExplicitCorpseEffectTarget(m_spellInfo, m_targets, effIndex))
+            {
+                targets.remove(explicitTarget);
+                maxTargets = maxTargets ? maxTargets - 1 : 0;
+            }
             Acore::Containers::RandomResize(targets, maxTargets);
         }
 
