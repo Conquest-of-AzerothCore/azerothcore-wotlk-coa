@@ -20801,6 +20801,404 @@
         ]
       },
       "observe_source": "801868 DurationIndex 31 = 8000 ms (SpellDuration.dbc). The Thunder Orb 801802 pulses Orb Shock at 0, 2000, ... 16005 ms after the cast (pulse_period probe, 9 pulses stamped by aura_tick_period), so the last application is at about 16005 ms and the debuff ends at about 24005 ms: held 500 ms before (game time 23300..23800 after the cast) and gone 500 ms after (24300..24900)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706434,
+      "quote": "Upon reaching the target, it deals ${$cond($gt($spa, $spn), $706433m1+$706433ppl1+$spa*.485, $706433m1+$706433ppl1+$spn*.485)} Spellstorm Damage to them and enemies within $706433a1 yds.",
+      "gate_spell": 706434,
+      "trigger_spell": 504634,
+      "setup_casts": [
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634
+      ],
+      "setup_wait_ms": 2600,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 90,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "wait_ms": 6000,
+      "cast_power": 1535,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "name": "Spheres of Power 706434 (Power Sphere hit amount at 0 spell power)",
+      "variant": "sphere_hit_sp0",
+      "label_suffix": "sphere_hit_sp0",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706433,
+        "target": "dummy",
+        "critical": false
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 706433,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 1472,
+      "observe_source": "Power Sphere 706433 Effect[0] SCHOOL_DAMAGE BasePoints 996 + 1, EffectRealPointsPerLevel 8.25, DieSides 1; the sphere script (AscensionStormbringerSphere.cpp:84-94) sets the hit to CalcValue + 0.485 x the higher of Arcane and Nature spell power. Thirty Shock casts at a dummy 2600 ms apart with 706434 learned (25% each, one sphere at a time): the mean per hit, spell_damage_total of 706433 over its hit count on the dummy, is the hit amount (0 before the learn: no sphere without the talent). Expected values are observations of the run: 1472 at 0 spell power (about 1030 raw times the class tuning 887004 of about 1.4), and the slope (14916 - 1472) / 20000 = 0.672 = 0.485 x 1.386, the factor 887004 reads on Stormflow ticks (lane F round 7). 823764 and crits off (16255 -100)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706434,
+      "quote": "Upon reaching the target, it deals ${$cond($gt($spa, $spn), $706433m1+$706433ppl1+$spa*.485, $706433m1+$706433ppl1+$spn*.485)} Spellstorm Damage to them and enemies within $706433a1 yds.",
+      "gate_spell": 706434,
+      "trigger_spell": 504634,
+      "setup_casts": [
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634
+      ],
+      "setup_wait_ms": 2600,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 400,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "wait_ms": 6000,
+      "cast_power": 1535,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "name": "Spheres of Power 706434 (Power Sphere hit amount at 20000 spell power)",
+      "variant": "sphere_hit_sp20000",
+      "label_suffix": "sphere_hit_sp20000",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706433,
+        "target": "dummy",
+        "critical": false
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 706433,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 14916,
+      "observe_source": "Power Sphere 706433 Effect[0] SCHOOL_DAMAGE BasePoints 996 + 1, EffectRealPointsPerLevel 8.25, DieSides 1; the sphere script (AscensionStormbringerSphere.cpp:84-94) sets the hit to CalcValue + 0.485 x the higher of Arcane and Nature spell power. Thirty Shock casts at a dummy 2600 ms apart with 706434 learned (25% each, one sphere at a time): the mean per hit, spell_damage_total of 706433 over its hit count on the dummy, is the hit amount (0 before the learn: no sphere without the talent). Expected values are observations of the run: 1472 at 0 spell power (about 1030 raw times the class tuning 887004 of about 1.4), and the slope (14916 - 1472) / 20000 = 0.672 = 0.485 x 1.386, the factor 887004 reads on Stormflow ticks (lane F round 7). 823764 and crits off (16255 -100).",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706434,
+      "quote": "Upon reaching the target, it deals ${$cond($gt($spa, $spn), $706433m1+$706433ppl1+$spa*.485, $706433m1+$706433ppl1+$spn*.485)} Spellstorm Damage to them and enemies within $706433a1 yds.",
+      "gate_spell": 706434,
+      "trigger_spell": 504634,
+      "setup_casts": [
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634
+      ],
+      "setup_wait_ms": 2600,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "wait_ms": 6000,
+      "cast_power": 1535,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "name": "Spheres of Power 706434 (the explosion strikes enemies within 5 yd of the target: inside the edge)",
+      "variant": "sphere_radius_in",
+      "label_suffix": "sphere_radius_in",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 706433,
+        "target": "dummy"
+      },
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 8.0,
+            "dy": 4.5,
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 19
+          },
+          {
+            "dx": 8.0,
+            "dy": 7.5,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "after_at_least": 1,
+      "after_at_most": 40,
+      "observe_source": "Power Sphere 706433 Effect[0] EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc), MaxAffectedTargets 10. Thirty Shock casts at a dummy with 706434 learned (one sphere at a time, 25% each): the sphere creature 503201 explodes on the dummy at least once, and two placed dummies, one 4.5 yd from the dummy (inside 5 yd) and one 7.5 yd from it (beyond the 5 yd plus the dummy's combat reach 1.275 = 6.275): the first is struck at least once and never the second."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706434,
+      "quote": "Upon reaching the target, it deals ${$cond($gt($spa, $spn), $706433m1+$706433ppl1+$spa*.485, $706433m1+$706433ppl1+$spn*.485)} Spellstorm Damage to them and enemies within $706433a1 yds.",
+      "gate_spell": 706434,
+      "trigger_spell": 504634,
+      "setup_casts": [
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634
+      ],
+      "setup_wait_ms": 2600,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "wait_ms": 6000,
+      "cast_power": 1535,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "name": "Spheres of Power 706434 (the explosion edge: 5.6 yd struck, 6.9 yd not)",
+      "variant": "sphere_radius_edge",
+      "label_suffix": "sphere_radius_edge",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 706433,
+        "target": "dummy"
+      },
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 8.0,
+            "dy": 5.6,
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 19
+          },
+          {
+            "dx": 8.0,
+            "dy": 6.9,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "after_at_least": 1,
+      "after_at_most": 40,
+      "observe_source": "Power Sphere 706433 Effect[0] EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc), MaxAffectedTargets 10. Thirty Shock casts at a dummy with 706434 learned: two placed dummies 5.6 yd and 6.9 yd from the dummy, either side of 5 yd plus the dummy's combat reach 1.275 = 6.275 (the area search adds the target's reach): the first is struck at least once and never the second."
     }
   ],
   "player_observations": [],
