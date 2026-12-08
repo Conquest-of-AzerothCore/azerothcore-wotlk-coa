@@ -111,7 +111,7 @@ Ironman - Overwhelming Odds (71) and its twin (285) carry only the creature rule
 (`CoAParse::LevelScalingBlockBits`). No source gives its meaning on Ascension live, and both trials
 that carry it already set both bits through the other two rules, so the mapping changes no behavior
 today; it matters only for a challenge that carries the player rule alone. By default
-(`CoA.Ruleset.DisableLevelScaling = 0`), War Mode and High-Risk keep open-world level scaling active,
+(`CoA.Ruleset.DisableLevelScaling = 0`), War Mode and High-Risk do not disable open-world level scaling,
 matching live Ascension (#9962), and `coa_client_spell_description` removes the outdated "Level scaling
 is disabled" sentence from both aura tooltips (`1004019`, `1004119`). Setting
 `CoA.Ruleset.DisableLevelScaling = 1` re-enables the ruleset block in the open world.
