@@ -41,6 +41,17 @@ constexpr uint8 OWNER_REALM = 1;
 
 constexpr uint32 REFUND_MAIL_MONEY_LIMIT = MAX_MONEY_AMOUNT / 2;
 
+[[nodiscard]] uint32 RefundPartLimit(uint64 account)
+{
+    uint32 const trialMoneyCap = sWorld->getIntConfig(CONFIG_TRIAL_MONEY_CAP);
+    if (!trialMoneyCap)
+        return REFUND_MAIL_MONEY_LIMIT;
+    QueryResult const flags = LoginDatabase.Query("SELECT Flags FROM account WHERE id = {}", account);
+    if (!flags || !(flags->Fetch()[0].Get<uint32>() & ACCOUNT_FLAG_TRIAL))
+        return REFUND_MAIL_MONEY_LIMIT;
+    return std::min(REFUND_MAIL_MONEY_LIMIT, trialMoneyCap);
+}
+
 [[nodiscard]] uint64 BankOwnerId(Player const* player, uint8 kind)
 {
     return kind == AscensionPersonalBank::REALM
@@ -1314,10 +1325,11 @@ uint32 RefundStoredMoney()
         char const* body = ownerKind == OWNER_REALM
             ? "The Realm Bank no longer stores gold. Here is the gold that was in it."
             : "The Personal Bank no longer stores gold. Here is the gold that was in it.";
+        uint32 const partLimit = RefundPartLimit(account);
         CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
         for (uint64 left = money; left > 0;)
         {
-            uint32 const part = uint32(std::min<uint64>(left, REFUND_MAIL_MONEY_LIMIT));
+            uint32 const part = uint32(std::min<uint64>(left, partLimit));
             MailDraft("Bank gold returned", body)
                 .AddMoney(part)
                 .SendMailTo(trans, MailReceiver(ObjectAccessor::FindPlayerByLowGUID(guid), guid),

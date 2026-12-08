@@ -115,6 +115,19 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(owner=owner), self.assertRaisesRegex(ValueError, 'earlier player'):
                 run.validate(self.scenario)
 
+    def test_trial_account_is_a_boolean_of_the_account_owner(self):
+        self.scenario['players'][0]['trial_account'] = True
+        self.assertIs(run.validate(self.scenario), self.scenario)
+        for value in (1, 'yes', None):
+            self.scenario['players'][0]['trial_account'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'trial_account must be boolean'):
+                run.validate(self.scenario)
+        self.scenario['players'][0]['trial_account'] = True
+        self.scenario['players'].append({'id': 'alt', 'race': 1, 'class': 1, 'account_of': 'caster',
+                                         'trial_account': False})
+        with self.assertRaisesRegex(ValueError, 'account owner'):
+            run.validate(self.scenario)
+
     def test_a_scenario_admits_sixteen_creatures(self):
         creature = self.scenario['creatures'][0]
         for count, valid in ((16, True), (17, False)):

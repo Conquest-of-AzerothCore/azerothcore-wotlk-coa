@@ -777,13 +777,17 @@ def validate(scenario, clock=REAL_CLOCK):
               'melee_crit_rating', 'ranged_crit_rating', 'ranged_hit_rating', 'melee_hit_rating',
               'expertise_rating', 'attack_power', 'ranged_attack_power', 'spell_power',
               'allow_regeneration', 'name', 'expansion', 'ascension_client', 'address', 'account_of',
-              'role', 'rotation', 'heal_spell', 'taunt_spell', 'rotation_assist', 'security'}, 'player')
+              'role', 'rotation', 'heal_spell', 'taunt_spell', 'rotation_assist', 'security',
+              'trial_account'}, 'player')
         identity = player['id']
         require(isinstance(identity, str) and ACTOR_ID.fullmatch(identity), 'Invalid player id')
         require(identity not in actor_ids, 'Duplicate actor id')
         if 'account_of' in player:
             require(isinstance(player['account_of'], str) and player['account_of'] in player_ids,
                     'account_of must reference an earlier player')
+        require(type(player.get('trial_account', False)) is bool, 'trial_account must be boolean')
+        require(not ('trial_account' in player and 'account_of' in player),
+                'trial_account belongs to the account owner, not to an account_of player')
         actor_ids.add(identity)
         player_ids.add(identity)
         if 'name' in player:

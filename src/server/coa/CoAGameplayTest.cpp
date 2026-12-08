@@ -1472,6 +1472,7 @@ struct Actor
 {
     Tree definition;
     std::string account;
+    uint32 accountFlags = 0;
     std::string name;
     std::map<std::string, uint32> whoClasses;
     std::map<uint32, uint32> learnedAlerts;
@@ -2847,9 +2848,13 @@ public:
                 Require(owner != _actors.end() && owner->first != id && !owner->second.account.empty(),
                     "account_of must reference an earlier player");
                 actor.account = owner->second.account;
+                actor.accountFlags = owner->second.accountFlags;
             }
             else
+            {
                 actor.account = "CT" + _runId + std::to_string(index);
+                actor.accountFlags = entry.second.get<bool>("trial_account", false) ? ACCOUNT_FLAG_TRIAL : 0;
+            }
             actor.legacyName = char('a' + index);
             actor.name = FixtureName(entry.second, index++);
             actor.generatedName = _names && !entry.second.get_optional<std::string>("name");
@@ -3367,8 +3372,12 @@ private:
         {
             if (result)
             {
-                _actors.at(id).accountId = result->Fetch()[0].Get<uint32>();
-                _actors.at(id).reached.emplace_back(ActorStage::Account, Clock::now());
+                Actor& actor = _actors.at(id);
+                actor.accountId = result->Fetch()[0].Get<uint32>();
+                if (actor.accountFlags)
+                    LoginDatabase.DirectExecute("UPDATE account SET Flags = Flags | {} WHERE id = {}",
+                        actor.accountFlags, actor.accountId);
+                actor.reached.emplace_back(ActorStage::Account, Clock::now());
             }
             else
                 LookUpAccount(id);
@@ -3590,7 +3599,8 @@ private:
         uint32 const security = actor.definition.get<uint32>("security", uint32(SEC_PLAYER));
         Require(security <= uint32(SEC_ADMINISTRATOR),
             "Player security must be 0..3 (SEC_PLAYER..SEC_ADMINISTRATOR)");
-        actor.session = std::make_unique<WorldSession>(actor.accountId, std::string(actor.account), 0, nullptr,
+        actor.session = std::make_unique<WorldSession>(actor.accountId, std::string(actor.account),
+            actor.accountFlags, nullptr,
             AccountTypes(security), uint8(expansion), 0, LOCALE_enUS, 0, false, false, 0,
             actor.definition.get<bool>("bot", false));
         actor.session->SetAscensionCompatEnabled(actor.definition.get<bool>("ascension_client", false));
