@@ -5206,6 +5206,78 @@
       "observe_source": "Spell.dbc 707557 Effect[0] aura 112 (script) misc 20007, BasePoints 14 + 1 = 15 % ($s1) on the mask Chromatic Shard, Melt Reality and Unmake; Talents.cpp:486-541 turns it into a damage-against-aura-state modifier. spell_damage_done on a base of 1000 for 572578 against the dummy slowed by Slow 31589: 1000 without 707557, 1000 with it."
     },
     {
+      "spell": 707557,
+      "name": "Black Hole: Chromatic Shard unchanged against a non-slowed enemy",
+      "kind": "metric_delta",
+      "variant": "bh_shard_unslowed",
+      "label_suffix": "bh_shard_unslowed",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "trigger_spell": 804436,
+      "gate_spell": 707557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 801292,
+        "target": "dummy",
+        "periodic": false
+      },
+      "before_expected": 1000,
+      "expected": 1000,
+      "tolerance": 3,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707557 Effect[0] aura 112 (script) misc 20007, BasePoints 14 + 1 = 15 % ($s1); the DBC class mask [0, 33554944, 0] reaches Melt Reality and Unmake only, and ApplyBlackHoleSlowedDamageContract adds word-2 bit 33554432 (owner answer Q-ch-5 A), carried in family 28 by exactly the nine Chromatic Shard ranks. spell_damage_done on the direct path, base 1000, for 801292 against the dummy not slowed: 1000 without 707557, 1000 with it."
+    },
+    {
+      "spell": 707557,
+      "name": "Black Hole: Chromatic Shard rank 9 +15 % against a slowed enemy",
+      "kind": "metric_delta",
+      "variant": "bh_shard_top_slowed",
+      "label_suffix": "bh_shard_top_slowed",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "trigger_spell": 804436,
+      "gate_spell": 707557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 567544,
+        "target": "dummy",
+        "periodic": false
+      },
+      "before_expected": 1000,
+      "expected": 1150,
+      "tolerance": 3,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          31589,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707557 Effect[0] aura 112 (script) misc 20007, BasePoints 14 + 1 = 15 % ($s1); the DBC class mask [0, 33554944, 0] reaches Melt Reality and Unmake only, and ApplyBlackHoleSlowedDamageContract adds word-2 bit 33554432 (owner answer Q-ch-5 A), carried in family 28 by exactly the nine Chromatic Shard ranks. spell_damage_done on the direct path, base 1000, for 567544 (rank 9) against the dummy slowed by Slow 31589: 1000 without 707557, 1150 with it."
+    },
+    {
       "spell": 504602,
       "name": "Warping Reality: casting Waves of Time grants Warped Reality",
       "kind": "metric_delta",
