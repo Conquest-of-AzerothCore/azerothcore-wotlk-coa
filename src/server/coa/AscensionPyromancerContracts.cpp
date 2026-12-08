@@ -189,7 +189,7 @@ void ApplyContracts(SpellInfo* info)
         info->StackAmount = 5;
     if (id == 803712)
         info->StackAmount = 3;
-    if (id == 707480 || id == 704823 || id == 300956)
+    if (id == 707480 || id == 704823 || id == 300956 || id == 301286)
     {
         flag96 mask;
         for (uint32 root : {800792, 802174, 801915, 805500, 800818, 520019, 680369, 704278, 706854, 802791})
@@ -389,7 +389,11 @@ class pyromancer_summoned_ember_spenders : public GlobalScript
         bool const spenderTalent = affectSpell->Id == 300956 || affectSpell->Id == 707480;
         bool const summonedSpender = checkSpell->Id == 803704 || checkSpell->Id == 704279;
         bool const amount = mod->op == SPELLMOD_DAMAGE || mod->op == SPELLMOD_DOT;
-        return !(spenderTalent && summonedSpender && amount);
+        bool const firedUpFirestorm =
+            affectSpell->Id == 704823 && checkSpell->Id == 802791 && mod->op == SPELLMOD_CASTING_TIME;
+        bool const arsonistFirestorm =
+            affectSpell->Id == 301286 && checkSpell->Id == 803704 && mod->op == SPELLMOD_CRIT_DAMAGE_BONUS;
+        return !((spenderTalent && summonedSpender && amount) || firedUpFirestorm || arsonistFirestorm);
     }
 };
 }

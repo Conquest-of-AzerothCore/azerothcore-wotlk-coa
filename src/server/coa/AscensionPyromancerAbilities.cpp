@@ -117,6 +117,8 @@ class pyromancer_spells : public AllSpellScript
         if (!player || info->SpellFamilyName != 30)
             return;
         Snapshot(player, spell);
+        if (info->Id == 802119)
+            State(player).invoking = true;
         if (info->Id == 503864 && State(player).aspectRemaining)
         {
             spell->SetScriptValue(504750, State(player).aspectRemaining);
@@ -146,6 +148,8 @@ class pyromancer_spells : public AllSpellScript
         if (!player || info->SpellFamilyName != 30)
             return;
         uint32 id = info->Id;
+        if (id == 802119)
+            State(player).invoking = false;
         if (id == 680369)
             if (Aura* aura = player->GetAura(id))
                 aura->SetScriptValue(id, spell->GetScriptValue(id));
@@ -407,7 +411,7 @@ class spell_ascension_pyromancer_resource : public SpellScript
         if (Player* player = Owner(GetCaster()))
         {
             uint32 after = Count(player, EmberAura);
-            if (after > before)
+            if (after > before && !State(player).invoking)
                 Generated(player, after - before);
             Refresh(player);
         }
