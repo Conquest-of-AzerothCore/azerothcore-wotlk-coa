@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "6893728f95c4f3799011c4578bedaee03961bc14a4f6fe87ca2e705528511021",
+        "manifest.json": "2ae203a8c15252cdd29707dd8f32eaa1e26228632e1b28a0bfc8a679265f0a4c",
         "scenarios/conformance-reaper-behaviour-300553-metric-delta-armor-chest.json": "01c454681d4c0f5e7455ad1fdea7a75ebbae211d56920cea74f2b45337edabbf",
         "scenarios/conformance-reaper-behaviour-300553-metric-delta-armor-no-chest.json": "66cf6747c9fc3574f8c416a0512b920deadbe88ea94d9f4f756945984173b55d",
         "scenarios/conformance-reaper-behaviour-300553-metric-delta-chest-item-armor.json": "78c3969d6fb0fd293cfd006b98afbbbc8c7ff46ea49bf9d88b8586b5e3c8b70d",
@@ -826,7 +826,7 @@
         "scenarios/conformance-reaper-behaviour-705427-metric-delta-ghost-taken.json": "871f3783c01f4154d84fae60cf8a63e7d739a6d98304b2990a0416a5ae707ee9",
         "scenarios/conformance-reaper-behaviour-705427-metric-delta-underwalk-taken-control.json": "b61ffe01ba60317c7117c0922ea0dc950c00599b8e57439639e5f6baec63e8fb",
         "scenarios/conformance-reaper-behaviour-705428-metric-delta-duration.json": "bf6e2d63006c0d89d6e8da29a992896fae7b93c5eb35da258e74e0ee5c58ab73",
-        "scenarios/conformance-reaper-behaviour-705428-metric-delta-grant-no-crit.json": "3686ae59c4343869cf785565860144052e99cb2f3e7c5a61658a253c4297a8ec",
+        "scenarios/conformance-reaper-behaviour-705428-metric-delta-grant-no-crit.json": "3d21b8d7649cae0fd7b73e6b689a7310a603b5b97d779920ef8412b8b1171a61",
         "scenarios/conformance-reaper-behaviour-705428-metric-delta-grant.json": "c01cd921651828eed784f2951f235a979e93eb42be7f4c746eb03420427af500",
         "scenarios/conformance-reaper-behaviour-705428-metric-delta-swing-share-control.json": "e6861ac4265fe5fa7e1c326bd0ae440ed40c102a5b5c7e0b63dfc99fe470e019",
         "scenarios/conformance-reaper-behaviour-705428-metric-delta-swing-share.json": "69526a480f6a9e1fd792443f283a4c7a9554c61e81279eaa170d93d5c1cfa06c",

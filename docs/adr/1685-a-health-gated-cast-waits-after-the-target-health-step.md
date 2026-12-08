@@ -25,15 +25,14 @@
 ## Decision
 
 - Option 1: `behaviours.settled_health_gates` inserts `TARGET_HEALTH_WAIT_MS` after the health step.
+- The health step and its wait move before the fixtures of the phase that precede them (`set_aura`, `set_power`,
+  `reset_cooldown` and the like), so the wait does not age a timed aura: Ranger `extend_lasts` and `refresh_lasts`
+  sample such an aura against its lifetime.
 
 ## Consequences
 
 - Scenarios of Barbarian, Felsworn, Guardian, Ranger, Reaper, Stormbringer and Witch Hunter change; their snapshot
   digests are rewritten. The wait comes before the cast, so the times measured from the cast are unchanged.
-- Not changed here: Stake `flames_extension_present` and `flames_extension_absent` stay in alert, as in the count of
-  record. A probe after one Stake read Flames of Sin 803422 at 2941 ms remaining 50 ms after the cast and at
-  16982 ms after 1000 ms, so it is still up at 4550 ms. The source of the added time was not investigated. The
-  `absent` control read, 0 in the record, is now 1.
 - Not changed here, and fixed separately: `spell_ascension_witch_hunter_stake` is not attached because `IsStakeInfo`
   requires family flags `(0, 0, 1024)` while `Spell.dbc` has `(8, 0, 1024)`. The ranks above 1 then keep the 680548
   trigger, which adds 15000 ms to Flames of Sin 803422 after the 3000 ms grant of the flame script. This is why Stake

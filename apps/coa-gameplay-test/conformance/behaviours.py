@@ -2048,16 +2048,23 @@ def metric_delta_label(spec: MetricDeltaSpec, moment: str) -> str:
     return f'{spec.spell} {spec.metric} {moment}'
 
 
+UNTIMED_PHASE_ACTIONS = frozenset({'add_item', 'reset_cooldown', 'select', 'set_aura', 'set_health', 'set_power'})
+
+
 def settled_health_gates(records, steps: list[dict]) -> list[dict]:
     settled, unsettled = [], {}
     for step in steps:
         if step['action'] == 'set_health_pct':
-            unsettled[step.get('target')] = len(settled) + 1
+            unsettled[step.get('target')] = len(settled)
         elif step['action'] == 'wait':
             unsettled.clear()
         elif (step['action'] == 'cast' and step.get('target') in unsettled
               and facts_of(records, step['spell']).target_aura_state in TARGET_HEALTH_FIXTURES):
-            settled.insert(unsettled[step['target']], {'action': 'wait', 'ms': TARGET_HEALTH_WAIT_MS})
+            health = start = unsettled[step['target']]
+            while start and settled[start - 1]['action'] in UNTIMED_PHASE_ACTIONS:
+                start -= 1
+            settled[start:health + 1] = [settled[health], {'action': 'wait', 'ms': TARGET_HEALTH_WAIT_MS},
+                                         *settled[start:health]]
             unsettled.clear()
         settled.append(step)
     return settled
