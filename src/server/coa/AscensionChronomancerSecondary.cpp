@@ -544,6 +544,7 @@ public:
                 ResetChromaticShard(player);
             if (IsChromaticShardRank(info->Id))
             {
+                player->RemoveAurasDueToSpell(SPELL_CHROMATIC_SHARD_CAST_TIME, player->GetGUID());
                 if (Aura* incarnation = player->GetAura(SPELL_INCARNATION_OF_CHAOS, player->GetGUID());
                     incarnation && incarnation->GetScriptValue(SPELL_CHROMATIC_SHARD))
                 {
