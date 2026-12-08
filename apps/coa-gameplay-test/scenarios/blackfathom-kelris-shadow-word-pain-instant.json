@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "name": "Blackfathom Deeps: Twilight Lord Kelris casts Shadow Word: Pain instantly",
+  "contract": [
+    "Every cast of Twilight Lord Kelris (4832) had a cast time, so a group could interrupt all of them and the fight",
+    "became tank and spank. His Ascension kit row for Shadow Word: Pain (2102724, Mythic 2102726) now casts it",
+    "triggered: no cast bar (no SMSG_SPELL_START), no interrupt, the DoT still lands. Mind Blast keeps its cast",
+    "and proves that the client sees his cast starts."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 48,
+      "x": -799.32,
+      "y": -108.703,
+      "z": -25.7868
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the tank is in a Mythic Blackfathom Deeps",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "summon",
+      "label": "Spawn Twilight Lord Kelris",
+      "actor": "tank",
+      "as": "kelris",
+      "entry": 4832,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack",
+      "actor": "tank",
+      "target": "kelris"
+    },
+    {
+      "action": "creature_attack",
+      "label": "Kelris fights the tank",
+      "actor": "kelris",
+      "target": "tank"
+    },
+    {
+      "action": "assert",
+      "label": "Shadow Word: Pain lands on the tank",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 2102726,
+      "equals": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mind Blast still starts a cast the client sees",
+      "actor": "tank",
+      "metric": "spell_start_unit_target",
+      "spell": 2102722,
+      "min": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Shadow Word: Pain never started a cast",
+      "actor": "tank",
+      "metric": "spell_start_unit_target",
+      "spell": 2102726,
+      "equals": -1
+    }
+  ]
+}
