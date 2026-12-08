@@ -658,12 +658,13 @@
     "labels": [
       "524856 behaviour_metric_delta hands_decel_damage",
       "524856 behaviour_metric_delta hands_decel_heal",
-      "524856 behaviour_metric_delta hands_accel_damage"
+      "524856 behaviour_metric_delta hands_accel_damage",
+      "524856 behaviour_metric_delta hands_accel_heal"
     ],
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fC"
+    "source_prove": "x1:xa1"
   },
   {
     "spell": 524945,
@@ -875,6 +876,8 @@
     "spell": 560528,
     "clause": "In addition, your Unmake and Timerend gain an additional $s2% bonus spell scaling.",
     "labels": [
+      "560528 behaviour_hit_ratio unmake_slope_base",
+      "560528 behaviour_hit_ratio unmake_slope_horizon",
       "560528 effect_value e1 #1"
     ],
     "kind": "claim",
@@ -887,7 +890,10 @@
       "ruling": null,
       "spell": 560528,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:xb1"
   },
   {
     "spell": 560541,
@@ -1025,9 +1031,12 @@
     "spell": 572360,
     "clause": "healing them for ${($m1+0+$BH*0.42)*((100+$887010ppl3)/100)}.",
     "labels": [
-      "572360 effect_value #1"
+      "572360 behaviour_hit_ratio bh_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:xc2"
   },
   {
     "spell": 572357,
@@ -1171,10 +1180,14 @@
     "spell": 572635,
     "clause": "and healing spells by up to $s2.",
     "labels": [
+      "572635 behaviour_metric_delta heal",
       "572635 effect_value e1 #1",
       "572635 aura_amount e1 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:xa1"
   },
   {
     "spell": 572635,
@@ -1405,9 +1418,16 @@
     "spell": 592008,
     "clause": "your next Discordance within $542728d is instant cast.",
     "labels": [
+      "592008 behaviour_metric_delta chron_instant",
+      "592008 behaviour_metric_delta chron_consumed",
+      "592008 behaviour_metric_delta chron_kept",
+      "592008 behaviour_metric_delta chron_second_full",
       "592008 spell_duration 542728 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f17-592008 + i3d-pair"
   },
   {
     "spell": 680307,
@@ -1473,10 +1493,14 @@
     "spell": 536263,
     "clause": "While active, if an enemy strikes you, they will have their time between their attacks increased by $536265s1% for $536265d.",
     "labels": [
+      "536263 behaviour_metric_delta attacker_slow",
       "536263 effect_value 536265e0 #2",
       "536263 spell_duration 536265 #3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:xa1"
   },
   {
     "spell": 680390,
@@ -1505,10 +1529,14 @@
     "spell": 680390,
     "clause": "and reducing the duration of Magic spells on you by $s2%.",
     "labels": [
+      "680390 behaviour_metric_delta magic_duration",
       "680390 effect_value e1 #2",
       "680390 aura_amount e1 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:xa2"
   },
   {
     "spell": 680456,
@@ -1526,10 +1554,14 @@
     "spell": 680456,
     "clause": "allows $s2% of your mana regeneration to continue during combat",
     "labels": [
+      "680456 behaviour_metric_delta regen_interrupted",
       "680456 effect_value e1 #1",
       "680456 aura_amount e1 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:xa1"
   },
   {
     "spell": 680456,
@@ -1884,9 +1916,13 @@
     "spell": 706084,
     "clause": "Increases your chance to resist movement slowing effects by $s1%.",
     "labels": [
+      "706084 behaviour_metric_delta slow_resist",
       "706084 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:x1-182"
   },
   {
     "spell": 706085,
@@ -1963,17 +1999,25 @@
     "spell": 706114,
     "clause": "Increases your spell damage by $s1% of your Spirit",
     "labels": [
+      "706114 behaviour_metric_delta spell_power",
       "706114 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:xb1"
   },
   {
     "spell": 706114,
     "clause": "and your spell hit rating by $s3% of your Spirit.",
     "labels": [
+      "706114 behaviour_metric_delta spell_hit",
       "706114 effect_value e2 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:xb1"
   },
   {
     "spell": 706121,
@@ -2014,9 +2058,15 @@
     "spell": 706131,
     "clause": "While Endless Sands is active, the mana costs of your spells and abilities is reduced by $s1% per stack.",
     "labels": [
+      "706131 behaviour_metric_delta stack_1",
+      "706131 behaviour_metric_delta stack_3",
+      "706131 behaviour_metric_delta stack_5",
       "706131 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:xd1"
   },
   {
     "spell": 706133,
@@ -3078,9 +3128,13 @@
     "spell": 805844,
     "clause": "Your Clasp of Infinity now increases your damage dealt to the target by $s1%.",
     "labels": [
+      "805844 behaviour_metric_delta clasp_damage",
       "805844 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:xb1"
   },
   {
     "spell": 805847,
@@ -3145,9 +3199,17 @@
     "spell": 806165,
     "clause": "You lock yourself into a perfect moment, removing and becoming immune to banish, silence, and interrupt effects for $d.",
     "labels": [
+      "806165 behaviour_metric_delta immune_banish",
+      "806165 behaviour_metric_delta immune_silence",
+      "806165 behaviour_metric_delta immune_interrupt",
+      "806165 behaviour_metric_delta removes_banish",
+      "806165 behaviour_metric_delta removes_silence",
       "806165 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:xa2"
   },
   {
     "spell": 806167,
@@ -3475,9 +3537,12 @@
     "spell": 572361,
     "clause": "Alter the fabric of time, healing an ally for ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)}.",
     "labels": [
-      "572361 effect_value #1"
+      "572361 behaviour_hit_ratio bh_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "x1:xc2"
   },
   {
     "spell": 572361,
@@ -3601,12 +3666,14 @@
       "806312 behaviour_metric_delta keeper_cap_three",
       "806312 behaviour_metric_delta keeper_interval",
       "806312 spell_duration 806313 #2",
-      "806312 effect_radius 806313e0 #3"
+      "806312 effect_radius 806313e0 #3",
+      "806312 behaviour_metric_delta keeper_radius_in",
+      "806312 behaviour_metric_delta keeper_radius_out"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i3c-pair + fd-707557-806312"
+    "source_prove": "i3c-pair + fd-707557-806312 + xb2"
   },
   {
     "spell": 806315,
