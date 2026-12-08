@@ -273,7 +273,472 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 92119,
+      "name": "Aeon of Resilience (shared cooldown read on Aeon of Renewal)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Aeon spells.:ext@",
+      "trigger_spell": 806291,
+      "learn": [
+        806291,
+        806290
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806290
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "tolerance": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "806291 (Aeon of Resilience) and 806290 (Aeon of Renewal) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). One cast of 806291, then 806290, never cast, is read 500 ms later: 0 before, 5000 less the elapsed time after."
+    },
+    {
+      "spell": 92119,
+      "name": "Aeon of Resilience (Aeon of Renewal refused after the cast)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "@ext:Shares a cooldown with other Aeon spells.:ext@",
+      "trigger_spell": 806290,
+      "learn": [
+        806291,
+        806290
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806290
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "setup_casts": [
+        806291
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "806291 (Aeon of Resilience) and 806290 (Aeon of Renewal) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). Without a cast of 806291 the cast of 806290 goes through (0, the control); 806291 is cast for real and 1600 ms later 806290 is refused with SPELL_FAILED_NOT_READY (67), the shared Category 68 cooldown."
+    },
+    {
+      "spell": 806291,
+      "name": "Aeon of Resilience (shared cooldown read on Aeon of Renewal)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806291,
+      "learn": [
+        806291,
+        806290
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806290
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "tolerance": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "806291 (Aeon of Resilience) and 806290 (Aeon of Renewal) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). One cast of 806291, then 806290, never cast, is read 500 ms later: 0 before, 5000 less the elapsed time after."
+    },
+    {
+      "spell": 806291,
+      "name": "Aeon of Resilience (Aeon of Renewal refused after the cast)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806290,
+      "learn": [
+        806291,
+        806290
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806290
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "setup_casts": [
+        806291
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "806291 (Aeon of Resilience) and 806290 (Aeon of Renewal) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). Without a cast of 806291 the cast of 806290 goes through (0, the control); 806291 is cast for real and 1600 ms later 806290 is refused with SPELL_FAILED_NOT_READY (67), the shared Category 68 cooldown."
+    },
+    {
+      "spell": 806290,
+      "name": "Aeon of Renewal (shared cooldown read on Aeon of Protection)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806290,
+      "learn": [
+        806290,
+        806292
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806292
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "tolerance": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "806290 (Aeon of Renewal) and 806292 (Aeon of Protection) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). One cast of 806290, then 806292, never cast, is read 500 ms later: 0 before, 5000 less the elapsed time after."
+    },
+    {
+      "spell": 806290,
+      "name": "Aeon of Renewal (Aeon of Protection refused after the cast)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806292,
+      "learn": [
+        806290,
+        806292
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806292
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "setup_casts": [
+        806290
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "806290 (Aeon of Renewal) and 806292 (Aeon of Protection) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). Without a cast of 806290 the cast of 806292 goes through (0, the control); 806290 is cast for real and 1600 ms later 806292 is refused with SPELL_FAILED_NOT_READY (67), the shared Category 68 cooldown."
+    },
+    {
+      "spell": 806292,
+      "name": "Aeon of Protection (shared cooldown read on Aeon of Oblivion)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806292,
+      "learn": [
+        806292,
+        806293
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806293
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "tolerance": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "806292 (Aeon of Protection) and 806293 (Aeon of Oblivion) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). One cast of 806292, then 806293, never cast, is read 500 ms later: 0 before, 5000 less the elapsed time after."
+    },
+    {
+      "spell": 806292,
+      "name": "Aeon of Protection (Aeon of Oblivion refused after the cast)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806293,
+      "learn": [
+        806292,
+        806293
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806293
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "setup_casts": [
+        806292
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "806292 (Aeon of Protection) and 806293 (Aeon of Oblivion) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). Without a cast of 806292 the cast of 806293 goes through (0, the control); 806292 is cast for real and 1600 ms later 806293 is refused with SPELL_FAILED_NOT_READY (67), the shared Category 68 cooldown."
+    },
+    {
+      "spell": 806293,
+      "name": "Aeon of Oblivion (shared cooldown read on Aeon of Resilience)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806293,
+      "learn": [
+        806293,
+        806291
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806291
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "tolerance": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "806293 (Aeon of Oblivion) and 806291 (Aeon of Resilience) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). One cast of 806293, then 806291, never cast, is read 500 ms later: 0 before, 5000 less the elapsed time after."
+    },
+    {
+      "spell": 806293,
+      "name": "Aeon of Oblivion (Aeon of Resilience refused after the cast)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806291,
+      "learn": [
+        806293,
+        806291
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806291
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "setup_casts": [
+        806293
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "806293 (Aeon of Oblivion) and 806291 (Aeon of Resilience) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). Without a cast of 806293 the cast of 806291 goes through (0, the control); 806293 is cast for real and 1600 ms later 806291 is refused with SPELL_FAILED_NOT_READY (67), the shared Category 68 cooldown."
+    },
+    {
+      "spell": 804488,
+      "name": "Sands of Time (stacks after 5 Epoch casts)",
+      "kind": "metric_delta",
+      "variant": "stacks_after_5",
+      "label_suffix": "stacks_after_5",
+      "quote": "stacking 5 times. Upon spending the 5th stack, all stacks are consumed.",
+      "trigger_spell": 504575,
+      "learn": [
+        504575
+      ],
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "setup_casts": [
+        504575,
+        504575,
+        504575,
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804488,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Sands of Time 804488 StackAmount 6 in Spell.dbc, 5 in AscensionChronomancerTime.cpp ApplyTimeContracts; each real Epoch cast grants one stack (OnSpellCast). 5 Epoch casts 2600 ms apart on the caster: expected 5 stack(s) read 2000 ms after the last cast; 0 before any cast."
+    },
+    {
+      "spell": 804488,
+      "name": "Sands of Time (stacks after 6 Epoch casts)",
+      "kind": "metric_delta",
+      "variant": "stacks_after_6",
+      "label_suffix": "stacks_after_6",
+      "quote": "stacking 5 times. Upon spending the 5th stack, all stacks are consumed.",
+      "trigger_spell": 504575,
+      "learn": [
+        504575
+      ],
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "setup_casts": [
+        504575,
+        504575,
+        504575,
+        504575,
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804488,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Sands of Time 804488 StackAmount 6 in Spell.dbc, 5 in AscensionChronomancerTime.cpp ApplyTimeContracts; each real Epoch cast grants one stack (OnSpellCast). 6 Epoch casts 2600 ms apart on the caster: expected 0 stack(s) read 2000 ms after the last cast; 0 before any cast."
+    },
+    {
+      "spell": 804488,
+      "name": "Sands of Time (stacks after 7 Epoch casts)",
+      "kind": "metric_delta",
+      "variant": "stacks_after_7",
+      "label_suffix": "stacks_after_7",
+      "quote": "stacking 5 times. Upon spending the 5th stack, all stacks are consumed.",
+      "trigger_spell": 504575,
+      "learn": [
+        504575
+      ],
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "setup_casts": [
+        504575,
+        504575,
+        504575,
+        504575,
+        504575,
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804488,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Sands of Time 804488 StackAmount 6 in Spell.dbc, 5 in AscensionChronomancerTime.cpp ApplyTimeContracts; each real Epoch cast grants one stack (OnSpellCast). 7 Epoch casts 2600 ms apart on the caster: expected 1 stack(s) read 2000 ms after the last cast; 0 before any cast."
+    },
+    {
+      "spell": 806338,
+      "name": "Endless Sands (stacks after 1 Epoch casts)",
+      "kind": "metric_delta",
+      "variant": "epoch_grant_1",
+      "label_suffix": "epoch_grant_1",
+      "quote": "Casting Epoch now grants you Endless Sands.",
+      "trigger_spell": 504575,
+      "gate_spell": 806338,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806728,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "806338 Effect[0] aura 42 with EffectTriggerSpell 806728; AscensionChronomancerTime.cpp OnSpellCast casts 806728 (StackAmount 5) on each real Epoch cast while the talent aura is present. 1 Epoch cast(s) at the caster: aura_stacks of 806728 1 with the talent, 0 without."
+    },
+    {
+      "spell": 806338,
+      "name": "Endless Sands (stacks after 2 Epoch casts)",
+      "kind": "metric_delta",
+      "variant": "epoch_grant_2",
+      "label_suffix": "epoch_grant_2",
+      "quote": "Casting Epoch now grants you Endless Sands.",
+      "trigger_spell": 504575,
+      "gate_spell": 806338,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806728,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "806338 Effect[0] aura 42 with EffectTriggerSpell 806728; AscensionChronomancerTime.cpp OnSpellCast casts 806728 (StackAmount 5) on each real Epoch cast while the talent aura is present. 2 Epoch cast(s) at the caster: aura_stacks of 806728 2 with the talent, 0 without."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
