@@ -4470,13 +4470,12 @@
     "clause": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
     "labels": [
       "804301 behaviour_metric_delta wreath_haste_one",
-      "804301 behaviour_metric_delta wreath_held_14s",
-      "804301 behaviour_metric_delta wreath_gone_16s"
+      "804301 behaviour_metric_delta wreath_lasts_15s"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a6"
+    "source_prove": "g5"
   },
   {
     "spell": 802068,

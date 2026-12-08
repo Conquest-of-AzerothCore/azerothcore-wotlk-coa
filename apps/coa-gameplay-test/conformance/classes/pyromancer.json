@@ -86,6 +86,11 @@
       "spell": 807402,
       "effect": 1,
       "reason": "AscensionPyromancerContracts.cpp:107-108 sets Effects[1].Effect = 0; the mana is given in AscensionPyromancerContracts.cpp:304-312 (M-1-2a)"
+    },
+    {
+      "spell": 301212,
+      "effect": 1,
+      "reason": "AscensionPyromancerContracts.cpp:117-119 sets Effects[1].Effect = 0 (F8, M-2b-2); the extension is ExtendOwned with Amount(301212, EFFECT_1), AscensionPyromancerAbilities.cpp:288"
     }
   ],
   "base_mana": {
@@ -322,7 +327,16 @@
   "unmodelled_effects": [],
   "literal_tokens": [],
   "effect_notes": [],
-  "passive_targets": [],
+  "passive_targets": [
+    {
+      "spell": 805378,
+      "effect": 0,
+      "targets": [
+        712290
+      ],
+      "tooltip_words": "Phoenix Egg"
+    }
+  ],
   "procs": [
     {
       "aura": 704816,
@@ -411,6 +425,9 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
+  "unresisted_rank_hits": [
+    502112
+  ],
   "behaviours": [
     {
       "spell": 503237,
@@ -9717,9 +9734,9 @@
       "fields": {
         "spell": 572890
       },
-      "before_expected": 5000,
+      "before_expected": 6500,
       "expected": 0,
-      "observe_source": "Same with Firefall (8 s cooldown, 2 s cast).",
+      "observe_source": "Same with Firefall (8 s cooldown, 2 s cast): the cooldown starts when the cast ends, so the read 3.5 s after the cast start shows 8000 - (3500 - 2000) = 6500.",
       "forced_roll": 707217,
       "setup_casts": [
         572890
@@ -44579,129 +44596,88 @@
     },
     {
       "spell": 804301,
-      "name": "804301 wreath_held_14s",
+      "name": "804301 wreath_lasts_15s",
       "kind": "metric_delta",
-      "variant": "wreath_held_14s",
-      "label_suffix": "wreath_held_14s",
+      "variant": "wreath_lasts_15s",
+      "label_suffix": "wreath_lasts_15s",
       "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
-      "trigger_spell": 572160,
       "metric": "aura",
       "fields": {
         "spell": 804301
       },
+      "target": "dummy",
+      "phase_auras": [
+        [
+          807389,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          807533,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          804301,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "cast_power": 1213,
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "forced_roll": 802068,
+      "gate_spell": 802068,
+      "trigger_spell": 706874,
+      "learn": [
+        706874
+      ],
       "before_expected": 0,
       "expected": 1,
-      "target": "dummy",
-      "phase_auras": [
-        [
-          807389,
-          0,
-          "caster",
-          "caster"
-        ],
-        [
-          807533,
-          3,
-          "caster",
-          "caster"
-        ],
-        [
-          804301,
-          0,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          705109,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "wait_ms": 14000,
-      "void_on_cast_failure": true,
-      "cast_power": 1213,
-      "phase_aura_amounts": [
-        [
-          705109,
-          0,
-          -100
-        ]
-      ],
-      "forced_roll": 802068,
-      "gate_spell": 802068,
-      "cast_in_before": false,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 14400,
       "expire_ms": 500,
-      "observe_source": "804301 e1 aura 216 haste 5 per stack ($s2), DurationIndex 8 = 15000 ms; reached by a real forced Wreath proc."
-    },
-    {
-      "spell": 804301,
-      "name": "804301 wreath_gone_16s",
-      "kind": "metric_delta",
-      "variant": "wreath_gone_16s",
-      "label_suffix": "wreath_gone_16s",
-      "quote": "Increases your spell haste by $s2%$?s706859[ and Spirit by $706859s1%][] for $d.",
-      "trigger_spell": 572160,
-      "metric": "aura",
-      "fields": {
-        "spell": 804301
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          17500,
+          17750
+        ],
+        "expired": [
+          18450,
+          18700
+        ]
       },
-      "before_expected": 0,
-      "expected": 0,
-      "target": "dummy",
-      "phase_auras": [
-        [
-          807389,
-          0,
-          "caster",
-          "caster"
-        ],
-        [
-          807533,
-          3,
-          "caster",
-          "caster"
-        ],
-        [
-          804301,
-          0,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          705109,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "wait_ms": 16000,
-      "void_on_cast_failure": true,
-      "cast_power": 1213,
-      "phase_aura_amounts": [
-        [
-          705109,
-          0,
-          -100
-        ]
-      ],
-      "forced_roll": 802068,
-      "gate_spell": 802068,
-      "cast_in_before": false,
-      "expire_ms": 500,
-      "observe_source": "804301 e1 aura 216 haste 5 per stack ($s2), DurationIndex 8 = 15000 ms; reached by a real forced Wreath proc."
+      "clear_trigger_after_ms": {
+        "ms": 3200,
+        "quiet_ms": 2950,
+        "spell": 706874,
+        "target": "dummy"
+      },
+      "observe_source": "804301 DurationIndex 8 = 15000 ms. One forced Wreath of Flames 802068 proc from the single 3000 ms tick of Infernus 706874 (periodic Fire, no EXTRA_INITIAL_PERIOD), which is then removed from the dummy so Flamecasting is neither refreshed nor re-created. The tick lies between 2950 and 3225 ms after the cast: a buff under 14250 ms ends before the held read (17500 to 17750), one over 15750 ms still holds at the gone read (18450 to 18700). Replaces the Blaze 572160 reads at 14 and 16 s, whose last tick at 15 s re-created Flamecasting when one map update covered both expiries."
     },
     {
       "spell": 804301,
