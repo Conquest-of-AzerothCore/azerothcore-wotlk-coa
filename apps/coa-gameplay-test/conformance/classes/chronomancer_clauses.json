@@ -138,9 +138,15 @@
     "spell": 500116,
     "clause": "Casting Artificers's Wand and Wand of Time now grants Discovery for $704197d,",
     "labels": [
+      "500116 behaviour_metric_delta disc_gain",
+      "500116 behaviour_metric_delta disc_gain_artificer",
+      "500116 behaviour_metric_delta disc_three_artificer",
       "500116 spell_duration 704197 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i7-all (merged head pair)"
   },
   {
     "spell": 500116,
@@ -2017,10 +2023,19 @@
     "spell": 706079,
     "clause": "Casting Artificer's Wand or Crystal Cannon now has a $h% chance to reduce the cooldown of Hasten by $/1000;570084s1 sec.",
     "labels": [
-      "706079 effect_value #0",
+      "706079 behaviour_metric_delta res_rate",
+      "706079 behaviour_metric_delta res_aw",
+      "706079 behaviour_metric_delta res_cc",
+      "706079 behaviour_metric_delta res_wot",
       "706079 effect_value 570084e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i7-all (merged head pair)",
+    "dropped_labels": [
+      "706079 effect_value #0"
+    ]
   },
   {
     "spell": 706083,
@@ -2199,9 +2214,13 @@
     "spell": 706130,
     "clause": "Your Crystal Cannon now strikes $s1 additional nearby enemies.",
     "labels": [
+      "706130 behaviour_metric_delta st_targets",
       "706130 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i7-all (merged head pair)"
   },
   {
     "spell": 706131,
@@ -3381,10 +3400,14 @@
     "spell": 572417,
     "clause": "Launch a distorted echo from your wand at an enemy, dealing $s2% Ranged Weapon damage plus ${$cond($gt($spa, $sph), $m1+0+$spa*0.3, $m1+0+$sph*0.3)} Arcane damage.",
     "labels": [
+      "572417 behaviour_hit_ratio slope_se",
       "572417 effect_value e1 #0",
       "572417 effect_value e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i7-all (merged head pair)"
   },
   {
     "spell": 572417,
@@ -3635,18 +3658,24 @@
     "labels": [
       "572127 behaviour_metric_delta th_consume_core",
       "572127 behaviour_metric_delta th_consume_flux",
-      "572127 behaviour_metric_delta th_consume_paradox"
+      "572127 behaviour_metric_delta th_consume_paradox",
+      "572127 behaviour_metric_delta th_wot_no_continuum"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)"
+    "source_prove": "i7-all (merged head pair)"
   },
   {
     "spell": 806209,
     "clause": "Singularity Core: Triggers 3 instances of Singularity Core damage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572127 behaviour_metric_delta th_core_hits"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i7-all (merged head pair)"
   },
   {
     "spell": 806209,
