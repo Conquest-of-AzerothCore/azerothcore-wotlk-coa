@@ -5,6 +5,7 @@
 #include "Define.h"
 
 #include <algorithm>
+#include <atomic>
 #include <charconv>
 #include <optional>
 #include <set>
@@ -31,6 +32,9 @@ namespace CoaCombatLog
     public:
         bool IsOpen() const { return _active.has_value(); }
 
+        // Guid of the boss that owns the open window, 0 when none is open.
+        uint64 OwnerGuid() const { return _active ? _active->guid : 0; }
+
         bool TryStart(uint64 guid, uint32 entry, std::string name)
         {
             if (_active)
@@ -51,6 +55,26 @@ namespace CoaCombatLog
 
     private:
         std::optional<ActiveWorldBossPull> _active;
+    };
+
+    // Strictly increasing instance creation times: two instances (or a rotation) created within the same
+    // millisecond still get distinct uids, so a new stream never reuses the file name of an older one.
+    class CreatedMsSequence
+    {
+    public:
+        int64 Next(int64 nowMs)
+        {
+            int64 last = _last.load(std::memory_order_relaxed);
+            int64 next = 0;
+            do
+            {
+                next = std::max(nowMs, last + 1);
+            } while (!_last.compare_exchange_weak(last, next, std::memory_order_relaxed));
+            return next;
+        }
+
+    private:
+        std::atomic<int64> _last{ 0 };
     };
 
     struct Config

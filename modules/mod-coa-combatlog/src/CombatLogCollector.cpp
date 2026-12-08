@@ -6,6 +6,7 @@
 #include "AscensionCoATalentState.h"
 #include "AscensionSpecialization.h"
 #include "CombatLogScript.h"
+#include "CombatLogSpool.h"
 #include "Config.h"
 #include "Creature.h"
 #include "Guild.h"
@@ -351,16 +352,8 @@ namespace
                 return;
             }
 
-            int64 const createdMs = NowMs();
-            MetaEvent meta;
-            meta.realm = cfg->realmName;
-            meta.boot = _bootId;
-            meta.mapId = map->GetId();
-            meta.instanceId = map->GetInstanceId();
-            meta.uid = BuildInstanceUid(meta.realm, meta.boot, meta.mapId, meta.instanceId, uint64(createdMs));
-            meta.difficulty = map->GetSpawnMode();
-            meta.kind = ClassifyMap(meta.mapId, map->IsRaid(), *cfg);
-
+            int64 const createdMs = _createdMs.Next(NowMs());
+            MetaEvent const meta = BuildMeta(map, *cfg, createdMs);
             std::unique_ptr<ICombatLogSink> sink = factory(meta, *cfg);
             if (!sink)
                 return;
@@ -571,9 +564,25 @@ namespace
             if (!state || !state->worldBossMap)
                 return;
 
+            uint64 const guid = boss->GetGUID().GetRawValue();
+            uint64 owner = 0;
             {
                 std::lock_guard guard(state->lock);
-                if (!state->active || state->worldBossPull.IsOpen())
+                if (!state->active)
+                    return;
+                owner = state->worldBossPull.OwnerGuid();
+                if (owner == guid)
+                    return;
+            }
+
+            // The window belongs to another boss: keep it while that boss is still there, otherwise it was removed
+            // without dying or evading (scripted despawn) and its window is closed as a wipe before this pull opens.
+            if (owner)
+            {
+                Creature const* current = map->GetCreature(ObjectGuid(owner));
+                if (current && current->IsInWorld() && current->IsAlive())
+                    return;
+                if (!CloseWorldBossPull(state, map, owner, false))
                     return;
             }
 
@@ -598,18 +607,96 @@ namespace
             StatePtr const state = Find(map);
             if (!state || !state->worldBossMap)
                 return;
-
-            int64 const now = NowMs();
-            std::lock_guard guard(state->lock);
-            if (!state->active)
-                return;
-            // enc_end repeats the identity of enc_start: the decoder drops an end whose id does not match.
-            if (std::optional<ActiveWorldBossPull> const pull = state->worldBossPull.End(boss->GetGUID().GetRawValue()))
-                state->Push(now, EncounterEndEvent{ pull->entry, pull->entry, pull->name, kill });
+            CloseWorldBossPull(state, map, boss->GetGUID().GetRawValue(), kill);
         }
 
     private:
         Collector() : _config(std::make_shared<Config const>()), _bootId(GenerateBootId()) { }
+
+        MetaEvent BuildMeta(Map* map, Config const& cfg, int64 createdMs) const
+        {
+            MetaEvent meta;
+            meta.realm = cfg.realmName;
+            meta.boot = _bootId;
+            meta.mapId = map->GetId();
+            meta.instanceId = map->GetInstanceId();
+            meta.uid = BuildInstanceUid(meta.realm, meta.boot, meta.mapId, meta.instanceId, uint64(createdMs));
+            meta.difficulty = map->GetSpawnMode();
+            meta.kind = ClassifyMap(meta.mapId, map->IsRaid(), cfg);
+            return meta;
+        }
+
+        // Ends the World Boss window owned by guid (enc_end repeats the identity of enc_start: the decoder drops an
+        // end whose id does not match). On a world boss map that is never destroyed (map 884) the stream is then
+        // rotated. Returns false when the instance is no longer logged.
+        bool CloseWorldBossPull(StatePtr const& state, Map* map, uint64 guid, bool kill)
+        {
+            bool ended = false;
+            {
+                int64 const now = NowMs();
+                std::lock_guard guard(state->lock);
+                if (!state->active)
+                    return false;
+                if (std::optional<ActiveWorldBossPull> const pull = state->worldBossPull.End(guid))
+                {
+                    state->Push(now, EncounterEndEvent{ pull->entry, pull->entry, pull->name, kill });
+                    ended = true;
+                }
+            }
+            if (ended && !map->Instanceable())
+                return Rotate(state, map);
+            return true;
+        }
+
+        // Closes the stream of a persistent world boss map and continues on a new self-contained one: new uid and
+        // meta, empty unit/roster/encounter tables, no significant event yet, rosters of the players present pushed
+        // again. Every pull of map 884 thus reaches ready/ on its own instead of waiting for the server shutdown.
+        bool Rotate(StatePtr const& state, Map* map)
+        {
+            std::shared_ptr<Config const> const cfg = GetConfig();
+            SinkFactory factory;
+            {
+                std::shared_lock guard(_registryLock);
+                factory = _factory;
+            }
+            std::vector<RosterSnapshot> rosters = BuildMapRosters(map);
+            int64 const createdMs = _createdMs.Next(NowMs());
+            MetaEvent const meta = BuildMeta(map, *cfg, createdMs);
+            std::unique_ptr<ICombatLogSink> sink = factory ? factory(meta, *cfg) : nullptr;
+            if (!sink)
+            {
+                Retire(state, EndReason::Destroy, true);
+                return false;
+            }
+            sink->Push(CombatLogEvent{ createdMs, meta });
+
+            std::unique_ptr<ICombatLogSink> previous;
+            uint64 previousSignificantEvents = 0;
+            {
+                std::lock_guard guard(state->lock);
+                if (state->active)
+                {
+                    previous = std::move(state->sink);
+                    previousSignificantEvents = state->significantEvents;
+                    state->sink = std::move(sink);
+                    state->units.clear();
+                    state->roster.clear();
+                    state->encounters.clear();
+                    state->worldBossPull = WorldBossPullTracker();
+                    state->significantEvents = 0;
+                    for (RosterSnapshot& roster : rosters)
+                        state->ApplyRoster(std::move(roster), createdMs);
+                }
+            }
+            if (sink)
+            {
+                sink->Close(EndReason::Destroy, true);
+                return false;
+            }
+            if (previous)
+                previous->Close(EndReason::Destroy, previousSignificantEvents < cfg->minSignificantEvents);
+            return true;
+        }
 
         static bool IsEligible(Map* map, Config const& cfg)
         {
@@ -664,14 +751,87 @@ namespace
         std::string const _bootId;
         std::atomic<bool> _shuttingDown{ false };
         std::atomic<bool> _missingFactoryLogged{ false };
+        CreatedMsSequence _createdMs;
     };
 
-    std::set<uint32> LoadMapIdList(char const* option, char const* fallback)
+    // Owns the SpoolManager while CoaCombatLog.Enable is 1. With Enable = 0 no spool exists and nothing is created on
+    // disk.
+    class SpoolLifecycle
+    {
+    public:
+        static SpoolLifecycle& Instance()
+        {
+            static SpoolLifecycle lifecycle;
+            return lifecycle;
+        }
+
+        // Starts the spool and registers its sink factory; returns false when it was already running, in which case
+        // only the reloadable limits are applied.
+        bool Start(Config const& cfg)
+        {
+            std::shared_ptr<SpoolManager> spool;
+            {
+                std::lock_guard guard(_lock);
+                if (_spool)
+                {
+                    _spool->UpdateLimits(cfg);
+                    if (cfg.spoolDir != _directory)
+                        LOG_WARN("module", "CoaCombatLog: SpoolDir changes apply after a restart, still using \"{}\"",
+                            _directory);
+                    return false;
+                }
+                _spool = std::make_shared<SpoolManager>(SpoolSettings::FromConfig(cfg, BootId()));
+                _directory = cfg.spoolDir;
+                _spool->Start();
+                spool = _spool;
+            }
+            SetSinkFactory([spool](MetaEvent const& meta, Config const& current)
+            {
+                return spool->OpenInstance(meta, current);
+            });
+            LOG_INFO("module", "CoaCombatLog: spool started in \"{}\"", cfg.spoolDir);
+            return true;
+        }
+
+        void RecoverCrashedActiveFiles()
+        {
+            std::shared_ptr<SpoolManager> spool;
+            {
+                std::lock_guard guard(_lock);
+                spool = _spool;
+            }
+            if (spool)
+                spool->RecoverCrashedActiveFiles(BootId());
+        }
+
+        // Unregisters the factory, then drains and finalizes every stream already handed to the spool.
+        void Stop()
+        {
+            std::shared_ptr<SpoolManager> spool;
+            {
+                std::lock_guard guard(_lock);
+                spool = std::move(_spool);
+            }
+            if (!spool)
+                return;
+            SetSinkFactory(nullptr);
+            spool->FlushAndShutdown();
+            LOG_INFO("module", "CoaCombatLog: spool flushed and stopped");
+        }
+
+    private:
+        std::mutex _lock;
+        std::shared_ptr<SpoolManager> _spool;
+        std::string _directory;
+    };
+
+    std::set<uint32> LoadMapIdList(char const* option, char const* fallback, char const* emptyMeaning)
     {
         std::string const text = sConfigMgr->GetOption<std::string>(option, fallback);
         std::set<uint32> ids = ParseMapIdList(text);
         if (ids.empty() && text.find_first_not_of(" \t\r\n") != std::string::npos)
-            LOG_WARN("module", "CoaCombatLog: {} \"{}\" holds no valid map id, using an empty list", option, text);
+            LOG_WARN("module", "CoaCombatLog: {} \"{}\" holds no valid map id, it is treated as an empty list: {}",
+                option, text, emptyMeaning);
         return ids;
     }
 
@@ -690,8 +850,10 @@ namespace
         cfg.spoolMaxBytes = sConfigMgr->GetOption<uint64>("CoaCombatLog.SpoolMaxBytes", defaults.spoolMaxBytes);
         cfg.flushIntervalMs = sConfigMgr->GetOption<uint32>("CoaCombatLog.FlushIntervalMs", defaults.flushIntervalMs);
         cfg.queueCapacity = sConfigMgr->GetOption<uint32>("CoaCombatLog.QueueCapacity", defaults.queueCapacity);
-        cfg.worldBossMapIds = LoadMapIdList("CoaCombatLog.WorldBossMapIds", "880,881,882,883,884,889,890");
-        cfg.raidMapIds = LoadMapIdList("CoaCombatLog.RaidMapIds", "249,309,409,469,509,531,533");
+        cfg.worldBossMapIds = LoadMapIdList("CoaCombatLog.WorldBossMapIds", "880,881,882,883,884,889,890",
+            "no map is logged as a world boss map");
+        cfg.raidMapIds = LoadMapIdList("CoaCombatLog.RaidMapIds", "249,309,409,469,509,531,533",
+            "every raid is logged");
         cfg.minSignificantEvents = sConfigMgr->GetOption<uint32>("CoaCombatLog.MinSignificantEvents",
             defaults.minSignificantEvents);
 
@@ -729,28 +891,47 @@ namespace
     class coa_combatlog_world : public WorldScript
     {
     public:
-        coa_combatlog_world() : WorldScript("coa_combatlog_world",
-            { WORLDHOOK_ON_AFTER_CONFIG_LOAD, WORLDHOOK_ON_SHUTDOWN, WORLDHOOK_ON_AFTER_UNLOAD_ALL_MAPS }) { }
+        coa_combatlog_world() : WorldScript("coa_combatlog_world", { WORLDHOOK_ON_AFTER_CONFIG_LOAD,
+            WORLDHOOK_ON_STARTUP, WORLDHOOK_ON_SHUTDOWN, WORLDHOOK_ON_AFTER_UNLOAD_ALL_MAPS }) { }
 
+        // The spool starts before the configuration is applied, so that maps created right after (startup) or
+        // activated by it find the sink factory; it stops after, once ApplyConfig has closed every instance.
         void OnAfterConfigLoad(bool reload) override
         {
             Config cfg = LoadConfig();
             LOG_INFO("module", "CoaCombatLog: {} (dungeons {} from spawn mode {}, raids {}, world bosses {}), boot {}",
                 cfg.enabled ? "enabled" : "disabled", cfg.logDungeons, cfg.dungeonMinSpawnMode, cfg.logRaids,
                 cfg.logWorldBosses, Collector::Instance().GetBootId());
+            bool const enabled = cfg.enabled;
+            bool const started = enabled && SpoolLifecycle::Instance().Start(cfg);
             Collector::Instance().ApplyConfig(std::move(cfg));
+            if (!enabled)
+                SpoolLifecycle::Instance().Stop();
+            // At startup the recovery waits for OnStartup; a hot 0 -> 1 reload runs it at once.
+            if (started && reload)
+                SpoolLifecycle::Instance().RecoverCrashedActiveFiles();
             if (reload)
                 LOG_INFO("module", "CoaCombatLog: configuration reloaded");
         }
 
+        void OnStartup() override
+        {
+            SpoolLifecycle::Instance().RecoverCrashedActiveFiles();
+        }
+
+        // The world loop has stopped: every logged instance ends with reason "shutdown" and the spool is drained
+        // before the maps are unloaded.
         void OnShutdown() override
         {
             Collector::Instance().SetShuttingDown();
+            Collector::Instance().DeactivateAll(EndReason::Shutdown);
+            SpoolLifecycle::Instance().Stop();
         }
 
         void OnAfterUnloadAllMaps() override
         {
             Collector::Instance().DeactivateAll(EndReason::Shutdown);
+            SpoolLifecycle::Instance().Stop();
         }
     };
 
