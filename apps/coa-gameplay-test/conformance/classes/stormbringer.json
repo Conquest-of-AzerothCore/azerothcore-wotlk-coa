@@ -2407,6 +2407,44 @@
       "observe_source": "Gale 570141 tooltip 3 Charges, 10 sec recharge: three real casts at the dummy leave 2, 1, 0 charges, a fourth is refused, no charge is back before 10000 ms and one is back by 10000 ms (5% band)."
     },
     {
+      "spell": 705669,
+      "name": "Stormbreaker (3 charges, recharge 15000 ms: SpellChargesCategory 40; the tooltip says 12 sec)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges,",
+      "max_charges": 3,
+      "recharge_ms": 15000,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "observe_source": "Stormbreaker 705669 is a hostile dispel: in Elwynn (the Northshire sanctuary refuses it 86) with Arcane Intellect 1459 and Prayer of Fortitude 21562 (Dispel 1, magic) set on the dummy and the spell penetration aura 823764 on the caster before each cast, three real casts leave 2, 1, 0 charges, a fourth is refused, no charge is back before 15000 ms and one is back by 15000 ms (5% band). SpellCharges 705669 -> category 40 (MaxCharges 3, RecoveryTime 15000); live log 2026-08-31-18.59.52: the next cast 15.08 s after the first. The tooltip's 12 sec is a text-align point (lot X claim 190)."
+    },
+    {
       "spell": 572399,
       "name": "Stabilizing Pressure (only 1 Pressure: Barometric replaced)",
       "kind": "metric_delta",

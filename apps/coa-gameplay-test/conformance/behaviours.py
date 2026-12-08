@@ -7641,6 +7641,21 @@ class ChargeRechargeSpec:
     setup_casts: tuple[int, ...] = ()
     cancel_auras: tuple[int, ...] = ()
     unlearn: tuple[int, ...] = ()
+    location: dict | None = None
+    phase_auras: tuple[tuple[int, int, str, str], ...] = ()
+
+
+def kind_location(entry: dict) -> dict | None:
+    from metric_delta_options import location
+    return None if entry.get(location.NAME) is None else location.parse(entry[location.NAME])
+
+
+def located(scenario: dict, place: dict | None):
+    if place is None:
+        return
+    scenario['location'] = dict(place)
+    scenario['contract'] += (f' The scenario starts on map {place["map"]} at ({place["x"]:g}, {place["y"]:g}, '
+                             f'{place["z"]:g}).')
 
 
 def charge_recharge_label(spec: ChargeRechargeSpec, moment: str) -> str:
@@ -7709,6 +7724,7 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
         if facts.mana_cost > 0 and not facts.mana_cost_percentage and not facts.mana_cost_per_level:
             steps.extend(pay_power_steps(facts.power_type, facts.mana_cost))
         steps += required_aura_steps(facts)
+        steps += [phase_aura_step(aura) for aura in spec.phase_auras]
         cast = {'action': 'cast', 'actor': CASTER, 'spell': spec.spell}
         if spec.target != CASTER:
             cast['target'] = spec.target
@@ -7786,6 +7802,12 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
     if spec.unlearn:
         scenario['contract'] += (f' The caster unlearns {list(spec.unlearn)} right after learning {spec.spell}, so '
                                  f'their modifiers leave the cast and recharge timing.')
+    if spec.phase_auras:
+        auras = [list(aura) for aura in spec.phase_auras]
+        scenario['contract'] += (f' Right before every cast the harness sets the auras {auras} '
+                                 f'([spell, stacks, on, by]), so a cast that needs them, such as a dispel of the '
+                                 f'dummy\'s beneficial magic, is refused only for want of a charge.')
+    located(scenario, spec.location)
     if waited_ms(scenario['steps']) >= RUN_DEFAULT_TIMEOUT_MS:
         timed(scenario, waited_ms(scenario['steps']))
 
@@ -7813,7 +7835,8 @@ def charge_recharge_spec(entry: dict) -> ChargeRechargeSpec:
                               entry.get('tolerance', DEFAULT_CHARGE_RECHARGE_TOLERANCE),
                               None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
                               charge_at_cast_end(entry), tuple(entry.get('setup_casts', ())),
-                              tuple(entry.get('cancel_auras', ())), tuple(entry.get('unlearn', ())))
+                              tuple(entry.get('cancel_auras', ())), tuple(entry.get('unlearn', ())),
+                              kind_location(entry), tuple(phase_aura(raw) for raw in entry.get('phase_auras', ())))
 
 
 def charge_at_cast_end(entry: dict) -> bool:
@@ -11449,6 +11472,7 @@ class DispelCountSpec:
     group: bool | None = None
     matched_wait: bool = False
     target: str = DISPEL_COUNT_TARGET
+    location: dict | None = None
 
 
 def dispel_count_check(spec: DispelCountSpec) -> str:
@@ -11603,6 +11627,7 @@ def dispel_count_scenario(class_file: dict, spec: DispelCountSpec) -> tuple[dict
     if not on_ally:
         scenario['players'] = [player_fixture(class_file)]
         scenario['creatures'] = [creature_fixture(class_file)]
+    located(scenario, spec.location)
     expectations = []
     for arm in spec.arms:
         for dispel_type, count in arm.expected:
@@ -11636,7 +11661,7 @@ def dispel_count_spec(entry: dict) -> DispelCountSpec:
     return DispelCountSpec(entry['spell'], entry['name'], entry['quote'], entry['cast_spell'], debuffs, arms,
                            entry.get('trials', DISPEL_COUNT_TRIALS), entry.get('wait_ms', DISPEL_COUNT_WAIT_MS),
                            entry.get('label_suffix', ''), entry.get('group'), entry.get('matched_wait', False),
-                           target)
+                           target, kind_location(entry))
 
 
 def behaviour_entries(class_file: dict, spell_ids: list[int] | None) -> list[dict]:
