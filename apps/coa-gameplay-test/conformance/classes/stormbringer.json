@@ -15028,6 +15028,179 @@
         801859
       ],
       "expected_source": "801859 Effect[0] aura 271 MOD_DAMAGE_FROM_CASTER MiscValue 126, BasePoints 19 + DieSides 1 = +20% ($s1). A real Stormcloud cast at the dummy before each treatment hit; landed non-critical Shock 504634 hits with and without the cloud: ratio 1.2."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801859,
+      "name": "Stormcloud (lasts 15 sec on the target), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "Summon a cloud above an enemy target's head for $d,",
+      "trigger_spell": 801859,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "metric": "aura",
+      "fields": {
+        "spell": 801859
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          14000,
+          15000
+        ],
+        "expired": [
+          15000,
+          16000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1535,
+      "observe_source": "Stormcloud 801859 DurationIndex 8 = 15000 ms (SpellDuration.dbc). The aura on the dummy is read 500 ms before 15 s (held) and 500 ms after (gone), game_time windows around the end."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0.01,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 806410,
+      "name": "Kinetic Energy (+2 percent spell critical strike chance per stack, 3 stacks)",
+      "variant": "crit_per_stack",
+      "label_suffix": "crit_per_stack",
+      "quote": "Critical strike chance increased by $s1%,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "wait_ms": 500,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 5.6051,
+      "expected": 11.6051,
+      "after_auras": [
+        [
+          806410,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806410 Effect[0] aura 290 MOD_CRIT_PCT, BasePoints 1 + DieSides 1 = +2% per application ($s1), StackAmount 3. The Nature spell critical chance read on the caster rises from 0 to +6 with three stacks held (before: none held).",
+      "expected_gain": 6
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 806410,
+      "name": "Kinetic Energy (a cast at the 3 stack cap leaves 3 stacks)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $u times,",
+      "trigger_spell": 807716,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "wait_ms": 4500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          806410,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806410
+      },
+      "before_expected": 3,
+      "expected": 3,
+      "observe_source": "806410 StackAmount 3. With three stacks held, a Deluge 807716 cast with 806409 learned (one stack per cast) leaves 3 stacks, never 4; the control arm (no talent) keeps the 3 stacks set. A real build-up to the cap needs more than 100 Static (Deluge -50, Torrential Wrath -40) inside the 12 s of a stack that is never refreshed.",
+      "gate_spell": 806409
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 806410,
+      "name": "Kinetic Energy (lasts 12 sec), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "for $d.",
+      "trigger_spell": 807716,
+      "gate_spell": 806409,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "metric": "aura",
+      "fields": {
+        "spell": 806410
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11700,
+      "expiry_wait_ms": 600,
+      "game_time": {
+        "after": [
+          11400,
+          12000
+        ],
+        "expired": [
+          12000,
+          12600
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806410 DurationIndex 29 = 12000 ms (SpellDuration.dbc). One Deluge cast with 806409 learned: the aura is held 300 ms before 12 s and gone 300 ms after."
     }
   ],
   "player_observations": [],
