@@ -29899,7 +29899,7 @@
           }
         }
       ],
-      "observe_source": "Storm Barrier 707204 Effect[1] aura 107 SPELLMOD_EFFECT2 BasePoints -101 + 1 = -100 on 560032 Effect[1] aura 185 MOD_ATTACKER_RANGED_HIT_CHANCE (Lightning Cage hook, fix note 07). The striker (creature 36) casts Shoot 6660 (DmgClass 3, hunter family) at the caster six times per trial; the casts it makes are read as spell_go_count and the hits that landed as spell_log_count. Control without the passive: at least 36 of 48 land (natural miss); treatment: none lands. Lightning Cage costs 47% of base mana: without the refill every cage cast after the third failed with reason 85 (lane T te04).",
+      "observe_source": "Storm Barrier 707204 Effect[1] aura 107 SPELLMOD_EFFECT2 BasePoints -101 + 1 = -100 on 560032 Effect[1] aura 185 MOD_ATTACKER_RANGED_HIT_CHANCE (Lightning Cage hook, fix note 07). The striker (creature 36) casts Shoot 6660 (DmgClass 3, hunter family) at the caster six times per trial; the casts it makes are read as spell_go_count and the hits that landed as spell_log_count. Control without the passive: at least 36 of 48 land (natural miss); treatment: none lands (ADR 0017: the ranged miss chance returns 100 past the 60% clamp; a roll of exactly 10000 still lands, about 0.48% over 48 strikes). Lightning Cage costs 47% of base mana: without the refill every cage cast after the third failed with reason 85 (lane T te04).",
       "striker_distance": 12
     },
     {
