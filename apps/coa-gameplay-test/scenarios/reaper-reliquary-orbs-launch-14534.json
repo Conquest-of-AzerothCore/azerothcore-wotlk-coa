@@ -12,7 +12,10 @@
     "is cleared so they stay visual. Damage stays on Attack Reaper Skull Bolt 500618-500620 (cone, missile",
     "500627). Launch times 1.5, 3.25 and 5 sec are the PR author's call inside the footage's 1-2 sec start and the",
     "tooltip's 5 sec. Expected with 3 souls: no bolt in the first second; left orb 500621 and 500635 at 1.5 sec,",
-    "right orb 500622 and 500636 at 3.25, head orb 500623 and 500637 at 5; exactly three Soul Bolt hits."
+    "right orb 500622 and 500636 at 3.25, head orb 500623 and 500637 at 5; exactly three Soul Bolt hits.",
+    "Each launch is checked against the game time of the cast, not against its own assertion: an orb is polled",
+    "every 10 ms and a step can add one 25 ms world update, so each window is the launch time -100/+150 ms; a",
+    "1 sec spacing (2.5 sec for the second orb) or an immediate first launch falls outside them."
   ],
   "players": [
     {
@@ -62,6 +65,13 @@
       "actor": "reaper",
       "spell": 500631,
       "target": "enemy"
+    },
+    {
+      "action": "snapshot",
+      "label": "Game time at the cast",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "save_as": "cast_ms"
     },
     {
       "action": "assert",
@@ -128,6 +138,15 @@
     },
     {
       "action": "assert",
+      "label": "REGRESSION the left orb left 1.5 sec after the cast (1400 to 1650 ms)",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "relative_to": "cast_ms",
+      "min": 1400,
+      "max": 1650
+    },
+    {
+      "action": "assert",
       "label": "REGRESSION the left orb's projectile 500635 is launched",
       "actor": "reaper",
       "metric": "spell_cast_count",
@@ -161,6 +180,15 @@
     },
     {
       "action": "assert",
+      "label": "REGRESSION the right orb left 3.25 sec after the cast (3150 to 3400 ms)",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "relative_to": "cast_ms",
+      "min": 3150,
+      "max": 3400
+    },
+    {
+      "action": "assert",
       "label": "REGRESSION the right orb's projectile 500636 is launched",
       "actor": "reaper",
       "metric": "spell_cast_count",
@@ -191,6 +219,15 @@
       "spell": 500623,
       "equals": 0,
       "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the head orb left 5 sec after the cast (4900 to 5150 ms)",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "relative_to": "cast_ms",
+      "min": 4900,
+      "max": 5150
     },
     {
       "action": "assert",
