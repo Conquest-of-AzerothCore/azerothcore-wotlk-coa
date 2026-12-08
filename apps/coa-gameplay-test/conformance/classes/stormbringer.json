@@ -17044,6 +17044,56 @@
       "expected": 17760,
       "wait_ms": 4500,
       "observe_source": "Eye of the Storm 807585 Effect[0] (aura 227, BasePoints 248, DieSides 28, no per-level term) triggers 806455 at the end with its amount as SPELLVALUE_BASE_POINT0; spell_ascension_eye_of_the_storm_pulse moves it to Effect[1], the SCHOOL_DAMAGE effect (lane F F-21, mentor M-10), and stormbringer_higher_school_spell_power adds 0.64 x the higher school power there (F-20): tooltip $m1 + 0.64 x 20000 = 12800: raw 13049..13076, x1.36 = 17747..17783, band top x1.40. Before F-21 the end hit read 1 (lot X fix note 03)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 654545,
+      "trigger_spell": 654545,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "name": "Call of the Maelstrom (a player is banished for 8 sec), end bracket",
+      "variant": "player_ends",
+      "label_suffix": "player_ends",
+      "quote": "Banish the target hostile elemental for up to $d (8 sec vs players), making it immune to all Physical Damage.",
+      "target": "enemy",
+      "enemy_player_race": 6,
+      "measure_actor": "enemy",
+      "fields": {
+        "spell": 654545,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          9000,
+          10000
+        ],
+        "expired": [
+          10000,
+          11000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "enemy_casts_before": [
+        33891
+      ],
+      "observe_source": "Elemental player fixture: an enemy Tauren (race 6) casts Tree of Life 33891 on itself before the trigger (enemy_casts_before; SpellShapeshiftForm 2 Tree of Life has creatureType 4 Elemental, Unit::GetCreatureType returns the form creatureType for a player, Unit.cpp:13534-13537), so the player is a valid target of 654545 (TargetCreatureType 8 = Elemental). Precedent: Hir'eek's Jinx 803325 jinx_player_lasts (Cat Form). Player limit 8 s from GetDiminishingReturnsLimitDuration (SpellMgr.cpp, family 22 id 654545; lane F F-22, mentor M-10); before it the generic 10 s applied (lot X fix note 04)."
     }
   ],
   "player_observations": [],
