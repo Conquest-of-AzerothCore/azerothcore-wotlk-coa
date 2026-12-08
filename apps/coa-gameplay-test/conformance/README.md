@@ -74,6 +74,13 @@ The shared map for every finished class is `records.json` of
 [coa-conformance-records](https://github.com/Conquest-of-AzerothCore/coa-conformance-records) (ADR 1632); clone it,
 pull it before a rerun and pass `--records <clone>/records.json`.
 
+The map and the checkout can list different finished generations. A key the checkout does not list yet (a class
+finished after the checkout's base) makes every rerun refuse with `records name no finished generation`, even with
+`--class`: merge `origin/main` into the branch, or use the records commit from before that generation was added
+(`git -C <clone> log --oneline -- records.json` shows the commit that added each one; `git -C <clone> worktree add
+<dir> <commit>^` checks out its parent) and pass that `records.json`. A finished generation the map lacks reports
+`no_record` in a long rerun, and `--short` refuses it unless `--class` leaves it out.
+
 Every key must name a finished generation and every directory must hold `verdicts.json`; otherwise the command
 refuses before generating anything.
 

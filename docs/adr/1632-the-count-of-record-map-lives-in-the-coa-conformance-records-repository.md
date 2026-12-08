@@ -45,6 +45,9 @@
 
 - Any contributor can run the long rerun and `rerun --short` over every finished class without a private map; the
   printed `<count-of-record map>` placeholder resolves to one documented file.
+- The map and a checkout can disagree: a record added for a class finished after the checkout's base makes that
+  checkout's reruns refuse the map until the branch merges `origin/main` or uses an older records commit, and a class
+  finished before its record is added has no record yet. The conformance `README.md` gives both procedures.
 - The records repository has its own history and checksums; a record refresh does not touch this repository.
 - Its known caveats (for example a record older than its class's last fixes) are listed in its `README.md`; a diff
   against such a record can list intended changes, and the PR that refreshes the record says so.
