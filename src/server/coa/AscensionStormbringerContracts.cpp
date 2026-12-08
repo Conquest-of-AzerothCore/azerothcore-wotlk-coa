@@ -34,7 +34,8 @@ enum StormbringerContractSpells : uint32
     SPELL_MASTER_ELEMENTALIST = 705662,
     SPELL_TITANIC_THUNDERBOLT = 705653,
     SPELL_TITANIC_THUNDERBOLT_RANK_2 = 707794,
-    SPELL_LIGHTNING_CAGE = 560030
+    SPELL_LIGHTNING_CAGE = 560030,
+    SPELL_SHOCKING_AEGIS = 680316
 };
 
 constexpr uint32 THUNDERALE_DURATION_INDEX = 63;
@@ -149,6 +150,13 @@ void ApplyContracts(SpellInfo* info)
         info->AttributesEx5 &= ~SPELL_ATTR5_NO_CASTER_AURA_ICON;
         info->AttributesEx5 |= SPELL_ATTR5_NO_TARGET_AURA_ICON;
         Ascension::ClientSpellPatches::Instance().Register(info->Id);
+    }
+    if (info->Id == SPELL_SHOCKING_AEGIS)
+    {
+        SpellEffectInfo& critTaken = info->Effects[EFFECT_1];
+        if (critTaken.ApplyAuraName == SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE &&
+            critTaken.BasePoints >= 0)
+            critTaken.BasePoints = -(critTaken.BasePoints + critTaken.DieSides) - 1;
     }
     if (IsShockModifierSharedWithBrine(info->Id))
         ShareShockModifiersWithBrine(info);

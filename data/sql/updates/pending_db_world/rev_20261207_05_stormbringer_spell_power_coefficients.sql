@@ -3,13 +3,15 @@
 -- Call Lightning (500040, 501388-501399) $spn*1; Arm of Thorim (801847, 501433-501437, 567518-567520)
 -- $spn*1.2; Electrocute (801844, 501421-501432) $spn*0.45; Forked Lightning (801851, 501438-501441, 582303,
 -- 582304) $sp*0.49; Discharge (805288, 807254-807259) $spn*0.25; Invigorating Surge heal (500038, 501469-501475)
--- $SP*.245; Stormfury zap 532753 (quoted by Stormfury 532751) $spn*.55; Gale (804036, 570138-570141) $spn*0.42.
+-- $SP*.245; Stormfury zap 532753 (quoted by Stormfury 532751) $spn*.55; Gale (804036, 570138-570141) $spn*0.42;
+-- Volt (500928, 501403-501411) ${($d*1000/$T1)*($m1+0+$spn*.19)}, 0.19 per tick.
 DELETE FROM `spell_bonus_data` WHERE `entry` IN (
     500040, 501388, 501389, 501390, 501391, 501392, 501393, 501394, 501395, 501396, 501397, 501398, 501399, 801847,
     501433, 501434, 501435, 501436, 501437, 567518, 567519, 567520, 801844, 501421, 501422, 501423, 501424, 501425,
     501426, 501427, 501428, 501429, 501430, 501431, 501432, 801851, 501438, 501439, 501440, 501441, 582303, 582304,
     805288, 807254, 807255, 807256, 807257, 807258, 807259, 500038, 501469, 501470, 501471, 501472, 501473, 501474,
-    501475, 532753, 804036, 570138, 570139, 570140, 570141);
+    501475, 532753, 804036, 570138, 570139, 570140, 570141, 500928, 501403, 501404, 501405, 501406, 501407, 501408,
+    501409, 501410, 501411);
 INSERT INTO `spell_bonus_data` (`entry`, `direct_bonus`, `dot_bonus`, `ap_bonus`, `ap_dot_bonus`, `comments`) VALUES
 (500040, 1, 0, 0, 0, 'Stormbringer Call Lightning - SP'),
 (501388, 1, 0, 0, 0, 'Stormbringer Call Lightning - SP'),
@@ -73,4 +75,14 @@ INSERT INTO `spell_bonus_data` (`entry`, `direct_bonus`, `dot_bonus`, `ap_bonus`
 (570138, 0.42, 0, 0, 0, 'Stormbringer Gale - SP'),
 (570139, 0.42, 0, 0, 0, 'Stormbringer Gale - SP'),
 (570140, 0.42, 0, 0, 0, 'Stormbringer Gale - SP'),
-(570141, 0.42, 0, 0, 0, 'Stormbringer Gale - SP');
+(570141, 0.42, 0, 0, 0, 'Stormbringer Gale - SP'),
+(500928, 0, 0.19, 0, 0, 'Stormbringer Volt - SP'),
+(501403, 0, 0.19, 0, 0, 'Stormbringer Volt - SP'),
+(501404, 0, 0.19, 0, 0, 'Stormbringer Volt - SP'),
+(501405, 0, 0.19, 0, 0, 'Stormbringer Volt - SP'),
+(501406, 0, 0.19, 0, 0, 'Stormbringer Volt - SP'),
+(501407, 0, 0.19, 0, 0, 'Stormbringer Volt - SP'),
+(501408, 0, 0.19, 0, 0, 'Stormbringer Volt - SP'),
+(501409, 0, 0.19, 0, 0, 'Stormbringer Volt - SP'),
+(501410, 0, 0.19, 0, 0, 'Stormbringer Volt - SP'),
+(501411, 0, 0.19, 0, 0, 'Stormbringer Volt - SP');

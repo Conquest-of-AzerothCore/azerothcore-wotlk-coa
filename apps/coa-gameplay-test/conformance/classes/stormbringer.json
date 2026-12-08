@@ -11513,6 +11513,126 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the Shock-only modifier talents of M-3-4; the class contract adds Brine's bit (word 1 0x80) to every aura 107 / 108 effect of theirs that names Shock (word 0 0x800). Lightning Cage 560030 Effect[2] aura 107 op 5 (SPELLMOD_RANGE) BasePoints 34 + DieSides 1 = +35 on Shock word 0 2048 ('their range is doubled'). Brine 807111 RangeIndex 35 = 35 yd (SpellRange.dbc RangeMax 35): 35 yd before the cage, 70 yd right after casting 560030 (spell_max_range, use-time read)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 570057,
+      "quote": "now gains $s1% increased damage",
+      "observe_spell": 501428,
+      "name": "Fast as Lightning 570057 (Electrocute damage +20 percent while Electrocutioner is active)",
+      "variant": "electrocute_dmg",
+      "label_suffix": "electrocute_dmg",
+      "expected": 1.2,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          804592
+        ]
+      },
+      "treatment": {
+        "learn": [
+          570057
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          804592
+        ]
+      },
+      "expected_source": "570057 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 23 (SPELLMOD_EFFECT3, SpellClassMask word 2 = 64 = the family flags of Electrocutioner 804592, whose Effect[2] is the ADD_PCT_MODIFIER on Electrocute, BasePoints -1), BasePoints 19 + 1 = +20 ($s1): the Electrocutioner percent modifier is 20; Electrocute 501428 hits after a real self cast of Electrocutioner 804592 in both arms before every cast (a set_aura copy carries no spell-modifier value; the real cast lifts the 35% health gate), the passive learned in the treatment only.",
+      "parts": 3,
+      "learn": [
+        501428
+      ]
+    },
+    {
+      "spell": 680316,
+      "name": "Shocking Aegis (chance to be critically struck, $s1% of Effect[1] aura 197)",
+      "kind": "metric_delta",
+      "variant": "taken_crit",
+      "label_suffix": "taken_crit",
+      "quote": "and reduces your chance to be critically struck by $s1%.",
+      "trigger_spell": 680316,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "melee_crit_taken_chance",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected_gain": -5,
+      "cast_power": 1535,
+      "observe_source": "Effect[1] aura 197 MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE, DBC BasePoints 4 + 1 = +5; owner answer Q-sb-8 A (2026-12-07): the text ('reduces your chance to be critically struck by $s1%') wins for this spell and the server inverts the effect to -5 (AscensionStormbringer::ApplyContracts, an exception to DBC before text). The dummy's main-hand critical chance against the caster read before (its creature base 5, which the before reading must reach) and after a real cast: -5, to the 0 floor. Lot C's taken_crit entry (+5, ok x2 in p25) flipped by lane F F-14; stormbringer-shocking-aegis-crit-taken reads the same -5 from 10 away from the floor."
+    },
+    {
+      "spell": 501409,
+      "name": "Volt (six ticks at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp_total",
+      "label_suffix": "damage_sp_total",
+      "quote": "dealing ${($d*1000/$T1)*($m1+0+$spn*.19)} Nature damage over $d",
+      "trigger_spell": 501409,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501409,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 32800,
+      "tolerance": 75,
+      "wait_ms": 18600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Volt 501409 tooltip ($d x 1000 / $T1) x ($m1 + $spn x 0.19): six ticks, per tick 166.5..180.5 raw (BasePoints 160 + die + 2.73 x 2) + 0.19 x 20000 = 3800, x1.36: 32367..32481 total; band top raw x 1.40.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 32000,
+      "after_at_most": 33800
     }
   ],
   "player_observations": [],

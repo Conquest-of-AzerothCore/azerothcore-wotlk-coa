@@ -80,6 +80,8 @@ enum StormbringerTalentSpells : uint32
 };
 
 constexpr int32 ASCENSION_SPELLMOD_BONUS_MULTIPLIER = 41;
+constexpr uint64 ELECTROCUTIONER_PENDING = 1;
+constexpr uint64 ELECTROCUTIONER_CONSUMED = 2;
 constexpr uint32 CONJURE_STORM_FAMILY_FLAG_TWO = 16;
 constexpr uint32 UPDRAFT_FAMILY_FLAG_ZERO = 8192;
 constexpr uint32 UPDRAFT_FAMILY_FLAG_ONE = 256;
@@ -150,10 +152,11 @@ void ApplyUnboundElementalistContract(SpellInfo* info)
     owner.BasePoints = elemental.BasePoints;
 }
 
-uint32 StaticScaledChance(Player const* player, uint32 talent)
+float StaticScaledChance(Player* player, uint32 talent)
 {
-    Aura const* staticAura = player->GetAura(SPELL_STATIC);
-    return TalentProcChance(talent) + (staticAura ? staticAura->GetStackAmount() / 5 : 0);
+    float chance = float(TalentProcChance(talent));
+    player->ApplySpellMod(talent, SPELLMOD_CHANCE_OF_SUCCESS, chance);
+    return chance;
 }
 
 std::list<Unit*> NearbyUnits(Unit* center, float range)
@@ -219,10 +222,15 @@ public:
         if (!spender || !SpendsStatic(spender->GetSpellInfo()->Id))
             return;
         result = SPELL_FAILED_DONT_REPORT;
-        player->m_Events.AddEventAtOffset([guid = player->GetGUID()]()
+        CastOnSelfAfterSpend(player, SPELL_REFUND_STATIC_5);
+    }
+
+    static void CastOnSelfAfterSpend(Player* player, uint32 spellId)
+    {
+        player->m_Events.AddEventAtOffset([guid = player->GetGUID(), spellId]()
         {
             if (Player* owner = ObjectAccessor::FindPlayer(guid))
-                owner->CastSpell(owner, SPELL_REFUND_STATIC_5, true);
+                owner->CastSpell(owner, spellId, true);
         }, Milliseconds(1));
     }
 
@@ -230,13 +238,24 @@ public:
     {
         Player* player = caster ? caster->ToPlayer() : nullptr;
         if (player && player->getClass() == CLASS_STORMBRINGER && !spell->IsTriggered() &&
-            sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_ELECTROCUTE)
-            player->RemoveAurasDueToSpell(SPELL_ELECTROCUTIONER);
+            sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_ELECTROCUTE && player->HasAura(SPELL_ELECTROCUTIONER))
+            spell->SetScriptValue(SPELL_ELECTROCUTIONER, ELECTROCUTIONER_PENDING);
+    }
+
+    static void ConsumeElectrocutioner(Spell* spell, Player* player)
+    {
+        if (spell->GetScriptValue(SPELL_ELECTROCUTIONER) != ELECTROCUTIONER_PENDING)
+            return;
+        spell->SetScriptValue(SPELL_ELECTROCUTIONER, ELECTROCUTIONER_CONSUMED);
+        player->RemoveAurasDueToSpell(SPELL_ELECTROCUTIONER);
     }
 
     void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
     {
         Player* player = caster ? caster->ToPlayer() : nullptr;
+        if (player)
+            ConsumeElectrocutioner(spell, player);
+
         if (player && player->getClass() == CLASS_STORMBRINGER && info->SpellFamilyName == 22 &&
             info->Id == SPELL_CLOUDBURST && !spell->IsTriggered())
             player->CastSpell(player, SPELL_CLOUDBURST_KNOCKBACK, true);
@@ -261,13 +280,15 @@ public:
     {
         Player* player = spell->GetCaster()->ToPlayer();
         SpellInfo const* info = spell->GetSpellInfo();
+        if (player)
+            ConsumeElectrocutioner(spell, player);
         if (!player || player->getClass() != CLASS_STORMBRINGER || info->SpellFamilyName != 22 ||
             !target || target == player || player->IsFriendlyTo(target) || miss != SPELL_MISS_NONE)
             return;
 
         if (damage && !spell->IsTriggered() &&
             (player->HasSpell(SPELL_ELECTROCUTIONER_PASSIVE) || player->HasSpell(SPELL_ELECTROCUTIONER_TALENT)) &&
-            roll_chance_i(StaticScaledChance(player, SPELL_ELECTROCUTIONER_TALENT)))
+            roll_chance_f(StaticScaledChance(player, SPELL_ELECTROCUTIONER_TALENT)))
             player->CastSpell(player, SPELL_ELECTROCUTIONER, true);
 
         if (damage && !spell->IsTriggered() && !player->HasAura(SPELL_THUNDER_WARD) &&
@@ -283,12 +304,12 @@ public:
             SpendsStatic(info->Id) && !spell->GetScriptValue(SPELL_CRITICAL_CIRCUIT))
         {
             spell->SetScriptValue(SPELL_CRITICAL_CIRCUIT, 1);
-            player->CastSpell(player, SPELL_REFUND_STATIC_10, true);
+            CastOnSelfAfterSpend(player, SPELL_REFUND_STATIC_10);
         }
 
         if (damage && !spell->IsTriggered() && player->HasSpell(SPELL_LIGHTNING_ROD) &&
             sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_FORKED_LIGHTNING &&
-            roll_chance_i(StaticScaledChance(player, SPELL_LIGHTNING_ROD)))
+            roll_chance_f(StaticScaledChance(player, SPELL_LIGHTNING_ROD)))
         {
             if (SpellInfo const* spread = sSpellMgr->GetSpellInfo(SPELL_LIGHTNING_ROD_SPREAD))
                 SpreadVolt(player, target, spread->MaxAffectedTargets,
