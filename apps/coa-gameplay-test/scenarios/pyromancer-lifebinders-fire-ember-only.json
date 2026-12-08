@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Lifebinder's Fire stacks only on Ember generation, never on staff swings (claim 199)",
+  "contract": [
+    "Lifebinder's Fire 704862 reads 'Generating an Ember now increases your healing done by $680367s1% for $680367d, stacking $680367u times.'",
+    "Its only source is an Ember generated. The server DBC row of 704862 still carries ProcFlags 4 (melee auto attack done), ProcChance 100",
+    "and effect 0 aura 42 (proc trigger spell) -> 680367, while class code casts 680367 once per Ember generated (AscensionPyromancer.cpp Generated).",
+    "704862 joins PyromancerDrivers, so the class contract turns that effect into a dummy and zeroes ProcFlags; the aura and the Ember rule stay.",
+    "Live logs agree with the text: no logged gain of 680367 follows a landed melee swing (mentor M-2d-1).",
+    "Level 60 Pyromancer with a War Staff, melee hit and expertise ratings 10000, auto attacking creature 36 (50,000,000 health, 3 yd).",
+    "Heat 807389, Ember 807533, Flamecasting 804301 and 680367 are cleared before each arm and no Heat generator is cast during the swings:",
+    "each swing arm asserts that no Ember was generated and counts at least 4 landed swings (melee_damage_count), otherwise it fails as inconclusive.",
+    "Without the talent swings and an Ember (helper 572806, +1 Ember) give 0 stacks; with it 4+ landed swings give 0 stacks, then one Ember",
+    "gives exactly 1 stack and a second exactly 2 (one stack per Ember, cap $680367u = 5 not reached)."
+  ],
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2535
+    },
+    {
+      "action": "equip",
+      "label": "War Staff in the main hand",
+      "actor": "caster",
+      "item": 2535,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "label": "Staff skill at its cap so swings land",
+      "actor": "caster",
+      "skill": 136,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "label": "Ember helper 572806 (+1 Ember, lot E fixture E1)",
+      "actor": "caster",
+      "spell": 572806
+    },
+    {
+      "action": "set_aura",
+      "label": "Without the talent: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Without the talent: clear Ember 807533",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Without the talent: clear Flamecasting 804301",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Without the talent: clear Lifebinder's Fire stacks 680367",
+      "actor": "caster",
+      "spell": 680367,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Without the talent: landed swings before",
+      "actor": "caster",
+      "metric": "melee_damage_count",
+      "save_as": "off_landed"
+    },
+    {
+      "action": "snapshot",
+      "label": "Without the talent: Ember 807533 before",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "save_as": "off_ember"
+    },
+    {
+      "action": "attack",
+      "label": "Without the talent: auto attack the target creature",
+      "actor": "caster",
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent: at least 4 staff swings land (fewer leaves the arm inconclusive)",
+      "actor": "caster",
+      "metric": "melee_damage_count",
+      "relative_to": "off_landed",
+      "min": 4,
+      "within_ms": 30000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "Without the talent: let a proc from the last swing resolve",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent: no Ember 807533 was generated during the swings",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "relative_to": "off_ember",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent: staff swings give no Lifebinder's Fire stack",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 680367,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Without the talent, Embers: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Without the talent, Embers: clear Ember 807533",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Without the talent, Embers: clear Flamecasting 804301",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Without the talent, Embers: clear Lifebinder's Fire stacks 680367",
+      "actor": "caster",
+      "spell": 680367,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572806
+    },
+    {
+      "action": "cast",
+      "label": "Without the talent: generate one Ember with helper 572806",
+      "actor": "caster",
+      "spell": 572806,
+      "target": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent: Ember 807533 at 1",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent: an Ember gives no Lifebinder's Fire stack",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 680367,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "label": "Lifebinder's Fire 704862",
+      "actor": "caster",
+      "spell": 704862
+    },
+    {
+      "action": "set_aura",
+      "label": "With the talent: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With the talent: clear Ember 807533",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With the talent: clear Flamecasting 804301",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With the talent: clear Lifebinder's Fire stacks 680367",
+      "actor": "caster",
+      "spell": 680367,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "With the talent: landed swings before",
+      "actor": "caster",
+      "metric": "melee_damage_count",
+      "save_as": "on_landed"
+    },
+    {
+      "action": "snapshot",
+      "label": "With the talent: Ember 807533 before",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "save_as": "on_ember"
+    },
+    {
+      "action": "attack",
+      "label": "With the talent: auto attack the target creature",
+      "actor": "caster",
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "With the talent: at least 4 staff swings land (fewer leaves the arm inconclusive)",
+      "actor": "caster",
+      "metric": "melee_damage_count",
+      "relative_to": "on_landed",
+      "min": 4,
+      "within_ms": 30000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "With the talent: let a proc from the last swing resolve",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "With the talent: no Ember 807533 was generated during the swings",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "relative_to": "on_ember",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "With the talent: staff swings give no Lifebinder's Fire stack (DBC ProcFlags 4 is neutralised)",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 680367,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With the talent, Embers: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With the talent, Embers: clear Ember 807533",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With the talent, Embers: clear Flamecasting 804301",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With the talent, Embers: clear Lifebinder's Fire stacks 680367",
+      "actor": "caster",
+      "spell": 680367,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572806
+    },
+    {
+      "action": "cast",
+      "label": "With the talent, first Ember: generate one Ember with helper 572806",
+      "actor": "caster",
+      "spell": 572806,
+      "target": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "With the talent, first Ember: Ember 807533 at 1",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "With the talent: the first Ember generated gives exactly 1 stack",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 680367,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572806
+    },
+    {
+      "action": "cast",
+      "label": "With the talent, second Ember: generate one Ember with helper 572806",
+      "actor": "caster",
+      "spell": 572806,
+      "target": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "With the talent, second Ember: Ember 807533 at 2",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "With the talent: the second Ember generated gives exactly 2 stacks",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 680367,
+      "equals": 2,
+      "within_ms": 2000
+    }
+  ]
+}

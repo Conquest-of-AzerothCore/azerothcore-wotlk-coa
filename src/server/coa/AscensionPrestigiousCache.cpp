@@ -4,6 +4,7 @@
 #include "AscensionSpecLoot.h"
 #include "Chat.h"
 #include "Config.h"
+#include "Containers.h"
 #include "DatabaseEnv.h"
 #include "Item.h"
 #include "ItemScript.h"
@@ -25,6 +26,8 @@ namespace
 constexpr uint32 GenericCacheAll = 1287330;
 constexpr uint32 GenericCacheTbc = 1297304;
 constexpr uint32 GenericCacheWotlk = 1297305;
+constexpr uint32 MinPieces = 4;
+constexpr uint32 MaxPieces = 6;
 
 std::vector<uint32> const ClassicLadder = { 1287304, 1287305, 1287306, 1287307,
                                             1287308, 1287309, 1287310, 1287311 };
@@ -205,7 +208,7 @@ uint32 NewestReleasedCache(uint32 genericCacheItemId, CacheConfig const& config)
     return NewestReleasedTier(ClassicLadder, config);
 }
 
-bool PickReward(Player* player, CachePool const& pool, AscensionCacheRewards::Reward& out)
+std::vector<AscensionCacheRewards::Reward> PickRewards(Player* player, CachePool const& pool, uint32 count)
 {
     std::vector<AscensionCacheRewards::Reward const*> usable;
     for (AscensionCacheRewards::Reward const& reward : pool)
@@ -215,13 +218,23 @@ bool PickReward(Player* player, CachePool const& pool, AscensionCacheRewards::Re
             (!proto->GetSkill() || player->GetSkillValue(proto->GetSkill())))
             usable.push_back(&reward);
     }
-    usable = AscensionSpecLoot::PreferSpecialization(player, usable,
-        [](AscensionCacheRewards::Reward const* reward) { return sObjectMgr->GetItemTemplate(reward->itemId); });
-    if (usable.empty())
-        return false;
+    std::vector<AscensionCacheRewards::Reward const*> preferred = AscensionSpecLoot::PreferSpecialization(player,
+        usable, [](AscensionCacheRewards::Reward const* reward) { return sObjectMgr->GetItemTemplate(reward->itemId); });
 
-    out = *usable[urand(0, uint32(usable.size() - 1))];
-    return true;
+    std::vector<AscensionCacheRewards::Reward> picked;
+    for (std::vector<AscensionCacheRewards::Reward const*>* candidates : { &preferred, &usable })
+    {
+        Acore::Containers::RandomShuffle(*candidates);
+        for (AscensionCacheRewards::Reward const* reward : *candidates)
+        {
+            if (picked.size() >= count)
+                return picked;
+            if (std::none_of(picked.begin(), picked.end(),
+                    [reward](AscensionCacheRewards::Reward const& held) { return held.itemId == reward->itemId; }))
+                picked.push_back(*reward);
+        }
+    }
+    return picked;
 }
 
 bool PickToken(Player* player, uint32 cacheItemId, CacheConfig const& config,
@@ -308,15 +321,14 @@ bool OpenPrestigiousCache(Player* player, Item* item)
         return true;
     }
 
-    AscensionCacheRewards::Reward reward;
-    if (!PickReward(player, *pool, reward))
+    std::vector<AscensionCacheRewards::Reward> payout = PickRewards(player, *pool, urand(MinPieces, MaxPieces));
+    if (payout.empty())
     {
         ChatHandler(player->GetSession()).SendSysMessage(
             "The cache holds nothing this character can use.");
         return true;
     }
 
-    std::vector<AscensionCacheRewards::Reward> payout = { reward };
     if (roll_chance_i(int32(config.tokenChancePercent)))
     {
         uint32 tokens = roll_chance_i(int32(config.secondTokenChancePercent)) ? 2 : 1;

@@ -109,7 +109,7 @@ struct ResourceGainRule
     std::uint8_t ChancePercent = 100;
 };
 
-inline constexpr std::array<ResourceGainRule, 181> ResourceGainRules =
+inline constexpr std::array<ResourceGainRule, 179> ResourceGainRules =
 {{
     {14, 524706, 524706, 800058, 1, ResourceMutation::AuraStacks,
         ResourceGainEvent::FirstSuccessfulHostileTarget},
@@ -406,10 +406,6 @@ inline constexpr std::array<ResourceGainRule, 181> ResourceGainRules =
     {30, 502989, 502994, 500363, 1, ResourceMutation::AuraStacks,
         ResourceGainEvent::Cast},
 
-    {31, 500402, 500402, 680441, 1, ResourceMutation::AuraStacks,
-        ResourceGainEvent::Cast, 92149},
-    {31, 502769, 502777, 680441, 1, ResourceMutation::AuraStacks,
-        ResourceGainEvent::Cast, 92149},
     {31, 503258, 503264, 680441, 2, ResourceMutation::AuraStacks,
         ResourceGainEvent::Cast, 92149},
     {31, 803981, 803981, 680441, 2, ResourceMutation::AuraStacks,

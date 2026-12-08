@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Hive Regal Claw lies on the Hive'Regal floor (#15133)",
+  "contract": "#15133 reported the Hive Regal Claw (entry 1345071, guid 6941838) missing in Silithus. The realm-map pass put it at (-8278.7, 556.4, 128.602), on the terrain about 213 yd above the hive, instead of the hive floor. The server ground height at its spot is -85.423 (the -84.732 that 2026_09_23_03 took from a Slavemaker 16 yd away leaves it 0.69 yd in the air). Expected: the claw is on the hive floor near a player standing there, resting on the ground, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -8280.7,
+    "y": 556.4,
+    "z": -85.2,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the Hive Regal Claw pickup is on the hive floor, not 213 yd overhead",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345071,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup stands at the hive floor height",
+      "metric": "spawn_distance",
+      "x": -8278.7,
+      "y": 556.4,
+      "z": -85.423,
+      "max": 0.3,
+      "guid": 6941838,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup rests on the hive floor",
+      "metric": "spawn_ground_gap",
+      "min": -0.15,
+      "max": 0.2,
+      "guid": 6941838,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not submerged",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941838,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1345071
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

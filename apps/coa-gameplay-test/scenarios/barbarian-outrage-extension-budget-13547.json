@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "name": "Barbarian: without Bloodthirsty, Outrage's crit extensions add up to a 10-second budget (#13547)",
+  "contract": [
+    "Outrage 801759: \"Physical critical strikes extend this effect by $/1000;560016s1 sec, up to a maximum of",
+    "$?s300497[20][10] sec.\" Owner ruling Q-bb-1 A: the maximum is a cumulative extension budget on top of the",
+    "10-second base (live logs: 20 s totals without Bloodthirsty, at most 10 refreshes). The old total cap",
+    "granted no extension at all. Each crit adds 560016's 1000 ms: Whirling Advance 504915 critically hits five",
+    "enemies per charge, so the first charge adds 5 s, the second reaches the 10-second budget, and a",
+    "third cast's five crits add nothing."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "b",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "melee_crit_rating": 100000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "e1",
+      "owner": "b",
+      "entry": 1601,
+      "level": 60,
+      "health": 500000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "e2",
+      "owner": "b",
+      "entry": 1601,
+      "level": 60,
+      "health": 500000,
+      "distance": 5,
+      "stationary": true
+    },
+    {
+      "id": "e3",
+      "owner": "b",
+      "entry": 1601,
+      "level": 60,
+      "health": 500000,
+      "distance": 7,
+      "stationary": true
+    },
+    {
+      "id": "e4",
+      "owner": "b",
+      "entry": 1601,
+      "level": 60,
+      "health": 500000,
+      "distance": 9,
+      "stationary": true
+    },
+    {
+      "id": "e5",
+      "owner": "b",
+      "entry": 1601,
+      "level": 60,
+      "health": 500000,
+      "distance": 11,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "b",
+      "spell": 504915
+    },
+    {
+      "action": "set_power",
+      "actor": "b",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "b",
+      "spell": 801759,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Outrage is on the Barbarian",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 801759,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "b",
+      "metric": "aura_duration_ms",
+      "spell": 801759,
+      "save_as": "outrage_start"
+    },
+    {
+      "action": "cast",
+      "actor": "b",
+      "spell": 504915,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Whirling Advance charge 1 is accepted",
+      "actor": "b",
+      "metric": "cast_failure",
+      "spell": 504915,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Whirling Advance charge 1 critically hits all five enemies",
+      "actor": "b",
+      "metric": "spell_damage_count",
+      "spell": 504915,
+      "critical": true,
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: five crits without Bloodthirsty extend Outrage by 5000 ms",
+      "actor": "b",
+      "metric": "aura_duration_ms",
+      "spell": 801759,
+      "relative_to": "outrage_start",
+      "min": 4000,
+      "max": 5100
+    },
+    {
+      "action": "teleport",
+      "actor": "b",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "b",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "b",
+      "spell": 504915,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Whirling Advance charge 2 is accepted",
+      "actor": "b",
+      "metric": "cast_failure",
+      "spell": 504915,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Whirling Advance charge 2 critically hits all five enemies",
+      "actor": "b",
+      "metric": "spell_damage_count",
+      "spell": 504915,
+      "critical": true,
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no auto-attack lands during the two charges",
+      "actor": "b",
+      "metric": "melee_attack_count",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ten crits without Bloodthirsty extend Outrage by the 10000 ms budget",
+      "actor": "b",
+      "metric": "aura_duration_ms",
+      "spell": 801759,
+      "relative_to": "outrage_start",
+      "min": 9000,
+      "max": 10100
+    },
+    {
+      "action": "teleport",
+      "actor": "b",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "b",
+      "metric": "aura_duration_ms",
+      "spell": 801759,
+      "save_as": "outrage_full"
+    },
+    {
+      "action": "restore_charges",
+      "actor": "b",
+      "spell": 504915
+    },
+    {
+      "action": "set_power",
+      "actor": "b",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "b",
+      "spell": 504915,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Whirling Advance cast 3 is accepted",
+      "actor": "b",
+      "metric": "cast_failure",
+      "spell": 504915,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Whirling Advance cast 3 critically hits all five enemies",
+      "actor": "b",
+      "metric": "spell_damage_count",
+      "spell": 504915,
+      "critical": true,
+      "equals": 15,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: five crits past the spent budget do not extend Outrage",
+      "actor": "b",
+      "metric": "aura_duration_ms",
+      "spell": 801759,
+      "relative_to": "outrage_full",
+      "min": -1000,
+      "max": 0
+    }
+  ]
+}

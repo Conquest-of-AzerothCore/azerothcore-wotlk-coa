@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Abandoned Supplies stand on the pond bank near Stormgarde, not under water (#14525)",
+  "contract": "#14525 reported the Versatile Fishing Blanket pickup (gameobject entry 95872 Abandoned Supplies, guid 6941299) in the wrong place by the pond east of Stormgarde, Arathi Highlands. 2026_09_23_05 moved it 19.3 yd to a realm-map marker in the pond and rev_20261006_65 dropped it to the pond bottom (39.10), 5.4 yd under water. rev_20261207_14525 restores the first-pass realm-dump spot on the bank (-1418.014, -1925.891, 44.943). Expected: the supplies stand there on the bank, not under water, and open with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -1419.8,
+    "y": -1924.6,
+    "z": 44.85,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95872,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the supplies stand on the bank instead of 19.3 yd away in the pond",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -1418.014,
+      "y": -1925.891,
+      "z": 44.943,
+      "max": 0.3,
+      "guid": 6941299,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it stands on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.2,
+      "max": 0.45,
+      "guid": 6941299,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "no model surface lies just above it",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6941299,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941299,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95872
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

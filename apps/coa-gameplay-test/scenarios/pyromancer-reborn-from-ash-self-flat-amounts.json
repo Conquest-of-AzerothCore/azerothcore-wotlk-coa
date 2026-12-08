@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Reborn from Ash on self while dead restores the flat health and mana (owner ruling Q-py-4 A)",
+  "contract": "Owner ruling Q-py-4 A: 'Returns a dead ally to life with $s1 health and $q mana, can also be used on self while dead.' Reborn from Ash 807679 effect 0 (SPELL_EFFECT_RESURRECT_NEW) and effect 1 (SPELL_EFFECT_SELF_RESURRECT) both carry BasePoints 819 + DieSides 1 = 820 and MiscValue 1030. Spell::EffectSelfResurrect reads positive points as a percentage, so the self cast restored full health and mana; the class contract makes effect 1 negative, the engine's flat case. Self arm: a level 60 Pyromancer dies and casts on itself: alive, 820 health, 1030 mana. Ally arm (control, unchanged): a second Pyromancer casts on a dead ally that answers CMSG_RESURRECT_RESPONSE (348) before the cast (stays dead) and after it: 820 health, 1030 mana. Regeneration is off for both read players.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "reborn",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "healer",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "reborn",
+      "spell": 807679
+    },
+    {
+      "action": "add_item",
+      "label": "Reagent of Reborn from Ash",
+      "actor": "reborn",
+      "item": 7068,
+      "count": 1
+    },
+    {
+      "action": "learn",
+      "actor": "healer",
+      "spell": 807679
+    },
+    {
+      "action": "add_item",
+      "label": "Reagent of Reborn from Ash",
+      "actor": "healer",
+      "item": 7068,
+      "count": 1
+    },
+    {
+      "action": "die",
+      "actor": "reborn"
+    },
+    {
+      "action": "assert",
+      "label": "reborn: dead before the cast",
+      "actor": "reborn",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "reborn: Reborn from Ash on itself while dead",
+      "actor": "reborn",
+      "spell": 807679,
+      "target": "reborn"
+    },
+    {
+      "action": "wait",
+      "label": "Let the 2 s cast finish",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "reborn: alive after the cast",
+      "actor": "reborn",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: self resurrection restores the flat 820 health (not the full 1673)",
+      "actor": "reborn",
+      "metric": "health",
+      "equals": 820
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: self resurrection restores the flat 1030 mana (not full mana)",
+      "actor": "reborn",
+      "metric": "power",
+      "power": 0,
+      "equals": 1030
+    },
+    {
+      "action": "die",
+      "actor": "ally"
+    },
+    {
+      "action": "client_packet",
+      "label": "Control: accept with no resurrection offered",
+      "actor": "ally",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "healer"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "ally: still dead without a cast",
+      "actor": "ally",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "healer: Reborn from Ash on the dead ally",
+      "actor": "healer",
+      "spell": 807679,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "healer: cast succeeded",
+      "actor": "healer",
+      "metric": "cast_failure",
+      "spell": 807679,
+      "equals": 0,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Let the 2 s cast finish",
+      "ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "ally: accept the resurrection",
+      "actor": "ally",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "healer"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "ally: alive after the accept",
+      "actor": "ally",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Control: the ally path still restores 820 health",
+      "actor": "ally",
+      "metric": "health",
+      "equals": 820
+    },
+    {
+      "action": "assert",
+      "label": "Control: the ally path still restores 1030 mana",
+      "actor": "ally",
+      "metric": "power",
+      "power": 0,
+      "equals": 1030
+    }
+  ]
+}

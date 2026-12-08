@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Bloodied Pants stand inside the Western Plaguelands guard tower (#15013)",
+  "contract": "#15013 reported the Bloodied Pants pickup (Scarlet Supplies, entry 340116, guid 6940146) outside its guard tower. The realm-map pass put it on the rounded marker (2678.2, -1948.5), 7.3 yd west of the realm's object at (2685.258, -1950.223, 72.156), which the first pass and the AscensionDB catalogue give. Expected: the pickup stands at that spot on the tower floor, with headroom, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 2684.0,
+    "y": -1949.5,
+    "z": 72.3,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the Scarlet Supplies pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 340116,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup stands at its restored spot inside the tower",
+      "metric": "spawn_distance",
+      "x": 2685.258,
+      "y": -1950.223,
+      "z": 72.156,
+      "max": 0.3,
+      "guid": 6940146,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup rests on the tower floor",
+      "metric": "spawn_ground_gap",
+      "min": -0.1,
+      "max": 0.3,
+      "guid": 6940146,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it has headroom under the next floor",
+      "metric": "spawn_headroom",
+      "min": 4,
+      "guid": 6940146,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not submerged",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940146,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 340116
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

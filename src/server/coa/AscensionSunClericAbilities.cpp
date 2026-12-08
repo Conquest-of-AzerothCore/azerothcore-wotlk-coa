@@ -30,6 +30,13 @@ constexpr uint32 VowOfGrace = 803719;
 constexpr uint32 VowOfGraceArbiterShare = 807446;
 constexpr uint32 Calm = 804057;
 constexpr uint32 CalmUndeadOrDemon = 807778;
+constexpr uint32 Revelation = 503651;
+void KeepRevelationSide(Player* player, Spell* spell)
+{
+    for (TargetInfo& target : *spell->GetUniqueTargetInfo())
+        if (Unit* unit = ObjectAccessor::GetUnit(*player, target.targetGUID))
+            target.effectMask &= ~(1 << (player->IsFriendlyTo(unit) ? EFFECT_0 : EFFECT_1));
+}
 bool SilenceImmune(Unit const* target)
 {
     return target->m_spellImmune[IMMUNITY_MECHANIC].count(MECHANIC_SILENCE) > 0;
@@ -171,6 +178,8 @@ public:
         Player* player = Owner(caster);
         if (!player || caster != player || info->SpellFamilyName != 33)
             return;
+        if (info->Id == Revelation)
+            KeepRevelationSide(player, spell);
         if (spell->IsTriggered())
         {
             if (info->Id == 570034)

@@ -311,15 +311,17 @@ void AuctionHouseWorkerThread::BuildListAuctionItems(AuctionSearchListRequest co
         if (searchRequest.searchInfo.quality != 0xffffffff && proto->Quality < searchRequest.searchInfo.quality)
             continue;
 
-        if (searchRequest.searchInfo.levelmin != 0x00 && (proto->RequiredLevel < searchRequest.searchInfo.levelmin
-            || (searchRequest.searchInfo.levelmax != 0x00 && proto->RequiredLevel > searchRequest.searchInfo.levelmax)))
+        uint32 const requiredLevel = LocalLevelScaling::AuctionRequiredLevel(Aitem.guidLow, proto,
+            proto->RequiredLevel);
+        if (searchRequest.searchInfo.levelmin != 0x00 && (requiredLevel < searchRequest.searchInfo.levelmin
+            || (searchRequest.searchInfo.levelmax != 0x00 && requiredLevel > searchRequest.searchInfo.levelmax)))
         {
             continue;
         }
 
         if (searchRequest.searchInfo.usable != 0x00)
         {
-            if (!searchRequest.playerInfo.usablePlayerInfo.value().PlayerCanUseItem(proto))
+            if (!searchRequest.playerInfo.usablePlayerInfo.value().PlayerCanUseItem(proto, requiredLevel))
                 continue;
         }
 
@@ -526,12 +528,14 @@ int SearchableAuctionEntry::CompareAuctionEntry(uint32 column, SearchableAuction
     {
     case AUCTION_SORT_MINLEVEL:                                             // level = 0
     {
-        ItemTemplate const* itemProto1 = item.itemTemplate;
-        ItemTemplate const* itemProto2 = auc.item.itemTemplate;
+        uint32 const requiredLevel1 = LocalLevelScaling::AuctionRequiredLevel(item.guidLow, item.itemTemplate,
+            item.itemTemplate->RequiredLevel);
+        uint32 const requiredLevel2 = LocalLevelScaling::AuctionRequiredLevel(auc.item.guidLow, auc.item.itemTemplate,
+            auc.item.itemTemplate->RequiredLevel);
 
-        if (itemProto1->RequiredLevel > itemProto2->RequiredLevel)
+        if (requiredLevel1 > requiredLevel2)
             return -1;
-        else if (itemProto1->RequiredLevel < itemProto2->RequiredLevel)
+        else if (requiredLevel1 < requiredLevel2)
             return +1;
         break;
     }
@@ -663,7 +667,7 @@ bool AuctionSorter::operator()(SearchableAuctionEntry const* auc1, SearchableAuc
 }
 
 // Slightly simplified version of Player::CanUseItem. Only checks relevant to auctionhouse items
-bool AuctionHouseUsablePlayerInfo::PlayerCanUseItem(ItemTemplate const* proto) const
+bool AuctionHouseUsablePlayerInfo::PlayerCanUseItem(ItemTemplate const* proto, uint32 requiredLevel) const
 {
     uint32 itemSkill = proto->GetSkill();
     if (itemSkill != 0)
@@ -686,7 +690,7 @@ bool AuctionHouseUsablePlayerInfo::PlayerCanUseItem(ItemTemplate const* proto) c
     if (proto->RequiredSpell != 0 && !HasSpell(proto->RequiredSpell))
         return false;
 
-    if (level < proto->RequiredLevel)
+    if (level < requiredLevel)
         return false;
 
     if (proto->Spells[0].SpellId)

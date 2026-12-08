@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from classes import PROGRESSION_HEADER, ClassSpell, class_spells, reached_replacement_ranks
+from classes import PROGRESSION_HEADER, ClassSpell, class_spells, code_rank_chains, reached_class_ranks
 from coverage import FORMULA_TOKEN, LITERAL_NUMBER, TEXT_BASES, TOOLTIP_TOKEN
 from streamed import SQL_DIRECTORIES, SQL_UPDATES, TABLE, StreamedText, streamed_texts
 from tooltip import (COLOR_CODE, EXTENSION_MARKUP, SPELL_MARKUP, Readout, Records, Tooltip, conditional_bounds,
@@ -346,8 +346,7 @@ def spell_entries(class_file: dict, records: Records, spell: ClassSpell, text_ba
                     'reason': EMPTY_REASON}]
     else:
         clauses, pieces = pulled_clauses(records, rank_id, raws, evaluated,
-                                         reached_replacement_ranks(PROGRESSION_HEADER, class_file.get('class_id'),
-                                                                   class_file['level']))
+                                         reached_class_ranks(class_file['dbc_dir'], PROGRESSION_HEADER, class_file))
         try:
             labels = clause_label_lists(class_file, records, spell, rank_id, description, pieces, len(clauses))
         except Unmodelled as error:
@@ -383,7 +382,8 @@ def ledger(class_file: dict, dbc_dir: Path, text_bases: dict[int, str] | None = 
     class_file = {**class_file, 'dbc_dir': str(dbc_dir)}
     records = Records(dataset(Path(dbc_dir)))
     spells = class_spells(Path(dbc_dir), class_file['class_id'], PROGRESSION_HEADER, class_file['level'],
-                          [entry['spell'] for entry in class_file.get('extra_spells', [])])
+                          [entry['spell'] for entry in class_file.get('extra_spells', [])],
+                          code_rank_chains(Path(dbc_dir), class_file))
     unlabelled: dict[int, str] = {}
     evaluated = frozenset(spell_id for spell in spells for spell_id in (spell.spell_id, spell.max_rank, *spell.ranks))
     entries = [entry for spell in spells

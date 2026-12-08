@@ -1,0 +1,406 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Fired Up! and Arsonist reach every Ember spender",
+  "contract": [
+    "Lane F46, owner answer Q-py-12 A (O-n), mentor M-2i-5: 'Ember spenders' means every Ember spell, as O-j",
+    "ruled for Alexstrasza's Gift and Fire and Brimstone. Fired Up! 704823 'Your Ember spenders are now instant",
+    "...' (effect 0: -100% SPELLMOD_CASTING_TIME); its DBC list cannot hold Firestorm 802791 (no family flag, 1500",
+    "ms, SpellCastTimes 16). Arsonist 301286 'Increases the critical damage of your Ember spenders by $s1%.' (10,",
+    "SPELLMOD_CRIT_DAMAGE_BONUS); its DBC list holds Explode, Ember Touch, Flames of Neltharion and Ignis",
+    "Ultimatus, not Echo of Nozdormu 567590 nor Firestorm's damage 803704. Arsonist now takes the rebuilt spender",
+    "mask (ADR 0016) and the class hook names 802791 for Fired Up!'s cast time and 803704 for Arsonist's critical",
+    "damage. Level 60 Pyromancer, creature 36. Cast times from the DBC: Firestorm 802791 and Explode 800792 1500,",
+    "Flare Bolt 502018 2500; with Fired Up! Firestorm and Explode 0, Flare Bolt 2500. Critical damage from base",
+    "1000 (spell_critical_damage, the function the real hit calls on the owner): 1500 for magic spells; with",
+    "Arsonist the bonus part grows by 10%, 1550 (155/150) for Echo of Nozdormu 567590, Firestorm 803704 and",
+    "Explode 800792 (stored control), Flare Bolt 502018 unchanged. Real casts, Heat 0, Ember 3, Flamecasting 0,",
+    "mana 1213: without Fired Up! Firestorm has not gone off 400 ms after the key press and goes off once; with",
+    "it Firestorm goes off within 400 ms."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 5,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 802791
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 567590
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800792
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 502018
+    },
+    {
+      "action": "set_aura",
+      "label": "Query arms: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Query arms: clear Flamecasting 804301",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Without Fired Up!: Firestorm 802791 casts in 1500 ms (DBC)",
+      "actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "spell": 802791,
+      "equals": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Without Fired Up!: Explode 800792 casts in 1500 ms (DBC)",
+      "actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "spell": 800792,
+      "equals": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Without Fired Up!: Flare Bolt 502018 casts in 2500 ms (DBC)",
+      "actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "spell": 502018,
+      "equals": 2500
+    },
+    {
+      "action": "set_aura",
+      "label": "Fired Up! 704823",
+      "actor": "caster",
+      "spell": 704823,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING Fired Up!: Firestorm 802791 is instant",
+      "actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "spell": 802791,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL Fired Up!: Explode 800792 is instant (DBC list, unchanged)",
+      "actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "spell": 800792,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL Fired Up!: Flare Bolt 502018 keeps 2500 ms (not an Ember spender)",
+      "actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "spell": 502018,
+      "equals": 2500
+    },
+    {
+      "action": "set_aura",
+      "label": "Remove Fired Up! for the crit arms",
+      "actor": "caster",
+      "spell": 704823,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Without Arsonist: Echo of Nozdormu 567590 critical damage from base 1000",
+      "actor": "caster",
+      "metric": "spell_critical_damage",
+      "spell": 567590,
+      "target": "dummy",
+      "save_as": "crit_567590"
+    },
+    {
+      "action": "snapshot",
+      "label": "Without Arsonist: Firestorm 803704 critical damage from base 1000",
+      "actor": "caster",
+      "metric": "spell_critical_damage",
+      "spell": 803704,
+      "target": "dummy",
+      "save_as": "crit_803704"
+    },
+    {
+      "action": "snapshot",
+      "label": "Without Arsonist: Explode 800792 critical damage from base 1000",
+      "actor": "caster",
+      "metric": "spell_critical_damage",
+      "spell": 800792,
+      "target": "dummy",
+      "save_as": "crit_800792"
+    },
+    {
+      "action": "snapshot",
+      "label": "Without Arsonist: Flare Bolt 502018 critical damage from base 1000",
+      "actor": "caster",
+      "metric": "spell_critical_damage",
+      "spell": 502018,
+      "target": "dummy",
+      "save_as": "crit_502018"
+    },
+    {
+      "action": "assert",
+      "label": "Without Arsonist: Echo of Nozdormu 567590 crits for 1500 from base 1000",
+      "actor": "caster",
+      "metric": "spell_critical_damage",
+      "spell": 567590,
+      "target": "dummy",
+      "min": 1499,
+      "max": 1501
+    },
+    {
+      "action": "assert",
+      "label": "Without Arsonist: Firestorm 803704 crits for 1500 from base 1000",
+      "actor": "caster",
+      "metric": "spell_critical_damage",
+      "spell": 803704,
+      "target": "dummy",
+      "min": 1499,
+      "max": 1501
+    },
+    {
+      "action": "assert",
+      "label": "Without Arsonist: Explode 800792 crits for 1500 from base 1000",
+      "actor": "caster",
+      "metric": "spell_critical_damage",
+      "spell": 800792,
+      "target": "dummy",
+      "min": 1499,
+      "max": 1501
+    },
+    {
+      "action": "assert",
+      "label": "Without Arsonist: Flare Bolt 502018 crits for 1500 from base 1000",
+      "actor": "caster",
+      "metric": "spell_critical_damage",
+      "spell": 502018,
+      "target": "dummy",
+      "min": 1499,
+      "max": 1501
+    },
+    {
+      "action": "learn",
+      "label": "Arsonist 301286",
+      "actor": "caster",
+      "spell": 301286
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING Arsonist: Echo of Nozdormu 567590 critical damage 1500 -> 1550 (155/150)",
+      "actor": "caster",
+      "metric": "spell_critical_damage",
+      "spell": 567590,
+      "target": "dummy",
+      "relative_to": "crit_567590",
+      "min": 49,
+      "max": 51
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING Arsonist: Firestorm 803704 critical damage 1500 -> 1550 (155/150)",
+      "actor": "caster",
+      "metric": "spell_critical_damage",
+      "spell": 803704,
+      "target": "dummy",
+      "relative_to": "crit_803704",
+      "min": 49,
+      "max": 51
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL Arsonist: Explode 800792 critical damage 1500 -> 1550 (155/150)",
+      "actor": "caster",
+      "metric": "spell_critical_damage",
+      "spell": 800792,
+      "target": "dummy",
+      "relative_to": "crit_800792",
+      "min": 49,
+      "max": 51
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL Arsonist: Flare Bolt 502018 critical damage unchanged",
+      "actor": "caster",
+      "metric": "spell_critical_damage",
+      "spell": 502018,
+      "target": "dummy",
+      "relative_to": "crit_502018",
+      "min": -1,
+      "max": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Real cast without Fired Up!: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Real cast without Fired Up!: Ember 807533 at 3",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "label": "Real cast without Fired Up!: clear Flamecasting 804301",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 802791
+    },
+    {
+      "action": "snapshot",
+      "label": "Real cast without Fired Up!: Firestorm casts before",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 802791,
+      "save_as": "slow_casts"
+    },
+    {
+      "action": "cast",
+      "label": "Real cast without Fired Up!: Firestorm 802791 on the dummy",
+      "actor": "caster",
+      "spell": 802791,
+      "destination_unit": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Real cast without Fired Up!: 400 ms after the key press",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "Real cast without Fired Up!: Firestorm has not gone off 400 ms after the key press",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 802791,
+      "relative_to": "slow_casts",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Real cast without Fired Up!: Firestorm goes off once its 1500 ms cast ends",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 802791,
+      "relative_to": "slow_casts",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "Real cast with Fired Up!: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Real cast with Fired Up!: Ember 807533 at 3",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "label": "Real cast with Fired Up!: clear Flamecasting 804301",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 802791
+    },
+    {
+      "action": "set_aura",
+      "label": "Real cast with Fired Up!: Fired Up! 704823",
+      "actor": "caster",
+      "spell": 704823,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Real cast with Fired Up!: Firestorm casts before",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 802791,
+      "save_as": "fired_casts"
+    },
+    {
+      "action": "cast",
+      "label": "Real cast with Fired Up!: Firestorm 802791 on the dummy",
+      "actor": "caster",
+      "spell": 802791,
+      "destination_unit": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING Real cast with Fired Up!: Firestorm goes off within 400 ms of the key press",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 802791,
+      "relative_to": "fired_casts",
+      "equals": 1,
+      "within_ms": 400
+    }
+  ]
+}

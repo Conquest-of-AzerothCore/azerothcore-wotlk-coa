@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "name": "Worldforged Unstable Water Lodestone floats in the anchor chain on the Savage Coast (#14554)",
+  "contract": "#14554 reported the Depleted Elemental Lodestone pickup (gameobject entry 95735 Unstable Water Lodestone, guid 6940356) badly placed on the Savage Coast. 2026_09_23_05 moved it 8.7 yd off the sunken anchor onto a realm-map marker over the sea and 2026_09_23_06 gave it the anchor height, so it hung in the air over the water. rev_20261207_14554 restores the first-pass observed spot inside the anchor chain (-12227.52, 824.097, 5.43). The orb floats in the chain between the Darkshoreanchor01 surfaces at 4.012 and 7.072, about 1.4 yd over the lower one. The ground-gap search starts 2 yd above the spawn, so for the spawn it meets the upper surface; the lower one is measured from a point just under the upper surface. Expected: the orb is there, not under water, and opens with loot for a player standing on the anchor below it.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -12227.0,
+    "y": 823.5,
+    "z": 4.2,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 40
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95735,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the orb is in the anchor chain instead of 8.7 yd away over the sea",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -12227.52,
+      "y": 824.097,
+      "z": 5.43,
+      "max": 0.3,
+      "guid": 6940356,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the anchor's upper surface lies over it, instead of open air 5.4 yd over the sea",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -1.8,
+      "max": -1.5,
+      "guid": 6940356,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "the anchor's lower surface lies under it (5.43 is 1.18 to 1.68 yd above it)",
+      "actor": "p",
+      "metric": "point_ground_gap",
+      "map": 0,
+      "x": -12227.52,
+      "y": 824.097,
+      "z": 4.95,
+      "min": 0.7,
+      "max": 1.2
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940356,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95735
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

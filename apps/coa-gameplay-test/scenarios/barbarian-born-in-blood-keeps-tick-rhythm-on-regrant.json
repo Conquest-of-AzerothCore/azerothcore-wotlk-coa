@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "name": "Barbarian: a re-granted Born in Blood 560521 keeps its one-second tick rhythm",
+  "contract": [
+    "Born in Blood 560521: Effect[0] SPELL_AURA_PERIODIC_HEAL and Effect[1] SPELL_AURA_PERIODIC_ENERGIZE, amplitude",
+    "1000 ms, DurationIndex 35 (4000 ms), StackAmount 1. Live (M-6-4): when a unit that already has it is granted it",
+    "again between two ticks, the duration is renewed and the next tick still comes one second after the previous",
+    "tick (60 of 60 re-grants 200 to 800 ms after a tick), never one second after the re-grant.",
+    "First grant at t0: Unbridled Rage 801761 with Strength of Goria 705202 known (the Barbarian casts hook casts",
+    "560521). Re-grant at t0 + 1600 ms: Warband 560883 (aura 23, amplitude 3000, SPELL_ATTR5_EXTRA_INITIAL_PERIOD,",
+    "so it triggers 560521 at its cast; its next grant comes at t0 + 4600 ms, after the last read). Neither cast has a",
+    "global cooldown (StartRecoveryTime 0). Rhythm kept: ticks at 1000, 2000, 3000, 4000, so 2 heal ticks by",
+    "t0 + 2300 and 4 by t0 + 4400. A timer reset at the re-grant would give ticks at 1000, 2600, 3600: 1 and 3.",
+    "The Energy ticks follow the same counts. A single application (second player) still gives 4 ticks and 12",
+    "Energy in its 4000 ms. Both players are held at half health so every heal tick is an event.",
+    "Brutal Form 705235 (\"Increases the tick rate of Born in Blood by $s2%\") shortens the amplitude to 800 ms on a",
+    "third player: first grant at t0, ticks at 800 and 1600; a Warband re-grant at t0 + 1100 keeps the 800 ms",
+    "amplitude and the tick at 1600, so 2 heal ticks by t0 + 1750 (a reset would put the second tick at 1900)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "b",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    },
+    {
+      "id": "s",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    },
+    {
+      "id": "f",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "b",
+      "spell": 801761
+    },
+    {
+      "action": "learn",
+      "actor": "b",
+      "spell": 705202
+    },
+    {
+      "action": "learn",
+      "actor": "b",
+      "spell": 560883
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 801761
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 705202
+    },
+    {
+      "action": "set_health",
+      "actor": "b",
+      "value": 5000,
+      "maximum": 10000
+    },
+    {
+      "action": "set_health",
+      "actor": "s",
+      "value": 5000,
+      "maximum": 10000
+    },
+    {
+      "action": "set_power",
+      "actor": "b",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "set_power",
+      "actor": "s",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Born in Blood before the first grant",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 560521,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "b",
+      "spell": 801761
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Unbridled Rage is accepted",
+      "actor": "b",
+      "metric": "cast_failure",
+      "spell": 801761,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Unbridled Rage grants Born in Blood at t0",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 560521,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one heal tick by t0 + 1600 (tick at 1000)",
+      "actor": "b",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 2400 ms of the first grant left at the re-grant",
+      "actor": "b",
+      "metric": "aura_duration_ms",
+      "spell": 560521,
+      "min": 2300,
+      "max": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "b",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "b",
+      "spell": 560883
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Warband is accepted",
+      "actor": "b",
+      "metric": "cast_failure",
+      "spell": 560883,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Warband's re-grant renews the 4000 ms duration",
+      "actor": "b",
+      "metric": "aura_duration_ms",
+      "spell": 560521,
+      "min": 3900,
+      "max": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: still one Born in Blood stack",
+      "actor": "b",
+      "metric": "aura_stacks",
+      "spell": 560521,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 2 heal ticks by t0 + 2300 (the tick at 2000 kept its place)",
+      "actor": "b",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "2 Energy ticks by t0 + 2300",
+      "actor": "b",
+      "metric": "spell_energize_count",
+      "spell": 560521,
+      "power": 3,
+      "equals": 2
+    },
+    {
+      "action": "wait",
+      "ms": 2100
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 4 heal ticks by t0 + 4400 (1000, 2000, 3000, 4000)",
+      "actor": "b",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "4 Energy ticks by t0 + 4400",
+      "actor": "b",
+      "metric": "spell_energize_count",
+      "spell": 560521,
+      "power": 3,
+      "equals": 4
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 801761
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the single grant is accepted",
+      "actor": "s",
+      "metric": "cast_failure",
+      "spell": 801761,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the single grant applies Born in Blood",
+      "actor": "s",
+      "metric": "aura",
+      "spell": 560521,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 5200
+    },
+    {
+      "action": "assert",
+      "label": "A single application still gives 4 heal ticks in its 4000 ms",
+      "actor": "s",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "A single application still gives 3 x 4 = 12 Energy",
+      "actor": "s",
+      "metric": "spell_energize_total",
+      "spell": 560521,
+      "power": 3,
+      "equals": 12
+    },
+    {
+      "action": "assert",
+      "label": "The single application has ended",
+      "actor": "s",
+      "metric": "aura",
+      "spell": 560521,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 801761
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 705202
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 560883
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 705235
+    },
+    {
+      "action": "set_health",
+      "actor": "f",
+      "value": 5000,
+      "maximum": 10000
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 801761
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Brutal Form arm, Unbridled Rage is accepted",
+      "actor": "f",
+      "metric": "cast_failure",
+      "spell": 801761,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Brutal Form shortens the tick to 1000 / 1.25 = 800 ms",
+      "actor": "f",
+      "metric": "aura_amplitude_ms",
+      "spell": 560521,
+      "effect": 0,
+      "equals": 800
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Brutal Form tick by t0 + 1100 (tick at 800)",
+      "actor": "f",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 560883
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Brutal Form arm, Warband is accepted",
+      "actor": "f",
+      "metric": "cast_failure",
+      "spell": 560883,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Brutal Form arm, the re-grant renews the duration",
+      "actor": "f",
+      "metric": "aura_duration_ms",
+      "spell": 560521,
+      "min": 3900,
+      "max": 4000
+    },
+    {
+      "action": "assert",
+      "label": "The re-grant keeps Brutal Form's 800 ms tick",
+      "actor": "f",
+      "metric": "aura_amplitude_ms",
+      "spell": 560521,
+      "effect": 0,
+      "equals": 800
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 2 Brutal Form ticks by t0 + 1750 (the tick at 1600 kept its place)",
+      "actor": "f",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "equals": 2
+    }
+  ]
+}

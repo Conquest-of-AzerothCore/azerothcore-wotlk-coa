@@ -266,7 +266,7 @@ void SendItemLevel(Player* player, Item const* item)
 
 [[nodiscard]] bool RefuseSoulboundIntoRealmBank(Player* player, OpenBank const& bank, Item* item)
 {
-    if (bank.OwnerKind != OWNER_REALM || !item->IsSoulBound())
+    if (bank.OwnerKind != OWNER_REALM || !item->IsSoulBound() || item->IsBoundAccountWide())
         return false;
 
     player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
@@ -1172,6 +1172,14 @@ void SendKindHint(Player* player, uint8 kind)
     WorldPacket packet(SMSG_BANK_PERMISSIONS, 2);
     packet << uint8(kind == PERSONAL ? 1 : 0);
     packet << uint8(kind == REALM ? 1 : 0);
+    player->GetSession()->SendPacket(&packet);
+}
+
+void ClearKindHint(Player* player)
+{
+    WorldPacket packet(SMSG_BANK_PERMISSIONS, 2);
+    packet << uint8(0);
+    packet << uint8(0);
     player->GetSession()->SendPacket(&packet);
 }
 

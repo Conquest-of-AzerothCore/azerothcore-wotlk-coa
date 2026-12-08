@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Bloodscalp Tribute Chest rests on the ground in Stranglethorn Vale (#14541)",
+  "contract": "#14541 reported the Bloodscalp Tribute Chest pickup (gameobject entry 97130, guid 6940153) floating above the ground near the Tkashi Ruins. 2026_09_23_05 moved it 3.3 yd to the realm-map marker (-11848.6, 50.8) and kept the observed height 15.962, about 0.55 yd above the slope there. rev_20261207_14541 restores the first-pass observed spot (-11848.1, 47.535, 15.962). Expected: the chest stands there on the ground and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -11847.9,
+    "y": 49.5,
+    "z": 15.7,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 35
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 97130,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the chest stands at its observed spot instead of 3.3 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -11848.1,
+      "y": 47.535,
+      "z": 15.962,
+      "max": 0.3,
+      "guid": 6940153,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it rests on the ground instead of floating",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.1,
+      "max": 0.3,
+      "guid": 6940153,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "no model surface lies just above it",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6940153,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940153,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 97130
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

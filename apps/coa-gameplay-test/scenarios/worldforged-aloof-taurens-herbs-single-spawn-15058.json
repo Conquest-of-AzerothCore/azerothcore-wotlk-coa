@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "name": "Worldforged Aloof Tauren's Herbs exist once, in Seer Graytongue's tent (#15058)",
+  "contract": "#15058 reported Aloof Tauren's Herbs (entry 254521) lootable at two places in Mulgore. The realm has one object, in the tent by Seer Graytongue (AscensionDB catalogue (-3426.94, -163.316, 105.442)); the realm-map pass added a second spawn, 6941392, at a misplaced Red Cloud Mesa marker (-3358.8, -579.4). Expected: no Herbs pickup at Red Cloud Mesa, and exactly one, 6941391, in the tent that opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -3356.5,
+    "y": -578.0,
+    "z": 61.97,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: no second Herbs pickup at Red Cloud Mesa",
+      "metric": "nearby_gameobject_count",
+      "entry": 254521,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -3424.5,
+      "y": -160.0,
+      "z": 105.4
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "one Herbs pickup in Seer Graytongue's tent",
+      "metric": "nearby_gameobject_count",
+      "entry": 254521,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the tent pickup keeps its spot",
+      "metric": "spawn_distance",
+      "x": -3426.4,
+      "y": -161.5,
+      "z": 105.442,
+      "max": 0.3,
+      "guid": 6941391,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254521
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

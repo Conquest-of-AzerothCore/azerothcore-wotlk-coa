@@ -19,6 +19,7 @@
 #include <string_view>
 #include <tuple>
 #include <unordered_map>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -53,6 +54,7 @@ struct UpgradeCatalog
     std::unordered_map<uint32, uint32> next;
     std::unordered_map<uint32, uint32> baseOf;
     std::unordered_map<uint32, std::vector<Recipe>> recipes;
+    std::unordered_set<uint32> kitMaterials;
 };
 
 int32 TierOf(ItemTemplate const& proto)
@@ -150,11 +152,36 @@ void LinkQualityChains(UpgradeCatalog& catalog)
     }
 }
 
+bool IsUpgradeKitSpell(int32 spellId)
+{
+    if (spellId <= 0)
+        return false;
+
+    auto const [first, last] = sObjectMgr->GetSpellScriptsBounds(uint32(spellId));
+    return std::any_of(first, last, [](auto const& binding)
+        { return sObjectMgr->GetScriptName(binding.second) == "spell_ascension_upgrade_kit"; });
+}
+
+void CollectKitMaterials(UpgradeCatalog& catalog)
+{
+    for (auto const& [entry, recipes] : catalog.recipes)
+    {
+        ItemTemplate const* proto = sObjectMgr->GetItemTemplate(entry);
+        if (!proto || std::none_of(std::begin(proto->Spells), std::end(proto->Spells),
+            [](_Spell const& use) { return IsUpgradeKitSpell(use.SpellId); }))
+            continue;
+
+        for (Recipe const& recipe : recipes)
+            catalog.kitMaterials.insert(recipe.reagents.begin(), recipe.reagents.end());
+    }
+}
+
 UpgradeCatalog BuildCatalog()
 {
     UpgradeCatalog catalog;
     CollectRecipes(catalog);
     LinkQualityChains(catalog);
+    CollectKitMaterials(catalog);
     return catalog;
 }
 
@@ -164,12 +191,30 @@ UpgradeCatalog const& Catalog()
     return catalog;
 }
 
-bool SharesReagent(Recipe const& left, Recipe const& right)
+std::unordered_set<uint32> MaterialsOf(UpgradeCatalog const& catalog, Recipe const& recipe)
 {
-    return std::any_of(left.reagents.begin(), left.reagents.end(), [&right](uint32 reagent)
+    std::unordered_set<uint32> materials;
+    std::vector<uint32> pending = recipe.reagents;
+    while (!pending.empty())
     {
-        return std::find(right.reagents.begin(), right.reagents.end(), reagent) != right.reagents.end();
-    });
+        uint32 const reagent = pending.back();
+        pending.pop_back();
+        if (!materials.insert(reagent).second || catalog.kitMaterials.count(reagent))
+            continue;
+
+        if (auto made = catalog.recipes.find(reagent); made != catalog.recipes.end())
+            for (Recipe const& part : made->second)
+                if (part.skill == recipe.skill)
+                    pending.insert(pending.end(), part.reagents.begin(), part.reagents.end());
+    }
+    return materials;
+}
+
+bool SharesMaterial(UpgradeCatalog const& catalog, Recipe const& kit, Recipe const& base)
+{
+    std::unordered_set<uint32> const materials = MaterialsOf(catalog, base);
+    return std::any_of(kit.reagents.begin(), kit.reagents.end(),
+        [&materials](uint32 reagent) { return materials.count(reagent) != 0; });
 }
 
 bool KitMatches(UpgradeCatalog const& catalog, uint32 kitEntry, uint32 targetEntry)
@@ -182,7 +227,7 @@ bool KitMatches(UpgradeCatalog const& catalog, uint32 kitEntry, uint32 targetEnt
 
     for (Recipe const& kitRecipe : kitRecipes->second)
         for (Recipe const& baseRecipe : baseRecipes->second)
-            if (kitRecipe.skill == baseRecipe.skill && SharesReagent(kitRecipe, baseRecipe))
+            if (kitRecipe.skill == baseRecipe.skill && SharesMaterial(catalog, kitRecipe, baseRecipe))
                 return true;
     return false;
 }
