@@ -1249,8 +1249,13 @@
   {
     "spell": 572722,
     "clause": "Increases the critical damage of Chromatic Shard and Anomaly Spikes based on your spell critical strike rating.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572723 behaviour_hit_ratio crit_shard_capped"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f18-null-orbs + i3f-pair"
   },
   {
     "spell": 572771,
@@ -2227,9 +2232,20 @@
     "spell": 707430,
     "clause": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
     "labels": [
-      "707430 effect_value #2"
+      "572578 behaviour_metric_delta timerend_haste_count",
+      "572578 behaviour_metric_delta timerend_haste_amplitude",
+      "572578 behaviour_metric_delta timerend_haste_duration",
+      "572578 behaviour_metric_delta timerend_haste_snapshot",
+      "572578 behaviour_metric_delta timerend_haste_rank4",
+      "572578 behaviour_metric_delta haste_cast_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f9-tm-1 + i3f-pair",
+    "dropped_labels": [
+      "707430 effect_value #2"
+    ]
   },
   {
     "spell": 707551,
@@ -2415,13 +2431,24 @@
       "802597 effect_value #0",
       "802597 aura_duration_ms #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Q-ch-7 A (owner, 2026-12-08), status 2 text-align: the damage follows the live rhythm of 2026-08-23..29, 10 instances in 21 s without haste (decomp_ticks, ok x2), so the sum of the ticks exceeds the displayed total $o1; the displayed total is a minimum. The text note is written at class end."
   },
   {
     "spell": 802597,
     "clause": "This damage is dealt slowly, and accelerates as it reaches the full duration.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802597 behaviour_metric_delta decomp_accelerates",
+      "802597 behaviour_metric_delta decomp_first_gap",
+      "802597 behaviour_metric_delta decomp_ticks",
+      "802597 behaviour_metric_delta decomp_tick_min",
+      "802597 behaviour_metric_delta decomp_tick_max",
+      "802597 behaviour_metric_delta decomp_refresh"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f9-decomp-1 + i3f-pair"
   },
   {
     "spell": 802597,
@@ -2440,9 +2467,17 @@
     "spell": 802597,
     "clause": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
     "labels": [
-      "802597 effect_value #2"
+      "802597 behaviour_metric_delta decomp_haste_count",
+      "802597 behaviour_metric_delta decomp_haste_cast_speed",
+      "802597 behaviour_metric_delta decomp_haste_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f9-decomp-1 + i3f-pair",
+    "dropped_labels": [
+      "802597 effect_value #2"
+    ]
   },
   {
     "spell": 501777,
@@ -3819,9 +3854,17 @@
     "spell": 572835,
     "clause": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
     "labels": [
-      "572835 effect_value #3"
+      "572835 behaviour_metric_delta melt_haste_count",
+      "572835 behaviour_metric_delta melt_haste_amplitude",
+      "572835 behaviour_metric_delta melt_haste_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f9-tm-1 + i3f-pair",
+    "dropped_labels": [
+      "572835 effect_value #3"
+    ]
   },
   {
     "spell": 806337,
