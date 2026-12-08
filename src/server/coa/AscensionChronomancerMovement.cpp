@@ -29,7 +29,9 @@ enum ChronomancerMovement : uint32
     Backtrack = 706973,
     WavesOfTimeKnockback = 802600,
     FrayMagic = 510236,
-    Frayed = 510237
+    Frayed = 510237,
+    MassBabify = 520855,
+    Babified = 520499
 };
 
 bool CanRecordPosition(Unit* unit)
@@ -189,7 +191,7 @@ class chronomancer_control_effects : public AllSpellScript
 {
 public:
     chronomancer_control_effects() : AllSpellScript("chronomancer_control_effects",
-        {ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT}) { }
+        {ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT, ALLSPELLHOOK_ON_CALC_MAX_DURATION}) { }
 
     void OnSpellSuccessfulInterrupt(Spell* spell, Unit* target) override
     {
@@ -197,6 +199,14 @@ public:
             return;
         if (Unit* caster = spell->GetCaster())
             caster->CastSpell(target, Frayed, true);
+    }
+
+    void OnCalcMaxDuration(Aura const* aura, int32& duration) override
+    {
+        uint32 id = aura->GetId();
+        if ((id == MassBabify || id == Babified) && aura->GetType() == UNIT_AURA_TYPE &&
+            aura->GetUnitOwner()->IsPlayer() && duration > 8 * IN_MILLISECONDS)
+            duration = 8 * IN_MILLISECONDS;
     }
 };
 
