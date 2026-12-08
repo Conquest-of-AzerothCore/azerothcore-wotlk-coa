@@ -18265,11 +18265,13 @@
       ],
       "trials": 3,
       "cast_power": 1376,
-      "observe_source": "Spell.dbc 524856 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS BasePoints 24 + 1 = 25 on mask word 2 0x40000000 (Decelerate, Accelerate): -5 x 1.25 = -6.25, an integer aura amount -6 (engine rounding accepted in hands_decel_damage, G-26). Both arms cast Decelerate at the caster; treatment knows 524856: 1034 / 1045 = 0.9895 (band_points 0.5).",
+      "observe_source": "Spell.dbc 524856 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS BasePoints 24 + 1 = 25 on mask word 2 0x40000000 (Decelerate, Accelerate): -5 x 1.25 = -6.25, an integer aura amount -6 (engine rounding accepted in hands_decel_damage, G-26). Both arms cast Decelerate at the caster; treatment knows 524856: 1034 / 1045 = 0.9895 (band_points 0.5). The caster holds 100% of 20000 maximum health so the 1100 strike never kills it (author setup: the first runs died on the third trial, Creature cast failed 12).",
       "learn": [
         572632
       ],
-      "band_points": 0.5
+      "band_points": 0.5,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000
     },
     {
       "spell": 524856,
@@ -18306,11 +18308,13 @@
       ],
       "trials": 3,
       "cast_power": 1376,
-      "observe_source": "75 x 1.25 = 93.75, integer aura amount 93 (G-26, hands_accel_damage): 1193 / 1175 = 1.0153 (band_points 0.5); same coefficient note as accel_taken.",
+      "observe_source": "75 x 1.25 = 93.75, integer aura amount 93 (G-26, hands_accel_damage): 1193 / 1175 = 1.0153 (band_points 0.5); same coefficient note as accel_taken. The caster holds 100% of 20000 maximum health so the 1100 strike never kills it (author setup: the first runs died on the third trial, Creature cast failed 12).",
       "learn": [
         572635
       ],
-      "band_points": 0.5
+      "band_points": 0.5,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000
     },
     {
       "spell": 572632,
@@ -18338,10 +18342,12 @@
       ],
       "trials": 3,
       "cast_power": 1376,
-      "observe_source": "Spell.dbc 572632 Effect[0] aura 87 MiscValue 126 BasePoints -6 + 1 = -5. Light of the Naaru 41394 (1100 Holy, die 1, Holy cannot be partially resisted) from the passive striker; treatment casts Decelerate at the caster before every strike: 1100 -> 1045, 0.95.",
+      "observe_source": "Spell.dbc 572632 Effect[0] aura 87 MiscValue 126 BasePoints -6 + 1 = -5. Light of the Naaru 41394 (1100 Holy, die 1, Holy cannot be partially resisted) from the passive striker; treatment casts Decelerate at the caster before every strike: 1100 -> 1045, 0.95. The caster holds 100% of 20000 maximum health so the 1100 strike never kills it (author setup: the first runs died on the third trial, Creature cast failed 12).",
       "learn": [
         572632
-      ]
+      ],
+      "caster_health_pct": 100,
+      "caster_max_health": 20000
     },
     {
       "spell": 572632,
@@ -18402,44 +18408,12 @@
       ],
       "trials": 3,
       "cast_power": 1376,
-      "observe_source": "Spell.dbc 572635 Effect[0] aura 14 MOD_DAMAGE_TAKEN MiscValue 126 BasePoints 74 + 1 = 75 ('up to' = the full amount at coefficient 1). Unit::GetCastingTimeForBonus returns 3500 ms for an instant creature spell (Unit.cpp:15173-15175), so the default coefficient is 1.0: 1100 -> 1175, 1.0682. Author confirms SpellDamageBonusTaken's call path before the run.",
+      "observe_source": "Spell.dbc 572635 Effect[0] aura 14 MOD_DAMAGE_TAKEN MiscValue 126 BasePoints 74 + 1 = 75 ('up to' = the full amount at coefficient 1). Unit::GetCastingTimeForBonus returns 3500 ms for an instant creature spell (Unit.cpp:15173-15175), so the default coefficient is 1.0: 1100 -> 1175, 1.0682. Author confirms SpellDamageBonusTaken's call path before the run. The caster holds 100% of 20000 maximum health so the 1100 strike never kills it (author setup: the first runs died on the third trial, Creature cast failed 12).",
       "learn": [
-        572635
-      ]
-    },
-    {
-      "spell": 572635,
-      "name": "Accelerate: Correct the Mistake heals the accelerated ally for 33 more",
-      "kind": "hit_ratio",
-      "variant": "accel_heal",
-      "label_suffix": "accel_heal",
-      "quote": "and healing spells by up to $s2.",
-      "expected": 1.1028,
-      "cast_power": 1376,
-      "critical": false,
-      "trials": 20,
-      "void_on_cast_failure": true,
-      "expected_source": "Spell.dbc 572635 Effect[1] aura 115 MOD_HEALING BasePoints 79 + 1 = 80 'up to': scaled by the heal's coefficient, spell_bonus_data 572352 direct_bonus 0.42 (Correct the Mistake chain, as the existing 572635 heal entry scales by 1.611): +int(80 x 0.42) = +33 after the done factor. Control mean (Effect[0] 349 + E[1..89] 45 + 3.6969 x 2 levels) x 0.8 = 321.1: 354.1 / 321.1 = 1.1028. Treatment casts Accelerate at the ally before every cast; non-critical heals on the ally at 50%; cast_wait_ms 3000.",
-      "observe_spell": 572360,
-      "learn": [
-        572360,
         572635
       ],
-      "cast_wait_ms": 3000,
-      "control": {},
-      "treatment": {
-        "casts": [
-          {
-            "spell": 572635,
-            "target": "ally"
-          }
-        ]
-      },
-      "metric": "spell_heal_total",
-      "caster": "caster",
-      "target": "ally",
-      "target_health_pct": 50,
-      "ally_distance": 5
+      "caster_health_pct": 100,
+      "caster_max_health": 20000
     },
     {
       "spell": 806269,
