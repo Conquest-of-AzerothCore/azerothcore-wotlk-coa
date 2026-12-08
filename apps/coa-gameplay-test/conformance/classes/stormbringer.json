@@ -528,6 +528,49 @@
       "target_state_before_trials": {
         "wait_ms": 1000
       }
+    },
+    {
+      "aura": 92096,
+      "name": "Electrocutioner",
+      "tooltip": "Dealing spell damage now has a $92096h% chance to grant you |cffffffffElectrocutioner|r.",
+      "chance_token": "$92096h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "trigger": {
+        "action": "cast",
+        "spell": 504634
+      },
+      "trigger_text": "Dealing spell damage",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 804592,
+      "events_per_proc": 1,
+      "base_mana_per_attempt": true,
+      "proc_spell_source": "Electrocutioner 804592 is cast on the caster by the script (AscensionStormbringerTalents.cpp:268-271, CastSpell(player, 804592, true)) after a landed non-triggered damaging hit of a Stormbringer spell when the caster knows 92096 or 500068 and roll_chance_i(StaticScaledChance) succeeds; StaticScaledChance = ProcChance 5 + Static / 5, so with Static 0 the chance is the DBC ProcChance 5. The events are the casts of 804592.",
+      "handler": "AscensionStormbringerTalents.cpp:268-271 (OnSpellHitResult, no spell_proc row: the PROC_TRIGGER_SPELL aura of 92096 never procs natively, ProcFlags 0). One roll per landed Shock 504634. Thunder Ward 800098 held as a precondition keeps Static at 0 (it blocks gains, M-1-4), so both the DBC reading and the Static-scaled reading give 5% (M-5-5, claim 0 now; the rise with Static is claim 2, lane F F-13).",
+      "dbc": {
+        "92096": {
+          "ProcChance": 5,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist"
+        },
+        {
+          "spell": 800098,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Thunder Ward 800098 blocks Static gains so Static stays 0 and the rolled chance is the base ProcChance (M-5-5)"
+        }
+      ],
+      "sized_attempts": 8700
     }
   ],
   "triggers": [],
@@ -11853,6 +11896,169 @@
       "observe_source": "Control of crit_call: Shock 504634 is not in Fulmination's spell list (Call Lightning and Arm of Thorim): its critical chance at a Volt target gains +0 with the passive.",
       "gate_spell": 707055,
       "expected_gain": 0
+    },
+    {
+      "spell": 804592,
+      "name": "Electrocutioner 92096 (a real Electrocutioner cast resets Electrocute and lifts its 35 percent health gate)",
+      "kind": "metric_delta",
+      "variant": "reset_any_health",
+      "label_suffix": "reset_any_health",
+      "quote": "Resets the cooldown of Electrocute and makes your next usable regardless of the target's health percentage.",
+      "trigger_spell": 501428,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501428,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            501428,
+            67
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804592,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 804592,
+          "delay_ms": 1700,
+          "target": "caster"
+        },
+        {
+          "spell": 501428,
+          "delay_ms": 1700,
+          "target": "dummy",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "observe_source": "Electrocute 501428 is usable only below 35 percent health (TargetAuraState 13) and has a 6000 ms category cooldown. The dummy stays at full health. Both phases hold a set Electrocutioner 804592 (aura 262 ABILITY_IGNORE_AURASTATE) for the first cast, which consumes it (AscensionStormbringerTalents.cpp:234); 1700 ms later the second Electrocute is an attempt (cooldown left running, in_before): refused in the control phase (cooldown and health gate), accepted in the treatment phase after a real Electrocutioner cast 804592 (Effect[1] RESET_COOLDOWN of Electrocute and a fresh aura 262). Landed Electrocute hits on the dummy, cumulative: 1 before, 1 + 2 after."
+    },
+    {
+      "spell": 560030,
+      "name": "Lightning Cage 560030 (Shock reaches a target at 40 yards from inside the cage, not from outside)",
+      "kind": "metric_delta",
+      "variant": "cage_range",
+      "label_suffix": "cage_range",
+      "quote": "While inside the cage, damaging spells generate 20 Static and their range is doubled.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504634,
+        "target": "far"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            504634,
+            97
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          560030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "far_target": {
+        "dx": 100,
+        "moves": [
+          20,
+          20,
+          20
+        ],
+        "reach": 40
+      },
+      "observe_source": "Lightning Cage 560030 Effect[2] ADD_FLAT_MODIFIER MiscValue 5 (SPELLMOD_RANGE) BasePoints 34 + 1 = +35 yd on the damaging spells of the family (Shock 504634 RangeIndex 35 = 35 yd: SpellRange.dbc RangeMax 35): 70 yd with the cage, 'doubled'. A second creature stands 40 yd from the caster, between the two ranges: a Shock at it is out of range without the cage (no landed hit, cumulative 0) and lands with the cage (cumulative 1)."
+    },
+    {
+      "spell": 560030,
+      "name": "Lightning Cage 560030 (control: the same Shock at 40 yards from outside the cage does not land)",
+      "kind": "metric_delta",
+      "variant": "cage_range_ctl",
+      "label_suffix": "cage_range_ctl",
+      "quote": "While inside the cage, damaging spells generate 20 Static and their range is doubled.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504634,
+        "target": "far"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            504634,
+            97
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "far_target": {
+        "dx": 100,
+        "moves": [
+          20,
+          20,
+          20
+        ],
+        "reach": 40
+      },
+      "observe_source": "Control of cage_range: the same Shock cast at the creature 40 yd away without the cage aura is out of range (35 yd): no landed hit."
     }
   ],
   "player_observations": [],
