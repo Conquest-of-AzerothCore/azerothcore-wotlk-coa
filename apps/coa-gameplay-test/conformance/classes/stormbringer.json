@@ -10161,38 +10161,6 @@
       ]
     },
     {
-      "spell": 707618,
-      "name": "Lord of Lightning 707618 (a real Storm Ascendance cast grants Lord of Lightning 801841)",
-      "kind": "metric_delta",
-      "variant": "lord_granted",
-      "label_suffix": "lord_granted",
-      "quote": "Storm Ascendance now additionally grants you",
-      "trigger_spell": 681110,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": true,
-      "metric": "aura",
-      "fields": {
-        "spell": 801841
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 800,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Lord of Lightning 707618 Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 801841 (BasePoints 149 + 1): a real cast of Storm Ascendance 681110 with the passive learned grants Lord of Lightning 801841 (Effect[0] ADD_PCT_MODIFIER +30%, Effect[1] ADD_FLAT_MODIFIER SPELLMOD_JUMP_TARGETS +3); without the passive (before phase) the aura is absent after the same cast.",
-      "gate_spell": 707618,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ]
-    },
-    {
       "kind": "hit_ratio",
       "spell": 501395,
       "quote": "dealing ${$m1+0+$spn*1} Nature damage",
@@ -14638,6 +14606,245 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Thunder Wave 707220 Effect[1] SPELL_EFFECT_ASCENSION_REFRESH_AURA misc 500928 BasePoints 17999 + 1 = 18000 ms on the enemies struck; Volt 501409 (level 60 rank, chain 500928 of the refresh misc; DurationIndex 85) is cast on the dummy and 12000 ms later Thunder Wave strikes it: the Volt aura is read 8000 ms after the strike, 20000 ms after its cast, which a Volt that is not refreshed has already left (it lasts at most 18000 ms); present means it was refreshed. Control: the same read without the strike is 0."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705667,
+      "quote": "Increases the spell power scaling of",
+      "observe_spell": 504634,
+      "name": "Invoking Storms 705667 (Shock spell power term +15 percent)",
+      "variant": "shock_sp",
+      "label_suffix": "shock_sp",
+      "expected": 1.1434,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "parts": 3,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "learn": [
+        504634
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705667
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "705667 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 41 (SPELLMOD_BONUS_MULTIPLIER, the spell power coefficient) BasePoints 14 + 1 = +15% ($s1) on a class mask of Shock (word 0 2048); Shock 504634 tooltip $m1+0+$spn*.55: Effect[0] BasePoints 481 DieSides 50 (m1 482..531, mean 506.5, no per-level term) plus 0.55 x 20000 spell power = 11000 (spell_bonus_data row 504634 direct 0.55). The class tuning factor cancels in the ratio. Without the talent the mean hit is 506.5 + 11000 = 11506.5; with it the term grows by 15%: (506.5 + 11000 x 1.15) / 11506.5 = 1.1434. 823764 on the caster (no partial resist), non-critical hits, +20000 spell power in both arms. The flat part alone (a talent without effect on spell power) would read 1.0."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707793,
+      "quote": "Increases the spell power scaling of",
+      "observe_spell": 504634,
+      "name": "Invoking Storms 707793 (Shock spell power term +30 percent)",
+      "variant": "shock_sp",
+      "label_suffix": "shock_sp",
+      "expected": 1.2868,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "parts": 3,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "learn": [
+        504634
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707793
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "707793 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 41 (SPELLMOD_BONUS_MULTIPLIER, the spell power coefficient) BasePoints 29 + 1 = +30% ($s1) on a class mask of Shock (word 0 2048); Shock 504634 tooltip $m1+0+$spn*.55: Effect[0] BasePoints 481 DieSides 50 (m1 482..531, mean 506.5, no per-level term) plus 0.55 x 20000 spell power = 11000 (spell_bonus_data row 504634 direct 0.55). The class tuning factor cancels in the ratio. Without the talent the mean hit is 506.5 + 11000 = 11506.5; with it the term grows by 30%: (506.5 + 11000 x 1.3) / 11506.5 = 1.2868. 823764 on the caster (no partial resist), non-critical hits, +20000 spell power in both arms. The flat part alone (a talent without effect on spell power) would read 1.0."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 801841,
+      "quote": "Increases the damage dealt by",
+      "observe_spell": 501395,
+      "name": "Lord of Lightning 707618 (Call Lightning damage +30 percent while Storm Ascendance grants Lord of Lightning)",
+      "variant": "call_dmg",
+      "label_suffix": "call_dmg",
+      "expected": 1.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "parts": 4,
+      "learn": [
+        501395
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ],
+        "casts": [
+          681110
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707618
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ]
+        ],
+        "casts": [
+          681110
+        ]
+      },
+      "expected_source": "Lord of Lightning 801841 (granted by 707618 Effect[0] PROC_TRIGGER_SPELL when Storm Ascendance 681110 is cast) Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 (SPELLMOD_DAMAGE) BasePoints 29 + 1 = +30% ($s1) on the class mask of Forked Lightning, Call Lightning and Electrocute. Call Lightning hits on a dummy after a real Storm Ascendance cast in both arms, without and with 707618 learned: ratio 1.30 (the Storm Ascendance effects themselves are in both arms and cancel). 823764 on the caster, non-critical."
+    },
+    {
+      "spell": 801841,
+      "name": "Lord of Lightning 707618 (Electrocute strikes 3 additional enemies: 1 of 5 dummies without, 4 with)",
+      "kind": "metric_delta",
+      "variant": "electrocute_plus_three",
+      "label_suffix": "electrocute_plus_three",
+      "quote": "allows",
+      "trigger_spell": 501428,
+      "setup_casts": [
+        681110
+      ],
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804592,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501428,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_spell": 707618,
+      "observe_source": "Lord of Lightning 801841 Effect[1] aura 107 ADD_FLAT_MODIFIER misc 17 (SPELLMOD_JUMP_TARGETS) BasePoints 2 + 1 = 3 ($s2) on the class mask of Electrocute (Effect[1] mask word 0 33554432). A real Storm Ascendance 681110 cast precedes Electrocute in both phases; the dummies stand in the chain radius, Electrocutioner 804592 held lifts the health gate. Electrocute strikes its target plus the extra enemies in range: damage hits of 501428 summed over the dummies."
+    },
+    {
+      "spell": 801869,
+      "name": "Titanstorm 801869 (an Electrocute cast takes 1.5 s off the Arm of Thorim cooldown: the 20 s cooldown is over 19.8 s after its cast)",
+      "kind": "metric_delta",
+      "variant": "arm_cut",
+      "label_suffix": "arm_cut",
+      "quote": "Casting",
+      "trigger_spell": 501428,
+      "setup_casts": [
+        567520
+      ],
+      "setup_wait_ms": 1600,
+      "gate_spell": 801869,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804592,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 567520,
+          "target": "dummy",
+          "delay_ms": 18200,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567520
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 25000,
+      "observe_source": "Titanstorm 801869 Effect[0] PROC_TRIGGER_SPELL 801854 (ProcFlags 327680), whose Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 801847 (Arm of Thorim chain) BasePoints -1501 = -1500 ms ($/1000;801854S1 = 1.5 s) and Effect[1] the same on Lightning Cage 560030. Arm of Thorim 567520 has RecoveryTime 20000: a real Arm cast (Static 1, about 1020 ms cast), then Electrocute 1600 ms later (Electrocutioner 804592 held lifts the health gate), then a second Arm cast 19800 ms after the first: refused as not ready without the passive (the cooldown ends at 20000 ms or later), accepted with it (ends 18500 ms or later 19500)."
     }
   ],
   "player_observations": [],
