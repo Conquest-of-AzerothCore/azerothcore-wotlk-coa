@@ -236,15 +236,20 @@
     "spell": 300609,
     "clause": "Damage dealt by Forked Lightning now has a $h% chance to spread an active Volt on your target to each affected enemy.",
     "labels": [
-      "300609 effect_value #0"
+      "300609 behaviour_metric_delta spread_rate_static0"
     ],
     "kind": "claim"
   },
   {
     "spell": 300609,
     "clause": "Chance increases based on Static level.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300609 behaviour_metric_delta spread_rate_static100"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "tc02"
   },
   {
     "spell": 300610,
@@ -493,9 +498,13 @@
     "spell": 301318,
     "clause": "Increases the base amount absorbed by your Kiss of the Clouds by $s1%.",
     "labels": [
-      "301318 effect_value e0 #0"
+      "301318 effect_value e0 #0",
+      "301318 behaviour_metric_delta kiss_absorb"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 501475,
@@ -801,15 +810,23 @@
     "spell": 504401,
     "clause": "Place a Wind Gate at target location for $d.",
     "labels": [
-      "504401 aura_duration_ms #0"
+      "504401 behaviour_metric_delta gate_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 504401,
     "clause": "You may cast Wind Gate: Evacuate on an ally to pull them to your Wind Gate.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504401 behaviour_metric_delta evacuate_pull"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 504846,
@@ -855,9 +872,13 @@
     "spell": 520083,
     "clause": "Emanate an aura around you for $520084d,",
     "labels": [
-      "520083 spell_duration 520084 #0"
+      "520083 spell_duration 520084 #0",
+      "520083 behaviour_metric_delta aura_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 520083,
@@ -872,9 +893,13 @@
     "spell": 520083,
     "clause": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
     "labels": [
-      "520083 spell_duration 573255 #2"
+      "520083 spell_duration 573255 #2",
+      "520083 behaviour_metric_delta exhaustion"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 520087,
@@ -945,9 +970,16 @@
     "spell": 526362,
     "clause": "After $t3 sec, enemy players in the area are knocked up into the air.",
     "labels": [
-      "526362 aura_amplitude_ms #3"
+      "526362 aura_amplitude_ms #3",
+      "526362 behaviour_metric_delta knock_up_early",
+      "526362 behaviour_metric_delta knock_up",
+      "526362 behaviour_metric_delta knock_up_vertical",
+      "526362 behaviour_metric_delta knock_up_horizontal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "tc01"
   },
   {
     "spell": 531512,
@@ -1184,12 +1216,13 @@
       "560567 effect_value e0 #0",
       "560567 aura_amount e0 #0",
       "560567 aura_duration_ms #1",
-      "560567 behaviour_metric_delta haste_ally"
+      "560567 behaviour_metric_delta haste_ally",
+      "560567 behaviour_metric_delta haste_melee_ally"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "p02"
   },
   {
     "spell": 560567,
@@ -1202,7 +1235,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "p02"
   },
   {
     "spell": 560568,
@@ -1986,8 +2019,15 @@
   {
     "spell": 704212,
     "clause": "Instantly resets the cooldown of your Wind Gate: Evacuate, Windsurf, and Unshackle spells.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704212 behaviour_metric_delta reset_unshackle",
+      "704212 behaviour_metric_delta reset_windsurf",
+      "704212 behaviour_metric_delta reset_evacuate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "tc03"
   },
   {
     "spell": 704222,
@@ -2009,7 +2049,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "p05"
   },
   {
     "spell": 704222,
@@ -2020,31 +2060,45 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "p05"
   },
   {
     "spell": 704222,
     "clause": "Summon a Raging Zephyr at the targeted location for $d.",
     "labels": [
-      "704222 spell_duration 704201 #0"
+      "704222 spell_duration 704201 #0",
+      "704201 behaviour_metric_delta zephyr_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 704222,
     "clause": "Every $725390t1 sec,",
     "labels": [
-      "704222 aura_amplitude_ms #1"
+      "704201 behaviour_metric_delta pull_first",
+      "704201 behaviour_metric_delta pull_second",
+      "704201 behaviour_metric_delta pull_not_yet"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 704222,
     "clause": "it will pull all enemies within $704210a1 yds inside of it.",
     "labels": [
-      "704222 effect_radius 704210e0 #2"
+      "704222 effect_radius 704210e0 #2",
+      "704201 behaviour_metric_delta pull_in",
+      "704201 behaviour_metric_delta pull_out"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 705639,
@@ -2397,8 +2451,14 @@
   {
     "spell": 705686,
     "clause": "Doubles the damage of Body of Lightning and it now automatically casts on you when you cast it on an ally.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705686 behaviour_hit_ratio double_damage",
+      "705686 behaviour_metric_delta self_copy"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 705689,
@@ -2447,9 +2507,9 @@
     "spell": 705692,
     "clause": "Bring lightning down upon an enemy and nearby enemies, dealing ${$m1+0+$spa*.65} Spellstorm Damage and refreshing the duration of Volt on enemies struck.",
     "labels": [
-      "705692 effect_value 707220e0 #1",
       "707220 behaviour_metric_delta wave_hit",
-      "707220 behaviour_metric_delta volt_refresh"
+      "707220 behaviour_metric_delta volt_refresh",
+      "707220 behaviour_metric_delta wave_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -2460,7 +2520,8 @@
     "spell": 705692,
     "clause": "Deals $504900s1% increased damage to enemies affected by Volt.",
     "labels": [
-      "705692 effect_value 504900e0 #2"
+      "705692 effect_value 504900e0 #2",
+      "707220 behaviour_hit_ratio volt_bonus"
     ],
     "kind": "claim"
   },
@@ -2551,9 +2612,13 @@
     "spell": 705709,
     "clause": "Ally movement speed is increased by an additional $s1% to allies within your Updraft.",
     "labels": [
-      "705709 effect_value e0 #0"
+      "705709 effect_value e0 #0",
+      "705709 behaviour_metric_delta updraft_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 705715,
@@ -2599,8 +2664,14 @@
   {
     "spell": 705717,
     "clause": "Casting $?s707615[Aeroblast][Call Lightning] now refreshes a charge of Gale.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705717 behaviour_metric_delta call_refresh",
+      "705717 behaviour_metric_delta call_no_refresh"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 705719,
@@ -2814,15 +2885,26 @@
     "clause": "Casting $?s707615[Aeroblast][Call Lightning] now increases the critical strike chance of party and raid members by $680876s1% for $680876d.",
     "labels": [
       "706629 effect_value 680876e0 #0",
-      "706629 spell_duration 680876 #1"
+      "706629 spell_duration 680876 #1",
+      "706629 behaviour_metric_delta crit_ally",
+      "706629 behaviour_metric_delta crit_ends",
+      "706629 behaviour_metric_delta crit_ally_aeroblast"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 706629,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706629 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 706660,
@@ -3098,9 +3180,9 @@
       "707615 behaviour_metric_delta call_to_aeroblast"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "lot-w p01"
   },
   {
     "spell": 707615,
@@ -3528,7 +3610,8 @@
     "clause": "Infuse yourself with lightning and blink forward a long distance, dealing ${$m3+0+$SP*.5} Nature damage to all enemies in your path.",
     "labels": [
       "800099 effect_value e2 #0",
-      "800099 behaviour_metric_delta ride_hit"
+      "800099 behaviour_metric_delta ride_hit",
+      "800099 behaviour_metric_delta ride_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -3966,7 +4049,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "p03"
   },
   {
     "spell": 804035,
@@ -3979,7 +4062,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "p03"
   },
   {
     "spell": 804035,
@@ -3994,13 +4077,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "p03"
   },
   {
     "spell": 804035,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804035 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 570141,
@@ -4052,9 +4140,16 @@
     "spell": 804038,
     "clause": "Reduces the cooldown of your Cloudburst and Windsurf by $s1%.",
     "labels": [
-      "804038 effect_value e0 #0"
+      "804038 effect_value e0 #0",
+      "804038 behaviour_metric_delta cloudburst_early",
+      "804038 behaviour_metric_delta cloudburst_late",
+      "804038 behaviour_metric_delta windsurf_early",
+      "804038 behaviour_metric_delta windsurf_late"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 804040,
@@ -4877,9 +4972,9 @@
       "807849 behaviour_metric_delta keg_ally_ale"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p17"
+    "source_prove": "lot-x p17"
   },
   {
     "spell": 807884,
