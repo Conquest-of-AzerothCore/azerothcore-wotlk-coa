@@ -13881,6 +13881,1353 @@
       "expire_ms": 15500,
       "void_on_cast_failure": true,
       "observe_source": "560949 Effect[0] aura 286, EffectSpellClassMask word 1 319291904 holds Accelerated Recovery's SpellFamilyFlags word 1 268435456 (501777 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL, SchoolMask 2 Holy, 15000 ms; Spell.dbc). Each reading of aura_crit_chance of 501777 effect 0 on the caster is divided by the caster's spell_crit_chance of school 1 (Holy) read right after it: 0 before the talent, 1 (the caster's chance) after it. expire_ms 15500 lets the first heal end, so the second cast creates a new aura and its snapshot."
+    },
+    {
+      "spell": 680808,
+      "name": "Life Cycles: Babify cast time -0.25 sec",
+      "kind": "metric_delta",
+      "variant": "babify_cast",
+      "label_suffix": "babify_cast",
+      "quote": "Reduces the cast time of your Babify by 0.25 sec",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 804461
+      },
+      "before_expected": 1500,
+      "expected": 1250,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680808 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (casting time), BasePoints -251 + 1 = -250 ms, class mask word 0 0x200000 which Babify 804461 and Mass Babify 520855 carry (SpellFamilyFlags[0] 2097152). Babify CastingTimeIndex 16 = 1500 ms (SpellCastTimes.dbc): 1250 ms with the learn.",
+      "gate_spell": 680808
+    },
+    {
+      "spell": 520855,
+      "name": "Life Cycles: Mass Babify cast time -0.25 sec (scales with the modifiers of Babify)",
+      "kind": "metric_delta",
+      "variant": "mass_cast",
+      "label_suffix": "mass_cast",
+      "quote": "Scales with modifiers to Babify.",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 520855
+      },
+      "before_expected": 1000,
+      "expected": 750,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680808 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (casting time), BasePoints -251 + 1 = -250 ms, class mask word 0 0x200000 which Babify 804461 and Mass Babify 520855 carry (SpellFamilyFlags[0] 2097152). Mass Babify CastingTimeIndex 4 = 1000 ms (SpellCastTimes.dbc): 750 ms with the learn. The text of Mass Babify ('Scales with modifiers to Babify') is read as: the Babify modifier applies to it.",
+      "gate_spell": 680808
+    },
+    {
+      "spell": 706969,
+      "name": "Chronostasis (3 charges, 15 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 15 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 15000,
+      "target": "dummy",
+      "observe_source": "SpellCharges.dbc row 706969 -> SpellChargesCategory.dbc (MaxCharges and RecoveryTime read with coa-dbc-viewer record --table SpellCharges). Spends the charges casting 706969 at the dummy, confirms the cast past the last charge is refused, brackets the 15000 ms recharge at 5%."
+    },
+    {
+      "spell": 803578,
+      "name": "Do Over (resurrects a dead ally with the effect health and mana, refused in combat)",
+      "kind": "peaceful_resurrect",
+      "variant": "peaceful",
+      "label_suffix": "peaceful",
+      "quote": "Restores a dead ally to life with $s1 health",
+      "claims": [
+        {
+          "claim": "health",
+          "quote": "Restores a dead ally to life with $s1 health"
+        },
+        {
+          "claim": "mana",
+          "quote": "and $q mana."
+        },
+        {
+          "claim": "refusal",
+          "quote": "Cannot be cast when in combat."
+        }
+      ],
+      "combat_cast": 801292,
+      "observe_source": "803578 Effect[0] SPELL_EFFECT_RESURRECT_NEW (113) BasePoints 819 + DieSides 1 = 820 health ($s1), MiscValue 1030 mana ($q); Attributes SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Spell.dbc). The dead grouped ally answers the offer out of combat and is read alive with 820 health and 1030 mana (regeneration off); with the caster fighting the dummy the same cast is refused with SPELL_FAILED_AFFECTING_COMBAT. The caster enters combat by casting Chromatic Shard 801292 at the dummy (the plain attack does not start combat for this class)."
+    },
+    {
+      "spell": 807949,
+      "name": "Resynchronize (resurrects the party with the effect health and mana, refused in combat)",
+      "kind": "peaceful_resurrect",
+      "variant": "peaceful",
+      "label_suffix": "peaceful",
+      "quote": "returning all party members to life with $s1 health",
+      "claims": [
+        {
+          "claim": "health",
+          "quote": "returning all party members to life with $s1 health"
+        },
+        {
+          "claim": "mana",
+          "quote": "and $q1 mana."
+        },
+        {
+          "claim": "refusal",
+          "quote": "but cannot be used in combat."
+        }
+      ],
+      "combat_cast": 801292,
+      "observe_source": "807949 Effect[0] SPELL_EFFECT_RESURRECT_NEW (113) BasePoints 1082 + DieSides 1 = 1083 health ($s1), MiscValue 833 mana ($q1), TargetA TARGET_SRC_CASTER, TargetB TARGET_UNIT_SRC_AREA_PARTY, radius index 12; Attributes SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL and ALLOW_CAST_WHILE_DEAD (Spell.dbc). The dead grouped ally is read alive with 1083 health and 833 mana after an out-of-combat cast, and the same cast is refused in combat. The caster enters combat by casting Chromatic Shard 801292 at the dummy (the plain attack does not start combat for this class)."
+    },
+    {
+      "spell": 804753,
+      "name": "Teleport: Caverns of Time lands the caster on Kalimdor",
+      "kind": "metric_delta",
+      "variant": "caverns_map",
+      "label_suffix": "caverns_map",
+      "quote": "Teleports the caster to the Caverns of Time in Tanaris.",
+      "trigger_spell": 804753,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "map_id",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804753 Effect[0] SPELL_EFFECT_TELEPORT_UNITS TargetB TARGET_DEST_DB: spell_target_position row 804753 is map 1 (-8167.18, -4766.8, 33.9648), the Tanaris Caverns of Time entrance of the stock spells 37778 and 46343 (acore_world and the coa_test world of the run). CastingTimeIndex 7; reagent 17031 granted by the harness. map_id reads 0 before and 1 after the 10000 ms cast (SpellCastTimes 7).",
+      "cast_in_before": false
+    },
+    {
+      "spell": 804753,
+      "name": "Teleport: Caverns of Time lands the caster at the Tanaris entrance (x)",
+      "kind": "metric_delta",
+      "variant": "caverns_x",
+      "label_suffix": "caverns_x",
+      "quote": "Teleports the caster to the Caverns of Time in Tanaris.",
+      "trigger_spell": 804753,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": -8949.95,
+      "expected": -8167.18,
+      "tolerance": 10,
+      "wait_ms": 11500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804753 Effect[0] SPELL_EFFECT_TELEPORT_UNITS TargetB TARGET_DEST_DB: spell_target_position row 804753 is map 1 (-8167.18, -4766.8, 33.9648), the Tanaris Caverns of Time entrance of the stock spells 37778 and 46343 (acore_world and the coa_test world of the run). CastingTimeIndex 7; reagent 17031 granted by the harness. position_x reads the start (-8949.95, the home bind of the reference character) before and the entrance after the 10000 ms cast.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 583403,
+      "name": "Temporal Return takes the caster to the home bind (x)",
+      "kind": "metric_delta",
+      "variant": "return_x",
+      "label_suffix": "return_x",
+      "quote": "Fly through time back to $z.",
+      "trigger_spell": 583403,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": -9458.0,
+      "expected": -8949.95,
+      "tolerance": 10,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "583403 Effect[0] SPELL_EFFECT_TELEPORT_UNITS TargetB TARGET_DEST_HOME (the home bind). The reference character (race 1, class 22) is bound where playercreateinfo (race 1, class 22) starts it: map 0, zone 12, (-8949.95, -132.493, 83.5312) (coa_test world database of the run). CastingTimeIndex 16 = 1500 ms. The caster is teleported to Elwynn (map 0, -9458, 42, 55.5, the location of regression scenario 9755) first: position_x reads -9458 before and the home bind after the cast.",
+      "cast_in_before": false,
+      "teleport_site": {
+        "map": 0,
+        "x": -9458.0,
+        "y": 42.0,
+        "z": 55.5,
+        "o": 0.0,
+        "source": "Elwynn Forest location of apps/coa-gameplay-test/scenarios/innkeeper-hearthstone-5671.json"
+      }
+    },
+    {
+      "spell": 510236,
+      "name": "Fray Magic interrupts the channel",
+      "kind": "metric_delta",
+      "variant": "interrupt",
+      "label_suffix": "interrupt",
+      "quote": "Stop your enemies' timeline, interrupting their spell cast for $d.",
+      "trigger_spell": 510236,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, DurationIndex 35 = 4000 ms ($d, SpellDuration.dbc), Mechanic 26. The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) on itself right before the cast (target_casts_before); the control reading is taken in the uncast phase with the channel running. The dummy still channels before the cast and no longer channels 300 ms after it.",
+      "target_casts_before": [
+        12051
+      ]
+    },
+    {
+      "spell": 510236,
+      "name": "Fray Magic locks the interrupted school (held 3500 ms)",
+      "kind": "metric_delta",
+      "variant": "lockout_held",
+      "label_suffix": "lockout_held",
+      "quote": "Stop your enemies' timeline, interrupting their spell cast for $d.",
+      "trigger_spell": 510236,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, DurationIndex 35 = 4000 ms ($d, SpellDuration.dbc), Mechanic 26. The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) on itself right before the cast (target_casts_before); the control reading is taken in the uncast phase with the channel running. Spell::EffectInterruptCast locks the interrupted channel's school for the effect duration: Arcane (mask 64) is locked 3500 ms after the cast.",
+      "target_casts_before": [
+        12051
+      ]
+    },
+    {
+      "spell": 510236,
+      "name": "Fray Magic lockout over (4475 ms)",
+      "kind": "metric_delta",
+      "variant": "lockout_free",
+      "label_suffix": "lockout_free",
+      "quote": "Stop your enemies' timeline, interrupting their spell cast for $d.",
+      "trigger_spell": 510236,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4475,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, DurationIndex 35 = 4000 ms ($d, SpellDuration.dbc), Mechanic 26. The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) on itself right before the cast (target_casts_before); the control reading is taken in the uncast phase with the channel running. The Arcane lock of the 4000 ms duration is over 4475 ms after the cast.",
+      "target_casts_before": [
+        12051
+      ]
+    },
+    {
+      "spell": 510236,
+      "name": "Fray Magic: the silence 510237 follows a successful interrupt",
+      "kind": "metric_delta",
+      "variant": "silence",
+      "label_suffix": "silence",
+      "quote": "Successfully interrupting an enemy will additionally silence them for $510237d.",
+      "trigger_spell": 510236,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 510237
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, DurationIndex 35 = 4000 ms ($d, SpellDuration.dbc), Mechanic 26. The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) on itself right before the cast (target_casts_before); the control reading is taken in the uncast phase with the channel running. 510237 Frayed (Effect[0] SPELL_AURA_MOD_SILENCE, DurationIndex 35 = 4000 ms, $510237d): read on the interrupted dummy 300 ms after the cast.",
+      "target_casts_before": [
+        12051
+      ]
+    },
+    {
+      "spell": 510236,
+      "name": "Fray Magic: no silence without an interrupt",
+      "kind": "metric_delta",
+      "variant": "silence_none",
+      "label_suffix": "silence_none",
+      "quote": "Successfully interrupting an enemy will additionally silence them for $510237d.",
+      "trigger_spell": 510236,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 510237
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, DurationIndex 35 = 4000 ms ($d, SpellDuration.dbc), Mechanic 26. The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) on itself right before the cast (target_casts_before); the control reading is taken in the uncast phase with the channel running. The success gate: Fray Magic at a dummy that casts nothing interrupts nothing and must leave no 510237."
+    },
+    {
+      "spell": 520855,
+      "name": "Mass Babify stuns the dummy",
+      "kind": "metric_delta",
+      "variant": "stun",
+      "label_suffix": "stun",
+      "quote": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+      "trigger_spell": 520855,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520855 Mass Babify: Effect[0] MOD_STUN, Effect[1] TRANSFORM 26365, Effect[2] PERIODIC_TRIGGER_SPELL 801260 every 1000 ms (HEAL_PCT BasePoints 2 + 1 = 3 %), TargetA TARGET_SRC_CASTER, TargetB TARGET_UNIT_SRC_AREA_ENEMY, DurationIndex 64 = 40000 ms, CastingTimeIndex 4 = 1000 ms. The dummy is stunned 1500 ms after the cast (cast time 1000 ms)."
+    },
+    {
+      "spell": 520855,
+      "name": "Mass Babify: the aura on an enemy player is present at 7000 ms",
+      "kind": "metric_delta",
+      "variant": "player_held",
+      "label_suffix": "player_held",
+      "quote": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+      "trigger_spell": 520855,
+      "target": "caster",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520855
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520855 Mass Babify: Effect[0] MOD_STUN, Effect[1] TRANSFORM 26365, Effect[2] PERIODIC_TRIGGER_SPELL 801260 every 1000 ms (HEAL_PCT BasePoints 2 + 1 = 3 %), TargetA TARGET_SRC_CASTER, TargetB TARGET_UNIT_SRC_AREA_ENEMY, DurationIndex 64 = 40000 ms, CastingTimeIndex 4 = 1000 ms. Versus an enemy player the text says 8 sec: the aura is present 7000 ms after the cast.",
+      "enemy_player_race": 2,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 1800,
+      "after_expiry_expected": 0
+    },
+    {
+      "spell": 520855,
+      "name": "Mass Babify: the aura on the dummy lasts the DBC 40 sec (control for the 8 sec versus players)",
+      "kind": "metric_delta",
+      "variant": "dummy_held",
+      "label_suffix": "dummy_held",
+      "quote": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+      "trigger_spell": 520855,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520855
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520855 Mass Babify: Effect[0] MOD_STUN, Effect[1] TRANSFORM 26365, Effect[2] PERIODIC_TRIGGER_SPELL 801260 every 1000 ms (HEAL_PCT BasePoints 2 + 1 = 3 %), TargetA TARGET_SRC_CASTER, TargetB TARGET_UNIT_SRC_AREA_ENEMY, DurationIndex 64 = 40000 ms, CastingTimeIndex 4 = 1000 ms. On a creature the aura is still present 8800 ms after the cast."
+    },
+    {
+      "spell": 804461,
+      "name": "Babify transforms a Humanoid (Kobold Vermin 6)",
+      "kind": "metric_delta",
+      "variant": "humanoid",
+      "label_suffix": "humanoid",
+      "quote": "Only works on Humanoids and Beasts.",
+      "trigger_spell": 804461,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520499
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804461 Babify: Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED 300 ms -> 520499 (stun + transform 26365, DurationIndex 64 = 40000 ms), Effect[1] FORCE_CAST 520487 (SPELL_EFFECT_DISPEL MiscValue 1, 10 removals, cast by the target at itself), SPELL_ATTR5_LIMIT_N, TargetCreatureType mask 193 (Beast, Humanoid, Critter), CastingTimeIndex 16 = 1500 ms. The creature entry is a Humanoid (Kobold Vermin 6): the aura 520499 is on it 2300 ms after the cast (cast time 1500 plus the 300 ms delay).",
+      "target_entry": 6
+    },
+    {
+      "spell": 804461,
+      "name": "Babify transforms a Beast (Stonetusk Boar 113)",
+      "kind": "metric_delta",
+      "variant": "beast",
+      "label_suffix": "beast",
+      "quote": "Only works on Humanoids and Beasts.",
+      "trigger_spell": 804461,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520499
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804461 Babify: Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED 300 ms -> 520499 (stun + transform 26365, DurationIndex 64 = 40000 ms), Effect[1] FORCE_CAST 520487 (SPELL_EFFECT_DISPEL MiscValue 1, 10 removals, cast by the target at itself), SPELL_ATTR5_LIMIT_N, TargetCreatureType mask 193 (Beast, Humanoid, Critter), CastingTimeIndex 16 = 1500 ms. The creature entry is a Beast (Stonetusk Boar 113): the aura 520499 is on it 2300 ms after the cast (cast time 1500 plus the 300 ms delay).",
+      "target_entry": 113
+    },
+    {
+      "spell": 804461,
+      "name": "Babify is refused on an Undead (Flesh Eater 3)",
+      "kind": "metric_delta",
+      "variant": "undead_refused",
+      "label_suffix": "undead_refused",
+      "quote": "Only works on Humanoids and Beasts.",
+      "trigger_spell": 804461,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804461
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "804461 Babify: Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED 300 ms -> 520499 (stun + transform 26365, DurationIndex 64 = 40000 ms), Effect[1] FORCE_CAST 520487 (SPELL_EFFECT_DISPEL MiscValue 1, 10 removals, cast by the target at itself), SPELL_ATTR5_LIMIT_N, TargetCreatureType mask 193 (Beast, Humanoid, Critter), CastingTimeIndex 16 = 1500 ms. Flesh Eater 3 is creature type 6 (Undead), outside the mask: the cast is refused with SPELL_FAILED_BAD_TARGETS (12).",
+      "target_entry": 3
+    },
+    {
+      "spell": 804461,
+      "name": "Babify is refused on a Mechanical (the default dummy, Harvest Golem 36)",
+      "kind": "metric_delta",
+      "variant": "mechanical_refused",
+      "label_suffix": "mechanical_refused",
+      "quote": "Only works on Humanoids and Beasts.",
+      "trigger_spell": 804461,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804461
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "804461 Babify: Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED 300 ms -> 520499 (stun + transform 26365, DurationIndex 64 = 40000 ms), Effect[1] FORCE_CAST 520487 (SPELL_EFFECT_DISPEL MiscValue 1, 10 removals, cast by the target at itself), SPELL_ATTR5_LIMIT_N, TargetCreatureType mask 193 (Beast, Humanoid, Critter), CastingTimeIndex 16 = 1500 ms. Harvest Golem 36 is creature type 9 (Mechanical), outside the mask: the cast is refused with SPELL_FAILED_BAD_TARGETS (12)."
+    },
+    {
+      "spell": 804461,
+      "name": "Babify removes a harmful magic effect from the target (Corruption 172)",
+      "kind": "metric_delta",
+      "variant": "removes_magic",
+      "label_suffix": "removes_magic",
+      "quote": "Removes harmful magic effects from the target, and can only affect 1 target at a time.",
+      "trigger_spell": 804461,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          172,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 172
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804461 Babify: Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED 300 ms -> 520499 (stun + transform 26365, DurationIndex 64 = 40000 ms), Effect[1] FORCE_CAST 520487 (SPELL_EFFECT_DISPEL MiscValue 1, 10 removals, cast by the target at itself), SPELL_ATTR5_LIMIT_N, TargetCreatureType mask 193 (Beast, Humanoid, Critter), CastingTimeIndex 16 = 1500 ms. Corruption 172 (Shadow, dispel type Magic) is set on the Kobold by the caster in both phases: present before the cast, gone 2300 ms after it.",
+      "target_entry": 6
+    },
+    {
+      "spell": 804461,
+      "name": "Babify on a second target frees the first (the first creature keeps no 520499)",
+      "kind": "metric_delta",
+      "variant": "single_first",
+      "label_suffix": "single_first",
+      "quote": "Removes harmful magic effects from the target, and can only affect 1 target at a time.",
+      "trigger_spell": 804461,
+      "target": "enemy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520499
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804461 Babify: Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED 300 ms -> 520499 (stun + transform 26365, DurationIndex 64 = 40000 ms), Effect[1] FORCE_CAST 520487 (SPELL_EFFECT_DISPEL MiscValue 1, 10 removals, cast by the target at itself), SPELL_ATTR5_LIMIT_N, TargetCreatureType mask 193 (Beast, Humanoid, Critter), CastingTimeIndex 16 = 1500 ms. Babify is cast at the Kobold Vermin (setup, read: 520499 present), then at an enemy player: the Kobold's 520499 must be gone (SPELL_ATTR5_LIMIT_N).",
+      "enemy_player_race": 2,
+      "target_entry": 6,
+      "setup_casts": [
+        804461
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 2500,
+      "setup_in_before": true
+    },
+    {
+      "spell": 804461,
+      "name": "Babify on a second target babifies the second",
+      "kind": "metric_delta",
+      "variant": "single_second",
+      "label_suffix": "single_second",
+      "quote": "Removes harmful magic effects from the target, and can only affect 1 target at a time.",
+      "trigger_spell": 804461,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520499
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804461 Babify: Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED 300 ms -> 520499 (stun + transform 26365, DurationIndex 64 = 40000 ms), Effect[1] FORCE_CAST 520487 (SPELL_EFFECT_DISPEL MiscValue 1, 10 removals, cast by the target at itself), SPELL_ATTR5_LIMIT_N, TargetCreatureType mask 193 (Beast, Humanoid, Critter), CastingTimeIndex 16 = 1500 ms. Babify at an enemy player (a Humanoid) after the Kobold: the player holds 520499 (also in the control phase, which casts the same Babify without the setup).",
+      "enemy_player_race": 2,
+      "target_entry": 6,
+      "setup_casts": [
+        804461
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 2500,
+      "setup_only_after": true,
+      "select_dummy": true
+    },
+    {
+      "spell": 801277,
+      "name": "Waves of Time: knockback casts 1 after 1200 ms",
+      "kind": "metric_delta",
+      "variant": "count_1",
+      "label_suffix": "count_1",
+      "quote": "The knockback repeats 1 additional time after 2 sec.",
+      "trigger_spell": 801277,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 802600,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801277 Waves of Time: Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED BasePoints 1999 -> 802600 (SPELL_EFFECT_KNOCK_BACK, TARGET_UNIT_CONE_ENEMY_24) after 2000 ms; the cast itself casts 802600 at once (AscensionChronomancerMovement.cpp spell_ascension_waves_of_time::Knock). SMSG_SPELL_GO count of 802600 from the caster, read 1200 ms after the cast."
+    },
+    {
+      "spell": 801277,
+      "name": "Waves of Time: knockback casts 2 after 3200 ms",
+      "kind": "metric_delta",
+      "variant": "count_2",
+      "label_suffix": "count_2",
+      "quote": "The knockback repeats 1 additional time after 2 sec.",
+      "trigger_spell": 801277,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 802600,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801277 Waves of Time: Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED BasePoints 1999 -> 802600 (SPELL_EFFECT_KNOCK_BACK, TARGET_UNIT_CONE_ENEMY_24) after 2000 ms; the cast itself casts 802600 at once (AscensionChronomancerMovement.cpp spell_ascension_waves_of_time::Knock). SMSG_SPELL_GO count of 802600 from the caster, read 3200 ms after the cast."
+    },
+    {
+      "spell": 801277,
+      "name": "Waves of Time: knockback casts 2 after 5200 ms",
+      "kind": "metric_delta",
+      "variant": "count_after",
+      "label_suffix": "count_after",
+      "quote": "The knockback repeats 1 additional time after 2 sec.",
+      "trigger_spell": 801277,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 802600,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 5200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801277 Waves of Time: Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED BasePoints 1999 -> 802600 (SPELL_EFFECT_KNOCK_BACK, TARGET_UNIT_CONE_ENEMY_24) after 2000 ms; the cast itself casts 802600 at once (AscensionChronomancerMovement.cpp spell_ascension_waves_of_time::Knock). SMSG_SPELL_GO count of 802600 from the caster, read 5200 ms after the cast."
+    },
+    {
+      "spell": 801277,
+      "name": "Waves of Time: the dummy in the cone is knocked back",
+      "kind": "metric_delta",
+      "variant": "moved",
+      "label_suffix": "moved",
+      "quote": "Blast enemies in a frontal cone with time fractals, knocking them back slightly.",
+      "trigger_spell": 801277,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801277 Waves of Time: Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED BasePoints 1999 -> 802600 (SPELL_EFFECT_KNOCK_BACK, TARGET_UNIT_CONE_ENEMY_24) after 2000 ms; the cast itself casts 802600 at once (AscensionChronomancerMovement.cpp spell_ascension_waves_of_time::Knock). The dummy in front of the caster: distance read 1200 ms after the cast.",
+      "dummy_distance": 5,
+      "after_at_least": 6
+    },
+    {
+      "spell": 801281,
+      "name": "Gravity Bomb places an aura on the target",
+      "kind": "metric_delta",
+      "variant": "placed",
+      "label_suffix": "placed",
+      "quote": "Place a gravity bomb on the target.",
+      "trigger_spell": 801281,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 801281
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801281 Gravity Bomb: Effect[0] PERIODIC_TRIGGER_SPELL 801282, DurationIndex 32 = 6000 ms, CastingTimeIndex 16 = 1500 ms: the aura is on the dummy 2000 ms after the cast."
+    },
+    {
+      "spell": 520188,
+      "name": "Buy Time stasis 520186 is removed by Unmake",
+      "kind": "metric_delta",
+      "variant": "unmake_removes",
+      "label_suffix": "unmake_removes",
+      "quote": "Casting Unmake on a target will remove this effect.",
+      "trigger_spell": 804418,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520186,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520186
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520188 Buy Time: Effect[1] TRIGGER_SPELL 520186 (stasis: DAMAGE_IMMUNITY, MOD_STUN, MECHANIC_BANISH). Spell.dbc ships the carrier 807310 (Unmake) with TriggerSpell 520186 and data/sql/updates/pending_db_world/rev_20260926_64_chronomancer_buy_time_unmake.sql links every Unmake cast to it (SPELL_LINK_CAST). The stasis 520186 is set on the dummy by the caster in both phases; Unmake 804418 is cast at the dummy and the aura is read 500 ms later."
+    },
+    {
+      "spell": 806727,
+      "name": "Displacement pulls a rooted grouped ally to the caster and frees it",
+      "kind": "metric_delta",
+      "variant": "pull_root",
+      "label_suffix": "pull_root",
+      "quote": "Displaces a party or raid member and pulls them to you, dispelling root and snare effects from them.",
+      "trigger_spell": 806727,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "ally"
+      },
+      "before_expected": 20,
+      "expected": 1,
+      "tolerance": 1.5,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. AscensionChronomancerMovement.cpp spell_ascension_displacement NearTeleportTo the caster's near position 2 yd in front and RemoveMovementImpairingAuras. The grouped ally stands 20 yd from the caster (ally_offsets) with Entangling Roots 339 (root) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (the script puts it 2 yd in front of the caster); the aura arm reads the auras.",
+      "ally_offsets": {
+        "ally": 20
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            339,
+            1,
+            "ally",
+            "caster"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 339
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Entangling Roots 339 has Mechanic 7 (root), the mechanic Effect[1] of 806727 dispels"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 806727,
+      "name": "Displacement frees a grouped ally snared by Frostbolt 116",
+      "kind": "metric_delta",
+      "variant": "pull_snare",
+      "label_suffix": "pull_snare",
+      "quote": "Displaces a party or raid member and pulls them to you, dispelling root and snare effects from them.",
+      "trigger_spell": 806727,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "ally"
+      },
+      "before_expected": 20,
+      "expected": 1,
+      "tolerance": 1.5,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. AscensionChronomancerMovement.cpp spell_ascension_displacement NearTeleportTo the caster's near position 2 yd in front and RemoveMovementImpairingAuras. The grouped ally stands 20 yd from the caster (ally_offsets) with Frostbolt 116 (snare, Mechanic 11) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (the script puts it 2 yd in front of the caster); the aura arm reads the auras.",
+      "ally_offsets": {
+        "ally": 20
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            116,
+            1,
+            "ally",
+            "caster"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 116
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frostbolt 116 Effect[0] MOD_DECREASE_SPEED carries Mechanic 11 (snare), the mechanic Effect[2] of 806727 dispels"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 806727,
+      "name": "Displacement frees a grouped ally snared by Hamstring 1715",
+      "kind": "metric_delta",
+      "variant": "pull_snare2",
+      "label_suffix": "pull_snare2",
+      "quote": "Displaces a party or raid member and pulls them to you, dispelling root and snare effects from them.",
+      "trigger_spell": 806727,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "ally"
+      },
+      "before_expected": 20,
+      "expected": 1,
+      "tolerance": 1.5,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. AscensionChronomancerMovement.cpp spell_ascension_displacement NearTeleportTo the caster's near position 2 yd in front and RemoveMovementImpairingAuras. The grouped ally stands 20 yd from the caster (ally_offsets) with Hamstring 1715 (snare, Mechanic 11) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (the script puts it 2 yd in front of the caster); the aura arm reads the auras.",
+      "ally_offsets": {
+        "ally": 20
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            1715,
+            1,
+            "ally",
+            "caster"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 1715
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Hamstring 1715 Effect[0] MOD_DECREASE_SPEED carries Mechanic 11 (snare)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 801271,
+      "name": "Continuum Restoration removes harmful magic from an ally and beneficial magic from an enemy",
+      "kind": "metric_delta",
+      "variant": "dispel",
+      "label_suffix": "dispel",
+      "quote": "Restore the continuum at target location for all allies and enemies, removing all beneficial magic effects from enemies and harmful magic effects from allies.",
+      "trigger_spell": 801271,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          172,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 1459
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801271 Continuum Restoration: Effect[0] DISPEL MiscValue 1 (Magic) BasePoints 99 + 1 at TARGET_UNIT_DEST_AREA_ALLY, Effect[1] DISPEL Magic at TARGET_UNIT_DEST_AREA_ENEMY, Effect[2] TRIGGER_SPELL 821275 (DISPEL_MECHANIC 29, immunity shield) at TARGET_UNIT_DEST_AREA_ENEMY, RadiusIndex 50, Attributes SPELL_ATTR0_NO_IMMUNITIES. Arcane Intellect 1459 (Magic buff) is on the dummy, set by the dummy; Corruption 172, Frostbolt 116 and Entangling Roots 339 (Magic debuffs) are on the grouped ally; the cast at the dummy removes the dummy's buff and the ally's three debuffs, keeps Deadly Poison 2818 (poison) on the ally, the ally's own Arcane Intellect buff and Corruption on the dummy.",
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            172,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            116,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            339,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            2818,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            1459,
+            1,
+            "ally",
+            "caster"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 172
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Effect[0] dispels harmful Magic from allies; Corruption 172 is Dispel type 1 (Magic)"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 116
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frostbolt 116 is Dispel type 1 (Magic)"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 339
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Entangling Roots 339 is DmgClass Magic and Dispel type 1 (Magic)"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 2818
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Deadly Poison 2818 is Dispel type 4 (Poison), not Magic: Effect[0] MiscValue 1 leaves it"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 1459
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Arcane Intellect on the ally is beneficial: the ally side removes only harmful Magic"
+          },
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 172
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Corruption on the enemy is harmful: the enemy side removes only beneficial Magic"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 801271,
+      "name": "Continuum Restoration removes an immunity shield of an enemy (normally undispellable)",
+      "kind": "metric_delta",
+      "variant": "shield",
+      "label_suffix": "shield",
+      "quote": "This dispel is potent enough to remove magic effects that are normally undispellable",
+      "trigger_spell": 801271,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          642,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 642
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801271 Continuum Restoration: Effect[0] DISPEL MiscValue 1 (Magic) BasePoints 99 + 1 at TARGET_UNIT_DEST_AREA_ALLY, Effect[1] DISPEL Magic at TARGET_UNIT_DEST_AREA_ENEMY, Effect[2] TRIGGER_SPELL 821275 (DISPEL_MECHANIC 29, immunity shield) at TARGET_UNIT_DEST_AREA_ENEMY, RadiusIndex 50, Attributes SPELL_ATTR0_NO_IMMUNITIES. Divine Shield 642 (DAMAGE_IMMUNITY, Mechanic 29 immune shield, not dispellable by a plain Dispel) is on the dummy, set by the dummy; Effect[2] triggers 821275 DISPEL_MECHANIC 29 and removes it."
+    },
+    {
+      "spell": 802790,
+      "name": "Dimensional Divergence puts the caster where the grouped ally stood",
+      "kind": "metric_delta",
+      "variant": "swap_caster",
+      "label_suffix": "swap_caster",
+      "quote": "Swap places with a target player.",
+      "trigger_spell": 802790,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": -8949.95,
+      "expected": -8934.95,
+      "tolerance": 3,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802790 Dimensional Divergence: Effect[0] DUMMY, Effect[1] TELEPORT_UNITS caster -> TARGET_DEST_DEST (the target's place), Effect[2] TELEPORT_UNITS target -> TARGET_DEST_CASTER_FRONT, ONLY_ON_PLAYER, range index 5 = 40 yd. The grouped ally stands 15 yd along x from the caster (ally_offsets): the caster's position_x moves from the start (-8949.95, the home bind of the reference character) to the ally's place, 15 yd along x.",
+      "ally_offsets": {
+        "ally": 15
+      },
+      "ally_arm": {
+        "allies": 1,
+        "arms": []
+      }
+    },
+    {
+      "spell": 520855,
+      "name": "Mass Babify: the babified dummy regenerates 3% of its health per second",
+      "kind": "metric_delta",
+      "variant": "regen",
+      "label_suffix": "regen",
+      "quote": "While babified, enemies will rapidly regenerate health.",
+      "trigger_spell": 520855,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "health",
+      "fields": {},
+      "before_expected": 25000000,
+      "expected": 29000000,
+      "tolerance": 1500000,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520855 Mass Babify: Effect[0] MOD_STUN, Effect[1] TRANSFORM 26365, Effect[2] PERIODIC_TRIGGER_SPELL 801260 every 1000 ms (HEAL_PCT BasePoints 2 + 1 = 3 %), TargetA TARGET_SRC_CASTER, TargetB TARGET_UNIT_SRC_AREA_ENEMY, DurationIndex 64 = 40000 ms, CastingTimeIndex 4 = 1000 ms. 801260 HEAL_PCT BasePoints 2 + 1 = 3 % of the maximum (50,000,000) each 1000 ms: the dummy is set to 50 % health (25,000,000) before the cast and 49 % after the setup of the treatment phase (24,500,000), read 3500 ms after the first tick window.",
+      "phase_target_health_pct": [
+        50,
+        49
+      ]
     }
   ],
   "player_observations": [],
@@ -13889,7 +15236,9 @@
   "conditional_spells": [],
   "weapon_percent_before_flat": [],
   "passive_stat_exact_before": true,
-  "token_reads": ["known_aura_factors"],
+  "token_reads": [
+    "known_aura_factors"
+  ],
   "self_stack_bonus": [],
   "dual_target_effects": [],
   "target_aura_gates": [],
