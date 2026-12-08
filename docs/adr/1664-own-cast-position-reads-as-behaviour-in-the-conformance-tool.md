@@ -34,4 +34,7 @@ tolerance).
 - Opt-in: no finished class file sets the key; the 18 finished classes regenerate byte-identically.
 - Chronomancer: four keyed entries (583403 `return_x`, 802790 `swap_caster`, 804753 `caverns_map` and `caverns_x`)
   keep their scenarios byte for byte; proved ok in two runs (lane T6-T8 plans folder, prove t6a).
+- With `binder_activate` (ADR 1671) the key is accepted on an entry whose both phases cast (`cast_in_before` true):
+  the bind is then the only difference between the phases and the two readings are the old and the new home.
+  Chronomancer: 583403 `inn_return` (row 135). Without `binder_activate` a cast in the before phase stays refused.
 - Not covered: Backtrack (row 206) needs a moved target after the cast; Displacement (row 372) waits for lane LC.

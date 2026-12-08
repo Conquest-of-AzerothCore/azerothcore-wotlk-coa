@@ -55,6 +55,16 @@ class OwnCastPositionTests(unittest.TestCase):
         self.assertEqual(verdict_evidence(keyed, clause, {}), BEHAVIOUR)
         self.assertEqual(verdict_evidence(plain, clause, {}), DATA)
 
+    def test_a_binder_activate_entry_takes_the_key_with_a_cast_in_both_phases(self):
+        clause = 'You may speak to an Innkeeper in a different place to change your home location.'
+        keyed = self.verdict(entry(583403, 'inn_return', own_cast_position=True), -8949.95, -9458.0)
+        plain = self.verdict(entry(583403, 'inn_return'), -8949.95, -9458.0)
+        self.assertEqual((keyed.status, plain.status), ('ok', 'ok'))
+        self.assertEqual(verdict_evidence(keyed, clause, {}), BEHAVIOUR)
+        self.assertEqual(verdict_evidence(plain, clause, {}), DATA)
+        with self.assertRaises(ValueError):
+            self.built(entry(583403, 'inn_return', own_cast_position=True, cast_in_before=False))
+
     def test_a_clause_without_a_position_word_stays_data(self):
         keyed = self.verdict(entry(802790, 'swap_caster', own_cast_position=True), -8949.95, -8934.95)
         self.assertEqual(verdict_evidence(keyed, 'Increases your haste by 3%.', {}), DATA)

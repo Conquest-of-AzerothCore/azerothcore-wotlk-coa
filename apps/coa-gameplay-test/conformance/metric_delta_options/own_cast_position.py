@@ -17,11 +17,13 @@ def check(spec, value):
         return
     if spec.metric not in READS:
         raise ValueError(f'{spec.spell} {NAME} judges a position read, one of {READS}, not {spec.metric!r}')
-    if (spec.trigger_spell != spec.spell or spec.cast_in_before or spec.setup_only_after
+    bound = dict(spec.options).get('binder_activate') is not None
+    if (spec.trigger_spell != spec.spell or spec.cast_in_before == (not bound) or spec.setup_only_after
             or spec.gate_timing != 'between' or spec.trigger_only_after or spec.attack_swings
             or spec.trigger_item is not None or spec.forced_chance is not None):
         raise ValueError(f'{spec.spell} {NAME} contrasts the caster\'s own cast of {spec.spell} with no cast: '
-                         f'trigger_spell is the spell, cast_in_before false, gate_timing between, no swings, item, '
+                         f'trigger_spell is the spell, cast_in_before false (true with binder_activate, whose phases '
+                         f'both cast and differ by the bind), gate_timing between, no swings, item, '
                          f'forced chance or trigger_only_after')
     if spec.setup_casts and not spec.setup_in_before:
         raise ValueError(f'{spec.spell} {NAME} repeats its setup casts in the before phase (setup_in_before), so '
