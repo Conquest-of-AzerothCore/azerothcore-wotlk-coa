@@ -13464,6 +13464,181 @@
       "expire_ms": 15500,
       "void_on_cast_failure": true,
       "observe_source": "560949 Effect[0] aura 286, EffectSpellClassMask word 1 319291904 holds Accelerated Recovery's SpellFamilyFlags word 1 268435456 (501777 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL, SchoolMask 2 Holy, 15000 ms; Spell.dbc). Each reading of aura_crit_chance of 501777 effect 0 on the caster is divided by the caster's spell_crit_chance of school 1 (Holy) read right after it: 0 before the talent, 1 (the caster's chance) after it. expire_ms 15500 lets the first heal end, so the second cast creates a new aura and its snapshot."
+    },
+    {
+      "spell": 680808,
+      "name": "Life Cycles: Babify cast time -0.25 sec",
+      "kind": "metric_delta",
+      "variant": "babify_cast",
+      "label_suffix": "babify_cast",
+      "quote": "Reduces the cast time of your Babify by 0.25 sec",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 804461
+      },
+      "before_expected": 1500,
+      "expected": 1250,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680808 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (casting time), BasePoints -251 + 1 = -250 ms, class mask word 0 0x200000 which Babify 804461 and Mass Babify 520855 carry (SpellFamilyFlags[0] 2097152). Babify CastingTimeIndex 16 = 1500 ms (SpellCastTimes.dbc): 1250 ms with the learn.",
+      "gate_spell": 680808
+    },
+    {
+      "spell": 520855,
+      "name": "Life Cycles: Mass Babify cast time -0.25 sec (scales with the modifiers of Babify)",
+      "kind": "metric_delta",
+      "variant": "mass_cast",
+      "label_suffix": "mass_cast",
+      "quote": "Scales with modifiers to Babify.",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 520855
+      },
+      "before_expected": 1000,
+      "expected": 750,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680808 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (casting time), BasePoints -251 + 1 = -250 ms, class mask word 0 0x200000 which Babify 804461 and Mass Babify 520855 carry (SpellFamilyFlags[0] 2097152). Mass Babify CastingTimeIndex 4 = 1000 ms (SpellCastTimes.dbc): 750 ms with the learn. The text of Mass Babify ('Scales with modifiers to Babify') is read as: the Babify modifier applies to it.",
+      "gate_spell": 680808
+    },
+    {
+      "spell": 706969,
+      "name": "Chronostasis (3 charges, 15 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 15 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 15000,
+      "target": "dummy",
+      "observe_source": "SpellCharges.dbc row 706969 -> SpellChargesCategory.dbc (MaxCharges and RecoveryTime read with coa-dbc-viewer record --table SpellCharges). Spends the charges casting 706969 at the dummy, confirms the cast past the last charge is refused, brackets the 15000 ms recharge at 5%."
+    },
+    {
+      "spell": 803578,
+      "name": "Do Over (resurrects a dead ally with the effect health and mana, refused in combat)",
+      "kind": "peaceful_resurrect",
+      "variant": "peaceful",
+      "label_suffix": "peaceful",
+      "quote": "Restores a dead ally to life with $s1 health",
+      "claims": [
+        {
+          "claim": "health",
+          "quote": "Restores a dead ally to life with $s1 health"
+        },
+        {
+          "claim": "mana",
+          "quote": "and $q mana."
+        },
+        {
+          "claim": "refusal",
+          "quote": "Cannot be cast when in combat."
+        }
+      ],
+      "combat_cast": 801292,
+      "observe_source": "803578 Effect[0] SPELL_EFFECT_RESURRECT_NEW (113) BasePoints 819 + DieSides 1 = 820 health ($s1), MiscValue 1030 mana ($q); Attributes SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Spell.dbc). The dead grouped ally answers the offer out of combat and is read alive with 820 health and 1030 mana (regeneration off); with the caster fighting the dummy the same cast is refused with SPELL_FAILED_AFFECTING_COMBAT. The caster enters combat by casting Chromatic Shard 801292 at the dummy (the plain attack does not start combat for this class)."
+    },
+    {
+      "spell": 807949,
+      "name": "Resynchronize (resurrects the party with the effect health and mana, refused in combat)",
+      "kind": "peaceful_resurrect",
+      "variant": "peaceful",
+      "label_suffix": "peaceful",
+      "quote": "returning all party members to life with $s1 health",
+      "claims": [
+        {
+          "claim": "health",
+          "quote": "returning all party members to life with $s1 health"
+        },
+        {
+          "claim": "mana",
+          "quote": "and $q1 mana."
+        },
+        {
+          "claim": "refusal",
+          "quote": "but cannot be used in combat."
+        }
+      ],
+      "combat_cast": 801292,
+      "observe_source": "807949 Effect[0] SPELL_EFFECT_RESURRECT_NEW (113) BasePoints 1082 + DieSides 1 = 1083 health ($s1), MiscValue 833 mana ($q1), TargetA TARGET_SRC_CASTER, TargetB TARGET_UNIT_SRC_AREA_PARTY, radius index 12; Attributes SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL and ALLOW_CAST_WHILE_DEAD (Spell.dbc). The dead grouped ally is read alive with 1083 health and 833 mana after an out-of-combat cast, and the same cast is refused in combat. The caster enters combat by casting Chromatic Shard 801292 at the dummy (the plain attack does not start combat for this class)."
+    },
+    {
+      "spell": 804753,
+      "name": "Teleport: Caverns of Time lands the caster on Kalimdor",
+      "kind": "metric_delta",
+      "variant": "caverns_map",
+      "label_suffix": "caverns_map",
+      "quote": "Teleports the caster to the Caverns of Time in Tanaris.",
+      "trigger_spell": 804753,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "map_id",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804753 Effect[0] SPELL_EFFECT_TELEPORT_UNITS TargetB TARGET_DEST_DB: spell_target_position row 804753 is map 1 (-8167.18, -4766.8, 33.9648), the Tanaris Caverns of Time entrance of the stock spells 37778 and 46343 (acore_world and the coa_test world of the run). CastingTimeIndex 7; reagent 17031 granted by the harness. map_id reads 0 before and 1 after the 10000 ms cast (SpellCastTimes 7).",
+      "cast_in_before": false
+    },
+    {
+      "spell": 804753,
+      "name": "Teleport: Caverns of Time lands the caster at the Tanaris entrance (x)",
+      "kind": "metric_delta",
+      "variant": "caverns_x",
+      "label_suffix": "caverns_x",
+      "quote": "Teleports the caster to the Caverns of Time in Tanaris.",
+      "trigger_spell": 804753,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": -8949.95,
+      "expected": -8167.18,
+      "tolerance": 10,
+      "wait_ms": 11500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804753 Effect[0] SPELL_EFFECT_TELEPORT_UNITS TargetB TARGET_DEST_DB: spell_target_position row 804753 is map 1 (-8167.18, -4766.8, 33.9648), the Tanaris Caverns of Time entrance of the stock spells 37778 and 46343 (acore_world and the coa_test world of the run). CastingTimeIndex 7; reagent 17031 granted by the harness. position_x reads the start (-8949.95, the home bind of the reference character) before and the entrance after the 10000 ms cast.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 583403,
+      "name": "Temporal Return takes the caster to the home bind (x)",
+      "kind": "metric_delta",
+      "variant": "return_x",
+      "label_suffix": "return_x",
+      "quote": "Fly through time back to $z.",
+      "trigger_spell": 583403,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": -9458.0,
+      "expected": -8949.95,
+      "tolerance": 10,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "583403 Effect[0] SPELL_EFFECT_TELEPORT_UNITS TargetB TARGET_DEST_HOME (the home bind). The reference character (race 1, class 22) is bound where playercreateinfo (race 1, class 22) starts it: map 0, zone 12, (-8949.95, -132.493, 83.5312) (coa_test world database of the run). CastingTimeIndex 16 = 1500 ms. The caster is teleported to Elwynn (map 0, -9458, 42, 55.5, the location of regression scenario 9755) first: position_x reads -9458 before and the home bind after the cast.",
+      "cast_in_before": false,
+      "teleport_site": {
+        "map": 0,
+        "x": -9458.0,
+        "y": 42.0,
+        "z": 55.5,
+        "o": 0.0,
+        "source": "Elwynn Forest location of apps/coa-gameplay-test/scenarios/innkeeper-hearthstone-5671.json"
+      }
     }
   ],
   "player_observations": [],
@@ -13472,7 +13647,9 @@
   "conditional_spells": [],
   "weapon_percent_before_flat": [],
   "passive_stat_exact_before": true,
-  "token_reads": ["known_aura_factors"],
+  "token_reads": [
+    "known_aura_factors"
+  ],
   "self_stack_bonus": [],
   "dual_target_effects": [],
   "target_aura_gates": [],
