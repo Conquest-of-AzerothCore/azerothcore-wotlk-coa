@@ -21385,6 +21385,69 @@
       "observe_source": "Stormcloak 804833 Effect[2] SPELL_AURA_DUMMY BasePoints 49+1 = 50% (the half), ProcChance 50 = $h, DurationIndex 8 = 15000 ms; aura_ascension_stormcloak (AscensionStormbringerTalents.cpp:744-770) absorbs 50% of each non-DoT hit on a roll of ProcChance. Light of the Naaru 41394 lands 1079 on this caster (p12 control mean per hit; p27: 27 half-damage hits absorbed 14553 = 27 x 539 exactly), a half-damage hit therefore absorbs 539. The aura lasts 15 s and set_aura does not renew it, strikes are 300 ms apart: 44 strikes (13.2 s) per trial, a fresh aura each trial (refresh). K = half-damage hits of a trial ~ Binomial(44, 0.5), mean 22, sd 3.32; 8 trials, each judged inside +-3.83 sd (0.0125% per trial, 0.1% over the 8) K 10 to 34: absorbed 5390 to 18326. striker_spell_hit removes the 4% creature miss (p27 read 767 of 800 logs), so every trial reads exactly 44 hits. The control arm (no aura, 10 strikes) absorbs exactly 0. A coarse band (excludes a chance of 30% or below and of 70% or above): a tighter test needs pooled trials (gaps.md 4, lane T). W4 chance."
     },
     {
+      "spell": 804833,
+      "name": "Stormcloak (50% chance to deal half damage: absorbed total pooled over 25 trials of 44 strikes)",
+      "kind": "taken_hit",
+      "variant": "half_sum",
+      "label_suffix": "half_sum_pooled",
+      "judge": "counts",
+      "quote": "causing all attacks against you to have a $h% chance to deal half damage",
+      "strike_spell": 41394,
+      "striker_spell_hit": true,
+      "caster_health_pct": 100,
+      "caster_max_health": 200000,
+      "trials": 25,
+      "settle_ms": 500,
+      "count_reads": {
+        "hits": {
+          "metric": "spell_log_count",
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "absorbed": {
+          "metric": "spell_absorb_total",
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        }
+      },
+      "count_total": [
+        "hits"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "strikes": 10,
+          "counts": {
+            "hits": 10,
+            "absorbed": 0
+          }
+        },
+        {
+          "name": "treatment",
+          "strikes": 44,
+          "auras": [
+            [
+              804833,
+              1
+            ]
+          ],
+          "refresh": true,
+          "counts": {
+            "hits": 44
+          },
+          "sum_bands": {
+            "absorbed": [
+              267344,
+              325556
+            ]
+          }
+        }
+      ],
+      "observe_source": "Stormcloak 804833 Effect[2] SPELL_AURA_DUMMY BasePoints 49+1 = 50% (the half), ProcChance 50 = $h, DurationIndex 8 = 15000 ms; aura_ascension_stormcloak absorbs 50% of each non-DoT hit on a roll of ProcChance; a half-damage hit of Light of the Naaru 41394 absorbs 539 (p27, p28). The aura lasts 15 s and set_aura does not renew it, so a trial holds 44 strikes (13.2 s) under a fresh aura (refresh). Pooled over 25 trials: 1100 strikes, K ~ Binomial(1100, 0.5), mean 550, sd 16.58; the sum band K 496 to 604 (+-3.29 sd, 0.1% residual per run, about +-5 points) is 267344 to 325556 absorbed. The control arm (no aura, 10 strikes) absorbs exactly 0. Tool item T-D 3 (sum_bands, ADR 1646); W4 chance."
+    },
+    {
       "kind": "metric_delta",
       "spell": 707053,
       "name": "Altered Course (stacks at most 2 times: three Discharges leave 2 stacks)",
