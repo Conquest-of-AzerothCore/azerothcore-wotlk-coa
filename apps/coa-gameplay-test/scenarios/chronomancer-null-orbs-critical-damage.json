@@ -1,0 +1,4455 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Null Orbs multiplies critical Shard and Spike damage by 1 + spell crit chance",
+  "contract": [
+    "Owner ruling Q-ch-9 B (2026-12-08), a balancing choice and not a live-derived value (translated from French):",
+    "\"with 25 % critical strike chance, critical damage is increased by 25 % (x1.25)\". Null Orbs 572723 reads",
+    "\"Increases the critical damage of Chromatic Shard and Anomaly Spikes based on your spell critical strike",
+    "rating.\"; Spell.dbc gives it two aura 107 SPELLMOD_CRIT_DAMAGE_BONUS effects with BasePoints -1 + 1 = 0,",
+    "Effect[0] class mask word 0 0x8000000 (in family 28 only Anomaly Spike 503826) and Effect[1] word 2 0x2000000",
+    "(only the nine Chromatic Shard ranks), so the buff added nothing. The class hook (class ADR 0019) multiplies a",
+    "critical hit of a spell either effect names by 1 + the caster's Unit::SpellDoneCritChance for that spell",
+    "(capped at 100 %) at the critical roll. Fixtures: Vulnerable 213 on the dummy (aura 197, +10000 % critical",
+    "chance taken) forces every hit to crit without changing the caster's own chance; Increased Critical Spell",
+    "23434 (aura 57) with its amount set to 20 then 50 gives two caster chances, each pinned by its own",
+    "spell_done_crit_chance read; 823764 removes partial resists; 503829 x10 makes Chromatic Shard instant.",
+    "Chromatic Shard rank 9 567544 rolls 1312-1399 (1311 + 1d88), a 1.87 % per-hit deviation: 16 hits per arm give",
+    "a ratio deviation of 0.66 %, so the +/-3 % windows sit 4.5 sigma out (false failure below 1e-5 per window,",
+    "below 1e-4 for the scenario). Anomaly Spike 503826 and Time Bomb Damage 583253 have DieSides 1 (fixed damage),",
+    "so their windows are rounding only. Controls: a critical Time Bomb Damage hit (family 28, outside both masks)",
+    "and non-critical hits (Vulnerable effect 1 set to -100000 while the caster keeps chance B) stay unchanged."
+  ],
+  "timeout_ms": 240000,
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 801292
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 503826
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 583253
+    },
+    {
+      "action": "set_aura",
+      "label": "823764 removes partial resists, so every hit is the rolled amount",
+      "actor": "chrono",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Vulnerable 213 (+10000 % critical chance taken) forces every hit on the dummy to crit",
+      "actor": "chrono",
+      "target": "dummy",
+      "spell": 213,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Increased Critical Spell 23434 set to +20 % spell critical chance",
+      "actor": "chrono",
+      "spell": 23434,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 20
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: forced critical strikes on the dummy",
+      "actor": "chrono",
+      "metric": "spell_taken_crit_chance",
+      "spell": 567544,
+      "target": "dummy",
+      "min": 100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: chance A, the caster's spell critical chance for Chromatic Shard",
+      "actor": "chrono",
+      "metric": "spell_done_crit_chance",
+      "spell": 567544,
+      "target": "dummy",
+      "min": 22.681,
+      "max": 22.701
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the same chance for Anomaly Spike",
+      "actor": "chrono",
+      "metric": "spell_done_crit_chance",
+      "spell": 503826,
+      "target": "dummy",
+      "min": 22.681,
+      "max": 22.701
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "crit_a_plain_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "crit_a_plain_total0"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 1 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 2 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 3 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 4 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 5 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 6 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 7 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 7,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 8 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 8,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 9 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 9,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 10 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 11 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 11,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 12 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 12,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 13 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 13,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 14 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 14,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 15 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 15,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_plain: Chromatic Shard 16 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_count0",
+      "equals": 16,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_plain_total0",
+      "save_as": "crit_a_plain_damage"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "crit_a_orbs_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "crit_a_orbs_total0"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 1 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 2 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 3 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 4 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 5 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 6 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 7 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 7,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 8 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 8,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 9 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 9,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 10 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 11 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 11,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 12 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 12,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 13 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 13,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 14 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 14,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 15 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 15,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_a_orbs: Chromatic Shard 16 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_count0",
+      "equals": 16,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with Null Orbs a critical Chromatic Shard deals x(1 + chance A)",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_a_orbs_total0",
+      "ratio_to": "crit_a_plain_damage",
+      "min": 1.1901,
+      "max": 1.2637
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "spike_crit_plain_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "spike_crit_plain_total0"
+    },
+    {
+      "action": "cast",
+      "label": "spike_crit_plain",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "spike_crit_plain_count0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "spike_crit_plain_total0",
+      "save_as": "spike_crit_plain_damage"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "spike_crit_orbs_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "spike_crit_orbs_total0"
+    },
+    {
+      "action": "cast",
+      "label": "spike_crit_orbs",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "spike_crit_orbs_count0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with Null Orbs a critical Anomaly Spike deals x(1 + chance A) (fixed damage)",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "spike_crit_orbs_total0",
+      "ratio_to": "spike_crit_plain_damage",
+      "min": 1.2219,
+      "max": 1.2319
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 583253,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "bomb_crit_plain_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 583253,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "bomb_crit_plain_total0"
+    },
+    {
+      "action": "cast",
+      "label": "bomb_crit_plain",
+      "actor": "chrono",
+      "spell": 583253,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 583253,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "bomb_crit_plain_count0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 583253,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "bomb_crit_plain_total0",
+      "save_as": "bomb_crit_plain_damage"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 583253,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "bomb_crit_orbs_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 583253,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "bomb_crit_orbs_total0"
+    },
+    {
+      "action": "cast",
+      "label": "bomb_crit_orbs",
+      "actor": "chrono",
+      "spell": 583253,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 583253,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "bomb_crit_orbs_count0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Control: a critical Time Bomb hit, a family 28 spell outside both Null Orbs masks, is unchanged",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 583253,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "bomb_crit_orbs_total0",
+      "ratio_to": "bomb_crit_plain_damage",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "set_aura",
+      "label": "Increased Critical Spell 23434 set to +50 % spell critical chance",
+      "actor": "chrono",
+      "spell": 23434,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 50
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: chance B, the caster's spell critical chance for Chromatic Shard",
+      "actor": "chrono",
+      "metric": "spell_done_crit_chance",
+      "spell": 567544,
+      "target": "dummy",
+      "min": 52.681,
+      "max": 52.701
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "crit_b_plain_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "crit_b_plain_total0"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 1 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 2 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 3 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 4 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 5 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 6 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 7 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 7,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 8 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 8,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 9 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 9,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 10 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 11 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 11,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 12 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 12,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 13 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 13,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 14 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 14,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 15 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 15,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_plain: Chromatic Shard 16 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_count0",
+      "equals": 16,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_plain_total0",
+      "save_as": "crit_b_plain_damage"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "crit_b_orbs_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "save_as": "crit_b_orbs_total0"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 1 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 2 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 3 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 4 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 5 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 6 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 7 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 7,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 8 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 8,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 9 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 9,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 10 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 11 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 11,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 12 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 12,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 13 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 13,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 14 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 14,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 15 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 15,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "crit_b_orbs: Chromatic Shard 16 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_count0",
+      "equals": 16,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at chance B a critical Chromatic Shard deals x(1 + chance B)",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": true,
+      "relative_to": "crit_b_orbs_total0",
+      "ratio_to": "crit_b_plain_damage",
+      "min": 1.4811,
+      "max": 1.5727
+    },
+    {
+      "action": "set_aura",
+      "label": "Vulnerable effect 1 set to -100000: no hit on the dummy can crit, the caster's own chance stays B",
+      "actor": "chrono",
+      "target": "dummy",
+      "spell": 213,
+      "stacks": 1,
+      "effect": 1,
+      "amount": -100000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no critical strike is possible on the dummy",
+      "actor": "chrono",
+      "metric": "spell_taken_crit_chance",
+      "spell": 567544,
+      "target": "dummy",
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster still has chance B",
+      "actor": "chrono",
+      "metric": "spell_done_crit_chance",
+      "spell": 567544,
+      "target": "dummy",
+      "min": 52.681,
+      "max": 52.701
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "save_as": "normal_plain_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "save_as": "normal_plain_total0"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 1 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 2 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 3 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 4 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 5 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 6 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 7 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 7,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 8 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 8,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 9 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 9,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 10 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 11 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 11,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 12 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 12,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 13 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 13,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 14 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 14,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 15 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 15,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "label": "normal_plain: Chromatic Shard 16 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_count0",
+      "equals": 16,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_plain_total0",
+      "save_as": "normal_plain_damage"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "save_as": "normal_orbs_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "save_as": "normal_orbs_total0"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 1 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 2 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 3 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 4 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 5 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 6 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 7 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 7,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 8 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 8,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 9 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 9,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 10 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 11 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 11,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 12 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 12,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 13 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 13,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 14 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 14,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 15 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 15,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 567544
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 503829,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "normal_orbs: Chromatic Shard 16 of 16",
+      "actor": "chrono",
+      "spell": 567544,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_count0",
+      "equals": 16,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Control: a non-critical Chromatic Shard is unchanged by Null Orbs (16 hits each arm, +/-3 %)",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 567544,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "normal_orbs_total0",
+      "ratio_to": "normal_plain_damage",
+      "min": 0.97,
+      "max": 1.03
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": false,
+      "save_as": "spike_normal_plain_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": false,
+      "save_as": "spike_normal_plain_total0"
+    },
+    {
+      "action": "cast",
+      "label": "spike_normal_plain",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "spike_normal_plain_count0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "spike_normal_plain_total0",
+      "save_as": "spike_normal_plain_damage"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572723,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": false,
+      "save_as": "spike_normal_orbs_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": false,
+      "save_as": "spike_normal_orbs_total0"
+    },
+    {
+      "action": "cast",
+      "label": "spike_normal_orbs",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "spike_normal_orbs_count0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Control: a non-critical Anomaly Spike is unchanged by Null Orbs (fixed damage)",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 503826,
+      "target": "dummy",
+      "critical": false,
+      "relative_to": "spike_normal_orbs_total0",
+      "ratio_to": "spike_normal_plain_damage",
+      "min": 0.999,
+      "max": 1.001
+    }
+  ]
+}
