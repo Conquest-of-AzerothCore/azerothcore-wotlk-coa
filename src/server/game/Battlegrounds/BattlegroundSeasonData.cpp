@@ -1,0 +1,122 @@
+#include "BattlegroundSeasonData.h"
+#include "DatabaseEnv.h"
+#include "Field.h"
+#include "Log.h"
+#include "QueryResult.h"
+#include "StringFormat.h"
+#include "Timer.h"
+#include <map>
+
+namespace
+{
+    std::map<BattlegroundTypeId, BattlegroundSeason::Season> Seasons;
+}
+
+std::string BattlegroundSeason::ValidateSeason(Season const& season)
+{
+    if (season.TypeId == BATTLEGROUND_TYPE_NONE)
+        return "TypeId is required";
+
+    if (season.ReplacesTypeId == BATTLEGROUND_TYPE_NONE)
+        return "ReplacesTypeId is required";
+
+    if (season.TypeId == season.ReplacesTypeId)
+        return "a type cannot replace itself";
+
+    if (IsSeasonal(season.ReplacesTypeId))
+        return Acore::StringFormat("type {} is itself seasonal", uint32(season.ReplacesTypeId));
+
+    if (!season.GameEventId)
+        return "GameEventId is required";
+
+    return "";
+}
+
+void BattlegroundSeason::Load(std::function<bool(BattlegroundTypeId)> const& hasTemplate,
+    std::function<bool(uint16)> const& eventExists)
+{
+    uint32 oldMSTime = getMSTime();
+    Seasons.clear();
+
+    QueryResult result = WorldDatabase.Query("SELECT TypeId, ReplacesTypeId, GameEventId FROM coa_battleground_season");
+    if (!result)
+    {
+        LOG_INFO("server.loading", ">> Loaded 0 battleground seasons. DB table `coa_battleground_season` is empty.");
+        return;
+    }
+
+    do
+    {
+        Field* fields = result->Fetch();
+        Season const season{BattlegroundTypeId(fields[0].Get<uint32>()), BattlegroundTypeId(fields[1].Get<uint32>()),
+            fields[2].Get<uint16>()};
+
+        std::string error = ValidateSeason(season);
+        if (error.empty() && (!hasTemplate(season.TypeId) || !hasTemplate(season.ReplacesTypeId)))
+            error = "both types need a `battleground_template` row";
+
+        if (error.empty() && !eventExists(season.GameEventId))
+            error = Acore::StringFormat("game event {} does not exist", season.GameEventId);
+
+        if (!error.empty())
+        {
+            LOG_ERROR("sql.sql", "Table `coa_battleground_season` row {} skipped: {}.", uint32(season.TypeId), error);
+            continue;
+        }
+
+        Seasons[season.TypeId] = season;
+    } while (result->NextRow());
+
+    LOG_INFO("server.loading", ">> Loaded {} battleground seasons in {} ms", Seasons.size(),
+        GetMSTimeDiffToNow(oldMSTime));
+}
+
+BattlegroundSeason::Season const* BattlegroundSeason::Find(BattlegroundTypeId seasonalTypeId)
+{
+    auto itr = Seasons.find(seasonalTypeId);
+    return itr != Seasons.end() ? &itr->second : nullptr;
+}
+
+bool BattlegroundSeason::IsSeasonal(BattlegroundTypeId typeId)
+{
+    return Find(typeId) != nullptr;
+}
+
+BattlegroundTypeId BattlegroundSeason::CreditType(BattlegroundTypeId typeId)
+{
+    Season const* season = Find(typeId);
+    return season ? season->ReplacesTypeId : typeId;
+}
+
+BattlegroundTypeId BattlegroundSeason::ReplacementFor(BattlegroundTypeId typeId, EventActive const& active,
+    CanHost const& canHost)
+{
+    for (auto const& [seasonalTypeId, season] : Seasons)
+        if (season.ReplacesTypeId == typeId && active(season.GameEventId) && canHost(seasonalTypeId))
+            return seasonalTypeId;
+
+    return BATTLEGROUND_TYPE_NONE;
+}
+
+std::vector<Ctf::RandomCandidate> BattlegroundSeason::SeasonalPool(std::vector<Ctf::RandomCandidate> pool,
+    std::function<BattlegroundTypeId(BattlegroundTypeId)> const& replacement)
+{
+    for (Ctf::RandomCandidate& candidate : pool)
+    {
+        BattlegroundTypeId const seasonal = replacement(candidate.TypeId);
+        if (seasonal != BATTLEGROUND_TYPE_NONE)
+            candidate.TypeId = seasonal;
+    }
+
+    return pool;
+}
+
+void BattlegroundSeason::RegisterForTest(Season season)
+{
+    Seasons[season.TypeId] = season;
+}
+
+void BattlegroundSeason::ResetForTest()
+{
+    Seasons.clear();
+}
