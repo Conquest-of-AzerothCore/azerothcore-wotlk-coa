@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "name": "Knight of Xoroth: Skulltaker gains 100% per Demonfire stack and Bloodied Blade grants 3/4 Rage via 521226",
+  "contract": [
+    "Group 1 P0 regressions:",
+    "1) Skulltaker (800168) requires >=1 Demonfire (500906) and consumes up to 6 stacks; in Spell.dbc 500906 Effect[1] is SPELLMOD_DAMAGE +100% per stack (BasePoints 99 + 1) on Skulltaker (mask 268435456, 1, 0), so 6 Demonfire yields 1 + 6*1.0 = 7.0x vs 1 Demonfire 1 + 1*1.0 = 2.0x (instead of the bugged 2.2x vs 1.2x).",
+    "   Comparing 3 level-60 non-crit Skulltaker casts with 1 Demonfire (2.0x) vs 6 Demonfire (7.0x) on item 2531 checks ratio 3.50x (band 2.8..4.3, separating cleanly from the old bugged 1.83x).",
+    "2) Bloodied Blade (800997) proc casts 521226 (Demon's Blood Only Energize) before Blood(player). 521226 grants 30 raw Rage (3 Rage) natively, and Demonic Rage (524922) adds +10 via SPELLMOD_EFFECT1 on 521226 flags (128, 0, 0) for 40 raw Rage (4 Rage)."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0 },
+  "players": [
+    {
+      "id": "k0",
+      "race": 1,
+      "class": 17,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "k6",
+      "race": 1,
+      "class": 17,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d0",
+      "owner": "k0",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3.0,
+      "reaction": 0,
+      "stationary": true
+    },
+    {
+      "id": "d6",
+      "owner": "k6",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3.0,
+      "reaction": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 3000 },
+    { "action": "add_item", "actor": "k0", "item": 2531 },
+    { "action": "equip", "actor": "k0", "item": 2531, "slot": 15 },
+    { "action": "add_item", "actor": "k6", "item": 2531 },
+    { "action": "equip", "actor": "k6", "item": 2531, "slot": 15 },
+
+    { "action": "learn", "actor": "k0", "spell": 800168 },
+    { "action": "learn", "actor": "k0", "spell": 501505 },
+    { "action": "learn", "actor": "k0", "spell": 800997 },
+    { "action": "learn", "actor": "k6", "spell": 800168 },
+
+    { "action": "set_aura", "actor": "k0", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "k0", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+    { "action": "set_aura", "actor": "k0", "spell": 800997, "stacks": 1 },
+    { "action": "set_aura", "actor": "k6", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "k6", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+
+    { "action": "set_aura", "actor": "k0", "spell": 500906, "stacks": 1, "label": "Give k0 1 Demonfire stack (cast 1)" },
+    { "action": "set_aura", "actor": "k6", "spell": 500906, "stacks": 6, "label": "Give k6 6 Demonfire stacks (cast 1)" },
+    { "action": "set_power", "actor": "k0", "power": 1, "value": 1000 },
+    { "action": "set_power", "actor": "k6", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "k0", "spell": 800168, "target": "d0", "label": "1-Demonfire Skulltaker cast 1 on k0" },
+    { "action": "stop_attack", "actor": "k0" },
+    { "action": "cast", "actor": "k6", "spell": 800168, "target": "d6", "label": "6-Demonfire Skulltaker cast 1 on k6" },
+    { "action": "stop_attack", "actor": "k6" },
+    { "action": "wait", "label": "Wait GCD before Skulltaker cast 2", "ms": 1600 },
+
+    { "action": "set_aura", "actor": "k0", "spell": 500906, "stacks": 1, "label": "Give k0 1 Demonfire stack (cast 2)" },
+    { "action": "set_aura", "actor": "k6", "spell": 500906, "stacks": 6, "label": "Give k6 6 Demonfire stacks (cast 2)" },
+    { "action": "set_power", "actor": "k0", "power": 1, "value": 1000 },
+    { "action": "set_power", "actor": "k6", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "k0", "spell": 800168, "target": "d0", "label": "1-Demonfire Skulltaker cast 2 on k0" },
+    { "action": "stop_attack", "actor": "k0" },
+    { "action": "cast", "actor": "k6", "spell": 800168, "target": "d6", "label": "6-Demonfire Skulltaker cast 2 on k6" },
+    { "action": "stop_attack", "actor": "k6" },
+    { "action": "wait", "label": "Wait GCD before Skulltaker cast 3", "ms": 1600 },
+
+    { "action": "set_aura", "actor": "k0", "spell": 500906, "stacks": 1, "label": "Give k0 1 Demonfire stack (cast 3)" },
+    { "action": "set_aura", "actor": "k6", "spell": 500906, "stacks": 6, "label": "Give k6 6 Demonfire stacks (cast 3)" },
+    { "action": "set_power", "actor": "k0", "power": 1, "value": 1000 },
+    { "action": "set_power", "actor": "k6", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "k0", "spell": 800168, "target": "d0", "label": "1-Demonfire Skulltaker cast 3 on k0" },
+    { "action": "stop_attack", "actor": "k0" },
+    { "action": "cast", "actor": "k6", "spell": 800168, "target": "d6", "label": "6-Demonfire Skulltaker cast 3 on k6" },
+    { "action": "stop_attack", "actor": "k6" },
+
+    {
+      "action": "assert",
+      "label": "SETUP: k0 3 Skulltaker casts landed non-crit",
+      "actor": "k0",
+      "metric": "spell_damage_count",
+      "spell": 800168,
+      "target": "d0",
+      "critical": false,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: k6 3 Skulltaker casts landed non-crit",
+      "actor": "k6",
+      "metric": "spell_damage_count",
+      "spell": 800168,
+      "target": "d6",
+      "critical": false,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: all 6 Demonfire stacks were consumed on k6",
+      "actor": "k6",
+      "metric": "aura_stacks",
+      "spell": 500906,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Record k0 1-Demonfire Skulltaker total damage",
+      "actor": "k0",
+      "metric": "spell_damage_total",
+      "spell": 800168,
+      "target": "d0",
+      "critical": false,
+      "save_as": "skulltaker_1df"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: 6-Demonfire Skulltaker deals ~3.5x 1-Demonfire damage (7.0x/2.0x, never 1.83x)",
+      "actor": "k6",
+      "metric": "spell_damage_total",
+      "spell": 800168,
+      "target": "d6",
+      "critical": false,
+      "ratio_to": "skulltaker_1df",
+      "min": 2.8,
+      "max": 4.3
+    },
+
+    { "action": "wait", "label": "Clear GCD before testing Bloodied Blade", "ms": 1600 },
+    { "action": "stop_attack", "actor": "k0" },
+    { "action": "set_aura", "actor": "k0", "spell": 800999, "stacks": 0 },
+    { "action": "set_power", "actor": "k0", "power": 1, "value": 300 },
+    {
+      "action": "snapshot",
+      "label": "Snapshot 521226 count before Bloodied Blade hit without Demonic Rage",
+      "actor": "k0",
+      "metric": "spell_energize_count",
+      "spell": 521226,
+      "power": 1,
+      "save_as": "rage_cnt_ctrl"
+    },
+    {
+      "action": "snapshot",
+      "label": "Snapshot 521226 total before Bloodied Blade hit without Demonic Rage",
+      "actor": "k0",
+      "metric": "spell_energize_total",
+      "spell": 521226,
+      "power": 1,
+      "save_as": "rage_tot_ctrl"
+    },
+    { "action": "cast", "actor": "k0", "spell": 501505, "target": "d0", "label": "Sever hits d0 without Demonic Rage" },
+    { "action": "stop_attack", "actor": "k0" },
+    {
+      "action": "assert",
+      "label": "SETUP: Sever landed on d0",
+      "actor": "k0",
+      "metric": "spell_damage_count",
+      "spell": 501505,
+      "target": "d0",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "wait", "ms": 300 },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Bloodied Blade procs 521226 once without Demonic Rage",
+      "actor": "k0",
+      "metric": "spell_energize_count",
+      "spell": 521226,
+      "power": 1,
+      "relative_to": "rage_cnt_ctrl",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Bloodied Blade grants base 30 raw Rage (3 Rage) without Demonic Rage",
+      "actor": "k0",
+      "metric": "spell_energize_total",
+      "spell": 521226,
+      "power": 1,
+      "relative_to": "rage_tot_ctrl",
+      "equals": 30
+    },
+
+    { "action": "wait", "label": "Clear Sever 4s cooldown before learning Demonic Rage", "ms": 4100 },
+    { "action": "learn", "actor": "k0", "spell": 524922 },
+    {
+      "action": "assert",
+      "label": "SETUP: Demonic Rage passive is active",
+      "actor": "k0",
+      "metric": "aura",
+      "spell": 524922,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    { "action": "set_power", "actor": "k0", "power": 1, "value": 300 },
+    {
+      "action": "snapshot",
+      "label": "Snapshot 521226 count before Bloodied Blade hit with Demonic Rage",
+      "actor": "k0",
+      "metric": "spell_energize_count",
+      "spell": 521226,
+      "power": 1,
+      "save_as": "rage_cnt_dr"
+    },
+    {
+      "action": "snapshot",
+      "label": "Snapshot 521226 total before Bloodied Blade hit with Demonic Rage",
+      "actor": "k0",
+      "metric": "spell_energize_total",
+      "spell": 521226,
+      "power": 1,
+      "save_as": "rage_tot_dr"
+    },
+    { "action": "cast", "actor": "k0", "spell": 501505, "target": "d0", "label": "Sever hits d0 with Demonic Rage" },
+    { "action": "stop_attack", "actor": "k0" },
+    {
+      "action": "assert",
+      "label": "SETUP: second Sever landed on d0",
+      "actor": "k0",
+      "metric": "spell_damage_count",
+      "spell": 501505,
+      "target": "d0",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    { "action": "wait", "ms": 300 },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Bloodied Blade procs 521226 once with Demonic Rage",
+      "actor": "k0",
+      "metric": "spell_energize_count",
+      "spell": 521226,
+      "power": 1,
+      "relative_to": "rage_cnt_dr",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Bloodied Blade + Demonic Rage grants 40 raw Rage (4 Rage) natively via 521226",
+      "actor": "k0",
+      "metric": "spell_energize_total",
+      "spell": 521226,
+      "power": 1,
+      "relative_to": "rage_tot_dr",
+      "equals": 40
+    }
+  ]
+}

@@ -22,20 +22,27 @@ enum SecondarySpells : uint32
     SPELL_WARPATH = 805793,
     SPELL_WARPATH_PROTECTION = 805792
 };
+inline constexpr uint32 GreaterImpSpells[4] = {630930u, 630931u, 630933u, 520666u};
 
 struct XorothState
 {
     EventMap timers;
     TaskScheduler scheduler;
     std::vector<ObjectGuid> imps;
+    ObjectGuid impGuid;
+    ObjectGuid mawTickTarget;
     uint64 sequence = 0;
+    uint64 mawDeferredDamage = 0;
     uint32 fire = 0;
     uint32 blood = 0;
+    uint32 mawTickSpell = 0;
+    uint8 impInitMask = 0;
     uint8 bellowsResult = 0;
     float unleash = 1;
     bool event = false;
     bool refreshing = false;
     bool curseShield = false;
+    bool mawDeferredDetonate = false;
 };
 Player* Owner(Unit const* unit);
 XorothState& State(Player* player);
@@ -51,6 +58,7 @@ uint32 Count(Unit const* unit, uint32 id);
 int32 Amount(uint32 id, uint8 slot = 0, Unit* caster = nullptr);
 void Cast(Unit* caster, Unit* target, uint32 id);
 void Copy(Unit* caster, Unit* target, uint32 id, uint32 damage);
+void DetonateMaw(Player* player, Unit* center, uint64 periodicDamage);
 void Gain(Player* player, uint32 count);
 void Blood(Player* player);
 void SetRemainingUses(Aura* aura, uint8 uses);
