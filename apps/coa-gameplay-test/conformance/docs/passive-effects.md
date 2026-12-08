@@ -389,6 +389,9 @@ metric; the class-file key `passive_stat_exact_before` makes `compare` judge a `
   (ADR 0028): `unmodelled: effect <n> of target <id> is disabled by a server correction (class file
   disabled_foreign_effects)`, checked before the DBC (Starcaller: Aspect of the Warden 801129 effect 1 for Moon Runner
   301236, Scattered Star 804995 effect 1 for 805524; ADR 1441);
+- a target effect the class file's `removed_own_effects` lists: `unmodelled: effect <n> of target <id> is an effect a
+  class contract removes (removed_own_effects)`, checked before the DBC (Chronomancer: Chronicler 706134 effect 0
+  reads Fortify Timeline 807458 effect 1; ADR 1660);
 - a target of a `spell_power_cost` consumer with no plain cost (`ManaCost`, `ManaCostPerlevel` and
   `ManaCostPercentage` all 0): `closed: target <id> has no power cost to modify` (`CalcPowerCost` clamps a
   negative cost to 0, so a flat reduction on a 0-cost target would measure a false 0 → 0 instead of its real
