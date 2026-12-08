@@ -12,11 +12,13 @@ namespace
 {
 constexpr uint32 SPELL_ATTACK_BOLTS[] = {500618, 500619, 500620};
 constexpr uint32 SPELL_VISUAL_BOLTS[] = {500621, 500622, 500623};
+constexpr uint32 SPELL_PROJECTILES[] = {500635, 500636, 500637};
 constexpr uint32 SPELL_REAPED_SOUL = 500363;
 constexpr uint32 SPELL_BEYOND_DEATH = 301193;
 constexpr uint32 SPELL_SOUL_BOLT = 500627;
 constexpr uint32 SPELL_SHATTERED_BLOOD = 525304;
-constexpr uint32 BOLT_INTERVAL_MS = 2500;
+constexpr uint32 FIRST_BOLT_MS = 1500;
+constexpr uint32 BOLT_INTERVAL_MS = 1750;
 
 class ReliquaryBolts : public BasicEvent
 {
@@ -28,6 +30,8 @@ public:
         if (!_caster->IsAlive())
             return true;
 
+        _caster->CastSpell(_caster, SPELL_PROJECTILES[_index], true);
+        _caster->RemoveAurasDueToSpell(SPELL_VISUAL_BOLTS[_index], _caster->GetGUID());
         _caster->CastSpell(_caster, SPELL_ATTACK_BOLTS[_index], true);
 
         if (++_index < _count)
@@ -60,7 +64,7 @@ class spell_reaper_reliquary_of_the_lost : public SpellScript
         Unit* caster = GetCaster();
         uint32 const bolts = std::min<uint32>(_souls, std::size(SPELL_ATTACK_BOLTS));
         if (bolts)
-            caster->m_Events.AddEventAtOffset(new ReliquaryBolts(caster, 0, bolts), 0ms);
+            caster->m_Events.AddEventAtOffset(new ReliquaryBolts(caster, 0, bolts), Milliseconds(FIRST_BOLT_MS));
 
         for (uint8 index = 0; index < std::size(SPELL_VISUAL_BOLTS) && index < _souls; ++index)
             caster->CastSpell(caster, SPELL_VISUAL_BOLTS[index], true);

@@ -87,8 +87,10 @@ that layout; without such transcripts the checkpoint reads "not recorded".
     and state in the PR which one you recorded, so that no extra long `rerun` is run without need. Add one entry per
     generation to the records map, a JSON object `{"<class_name>/<generation>": "<that directory>"}` (relative paths
     resolve against the map's folder). A short rerun's `compare/` output (it holds `screen.md`) is refused as a
-    record. Where the records map lives in the repository is not yet decided (ADR 1438, owner question O-4): ask the
-    owner, and state in the PR which map you updated. Once the class is in `FINISHED_CLASSES`, the source stage
+    record. The records map is `records.json` of
+    [coa-conformance-records](https://github.com/Conquest-of-AzerothCore/coa-conformance-records) (ADR 1632): add the
+    class's generations there as its `CLAUDE.md` describes, and state in the PR the records commit that holds them.
+    Once the class is in `FINISHED_CLASSES`, the source stage
     prints the advisory rerun of that class by itself (`rerun --records <count-of-record map> --class N`) whenever a
     diff touches a file the class owns; nothing else is needed.
     Warning: adding the class to `FINISHED_CLASSES` makes the `class-files` suite fail for any file owned by another

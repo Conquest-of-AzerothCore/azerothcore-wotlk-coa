@@ -377,7 +377,7 @@ class xoroth_casts : public AllSpellScript
         uint32 fire = uint32(spell->GetScriptValue(500906));
         float factor = 1;
         if (Named(info, 800168))
-            factor *= 1 + .20f * fire;
+            factor *= 1 + float(fire);
         if (info->Id == 524897)
             factor *= 1 + float(fire);
         if (Named(info, 801059))
@@ -535,10 +535,31 @@ class xoroth_casts : public AllSpellScript
                 Gain(player, fire);
             if (fire && !refunded)
             {
-                Unit* apocalypseTarget = target && target != player ? target : player->GetSelectedUnit();
-                if (fire >= 4 && player->HasAura(805706) && apocalypseTarget)
-                    if (Aura* apocalypse = apocalypseTarget->GetAura(560817, player->GetGUID()))
-                        apocalypse->SetDuration(apocalypse->GetMaxDuration());
+                if (fire >= 4 && player->HasAura(805706))
+                {
+                    Pet* pet = player->GetPet();
+                    ObjectGuid petGuid = pet && pet->GetEntry() == 510100 ? pet->GetGUID() : ObjectGuid::Empty;
+                    auto refresh = [&](Unit* enemy) {
+                        if (!enemy)
+                            return;
+                        if (Aura* apocalypse = enemy->GetAura(560817, player->GetGUID()))
+                            apocalypse->RefreshDuration();
+                        if (petGuid)
+                            if (Aura* petApocalypse = enemy->GetAura(561041, petGuid))
+                                petApocalypse->RefreshDuration();
+                    };
+                    Unit* apocalypseTarget = target && target != player ? target : player->GetSelectedUnit();
+                    bool seenSelected = false;
+                    for (Unit* enemy : Nearby(player, 10.0f))
+                        if (player->IsValidAttackTarget(enemy))
+                        {
+                            if (enemy == apocalypseTarget)
+                                seenSelected = true;
+                            refresh(enemy);
+                        }
+                    if (apocalypseTarget && !seenSelected)
+                        refresh(apocalypseTarget);
+                }
                 if (player->HasAura(520008) && fire >= 4)
                     Gain(player, 1);
                 if (player->HasAura(704973) && fire == 6 && (Named(info, 800168) || id == 803334))

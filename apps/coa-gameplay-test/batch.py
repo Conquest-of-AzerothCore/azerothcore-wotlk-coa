@@ -1322,6 +1322,7 @@ def run_batch(args, directory=catalog.DIRECTORY):
                               or case.scenario.get('chat_log', False)
                               or 'ping_enabled' in case.scenario
                               or case.scenario.get('battleground_kill_xp', False)
+                              or case.scenario.get('high_risk_materials_guaranteed', False)
                               or case.scenario.get('toggle_xp_disabled', False)
                               or 'battleground_rank_catch_up' in case.scenario
                               or 'battleground_class_tuning_follow_lift' in case.scenario

@@ -130,6 +130,16 @@ class aura_ascension_xoroth_lifecycle : public AuraScript
                         if (Aura* aura = player->AddAura(child, enemy))
                             aura->SetDuration(1500);
         }
+        if (Named(GetSpellInfo(), 806965) && effect->GetEffIndex() == EFFECT_0 && player->HasAura(802619))
+            if (Unit* target = GetTarget(); target && target->IsAlive() && !target->IsTotem() &&
+                !target->IsImmunedToDamage(GetCaster(), GetSpellInfo()))
+            {
+                auto& state = State(player);
+                state.mawTickTarget = target->GetGUID();
+                state.mawTickSpell = id;
+                state.mawDeferredDamage = 0;
+                state.mawDeferredDetonate = false;
+            }
     }
     void Remove(AuraEffect const* effect, AuraEffectHandleModes)
     {
@@ -140,14 +150,18 @@ class aura_ascension_xoroth_lifecycle : public AuraScript
             return;
         uint32 id = GetId();
         auto mode = GetTargetApplication()->GetRemoveMode();
-        if (Named(GetSpellInfo(), 806965) && mode == AURA_REMOVE_BY_EXPIRE && player->HasAura(802619) &&
-            GetTarget()->IsAlive())
+        if (Named(GetSpellInfo(), 806965) &&
+            (mode == AURA_REMOVE_BY_EXPIRE || mode == AURA_REMOVE_BY_DEATH) &&
+            player->HasAura(802619))
         {
-            uint64 amount = GetAura()->GetScriptValue(802619) * std::max(0, Amount(802619)) / 100;
-            if (amount)
-                for (Unit* target : Nearby(GetTarget(), 8))
-                    if (player->IsValidAttackTarget(target))
-                        Copy(player, target, 802620, uint32(std::min<uint64>(INT32_MAX, amount)));
+            auto& state = State(player);
+            if (mode == AURA_REMOVE_BY_DEATH && state.mawTickTarget == GetTarget()->GetGUID() && state.mawTickSpell == id)
+            {
+                state.mawDeferredDamage = GetAura()->GetScriptValue(802619);
+                state.mawDeferredDetonate = true;
+            }
+            else
+                DetonateMaw(player, GetTarget(), GetAura()->GetScriptValue(802619));
         }
         if (GetTarget() != player)
             return;

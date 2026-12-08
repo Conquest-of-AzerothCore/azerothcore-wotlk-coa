@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "name": "High-Risk gathering outside endgame zones drops no High-Risk materials while Bloodforged disenchanting still drops Echoes of Blood (#12892)",
+  "contract": [
+    "Issue #12892: Homicite Ore (1303752), Blightroot (1303738), and Feralhide (1303743) require both an active High-Risk/War Mode ruleset and one of the eight Bloodforged endgame zones, whereas Echoes of Blood (1303734) drops from disenchanting Bloodforged gear in any zone.",
+    "In Elwynn Forest (zone 12, outside endgame zones), a level-60 High-Risk character keeps aura 1004019 active and mines Rich Thorium Vein (175404), picks Dreamfoil (176584), and skins a wolf (5194) with zero High-Risk gathering material drops, then disenchants Bloodforged Rare (6013096) and receives Echoes of Blood."
+  ],
+  "high_risk_materials_guaranteed": true,
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    { "id": "hr_elwynn", "race": 1, "class": 17, "level": 60, "melee_hit_rating": 10000, "expertise_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "wolf_elwynn", "owner": "hr_elwynn", "entry": 5194, "level": 60, "health": 1, "faction": 14, "distance": 2, "stationary": true, "reaction": 2 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+
+    { "action": "set_aura", "actor": "hr_elwynn", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "hr_elwynn", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "hr_elwynn", "spell": 1004019, "stacks": 1 },
+    { "action": "assert", "label": "SETUP: High-Risk aura remains active in Elwynn Forest", "actor": "hr_elwynn", "metric": "aura", "spell": 1004019, "equals": 1 },
+
+    { "action": "add_item", "actor": "hr_elwynn", "item": 7005, "count": 1 },
+    { "action": "learn", "actor": "hr_elwynn", "spell": 8613 },
+    { "action": "set_skill", "actor": "hr_elwynn", "skill": 393, "value": 300, "maximum": 300 },
+    { "action": "learn", "actor": "hr_elwynn", "spell": 13262 },
+    { "action": "set_skill", "actor": "hr_elwynn", "skill": 333, "value": 300, "maximum": 300 },
+
+    { "action": "summon_gameobject", "actor": "hr_elwynn", "entry": 175404 },
+    { "action": "wait", "label": "Let the node become ready", "ms": 1000 },
+    { "action": "loot_gameobject", "actor": "hr_elwynn", "entry": 175404 },
+    { "action": "assert", "label": "SETUP: Elwynn Rich Thorium Vein opens loot", "actor": "hr_elwynn", "metric": "loot_count", "min": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Mining outside endgame zones drops no Homicite Ore", "actor": "hr_elwynn", "metric": "loot_count", "item": 1303752, "equals": 0 },
+    { "action": "close_loot", "actor": "hr_elwynn" },
+
+    { "action": "summon_gameobject", "actor": "hr_elwynn", "entry": 176584 },
+    { "action": "wait", "label": "Let the node become ready", "ms": 1000 },
+    { "action": "loot_gameobject", "actor": "hr_elwynn", "entry": 176584 },
+    { "action": "assert", "label": "SETUP: Elwynn Dreamfoil opens loot", "actor": "hr_elwynn", "metric": "loot_count", "min": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Herbalism outside endgame zones drops no Blightroot", "actor": "hr_elwynn", "metric": "loot_count", "item": 1303738, "equals": 0 },
+    { "action": "close_loot", "actor": "hr_elwynn" },
+
+    { "action": "attack", "actor": "hr_elwynn", "target": "wolf_elwynn" },
+    { "action": "assert", "label": "Elwynn High-Risk character kills wolf", "actor": "wolf_elwynn", "metric": "alive", "equals": 0, "within_ms": 10000 },
+    { "action": "wait", "ms": 500 },
+    { "action": "cast", "actor": "hr_elwynn", "spell": 8613, "target": "wolf_elwynn" },
+    { "action": "assert", "label": "SETUP: Elwynn wolf skinning opens loot", "actor": "hr_elwynn", "metric": "loot_count", "min": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: Skinning outside endgame zones drops no Feralhide", "actor": "hr_elwynn", "metric": "loot_count", "item": 1303743, "equals": 0 },
+    { "action": "close_loot", "actor": "hr_elwynn" },
+
+    { "action": "add_item", "actor": "hr_elwynn", "item": 6013096 },
+    { "action": "cast", "label": "Disenchant Bloodforged Rare 6013096 in non-endgame zone", "actor": "hr_elwynn", "spell": 13262, "target_item": 6013096 },
+    { "action": "assert", "label": "Bloodforged disenchanting drops Echoes of Blood 1303734 in non-endgame zone", "actor": "hr_elwynn", "metric": "loot_count", "item": 1303734, "equals": 1, "within_ms": 6000 },
+    { "action": "loot_slot", "actor": "hr_elwynn", "slot": 0 },
+    { "action": "loot_slot", "actor": "hr_elwynn", "slot": 1 },
+    { "action": "close_loot", "actor": "hr_elwynn" },
+    { "action": "assert", "label": "Elwynn enchanter loots Echoes of Blood into bags", "actor": "hr_elwynn", "metric": "item_count", "item": 1303734, "equals": 1, "within_ms": 2000 }
+  ]
+}
