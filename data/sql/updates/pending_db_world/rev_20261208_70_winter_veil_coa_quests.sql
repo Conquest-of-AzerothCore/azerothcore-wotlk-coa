@@ -38,21 +38,33 @@
 --                         Gaily Wrapped Present 21310, and the Stolen Present adds Minion of Grumpus 499679
 --                         at 5%.
 
-DELETE FROM `creature_template` WHERE `entry` = 500226;
 INSERT INTO `creature_template` (`entry`, `name`, `subname`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
     `speed_walk`, `speed_run`, `detection_range`, `rank`, `dmgschool`, `DamageModifier`, `BaseAttackTime`,
     `RangeAttackTime`, `BaseVariance`, `RangeVariance`, `unit_class`, `unit_flags`, `unit_flags2`, `type`,
     `lootid`, `AIName`, `MovementType`, `HoverHeight`, `HealthModifier`, `ManaModifier`, `ArmorModifier`,
     `ExperienceModifier`, `RegenHealth`, `ScriptName`, `VerifiedBuild`) VALUES
 (500226, 'Frostclaw', NULL, 33, 33, 0, 14, 0, 1, 1.14286, 18, 3, 0, 1, 2000, 2000, 1, 1, 1, 0, 2048, 1, 0, '', 0,
-    1, 4, 1, 1, 1, 1, '', 0);
+    1, 4, 1, 1, 1, 1, '', 0)
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`), `subname` = VALUES(`subname`), `minlevel` = VALUES(`minlevel`),
+    `maxlevel` = VALUES(`maxlevel`), `exp` = VALUES(`exp`), `faction` = VALUES(`faction`),
+    `npcflag` = VALUES(`npcflag`), `speed_walk` = VALUES(`speed_walk`), `speed_run` = VALUES(`speed_run`),
+    `detection_range` = VALUES(`detection_range`), `rank` = VALUES(`rank`), `dmgschool` = VALUES(`dmgschool`),
+    `DamageModifier` = VALUES(`DamageModifier`), `BaseAttackTime` = VALUES(`BaseAttackTime`),
+    `RangeAttackTime` = VALUES(`RangeAttackTime`), `BaseVariance` = VALUES(`BaseVariance`),
+    `RangeVariance` = VALUES(`RangeVariance`), `unit_class` = VALUES(`unit_class`), `unit_flags` = VALUES(`unit_flags`),
+    `unit_flags2` = VALUES(`unit_flags2`), `type` = VALUES(`type`), `lootid` = VALUES(`lootid`),
+    `AIName` = VALUES(`AIName`), `MovementType` = VALUES(`MovementType`), `HoverHeight` = VALUES(`HoverHeight`),
+    `HealthModifier` = VALUES(`HealthModifier`), `ManaModifier` = VALUES(`ManaModifier`),
+    `ArmorModifier` = VALUES(`ArmorModifier`), `ExperienceModifier` = VALUES(`ExperienceModifier`),
+    `RegenHealth` = VALUES(`RegenHealth`), `ScriptName` = VALUES(`ScriptName`),
+    `VerifiedBuild` = VALUES(`VerifiedBuild`);
 
 DELETE FROM `creature_template_model` WHERE `CreatureID` = 500226;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`,
     `VerifiedBuild`) VALUES
 (500226, 0, 6767, 1, 1, 0);
 
-DELETE FROM `game_event_creature` WHERE `guid` = 12142449;
 DELETE FROM `creature` WHERE `guid` = 12142449;
 INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`,
     `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`,
@@ -60,22 +72,36 @@ INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `p
     `CreateObject`, `Comment`) VALUES
 (12142449, 500226, 0, 0, 0, 1, 1, 0, 211.93, -248.34, 145.45, 2.5, 300, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, 0,
     'Frostclaw, Winter Veil quest 200169');
+DELETE FROM `game_event_creature` WHERE `guid` = 12142449;
 INSERT INTO `game_event_creature` (`eventEntry`, `guid`) VALUES
 (2, 12142449);
 
-DELETE FROM `quest_template` WHERE `ID` = 200169;
 INSERT INTO `quest_template` (`ID`, `QuestType`, `QuestLevel`, `MinLevel`, `QuestSortID`, `RewardMoney`, `Flags`,
     `RewardItem1`, `RewardAmount1`, `RewardItem2`, `RewardAmount2`, `LogTitle`, `LogDescription`,
     `QuestDescription`, `AreaDescription`, `QuestCompletionLog`, `RequiredNpcOrGo1`, `RequiredNpcOrGoCount1`,
     `VerifiedBuild`) VALUES
 (200169, 2, 30, 27, 0, 10000, 4162, 1497885, 1, 205001, 1, 'Saving Winter''s Veil!',
     'Slay Frostclaw in the Alterac Mountains.',
-    'There''s an evil Yeti in the Alterac Mountains who has stolen ALL of the Winter''s Veil presents in the city!$B$BPlease, you must return them. If you do not... well, just think of the children! It will be horrible!$B$BI will reward you for taking him down. His name is Frostclaw. Find him in the Alterac Mountains and slay him!',
-    '', 'Return to the Christmas Reveler in your capital city.', 500226, 1, 0);
+    CONCAT('There''s an evil Yeti in the Alterac Mountains who has stolen ALL of the Winter''s Veil presents ',
+        'in the city!$B$BPlease, you must return them. If you do not... well, just think of the children! It ',
+        'will be horrible!$B$BI will reward you for taking him down. His name is Frostclaw. Find him in the ',
+        'Alterac Mountains and slay him!'),
+    '', 'Return to the Christmas Reveler in your capital city.', 500226, 1, 0)
+ON DUPLICATE KEY UPDATE
+    `QuestType` = VALUES(`QuestType`), `QuestLevel` = VALUES(`QuestLevel`), `MinLevel` = VALUES(`MinLevel`),
+    `QuestSortID` = VALUES(`QuestSortID`), `RewardMoney` = VALUES(`RewardMoney`), `Flags` = VALUES(`Flags`),
+    `RewardItem1` = VALUES(`RewardItem1`), `RewardAmount1` = VALUES(`RewardAmount1`),
+    `RewardItem2` = VALUES(`RewardItem2`), `RewardAmount2` = VALUES(`RewardAmount2`), `LogTitle` = VALUES(`LogTitle`),
+    `LogDescription` = VALUES(`LogDescription`), `QuestDescription` = VALUES(`QuestDescription`),
+    `AreaDescription` = VALUES(`AreaDescription`), `QuestCompletionLog` = VALUES(`QuestCompletionLog`),
+    `RequiredNpcOrGo1` = VALUES(`RequiredNpcOrGo1`), `RequiredNpcOrGoCount1` = VALUES(`RequiredNpcOrGoCount1`),
+    `VerifiedBuild` = VALUES(`VerifiedBuild`);
 
 DELETE FROM `quest_offer_reward` WHERE `ID` = 200169;
-INSERT INTO `quest_offer_reward` (`ID`, `RewardText`, `VerifiedBuild`) VALUES
-(200169, 'Frostclaw is slain and the presents are safe! The children of the city will have their Winter''s Veil after all, $N. Take this with my thanks.', 0);
+INSERT INTO `quest_offer_reward` (`ID`, `RewardText`,
+    `VerifiedBuild`) VALUES
+(200169, CONCAT('Frostclaw is slain and the presents are safe! The children of the city will have their ',
+    'Winter''s Veil after all, $N. Take this with my thanks.'), 0);
 
 DELETE FROM `creature_queststarter` WHERE `quest` = 200169;
 INSERT INTO `creature_queststarter` (`id`, `quest`) VALUES
@@ -91,14 +117,27 @@ DELETE FROM `game_event_seasonal_questrelation` WHERE `questId` = 200169;
 INSERT INTO `game_event_seasonal_questrelation` (`questId`, `eventEntry`) VALUES
 (200169, 2);
 
-DELETE FROM `creature_template` WHERE `entry` = 499455;
 INSERT INTO `creature_template` (`entry`, `name`, `subname`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
     `speed_walk`, `speed_run`, `detection_range`, `rank`, `dmgschool`, `DamageModifier`, `BaseAttackTime`,
     `RangeAttackTime`, `BaseVariance`, `RangeVariance`, `unit_class`, `unit_flags`, `unit_flags2`, `type`,
     `type_flags`, `lootid`, `AIName`, `MovementType`, `HoverHeight`, `HealthModifier`, `ManaModifier`,
     `ArmorModifier`, `ExperienceModifier`, `RegenHealth`, `ScriptName`, `VerifiedBuild`) VALUES
 (499455, 'Grumpus', NULL, 35, 35, 0, 14, 0, 1, 1.14286, 18, 3, 0, 1, 2000, 2000, 1, 1, 2, 0, 2048, 7, 76, 0,
-    'SmartAI', 0, 1, 130, 65, 1, 1, 1, '', 0);
+    'SmartAI', 0, 1, 130, 65, 1, 1, 1, '', 0)
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`), `subname` = VALUES(`subname`), `minlevel` = VALUES(`minlevel`),
+    `maxlevel` = VALUES(`maxlevel`), `exp` = VALUES(`exp`), `faction` = VALUES(`faction`),
+    `npcflag` = VALUES(`npcflag`), `speed_walk` = VALUES(`speed_walk`), `speed_run` = VALUES(`speed_run`),
+    `detection_range` = VALUES(`detection_range`), `rank` = VALUES(`rank`), `dmgschool` = VALUES(`dmgschool`),
+    `DamageModifier` = VALUES(`DamageModifier`), `BaseAttackTime` = VALUES(`BaseAttackTime`),
+    `RangeAttackTime` = VALUES(`RangeAttackTime`), `BaseVariance` = VALUES(`BaseVariance`),
+    `RangeVariance` = VALUES(`RangeVariance`), `unit_class` = VALUES(`unit_class`), `unit_flags` = VALUES(`unit_flags`),
+    `unit_flags2` = VALUES(`unit_flags2`), `type` = VALUES(`type`), `type_flags` = VALUES(`type_flags`),
+    `lootid` = VALUES(`lootid`), `AIName` = VALUES(`AIName`), `MovementType` = VALUES(`MovementType`),
+    `HoverHeight` = VALUES(`HoverHeight`), `HealthModifier` = VALUES(`HealthModifier`),
+    `ManaModifier` = VALUES(`ManaModifier`), `ArmorModifier` = VALUES(`ArmorModifier`),
+    `ExperienceModifier` = VALUES(`ExperienceModifier`), `RegenHealth` = VALUES(`RegenHealth`),
+    `ScriptName` = VALUES(`ScriptName`), `VerifiedBuild` = VALUES(`VerifiedBuild`);
 
 DELETE FROM `creature_template_model` WHERE `CreatureID` = 499455;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`,
@@ -118,7 +157,6 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 (499455, 0, 2, 0, 0, 0, 100, 0, 8000, 9000, 20000, 25000, 0, 0, 11, 11831, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
     0, 'Grumpus - In Combat - Cast ''Frost Nova''');
 
-DELETE FROM `game_event_creature` WHERE `guid` = 12142450;
 DELETE FROM `creature` WHERE `guid` = 12142450;
 INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`,
     `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`,
@@ -126,10 +164,10 @@ INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `p
     `CreateObject`, `Comment`) VALUES
 (12142450, 499455, 0, 0, 0, 1, 1, 0, 380.9, -48.5, 145.2, 3.1, 300, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, 0,
     'Grumpus, Winter Veil quest 500000');
+DELETE FROM `game_event_creature` WHERE `guid` = 12142450;
 INSERT INTO `game_event_creature` (`eventEntry`, `guid`) VALUES
 (2, 12142450);
 
-DELETE FROM `quest_template` WHERE `ID` = 500000;
 INSERT INTO `quest_template` (`ID`, `QuestType`, `QuestLevel`, `MinLevel`, `QuestSortID`, `RewardMoney`, `Flags`,
     `RewardItem1`, `RewardAmount1`, `RewardItem2`, `RewardAmount2`, `LogTitle`, `LogDescription`,
     `QuestDescription`, `AreaDescription`, `QuestCompletionLog`, `RequiredNpcOrGo1`, `RequiredNpcOrGoCount1`,
@@ -141,10 +179,20 @@ INSERT INTO `quest_template` (`ID`, `QuestType`, `QuestLevel`, `MinLevel`, `Ques
         'from ruining Winter Veil.$B$BLocated in the Alterac Mountains, Grumpus resides in the snowy area ',
         'waiting for the perfect time to strike. The amount of hatred he has for Winter Veil is too much and ',
         'we must stop him!'),
-    '', 'Return to Riko.', 499455, 1, 0);
+    '', 'Return to Riko.', 499455, 1, 0)
+ON DUPLICATE KEY UPDATE
+    `QuestType` = VALUES(`QuestType`), `QuestLevel` = VALUES(`QuestLevel`), `MinLevel` = VALUES(`MinLevel`),
+    `QuestSortID` = VALUES(`QuestSortID`), `RewardMoney` = VALUES(`RewardMoney`), `Flags` = VALUES(`Flags`),
+    `RewardItem1` = VALUES(`RewardItem1`), `RewardAmount1` = VALUES(`RewardAmount1`),
+    `RewardItem2` = VALUES(`RewardItem2`), `RewardAmount2` = VALUES(`RewardAmount2`), `LogTitle` = VALUES(`LogTitle`),
+    `LogDescription` = VALUES(`LogDescription`), `QuestDescription` = VALUES(`QuestDescription`),
+    `AreaDescription` = VALUES(`AreaDescription`), `QuestCompletionLog` = VALUES(`QuestCompletionLog`),
+    `RequiredNpcOrGo1` = VALUES(`RequiredNpcOrGo1`), `RequiredNpcOrGoCount1` = VALUES(`RequiredNpcOrGoCount1`),
+    `VerifiedBuild` = VALUES(`VerifiedBuild`);
 
 DELETE FROM `quest_offer_reward` WHERE `ID` = 500000;
-INSERT INTO `quest_offer_reward` (`ID`, `RewardText`, `VerifiedBuild`) VALUES
+INSERT INTO `quest_offer_reward` (`ID`, `RewardText`,
+    `VerifiedBuild`) VALUES
 (500000, CONCAT('Grumpus will not be ruining anyone''s Winter Veil this year! You have done a great ',
     'service, $N. Take this present, with the thanks of every child in the city.'), 0);
 
