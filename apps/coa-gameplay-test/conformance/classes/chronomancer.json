@@ -12632,6 +12632,131 @@
       "cast_wait_ms": 15500
     },
     {
+      "spell": 570149,
+      "name": "Rapid Acceleration: Accelerated Recovery ticks follow 0.23 x 1.15 of the bonus healing",
+      "kind": "hit_ratio",
+      "variant": "rapid_slope",
+      "label_suffix": "rapid_slope",
+      "quote": "Increases the bonus healing scaling of Accelerated Recovery by $s1%.",
+      "observe_spell": 501777,
+      "cast_power": 1376,
+      "learn": [
+        501777,
+        570149
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 15,
+      "expected": 0.2116,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.2116,
+        "source": "Rapid Acceleration 570149 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 14 + 1 = +15 ($s1) on class mask word 1 0x10000000 (Accelerated Recovery 501777 SpellFamilyFlags[1] 268435456); the class contract remaps its MiscValue 40 (SPELLMOD_SP_DOT_COEFFICIENT) to SPELLMOD_BONUS_MULTIPLIER (AscensionChronomancerTime.cpp ApplyTimeContracts), which Unit::SpellHealingBonusDone applies to the per-tick coefficient: spell_bonus_data row 800857 dot_bonus 0.23 (rev_20261208_03) x 1.15 = 0.2645, times 0.8 of the class tuning 887010 = 0.2116 per tick; aura 10030 at 1000 (control) and 3000 (treatment); non-critical ticks on a grouped ally at 50% health."
+      },
+      "expected_source": "Rapid Acceleration 570149 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 14 + 1 = +15 ($s1) on class mask word 1 0x10000000 (Accelerated Recovery 501777 SpellFamilyFlags[1] 268435456); the class contract remaps its MiscValue 40 (SPELLMOD_SP_DOT_COEFFICIENT) to SPELLMOD_BONUS_MULTIPLIER (AscensionChronomancerTime.cpp ApplyTimeContracts), which Unit::SpellHealingBonusDone applies to the per-tick coefficient: spell_bonus_data row 800857 dot_bonus 0.23 (rev_20261208_03) x 1.15 = 0.2645, times 0.8 of the class tuning 887010 = 0.2116 per tick; aura 10030 at 1000 (control) and 3000 (treatment); non-critical ticks on a grouped ally at 50% health.",
+      "observe_source": "",
+      "cast_wait_ms": 15500
+    },
+    {
+      "spell": 570149,
+      "name": "Rapid Acceleration: the instant heal 804500 follows 15% of the 15 ticks of Accelerated Recovery",
+      "kind": "hit_ratio",
+      "variant": "rapid_heal_slope",
+      "label_suffix": "rapid_heal_slope",
+      "quote": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+      "observe_spell": 804500,
+      "cast_power": 1376,
+      "learn": [
+        501777,
+        570149
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 20,
+      "expected": 0.4761,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.4761,
+        "source": "Rapid Acceleration 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2): on every Accelerated Recovery hit the class hook (AscensionChronomancerTime.cpp ApplyRapidAcceleration) casts 804500 for 15% of the periodic amount x the total ticks (DurationIndex 8 15000 ms / amplitude 1000 ms = 15); 804500 takes no power term of its own (BonusMultiplier 0, no spell_bonus_data row) and ignores caster modifiers, so it grows only through the tick: 0.15 x 15 x 0.2116 (row 800857 dot_bonus 0.23 x 1.15 of $s1 x 0.8 of 887010) = 0.4761 per point of bonus healing; aura 10030 at 1000 (control) and 3000 (treatment); one 804500 heal per Accelerated Recovery cast on a grouped ally at 50% health."
+      },
+      "expected_source": "Rapid Acceleration 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2): on every Accelerated Recovery hit the class hook (AscensionChronomancerTime.cpp ApplyRapidAcceleration) casts 804500 for 15% of the periodic amount x the total ticks (DurationIndex 8 15000 ms / amplitude 1000 ms = 15); 804500 takes no power term of its own (BonusMultiplier 0, no spell_bonus_data row) and ignores caster modifiers, so it grows only through the tick: 0.15 x 15 x 0.2116 (row 800857 dot_bonus 0.23 x 1.15 of $s1 x 0.8 of 887010) = 0.4761 per point of bonus healing; aura 10030 at 1000 (control) and 3000 (treatment); one 804500 heal per Accelerated Recovery cast on a grouped ally at 50% health.",
+      "observe_source": "",
+      "cast_wait_ms": 1600,
+      "cast_spell": 501777
+    },
+    {
       "spell": 572360,
       "name": "Correct the Mistake (the heal follows 0.42 of the bonus healing; spell_bonus_data row 0.42)",
       "kind": "hit_ratio",
@@ -17042,13 +17167,13 @@
         "stat": "spell_power",
         "school": 6,
         "coefficient": 0.12,
-        "source": "tooltip ${($d*1000/$T1)*($m1+0+$SP*0.12)} of Arc Collision 524853 (Arcane, per tick); no spell_bonus_data row, bm=0 (coeff-inventory Table 1); the QA Test +1000 SP aura 10030 at 1000 (control) and 3000 (treatment)",
+        "source": "tooltip ${($d*1000/$T1)*($m1+0+$SP*0.12)} of Arc Collision 524853 (Arcane, per tick); spell_bonus_data row 524853 dot_bonus 0.12 (rev_20261208_03, owner card Q-ch-10 = A; there was no row and bm=0 before, coeff-inventory Table 1); the QA Test +1000 SP aura 10030 at 1000 (control) and 3000 (treatment)",
         "held": [
           "attack_power"
         ],
         "done_factor": true
       },
-      "expected_source": "tooltip ${($d*1000/$T1)*($m1+0+$SP*0.12)} of Arc Collision 524853 (Arcane, per tick); no spell_bonus_data row, bm=0 (coeff-inventory Table 1); the QA Test +1000 SP aura 10030 at 1000 (control) and 3000 (treatment)",
+      "expected_source": "tooltip ${($d*1000/$T1)*($m1+0+$SP*0.12)} of Arc Collision 524853 (Arcane, per tick); spell_bonus_data row 524853 dot_bonus 0.12 (rev_20261208_03, owner card Q-ch-10 = A; there was no row and bm=0 before, coeff-inventory Table 1); the QA Test +1000 SP aura 10030 at 1000 (control) and 3000 (treatment)",
       "observe_source": "",
       "cast_wait_ms": 6500
     },
@@ -17177,13 +17302,13 @@
         "stat": "spell_power",
         "school": 2,
         "coefficient": 0.250505,
-        "source": "tooltip ${$m1+0+$SP*0.250505} of Discordance 582760 (school mask 124, the lowest school of the mask read); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+        "source": "tooltip ${$m1+0+$SP*0.250505} of Discordance 582760 (school mask 124, the lowest school of the mask read); spell_bonus_data row 503875 (chain head) direct_bonus 0.250505 (rev_20261208_03, owner card Q-ch-10 = A; there was no row and bm=0 before, coeff-inventory Table 1)",
         "held": [
           "attack_power"
         ],
         "done_factor": true
       },
-      "expected_source": "tooltip ${$m1+0+$SP*0.250505} of Discordance 582760 (school mask 124, the lowest school of the mask read); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+      "expected_source": "tooltip ${$m1+0+$SP*0.250505} of Discordance 582760 (school mask 124, the lowest school of the mask read); spell_bonus_data row 503875 (chain head) direct_bonus 0.250505 (rev_20261208_03, owner card Q-ch-10 = A; there was no row and bm=0 before, coeff-inventory Table 1)",
       "observe_source": ""
     },
     {
