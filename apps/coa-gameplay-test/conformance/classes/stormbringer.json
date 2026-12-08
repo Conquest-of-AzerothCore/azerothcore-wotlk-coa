@@ -14324,6 +14324,83 @@
       ],
       "after_at_least": 2120,
       "after_at_most": 2210
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807849,
+      "trigger_spell": 807849,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Thunderkeg (a Thunderkeg is conjured in front of you)",
+      "variant": "keg_spawn",
+      "label_suffix": "keg_spawn",
+      "quote": "Conjures a Thunderkeg in front of you for $d.",
+      "measure_actor": "caster",
+      "metric": "owned_gameobject_count",
+      "fields": {
+        "entry": 195002
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2000,
+      "observe_source": "Conjure Thunderkeg 807849 Effect[0] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT) summons gameobject 195002: the caster's owned gameobject count of that entry reads 0 before and 1 after the cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807849,
+      "trigger_spell": 807849,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Thunderkeg (a grouped ally interacts and receives five tankards)",
+      "variant": "keg_ally_ale",
+      "label_suffix": "keg_ally_ale",
+      "quote": "Conjures a Thunderkeg in front of you for $d. Players in your party or raid may interact with it to receive $807850s1 tankards of Thunderale.",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": -1,
+        "grouped": true
+      },
+      "use_gameobject_after": {
+        "entry": 195002,
+        "uses": 1,
+        "lead_ms": 2000,
+        "gap_ms": 0,
+        "user": "ally"
+      },
+      "metric": "item_count",
+      "fields": {
+        "item": 2000405
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 3500,
+      "observe_source": "Thunderkeg 195002 is a SPELLCASTER gameobject (Data0 807850, party only): Conjure Thunderale 807850 Effect[0] CREATE_ITEM, BasePoints 4 + 1 = 5 ($s1); spell_ascension_thunderkeg_ale (AscensionThunderkeg.cpp:30-55) replaces the item by the rank for the player's level, the item of Conjure Thunder Ale 808073 for a level-60 player: 2000405 (the same item as the 808073 tankards entry). A grouped ally uses the caster's keg and holds 5 of 2000405 afterwards (0 before)."
     }
   ],
   "player_observations": [],
