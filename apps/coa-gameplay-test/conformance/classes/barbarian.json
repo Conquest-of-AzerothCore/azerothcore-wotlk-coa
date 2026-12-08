@@ -11343,122 +11343,6 @@
       "expected_source": "Breath of The North (Frost attack power term 0.2): tooltip Unleashes a frost breath, dealing ${$m1+0+$AP*0.2} Frost damage Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of non-critical hits at the dummy is 0.2 x the read attack-power difference x the damage-done factor read before every cast (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). Spell penetration 823764 in both arms."
     },
     {
-      "kind": "hit_ratio",
-      "spell": 705216,
-      "quote": "In addition, your attacks now ignore Armor against Frozen targets.",
-      "observe_spell": 501034,
-      "critical": false,
-      "trials": 100,
-      "parts": 5,
-      "name": "Icebound Ancestry (all armor of a Frozen target ignored)",
-      "variant": "ignores_armor_frozen",
-      "label_suffix": "ignores_armor_frozen",
-      "expected": 2.00509,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            705213,
-            1
-          ]
-        ],
-        "target_aura_amounts": [
-          [
-            673,
-            0,
-            5000
-          ]
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            705213,
-            1
-          ]
-        ],
-        "target_aura_amounts": [
-          [
-            673,
-            0,
-            5000
-          ]
-        ],
-        "learn": [
-          705216
-        ]
-      },
-      "target_auras": [
-        [
-          22856,
-          1
-        ]
-      ],
-      "expected_source": "705216 Effect[2] aura 112 (conditional combat rule {705216, family 18, effect 2, selector 21008, condition 4 AURA_STATE_FROZEN, BasePoints 99 + 1 = 100%}, AscensionConditionalCombatData.h:34) ignores all armor of a Frozen victim (Unit.cpp:4587-4616 HasAscensionConditionalCombatState). Smash 501034 (physical, non-critical hits) at the dummy with Lesser Armor 673 effect 0 set to 5000 (a fixture size, not a claimed value: armor 5528 = 528 pinned reference armor plus 5000); Ice Lock 22856 on the dummy gives the Frozen aura state. Classic combat armor mitigation at caster level 60: damage kept = K / (armor + K), K = 5500, so ignoring all armor gives (5528 + 5500) / 5500 = 2.0051 (Fel Haze 803903 and Vindicator 704938 use the same fixture); an unfrozen target keeps its armor: ratio 1.0."
-    },
-    {
-      "kind": "hit_ratio",
-      "spell": 705216,
-      "quote": "In addition, your attacks now ignore Armor against Frozen targets.",
-      "observe_spell": 501034,
-      "critical": false,
-      "trials": 129,
-      "parts": 5,
-      "name": "Icebound Ancestry (an unfrozen target keeps its armor)",
-      "variant": "keeps_armor_unfrozen",
-      "label_suffix": "keeps_armor_unfrozen",
-      "expected": 1.0,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            705213,
-            1
-          ]
-        ],
-        "target_aura_amounts": [
-          [
-            673,
-            0,
-            5000
-          ]
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            705213,
-            1
-          ]
-        ],
-        "target_aura_amounts": [
-          [
-            673,
-            0,
-            5000
-          ]
-        ],
-        "learn": [
-          705216
-        ]
-      },
-      "expected_source": "705216 Effect[2] aura 112 (conditional combat rule {705216, family 18, effect 2, selector 21008, condition 4 AURA_STATE_FROZEN, BasePoints 99 + 1 = 100%}, AscensionConditionalCombatData.h:34) ignores all armor of a Frozen victim (Unit.cpp:4587-4616 HasAscensionConditionalCombatState). Smash 501034 (physical, non-critical hits) at the dummy with Lesser Armor 673 effect 0 set to 5000 (a fixture size, not a claimed value: armor 5528 = 528 pinned reference armor plus 5000); Ice Lock 22856 on the dummy gives the Frozen aura state. Classic combat armor mitigation at caster level 60: damage kept = K / (armor + K), K = 5500, so ignoring all armor gives (5528 + 5500) / 5500 = 2.0051 (Fel Haze 803903 and Vindicator 704938 use the same fixture); an unfrozen target keeps its armor: ratio 1.0."
-    },
-    {
       "spell": 805810,
       "name": "Cheers! (duration 30 min on ally)",
       "kind": "cast_applies_aura",
@@ -17815,6 +17699,1167 @@
       },
       "select_dummy": true,
       "observe_source": "573064 ProcCharges 10 / 20000 ms; 705221 +10 charges; pet swing 2000 ms halved to 1000 ms by Molten 62531 (aura 138, +100% melee haste, a fixture); control 10 hits, treatment cumulative 18 to 20 more (designs-m10.md D-m10-1)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705216,
+      "quote": "In addition, your attacks now ignore Armor against Frozen targets.",
+      "observe_spell": 501034,
+      "critical": false,
+      "trials": 132,
+      "parts": 5,
+      "name": "Icebound Ancestry (all armor of a Frozen target ignored)",
+      "variant": "ignores_armor_frozen",
+      "label_suffix": "ignores_armor_frozen",
+      "expected": 2.00509,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          705216
+        ]
+      },
+      "target_auras": [
+        [
+          22856,
+          1
+        ]
+      ],
+      "expected_source": "705216 Effect[2] aura 112 (conditional combat rule {705216, family 18, effect 2, selector 21008, condition 4 AURA_STATE_FROZEN, BasePoints 99 + 1 = 100%}, AscensionConditionalCombatData.h:34) ignores all armor of a Frozen victim (Unit.cpp:4587-4616 HasAscensionConditionalCombatState). Smash 501034 (physical, non-critical hits) at the dummy with Lesser Armor 673 effect 0 set to 5000 (a fixture size, not a claimed value: armor 5528 = 528 pinned reference armor plus 5000); Ice Lock 22856 on the dummy gives the Frozen aura state. Classic combat armor mitigation at caster level 60: damage kept = K / (armor + K), K = 5500, so ignoring all armor gives (5528 + 5500) / 5500 = 2.0051 (Fel Haze 803903 and Vindicator 704938 use the same fixture); an unfrozen target keeps its armor: ratio 1.0."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705216,
+      "quote": "In addition, your attacks now ignore Armor against Frozen targets.",
+      "observe_spell": 501034,
+      "critical": false,
+      "trials": 166,
+      "parts": 5,
+      "name": "Icebound Ancestry (an unfrozen target keeps its armor)",
+      "variant": "keeps_armor_unfrozen",
+      "label_suffix": "keeps_armor_unfrozen",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          705216
+        ]
+      },
+      "expected_source": "705216 Effect[2] aura 112 (conditional combat rule {705216, family 18, effect 2, selector 21008, condition 4 AURA_STATE_FROZEN, BasePoints 99 + 1 = 100%}, AscensionConditionalCombatData.h:34) ignores all armor of a Frozen victim (Unit.cpp:4587-4616 HasAscensionConditionalCombatState). Smash 501034 (physical, non-critical hits) at the dummy with Lesser Armor 673 effect 0 set to 5000 (a fixture size, not a claimed value: armor 5528 = 528 pinned reference armor plus 5000); Ice Lock 22856 on the dummy gives the Frozen aura state. Classic combat armor mitigation at caster level 60: damage kept = K / (armor + K), K = 5500, so ignoring all armor gives (5528 + 5500) / 5500 = 2.0051 (Fel Haze 803903 and Vindicator 704938 use the same fixture); an unfrozen target keeps its armor: ratio 1.0."
+    },
+    {
+      "spell": 501001,
+      "name": "Throw Weapon (125% of the ranged roll at +20000 ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "swing_ap",
+      "label_suffix": "swing_ap",
+      "quote": "dealing $s2% Weapon Damage plus ${$m1+0}.",
+      "trigger_spell": 501001,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501001,
+        "target": "dummy"
+      },
+      "before_expected": 259075.4,
+      "expected": 518703.8,
+      "tolerance": 553,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "swing_cast": 501001,
+      "attack_swings": 40,
+      "learn": [
+        501001
+      ],
+      "player_attack_power": 20000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 501001,
+              "target": "dummy"
+            },
+            "before_expected": 40,
+            "expected": 80,
+            "tolerance": 0,
+            "source": "one Brutal Swing hit per swing (swing_cast); the count is cumulative over the two phases (40 per phase)"
+          }
+        ]
+      },
+      "observe_source": "501001 e0 121 BasePoints 78+1=79 flat, e1 31 BasePoints 134+1=135% (Spell.dbc, /srv/coa/server-data/dbc); weapon 2531 90.86-127.3, normalized 3.3, AP 379 (class file); R1 model k = 1.06 x 5500/6028 = 0.96715 (c1/lot-r1/model.py); flat-first reading SpellEffects.cpp:4749-4766 (M-9-2) Q-bb-10 answer A (F-bb-15, ADR 0015): flat after the weapon percent. Both phases swing (swing_cast casts the spell in each), the metric is cumulative: before_expected is the floor one tolerance under one 40-swing total, expected_gain one 40-swing total, tolerance 4.5 sd of the two-phase sum; swing_phase_aura_amounts puts the -100% critical amount of 16255 in force.",
+      "swing_phase_aura_amounts": true,
+      "expected_gain": 259628.4
+    },
+    {
+      "spell": 501001,
+      "name": "Throw Weapon (125% of the ranged roll plus 161, reference ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "swing_base",
+      "label_suffix": "swing_base",
+      "quote": "dealing $s2% Weapon Damage plus ${$m1+0}.",
+      "trigger_spell": 501001,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501001,
+        "target": "dummy"
+      },
+      "before_expected": 12865.8,
+      "expected": 26284.6,
+      "tolerance": 553,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "swing_cast": 501001,
+      "attack_swings": 40,
+      "learn": [
+        501001
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 501001,
+              "target": "dummy"
+            },
+            "before_expected": 40,
+            "expected": 80,
+            "tolerance": 0,
+            "source": "one Brutal Swing hit per swing (swing_cast); the count is cumulative over the two phases (40 per phase)"
+          }
+        ]
+      },
+      "observe_source": "501001 e0 121 BasePoints 78+1=79 flat, e1 31 BasePoints 134+1=135% (Spell.dbc, /srv/coa/server-data/dbc); weapon 2531 90.86-127.3, normalized 3.3, AP 379 (class file); R1 model k = 1.06 x 5500/6028 = 0.96715 (c1/lot-r1/model.py); flat-first reading SpellEffects.cpp:4749-4766 (M-9-2) Q-bb-10 answer A (F-bb-15, ADR 0015): flat after the weapon percent. Both phases swing (swing_cast casts the spell in each), the metric is cumulative: before_expected is the floor one tolerance under one 40-swing total, expected_gain one 40-swing total, tolerance 4.5 sd of the two-phase sum; swing_phase_aura_amounts puts the -100% critical amount of 16255 in force.",
+      "swing_phase_aura_amounts": true,
+      "expected_gain": 13418.8
+    },
+    {
+      "spell": 561013,
+      "name": "Throw Weapon (125% of the ranged roll plus 161, reference ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "rush_base",
+      "label_suffix": "rush_base",
+      "quote": "Charge an enemy dealing ${$m2+0+$RAP*.35} Physical damage",
+      "trigger_spell": 561013,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560519,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 237.0,
+      "tolerance": 1.24,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "observe_source": "561013 e1 142 TRIGGER_SPELL_WITH_VALUE BasePoints 180+1=181 -> 560519; tooltip $RAP*.35 (server RAP x 0.35, AscensionBarbarianScaling.cpp:12 path); (181 + 0.35 RAP) x 0.96715 (c1/lot-r1/model.py)"
+    },
+    {
+      "spell": 561013,
+      "name": "Throw Weapon (125% of the ranged roll at +20000 ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "rush_rap",
+      "label_suffix": "rush_rap",
+      "quote": "Charge an enemy dealing ${$m2+0+$RAP*.35} Physical damage",
+      "trigger_spell": 561013,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560519,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 7007.07,
+      "tolerance": 8.01,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "player_ranged_attack_power": 20000,
+      "observe_source": "561013 e1 142 TRIGGER_SPELL_WITH_VALUE BasePoints 180+1=181 -> 560519; tooltip $RAP*.35 (server RAP x 0.35, AscensionBarbarianScaling.cpp:12 path); (181 + 0.35 RAP) x 0.96715 (c1/lot-r1/model.py)"
+    },
+    {
+      "spell": 560586,
+      "kind": "hit_ratio",
+      "label_suffix": "guts_armor",
+      "observe_spell": 572614,
+      "learn": [
+        572614,
+        806887
+      ],
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 46,
+      "parts": 6,
+      "expected": 1.032514,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            2000
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 806887,
+            "target": "dummy"
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            2000
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 806887,
+            "target": "dummy"
+          }
+        ],
+        "learn": [
+          560586
+        ]
+      },
+      "variant": "guts_armor",
+      "quote": "Your Gutspiller now allows your abilities to ignore $560626s1% of the enemy's Armor.",
+      "name": "560586 guts_armor",
+      "expected_source": "560626 e0 aura 338 IGNORE_ARMOR_PCT BasePoints 9+1=10, DurationIndex 29=12000 ms; 560586 condition Family(0,262144)=Gutspiller 806887 (AscensionBarbarianEvents.cpp:217-218, cast at :315); dummy armor 528 + Lesser Armor 673 set to 2000 (706558 armor_ratio fixture); 8028/(5500+2275.2)"
+    },
+    {
+      "spell": 560558,
+      "name": "560558 spear_base",
+      "kind": "metric_delta",
+      "variant": "spear_base",
+      "label_suffix": "spear_base",
+      "quote": "Throw a heavy spear with precision at an enemy, dealing $s3% Ranged Weapon Damage plus ${$m1+0},",
+      "trigger_spell": 560558,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560558,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 393.01,
+      "tolerance": 24.63,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "observe_source": "560558 e0 flat 271, e2 160% (Spell.dbc, /srv/coa/server-data/dbc, Q-bb-10 card); ranged 29010 33-63 normalized 2.8; model.py weapon_flat Q-bb-10 answer A (F-bb-15, ADR 0015): flat after the weapon percent."
+    },
+    {
+      "spell": 560558,
+      "name": "560558 spear_rap",
+      "kind": "metric_delta",
+      "variant": "spear_rap",
+      "label_suffix": "spear_rap",
+      "quote": "Throw a heavy spear with precision at an enemy, dealing $s3% Ranged Weapon Damage plus ${$m1+0},",
+      "trigger_spell": 560558,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560558,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6582.79,
+      "tolerance": 30.82,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "player_ranged_attack_power": 20000,
+      "observe_source": "560558 e0 flat 271, e2 160% (Spell.dbc, /srv/coa/server-data/dbc, Q-bb-10 card); ranged 29010 33-63 normalized 2.8; model.py weapon_flat Q-bb-10 answer A (F-bb-15, ADR 0015): flat after the weapon percent."
+    },
+    {
+      "spell": 804141,
+      "name": "804141 throw_damage",
+      "kind": "metric_delta",
+      "variant": "throw_damage",
+      "label_suffix": "throw_damage",
+      "quote": "dealing $520518s2% Ranged Weapon Damage.",
+      "trigger_spell": 520518,
+      "target": "dummy",
+      "cast_in_before": false,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520518,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 62.21,
+      "tolerance": 12.07,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "observe_source": "520518 e0 121 BasePoints 0+1=1, e1 31 BasePoints 74+1=75% (Spell.dbc, /srv/coa/server-data/dbc); ranged 29010, RAP 183, model.py: literal 62.33 +-11.95, flat-first 62.09 +-11.95"
+    },
+    {
+      "spell": 705152,
+      "name": "Trip to the Alehouse R1 (Keg Smash +10%)",
+      "kind": "hit_ratio",
+      "variant": "keg_damage",
+      "label_suffix": "keg_damage",
+      "quote": "Increases the damage of Keg Smash by $s1%",
+      "expected": 1.1,
+      "observe_spell": 572331,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705152
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 2,
+      "learn": [
+        572331
+      ],
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "expected_source": "705152 e0 BasePoints 9+1=10 on mask word1 bit 1 = 572331 SpellFamilyFlags[1] 1025 (Spell.dbc, /srv/coa/server-data/dbc); server percent modifier AscensionBarbarianCompletion.cpp:105-113"
+    },
+    {
+      "spell": 705216,
+      "name": "Icebound Ancestry (Breath of The North crit +10)",
+      "kind": "hit_ratio",
+      "variant": "breath_crit",
+      "label_suffix": "breath_crit",
+      "quote": "Increases the critical strike chance of Breath of the North by $s2%.",
+      "observe_spell": 802391,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705216
+        ]
+      },
+      "trials": 166,
+      "parts": 76,
+      "rate": "critical",
+      "expected_points": 10,
+      "expected": 1.0,
+      "learn": [
+        802391
+      ],
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "expected_source": "705216 e1 SPELLMOD_CRITICAL_CHANCE BasePoints 9+1=10 on 802391 (Spell.dbc, /srv/coa/server-data/dbc)"
+    },
+    {
+      "spell": 705232,
+      "name": "705232 guts_spilled",
+      "kind": "hit_ratio",
+      "variant": "guts_spilled",
+      "label_suffix": "guts_spilled",
+      "quote": "Increases the damage dealt by your Guts Spilled by $s1%.",
+      "expected": 1.75,
+      "observe_spell": 520577,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705232
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "learn": [
+        806887,
+        520577
+      ],
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "expected_source": "705232 e0 aura 108 SPELLMOD_DAMAGE BasePoints 74+1=75 on mask word2 16777216 = 520577 SpellFamilyFlags[2] (Spell.dbc, /srv/coa/server-data/dbc)"
+    },
+    {
+      "spell": 707766,
+      "name": "Trip to the Alehouse R2 (Keg Smash +20%)",
+      "kind": "hit_ratio",
+      "variant": "keg_damage",
+      "label_suffix": "keg_damage",
+      "quote": "Increases the damage of Keg Smash by $s1%",
+      "expected": 1.2,
+      "observe_spell": 572331,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707766
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 3,
+      "learn": [
+        572331
+      ],
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "expected_source": "707766 e0 BasePoints 19+1=20 on 572331 (Spell.dbc, /srv/coa/server-data/dbc)"
+    },
+    {
+      "spell": 707779,
+      "name": "707779 bleed_crit",
+      "kind": "hit_ratio",
+      "variant": "bleed_crit",
+      "label_suffix": "bleed_crit",
+      "quote": "Increases the critical strike chance of Spears and Berserker Axe by $s1% against bleeding targets.",
+      "observe_spell": 560558,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          707779
+        ]
+      },
+      "trials": 166,
+      "parts": 76,
+      "rate": "critical",
+      "expected_points": 15,
+      "expected": 1.0,
+      "learn": [
+        560558
+      ],
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          806887,
+          1
+        ]
+      ],
+      "expected_source": "707779 e0 aura 112 BasePoints 14+1=15, masks [5120, 262412, 0] (Spell.dbc, /srv/coa/server-data/dbc); masked crit AscensionBarbarianCompletion.cpp:105-113; bleed = Gutspiller 806887 Mechanic 15"
+    },
+    {
+      "spell": 707779,
+      "name": "707779 no_bleed_crit",
+      "kind": "hit_ratio",
+      "variant": "no_bleed_crit",
+      "label_suffix": "no_bleed_crit",
+      "quote": "Increases the critical strike chance of Spears and Berserker Axe by $s1% against bleeding targets.",
+      "observe_spell": 560558,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          707779
+        ]
+      },
+      "trials": 76,
+      "parts": 76,
+      "rate": "critical",
+      "expected_points": 0,
+      "expected": 1.0,
+      "learn": [
+        560558
+      ],
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "expected_source": "707779 e0 aura 112 BasePoints 14+1=15, masks [5120, 262412, 0] (Spell.dbc, /srv/coa/server-data/dbc); masked crit AscensionBarbarianCompletion.cpp:105-113; bleed = Gutspiller 806887 Mechanic 15"
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 800152,
+      "name": "Hodir's Wrath (Frost attack power term 1.2)",
+      "variant": "ap_hodir",
+      "label_suffix": "ap_hodir",
+      "quote": "Erupt with the power of Hodir, dealing ${$m2+0+$AP*1.2} Frost damage to nearby enemies",
+      "expected": 1.2,
+      "observe_spell": 800152,
+      "learn": [
+        800152
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 31,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 1.2,
+        "source": "tooltip of Hodir's Wrath 800152: ${$m2+0+$AP*1.2} Frost damage",
+        "done_factor": true,
+        "done_effect": 1
+      },
+      "expected_source": "tooltip ${$m2+0+$AP*1.2}; 800152 e1 SCHOOL_DAMAGE Frost (Spell.dbc); ap_breath stat_slope precedent"
+    },
+    {
+      "spell": 503406,
+      "name": "503406 spear_base",
+      "kind": "metric_delta",
+      "variant": "spear_base",
+      "label_suffix": "spear_base",
+      "quote": "Hurl a light spear at an enemy dealing $s2% Ranged Weapon Damage plus ${$m1+0}",
+      "trigger_spell": 503406,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 503406,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 391.16,
+      "tolerance": 21.72,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "observe_source": "503406 e0 flat 286, e1 140% (Spell.dbc, /srv/coa/server-data/dbc, Q-bb-10 card); model.py weapon_flat Q-bb-10 answer A (F-bb-15, ADR 0015): flat after the weapon percent."
+    },
+    {
+      "spell": 503406,
+      "name": "503406 spear_rap",
+      "kind": "metric_delta",
+      "variant": "spear_rap",
+      "label_suffix": "spear_rap",
+      "quote": "Hurl a light spear at an enemy dealing $s2% Ranged Weapon Damage plus ${$m1+0}",
+      "trigger_spell": 503406,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 503406,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5807.21,
+      "tolerance": 27.14,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "player_ranged_attack_power": 20000,
+      "observe_source": "503406 e0 flat 286, e1 140% (Spell.dbc, /srv/coa/server-data/dbc, Q-bb-10 card); model.py weapon_flat Q-bb-10 answer A (F-bb-15, ADR 0015): flat after the weapon percent."
+    },
+    {
+      "spell": 503413,
+      "name": "Throw Weapon (125% of the ranged roll plus 161, reference ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "axes_base",
+      "label_suffix": "axes_base",
+      "quote": "Hurl two axes at an enemy, each dealing ${$m1+0+$RAP*.4} Physical damage",
+      "trigger_spell": 503413,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806960,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 386.28,
+      "tolerance": 4.29,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "observe_source": "503413 e0/e1 148 missile BasePoints 124 DieSides 4 (125-128) -> 806960; 806960 ap 0.4 (rev_20260906_01); model.py school_ap"
+    },
+    {
+      "spell": 805821,
+      "kind": "taken_hit",
+      "label_suffix": "glory_reduction",
+      "judge": "damage_ratio",
+      "strike_spell": 92559,
+      "trials": 6,
+      "cast_power": 100,
+      "expected": 0.9,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              805822,
+              1
+            ]
+          ]
+        }
+      ],
+      "variant": "glory_reduction",
+      "quote": "and $805822s1% reduced damage taken.",
+      "name": "805821 glory_reduction",
+      "observe_source": "805822 e0 aura 87 DAMAGE_PERCENT_TAKEN BasePoints -11+1=-10 (Spell.dbc, /srv/coa/server-data/dbc); Cheers 805810 taken_hit template",
+      "caster_health_pct": 100,
+      "caster_max_health": 100000
+    },
+    {
+      "spell": 800401,
+      "name": "800401 throw_chain",
+      "kind": "metric_delta",
+      "variant": "throw_chain",
+      "label_suffix": "throw_chain",
+      "quote": "to strike $s1 additional nearby enemies",
+      "trigger_spell": 572614,
+      "gate_spell": 800401,
+      "after_gate_cast": true,
+      "after_start_reads": [
+        {
+          "spell": 800401,
+          "expected": 1
+        }
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "area_dummies": [
+        14.0,
+        16.0
+      ],
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572614
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800401 Attributes 0 (an active toggle), Effect[0] aura 107 MiscValue 17 BasePoints 1 + 1 = 2 on class mask (262144, 786436, 0); Throw Weapon 572614 flags (0, 262144, 0), ChainTarget 1 on both effects (AscensionBarbarianCompletion.cpp); jump radius 7.5 yd (Spell.cpp:2223-2226); designs-m11.md D-m11-2"
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 806887,
+      "name": "806887 spilled_rap",
+      "variant": "spilled_rap",
+      "label_suffix": "spilled_rap",
+      "quote": "causing them to bleed out for an additional ${$m2+0+$RAP*0.4} damage.",
+      "observe_spell": 520577,
+      "cast_spell": 806887,
+      "cast_wait_ms": 6500,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 11.98599,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            572389,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            572389,
+            1,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            572389,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            572389,
+            1,
+            20000
+          ]
+        ]
+      },
+      "dummy_distance": 15,
+      "expected_source": "Row 358: 806887 EffectBasePoints[1] 654+1; tooltip $RAP*0.4; RAP 183 reference_stats. Expected: (655 + 0.4 x 20183) / (655 + 0.4 x 183) = 11.98599; the hits read are the ticks of 806887 Effect[1] (aura 227, amplitude 6000, base 654 + 1); a direct cast of 520577 is not part of the clause (designs-m11.md D-m11-3)"
     }
   ],
   "player_observations": [],
