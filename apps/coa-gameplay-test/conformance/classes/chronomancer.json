@@ -14225,7 +14225,7 @@
       "wait_ms": 3500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, Mechanic 26. 510237 Frayed (Effect[0] SPELL_AURA_MOD_SILENCE, DurationIndex 35 = 4000 ms, $510237d) is cast by chronomancer_control_effects on the unit a Fray Magic cast actually interrupted (class ADR 0024). The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) right before the cast (target_casts_before). 510237 is on the dummy 3500 ms after the instant cast.",
+      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, Mechanic 26. 510237 Frayed (Effect[0] SPELL_AURA_MOD_SILENCE, DurationIndex 35 = 4000 ms, $510237d) is cast by chronomancer_control_effects on the unit a Fray Magic cast actually interrupted (class ADR 0025). The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) right before the cast (target_casts_before). 510237 is on the dummy 3500 ms after the instant cast.",
       "target_casts_before": [
         12051
       ]
@@ -14260,7 +14260,7 @@
       "wait_ms": 4500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, Mechanic 26. 510237 Frayed (Effect[0] SPELL_AURA_MOD_SILENCE, DurationIndex 35 = 4000 ms, $510237d) is cast by chronomancer_control_effects on the unit a Fray Magic cast actually interrupted (class ADR 0024). The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) right before the cast (target_casts_before). 510237 is gone 4500 ms after the instant cast, past its 4000 ms duration.",
+      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, Mechanic 26. 510237 Frayed (Effect[0] SPELL_AURA_MOD_SILENCE, DurationIndex 35 = 4000 ms, $510237d) is cast by chronomancer_control_effects on the unit a Fray Magic cast actually interrupted (class ADR 0025). The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) right before the cast (target_casts_before). 510237 is gone 4500 ms after the instant cast, past its 4000 ms duration.",
       "target_casts_before": [
         12051
       ]
@@ -14357,7 +14357,7 @@
       "wait_ms": 8500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "520855 Mass Babify: DurationIndex 64 = 40000 ms ($d), Effect[0] MOD_STUN Mechanic 17, TargetB TARGET_UNIT_SRC_AREA_ENEMY, CastingTimeIndex 4 = 1000 ms. The tooltip states 8 sec against players: a PvP-flagged orc enemy player next to the caster. The aura lands at the end of the 1000 ms cast, so a read 8500 ms after the cast command is 7500 ms into the aura and the expiry read 8500 ms into it. chronomancer_control_effects caps 520855 at 8000 ms on a player before diminishing returns (class ADR 0025); before it the engine's 10000 ms player limit applied (lane LC step 1: held 9500, gone 10500 ms into the aura).",
+      "observe_source": "520855 Mass Babify: DurationIndex 64 = 40000 ms ($d), Effect[0] MOD_STUN Mechanic 17, TargetB TARGET_UNIT_SRC_AREA_ENEMY, CastingTimeIndex 4 = 1000 ms. The tooltip states 8 sec against players: a PvP-flagged orc enemy player next to the caster. The aura lands at the end of the 1000 ms cast, so a read 8500 ms after the cast command is 7500 ms into the aura and the expiry read 8500 ms into it. chronomancer_control_effects caps 520855 at 8000 ms on a player before diminishing returns (class ADR 0026); before it the engine's 10000 ms player limit applied (lane LC step 1: held 9500, gone 10500 ms into the aura).",
       "enemy_player_race": 2,
       "gate_timing": "start",
       "trigger_only_after": true,
@@ -14700,7 +14700,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "804461 Babify: CastingTimeIndex 16 = 1500 ms, Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED 300 ms -> 520499 (stun + transform, DurationIndex 64 = 40000 ms, $520499d), TargetCreatureType 193 (players are Humanoid). The tooltip states 8 sec against players: a PvP-flagged orc enemy player as the target. The aura lands 1800 ms after the cast command, so a read 9300 ms after it is 7500 ms into the aura and the expiry read 8500 ms into it. chronomancer_control_effects caps 520499 at 8000 ms on a player before diminishing returns (class ADR 0025); before it the engine's 10000 ms player limit applied (lane LC step 1: held 9500, gone 10500 ms into the aura)."
+      "observe_source": "804461 Babify: CastingTimeIndex 16 = 1500 ms, Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED 300 ms -> 520499 (stun + transform, DurationIndex 64 = 40000 ms, $520499d), TargetCreatureType 193 (players are Humanoid). The tooltip states 8 sec against players: a PvP-flagged orc enemy player as the target. The aura lands 1800 ms after the cast command, so a read 9300 ms after it is 7500 ms into the aura and the expiry read 8500 ms into it. chronomancer_control_effects caps 520499 at 8000 ms on a player before diminishing returns (class ADR 0026); before it the engine's 10000 ms player limit applied (lane LC step 1: held 9500, gone 10500 ms into the aura)."
     },
     {
       "spell": 801277,
@@ -14935,7 +14935,7 @@
       "wait_ms": 800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. The three effects run natively (class ADR 0023 removed the unbound effect-2 rewrite of #3930). The grouped ally stands 20 yd from the caster (ally_offsets) with Entangling Roots 339 (root) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (PULL_TOWARDS); the aura arm reads the auras.",
+      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. The three effects run natively (class ADR 0024 removed the unbound effect-2 rewrite of #3930). The grouped ally stands 20 yd from the caster (ally_offsets) with Entangling Roots 339 (root) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (PULL_TOWARDS); the aura arm reads the auras.",
       "ally_offsets": {
         "ally": 20
       },
@@ -14996,7 +14996,7 @@
       "wait_ms": 800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. The three effects run natively (class ADR 0023 removed the unbound effect-2 rewrite of #3930). The grouped ally stands 20 yd from the caster (ally_offsets) with Frostbolt 116 (snare, Mechanic 11) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (PULL_TOWARDS); the aura arm reads the auras.",
+      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. The three effects run natively (class ADR 0024 removed the unbound effect-2 rewrite of #3930). The grouped ally stands 20 yd from the caster (ally_offsets) with Frostbolt 116 (snare, Mechanic 11) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (PULL_TOWARDS); the aura arm reads the auras.",
       "ally_offsets": {
         "ally": 20
       },
@@ -15057,7 +15057,7 @@
       "wait_ms": 800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. The three effects run natively (class ADR 0023 removed the unbound effect-2 rewrite of #3930). The grouped ally stands 20 yd from the caster (ally_offsets) with Hamstring 1715 (snare, Mechanic 11) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (PULL_TOWARDS); the aura arm reads the auras.",
+      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. The three effects run natively (class ADR 0024 removed the unbound effect-2 rewrite of #3930). The grouped ally stands 20 yd from the caster (ally_offsets) with Hamstring 1715 (snare, Mechanic 11) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (PULL_TOWARDS); the aura arm reads the auras.",
       "ally_offsets": {
         "ally": 20
       },
