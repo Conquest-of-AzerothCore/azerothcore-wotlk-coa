@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Aeon of Protection's shield is half of the Epoch heal, without a level term",
+  "contract": [
+    "Aeon of Protection 806292 reads \"Epoch now applies a damage absorption shield equal to 50% of the amount",
+    "healed\" (50 = EffectBasePoints 49 + 1). ApplyEpochAeon casts Protection 560374 with that amount as its base",
+    "point, but 560374 carries EffectRealPointsPerLevel[0] 1.0 with SpellLevel 1 in Spell.dbc, and",
+    "SpellEffectInfo::CalcValue adds level x points per level to a custom base point too: +59 at level 60",
+    "(floor(heal / 2) + 59 measured by lot H1). The class contract zeroes that term, as it already does for",
+    "Oblivion and Rapid Acceleration (class ADR 0005). A level 60 Chronomancer with Aeon of Protection casts",
+    "Epoch Rank 8 504575 twice on a damaged ally and once on a full-health ally; the ally's Protection amount",
+    "ratio_to the gross Epoch heal of the same cast lies in [0.499, 0.501]: floor(H / 2) / H for heals of about",
+    "800 to 1700, within one point of half the heal. The level term would read about 0.54 to 0.57 and is",
+    "excluded. The heal counts its overheal (the amount the Aeon reads), so the full-health arm reads the same",
+    "ratio. Critical heals do not change the ratio."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 20,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 504575
+    },
+    {
+      "action": "set_aura",
+      "label": "Aeon of Protection active",
+      "actor": "chrono",
+      "spell": 806292,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "label": "Damaged ally: the heal is fully effective",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560374,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "heal_1_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the damaged ally",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 504575,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560374,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "heal_1_before",
+      "save_as": "heal_1"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Protection = floor(heal / 2), no +59 level term (damaged ally)",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 560374,
+      "caster": "chrono",
+      "ratio_to": "heal_1",
+      "min": 0.499,
+      "max": 0.501
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560374,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "heal_2_before"
+    },
+    {
+      "action": "cast",
+      "label": "Second Epoch Rank 8 on the damaged ally (another roll)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 504575,
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560374,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "heal_2_before",
+      "save_as": "heal_2"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Protection = floor(heal / 2) at another heal size (damaged ally)",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 560374,
+      "caster": "chrono",
+      "ratio_to": "heal_2",
+      "min": 0.499,
+      "max": 0.501
+    },
+    {
+      "action": "set_health",
+      "label": "Full-health ally: the whole heal is overhealing",
+      "actor": "ally",
+      "value": 500000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560374,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "heal_3_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the full-health ally",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 504575,
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560374,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "heal_3_before",
+      "save_as": "heal_3"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Protection = floor(heal / 2) of the gross heal, overheal included (full-health ally)",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 560374,
+      "caster": "chrono",
+      "ratio_to": "heal_3",
+      "min": 0.499,
+      "max": 0.501
+    }
+  ]
+}
