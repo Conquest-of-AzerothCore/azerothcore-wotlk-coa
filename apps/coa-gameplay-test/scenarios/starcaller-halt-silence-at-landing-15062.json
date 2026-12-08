@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "name": "Halt silences the enemies around its landing point, not around its start (#15062)",
+  "contract": "Halt 807741 reads \"Teleport to a target location, silencing all enemies around you for $807722d.\" 807741 is Effect[0] SPELL_EFFECT_TELEPORT_UNITS (5) to the ground target, RangeIndex 212, plus a caster aura in Effect[1]; the silence 807722 is a separate spell (interrupt plus aura 27 silence, TARGET_SRC_CASTER / TARGET_UNIT_SRC_AREA_ENEMY, 5 yd, 4000 ms) that AscensionStarcallerAbilities.cpp casts from the OnSpellCast hook. A near teleport keeps the player's server position at the start until the client acknowledges it (Player::TeleportTo relocates back, WorldSession::HandleMoveTeleportAck moves the player), so a silence cast straight from the hook is centred on the start. The harness acknowledges the teleport as a client does. Two hostile creatures (entry 36, harness default faction 14) stand 3 yd and 15 yd ahead, 12 yd apart; Halt is cast at the far one. Expected: the caster lands on the far creature, the far creature is silenced within 2 s and the near one, 12 yd from the landing point and outside the 5 yd radius, is not. The reported failure shows as the reverse: the near creature silenced and the far one not. The caster has raised spell hit rating so the silence cannot miss.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 26,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "start_enemy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 3
+    },
+    {
+      "id": "landing_enemy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 15
+    }
+  ],
+  "location": {
+    "map": 530,
+    "x": 7633.86,
+    "y": -6810.22,
+    "z": 79.5987,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 6000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 807741
+    },
+    {
+      "action": "assert",
+      "label": "The landing creature stands about 15 yards ahead",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "landing_enemy",
+      "min": 14,
+      "max": 16
+    },
+    {
+      "action": "cast",
+      "label": "Cast Halt at the far creature",
+      "actor": "caster",
+      "spell": 807741,
+      "destination_unit": "landing_enemy"
+    },
+    {
+      "action": "assert",
+      "label": "The caster lands at the far creature",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "landing_enemy",
+      "max": 3,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The creature at the landing point is silenced",
+      "actor": "landing_enemy",
+      "metric": "aura",
+      "spell": 807722,
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "The creature left behind at the start is not silenced",
+      "actor": "start_enemy",
+      "metric": "aura",
+      "spell": 807722,
+      "equals": 0
+    }
+  ]
+}
