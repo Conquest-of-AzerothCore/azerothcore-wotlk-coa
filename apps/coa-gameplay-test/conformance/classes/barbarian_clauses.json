@@ -3828,9 +3828,9 @@
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261207_02_barbarian_client_texts.sql",
-      "commit": null,
+      "commit": "6e8f778afe",
       "pr": null,
-      "basis": "text_correction",
+      "basis": "owner_ruling",
       "ruling": "Owner ruling Q-bb-11 = A (2026-12-07, Barbarian owner page): the client text of Maiming Spear ranks 2 to 7 says what the spell does, as rank 1 does; no damage change.",
       "spell": 806892,
       "dbc_differs": "Description differs from Spell.dbc"
