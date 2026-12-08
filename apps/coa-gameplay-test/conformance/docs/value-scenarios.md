@@ -155,6 +155,13 @@ amplitude) and `compare` expects the token divided by it, with the total's flat 
 one point off per tick alerts. A listed effect whose points roll, or whose token is not a
 total over its ticks, stops generation. Felsworn lists Felstrike 802678 effect 0: Malice of Gul'dan 800214 and Fel
 Apprentice 92088 show `${($d*1000/$T1)*($m1+0+$SP*.05)}`, 54 over six ticks at SP 0, judged as 9 per tick.
+A class file's `per_tick_literal_totals` (`{spell, effect, reason}`, ADR 1665, provisional) does the same for an own
+effect of the rank `spell` whose text writes the tick count as a literal (`${$m1*7+$spfi*0.09*7}`): the period probe
+sees no total there. The `effect_value` and `aura_amount` reads keep their labels and steps, their model carries
+`ticks` and `compare` expects the token divided by it. Generation stops on a malformed, duplicated or unreasoned
+entry, an effect that is no ticking aura with an integer tick count of at least 2, an effect no token of the rank
+shows, a token with its own periodic route, or a token that is not its per-tick text times that literal (the text
+without its `*<ticks>` factors must read the token's value divided by `ticks`).
 A class file's `value_read_effects` (`{spell, token: [spell, effect], read: [spell, effect], reason}`, ADR 1445,
 provisional) moves the read of one token of the rank `spell` to the effect a server contract adds the coefficients
 to: the token is the effect the reader resolved (own `$mN`/`$sN` or `$<id>mN`), `read` the effect `spell_effect_value`
