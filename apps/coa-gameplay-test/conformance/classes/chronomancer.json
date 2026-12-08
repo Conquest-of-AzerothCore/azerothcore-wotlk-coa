@@ -21801,6 +21801,512 @@
       "tolerance": 0,
       "wait_ms": 11000,
       "expire_ms": 500
+    },
+    {
+      "spell": 300873,
+      "name": "Infinity Stone: a grouped ally gains 3% crit",
+      "kind": "metric_delta",
+      "variant": "party_crit",
+      "label_suffix": "party_crit",
+      "quote": "Increases the critical strike chance of all party and raid members by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 300873,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 10,
+        "grouped": true
+      },
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.001,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "300873 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 290 MOD_CRIT_PCT BasePoints 2 + 1 = 3 ($s1). A grouped ally of the caster's race and class stands 10 yd away; its Holy spell crit chance gains exactly 3 points once 300873 is learned (area aura refresh inside the 2500 ms wait). Greatness 60229 (Strength +300, no crit, haste, Spirit or regen term) is the harmless self cast of both phases."
+    },
+    {
+      "spell": 300873,
+      "name": "Infinity Stone: an ungrouped ally gains nothing",
+      "kind": "metric_delta",
+      "variant": "stranger_none",
+      "label_suffix": "stranger_none",
+      "quote": "Increases the critical strike chance of all party and raid members by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 300873,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 10,
+        "grouped": false
+      },
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.001,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "Same read on an ungrouped ally of the same faction: 300873 is a party and raid aura, so the stranger gains nothing (control of the party condition)."
+    },
+    {
+      "spell": 300873,
+      "name": "Infinity Stone: the caster gains 3% more crit beside Chilling Presence",
+      "kind": "metric_delta",
+      "variant": "personal_crit",
+      "label_suffix": "personal_crit",
+      "quote": "In addition, increases your critical strike chance by $s2%.",
+      "trigger_spell": 60229,
+      "gate_spell": 300873,
+      "target": "caster",
+      "phase_auras": [
+        [
+          300958,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300873 Effect[1] aura 350 SPELL_AURA_ASCENSION_MOD_CRIT_CHANCE BasePoints 2 + 1 = 3 ($s2), caster only. Chilling Presence 300958 (Effect[0] aura 290 +3, spell_group 2000181 with 300873) is on the caster in both phases, so 300873 Effect[0] does not add (it does not stack, ledger row 11) and the gain is Effect[1] alone: +3 melee crit (refreshed field). Greatness 60229 (Strength +300, no crit, haste, Spirit or regen term) is the harmless self cast of both phases."
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment: 5% of maximum mana per 5 sec",
+      "kind": "metric_delta",
+      "variant": "replenish_share",
+      "label_suffix": "replenish_share",
+      "quote": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+      "trigger_spell": 1257670,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 1257670
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.05,
+      "tolerance": 0.0006,
+      "wait_ms": 5250,
+      "expire_ms": 500,
+      "observe_source": "1257670 Replenishment Effect[0] aura 24 PERIODIC_ENERGIZE BasePoints 4 + 1 = 5% ($s1) of maximum mana, Amplitude 5000 ms, DurationIndex 8 = 15000 ms ($1257669d). Cast at the caster in the after phase only; 5250 ms later one tick has landed: energize total / maximum mana = 0.05. Tolerance 0.0006: integer truncation of one tick (1 / maximum mana). Venomancer replenish_share precedent."
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment: three ticks over 15 sec",
+      "kind": "metric_delta",
+      "variant": "replenish_lasts",
+      "label_suffix": "replenish_lasts",
+      "quote": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+      "trigger_spell": 1257670,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 1257670
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.002,
+      "wait_ms": 15250,
+      "expire_ms": 500,
+      "observe_source": "Same cast; 15250 ms later the ticks at 5, 10 and 15 s have landed: 0.15 of maximum mana (tolerance 0.002, three truncations)."
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment: no tick after 15 sec",
+      "kind": "metric_delta",
+      "variant": "replenish_ends",
+      "label_suffix": "replenish_ends",
+      "quote": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+      "trigger_spell": 1257670,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 1257670
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.002,
+      "wait_ms": 20250,
+      "expire_ms": 500,
+      "observe_source": "Same cast; 20250 ms later still 0.15: no fourth tick after the 15 s duration."
+    },
+    {
+      "spell": 520923,
+      "name": "Mind Over Matter: Nozdormu's Wisdom Intellect +20%",
+      "kind": "effectiveness_delta",
+      "variant": "int_effectiveness",
+      "label_suffix": "int_effectiveness",
+      "quote": "Increases the effectiveness of your Wisdom spells by $s1%.",
+      "trigger_spell": 572395,
+      "gate_spell": 520923,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1376,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 156,
+      "expected": 162,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Values of the int_boost entry (ok in I-5b): Nozdormu's Wisdom 572395 cast at a grouped ally in both phases, Intellect 156 without 520923 and 162 with it ($s1 = 20%). As effectiveness_delta the verdict carries the promise word 'effectiveness', which the clause states."
+    },
+    {
+      "spell": 560310,
+      "name": "Through The Aeons: an Aeon doubles mana regeneration",
+      "kind": "metric_delta",
+      "variant": "aeon_regen",
+      "label_suffix": "aeon_regen",
+      "quote": "Activating an Aeon now increases your mana regeneration from Spirit by $560311s1% for $560311d.",
+      "trigger_spell": 806290,
+      "gate_spell": 560310,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 2.0,
+      "expected_ratio": 2.0,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560310 Effect[0] PROC_TRIGGER_SPELL -> 560311 (aura 110 MOD_POWER_REGEN_PERCENT BasePoints 99 + 1 = 100%, DurationIndex 31 = 8000 ms). Before: no Aeon, talent unlearned. After: talent learned, Aeon of Renewal 806290 cast (12% base mana): mana regeneration exactly doubles (expected_ratio 2.0; before_expected 1.0 is a floor). The read is mana_regen, the spirit term plus any mp5 term; the reference character has no mp5 source (War Staff 2535 has no stats, item_template read 2026-12-08), so the whole rate doubles. An mp5 term would show as a ratio under 2."
+    },
+    {
+      "spell": 560310,
+      "name": "Through The Aeons: the regeneration buff lasts 8 sec",
+      "kind": "metric_delta",
+      "variant": "aeon_regen_ends",
+      "label_suffix": "aeon_regen_ends",
+      "quote": "Activating an Aeon now increases your mana regeneration from Spirit by $560311s1% for $560311d.",
+      "trigger_spell": 806290,
+      "metric": "aura",
+      "fields": {
+        "spell": 560311,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7200,
+          7800
+        ],
+        "expired": [
+          8300,
+          8900
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "gate_spell": 560310,
+      "cast_power": 1376,
+      "observe_source": "Same Aeon cast after the talent: 560311 is on the caster 7500 ms after the cast and gone 8500 ms after it (8 s, $560311d); game time stamped around both reads."
+    },
+    {
+      "spell": 560541,
+      "name": "Wonders of Time: a grouped ally gains 3% spell haste",
+      "kind": "metric_delta",
+      "variant": "party_haste",
+      "label_suffix": "party_haste",
+      "quote": "Increases the spell haste of all party and raid members by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 560541,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 10,
+        "grouped": true
+      },
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.970874,
+      "tolerance": 0.0001,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "560541 Effect[0] aura 216 HASTE_SPELLS BasePoints 2 + 1 = 3% ($s1), raid area aura (radius 100 yd). A grouped ally's cast speed multiplier goes 1.0 -> 1/1.03 = 0.970874 once 560541 is learned. Greatness 60229 (Strength +300, no crit, haste, Spirit or regen term) is the harmless self cast of both phases."
+    },
+    {
+      "spell": 560541,
+      "name": "Wonders of Time: an ungrouped ally gains nothing",
+      "kind": "metric_delta",
+      "variant": "stranger_none",
+      "label_suffix": "stranger_none",
+      "quote": "Increases the spell haste of all party and raid members by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 560541,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 10,
+        "grouped": false
+      },
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.0,
+      "tolerance": 0.0001,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "Same read on an ungrouped ally: 1.0 in both phases (party and raid condition)."
+    },
+    {
+      "spell": 560541,
+      "name": "Wonders of Time: no gain over Wrath of Air",
+      "kind": "metric_delta",
+      "variant": "wrath_first",
+      "label_suffix": "wrath_first",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60229,
+      "gate_spell": 560541,
+      "target": "caster",
+      "phase_auras": [
+        [
+          2895,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 0.952381,
+      "expected": 0.952381,
+      "tolerance": 0.0001,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "spell_group 2000182 holds 560541 and Wrath of Air Totem 2895 (aura 216, BasePoints 4 + 1 = 5%). 2895 is on the caster in both phases: 0.952381 (1/1.05) before and after learning 560541; a stacking server reads 1/(1.05 x 1.03) = 0.924642."
+    },
+    {
+      "spell": 560541,
+      "name": "Wonders of Time: Wrath of Air replaces it, not added",
+      "kind": "metric_delta",
+      "variant": "wonders_first",
+      "label_suffix": "wonders_first",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60229,
+      "gate_spell": 560541,
+      "gate_timing": "start",
+      "target": "caster",
+      "after_auras": [
+        [
+          2895,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 0.970874,
+      "expected": 0.952381,
+      "tolerance": 0.0001,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "560541 learned at the start: 0.970874 in the before phase; 2895 added after the trigger: 0.952381, only the larger of the two applies (a stacking server reads 0.924642)."
+    },
+    {
+      "spell": 574308,
+      "name": "Wand Expert: ranged attack power +100% of Spirit",
+      "kind": "metric_delta",
+      "variant": "rap_spirit",
+      "label_suffix": "rap_spirit",
+      "quote": "Increases your ranged attack power by $s1% of your Spirit",
+      "trigger_spell": 60229,
+      "gate_spell": 574308,
+      "target": "caster",
+      "metric": "ranged_attack_power",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 135,
+      "expected_gain": 135,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "574308 Effect[0] aura 212 MOD_RANGED_ATTACK_POWER_OF_STAT_PERCENT MiscValue 4 (Spirit) BasePoints 99 + 1 = 100% ($s1). Reference Spirit 135: ranged attack power gains 135 (tolerance 1 for the Spirit fraction). Greatness 60229 (Strength +300, no crit, haste, Spirit or regen term) is the harmless self cast of both phases."
+    },
+    {
+      "spell": 574308,
+      "name": "Wand Expert: hit rating +5% of Spirit",
+      "kind": "metric_delta",
+      "variant": "hit_spirit",
+      "label_suffix": "hit_spirit",
+      "quote": "and your hit rating by $s2% of your Spirit.",
+      "trigger_spell": 60229,
+      "gate_spell": 574308,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 7
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "expected_gain": 6,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "574308 Effect[1] aura 220 MOD_RATING_FROM_STAT MiscValue 224 (hit ratings 5, 6 and 7) MiscValueB 4 (Spirit) BasePoints 4 + 1 = 5% ($s2): 5% of 135 = 6.75, a whole rating of 6 (the 680390 haste_rating entry reads 13 for 13.5); tolerance 1. Spell hit rating 7 read; the class file's 10000 rating fixture is the floor. Greatness 60229 (Strength +300, no crit, haste, Spirit or regen term) is the harmless self cast of both phases."
+    },
+    {
+      "spell": 574312,
+      "name": "Infinite Guard: Temporal Swiftness melee haste doubled",
+      "kind": "effectiveness_delta",
+      "variant": "swiftness_effectiveness",
+      "label_suffix": "swiftness_effectiveness",
+      "quote": "Increases the effectiveness of your Temporal Resilience, Temporal Swiftness, and Temporal Restoration spells by $s1%",
+      "trigger_spell": 680390,
+      "gate_spell": 574312,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3200,
+      "expected": 3143.7344,
+      "expected_ratio": 0.982417,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Temporal Swiftness 680390 cast at the caster in both phases: Effect[0] aura 220 MiscValue 917504 (haste ratings 17, 18, 19), 10% of Spirit 135 = 13 rating (haste_rating entry), 27 with Infinite Guard 574312 (+100%, its haste_rating entry). Melee haste per rating point at level 60 for class 22: gtCombatRatings 10.0, gtOCTClassCombatRatingScalar 1.3, so 0.13% per point: 1.69% and 3.51%. Main-hand War Staff 2535, 3300 ms: attack time ratio after/before = 1.0169/1.0351 = 0.982417; tolerance 0.001 covers the whole-millisecond field."
+    },
+    {
+      "spell": 680390,
+      "name": "Temporal Swiftness: spell haste from 10% of Spirit",
+      "kind": "metric_delta",
+      "variant": "haste_cast_speed",
+      "label_suffix": "haste_cast_speed",
+      "quote": "increasing your spell haste by $s1% of your Spirit",
+      "trigger_spell": 680390,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.987167,
+      "tolerance": 0.0003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680390 cast in the after phase only: 13 spell haste rating (haste_rating entry), 0.1% per point at level 60 (gtCombatRatings 10.0, class scalar 1.0): 1.3%, cast speed multiplier 1/1.013 = 0.987167 (tolerance 0.0003)."
+    },
+    {
+      "spell": 806167,
+      "name": "Artificer's Empowerment: Spirit +8%",
+      "kind": "metric_delta",
+      "variant": "spirit_exact",
+      "label_suffix": "spirit_exact",
+      "quote": "Increases your Spirit by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 806167,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 135.0,
+      "expected": 145.8,
+      "expected_ratio": 1.08,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "806167 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE Spirit +8% ($s1): exact Spirit x 1.08 (before 135 is a floor; the racial percentage multiplies). Greatness 60229 (Strength +300, no crit, haste, Spirit or regen term) is the harmless self cast of both phases."
+    },
+    {
+      "spell": 807895,
+      "name": "Artificer's Empowerment rank 2: Spirit +16%",
+      "kind": "metric_delta",
+      "variant": "spirit_exact",
+      "label_suffix": "spirit_exact",
+      "quote": "Increases your Spirit by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 807895,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 135.0,
+      "expected": 156.6,
+      "expected_ratio": 1.16,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807895 aura 137 Spirit +16%: exact Spirit x 1.16. Greatness 60229 (Strength +300, no crit, haste, Spirit or regen term) is the harmless self cast of both phases."
+    },
+    {
+      "spell": 807896,
+      "name": "Artificer's Empowerment rank 3: Spirit +25%",
+      "kind": "metric_delta",
+      "variant": "spirit_exact",
+      "label_suffix": "spirit_exact",
+      "quote": "Increases your Spirit by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 807896,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 135.0,
+      "expected": 168.75,
+      "expected_ratio": 1.25,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807896 aura 137 Spirit +25%: exact Spirit x 1.25. Greatness 60229 (Strength +300, no crit, haste, Spirit or regen term) is the harmless self cast of both phases."
     }
   ],
   "player_observations": [],
