@@ -50,7 +50,7 @@ the ledger only. Server DBC set: Spell.dbc sha256 `4e4ed9ba...`. The audit merge
 | P-1: class-end pair | 20261208-134500, 20261208-135824 (3100 generated scenarios each, all passed) | 407 behaviour, 11 unproven |
 | R-1: unproven claims and flips | 20261208-144353 to -151226 (662 scenarios, five times, all passed) | the eleven claims (48, 88, 195, 288, 310, 313, 316, 319, 345, 376, 415) |
 | F-1 step 0: one thin label resized | 20261208-152158 to -153349 (390 scenarios, five times, all passed) | none moved; `705663 low_health_crit_30` at 280 parts |
-| I-4 (O-g review): claim 160 by a real cast | 20261208-162951 to -163253 (7 scenarios, five times, all passed) | none moved; `681110 magic_taken_cast` added to claim 160 |
+| I-4 (O-g review): claim 151 by a real cast | 20261208-162951 to -163253 (7 scenarios, five times, all passed) | none moved; `681110 magic_taken_cast` added to claim 151 |
 
 P-1 alone read 407 / 0 / 11. Seven claims lacked a landed hit at spell power after the `spell_bonus_data` rows of the
 branch (the earlier audits had kept a value verdict judged before those rows), three hit-ratio entries were sized
@@ -63,13 +63,13 @@ repository is the P-1 run 1 compare output (owner rule O-e).
 
 ## Re-auditable verdict set
 
-The set (guide 9.9) is not in the repository: it is 175 MB unpacked (the generated manifests alone are 158 MB), as for
-the Runemaster. It lives in `~/coa-resources/conformance-archives/stormbringer/` on the workstation; the owner copies
+The set (guide 9.9) is not in the repository: it is 251 MB unpacked (the two generated manifests alone are 129 MB),
+as for the Runemaster. It lives in `~/coa-resources/conformance-archives/stormbringer/` on the workstation; the owner copies
 the folder to the `conformance-archives/stormbringer/` folder of his USB coa-resources drive himself.
 
 | File | Bytes | SHA-256 | Contents |
 |---|---|---|---|
-| `stormbringer-final-verdict-set.tar.zst` | 1429342 | `8642579dbef54b45621d9bfc145e65d494a705f509abd44ee59832eb80ae169b` | `stormbringer-record/`: `p1/` the pair's two compare outputs, manifest and list; `r1/` and `f1/` the five reruns of each, manifests and lists; `stamps/` the twelve verify_all `report.json`; `audit/` `coverage.json` (P-1 alone) and `coverage-r1.json` (the record); `ledger/` the class file and ledger at `52382af552`; `manifests/` the full generation used by the audit; `plan/` the decisions log, P-1, R-1 and K-1 reports, mentor M-19, `cost.json`; `BUILD.txt`; `README.md` |
+| `stormbringer-final-verdict-set.tar.zst` | 1886600 | `153cba7053b3b3c36a720dac445f845440b71c8c131e6324785827492af4fc8f` | `stormbringer-record/`: `p1/` the pair's two compare outputs, manifest and list; `r1/` and `f1/` the five reruns of each, manifests and lists; `i4/` the five I-4 compare outputs (O-g review), manifest and list; `stamps/` the seventeen verify_all `report.json`; `audit/` `coverage.json` (P-1 alone), `coverage-r1.json` (the record before I-4) and `coverage-i4.json` (the record with the I-4 runs); `ledger/` the class file and ledger at `52382af552`; `ledger-i4/` the class file and ledger at `785549e6aa`; `manifests/` the full generations used by the audits; `plan/` the decisions log, P-1, R-1 and K-1 reports, mentor M-19, `cost.json`; `BUILD.txt`; `README.md` |
 
 `sha256sum -c stormbringer-final-verdict-set.tar.zst.sha256` from the folder checks it. Unpack with
 `zstd -dc stormbringer-final-verdict-set.tar.zst | tar -x` and run, from the repository root at `52382af552` or later
@@ -85,5 +85,7 @@ python -B apps/coa-gameplay-test/conformance/conformance.py audit --class 16 \
 ```
 
 It reproduces 418 claims, 418 behaviour, 0 data, 0 unproven (checked on 2026-12-08 from the unpacked archive).
-The archive predates the I-4 change of the O-g review (the `681110 magic_taken_cast` entry, its ledger label and the
-five I-4 compare outputs are not in it); the count is the same with or without them.
+The archive also holds the I-4 change of the O-g review (the `681110 magic_taken_cast` entry in `ledger-i4/`, its
+label and the five I-4 compare outputs in `i4/`); its own README gives the second audit command, which reproduces
+418 / 0 / 0 with that label ok (checked on 2026-12-08 from the repacked and unpacked archive). The count is the same
+with or without them.
