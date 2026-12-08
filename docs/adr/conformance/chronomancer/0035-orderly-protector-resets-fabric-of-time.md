@@ -4,7 +4,7 @@
 - Date: 2026-12-08
 - Mentor ruling: M-3-2 (confirmed defect, item F35, class code)
 - Claim: row 314, behaviour entries `806162 reset_forced`, `reset_zero_stacks`, `reset_charge`,
-  `reset_charge_zero_stacks`; the rate entry `806162 fabric_reset_rate` waits for tool T9
+  `reset_charge_zero_stacks`, `fabric_reset_rate`
 
 ## Context
 
@@ -39,5 +39,16 @@ held at the cast are still there after the cast completes.
   `reset_forced` 572361 cooldown 14494 ms without the talent, 0 with it at one stack, ok; `reset_zero_stacks` 14494 /
   14494 (a percent modifier leaves a 0 chance at 0), ok; `reset_charge` Timeblender's `572378` charges 1 / 1 (the
   second charge is given back) against `reset_charge_zero_stacks` 1 / 0, ok.
-- Pending: the rate at 10 stacks (`806162 fabric_reset_rate`, 20%) needs tool T9 (`cooldown_reset_rate`
-  `cast_target: "caster"`); Fabric of Time cannot be cast at the hostile dummy the kind uses today.
+- The rate at 10 stacks (`806162 fabric_reset_rate`, 20 %, tool T9 `cast_target: "caster"`, ADR 1670) read 0.4016
+  and 0.3962 in the I-10 pair. Cause: two `SMSG_CLEAR_COOLDOWN` of `806299` per reset, not two chances. `712444`
+  has MiscValueB 1, so `ResetAscensionCooldown` (`SpellEffects.cpp`) sends one packet from
+  `Player::RemoveSpellCooldown(806299, true)` and one more from `Player::RemoveCategoryCooldown(19)`, which sends one
+  for every spell of category 19, `806299` included; the kind counted one reset per packet. Every one of the 24
+  I-10 parts held an even packet count beyond the fixture resets (2^-24 with one packet per reset); halved, the pair
+  reads 4096 and 4041 resets in 20,400 casts (0.2008, 0.1981). The chance is applied once: `806162` has
+  SpellFamilyFlags 0, so `SpellInfo::IsAffected` gives the `704482` effect 1 modifier (mask word 1 `0x800`) no hold
+  on it and `ApplySpellMod` leaves the 2 x stacks amount unchanged. No server change; the entry sets
+  `clear_packets_per_reset` 2 (ADR 1674).
+- Prove `lh-a` runs 1 and 2: `fabric_reset_rate` 3954 and 4086 resets in 20,400 casts (0.1938, 0.2003, Wilson 0.9995
+  inside [0.18, 0.22]), ok; `reset_forced`, `reset_zero_stacks`, `reset_charge`, `reset_charge_zero_stacks` ok in
+  both runs.
