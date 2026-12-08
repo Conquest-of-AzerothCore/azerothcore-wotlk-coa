@@ -19,6 +19,7 @@
 #include "ArenaTeam.h"
 #include "ArenaTeamMgr.h"
 #include "BattlegroundAB.h"
+#include "BattlegroundABWinter.h"
 #include "BattlegroundAV.h"
 #include "BattlegroundBE.h"
 #include "BattlegroundCTF.h"
@@ -706,6 +707,7 @@ void BattlegroundMgr::LoadBattlegroundTemplates()
 {
     Ctf::Load();
     BattlegroundCTF::RegisterLoadedMaps();
+    BattlegroundABWinter::Register();
 
     uint32 oldMSTime = getMSTime();
 
