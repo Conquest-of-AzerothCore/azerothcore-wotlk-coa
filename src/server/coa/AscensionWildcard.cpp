@@ -2961,6 +2961,7 @@ RapidRoll RollRapidly(Tables const& tables, std::vector<Slot> const& slots, std:
             [&rapid](Entry const& candidate) { return candidate.EntryId == rapid.Rolled->EntryId; });
         if (desired(*entry))
         {
+            rapid.Rolled->Locked = true;
             rapid.StopCode = "STOP_RAPID_ROLLING_DESIRED_ENTRY_LEARNED";
             return rapid;
         }

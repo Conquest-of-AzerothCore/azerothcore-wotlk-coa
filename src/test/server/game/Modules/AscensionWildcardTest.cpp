@@ -535,6 +535,7 @@ TEST(AscensionWildcardTest, RapidRollsSpendAScrollPerRerollUntilADesiredEntryIsL
     RapidRoll const rapid = RollRapidly(tables, Abilities(4), 10, 0, { 5, { 103 }, {} }, { 0, 5, 0 }, Fixed(0), Any);
     ASSERT_TRUE(rapid.Rolled);
     EXPECT_EQ(rapid.Rolled->EntryId, 103u);
+    EXPECT_TRUE(rapid.Rolled->Locked);
     EXPECT_STREQ(rapid.StopCode, "STOP_RAPID_ROLLING_DESIRED_ENTRY_LEARNED");
     EXPECT_EQ(rapid.Spent, (std::vector<Scroll>{ SCROLL_ABILITIES, SCROLL_ABILITIES }));
     EXPECT_EQ(rapid.LastSkipped, 102u);
@@ -547,6 +548,7 @@ TEST(AscensionWildcardTest, RapidRollsStopOnAnEntryWithADesiredSpellTag)
     RapidRoll const rapid = RollRapidly(tables, Abilities(4), 10, 0, { 5, {}, { 23 } }, { 0, 5, 0 }, Fixed(0), Any);
     ASSERT_TRUE(rapid.Rolled);
     EXPECT_EQ(rapid.Rolled->EntryId, 102u);
+    EXPECT_TRUE(rapid.Rolled->Locked);
     EXPECT_STREQ(rapid.StopCode, "STOP_RAPID_ROLLING_DESIRED_ENTRY_LEARNED");
     EXPECT_EQ(rapid.Spent.size(), 1u);
 }
@@ -558,6 +560,7 @@ TEST(AscensionWildcardTest, RapidRollsKeepTheLastRollWhenTheCountScrollsOrPoolRu
     RapidRoll const counted = RollRapidly(tables, Abilities(4), 10, 0, request, { 0, 5, 0 }, Fixed(0), Any);
     EXPECT_EQ(counted.Rolled->EntryId, 103u);
     EXPECT_STREQ(counted.StopCode, "STOP_RAPID_ROLLING_COUNT_DEPLETED");
+    EXPECT_FALSE(counted.Rolled->Locked);
     EXPECT_EQ(counted.Spent.size(), 2u);
 
     RapidRoll const broke = RollRapidly(tables, Abilities(4), 10, 0, request, { 1, 0, 0 }, Fixed(0), Any);
