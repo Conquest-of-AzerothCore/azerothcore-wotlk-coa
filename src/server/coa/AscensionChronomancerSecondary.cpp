@@ -9,6 +9,7 @@
 #include "SpellScript.h"
 #include "WorldPacket.h"
 #include <algorithm>
+#include <cmath>
 #include <limits>
 #include <vector>
 
@@ -63,7 +64,9 @@ enum ChronomancerSecondarySpells : uint32
 
 enum ChronomancerHastedPeriodKeys : uint32
 {
-    HASTED_PERIOD_KEY = 1
+    HASTED_PERIOD_KEY = 1,
+    HASTED_FIRST_PERIOD_KEY = 2,
+    HASTED_PERIOD_STEP_KEY = 3
 };
 
 constexpr uint32 ChronomancerSpellFamily = 28;
@@ -766,6 +769,29 @@ int32 HastedPeriod(Unit const* caster, AuraEffect const* effect)
     return std::max(1, int32(amplitude * caster->GetFloatValue(UNIT_MOD_CAST_SPEED)));
 }
 
+void StartDecompositionSchedule(Aura* aura, AuraEffect* effect, int32 firstPeriod)
+{
+    int32 const lifespan = std::max(1, aura->GetMaxDuration());
+    int32 const steps = std::max(1, int32(std::lround(double(lifespan) / firstPeriod)));
+    aura->SetScriptValue(HASTED_FIRST_PERIOD_KEY, uint64(firstPeriod));
+    aura->SetScriptValue(HASTED_PERIOD_STEP_KEY, uint64(std::max(1, firstPeriod / steps)));
+    aura->SetScriptValue(HASTED_PERIOD_KEY, uint64(firstPeriod));
+    effect->ResetTicks();
+    effect->SetPeriodicTimer(firstPeriod);
+}
+
+int32 NextDecompositionPeriod(Aura const* aura, int32 tickElapsed)
+{
+    int64 const lifespan = aura->GetMaxDuration();
+    int32 const firstPeriod = int32(aura->GetScriptValue(HASTED_FIRST_PERIOD_KEY));
+    int32 const current = int32(aura->GetScriptValue(HASTED_PERIOD_KEY));
+    if (int64(tickElapsed) * 4 >= lifespan * 3)
+        return std::max(1, firstPeriod / 3);
+    if (int64(tickElapsed) * 2 >= lifespan)
+        return current;
+    return std::max(1, current - int32(aura->GetScriptValue(HASTED_PERIOD_STEP_KEY)));
+}
+
 class chronomancer_hasted_periods : public UnitScript
 {
 public:
@@ -774,13 +800,21 @@ public:
 
     void OnAuraApply(Unit*, Aura* aura) override
     {
-        if (!aura || !HasHastedPeriod(aura->GetId()))
+        if (!aura)
+            return;
+        bool const decomposition = IsDecomposition(aura->GetId());
+        if (!decomposition && !HasHastedPeriod(aura->GetId()))
             return;
         Unit* caster = aura->GetCaster();
         AuraEffect* effect = aura->GetEffect(EFFECT_0);
         if (!caster || !effect || effect->GetAuraType() != SPELL_AURA_PERIODIC_DAMAGE || effect->GetAmplitude() <= 0)
             return;
         int32 const period = HastedPeriod(caster, effect);
+        if (decomposition)
+        {
+            StartDecompositionSchedule(aura, effect, period);
+            return;
+        }
         bool const refreshed = aura->GetScriptValue(HASTED_PERIOD_KEY) != 0;
         aura->SetScriptValue(HASTED_PERIOD_KEY, uint64(period));
         effect->ResetTicks();
@@ -789,14 +823,22 @@ public:
 
     void ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32&, SpellInfo const* info) override
     {
-        if (!target || !attacker || !info || !HasHastedPeriod(info->Id))
+        if (!target || !attacker || !info)
+            return;
+        bool const decomposition = IsDecomposition(info->Id);
+        if (!decomposition && !HasHastedPeriod(info->Id))
             return;
         Aura* aura = target->GetAura(info->Id, attacker->GetGUID());
         AuraEffect* effect = aura ? aura->GetEffect(EFFECT_0) : nullptr;
         if (!effect || !aura->GetScriptValue(HASTED_PERIOD_KEY))
             return;
         int32 const overdue = effect->GetPeriodicTimer() - effect->GetAmplitude();
-        int32 const next = int32(aura->GetScriptValue(HASTED_PERIOD_KEY));
+        int32 next = int32(aura->GetScriptValue(HASTED_PERIOD_KEY));
+        if (decomposition)
+        {
+            next = NextDecompositionPeriod(aura, aura->GetMaxDuration() - aura->GetDuration() + overdue);
+            aura->SetScriptValue(HASTED_PERIOD_KEY, uint64(next));
+        }
         if (overdue + next > aura->GetDuration())
         {
             effect->SetPeriodicTimer(aura->GetDuration() + effect->GetAmplitude());

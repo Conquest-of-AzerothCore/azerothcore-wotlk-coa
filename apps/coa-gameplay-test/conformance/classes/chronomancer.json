@@ -1148,7 +1148,7 @@
     },
     {
       "spell": 802597,
-      "name": "Decomposition accelerates: the shortest gap between ticks is under the 4000 ms base period",
+      "name": "Decomposition accelerates: the shortest gap between ticks is T0 / 3 (1333 ms without haste)",
       "kind": "metric_delta",
       "variant": "decomp_accelerates",
       "label_suffix": "decomp_accelerates",
@@ -1161,11 +1161,9 @@
         "stream": "spell_damage",
         "target": "dummy"
       },
-      "before_expected": 4000,
-      "expected": 3000,
-      "after_at_least": 1,
-      "after_at_most": 3800,
-      "tolerance": 100,
+      "before_expected": 1333,
+      "expected": 1333,
+      "tolerance": 150,
       "wait_ms": 22000,
       "expire_ms": 500,
       "phase_auras": [
@@ -1177,11 +1175,171 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 802597 EffectAmplitude[0] = 4000 ms, DurationIndex 86 = 21000 ms; tooltip: accelerates as it reaches the full duration (issue #12294 is an observation). One cast, read after the 21000 ms duration: the shortest interval between two damage events of 802597 on the dummy must be at least 5 % under the base period of 4000 ms (3800 ms or less), the G-19 band, so tick jitter cannot count as acceleration. Spell penetration 823764 on the caster."
+      "observe_source": "Spell.dbc 802597 EffectAmplitude[0] 4000 ms, DurationIndex 86 = 21000 ms. Owner answer Q-ch-7 = A (class ADR 0020): first period T0 = 4000 ms x the caster cast speed read at the application, N = round(L / T0), the period drops by T0 / N after each tick while the tick is before L / 2, holds until 3 L / 4, then T0 / 3; constant amount per tick, no tick at 0 s, lifespan L kept. Without haste (L = 21000, T0 = 4000, N = 5, step 800): ticks at 4000, 7200, 9600, 11200, 12800, 14400, 16000, 17333, 18666 and 19999 ms, 10 instances, gaps 4000 down to 1333. One cast per phase, read after the duration: the shortest gap between two damage events of 802597 on the dummy is int(4000 / 3) = 1333 ms (live log 264: 1.3 s), tolerance 150 ms. Spell penetration 823764 on the caster."
     },
     {
       "spell": 802597,
-      "name": "Decomposition ticks more often under haste (count)",
+      "name": "Decomposition starts slowly: the first tick comes T0 = 4000 ms after the cast (longest gap)",
+      "kind": "metric_delta",
+      "variant": "decomp_first_gap",
+      "label_suffix": "decomp_first_gap",
+      "quote": "This damage is dealt slowly, and accelerates as it reaches the full duration.",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "metric": "event_first_ms",
+      "fields": {
+        "spell": 802597,
+        "stream": "spell_damage",
+        "target": "dummy",
+        "since_spell": 802597
+      },
+      "before_expected": 4000,
+      "expected": 4000,
+      "tolerance": 150,
+      "wait_ms": 22000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Owner answer Q-ch-7 = A (class ADR 0020): first period T0 = 4000 ms x the caster cast speed read at the application, N = round(L / T0), the period drops by T0 / N after each tick while the tick is before L / 2, holds until 3 L / 4, then T0 / 3; constant amount per tick, no tick at 0 s, lifespan L kept. Without haste (L = 21000, T0 = 4000, N = 5, step 800): ticks at 4000, 7200, 9600, 11200, 12800, 14400, 16000, 17333, 18666 and 19999 ms, 10 instances, gaps 4000 down to 1333. The time from the cast (instant, CastingTimeIndex 1) to the first damage event of 802597 on the dummy is T0 = 4000 ms, the longest gap of the schedule (live log 264: 3.9-4.0 s), tolerance 150 ms; no tick at 0 s."
+    },
+    {
+      "spell": 802597,
+      "name": "Decomposition deals 10 instances in its 21 s without haste",
+      "kind": "metric_delta",
+      "variant": "decomp_ticks",
+      "label_suffix": "decomp_ticks",
+      "quote": "This damage is dealt slowly, and accelerates as it reaches the full duration.",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802597,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 21500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Owner answer Q-ch-7 = A (class ADR 0020): first period T0 = 4000 ms x the caster cast speed read at the application, N = round(L / T0), the period drops by T0 / N after each tick while the tick is before L / 2, holds until 3 L / 4, then T0 / 3; constant amount per tick, no tick at 0 s, lifespan L kept. Without haste (L = 21000, T0 = 4000, N = 5, step 800): ticks at 4000, 7200, 9600, 11200, 12800, 14400, 16000, 17333, 18666 and 19999 ms, 10 instances, gaps 4000 down to 1333. Zero-haste control: 10 damage events of one cast (live log 264: 10 full instances in 21 s without a buff)."
+    },
+    {
+      "spell": 802597,
+      "name": "Decomposition deals the same amount on every tick (smallest tick 212)",
+      "kind": "metric_delta",
+      "variant": "decomp_tick_min",
+      "label_suffix": "decomp_tick_min",
+      "quote": "This damage is dealt slowly, and accelerates as it reaches the full duration.",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 802597,
+        "target": "dummy"
+      },
+      "before_expected": 212,
+      "expected": 212,
+      "tolerance": 0,
+      "wait_ms": 21500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 802597 EffectBasePoints[0] 201 + EffectDieSides[0] 1, EffectRealPointsPerLevel[0] 2.56617 from SpellLevel 56: 202 + 2.56617 x 4 = 212 per tick at level 60 (0 spell power). ADR 0020 changes the schedule, not the amount: the smallest and the largest (decomp_tick_max) of the 10 ticks of each cast are both 212, so the first and the last tick are equal. Spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 802597,
+      "name": "Decomposition deals the same amount on every tick (largest tick 212)",
+      "kind": "metric_delta",
+      "variant": "decomp_tick_max",
+      "label_suffix": "decomp_tick_max",
+      "quote": "This damage is dealt slowly, and accelerates as it reaches the full duration.",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 802597,
+        "target": "dummy"
+      },
+      "before_expected": 212,
+      "expected": 212,
+      "tolerance": 0,
+      "wait_ms": 21500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 802597 EffectBasePoints[0] 201 + EffectDieSides[0] 1, EffectRealPointsPerLevel[0] 2.56617 from SpellLevel 56: 202 + 2.56617 x 4 = 212 per tick at level 60 (0 spell power). ADR 0020 changes the schedule, not the amount: the smallest and the largest (decomp_tick_max) of the 10 ticks of each cast are both 212, so the first and the last tick are equal. Spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 802597,
+      "name": "A refreshed Decomposition restarts its schedule at T0 (first tick 4000 ms after the refresh)",
+      "kind": "metric_delta",
+      "variant": "decomp_refresh",
+      "label_suffix": "decomp_refresh",
+      "quote": "This damage is dealt slowly, and accelerates as it reaches the full duration.",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "metric": "event_first_ms",
+      "fields": {
+        "spell": 802597,
+        "stream": "spell_damage",
+        "target": "dummy",
+        "since_spell": 802597
+      },
+      "before_expected": 4000,
+      "expected": 4000,
+      "tolerance": 150,
+      "wait_ms": 5000,
+      "expire_ms": 17000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Owner answer Q-ch-7 = A (class ADR 0020): first period T0 = 4000 ms x the caster cast speed read at the application, N = round(L / T0), the period drops by T0 / N after each tick while the tick is before L / 2, holds until 3 L / 4, then T0 / 3; constant amount per tick, no tick at 0 s, lifespan L kept. A refresh re-reads the cast speed and restarts the schedule. First phase: one cast, first tick 4000 ms after it. Second phase: a first cast, 8000 ms later a second cast refreshes the aura (the old schedule would tick at 9600 ms, 1600 ms after the refresh); the first damage event after the refreshing cast comes T0 = 4000 ms after it. Tolerance 150 ms. expire_ms 17000 lets the first phase aura (21 s) expire.",
+      "setup_casts": [
+        802597
+      ],
+      "setup_wait_ms": 8000,
+      "setup_only_after": true
+    },
+    {
+      "spell": 802597,
+      "name": "Decomposition deals more instances under haste (count, T0 = 4000 ms x cast speed)",
       "kind": "metric_delta",
       "variant": "decomp_haste_count",
       "label_suffix": "decomp_haste_count",
@@ -1193,16 +1351,15 @@
         "spell": 802597,
         "target": "dummy"
       },
-      "before_expected": 5,
-      "expected": 11,
-      "after_at_least": 11,
+      "before_expected": 10,
+      "expected": 27,
       "tolerance": 0,
       "wait_ms": 21500,
       "expire_ms": 500,
       "after_auras": [
         [
           10033,
-          5,
+          4,
           "caster",
           "caster"
         ]
@@ -1216,7 +1373,34 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Decomposition 802597 lasts 21000 ms with a 4000 ms period: floor(21000 / 4000) = 5 ticks without haste. QA Test +100 Haste Rating 10033 (aura 189, misc 917504, haste ratings) at 5 stacks is set in the second phase only; the counter is cumulative over both casts, so at least 5 + 6 = 11 events must have been logged."
+      "observe_source": "Owner answer Q-ch-7 = A (class ADR 0020): first period T0 = 4000 ms x the caster cast speed read at the application, N = round(L / T0), the period drops by T0 / N after each tick while the tick is before L / 2, holds until 3 L / 4, then T0 / 3; constant amount per tick, no tick at 0 s, lifespan L kept. Without haste (L = 21000, T0 = 4000, N = 5, step 800): ticks at 4000, 7200, 9600, 11200, 12800, 14400, 16000, 17333, 18666 and 19999 ms, 10 instances, gaps 4000 down to 1333. QA Test +100 Haste Rating 10033 at 4 stacks in the second phase gives cast speed 0.714286 (entry decomp_haste_cast_speed, same run), chosen because round and floor of L / T0 agree there (21000 / 2857 = 7.35, N = 7): T0 = 2857, step 408, ticks at 2857, 5306, 7347, 8980, 10205, then 817 ms until 15924, then int(2857 / 3) = 952 ms: 17 instances (with 5 stacks round and floor differ by one instance). The counter is cumulative over both casts: 10 + 17 = 27."
+    },
+    {
+      "spell": 802597,
+      "name": "Haste fixture: QA Test +100 Haste Rating 10033 at 4 stacks sets the cast speed to 1 / 1.4",
+      "kind": "metric_delta",
+      "variant": "decomp_haste_cast_speed",
+      "label_suffix": "decomp_haste_cast_speed",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 60235,
+      "gate_spell": 60235,
+      "target": "caster",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.714286,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "after_auras": [
+        [
+          10033,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Fixture read for decomp_haste_count (ADR 0020): the caster cast_speed_multiplier (UNIT_MOD_CAST_SPEED) is 1.0 without the fixture and 1 / 1.4 = 0.714286 with QA Test +100 Haste Rating 10033 at 4 stacks (400 haste rating at level 60)."
     },
     {
       "spell": 802597,
