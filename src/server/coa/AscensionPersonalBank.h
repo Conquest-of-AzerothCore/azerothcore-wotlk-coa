@@ -44,6 +44,8 @@ namespace AscensionPersonalBank
     };
 
     [[nodiscard]] std::vector<StoredItem> StoredItems(Player const* player);
+
+    uint32 RefundStoredMoney();
 }
 
 #endif
