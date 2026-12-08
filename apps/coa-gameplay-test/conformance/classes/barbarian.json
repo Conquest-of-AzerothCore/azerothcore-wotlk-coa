@@ -6049,7 +6049,7 @@
       },
       "trials": 50,
       "expected_source": "707760 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE (misc 7) BasePoints 9 + 1 = +10% on class mask word 1 2 (Brutal Swing), word 0 268435456 (Smash 501034) (Spell.dbc).",
-      "parts": 130,
+      "parts": 211,
       "rate": "critical",
       "expected_points": 10,
       "expected": 1.0
@@ -12802,7 +12802,7 @@
       "quote": "increasing their Physical damage taken while below 35% health by $712681s1%",
       "cast_power": 100,
       "trials": 88,
-      "parts": 2,
+      "parts": 4,
       "target_health_pct": 30,
       "control": {
         "auras": [
