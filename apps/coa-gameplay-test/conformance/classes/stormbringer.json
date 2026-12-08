@@ -14845,6 +14845,58 @@
       "wait_ms": 400,
       "expire_ms": 25000,
       "observe_source": "Titanstorm 801869 Effect[0] PROC_TRIGGER_SPELL 801854 (ProcFlags 327680), whose Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 801847 (Arm of Thorim chain) BasePoints -1501 = -1500 ms ($/1000;801854S1 = 1.5 s) and Effect[1] the same on Lightning Cage 560030. Arm of Thorim 567520 has RecoveryTime 20000: a real Arm cast (Static 1, about 1020 ms cast), then Electrocute 1600 ms later (Electrocutioner 804592 held lifts the health gate), then a second Arm cast 19800 ms after the first: refused as not ready without the passive (the cooldown ends at 20000 ms or later), accepted with it (ends 18500 ms or later 19500)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800099,
+      "quote": "dealing",
+      "trigger_spell": 800099,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800099,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Ride the Lightning 800099 (the blink strikes the enemy in its path for the flat part at 0 spell power)",
+      "variant": "ride_hit",
+      "label_suffix": "ride_hit",
+      "expected": 745,
+      "after_at_least": 735,
+      "after_at_most": 770,
+      "observe_source": "Ride the Lightning 800099 Effect[2] SCHOOL_DAMAGE cone enemy: BasePoints 539 + DieSides 1 = 540, EffectRealPointsPerLevel 4.0 x (60 - SpellLevel 58) = +8: raw 548, times the class tuning 887004 (+36%) = 745; the band's top is raw x 1.40 = 767 (every Stormbringer landed-hit mean carries about +2% over the 1.36 model, an observation). 823764 removes the partial resist, 16255 -100% removes crits, Static 100 held for the 40 Static cost. The $SP*.5 half of the clause is the held ride_sp entry (fix-notes/06). Control (before) is the uncast read 0."
     }
   ],
   "player_observations": [],
