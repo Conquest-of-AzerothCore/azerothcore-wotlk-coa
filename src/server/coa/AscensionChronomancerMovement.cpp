@@ -27,7 +27,9 @@ enum ChronomancerMovement : uint32
     Rewind = 801294,
     RewindSlow = 572883,
     Backtrack = 706973,
-    WavesOfTimeKnockback = 802600
+    WavesOfTimeKnockback = 802600,
+    FrayMagic = 510236,
+    Frayed = 510237
 };
 
 bool CanRecordPosition(Unit* unit)
@@ -183,6 +185,21 @@ class spell_ascension_waves_of_time : public SpellScript
     }
 };
 
+class chronomancer_control_effects : public AllSpellScript
+{
+public:
+    chronomancer_control_effects() : AllSpellScript("chronomancer_control_effects",
+        {ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT}) { }
+
+    void OnSpellSuccessfulInterrupt(Spell* spell, Unit* target) override
+    {
+        if (spell->GetSpellInfo()->Id != FrayMagic || !target)
+            return;
+        if (Unit* caster = spell->GetCaster())
+            caster->CastSpell(target, Frayed, true);
+    }
+};
+
 class chronomancer_movement_contracts : public GlobalScript
 {
 public:
@@ -324,6 +341,7 @@ public:
 void AddSC_AscensionChronomancerMovement()
 {
     new chronomancer_movement_contracts();
+    new chronomancer_control_effects();
     new chronomancer_chronoglass_magnet();
     RegisterCreatureAI(npc_ascension_infinite_clone);
     RegisterCreatureAI(npc_ascension_unstable_chronoglass);

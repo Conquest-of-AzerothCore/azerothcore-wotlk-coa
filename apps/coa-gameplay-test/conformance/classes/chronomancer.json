@@ -14197,6 +14197,76 @@
     },
     {
       "spell": 510236,
+      "name": "Fray Magic: the silence 510237 is held 3500 ms after the interrupt",
+      "kind": "metric_delta",
+      "variant": "silence_held",
+      "label_suffix": "silence_held",
+      "quote": "Successfully interrupting an enemy will additionally silence them for $510237d.",
+      "trigger_spell": 510236,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 510237
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, Mechanic 26. 510237 Frayed (Effect[0] SPELL_AURA_MOD_SILENCE, DurationIndex 35 = 4000 ms, $510237d) is cast by chronomancer_control_effects on the unit a Fray Magic cast actually interrupted (class ADR 0024). The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) right before the cast (target_casts_before). 510237 is on the dummy 3500 ms after the instant cast.",
+      "target_casts_before": [
+        12051
+      ]
+    },
+    {
+      "spell": 510236,
+      "name": "Fray Magic: the silence 510237 is gone 4500 ms after the interrupt",
+      "kind": "metric_delta",
+      "variant": "silence_gone",
+      "label_suffix": "silence_gone",
+      "quote": "Successfully interrupting an enemy will additionally silence them for $510237d.",
+      "trigger_spell": 510236,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 510237
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, Mechanic 26. 510237 Frayed (Effect[0] SPELL_AURA_MOD_SILENCE, DurationIndex 35 = 4000 ms, $510237d) is cast by chronomancer_control_effects on the unit a Fray Magic cast actually interrupted (class ADR 0024). The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) right before the cast (target_casts_before). 510237 is gone 4500 ms after the instant cast, past its 4000 ms duration.",
+      "target_casts_before": [
+        12051
+      ]
+    },
+    {
+      "spell": 510236,
       "name": "Fray Magic: no silence without an interrupt",
       "kind": "metric_delta",
       "variant": "silence_none",
