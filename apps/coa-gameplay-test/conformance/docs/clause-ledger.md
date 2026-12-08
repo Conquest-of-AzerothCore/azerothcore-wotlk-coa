@@ -337,6 +337,11 @@ not in the table fails the whole run (`EvidenceError`, no default):
   "knock back", "knockback", ADR 1469; "knock away", ADR 1633; "drag", "drags", "dragged", "dragging", ADR 1506).
   `point_distance_2d` (the distance from a unit to a fixed point) is one as well, for a clause that promises a leap
   or a range ("leap", "range", "yd", ADR 0708).
+  `item_count` is promised by "create", "brew", "conjure" and "receive" (ADR 1642), `temporary_spell_replacement` by
+  "transform" (also the misspelt "tranform"), "replace" and "last ... consumed" (ADR 1642), `position_z` by "teleport"
+  and a knock-up: "knocked up", "into the air", "lift" (ADR 1642). A knock-back on a player is a client-simulated
+  packet: the server `position_z` of a player stays flat, so a player's knock-up is read through `server_packets`
+  and `server_packet_float` of opcode 239 (SMSG_MOVE_KNOCK_BACK), both events.
   `creature_type` (`Unit::GetCreatureType` of the read actor) is a state read for a clause that promises the type
   ("demon", "demons", "creature type", ADR 1507).
   `mana_regen` (the read actor's mana regeneration per second) is a state read for a clause that promises
