@@ -347,9 +347,14 @@
     "spell": 520045,
     "clause": "Successfully healing an ally in this way reduces the cooldown of Fortify Timeline by $520931s1%.",
     "labels": [
+      "520840 behaviour_metric_delta full_cut_1",
+      "520840 behaviour_metric_delta full_cut_3",
       "520045 effect_value 520931e0 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i3c-pair"
   },
   {
     "spell": 520164,
@@ -1716,9 +1721,15 @@
     "spell": 704490,
     "clause": "Mind Melt now also increases the target's periodic damage taken from you by $s1% per stack.",
     "labels": [
+      "704490 behaviour_metric_delta eot_amount",
+      "704490 behaviour_metric_delta eot_taken",
+      "704490 behaviour_metric_delta eot_other_caster",
       "704490 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i3c-pair + fb-eot"
   },
   {
     "spell": 706040,
@@ -2197,9 +2208,19 @@
     "spell": 707557,
     "clause": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
     "labels": [
+      "707557 behaviour_metric_delta bh_unmake_slowed",
+      "707557 behaviour_metric_delta bh_melt_slowed",
+      "707557 behaviour_metric_delta bh_shard_slowed",
+      "707557 behaviour_metric_delta bh_unmake_unslowed",
+      "707557 behaviour_metric_delta bh_timerend_slowed",
+      "707557 behaviour_metric_delta bh_shard_unslowed",
+      "707557 behaviour_metric_delta bh_shard_top_slowed",
       "707557 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i3c-pair + fd-707557-806312"
   },
   {
     "spell": 707656,
@@ -2350,9 +2371,13 @@
     "spell": 504575,
     "clause": "Mend an ally with magic bestowed upon you by the Bronze Dragonflight, healing them for ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} and granting you Sands of Time.",
     "labels": [
+      "504575 behaviour_hit_ratio sp_coefficient",
       "504575 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i3c-pair + fc-epoch-sp"
   },
   {
     "spell": 504575,
@@ -2523,8 +2548,13 @@
   {
     "spell": 572628,
     "clause": "$?s706109[\r\n\r\nExtends the duration of Accelerated Recovery by $/1000;804679s1 sec.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706109 behaviour_metric_delta rw_extend"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i3c-pair"
   },
   {
     "spell": 801304,
@@ -2629,7 +2659,6 @@
     "spell": 803897,
     "clause": "While active, your damage taken is reduced by $s1% but any direct damage taken may end the effect.",
     "labels": [
-      "803897 behaviour_metric_delta breaks_direct",
       "803897 behaviour_metric_delta holds_no_damage",
       "803897 effect_value e0 #3"
     ],
@@ -3562,13 +3591,22 @@
     "spell": 806312,
     "clause": "Using Unmake on an enemy affected by your Timerend now causes the enemy to erupt in a vortex of sand, dealing ${$806313m1+$806313ppl1)$SP*0.12} Chromatic Damage every $806313t1 sec to up to $806313i enemies for $806313d in an $806313a1 yd radius.",
     "labels": [
-      "806312 aura_amplitude_ms #0",
-      "806312 effect_value #1",
+      "806312 behaviour_metric_delta keeper_erupts",
+      "806312 behaviour_metric_delta keeper_no_timerend",
+      "806312 behaviour_metric_delta keeper_other_caster",
+      "806312 behaviour_metric_delta keeper_tick",
+      "806312 behaviour_metric_delta keeper_tick_sp",
+      "806312 behaviour_metric_delta keeper_cap",
+      "806312 behaviour_metric_delta keeper_cap_eight",
+      "806312 behaviour_metric_delta keeper_cap_three",
+      "806312 behaviour_metric_delta keeper_interval",
       "806312 spell_duration 806313 #2",
-      "806312 effect_radius 806313e0 #3",
-      "806312 effect_value #4"
+      "806312 effect_radius 806313e0 #3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i3c-pair + fd-707557-806312"
   },
   {
     "spell": 806315,
@@ -3695,8 +3733,16 @@
   {
     "spell": 807309,
     "clause": "Casting Correct the Mistake now grants 2 stacks of Endless Sands.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807309 behaviour_metric_delta stacks_0_allies",
+      "807309 behaviour_metric_delta stacks_1_allies",
+      "807309 behaviour_metric_delta stacks_2_allies",
+      "807309 behaviour_metric_delta stacks_3_allies"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i3c-pair"
   },
   {
     "spell": 807309,

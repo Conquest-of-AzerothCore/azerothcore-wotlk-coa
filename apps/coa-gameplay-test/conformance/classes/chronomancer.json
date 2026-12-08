@@ -7198,10 +7198,10 @@
     },
     {
       "spell": 520840,
-      "name": "Converge the Infinite (Fortify cooldown after Correct the Mistake, 1 allies, start of the cooldown)",
+      "name": "Converge the Infinite (Fortify cooldown after Correct the Mistake, 1 allies, share of the full cooldown)",
       "kind": "metric_delta",
-      "variant": "cut_start_1",
-      "label_suffix": "cut_start_1",
+      "variant": "full_cut_1",
+      "label_suffix": "full_cut_1",
       "quote": "Successfully healing an ally in this way reduces the cooldown of Fortify Timeline by $520931s1%.",
       "trigger_spell": 572360,
       "gate_spell": 520045,
@@ -7246,76 +7246,19 @@
         "spell": 807458
       },
       "before_expected": 54400,
-      "expected": 45967,
-      "tolerance": 1500,
+      "expected": 44800,
+      "tolerance": 700,
       "wait_ms": 4000,
       "expire_ms": 12000,
       "void_on_cast_failure": true,
-      "observe_source": "520931 Effect[0] 192 (percent cooldown cut) BasePoints 7 + 1 = 8% on the Fortify Timeline chain 804491 (misc), claim 33 is judged against the owner card Q-ch-2: MEASURED ONLY, the verdict of this entry is never a claim row. Fortify Timeline cast at t=0 (60000 ms cooldown), Correct the Mistake (2500 ms cast, +1000 ms with the Converge buff) cast 1600 ms later with 1 grouped ally(ies) in range, the cooldown read 500 ms after the cast: hypothesis 'remaining x 0.92 once per unit healed' = 54900 x 0.92^2 - 500 ms (the control reads the uncut cooldown)."
+      "observe_source": "520931 Effect[0] 192 BasePoints 7 + 1 = 8 % on Fortify Timeline 804491 (MiscValue; RecoveryTime 60000). Owner answer Q-ch-2 = B (2026-12-08): the cut is a share of the full cooldown; class ADR 0013 (lane FB) cuts 8 % of 60000 = 4800 ms per unit the buffed Correct the Mistake heals, the caster included (mentor's reading). Fortify Timeline at t=0, Correct the Mistake 1600 ms later with 1 grouped ally(ies) in range (2 units healed), the cooldown read 4000 ms after the cast: 54400 without the passive (lot H2 read 54385), 44800 = 54400 - 2 x 4800 with it. The remaining-cooldown reading (54900 x 0.92^2 - 500 = 45967) lies outside the tolerance. Replaces lot H2's cut_start/cut_half entries (remaining model; their half-time arms cast after the 10 s buff expired)."
     },
     {
       "spell": 520840,
-      "name": "Converge the Infinite (Fortify cooldown after Correct the Mistake, 1 allies, half of the cooldown)",
+      "name": "Converge the Infinite (Fortify cooldown after Correct the Mistake, 3 allies, share of the full cooldown)",
       "kind": "metric_delta",
-      "variant": "cut_half_1",
-      "label_suffix": "cut_half_1",
-      "quote": "Successfully healing an ally in this way reduces the cooldown of Fortify Timeline by $520931s1%.",
-      "trigger_spell": 572360,
-      "gate_spell": 520045,
-      "target": "caster",
-      "cast_power": 1376,
-      "ally_offsets": {
-        "ally": 3.0
-      },
-      "ally_arm": {
-        "allies": 1,
-        "ally_health": [
-          10000,
-          100000
-        ],
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "spell_heal_count",
-            "fields": {
-              "spell": 572360,
-              "target": "ally"
-            },
-            "before_expected": 1,
-            "expected": 2,
-            "tolerance": 0,
-            "source": "Correct the Mistake heals the first ally once per cast (running total 1 after the before cast, 2 after the after cast)"
-          }
-        ]
-      },
-      "setup_casts": [
-        807458
-      ],
-      "setup_target": "caster",
-      "setup_wait_ms": 29600,
-      "refill_power_after_setup_casts": {
-        "power": 0
-      },
-      "metric": "cooldown_ms",
-      "fields": {
-        "spell": 807458
-      },
-      "before_expected": 26400,
-      "expected": 22268,
-      "tolerance": 1500,
-      "wait_ms": 4000,
-      "expire_ms": 12000,
-      "void_on_cast_failure": true,
-      "observe_source": "520931 Effect[0] 192 (percent cooldown cut) BasePoints 7 + 1 = 8% on the Fortify Timeline chain 804491 (misc), claim 33 is judged against the owner card Q-ch-2: MEASURED ONLY, the verdict of this entry is never a claim row. Fortify Timeline cast at t=0 (60000 ms cooldown), Correct the Mistake (2500 ms cast, +1000 ms with the Converge buff) cast 29600 ms later with 1 grouped ally(ies) in range, the cooldown read 500 ms after the cast: hypothesis 'remaining x 0.92 once per unit healed' = 26900 x 0.92^2 - 500 ms (the control reads the uncut cooldown)."
-    },
-    {
-      "spell": 520840,
-      "name": "Converge the Infinite (Fortify cooldown after Correct the Mistake, 3 allies, start of the cooldown)",
-      "kind": "metric_delta",
-      "variant": "cut_start_3",
-      "label_suffix": "cut_start_3",
+      "variant": "full_cut_3",
+      "label_suffix": "full_cut_3",
       "quote": "Successfully healing an ally in this way reduces the cooldown of Fortify Timeline by $520931s1%.",
       "trigger_spell": 572360,
       "gate_spell": 520045,
@@ -7362,71 +7305,12 @@
         "spell": 807458
       },
       "before_expected": 54400,
-      "expected": 38830,
-      "tolerance": 1500,
+      "expected": 35200,
+      "tolerance": 700,
       "wait_ms": 4000,
       "expire_ms": 12000,
       "void_on_cast_failure": true,
-      "observe_source": "520931 Effect[0] 192 (percent cooldown cut) BasePoints 7 + 1 = 8% on the Fortify Timeline chain 804491 (misc), claim 33 is judged against the owner card Q-ch-2: MEASURED ONLY, the verdict of this entry is never a claim row. Fortify Timeline cast at t=0 (60000 ms cooldown), Correct the Mistake (2500 ms cast, +1000 ms with the Converge buff) cast 1600 ms later with 3 grouped ally(ies) in range, the cooldown read 500 ms after the cast: hypothesis 'remaining x 0.92 once per unit healed' = 54900 x 0.92^4 - 500 ms (the control reads the uncut cooldown)."
-    },
-    {
-      "spell": 520840,
-      "name": "Converge the Infinite (Fortify cooldown after Correct the Mistake, 3 allies, half of the cooldown)",
-      "kind": "metric_delta",
-      "variant": "cut_half_3",
-      "label_suffix": "cut_half_3",
-      "quote": "Successfully healing an ally in this way reduces the cooldown of Fortify Timeline by $520931s1%.",
-      "trigger_spell": 572360,
-      "gate_spell": 520045,
-      "target": "caster",
-      "cast_power": 1376,
-      "ally_offsets": {
-        "ally": 3.0,
-        "ally2": 4.0,
-        "ally3": 4.5
-      },
-      "ally_arm": {
-        "allies": 3,
-        "ally_health": [
-          10000,
-          100000
-        ],
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "spell_heal_count",
-            "fields": {
-              "spell": 572360,
-              "target": "ally"
-            },
-            "before_expected": 1,
-            "expected": 2,
-            "tolerance": 0,
-            "source": "Correct the Mistake heals the first ally once per cast (running total 1 after the before cast, 2 after the after cast)"
-          }
-        ]
-      },
-      "setup_casts": [
-        807458
-      ],
-      "setup_target": "caster",
-      "setup_wait_ms": 29600,
-      "refill_power_after_setup_casts": {
-        "power": 0
-      },
-      "metric": "cooldown_ms",
-      "fields": {
-        "spell": 807458
-      },
-      "before_expected": 26400,
-      "expected": 18771,
-      "tolerance": 1500,
-      "wait_ms": 4000,
-      "expire_ms": 12000,
-      "void_on_cast_failure": true,
-      "observe_source": "520931 Effect[0] 192 (percent cooldown cut) BasePoints 7 + 1 = 8% on the Fortify Timeline chain 804491 (misc), claim 33 is judged against the owner card Q-ch-2: MEASURED ONLY, the verdict of this entry is never a claim row. Fortify Timeline cast at t=0 (60000 ms cooldown), Correct the Mistake (2500 ms cast, +1000 ms with the Converge buff) cast 29600 ms later with 3 grouped ally(ies) in range, the cooldown read 500 ms after the cast: hypothesis 'remaining x 0.92 once per unit healed' = 26900 x 0.92^4 - 500 ms (the control reads the uncut cooldown)."
+      "observe_source": "520931 Effect[0] 192 BasePoints 7 + 1 = 8 % on Fortify Timeline 804491 (MiscValue; RecoveryTime 60000). Owner answer Q-ch-2 = B (2026-12-08): the cut is a share of the full cooldown; class ADR 0013 (lane FB) cuts 8 % of 60000 = 4800 ms per unit the buffed Correct the Mistake heals, the caster included (mentor's reading). Fortify Timeline at t=0, Correct the Mistake 1600 ms later with 3 grouped ally(ies) in range (4 units healed), the cooldown read 4000 ms after the cast: 54400 without the passive (lot H2 read 54385), 35200 = 54400 - 4 x 4800 with it. The remaining-cooldown reading (54900 x 0.92^4 - 500 = 38830) lies outside the tolerance. Replaces lot H2's cut_start/cut_half entries (remaining model; their half-time arms cast after the 10 s buff expired)."
     },
     {
       "spell": 520840,
@@ -9408,65 +9292,6 @@
           }
         ]
       }
-    },
-    {
-      "spell": 504575,
-      "name": "Epoch (the heal follows 0.5 of the spell power, times the class tuning)",
-      "kind": "hit_ratio",
-      "variant": "sp_slope",
-      "label_suffix": "sp_slope",
-      "quote": "healing them for ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)}",
-      "observe_spell": 504575,
-      "cast_power": 1376,
-      "learn": [
-        504575
-      ],
-      "critical": false,
-      "metric": "spell_heal_total",
-      "caster": "caster",
-      "target": "ally",
-      "target_health_pct": 50,
-      "ally_distance": 5,
-      "trials": 20,
-      "void_on_cast_failure": true,
-      "expected": 0.4,
-      "control": {
-        "auras": [
-          [
-            10030,
-            1
-          ]
-        ],
-        "aura_amounts": [
-          [
-            10030,
-            0,
-            1000
-          ]
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            10030,
-            1
-          ]
-        ],
-        "aura_amounts": [
-          [
-            10030,
-            0,
-            3000
-          ]
-        ]
-      },
-      "stat_slope": {
-        "stat": "spell_power",
-        "school": 4,
-        "coefficient": 0.4,
-        "source": "tooltip ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} of Epoch 504575 (Effect[0] SPELL_EFFECT_HEAL, SchoolMask 80 Frost and Arcane, spell power of the Frost school read): 0.5 of the spell power times the class tuning 887010 (x0.8 at level 60), so 0.4 heal per point; the QA Test +1000 SP aura 10030 (aura 345 flat spell power, all schools, which also feeds the healing bonus) sets it to 1000 (control) and 3000 (treatment); no Aeon, non-critical heals on a grouped ally at 50% health. Mentor M-1c-5 (lane F8 step 1): no spell_bonus_data row exists for the Epoch chain, so this entry is expected to alert until the coefficient row lands (F8 step 2)."
-      },
-      "expected_source": "tooltip ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} of Epoch 504575 (Effect[0] SPELL_EFFECT_HEAL, SchoolMask 80 Frost and Arcane, spell power of the Frost school read): 0.5 of the spell power times the class tuning 887010 (x0.8 at level 60), so 0.4 heal per point; the QA Test +1000 SP aura 10030 (aura 345 flat spell power, all schools, which also feeds the healing bonus) sets it to 1000 (control) and 3000 (treatment); no Aeon, non-critical heals on a grouped ally at 50% health. Mentor M-1c-5 (lane F8 step 1): no spell_bonus_data row exists for the Epoch chain, so this entry is expected to alert until the coefficient row lands (F8 step 2)."
     },
     {
       "spell": 504575,
