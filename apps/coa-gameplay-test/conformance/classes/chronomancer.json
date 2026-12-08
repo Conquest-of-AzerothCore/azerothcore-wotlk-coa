@@ -15434,6 +15434,51 @@
       "observe_source": "Spell.dbc 500116 Effect[0] aura 42 -> 704197 (StackAmount 4, $704197u), Effect[1] aura 42 -> 806201 (bonus hit); spell_proc 500116 (pending rev_20260918_31): wand hit on Wand of Time / Artificer's Wand, ProcFlags 256, Chance 100; rev_20261116_01 script spell_ascension_discovery: the bonus hit only at 3 stacks, consumed through 524963. One full Artificer's Wand cast 561357 (two wand attacks of 561064, 1000 ms apart); the stack count after it is the record (M-1-6: +1 stack per wand cast)."
     },
     {
+      "spell": 500116,
+      "name": "Discovery: three Artificer's Wand casts add three Discovery stacks and no bonus hit (one per cast)",
+      "kind": "metric_delta",
+      "variant": "disc_three_artificer",
+      "label_suffix": "disc_three_artificer",
+      "quote": "Casting Artificers's Wand and Wand of Time now grants Discovery for $704197d,",
+      "trigger_spell": 561357,
+      "gate_spell": 500116,
+      "setup_casts": [
+        561357,
+        561357
+      ],
+      "setup_wait_ms": 3500,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704197
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "learn": [
+        804478
+      ],
+      "observe_source": "Spell.dbc 500116 Effect[0] aura 42 -> 704197 (StackAmount 4, $704197u), Effect[1] aura 42 -> 806201 (bonus hit at 3 stacks, consumed through 524963). Class contract: Effect[0] is a dummy and the class cast hook grants one 704197 per completed Artificer's Wand 561357 or Wand of Time cast; a cast made at 3 stacks or more grants none and is the one whose wand hit consumes them (live log 83, 2026-08-02: 748 of 748 dose steps +1, gain at the cast instant). 704197 cleared before each phase, then two setup Artificer's Wand casts and the trigger cast, 3500 ms apart (two wand attacks of 561064 each): 0 without the talent, 3 with it (the third cast makes the third stack and does not consume it)."
+    },
+    {
       "spell": 704197,
       "name": "Discovery: at 2 stacks the next Wand of Time deals no bonus hit",
       "kind": "metric_delta",
@@ -17429,7 +17474,7 @@
     },
     {
       "spell": 706130,
-      "name": "Splitting Time: Crystal Cannon strikes 2 additional nearby enemies (probe: hits of 560134)",
+      "name": "Splitting Time: each Crystal Cannon attack strikes the target and 2 additional nearby enemies (hits of 560134 summed over the dummies)",
       "kind": "metric_delta",
       "variant": "st_targets",
       "label_suffix": "st_targets",
@@ -17444,7 +17489,8 @@
       "measure_actor": "caster",
       "metric": "spell_damage_count",
       "fields": {
-        "spell": 560134
+        "spell": 560134,
+        "target": "dummy"
       },
       "before_expected": 2,
       "expected": 8,
@@ -17456,6 +17502,7 @@
         4.0,
         5.0
       ],
+      "area_sum": true,
       "phase_auras": [
         [
           823764,
@@ -17465,7 +17512,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806216 (Wand Mastery, learned in both phases, its roll forced on a Wand of Time) Effect[0] aura 42 -> 704481 (Crystal Cannon: 560134 every 500 ms, two attacks); 706130 Effect[0] aura 107 misc 17 (SPELLMOD_JUMP_TARGETS) BasePoints 1 + 1 = +2 ($s1) on class mask word 2 4096 (560134). The hits of 560134 on every enemy are counted, cumulative over the phases; the expected 8 (2 + 2 x 3) is the probe of 'each attack strikes the target and 2 additional enemies'."
+      "observe_source": "Spell.dbc 806216 (Wand Mastery, learned in both phases, its roll forced on a Wand of Time) Effect[0] aura 42 -> 704481 (Crystal Cannon: 560134 every 500 ms, two attacks); 706130 Effect[0] aura 107 misc 17 (SPELLMOD_JUMP_TARGETS) BasePoints 1 + 1 = +2 ($s1) on class mask word 2 4096 (560134, EffectChainTarget 0). The hits of 560134 are read on the dummy and on each area dummy and summed, cumulative over the phases: 2 before (2 attacks x 1 target), 2 + 6 after (2 attacks x 3 targets: the target and $s1 = 2 additional)."
     },
     {
       "spell": 520386,

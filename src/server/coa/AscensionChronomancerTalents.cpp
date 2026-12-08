@@ -44,13 +44,20 @@ enum ChronomancerTalentSpells : uint32
     SPELL_THE_VAST_INFINITE = 706083,
     SPELL_THE_VAST_INFINITE_SHARE = 707600,
     SPELL_THE_VAST_INFINITE_HEAL = 707601,
+    SPELL_DISCOVERY = 500116,
     SPELL_DISCOVERY_STACK = 704197,
     SPELL_DISCOVERY_CONSUME = 524963,
-    SPELL_THE_BIEKO_EFFECT_CUT = 707312
+    SPELL_THE_BIEKO_EFFECT_CUT = 707312,
+    SPELL_RESONANCE = 706079,
+    SPELL_RESONANCE_HASTEN_CUT = 570084,
+    SPELL_CRYSTAL_CANNON = 704481,
+    SPELL_CRYSTAL_CANNON_DAMAGE = 560134
 };
 
 constexpr uint32 TimeguardHeavyHitPercent = 20;
 constexpr uint8 DiscoveryEmpoweredStacks = 3;
+constexpr uint32 WandOfTimeFamilyFlag1 = 0x00100000;
+constexpr uint32 ArtificersWandCastFamilyFlag2 = 0x00000400;
 constexpr uint16 AscensionReduceRemainingCooldownPctEffect = 192;
 
 bool IsAeonActivation(uint32 id)
@@ -336,11 +343,13 @@ class spell_ascension_discovery : public AuraScript
     bool HasEmpoweredDiscovery(AuraEffect const*, ProcEventInfo&)
     {
         Aura const* stacks = GetTarget()->GetAura(SPELL_DISCOVERY_STACK, GetTarget()->GetGUID());
-        return stacks && stacks->GetStackAmount() >= DiscoveryEmpoweredStacks;
+        return GetAura()->GetScriptValue(SPELL_DISCOVERY_STACK) && stacks &&
+            stacks->GetStackAmount() >= DiscoveryEmpoweredStacks;
     }
 
     void ConsumeDiscovery(AuraEffect const*, ProcEventInfo&)
     {
+        GetAura()->SetScriptValue(SPELL_DISCOVERY_STACK, 0);
         GetTarget()->CastSpell(GetTarget(), SPELL_DISCOVERY_CONSUME, true);
     }
 
@@ -443,6 +452,34 @@ class spell_ascension_the_vast_infinite : public AuraScript
     }
 };
 
+bool IsDiscoveryWandCast(SpellInfo const* info)
+{
+    return (info->SpellFamilyFlags[1] & WandOfTimeFamilyFlag1) ||
+        (info->SpellFamilyFlags[2] & ArtificersWandCastFamilyFlag2);
+}
+
+void GrantDiscovery(Player* player)
+{
+    Aura* talent = player->GetAura(SPELL_DISCOVERY, player->GetGUID());
+    if (!talent)
+        return;
+    Aura const* stacks = player->GetAura(SPELL_DISCOVERY_STACK, player->GetGUID());
+    bool const empowered = stacks && stacks->GetStackAmount() >= DiscoveryEmpoweredStacks;
+    talent->SetScriptValue(SPELL_DISCOVERY_STACK, empowered ? 1 : 0);
+    player->CastSpell(player, SPELL_DISCOVERY_STACK, true);
+}
+
+void RollResonance(Player* player)
+{
+    Aura const* talent = player->GetAura(SPELL_RESONANCE, player->GetGUID());
+    if (!talent)
+        return;
+    float chance = float(talent->GetSpellInfo()->ProcChance);
+    player->ApplySpellMod(SPELL_RESONANCE, SPELLMOD_CHANCE_OF_SUCCESS, chance);
+    if (roll_chance_f(chance))
+        player->CastSpell(player, SPELL_RESONANCE_HASTEN_CUT, true);
+}
+
 class chronomancer_talent_casts : public AllSpellScript
 {
 public:
@@ -458,6 +495,11 @@ public:
             player->CastSpell(player, SPELL_ROLL_BACK_COST, true);
             return;
         }
+        if (!spell->IsTriggered() && IsDiscoveryWandCast(info))
+            GrantDiscovery(player);
+        if ((!spell->IsTriggered() && (info->SpellFamilyFlags[2] & ArtificersWandCastFamilyFlag2)) ||
+            info->Id == SPELL_CRYSTAL_CANNON)
+            RollResonance(player);
         if (spell->HasTriggeredCastFlag(TRIGGERED_IGNORE_GCD) || !IsAeonActivation(info->Id))
             return;
         if (player->HasAura(SPELL_SHIMMERING_SHARD))
@@ -501,6 +543,27 @@ public:
     }
 };
 
+constexpr uint32 SplittingTime = 706130;
+constexpr uint32 CrystalCannonDamageFamilyFlag2 = 0x00001000;
+
+void ApplySplittingTimeTargetContract(SpellInfo* info)
+{
+    if (info->Id != SplittingTime)
+        return;
+
+    SpellEffectInfo& effect = info->Effects[EFFECT_0];
+    if (!effect.IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) || effect.MiscValue != SPELLMOD_JUMP_TARGETS ||
+        effect.SpellClassMask != flag96(0, 0, CrystalCannonDamageFamilyFlag2))
+    {
+        LOG_ERROR("coa", "Skipped unexpected Splitting Time record {}", info->Id);
+        return;
+    }
+
+    SpellInfo const* cannon = sSpellMgr->GetSpellInfo(SPELL_CRYSTAL_CANNON_DAMAGE);
+    if (cannon && !cannon->Effects[EFFECT_0].ChainTarget)
+        ++effect.BasePoints;
+}
+
 constexpr uint32 BlackHoleRank1 = 707557;
 constexpr uint32 BlackHoleRank2 = 707743;
 constexpr uint32 MeltRealityAndUnmakeFamilyFlags1 = 512 | 33554432;
@@ -537,6 +600,7 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
     if (info->SpellFamilyName != 28)
         return;
     ApplyBlackHoleSlowedDamageContract(info);
+    ApplySplittingTimeTargetContract(info);
     if (info->Id == SPELL_ROLL_BACK)
     {
         info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DISPEL;
@@ -548,6 +612,18 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
     if (info->Id == SPELL_TIME_SKIP)
     {
         info->ProcFlags = 0;
+        info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_DUMMY;
+        info->Effects[EFFECT_0].TriggerSpell = 0;
+    }
+    if (info->Id == SPELL_DISCOVERY && info->Effects[EFFECT_0].IsAura(SPELL_AURA_PROC_TRIGGER_SPELL) &&
+        info->Effects[EFFECT_0].TriggerSpell == SPELL_DISCOVERY_STACK)
+    {
+        info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_DUMMY;
+        info->Effects[EFFECT_0].TriggerSpell = 0;
+    }
+    if (info->Id == SPELL_RESONANCE && info->Effects[EFFECT_0].IsAura(SPELL_AURA_PROC_TRIGGER_SPELL) &&
+        info->Effects[EFFECT_0].TriggerSpell == SPELL_RESONANCE_HASTEN_CUT)
+    {
         info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_DUMMY;
         info->Effects[EFFECT_0].TriggerSpell = 0;
     }
