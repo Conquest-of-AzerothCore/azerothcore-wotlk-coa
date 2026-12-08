@@ -435,11 +435,10 @@ def cooldown_reset_rate_pooled_verdict(base: Verdict, runs: list[Run], model: di
         control = (f'exactly one packet per fixture reset in the control ({fixtures["control"] * len(runs):g}), '
                    f'{fixtures["treatment"] * len(runs):g} fixture packets subtracted with the talent'
                    if fixtures['control'] else 'no reset in the control')
-        if per_reset > 1:
-            control += f'; {per_reset} clear-cooldown packets per reset'
+        packets = f'; {per_reset} clear-cooldown packets per reset' if per_reset > 1 else ''
         return replace(base, status=status, measured=events / trials if trials > 0 else None, expected=expected,
                        low=low, high=high, detail={'resets': events, 'hits': trials},
-                       explanation=f'{control} ({values["control hits"]:g} hits); {events:g} resets in '
+                       explanation=f'{control} ({values["control hits"]:g} hits){packets}; {events:g} resets in '
                                    f'{trials:g} hits with the talent' + (f' over {len(runs)} pooled parts'
                                                                           if len(runs) > 1 else '') + f': {why}')
     ctrl_trials = values['control hits']
