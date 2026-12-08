@@ -1,10 +1,10 @@
-# ADR 1642 — `power_term_direction` dummy distance
+# ADR 1650 — `power_term_direction` dummy distance
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08
 - **Decided by:** Barbarian conformance cycle 2, tool lane TL-D item T-m11-1 (row 106, mentor M-11-5); shared tool
   change under O-12
-- **Extends:** the `power_term_direction` kind (B-PTD, mentor D-94, ADR 1269 and 1620)
+- **Extends:** the `power_term_direction` kind (B-PTD, mentor D-94, ADR 1269 and 1641)
 
 ## Context
 

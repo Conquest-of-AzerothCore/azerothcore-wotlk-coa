@@ -1,4 +1,4 @@
-# ADR 1634 — `debuff_resist_rate`: diminishing returns cleared between strikes
+# ADR 1647 — `debuff_resist_rate`: diminishing returns cleared between strikes
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

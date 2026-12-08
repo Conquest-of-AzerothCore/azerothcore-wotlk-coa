@@ -42,7 +42,7 @@ Options for a trigger with a cooldown and a percent cost (ADR 1192, provisional)
 - `trial_casts`: the trials are the trigger's completed casts (`spell_cast_count`), for a handler that rolls on the
   cast, hit or not.
 
-- `prime_casts` and `prime_wait_ms` (ADR 1633, provisional): a non-empty list of distinct spell ids other than the
+- `prime_casts` and `prime_wait_ms` (ADR 1646, provisional): a non-empty list of distinct spell ids other than the
   trigger, and a positive wait. Before every trigger cast (control and treatment) the harness resets each prime's
   cooldown and the caster casts it at the dummy, `prime_wait_ms` after the previous step, then the power and aura
   refills and the trigger follow; the primes are learned with the trigger. Use it for a handler that resets only a

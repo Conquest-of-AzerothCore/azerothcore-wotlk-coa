@@ -2616,7 +2616,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "t3-2-520541",
-    "reason": "T3-2 (ADR 1617): 520541 hit_mean ok in both runs (102.04 and 102.07 against 102.48; untokened_weapon_flats adds Effect[0] 1 point inside the 125%; flat-first order, Q-bb-10 open, the percent-first order moves the model by 0.25). Needs 520541 in extra_spells (server-code citation, no combat-log event)."
+    "reason": "T3-2 (ADR 1638): 520541 hit_mean ok in both runs (102.04 and 102.07 against 102.48; untokened_weapon_flats adds Effect[0] 1 point inside the 125%; flat-first order, Q-bb-10 open, the percent-first order moves the model by 0.25). Needs 520541 in extra_spells (server-code citation, no combat-log event)."
   },
   {
     "spell": 707661,
@@ -2930,7 +2930,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "t33",
-    "reason": "T3-3 with the new metric_delta option enemy_cast_before_trigger (ADR 1622, commit 02d2d433b5): a PvP-flagged enemy mage starts Frostbolt 116 (1300 ms, InterruptFlags 15) at the caster, Ancestral Strike 802450 lands 800 ms into it; cast_pushback_ms (enemy cumulative pushback, SMSG_SPELL_DELAYED) read 500 without the Spirit and 1100 after a real cast of 712467, a gain of 600 = 500 x 1.20, ok in both runs (tolerance 0)."
+    "reason": "T3-3 with the new metric_delta option enemy_cast_before_trigger (ADR 1643, commit 02d2d433b5): a PvP-flagged enemy mage starts Frostbolt 116 (1300 ms, InterruptFlags 15) at the caster, Ancestral Strike 802450 lands 800 ms into it; cast_pushback_ms (enemy cumulative pushback, SMSG_SPELL_DELAYED) read 500 without the Spirit and 1100 after a real cast of 712467, a gain of 600 = 500 x 1.20, ok in both runs (tolerance 0)."
   },
   {
     "spell": 712467,
@@ -4216,7 +4216,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "t7",
-    "reason": "T7 (ADR 1619): a grouped mage ally (ally_player class 8, mana 0) uses the caster's keg and gets one 572066 mana energize (keg_ally_mana 0 -> 1, ok in both runs); the health half is lot S2's keg_ally_heal (controller: confirm its current verdict; keg_lasts can join for $d). The unmodelled readback 804748 aura_duration_ms #0 is dropped (the keg is a gameobject, not an aura). The duration claim joins through lot S2 keg_lasts (prove f1, ok in both runs); keg_ally_heal is lot S2 f1 as well."
+    "reason": "T7 (ADR 1640): a grouped mage ally (ally_player class 8, mana 0) uses the caster's keg and gets one 572066 mana energize (keg_ally_mana 0 -> 1, ok in both runs); the health half is lot S2's keg_ally_heal (controller: confirm its current verdict; keg_lasts can join for $d). The unmodelled readback 804748 aura_duration_ms #0 is dropped (the keg is a gameobject, not an aura). The duration claim joins through lot S2 keg_lasts (prove f1, ok in both runs); keg_ally_heal is lot S2 f1 as well."
   },
   {
     "spell": 804748,
@@ -4318,7 +4318,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c2-tl-e",
-    "reason": "Ale of The God-King 573064 on the Ancestor: the learned arm recasts the block (attack_power_arms recast, ADR 1644) with the Barbarian at 379 attack power and at 1379: ale_ap ok in both runs (after 92 / 101, learned high 302 / 302, +~200 per +1000 AP, the code 0.2), ale_hits ok in both runs (10, 9). Controller decision C-115: the claim is the direction of the attack power scaling (M-14); partial resists lower single hits and can only raise a false alert."
+    "reason": "Ale of The God-King 573064 on the Ancestor: the learned arm recasts the block (attack_power_arms recast, ADR 1652) with the Barbarian at 379 attack power and at 1379: ale_ap ok in both runs (after 92 / 101, learned high 302 / 302, +~200 per +1000 AP, the code 0.2), ale_hits ok in both runs (10, 9). Controller decision C-115: the claim is the direction of the attack power scaling (M-14); partial resists lower single hits and can only raise a false alert."
   },
   {
     "spell": 573064,
@@ -4383,7 +4383,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "t4",
-    "reason": "T4 (ADR 1621, new kind regen_tick_ratio): a grouped ally holds 805843 after a real Ramhorn Rage cast (0 -> 1), and the caster's out-of-combat regeneration tick is 13 without 805843, 27 with it, 13 after it, inside [26, 27] for x2.0 (05843s3 = 100) with the tick's truncation; ok in both runs."
+    "reason": "T4 (ADR 1642, new kind regen_tick_ratio): a grouped ally holds 805843 after a real Ramhorn Rage cast (0 -> 1), and the caster's out-of-combat regeneration tick is 13 without 805843, 27 with it, 13 after it, inside [26, 27] for x2.0 (05843s3 = 100) with the tick's truncation; ok in both runs."
   },
   {
     "spell": 805804,
@@ -4755,7 +4755,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "t1b (bleed_rap_slope), t6 (bleed_total)",
-    "reason": "T1 (ADR 1618) + T6 (no tool change: the tooltip reader resolves $<scalingbp>, 0.9874 at level 60): bleed_rap_slope ok in both runs (+116 per tick for +2000 ranged attack power against 0.055 x 2000 x 1.06 = 116.6); bleed_total ok in both runs (693 = 3 x 231 against the tooltip 655.24 x 1.06 = 694.55, within 3.5); the unmodelled passive readback 805997 effect_value 804143e0 is dropped (passive spell is never cast)."
+    "reason": "T1 (ADR 1639) + T6 (no tool change: the tooltip reader resolves $<scalingbp>, 0.9874 at level 60): bleed_rap_slope ok in both runs (+116 per tick for +2000 ranged attack power against 0.055 x 2000 x 1.06 = 116.6); bleed_total ok in both runs (693 = 3 x 231 against the tooltip 655.24 x 1.06 = 694.55, within 3.5); the unmodelled passive readback 805997 effect_value 804143e0 is dropped (passive spell is never cast)."
   },
   {
     "spell": 806228,

@@ -59,7 +59,7 @@ Options (ADR 1269; without them the scenario, model and verdict text stay byte-i
   the start, and `cast_power` is required and must pay both flat costs. It refuses `talent`, `hit_spell` and
   `sample`. The alert texts name the control spell and the cast spell instead of the passive.
 - `hit_spell`: the spell whose non-critical damage on the dummy is read (default `cast_spell`).
-- `dummy_distance` (ADR 1642, provisional): the dummy stands this many yards from the caster (a number above 0 and at
+- `dummy_distance` (ADR 1650, provisional): the dummy stands this many yards from the caster (a number above 0 and at
   most 100, the `metric_delta` limit) instead of the default 3, for a cast spell with a minimum range; the contract
   says "at the dummy N yd away". Refused with `sample: "absorb"` (that cast is on the caster).
 - `cast_power`: the caster's power of the cast spell's type is set to this value before each cast (refused below its
@@ -72,7 +72,7 @@ Options (ADR 1269; without them the scenario, model and verdict text stay byte-i
   gone after the strike and the strike logged once; the model metric is `spell_absorb_total`. The strike must exceed
   the largest barrier (state the margin in the entry); an unbroken barrier is no sample. It proves the direction only,
   not that the barrier absorbs damage.
-- `sample: "heal"` (ADR 1620, provisional): the hit spell (`hit_spell`, default `cast_spell`) carries
+- `sample: "heal"` (ADR 1641, provisional): the hit spell (`hit_spell`, default `cast_spell`) carries
   `SPELL_EFFECT_HEAL` or `SPELL_AURA_PERIODIC_HEAL`; `cast_spell` is cast on the caster, and each cast reads the hit
   spell's `spell_heal_total` and `spell_heal_count` on the caster with `critical: false`. The sample of a cast is its
   healing over its non-critical heals since the previous cast (the mean non-critical heal of that cast), so a heal over
@@ -86,8 +86,8 @@ Felsworn (ADR 1269): Felcaked Blades 574145 and Felblade 574146 on Sargeron Smit
 808303) and Fel Fireball 801312, +300 Agility with the attack power held equal; Pure Hatred 803478 on Hateforged
 Barrier 707527 with Infernal Constitution 805256, Ray of Pain 54416 and Full Heal 17683.
 
-Barbarian (ADR 1620): Brutal Form 705235 on Born in Blood 560521 (`sample: "heal"`), +300 Agility with the attack
-power held equal (530003 and 9141). Power Tosser 570242 on Throw Weapon 572614 (ADR 1642): `dummy_distance` 15, since
+Barbarian (ADR 1641): Brutal Form 705235 on Born in Blood 560521 (`sample: "heal"`), +300 Agility with the attack
+power held equal (530003 and 9141). Power Tosser 570242 on Throw Weapon 572614 (ADR 1650): `dummy_distance` 15, since
 Throw Weapon's range is 5 to 30 yd (SpellRange 54).
 
 Guardian (ADR 1540): Footman's Call 705376 on Pulverize 800311, QA Test +100 Block Value 10037 at 10 stacks (+1000

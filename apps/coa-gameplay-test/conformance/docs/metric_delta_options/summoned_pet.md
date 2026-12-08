@@ -13,7 +13,7 @@
 | `pet_attack_ms` | `null` | After a trigger cast (required there, refused under `attack_swings`): the attack time |
 | `pet_attack_in_before` | `true` | After a trigger cast: also send the pet in the control phase |
 | `pet_auras` | `[]` | `[spell, stacks]` pairs (stacks 1..255) set once on the pet after the summon (ADR 1609) |
-| `pet_health` | `null` | `[value]` or `[value, maximum]` set on the pet in each phase, before the trigger (ADR 1641) |
+| `pet_health` | `null` | `[value]` or `[value, maximum]` set on the pet in each phase, before the trigger (ADR 1649) |
 
 The summon steps go after the learns that follow the base steps, so the passives an entry learns are known when the pet
 is raised; a gate learned between the phases is not. After the summon the pet is set passive (stance 0) and its autocast

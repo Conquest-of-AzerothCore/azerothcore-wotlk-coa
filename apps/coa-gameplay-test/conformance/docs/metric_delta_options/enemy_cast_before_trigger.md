@@ -1,4 +1,4 @@
-# Enemy cast before trigger (`metric_delta` `enemy_cast_before_trigger`, ADR 1622, provisional)
+# Enemy cast before trigger (`metric_delta` `enemy_cast_before_trigger`, ADR 1643, provisional)
 
 `enemy_cast_before_trigger` is `{"spell": id, "lead_ms": n}` for an entry whose trigger strikes the enemy player
 (`target: "enemy"`, no `attack_swings`, no `trigger_item`). The enemy learns `spell` once, before the first trigger

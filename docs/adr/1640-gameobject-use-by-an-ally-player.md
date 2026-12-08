@@ -1,4 +1,4 @@
-# ADR 1619 — `use_gameobject_after` accepts an `ally_player` user
+# ADR 1640 — `use_gameobject_after` accepts an `ally_player` user
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

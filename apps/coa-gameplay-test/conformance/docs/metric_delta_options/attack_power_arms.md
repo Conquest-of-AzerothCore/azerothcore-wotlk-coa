@@ -1,4 +1,4 @@
-# Attack power arms (`metric_delta` `attack_power_arms`, ADR 1284 and 1644, provisional)
+# Attack power arms (`metric_delta` `attack_power_arms`, ADR 1284 and 1652, provisional)
 
 `attack_power_arms` is `{"aura": A, "wait_ms": W, "source": text}`, with an optional `"recast": true`, on a plain
 learned-contrast entry (gate learned between the phases, no `setup_only_after`, swings, expiry read, phase power, gain,
@@ -16,7 +16,7 @@ Without `recast` the metric is a state (Armor, a resistance, a stat, an aura amo
 `spell_cast_count`, `spell_go_count`) is refused: no event enters between the two reads of an arm, so the high read
 would repeat the low one.
 
-`recast` (ADR 1644) is for a hit that reads attack power when it lands, such as a pet proc. It needs
+`recast` (ADR 1652) is for a hit that reads attack power when it lands, such as a pet proc. It needs
 `cast_in_before: false` and a running maximum (`spell_damage_max`, `spell_heal_max`); a total or a count is refused,
 because it rises with any new event. The learned arm repeats the entry's treatment cast block (the steps after the
 last `let the first effect fully expire` wait up to the after reading) between `learned high` attack power and its

@@ -1,4 +1,4 @@
-# ADR 1621 — `regen_tick_ratio`: a health regeneration percent judged on one regeneration tick
+# ADR 1642 — `regen_tick_ratio`: a health regeneration percent judged on one regeneration tick
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

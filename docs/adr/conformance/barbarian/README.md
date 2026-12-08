@@ -4,9 +4,8 @@ The Barbarian's (class 12) own conformance decisions: its fixes, its ledger corr
 choices. They are numbered inside this folder from 0001, cited as "Barbarian ADR 00NN" (in JSON strings without a
 link), and never renumbered once published. Numbers 0022 to 0024 are unused: they were reserved for lane F9, which
 needed only 0020 and 0021. Decisions that bind every class stay in `docs/adr/` with the shared numbers
-([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder.md)); this branch adds shared tool ADRs 1611
-to 1622, 1631 to 1635 and 1641 to 1644 with provisional numbers (section 14.4 of the guide renumbers them just before
-merge).
+([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder.md)); this branch adds shared tool ADRs 1632
+to 1652, renumbered from their provisional numbers just before merge (section 14.4 of the guide).
 
 | ADR | Title | Note |
 |---|---|---|
@@ -127,7 +126,7 @@ Each fix has its ADR in the table above and a regression in the class file or a 
   texts (300857, 300882 to 300887; Q-bb-5 A), 30% Strength written in Ancestral Trauma 560446 (Q-bb-6 B), and the rank
   1 sentence for Maiming Spear ranks 2 to 7 (807976, 806888 to 806892; Q-bb-11 A). The SQL needs the maintainer's
   `sql-change-authorized` PR label.
-- Test action: `clear_diminishing` in `CoAGameplayTest.cpp` (ADR 1634), read only by the harness.
+- Test action: `clear_diminishing` in `CoAGameplayTest.cpp` (ADR 1647), read only by the harness.
 
 ## Owner rulings applied
 
@@ -142,16 +141,16 @@ ranks 2 to 7 text, no damage change). Q-bb-1 to Q-bb-11 are all answered.
 The class needed 21 shared tool ADRs; every finished class regenerates byte-identical (the snapshot digests of the
 source stage):
 
-- 1611 to 1616: aura amounts only on aura effects and the Energy fill for percent costs, dummy distance on trigger
+- 1632 to 1637: aura amounts only on aura effects and the Energy fill for percent costs, dummy distance on trigger
   entries, the next-swing cast in `hit_ratio` and `metric_delta`, percent Energy costs from base Energy alone, caster
   health on swing phases.
-- 1617 to 1622 (tool lane TL-A): untokened weapon flat effect points, ranged attack power stat slope, gameobject use by
+- 1638 to 1643 (tool lane TL-A): untokened weapon flat effect points, ranged attack power stat slope, gameobject use by
   an ally player, the heal sample of `power_term_direction`, the `regen_tick_ratio` kind, an enemy cast before the
   trigger.
-- 1631 to 1635: a loot count promised by smashing something open, enemy power in `metric_delta`, prime casts of
+- 1644 to 1648: a loot count promised by smashing something open, enemy power in `metric_delta`, prime casts of
   `cooldown_reset_rate`, `debuff_resist_rate` clearing diminishing returns (the `clear_diminishing` action), an enemy
   kill in `metric_delta`.
-- 1641 to 1644: summoned pet health, dummy distance in `power_term_direction`, `hit_ratio` clearing the target's
+- 1649 to 1652: summoned pet health, dummy distance in `power_term_direction`, `hit_ratio` clearing the target's
   diminishing returns, the `attack_power_arms` recast.
 
 No tool gap is pending: the audit's `tool_gaps_pending` is 0.
@@ -195,7 +194,7 @@ above were rerun 5 times before they were classified; the 384 others were not.
   Shards, not a Spirit spell). Neither is measured.
 - Ale of The God-King: the server casts 805785 God-King's Might at every rank, while live logged a rank helper (for
   example 573065); the DBC helpers' 0.571 bonus multiplier is unused (mentor M-14).
-- `power_term_direction` ignores unknown entry keys silently (O-m11-3; `dummy_distance` was ignored before ADR 1642).
+- `power_term_direction` ignores unknown entry keys silently (O-m11-3; `dummy_distance` was ignored before ADR 1650).
   A refusal of unknown keys would have caught it.
 - F-bb-22: the tooltip of Brutal Form names no statistic for the critical heal; the melee critical strike chance is
   the mentor's reading (aura 286 on a non-ranged spell uses the melee attack type).

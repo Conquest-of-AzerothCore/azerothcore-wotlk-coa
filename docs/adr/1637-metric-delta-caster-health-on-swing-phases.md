@@ -1,4 +1,4 @@
-# ADR 1616 — `swing_caster_health_pct`: caster health on `metric_delta` swing phases
+# ADR 1637 — `swing_caster_health_pct`: caster health on `metric_delta` swing phases
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

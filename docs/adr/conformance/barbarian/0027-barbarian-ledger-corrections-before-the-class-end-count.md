@@ -47,7 +47,7 @@ The third option. In the order they were ruled:
   `axes_rap` 15,974.69 and `axes_base` 389.06 with `stacks_at_launch`, `no_hit_in_flight` and `dummy_armor` reads
   (D-m13-2).
 - **Row 329, Ale of The God-King 573064, mentor M-14 and C-115.** The first `ale_ap` re-read the attack power without
-  recasting, so its "after" equalled its "before" by construction. With ADR 1644 (`attack_power_arms` recast) the
+  recasting, so its "after" equalled its "before" by construction. With ADR 1652 (`attack_power_arms` recast) the
   claim is a direction only (the server reads the Barbarian's melee AP per proc: rank base plus 0.2 AP, a local
   choice). `ale_ap` counts as measured: its per-hit reads are 92 and 101 at AP 379 against 302 and 302 at AP 1379,
   about +200 per +1000 AP. Partial resists can only lower hits, so they cannot turn the read into a false `ok`.

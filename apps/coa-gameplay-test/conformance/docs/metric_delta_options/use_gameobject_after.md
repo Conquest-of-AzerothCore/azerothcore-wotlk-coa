@@ -9,7 +9,7 @@ own object of `entry` `uses` times through the client use handler (the harness `
 `coverage.METRIC_EVIDENCE` rows. With `"user": "ally"` (ADR 1174, provisional) the
 [`grouped_ally`](grouped_ally.md) uses the caster's object instead (the harness `use_gameobject` with
 `owner`) and destroys the items it gets; an [`ally_player`](ally_player.md) entry may use `"user": "ally"` as well
-(ADR 1619, provisional), for an ally of another class and power. Absent, the scenario is unchanged.
+(ADR 1640, provisional), for an ally of another class and power. Absent, the scenario is unchanged.
 
 Named point: `after_trigger_steps`.
 

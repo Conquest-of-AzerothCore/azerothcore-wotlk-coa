@@ -1,4 +1,4 @@
-# Regeneration tick ratio (`behaviour_metric_delta`, `kind: "regen_tick_ratio"`, ADR 1621)
+# Regeneration tick ratio (`behaviour_metric_delta`, `kind: "regen_tick_ratio"`, ADR 1642)
 
 A health regeneration percent claim ("increasing their health regeneration by $805843s3%") is judged on the size of
 one out-of-combat regeneration tick. The entry names `aura` (it must carry `SPELL_AURA_MOD_HEALTH_REGEN_PERCENT`, 88),

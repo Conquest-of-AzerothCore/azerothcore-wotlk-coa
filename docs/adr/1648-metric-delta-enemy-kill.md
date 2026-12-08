@@ -1,4 +1,4 @@
-# ADR 1635 — `metric_delta` `enemy_kill`: the caster kills an enemy player in each phase
+# ADR 1648 — `metric_delta` `enemy_kill`: the caster kills an enemy player in each phase
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

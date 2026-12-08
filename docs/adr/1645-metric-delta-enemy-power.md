@@ -1,4 +1,4 @@
-# ADR 1632 — `metric_delta` `enemy_power`: the enemy player's power is set before its casts
+# ADR 1645 — `metric_delta` `enemy_power`: the enemy player's power is set before its casts
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

@@ -1,4 +1,4 @@
-# ADR 1612 — `dummy_distance` on trigger entries
+# ADR 1633 — `dummy_distance` on trigger entries
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

@@ -1,4 +1,4 @@
-# ADR 1613 — `swing_cast`: a queued next-swing spell read on `hit_ratio` swing arms
+# ADR 1634 — `swing_cast`: a queued next-swing spell read on `hit_ratio` swing arms
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

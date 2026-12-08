@@ -1,4 +1,4 @@
-# ADR 1641 — Summoned pet: the pet's health set in each phase
+# ADR 1649 — Summoned pet: the pet's health set in each phase
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

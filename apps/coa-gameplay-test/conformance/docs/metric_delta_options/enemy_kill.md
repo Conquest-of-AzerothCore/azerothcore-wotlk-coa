@@ -1,4 +1,4 @@
-# Enemy kill (`metric_delta` `enemy_kill`, ADR 1635, provisional)
+# Enemy kill (`metric_delta` `enemy_kill`, ADR 1648, provisional)
 
 `enemy_kill` is a settle wait in ms (1..10000). The scenario gains a second enemy player (`enemy_helper`, the entry's
 `enemy_player_race`, PvP on next to the enemy player). The caster kills `enemy_helper` in the uncast before phase,

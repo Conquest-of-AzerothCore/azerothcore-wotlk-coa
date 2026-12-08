@@ -1,4 +1,4 @@
-# ADR 1622 — `enemy_cast_before_trigger`: an enemy player cast in progress when the trigger lands
+# ADR 1643 — `enemy_cast_before_trigger`: an enemy player cast in progress when the trigger lands
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

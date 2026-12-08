@@ -1,4 +1,4 @@
-# ADR 1620 — `power_term_direction` heal sample
+# ADR 1641 — `power_term_direction` heal sample
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

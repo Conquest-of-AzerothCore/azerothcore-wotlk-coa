@@ -1,4 +1,4 @@
-# ADR 1633 — `cooldown_reset_rate` `prime_casts`: the reset target is on cooldown before every trial
+# ADR 1646 — `cooldown_reset_rate` `prime_casts`: the reset target is on cooldown before every trial
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

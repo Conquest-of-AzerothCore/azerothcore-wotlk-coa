@@ -1,4 +1,4 @@
-# ADR 1611 — `aura_amount` only on aura-applying effects, and an Energy fill for percentage costs in hit scenarios
+# ADR 1632 — `aura_amount` only on aura-applying effects, and an Energy fill for percentage costs in hit scenarios
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

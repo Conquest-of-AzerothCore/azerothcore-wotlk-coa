@@ -1,14 +1,14 @@
-# ADR 1615 — `swing_cast` on `metric_delta` swing phases
+# ADR 1636 — `swing_cast` on `metric_delta` swing phases
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07
 - **Decided by:** Barbarian conformance cycle 1, lane T-3 item 1 (mentor batch M-3, M-3-6); shared tool change
   under O-12
-- **Extends:** `hit_ratio` `swing_cast` (ADR 1613), `metric_delta` option modules (ADR 0582), `void_on_cast_failure`
+- **Extends:** `hit_ratio` `swing_cast` (ADR 1634), `metric_delta` option modules (ADR 0582), `void_on_cast_failure`
 
 ## Context
 
-- ADR 1613 reads a queued next-swing spell (Brutal Swing 501001, Attributes 0x4) on `hit_ratio` swing arms and left the
+- ADR 1634 reads a queued next-swing spell (Brutal Swing 501001, Attributes 0x4) on `hit_ratio` swing arms and left the
   `metric_delta` `attack_swings` form for a second pass. Two Barbarian claims need that form: Rancor 704876 ("triggers
   $s1 extra auto attacks ... for each target hit", claim 120) counts the melee attacks a Brutal Swing adds, and
   Relentless 300505 ("Critical strikes with ... Brutal Swing now refund 10 Energy", claim 7) reads Energy across one

@@ -1,4 +1,4 @@
-# ADR 1618 — `stat_slope` reads ranged attack power
+# ADR 1639 — `stat_slope` reads ranged attack power
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

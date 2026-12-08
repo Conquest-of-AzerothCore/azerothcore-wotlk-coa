@@ -1,4 +1,4 @@
-# Caster health on swing phases (`metric_delta` `swing_caster_health_pct`, ADR 1616, provisional)
+# Caster health on swing phases (`metric_delta` `swing_caster_health_pct`, ADR 1637, provisional)
 
 `swing_caster_health_pct` is a whole percent strictly between 0 and 100. Through the named point
 `attack_phase_steps`, each `attack_swings` phase first sets the caster to that share of the fixture maximum health

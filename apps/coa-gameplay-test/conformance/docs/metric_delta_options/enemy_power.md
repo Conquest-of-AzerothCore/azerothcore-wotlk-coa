@@ -1,4 +1,4 @@
-# Enemy power (`metric_delta` `enemy_power`, ADR 1632, provisional)
+# Enemy power (`metric_delta` `enemy_power`, ADR 1645, provisional)
 
 `enemy_power` is `[power type, value]` (type 0..6, value above 0). At the start of each phase, before the trigger, the
 enemy player's power of that type is set to the value with the harness `set_power` fixture, so a `power` reading of

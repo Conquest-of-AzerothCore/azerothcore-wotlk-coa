@@ -1,4 +1,4 @@
-# ADR 1631 — A loot count is promised by smashing something open
+# ADR 1644 — A loot count is promised by smashing something open
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

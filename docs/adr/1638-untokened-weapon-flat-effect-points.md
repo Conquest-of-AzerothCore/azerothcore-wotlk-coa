@@ -1,4 +1,4 @@
-# ADR 1617 — `untokened_weapon_flats`: DBC points of a flat weapon effect that the tooltip does not show
+# ADR 1638 — `untokened_weapon_flats`: DBC points of a flat weapon effect that the tooltip does not show
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

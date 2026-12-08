@@ -1,10 +1,10 @@
-# ADR 1614 — Percentage Energy cost read with `base_energy` alone
+# ADR 1635 — Percentage Energy cost read with `base_energy` alone
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07
 - **Decided by:** Barbarian conformance cycle 1, lane T-2 item 3 (mentor batch M-2, gap G-1); shared tool change
   under O-12
-- **Extends:** ADR 1318 (`base_mana_power_cost`), ADR 1611 (`base_energy` fill of hit scenarios)
+- **Extends:** ADR 1318 (`base_mana_power_cost`), ADR 1632 (`base_energy` fill of hit scenarios)
 
 ## Context
 

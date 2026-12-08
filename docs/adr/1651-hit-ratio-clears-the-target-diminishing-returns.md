@@ -1,10 +1,10 @@
-# ADR 1643 — `hit_ratio`: the cast target's diminishing returns cleared before each trial
+# ADR 1651 — `hit_ratio`: the cast target's diminishing returns cleared before each trial
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08
 - **Decided by:** Barbarian conformance cycle 2, tool lane TL-D (row 353, lane F8 gap "Row 353"); shared tool change
   under O-12
-- **Extends:** the `hit_ratio` behaviour and the harness `clear_diminishing` step (ADR 1634)
+- **Extends:** the `hit_ratio` behaviour and the harness `clear_diminishing` step (ADR 1647)
 
 ## Context
 
@@ -16,7 +16,7 @@
   Unit.cpp `GetDiminishing`, reset 15 s after the last stun ends). At the 3.2 s trial cadence the stun lasted 3625,
   1625 and 625 ms 600 ms after the cast, then the dummy was immune for four casts: Frozen at the Smash for 2 trials
   in 7 (2/7 x 100.509 = 28.7%). Not a server defect: the trial cadence.
-- The harness step `clear_diminishing` (ADR 1634) cleared only its player actor's list.
+- The harness step `clear_diminishing` (ADR 1647) cleared only its player actor's list.
 
 ## Options
 

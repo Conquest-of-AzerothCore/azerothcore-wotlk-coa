@@ -34,7 +34,7 @@ removes it, and removes `clear_auras` before every strike (precondition fixtures
   read `lockout_aura` at `lockout_ms - expiry_margin_ms` and `lockout_ms + expiry_margin_ms` after the priming
   strike: on every primed trial it is held, then gone. Labels `<suffix>` and `<suffix>_expiry`.
 
-Fixtures for a strike with diminishing returns on a player (ADR 1634, provisional), both optional booleans, absent by
+Fixtures for a strike with diminishing returns on a player (ADR 1647, provisional), both optional booleans, absent by
 default:
 
 - `clear_diminishing`: after the aura removals of every trial (and at the end of each arm) the harness

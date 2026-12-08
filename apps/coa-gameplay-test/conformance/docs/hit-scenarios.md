@@ -320,7 +320,7 @@ Tinker: Spanner Smash 805656 is listed with entry 6 (Kobold Vermin, Humanoid). T
 every Smash on it is a critical hit, so the non-critical mean could not be read there; on entry 6 two runs read 284.46
 and 283.07 (41 hits each) against a model of 283.95, `ok`.
 
-## Untokened flat weapon effects (`untokened_weapon_flats`, ADR 1617)
+## Untokened flat weapon effects (`untokened_weapon_flats`, ADR 1638)
 
 A class file may map a rank to `{"effect": n, "source": text}` in `untokened_weapon_flats` when a flat weapon effect
 (17, 58 or 121) has DBC points but no tooltip token: `hits.with_untokened_weapon_flat` adds the effect's points (base

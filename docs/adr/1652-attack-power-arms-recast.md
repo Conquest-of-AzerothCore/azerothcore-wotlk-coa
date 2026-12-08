@@ -1,4 +1,4 @@
-# ADR 1644 — Attack power arms: an opt-in recast, and no event log without it
+# ADR 1652 — Attack power arms: an opt-in recast, and no event log without it
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08
