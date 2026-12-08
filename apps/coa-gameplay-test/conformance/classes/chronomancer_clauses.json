@@ -259,10 +259,28 @@
   {
     "spell": 503836,
     "clause": "Place an Unstable Chronoglass at target location for $d that will redirect the next 3 offensive enemy spell casts onto itself.",
-    "labels": [
+    "labels": [],
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Place an Unstable Chronoglass at target location for $d",
+        "labels": [
+          "503836 behaviour_metric_delta glass_lasts"
+        ]
+      },
+      {
+        "claim": "that will redirect the next 3 offensive enemy spell casts onto itself.",
+        "labels": [
+          "503836 behaviour_metric_delta redirect3"
+        ]
+      }
+    ],
+    "dropped_labels": [
       "503836 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 582760,
@@ -279,8 +297,14 @@
   {
     "spell": 582760,
     "clause": "$?s520166[\r\n\r\nGenerates 1 Echo Fragment.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520166 behaviour_metric_delta caverns_gain",
+      "520166 behaviour_metric_delta caverns_gain_three"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 504602,
@@ -495,8 +519,14 @@
   {
     "spell": 520166,
     "clause": "Your Discordance now generates 1 Echo Fragment.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520166 behaviour_metric_delta caverns_gain",
+      "520166 behaviour_metric_delta caverns_gain_three"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 520171,
@@ -723,15 +753,34 @@
   {
     "spell": 520855,
     "clause": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
-    "labels": [
-      "520855 behaviour_metric_delta player_held"
-    ],
+    "labels": [],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i6-lc (merged head pair)",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)",
     "dropped_labels": [
       "520855 aura_duration_ms #0"
+    ],
+    "claims": [
+      {
+        "claim": "Instantly transform all enemies into a baby, preventing them from acting for $d",
+        "labels": [
+          "520855 behaviour_metric_delta stun",
+          "520855 behaviour_metric_delta dummy_held"
+        ]
+      },
+      {
+        "claim": "(8 sec vs players)",
+        "labels": [
+          "520855 behaviour_metric_delta player_held"
+        ]
+      },
+      {
+        "claim": "damage dealt will interrupt this effect.",
+        "labels": [
+          "520855 behaviour_metric_delta mass_dmg_breaks"
+        ]
+      }
     ]
   },
   {
@@ -751,12 +800,13 @@
     "labels": [
       "520855 behaviour_metric_delta mass_cast",
       "520855 behaviour_metric_delta mass_cast_held",
-      "520855 behaviour_metric_delta mass_cast_ended"
+      "520855 behaviour_metric_delta mass_cast_ended",
+      "520855 behaviour_metric_delta mass_cast_aura"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c1z + i5a-pair"
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 520874,
@@ -1316,10 +1366,30 @@
   {
     "spell": 561310,
     "clause": "Shift an enemy out of sync with the present, causing their grip to fail, disarming their melee and ranged weapons for $d.",
-    "labels": [
+    "labels": [],
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Shift an enemy out of sync with the present, causing their grip to fail, disarming their melee and ranged weapons",
+        "labels": [
+          "561310 behaviour_metric_delta desync_main",
+          "561310 behaviour_metric_delta desync_ranged",
+          "561310 behaviour_metric_delta desync_offhand"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "561310 behaviour_metric_delta desync_lasts"
+        ]
+      }
+    ],
+    "dropped_labels": [
       "561310 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 561310,
@@ -1408,12 +1478,13 @@
       "570149 behaviour_hit_ratio rapid_heal_slope",
       "570149 behaviour_hit_ratio rapid_tick_p0",
       "570149 behaviour_hit_ratio rapid_heal_p0",
-      "570149 behaviour_hit_ratio rapid_heal_p0 mean_ratio"
+      "570149 behaviour_hit_ratio rapid_heal_p0 mean_ratio",
+      "570149 behaviour_metric_delta ra_instant"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 572360,
@@ -2830,9 +2901,15 @@
     "spell": 706973,
     "clause": "Marks an enemy's location, yanking them back to the location after $d.",
     "labels": [
+      "706973 behaviour_metric_delta backtrack_return"
+    ],
+    "kind": "claim",
+    "dropped_labels": [
       "706973 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 707430,
@@ -3082,9 +3159,13 @@
     "spell": 803578,
     "clause": "Restores a dead ally to life with $s1 health",
     "labels": [
-      "803578 effect_value e0 #0"
+      "803578 effect_value e0 #0",
+      "803578 behaviour_cast_combat peaceful health"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 803578,
@@ -3305,12 +3386,15 @@
     "clause": "After $d they explode for ${($801282m1+$801282ppl1+$SP*1.2+$RAP*0.3)} Chromatic Damage in a $801254a1 yds radius.",
     "labels": [
       "801281 effect_radius 801254e0 #2",
-      "801281 behaviour_hit_ratio rap_slope"
+      "801281 behaviour_hit_ratio rap_slope",
+      "801281 behaviour_metric_delta explode_timing",
+      "801281 behaviour_metric_delta explode_amount",
+      "801281 behaviour_hit_ratio slope_gb_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)",
     "dropped_labels": [
       "801281 aura_duration_ms #0",
       "801281 effect_value 801282e0 #1"
@@ -3331,8 +3415,13 @@
   {
     "spell": 801281,
     "clause": "$?s706062[\n\nThe initial target takes $s2% increased damage from you during the delay.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801281 behaviour_hit_ratio darkstar_ratio"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 567544,
@@ -3488,8 +3577,15 @@
   {
     "spell": 801304,
     "clause": "$?s706099[\r\n\r\nWhile active the cooldowns of Dimensional Divergence, Backtrack, and Timeguard are reduced by $707312s1% every $712371t1 sec.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706099 cost_gate 802790 bieko_dd_gate without",
+      "706099 cost_gate 802790 bieko_dd_gate with",
+      "706099 cost_gate 802790 bieko_dd_gate beyond"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 802829,
@@ -3847,14 +3943,32 @@
   {
     "spell": 804461,
     "clause": "Transform the enemy into a baby, preventing it from acting for $520499d (8 sec vs players), damage dealt will interrupt this effect.",
-    "labels": [
-      "804461 behaviour_metric_delta player_held",
-      "804461 spell_duration 520499 #0"
-    ],
+    "labels": [],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i6-lc (merged head pair)"
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)",
+    "claims": [
+      {
+        "claim": "Transform the enemy into a baby, preventing it from acting for $520499d",
+        "labels": [
+          "804461 spell_duration 520499 #0",
+          "804461 behaviour_metric_delta humanoid"
+        ]
+      },
+      {
+        "claim": "(8 sec vs players)",
+        "labels": [
+          "804461 behaviour_metric_delta player_held"
+        ]
+      },
+      {
+        "claim": "damage dealt will interrupt this effect.",
+        "labels": [
+          "804461 behaviour_metric_delta babify_dmg_breaks"
+        ]
+      }
+    ]
   },
   {
     "spell": 804461,
@@ -4023,16 +4137,27 @@
   {
     "spell": 804492,
     "clause": "You can cast Rewind to reset your location, health and mana to the recorded state.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801294 behaviour_metric_delta rewind_health",
+      "801294 behaviour_metric_delta rewind_mana",
+      "801294 behaviour_metric_delta rewind_x"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 807949,
     "clause": "Switch to the timeline where your party didn't die, returning all party members to life with $s1 health",
     "labels": [
-      "807949 effect_value e0 #0"
+      "807949 effect_value e0 #0",
+      "807949 behaviour_cast_combat peaceful health"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 807949,
@@ -4242,9 +4367,13 @@
     "spell": 806162,
     "clause": "Each stack gives you a $704482s2% chance when you cast Fabric of Time to reset its own cooldown.",
     "labels": [
-      "806162 effect_value 704482e1 #3"
+      "806162 effect_value 704482e1 #3",
+      "806162 behaviour_metric_delta fabric_reset_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   },
   {
     "spell": 806165,
@@ -5284,7 +5413,12 @@
   {
     "spell": 1200006,
     "clause": "Places a Chromatic Hourglass which merges allies' timeline into your own, allowing you and another ally to summon party and raid members to your current location.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "1200006 behaviour_metric_delta hourglass_ritual"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
   }
 ]
