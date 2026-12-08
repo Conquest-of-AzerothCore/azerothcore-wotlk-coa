@@ -1757,6 +1757,8 @@ def validate(scenario, clock=REAL_CLOCK):
                           'carried_item_scaling_level', 'carried_item_stat', 'loot_offered_item_count',
                           'forced_loot_count', 'bank_item_count'}:
                 require('item' in step, f'{where}: metric needs item')
+            if metric == 'bank_item_count':
+                require(step['actor'] in player_ids, f'{where}: bank_item_count needs a player')
             if metric == 'item_count':
                 require(('item' in step) != ('items' in step), f'{where}: metric needs item or items')
                 if 'items' in step:
