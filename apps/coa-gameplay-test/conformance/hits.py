@@ -70,6 +70,7 @@ CAST_MODEL_AURAS = 'model_auras'
 CAST_AURA_READS = 'cast_aura_reads'
 HIT_LOCATION_KEYS = ('map', 'x', 'y', 'z', 'o')
 WEAPON_SCHOOL_PERCENTS = 'weapon_school_percents'
+UNTOKENED_WEAPON_FLATS = 'untokened_weapon_flats'
 PLAIN_WEAPON_HITS = 'plain_weapon_hits'
 PLAIN_WEAPON_DAMAGE_PHRASE = re.compile(r'(?<!%\s)\bWeapon Damage\b')
 DRAIN_MS = 3000
@@ -84,7 +85,9 @@ ARMOR_LABEL = 'target armor'
 VIEW_LEVEL_LABEL = 'target view_level'
 FLOAT32 = struct.Struct('<f')
 BASE_MANA_FIELD = 'base_mana'
+BASE_ENERGY_FIELD = 'base_energy'
 POWER_MANA = 0
+POWER_ENERGY = 3
 SCRIPTED_HIT_FACTORS = 'scripted_hit_factors'
 SCRIPTED_HIT_FACTOR_KEYS = frozenset({'root', 'factor_per_consumed', 'consumed', 'source'})
 SCRIPTED_FACTOR = 'scripted_factor'
@@ -777,6 +780,7 @@ def rank_hit(class_file: dict, rank_id: int, caster: CasterStats, target: Target
     full_readout = read_tooltip(records.dbc, rank_id, caster)
     readout = full_readout if learned is None else Readout(
         [value for value in full_readout.values if value.spell_id != learned], full_readout.unreadable)
+    readout = with_untokened_weapon_flat(class_file, records, rank_id, facts.effects, readout, caster.level)
     description = records.field('Spell', rank_id, 'Description[enUS]') or ''
     composite = None
     if rank_id in class_file.get('weapon_school_hits', ()):
@@ -942,6 +946,26 @@ def with_literal_weapon_percent(class_file: dict, records: Records, rank_id: int
     if description != streamed.description or not re.search(rf'(?<![\d.$]){re.escape(literal)}', description):
         raise Unmodelled(f'the streamed text of {rank_id} in {source} shows no literal {literal}')
     shown = Displayed(literal, float(percent), weapon_effects[0], 'percent', rank_id)
+    return Readout([*readout.values, shown], readout.unreadable)
+
+
+def with_untokened_weapon_flat(class_file: dict, records: Records, rank_id: int, effects: Sequence[int],
+                               readout: Readout, level: int) -> Readout:
+    entry = class_file.get(UNTOKENED_WEAPON_FLATS, {}).get(str(rank_id))
+    if entry is None:
+        return readout
+    effect, source = entry.get('effect'), entry.get('source')
+    if set(entry) != {'effect', 'source'} or not isinstance(source, str) or not source.strip():
+        raise ValueError(f'{UNTOKENED_WEAPON_FLATS} {rank_id} names effect and a non-blank source, not {sorted(entry)}')
+    if type(effect) is not int or effect not in EFFECTS or effect >= len(effects):
+        raise ValueError(f'{UNTOKENED_WEAPON_FLATS} {rank_id} needs an effect index of the spell, not {effect!r}')
+    if effects[effect] not in WEAPON_FLAT_EFFECTS:
+        raise Unmodelled(f'{UNTOKENED_WEAPON_FLATS} {rank_id} effect {effect} is effect type {effects[effect]}, '
+                         f'not a flat weapon effect')
+    if any(value.effect_index == effect for value in readout.values):
+        raise Unmodelled(f'{rank_id} shows effect {effect} as a token, so {UNTOKENED_WEAPON_FLATS} cannot supply it')
+    points = effect_points(records, rank_id, effect, level)
+    shown = Displayed(f'{rank_id} effect {effect} points {points}', float(points), effect, 'flat', rank_id)
     return Readout([*readout.values, shown], readout.unreadable)
 
 
@@ -1517,6 +1541,19 @@ def base_mana_steps(class_file: dict, facts: RankFacts) -> list[dict]:
     return [{'action': 'set_power', 'actor': CASTER, 'power': POWER_MANA, 'value': base['value']}]
 
 
+def base_energy_steps(class_file: dict, facts: RankFacts) -> list[dict]:
+    base = class_file.get(BASE_ENERGY_FIELD)
+    if base is None or not facts.mana_cost_percentage or facts.power_type != POWER_ENERGY:
+        return []
+    if base.get('power') != POWER_ENERGY or type(base.get('value')) is not int or base['value'] <= 0:
+        raise ValueError(f'{BASE_ENERGY_FIELD} requires power {POWER_ENERGY} and a positive integer value')
+    cost = facts.mana_cost + base['value'] * facts.mana_cost_percentage // 100
+    if cost > base['value']:
+        raise ValueError(f'{BASE_ENERGY_FIELD} {base["value"]} is below the cost {cost} of ManaCost '
+                         f'{facts.mana_cost} + {facts.mana_cost_percentage}% of base energy')
+    return [{'action': 'set_power', 'actor': CASTER, 'power': POWER_ENERGY, 'value': base['value']}]
+
+
 def scripted_hit_factor_entry(class_file: dict, root: int) -> dict | None:
     entries = [entry for entry in class_file.get(SCRIPTED_HIT_FACTORS, []) if entry.get('root') == root]
     if not entries:
@@ -1684,7 +1721,7 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
     if gate is not None:
         cast_fixtures = cast_fixtures + gate_fixture_steps(gate[0], stacks, label)
     cast_fixtures = (cast_fixtures + cast_aura_steps(class_file, rank_id) + base_mana_steps(class_file, hit.facts)
-                     + charge_steps)
+                     + base_energy_steps(class_file, hit.facts) + charge_steps)
     dual = dual_target_entry(class_file, rank_id) if not hostile else None
     if dual and model.kind != 'heal':
         raise ValueError(f'{rank_id} dual_target_effects needs a heal-kind model, got {model.kind!r}')

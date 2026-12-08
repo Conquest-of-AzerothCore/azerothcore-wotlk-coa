@@ -446,5 +446,45 @@ class SpellPathDoneFactorJudgeTests(unittest.TestCase):
         self.assertIn('the held done_factor differs', verdict.explanation)
 
 
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class RangedAttackPowerSlopeTests(unittest.TestCase):
+    RAW = {'stat': 'ranged_attack_power', 'coefficient': 0.365, 'source': 'tooltip ${$m1+0+$RAP*.365}',
+           'held': ['attack_power']}
+
+    def test_a_ranged_attack_power_slope_reads_it_before_every_cast_and_holds_attack_power(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(KNIGHT),
+                                                     {**AP_ENTRY, hit_ratio_stat_slope.NAME: dict(self.RAW),
+                                                      'expected': 0.365})
+        option = expectation.model[hit_ratio_stat_slope.NAME]
+        self.assertEqual((option['stat'], option['held']), ('ranged_attack_power', ['attack_power']))
+        steps = scenario['steps']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == SHIELDGORE]
+        reads = [index for index, step in enumerate(steps) if step['action'] == 'assert'
+                 and step['label'].startswith(f'{SHIELDGORE_TALENT} ') and step['metric'] == 'ranged_attack_power'
+                 and hit_ratio_stat_slope.NAME in step['label']]
+        self.assertEqual(len(reads), len(casts))
+        for read, cast in zip(reads, casts):
+            self.assertLess(read, cast)
+        self.assertIn('must differ by 0.365 times the ranged_attack_power difference', scenario['contract'])
+
+    def test_the_judge_scales_the_ranged_attack_power_difference(self):
+        option = hit_ratio_stat_slope.model(hit_ratio_stat_slope.parse(dict(self.RAW)), 'label', 2)
+        values = {}
+        for arm, power in zip(hit_ratio_stat_slope.ARMS, (1000.0, 3000.0)):
+            for read in option['reads'][arm]['ranged_attack_power']:
+                values[read] = power
+            for read in option['reads'][arm]['attack_power']:
+                values[read] = 379.0
+        found = hit_ratio_stat_slope.arm_values([FakeRun(values)], option)
+        self.assertAlmostEqual(hit_ratio_stat_slope.expected_delta(option, found), 730.0)
+        values[option['reads']['treatment']['attack_power'][0]] = 380.0
+        values[option['reads']['treatment']['attack_power'][1]] = 380.0
+        self.assertIn('the held attack_power differs', hit_ratio_stat_slope.arm_values([FakeRun(values)], option))
+
+    def test_a_ranged_slope_cannot_hold_its_own_stat(self):
+        with self.assertRaises(ValueError):
+            hit_ratio_stat_slope.parse({**self.RAW, 'held': ['ranged_attack_power']})
+
+
 if __name__ == '__main__':
     unittest.main()

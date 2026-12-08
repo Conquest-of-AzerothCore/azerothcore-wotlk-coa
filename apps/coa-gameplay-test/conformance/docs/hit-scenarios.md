@@ -320,6 +320,16 @@ Tinker: Spanner Smash 805656 is listed with entry 6 (Kobold Vermin, Humanoid). T
 every Smash on it is a critical hit, so the non-critical mean could not be read there; on entry 6 two runs read 284.46
 and 283.07 (41 hits each) against a model of 283.95, `ok`.
 
+## Untokened flat weapon effects (`untokened_weapon_flats`, ADR 1638)
+
+A class file may map a rank to `{"effect": n, "source": text}` in `untokened_weapon_flats` when a flat weapon effect
+(17, 58 or 121) has DBC points but no tooltip token: `hits.with_untokened_weapon_flat` adds the effect's points (base
+points, level points and a one-sided die; a rolled die stays unmodelled) as a displayed value of that effect. Keys other
+than `effect` and `source`, a blank source or an effect index the spell does not have are refused; an effect that is
+not a flat weapon effect, or one the tooltip already shows, is unmodelled. Ranks not listed are unchanged.
+
+Barbarian: Spite 520541 effect 0 (NORMALIZED_WEAPON_DMG, 1 point), cast by the volley aura of 707584.
+
 ## Learned weapon parts (`learned_hits`, ADR 0172)
 
 A school hit whose weapon percent effect resolves to 0 until another spell is known ("plus an additional

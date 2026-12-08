@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "name": "Worldforged Useless Racing Parts stand on the goblin hut floor (#15140)",
+  "contract": "#15140 reported Useless Racing Parts (entry 97135, guid 6941702, Engine Safety Belt) inside the goblin hut wall in the Shimmering Flats. The realm-map pass moved it 4.9 yd from its first-pass realm-dump spot (-6228.86, -3956.29, -57.969) to (-6225.2, -3953.0). Expected: the pickup stands at the first-pass spot over the hut floor, clear of the wall, with headroom, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -6230.0,
+    "y": -3957.5,
+    "z": -58.6,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the Useless Racing Parts pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 97135,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup stands at its restored first-pass spot",
+      "metric": "spawn_distance",
+      "x": -6228.86,
+      "y": -3956.29,
+      "z": -57.969,
+      "max": 0.3,
+      "guid": 6941702,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup sits over the hut floor",
+      "metric": "spawn_ground_gap",
+      "min": 0.55,
+      "max": 0.85,
+      "guid": 6941702,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is clear of the hut wall",
+      "metric": "spawn_clearance",
+      "min": 0.3,
+      "guid": 6941702,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it has headroom under the hut roof",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6941702,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not submerged",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941702,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 97135
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

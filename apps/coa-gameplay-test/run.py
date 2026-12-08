@@ -442,6 +442,7 @@ ACTIONS = {
     'loot_slot': ({'actor'}, {'actor', 'slot', 'item'}),
     'loot_money': ({'actor'}, {'actor'}),
     'loot_roll': ({'actor', 'item', 'vote'}, {'actor', 'item', 'vote'}),
+    'start_group_loot': ({'actor', 'target', 'item'}, {'actor', 'target', 'item'}),
     'master_loot_give': ({'actor', 'item', 'target'}, {'actor', 'item', 'target'}),
     'send_mail': ({'actor', 'target'}, {'actor', 'target'}),
     'prepare_quest': ({'actor', 'quest'}, {'actor', 'quest', 'complete'}),
@@ -473,6 +474,7 @@ ACTIONS = {
     'set_combat_avoidance': ({'actor'}, {'actor', 'target', 'dodge', 'parry', 'block', 'rejected'}),
     'reset_cooldown': ({'actor', 'spell'}, {'actor', 'spell'}),
     'restore_charges': ({'actor', 'spell'}, {'actor', 'spell'}),
+    'clear_diminishing': ({'actor'}, {'actor', 'target'}),
     'set_power': ({'actor', 'value'}, {'actor', 'value', 'power', 'pet', 'target'}),
     'teleport': ({'actor', 'map', 'x', 'y', 'z'}, {'actor', 'map', 'x', 'y', 'z', 'o', 'ignore_access'}),
     'teleport_to_spawn': ({'actor', 'guid'}, {'actor', 'guid'}),
@@ -678,7 +680,7 @@ def validate(scenario, clock=REAL_CLOCK):
           'chat_log', 'chat_log_max_pending',
           'battleground_kill_xp', 'battleground_rank_catch_up', 'battleground_class_tuning_follow_lift',
           'battleground_stat_term_parity', 'economy_log', 'dungeon_difficulty', 'ping_enabled',
-          'toggle_xp_disabled'},
+          'toggle_xp_disabled', 'high_risk_materials_guaranteed'},
          'scenario')
     schema = scenario['schema']
     require(type(schema) is int and schema in MAX_PLAYERS, 'Unsupported scenario schema')
@@ -693,6 +695,8 @@ def validate(scenario, clock=REAL_CLOCK):
         require(scenario.get('chat_log') is True, 'chat_log_max_pending needs chat_log')
         number(scenario['chat_log_max_pending'], 'chat_log_max_pending', 1, 1000000, True)
     require(type(scenario.get('battleground_kill_xp', False)) is bool, 'battleground_kill_xp must be boolean')
+    require(type(scenario.get('high_risk_materials_guaranteed', False)) is bool,
+            'high_risk_materials_guaranteed must be boolean')
     require(type(scenario.get('toggle_xp_disabled', False)) is bool, 'toggle_xp_disabled must be boolean')
     if 'battleground_rank_catch_up' in scenario:
         rank_catch_up = scenario['battleground_rank_catch_up']
@@ -972,8 +976,9 @@ def validate(scenario, clock=REAL_CLOCK):
                 number(step[key], f'{where}.{key}', 1, 2**31 - 1, True)
         for key, maximum in (('rank', 4), ('effect', 2), ('slot', 22),('power', 6), ('choice', 5),
                              ('reward', 5), ('option', 2**32 - 1)):
-            if key in step and not (key == 'slot' and (action == 'quest_abandon' or step.get('metric')
-                                                        == 'quest_log_sent_slot_at_extended_state')):
+            if key in step and not (key == 'slot' and (action in {'quest_abandon', 'personal_bank_swap'}
+                                                       or step.get('metric')
+                                                       == 'quest_log_sent_slot_at_extended_state')):
                 number(step[key], f'{where}.{key}', 0, maximum, True)
         if 'stacks' in step:
             number(step['stacks'], f'{where}.stacks', 0, 255, True)
@@ -1245,7 +1250,8 @@ def validate(scenario, clock=REAL_CLOCK):
             require(step.get('store') in {'mail', 'gameobject'}, f'{where}: unsupported mapless loot store')
         if action == 'personal_bank_swap':
             require(step['direction'] in {'deposit', 'withdraw'}, f'{where}: invalid bank direction')
-            number(step.get('slot', 0), f'{where}.slot', 0, 97, True)
+            if step.get('slot') != 255 or step['direction'] != 'deposit':
+                number(step.get('slot', 0), f'{where}.slot', 0, 97, True)
             number(step.get('count', 0), f'{where}.count', 0, 2**31 - 1, True)
             if step['direction'] == 'deposit':
                 number(step.get('item'), f'{where}.item', 1, 2**32 - 1, True)

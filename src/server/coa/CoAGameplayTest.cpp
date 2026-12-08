@@ -11,6 +11,7 @@
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionCoATalentState.h"
 #include "AscensionEquippedGearLoot.h"
+#include "AscensionHighRiskMaterials.h"
 #include "AscensionItemLadder.h"
 #include "AscensionItemScaling.h"
 #include "AscensionNativeItemScaling.h"
@@ -697,6 +698,26 @@ public:
     ~BattlegroundKillXpConfig()
     {
         sWorld->setBoolConfig(CONFIG_BG_XP_FOR_KILL, _original);
+    }
+
+private:
+    bool _original;
+};
+
+class HighRiskMaterialsGuaranteedConfig
+{
+public:
+    HighRiskMaterialsGuaranteedConfig() : _original(HighRiskMaterials::ForceGuaranteedForTests())
+    {
+        HighRiskMaterials::SetForceGuaranteedForTests(true);
+    }
+
+    HighRiskMaterialsGuaranteedConfig(HighRiskMaterialsGuaranteedConfig const&) = delete;
+    HighRiskMaterialsGuaranteedConfig& operator=(HighRiskMaterialsGuaranteedConfig const&) = delete;
+
+    ~HighRiskMaterialsGuaranteedConfig()
+    {
+        HighRiskMaterials::SetForceGuaranteedForTests(_original);
     }
 
 private:
@@ -1927,6 +1948,7 @@ void ObserveExtensionPacket(Actor& actor, WorldPacket const& packet)
         packet.GetOpcode() != SMSG_MOVE_SET_HOVER && packet.GetOpcode() != SMSG_MOVE_UNSET_HOVER &&
         packet.GetOpcode() != SMSG_START_MIRROR_TIMER && packet.GetOpcode() != SMSG_FORCE_MOVE_ROOT &&
         packet.GetOpcode() != SMSG_INVENTORY_CHANGE_FAILURE && packet.GetOpcode() != SMSG_QUEST_POI_QUERY_RESPONSE &&
+        packet.GetOpcode() != SMSG_AUCTION_LIST_RESULT &&
         packet.GetOpcode() != SMSG_LOOT_START_ROLL && packet.GetOpcode() != SMSG_LOOT_ROLL &&
         packet.GetOpcode() != SMSG_GUILD_BANK_LIST)
         return;
@@ -2748,6 +2770,8 @@ public:
         }
         if (_scenario.get<bool>("battleground_kill_xp", false))
             _battlegroundKillXp.emplace();
+        if (_scenario.get<bool>("high_risk_materials_guaranteed", false))
+            _highRiskMaterialsGuaranteed.emplace();
         if (_scenario.get<bool>("toggle_xp_disabled", false))
             _toggleXpDisabled.emplace();
         if (auto rankCatchUp = _scenario.get_child_optional("battleground_rank_catch_up"))
@@ -9606,6 +9630,19 @@ private:
             if (sScriptMgr->CanPacketReceive(player->GetSession(), packet))
                 player->GetSession()->HandleLootRoll(packet);
         }
+        else if (action == "start_group_loot")
+        {
+            Group* group = player->GetGroup();
+            Require(group != nullptr, "Group loot fixture requires a group");
+            Unit* target = GetUnit(step.get<std::string>("target"));
+            Creature* creature = target->ToCreature();
+            Require(creature != nullptr && !creature->IsAlive(), "Group loot fixture requires a dead creature");
+            uint32 const entry = step.get<uint32>("item");
+            creature->loot.clear();
+            creature->loot.lootOwnerGUID = player->GetGUID();
+            creature->loot.AddItem(LootStoreItem(entry, 0, 100.0f, false, LOOT_MODE_DEFAULT, 0, 1, 1));
+            group->GroupLoot(&creature->loot, creature);
+        }
         else if (action == "send_mail")
         {
             Player* recipient = GetPlayer(step.get<std::string>("target"));
@@ -10316,6 +10353,13 @@ private:
             Require(sSpellMgr->GetSpellInfo(spell) != nullptr, "Unknown cooldown fixture spell");
             player->RemoveSpellCooldown(spell, true);
         }
+        else if (action == "clear_diminishing")
+        {
+            Unit* target = player;
+            if (auto id = step.get_optional<std::string>("target"))
+                target = GetUnit(*id);
+            target->ClearDiminishings();
+        }
         else if (action == "restore_charges")
         {
             uint32 spell = step.get<uint32>("spell");
@@ -10717,6 +10761,7 @@ private:
     std::optional<ChatLogConfig> _chatLog;
     std::optional<AscensionPingConfig::TestOverride> _pingConfig;
     std::optional<BattlegroundKillXpConfig> _battlegroundKillXp;
+    std::optional<HighRiskMaterialsGuaranteedConfig> _highRiskMaterialsGuaranteed;
     std::optional<ToggleXpDisabledConfig> _toggleXpDisabled;
     std::optional<BattlegroundRankCatchUpConfig> _battlegroundRankCatchUp;
     std::optional<BattlegroundClassTuningLiftConfig> _battlegroundClassTuningLift;

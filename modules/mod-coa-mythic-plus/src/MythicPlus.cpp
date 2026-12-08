@@ -154,6 +154,7 @@ namespace
     // dungeons show 2191077's Rallying Cry 2191074 and 2191080.
     constexpr uint32 AFFIX_AVENGER = 80044;
     constexpr uint32 AFFIX_PACK_TACTICS = 80054;
+    constexpr uint32 SPELL_PACK_TACTICS_ALLIES = 80055;
     constexpr std::array<uint32, 3> AVENGER_BY_EXPANSION = { 2191077, 2191078, 2191079 };
 
     struct Run
@@ -183,6 +184,8 @@ namespace
         std::set<uint32> encounters;    // client encounter ids (DungeonEncounterExtra.dbc)
         bool finalKilled = false;
         uint32 champions = 0;           // Mythic Champions killed
+        uint32 deaths = 0;
+        uint32 deathPenaltyMs = 0;
         uint32 championsPlaced = 0;
         uint32 championsRequired = 0;
         BrickCause brick = BrickCause::NONE;
@@ -279,6 +282,19 @@ namespace
         player->SendDirectMessage(&data);
     }
 
+    uint32 DeathPenaltySeconds()
+    {
+        return sConfigMgr->GetOption<uint32>("MythicPlus.DeathPenaltySeconds", 5);
+    }
+
+    void SendDeaths(Player* player, Run const& run)
+    {
+        WorldPacket packet;
+        ChatHandler::BuildChatPacket(packet, CHAT_MSG_WHISPER, LANG_ADDON, player, player,
+            Acore::StringFormat("COAMythic\tDEATHS\t{}\t{}", run.deaths, run.deathPenaltyMs / IN_MILLISECONDS));
+        player->SendDirectMessage(&packet);
+    }
+
     // Everything a client needs to show a run it joins in the middle.
     void SendFullRun(Player* player, Run const& run)
     {
@@ -286,6 +302,7 @@ namespace
         SendState(player, run, run.state == STATE_COUNTDOWN ? STATE_RUNNING : run.state);
         SendProgress(player, run);
         SendTimer(player, run);
+        SendDeaths(player, run);
     }
 
     template<class F>
@@ -519,7 +536,7 @@ namespace
     float WingForcesFactor(uint32 lfgId)
     {
         std::istringstream in(sConfigMgr->GetOption<std::string>("MythicPlus.Forces.WingFactor",
-            "3320:0.626 2038:1.333"));
+            "3320:0.626 2038:1.333 2032:1.05"));
         std::string pair;
         while (in >> pair)
         {
@@ -698,6 +715,7 @@ namespace
         for (uint32 affix : run.affixes)
             if (uint32 spell = PlayerAffixSpell(affix))
                 player->RemoveAurasDueToSpell(spell);
+        player->RemoveOwnedAura(SPELL_PACK_TACTICS_ALLIES, player->GetGUID());
     }
 
     // ---------------------------------------------------------------- wings
@@ -1122,8 +1140,8 @@ namespace
         if (timed)
             SetBestLevel(run.owner, run.level);
 
-        LOG_INFO("module", "Mythic+: instance {} map {} +{} done in {} s of {} s, upgrade +{}",
-            run.instanceId, run.mapId, run.level, run.elapsedMs / 1000, limit / 1000, upgrade);
+        LOG_INFO("module", "Mythic+: instance {} map {} +{} done in {} s of {} s, {} deaths, upgrade +{}",
+            run.instanceId, run.mapId, run.level, run.elapsedMs / 1000, limit / 1000, run.deaths, upgrade);
 
         CoAResurrectDeadPlayers(map);
         ClearRunSpawns(map);
@@ -1561,7 +1579,19 @@ class coa_mythic_plus_player : public PlayerScript
 {
 public:
     coa_mythic_plus_player() : PlayerScript("coa_mythic_plus_player",
-        { PLAYERHOOK_ON_PLAYER_RESURRECT, PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_MAP_CHANGED }) { }
+        { PLAYERHOOK_ON_PLAYER_RESURRECT, PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_MAP_CHANGED,
+          PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT }) { }
+
+    bool OnPlayerCanUseChat(Player* player, uint32 type, uint32 language, std::string& message, Player* receiver) override
+    {
+        if (type != CHAT_MSG_WHISPER || language != LANG_ADDON || receiver != player || message != "COAMythic\tSYNC")
+            return true;
+        Map* map = player->FindMap();
+        std::lock_guard<std::recursive_mutex> guard(g_lock);
+        if (Run* run = map && map->IsDungeon() && !map->IsRaid() ? RunFor(map) : nullptr; run && run->Scaled())
+            SendDeaths(player, *run);
+        return false;
+    }
 
     void OnPlayerMapChanged(Player* player) override
     {
@@ -1796,8 +1826,33 @@ public:
         return RefusesToFight(target);
     }
 
+    void ChargeDeath(Player* player)
+    {
+        Map* map = player->FindMap();
+        if (!Enabled() || !map || !map->IsDungeon() || map->IsRaid())
+            return;
+        std::lock_guard<std::recursive_mutex> guard(g_lock);
+        Run* run = RunFor(map);
+        if (!run || run->state != STATE_RUNNING)
+            return;
+        uint32 const penaltyMs = DeathPenaltySeconds() * IN_MILLISECONDS;
+        ++run->deaths;
+        run->elapsedMs += penaltyMs;
+        run->deathPenaltyMs += penaltyMs;
+        ForEachPlayer(map, [run](Player* p)
+        {
+            SendTimer(p, *run);
+            SendDeaths(p, *run);
+        });
+    }
+
     void OnUnitDeath(Unit* unit, Unit* /*killer*/) override
     {
+        if (Player* player = unit->ToPlayer())
+        {
+            ChargeDeath(player);
+            return;
+        }
         Creature* creature = unit->ToCreature();
         if (!creature || !Enabled())
             return;
@@ -3148,6 +3203,7 @@ public:
             { "wings",    HandleWings,    SEC_ADMINISTRATOR, Console::Yes },
             { "setbest",  HandleSetBest,  SEC_ADMINISTRATOR, Console::Yes },
             { "elapsed",  HandleElapsed,  SEC_ADMINISTRATOR, Console::Yes },
+            { "deathpenalty", HandleDeathPenalty, SEC_ADMINISTRATOR, Console::Yes },
         };
         static ChatCommandTable commandTable =
         {
@@ -3180,10 +3236,10 @@ public:
             handler->SendSysMessage("No keystone run in this instance.");
             return true;
         }
-        handler->PSendSysMessage("Mythic+ +{} lfg {} state {}: {} / {} s, forces {} / {}, encounters {} / {} (final {})",
+        handler->PSendSysMessage("Mythic+ +{} lfg {} state {}: {} / {} s, forces {} / {}, encounters {} / {} (final {}), deaths {}",
             run->level, run->lfgId, uint32(run->state), run->elapsedMs / 1000, run->dungeon.timeLimitMs / 1000,
             run->forces, run->dungeon.forcesTotal, uint32(run->encounters.size()), run->dungeon.encountersRequired,
-            run->finalKilled ? "down" : "alive");
+            run->finalKilled ? "down" : "alive", run->deaths);
         handler->PSendSysMessage("Week {}, affixes: {}", run->rotation, AffixNames(run->affixes));
         handler->PSendSysMessage("Forces: {} in this wing, each kill x{:.2f}", run->forcesAvailable, run->forcesScale);
         return true;
@@ -3295,6 +3351,19 @@ public:
             return false;
         CharacterDatabase.DirectExecute("REPLACE INTO coa_mythic_best (guid, level) VALUES ({}, {})", target->GetGUID().GetCounter(), level);
         handler->PSendSysMessage("Highest Mythic Level Completed of {}: {}", target->GetName(), level);
+        return true;
+    }
+
+    static bool HandleDeathPenalty(ChatHandler* handler, Optional<uint32> expected)
+    {
+        uint32 const seconds = DeathPenaltySeconds();
+        if (expected && *expected != seconds)
+        {
+            handler->SendErrorMessage("MythicPlus.DeathPenaltySeconds is {}; expected {}.", seconds, *expected);
+            return false;
+        }
+
+        handler->PSendSysMessage("MythicPlus.DeathPenaltySeconds is {}.", seconds);
         return true;
     }
 

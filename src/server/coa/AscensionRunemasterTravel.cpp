@@ -377,12 +377,14 @@ void ApplyAscensionRunemasterTravelContracts(SpellInfo* info)
         info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DUMMY;
         info->Effects[EFFECT_1].Effect = 0;
         info->Effects[EFFECT_2].Effect = 0;
+        info->AttributesEx &= ~SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
     }
     if (info->Id == SPELL_WARP_DAMAGE)
     {
         info->Effects[EFFECT_0].TargetA = SpellImplicitTargetInfo(TARGET_DEST_DEST);
         info->Effects[EFFECT_0].TargetB = SpellImplicitTargetInfo(TARGET_UNIT_DEST_AREA_ENEMY);
         info->_InitializeExplicitTargetMask();
+        info->AttributesEx &= ~SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
     }
 }
 

@@ -355,6 +355,13 @@ class RunnerTests(unittest.TestCase):
         self.assert_step_rejected({'action': 'set_combat_avoidance', 'actor': 'caster', 'dodge': 10,
                                    'rejected': True})
 
+    def test_clear_diminishing_takes_its_actor_and_an_optional_scenario_unit_target(self):
+        self.assert_step_validates({'action': 'clear_diminishing', 'actor': 'caster'})
+        self.assert_step_validates({'action': 'clear_diminishing', 'actor': 'caster', 'target': 'target'})
+        self.assert_step_rejected({'action': 'clear_diminishing'})
+        self.assert_step_rejected({'action': 'clear_diminishing', 'actor': 'caster', 'group': 5})
+        self.assert_step_rejected({'action': 'clear_diminishing', 'actor': 'caster', 'target': 'nobody'})
+
     def test_ignore_gcd_is_a_boolean_on_a_player_cast(self):
         step = {'action': 'cast', 'actor': 'caster', 'spell': 116, 'target': 'target', 'ignore_gcd': True}
         self.assert_step_validates(step)
@@ -747,6 +754,18 @@ class RunnerTests(unittest.TestCase):
                 with self.subTest(direction=direction, key=key, value=value):
                     with self.assertRaises(ValueError):
                         run.validate(invalid)
+
+    def test_personal_bank_deposit_to_null_slot(self):
+        deposit = {'action': 'personal_bank_swap', 'actor': 'caster', 'entry': 475001,
+                   'direction': 'deposit', 'item': 2589, 'slot': 255}
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append(deposit)
+        self.assertIs(run.validate(scenario), scenario)
+        for direction, slot in (('withdraw', 255), ('deposit', 254)):
+            invalid = copy.deepcopy(scenario)
+            invalid['steps'][-1].update(direction=direction, slot=slot)
+            with self.subTest(direction=direction, slot=slot), self.assertRaises(ValueError):
+                run.validate(invalid)
 
     def setUp(self):
         self.scenario = run.read_json(Path(__file__).parent / 'scenarios' / 'frostbolt.json')

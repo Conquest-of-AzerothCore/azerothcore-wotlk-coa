@@ -15,14 +15,12 @@ an empty target set or any successful target prevents this refund. Bellows combi
 The recovered changelog record 69912 (2026-08-01) supplies the miss-refund rule. Blood Frenzy and Stoke
 apply their refunds only to non-refunded spending. Blood and Demonfire are independent resources.
 
-Claws of Hell refreshes the caster's own Unleash Apocalypse on the selected target after spending
-at least four Demonfire without a refund. Triggered casts and another caster's effect do not qualify;
+Claws of Hell refreshes the caster's own Unleash Apocalypse (`560817`) and Greater Imp's `Unleash Apocalypse (Pet)` (`561041`) on enemies within 10 yd (plus the selected target) after spending at least four Demonfire without a refund. Triggered casts and another caster's effect do not qualify;
 the existing periodic tick timer is preserved. Fiery Retribution reduces Sacrificial Circle by two
 seconds and Implosion by one second when an owned Hellfire Imp dies. Other summons and timed despawns
 do not qualify. `apps/coa-tests/xoroth_passives/run.py` exercises these callbacks with the workspace fixture.
 
-Skulltaker and Warbringer gain 20% and 18% damage per Demonfire respectively, following record 66622
-(2025-12-22). The other recovered bundle rules are explicit: Flames +50% damage per stack, Hellmaw
+Skulltaker gains `+100%` damage per Demonfire stack (following `Spell.dbc 500906 Effect[1]` and post-June 2026 live Ascension logs, Knight of Xoroth ADR 0027, superseding record 66622 of `2025-12-22`), while Warbringer remains at `+18%` per Demonfire. Bloodied Blade (`800997`) casts `521226` (`Demon's Blood Only Energize`) on melee Physical hits, granting `+3` base Rage (`+4` with Demonic Rage `524922`). The other recovered bundle rules are explicit: Flames +50% damage per stack, Hellmaw
 +20% direct/periodic damage, Implosion +100% damage and one additional imp, Melt -4% armor, Suffuse
 three seconds, Bellows three seconds of cooldown reduction, and Hellrider +20% amount and duration.
 Hellstorm extends Embers by its base duration per stack. The parent Bellows cast carries the behind
@@ -63,7 +61,7 @@ leeches 200% of the actual hit from up to five nearby enemies, consumes the stac
 after one second. Sever's cooldown increases by two seconds; Bludgeon's by twelve. The repeat is a
 free triggered cast and does not create another repeat or consume a second selected buff. Stoke and
 Maw copy actual results without another critical roll or a second set of damage modifiers. Hellmaw's
-Maw accumulator detonates on natural expiry; spread recipients start their own accumulator.
+`Into the Maw` (`802619`) accumulator detonates (`802620`) on natural expiry or carrier death (`AURA_REMOVE_BY_DEATH`); `Indiscriminate` (`704958`) spreads Marks/Curses within 6 yd without overwriting existing `Hellmaw`/`Melt` or resetting `Into the Maw`.
 
 Doom retains the last six auto-attack contributions in its refreshed DoT. Each contributes 10% of its
 actual damage over the authored ticks. Ascended Warlock uses a local 50% copy of actual Skulltaker
@@ -84,8 +82,7 @@ and target duration modifiers; other interrupts retain their existing duration.
 
 Impish Pestilence has a ten-second application gate. Its four recovered Lesser Pestilences are exclusive
 on the permanent Greater Imp. With no distinct recovered Death pet helper, Death selects the War
-helper locally. Evil Duo unleashes the pet's chosen effect around the pet. Unleashes affect at most
-ten enemies within ten yards; Unbound Inferno uses an eight-yard area around the struck victim.
+helper locally. Evil Duo (`704961`) casts `561041` (*Unleash Apocalypse (Pet)*) from the Greater Imp for `Pestilence of Apocalypse`, and unleashes the pet's chosen effect around the pet for the remaining Pestilences. Unleashes affect at most ten enemies within ten yards (`Rain of Chaos` `801006` uses a `0.225` SP coefficient); Unbound Inferno uses an eight-yard area around the struck victim.
 Native immunity, phase and target checks remain; several reconstructed area limits are local choices.
 
 Legion's Presence grants raid damage, plus the separate imp Fire/health bonuses. Demonic Grit reduces
@@ -100,9 +97,8 @@ a Knight with a usable shield can convert an otherwise crushing frontal melee re
 with the recovered 60% chance. This does not increase ordinary block chance or change other classes.
 The Demon's Blood trait changes the Knight's creature type to Demon for native targeting checks.
 
-The Greater Imp is a native permanent summon pet, with 80 guarded level-stat rows copied from native
-Imp 416 and Burning Slap/Imp Rush on its action bar. Burning Slap uses its authored three-second cooldown,
-3% base-mana cost and level-scaled base plus native 60% SP and 30% AP coefficients. Old permanent pets have the
+The Greater Imp (`510100`) is a native permanent summon pet, with 80 guarded level-stat rows copied from native
+Imp 416, dynamic owner stat scaling via `520662` (`100%` melee AP, `75%` Stamina, `35%` Armor; provisional owner ratios, Knight of Xoroth ADR 0026), and Burning Slap (`630930`), Imp Rush (`630931`), Burning Mischief (`630933`, L40), and Burst (`520666`, L58) from `SkillLine 666` with default autocast enabled synchronously on fresh summons without overriding player toggles across remount/relog. Burning Slap uses its authored three-second cooldown, 3% base-mana cost and level-scaled base plus `60%` SP (and `30%` pet AP via `spell_bonus_data` without double-dipping). Old permanent pets have the
 temporary-imps' free Firebolt removed from their spell book and autocast list. Temporary imps and Abyssals
 have owned AI and follow or assist their master. Local baseline health is 25%/60% of owner maximum health; temporary weapon
 damage is level*1.5 + 10% owner AP, and armor follows the owner. Applicable owner bonuses are applied

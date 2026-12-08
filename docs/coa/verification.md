@@ -153,10 +153,13 @@ Stages run in this order. Each reports `passed`, `failed`, `unavailable` (a prer
    registrations and the tooling test suites. See [Source comparison base](#source-comparison-base). Its
    commands run concurrently (`--jobs N`, default the CPU count; each command isolates its own temp directories
    and mocked tools, so none of them share state); the stage's wall time is close to its single slowest command.
-   Every command times out after 120 s, except the heavy ones (`test_kinds.py`, `test_coverage.py` and the
-   `snapshots.py check` commands), which get 240 s because they take 50 to 120 s on a quiet machine and pass the
-   120 s limit when other builds or gameplay runs share the CPU. At most `--heavy-jobs N` of those run at the same
-   time (default 6); the others wait for a slot, and the timeout counts only from the moment a command starts.
+   Every command times out after 300 s, except the heavy ones (`test_kinds.py`, `test_coverage.py` and the
+   `snapshots.py check` commands), which get 600 s. A command that runs past its limit fails, even while it is
+   still making progress, so the limits leave room for a loaded machine. On 2026-12-07, `test_behaviours.py` took
+   101 to 118 s and `test_kinds.py` 216 to 230 s on a quiet machine; when other builds or gameplay runs shared the
+   CPU they took up to 123 s and 262 s, past the former 120 s and 240 s limits. At most `--heavy-jobs N` of those
+   run at the same time (default 6); the others wait for a slot, and the timeout counts only from the moment a
+   command starts.
    The snapshot checks write their generated scenarios under the system temp directory: when `/tmp` is small or
    under a quota (a failure reads `Disk quota exceeded`), set `TMPDIR` to a directory on a larger disk before
    running `verify_all.py` or `coa-verify`.
@@ -297,7 +300,9 @@ local source stage is mandatory before a PR. When the diff touches a shared engi
 `tools/check_source.py`: `Unit.cpp`, `StatSystem.cpp`, `Spell.cpp`, `SpellEffects.cpp`, `SpellAuraEffects.cpp`,
 `SpellInfo.cpp`, `SpellMgr.cpp`, ...), the source stage prints, and `report.json` keeps under the source summary's
 `conformance_reruns`, the one command that reruns every finished class: `conformance.py rerun --records <count-of-record
-map>` (ADR 1437). It does not fail the stage (ADR 0591); `rerun.json` states each generation `clean`, `review`,
+map>` (ADR 1437), the map being `records.json` of a clone of
+[coa-conformance-records](https://github.com/Conquest-of-AzerothCore/coa-conformance-records) (ADR 1632). It does not
+fail the stage (ADR 0591); `rerun.json` states each generation `clean`, `review`,
 `incomplete`, `no_record` or `error`, and the rerun is still
 required ([class conformance guide](class-conformance.md#145-guards-for-finished-classes)). A changed file of a
 finished class, or a shared CoA file, prints an advisory rerun the same way, for that class only or for every finished

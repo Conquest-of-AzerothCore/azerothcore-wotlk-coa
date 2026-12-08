@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "name": "Barbarian: Savage 560441 raises critical damage only while Unbridled Rage is active",
+  "contract": [
+    "Savage: \"Unbridled Rage now also increases your critical damage by $s1%.\" Spell.dbc 560441 Effect[0]",
+    "BasePoints 9 + 1 = 10. The engine scales the critical bonus, not the whole hit (Unit::SpellCriticalDamageBonus):",
+    "a melee-class crit of Smash 501034 (DmgClass 2) is 2000 on the metric's 1000 base, 2100 with the +10%. The",
+    "gain exists only while Unbridled Rage 801761 is active: 2000 with Unbridled Rage and no talent, 2000 with the",
+    "talent and no Unbridled Rage, 2100 with both, 2000 again once Unbridled Rage's 8 s (SpellDuration 31) elapse.",
+    "Unbridled Rage is really cast. The last snapshot records Crush 501009 with Spiked Weapons 705186 also known and",
+    "Unbridled Rage active, for the ADR only."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "b", "race": 1, "class": 12, "level": 60, "allow_regeneration": false }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "b", "entry": 36, "level": 60, "health": 1000000, "distance": 3, "stationary": true,
+      "min_level_armor": true }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "learn", "actor": "b", "spell": 801761 },
+    { "action": "assert", "label": "SETUP: Smash crit without Savage or Unbridled Rage is 2000", "actor": "b",
+      "metric": "spell_critical_damage", "spell": 501034, "target": "dummy", "equals": 2000 },
+
+    { "action": "cast", "actor": "b", "spell": 801761 },
+    { "action": "assert", "label": "SETUP: Unbridled Rage is active (cast, Savage not known)", "actor": "b",
+      "metric": "aura", "spell": 801761, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Unbridled Rage without Savage leaves Smash's crit at 2000", "actor": "b",
+      "metric": "spell_critical_damage", "spell": 501034, "target": "dummy", "equals": 2000 },
+
+    { "action": "set_aura", "actor": "b", "spell": 801761, "stacks": 0 },
+    { "action": "assert", "label": "SETUP: Unbridled Rage removed", "actor": "b", "metric": "aura", "spell": 801761,
+      "equals": 0 },
+    { "action": "learn", "actor": "b", "spell": 560441 },
+    { "action": "assert", "label": "SETUP: Savage 560441 is active", "actor": "b", "metric": "aura", "spell": 560441,
+      "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Savage without Unbridled Rage leaves Smash's crit at 2000", "actor": "b",
+      "metric": "spell_critical_damage", "spell": 501034, "target": "dummy", "equals": 2000 },
+
+    { "action": "reset_cooldown", "actor": "b", "spell": 801761 },
+    { "action": "cast", "actor": "b", "spell": 801761 },
+    { "action": "assert", "label": "SETUP: Unbridled Rage is active (cast, Savage known)", "actor": "b",
+      "metric": "aura", "spell": 801761, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: Savage with Unbridled Rage makes Smash's crit 2100", "actor": "b",
+      "metric": "spell_critical_damage", "spell": 501034, "target": "dummy", "equals": 2100 },
+
+    { "action": "assert", "label": "SETUP: Unbridled Rage ended after its 8 s", "actor": "b", "metric": "aura",
+      "spell": 801761, "equals": 0, "within_ms": 10000 },
+    { "action": "assert", "label": "After Unbridled Rage ends, Smash's crit is 2000 again", "actor": "b",
+      "metric": "spell_critical_damage", "spell": 501034, "target": "dummy", "equals": 2000 },
+
+    { "action": "learn", "actor": "b", "spell": 705186 },
+    { "action": "assert", "label": "SETUP: Spiked Weapons 705186 is active", "actor": "b", "metric": "aura",
+      "spell": 705186, "equals": 1, "within_ms": 3000 },
+    { "action": "reset_cooldown", "actor": "b", "spell": 801761 },
+    { "action": "cast", "actor": "b", "spell": 801761 },
+    { "action": "assert", "label": "SETUP: Unbridled Rage is active (Savage and Spiked Weapons known)", "actor": "b",
+      "metric": "aura", "spell": 801761, "equals": 1, "within_ms": 3000 },
+    { "action": "snapshot", "label": "Crush crit with Savage, Spiked Weapons and Unbridled Rage", "actor": "b",
+      "metric": "spell_critical_damage", "spell": 501009, "target": "dummy", "save_as": "crush_savage_spiked" }
+  ]
+}

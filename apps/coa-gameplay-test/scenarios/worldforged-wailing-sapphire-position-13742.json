@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "name": "Worldforged Wailing Sapphire Gem sits on the Wailing Caverns cave face instead of floating (#13742)",
+  "contract": "#13742 reported the Wailing Sapphire Gem pickup (gameobject entry 90303, guid 6942394) floating at the Wailing Caverns entrance. 2026_09_23_06_worldforged_recorded_heights.sql gave the realm-map pin (-826.6, -2048.9) the height 101.257 of the realm dump spot 5.1 yd away, about 3.6 yd above the ground at the pin. rev_20261207_13742 restores first-pass row 6900891 (2026_09_16_00, -824.438, -2044.291, 101.257). Expected: the gem stands at that spot on the ground (offline probe about 0.10 yd), and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -824.4,
+    "y": -2044.3,
+    "z": 101.3,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90303,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the gem stands at its first-pass realm spot instead of the pin 5.1 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -824.438,
+      "y": -2044.291,
+      "z": 101.257,
+      "max": 0.3,
+      "guid": 6942394,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the gem rests on the ground instead of 3.6 yd above it",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.5,
+      "max": 0.6,
+      "guid": 6942394,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90303
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the gem is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

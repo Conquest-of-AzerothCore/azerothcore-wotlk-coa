@@ -7,12 +7,14 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellInfo.h"
+#include "SpellAuraEffects.h"
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
 #include <array>
 #include <list>
+#include <memory>
 
 namespace
 {
@@ -32,6 +34,9 @@ constexpr uint32 SPELL_HARVESTING_GROUNDS_PULL = 707231;
 constexpr uint32 SPELL_HARVESTING_GROUNDS_SLOW = 707591;
 constexpr uint32 NPC_HARVESTING_GROUNDS = 300662;
 constexpr uint32 SPELL_LIMBO = 800845;
+constexpr uint32 SPELL_SINISTER_LITANY = 805185;
+constexpr uint32 SPELL_RELIQUARY_SOUL_BOLT = 500627;
+constexpr std::array<uint32, 3> ReliquaryProjectiles = {500635, 500636, 500637};
 constexpr uint32 SPELL_SOULBENDER = 804004;
 constexpr uint32 SPELL_SOULBENDER_ENERGIZE = 355463;
 constexpr uint32 SPELL_DECIMATE = 500523;
@@ -92,6 +97,22 @@ public:
 
         if (info->Id == SPELL_LIMBO && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_DUMMY)
             info->Effects[EFFECT_0].Effect = SPELL_EFFECT_HEAL_PCT;
+
+        if (std::find(ReliquaryProjectiles.begin(), ReliquaryProjectiles.end(), info->Id) !=
+                ReliquaryProjectiles.end() &&
+            info->Effects[EFFECT_0].Effect == SPELL_EFFECT_TRIGGER_MISSILE &&
+            info->Effects[EFFECT_0].TriggerSpell == SPELL_RELIQUARY_SOUL_BOLT)
+            info->Effects[EFFECT_0].TriggerSpell = 0;
+
+        if (info->Id == SPELL_SINISTER_LITANY &&
+            info->Effects[EFFECT_2].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_DONE &&
+            info->Effects[EFFECT_2].MiscValue == SPELL_SCHOOL_MASK_ALL)
+        {
+            info->Effects[EFFECT_2].ApplyAuraName = SPELL_AURA_ADD_PCT_MODIFIER;
+            info->Effects[EFFECT_2].MiscValue = SPELLMOD_DAMAGE;
+            info->Effects[EFFECT_2].SpellClassMask = flag96(UINT32_MAX, UINT32_MAX, UINT32_MAX);
+            info->ProcCharges = 1;
+        }
 
         if (info->Id == SPELL_THRESH)
         {
@@ -259,11 +280,58 @@ public:
     }
 };
 
+class aura_ascension_reaper_sinister_litany : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_reaper_sinister_litany);
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        return spellInfo->Id == SPELL_SINISTER_LITANY &&
+            spellInfo->Effects[EFFECT_2].ApplyAuraName == SPELL_AURA_ADD_PCT_MODIFIER &&
+            spellInfo->Effects[EFFECT_2].MiscValue == SPELLMOD_DAMAGE;
+    }
+
+    void AddPeriodicBonus(AuraEffect const* aurEff, AuraEffectHandleModes)
+    {
+        Player* player = GetTarget()->ToPlayer();
+        if (!player || _periodicBonus)
+            return;
+
+        _periodicBonus = std::make_unique<SpellModifier>(GetAura());
+        _periodicBonus->op = SPELLMOD_DOT;
+        _periodicBonus->type = SPELLMOD_PCT;
+        _periodicBonus->value = aurEff->GetAmount();
+        _periodicBonus->mask = aurEff->GetSpellInfo()->Effects[EFFECT_2].SpellClassMask;
+        _periodicBonus->spellId = SPELL_SINISTER_LITANY;
+        player->AddSpellMod(_periodicBonus.get(), true);
+    }
+
+    void RemovePeriodicBonus(AuraEffect const*, AuraEffectHandleModes)
+    {
+        if (!_periodicBonus)
+            return;
+
+        if (Player* player = GetTarget()->ToPlayer())
+            player->AddSpellMod(_periodicBonus.get(), false);
+        _periodicBonus.reset();
+    }
+
+    void Register() override
+    {
+        AfterEffectApply += AuraEffectApplyFn(aura_ascension_reaper_sinister_litany::AddPeriodicBonus, EFFECT_2,
+            SPELL_AURA_ADD_PCT_MODIFIER, AURA_EFFECT_HANDLE_REAL);
+        AfterEffectRemove += AuraEffectRemoveFn(aura_ascension_reaper_sinister_litany::RemovePeriodicBonus, EFFECT_2,
+            SPELL_AURA_ADD_PCT_MODIFIER, AURA_EFFECT_HANDLE_REAL);
+    }
+
+    std::unique_ptr<SpellModifier> _periodicBonus;
+};
 }
 
 void AddSC_AscensionReaperSpellContracts()
 {
     new reaper_spell_contracts();
+    RegisterSpellScript(aura_ascension_reaper_sinister_litany);
     RegisterSpellScript(aura_ascension_reaper_harvesting_grounds);
     new npc_ascension_reaper_harvesting_grounds();
     new npc_ascension_reaper_soulstone_lure();
