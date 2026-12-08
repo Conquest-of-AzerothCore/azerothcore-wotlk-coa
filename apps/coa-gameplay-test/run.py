@@ -679,7 +679,7 @@ def validate(scenario, clock=REAL_CLOCK):
           'chat_log', 'chat_log_max_pending',
           'battleground_kill_xp', 'battleground_rank_catch_up', 'battleground_class_tuning_follow_lift',
           'battleground_stat_term_parity', 'economy_log', 'dungeon_difficulty', 'ping_enabled',
-          'toggle_xp_disabled'},
+          'toggle_xp_disabled', 'high_risk_materials_guaranteed'},
          'scenario')
     schema = scenario['schema']
     require(type(schema) is int and schema in MAX_PLAYERS, 'Unsupported scenario schema')
@@ -694,6 +694,8 @@ def validate(scenario, clock=REAL_CLOCK):
         require(scenario.get('chat_log') is True, 'chat_log_max_pending needs chat_log')
         number(scenario['chat_log_max_pending'], 'chat_log_max_pending', 1, 1000000, True)
     require(type(scenario.get('battleground_kill_xp', False)) is bool, 'battleground_kill_xp must be boolean')
+    require(type(scenario.get('high_risk_materials_guaranteed', False)) is bool,
+            'high_risk_materials_guaranteed must be boolean')
     require(type(scenario.get('toggle_xp_disabled', False)) is bool, 'toggle_xp_disabled must be boolean')
     if 'battleground_rank_catch_up' in scenario:
         rank_catch_up = scenario['battleground_rank_catch_up']

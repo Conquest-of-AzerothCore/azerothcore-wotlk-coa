@@ -11,6 +11,7 @@
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionCoATalentState.h"
 #include "AscensionEquippedGearLoot.h"
+#include "AscensionHighRiskMaterials.h"
 #include "AscensionItemLadder.h"
 #include "AscensionItemScaling.h"
 #include "AscensionNativeItemScaling.h"
@@ -697,6 +698,26 @@ public:
     ~BattlegroundKillXpConfig()
     {
         sWorld->setBoolConfig(CONFIG_BG_XP_FOR_KILL, _original);
+    }
+
+private:
+    bool _original;
+};
+
+class HighRiskMaterialsGuaranteedConfig
+{
+public:
+    HighRiskMaterialsGuaranteedConfig() : _original(HighRiskMaterials::ForceGuaranteedForTests())
+    {
+        HighRiskMaterials::SetForceGuaranteedForTests(true);
+    }
+
+    HighRiskMaterialsGuaranteedConfig(HighRiskMaterialsGuaranteedConfig const&) = delete;
+    HighRiskMaterialsGuaranteedConfig& operator=(HighRiskMaterialsGuaranteedConfig const&) = delete;
+
+    ~HighRiskMaterialsGuaranteedConfig()
+    {
+        HighRiskMaterials::SetForceGuaranteedForTests(_original);
     }
 
 private:
@@ -2749,6 +2770,8 @@ public:
         }
         if (_scenario.get<bool>("battleground_kill_xp", false))
             _battlegroundKillXp.emplace();
+        if (_scenario.get<bool>("high_risk_materials_guaranteed", false))
+            _highRiskMaterialsGuaranteed.emplace();
         if (_scenario.get<bool>("toggle_xp_disabled", false))
             _toggleXpDisabled.emplace();
         if (auto rankCatchUp = _scenario.get_child_optional("battleground_rank_catch_up"))
@@ -10725,6 +10748,7 @@ private:
     std::optional<ChatLogConfig> _chatLog;
     std::optional<AscensionPingConfig::TestOverride> _pingConfig;
     std::optional<BattlegroundKillXpConfig> _battlegroundKillXp;
+    std::optional<HighRiskMaterialsGuaranteedConfig> _highRiskMaterialsGuaranteed;
     std::optional<ToggleXpDisabledConfig> _toggleXpDisabled;
     std::optional<BattlegroundRankCatchUpConfig> _battlegroundRankCatchUp;
     std::optional<BattlegroundClassTuningLiftConfig> _battlegroundClassTuningLift;

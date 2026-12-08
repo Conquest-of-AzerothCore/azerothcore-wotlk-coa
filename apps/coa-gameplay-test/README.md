@@ -409,7 +409,9 @@ case (an omitted field is disabled) and is likewise run exclusively. Its optiona
 value when omitted. A summoned auctioneer has no spawn row, so an auction listing at one needs `auction: true`. Optional `chat_log: true`
 turns `CoA.ChatLog.Enable` on for that case and back to the configured state when it ends, and is likewise run
 exclusively; with it, `chat_log_max_pending` (1-1000000) sets `CoA.ChatLog.MaxPendingRows` for the case. Optional `battleground_kill_xp: true` turns `Battleground.GiveXPForKills` on for that case in the same
-way, and is likewise run exclusively. Optional `ping_enabled` (boolean) replaces `CoA.Ping.Enable` for that case
+way, and is likewise run exclusively. Optional `high_risk_materials_guaranteed: true` guarantees the
+proc rolls of the High-Risk gathering and Bloodforged disenchanting materials hook for that case,
+restores the normal rates when it ends, and is likewise run exclusively. Optional `ping_enabled` (boolean) replaces `CoA.Ping.Enable` for that case
 the way a config reload does (every session that sent the ping HELLO gets a new STATE), restores the configured value
 when the case ends, and is likewise run exclusively; the `ping_enabled` step changes it again during the case. While
 it is set, every other `CoA.Ping.*` setting is pinned to its documented `coa.conf.dist` default (burst 2, window

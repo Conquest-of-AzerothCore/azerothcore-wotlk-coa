@@ -388,6 +388,31 @@ HighRisk.GearChance = 50
 HighRisk.ResourceChance = 50
 HighRisk.GoldChance = 50
 
+#    HighRisk.Materials.MiningChance
+#    HighRisk.Materials.HerbalismChance
+#    HighRisk.Materials.SkinningChance
+#    HighRisk.Materials.DisenchantRareChance
+#    HighRisk.Materials.DisenchantEpicChance
+#        Description: Percent chance (0-100) to obtain High-Risk crafting materials from gathering and
+#                     Bloodforged disenchanting. Gathering drops Homicite Ore (1303752, mining),
+#                     Blightroot (1303738, herbalism) and Feralhide (1303743, skinning) only in the
+#                     open world of the eight level-60 endgame zones (Western Plaguelands, Eastern
+#                     Plaguelands, Burning Steppes, Blasted Lands, Azshara, Winterspring, Un'Goro
+#                     Crater and Silithus) while in High-Risk or War Mode (outside PvE mode).
+#                     Echoes of Blood (1303734) drops when disenchanting rare or epic Bloodforged
+#                     weapons or armor in any mode and zone. Reloaded on .reload config.
+#        Default:     70 (MiningChance)
+#                     70 (HerbalismChance)
+#                     30 (SkinningChance)
+#                     30 (DisenchantRareChance)
+#                     40 (DisenchantEpicChance)
+
+HighRisk.Materials.MiningChance = 70
+HighRisk.Materials.HerbalismChance = 70
+HighRisk.Materials.SkinningChance = 30
+HighRisk.Materials.DisenchantRareChance = 30
+HighRisk.Materials.DisenchantEpicChance = 40
+
 ###################################################################################################
 # BATTLEGROUND BRACKETS
 #

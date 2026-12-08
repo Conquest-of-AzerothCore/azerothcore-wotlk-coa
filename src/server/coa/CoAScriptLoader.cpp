@@ -26,6 +26,7 @@ void AddSC_AscensionGroupFactionView();
 void AddSC_AscensionMercenary();
 void AddSC_AscensionMercenaryCriminal();
 void AddSC_AscensionHighRisk();
+void AddSC_AscensionHighRiskMaterials();
 void AddSC_AscensionPresencePrivacy();
 void AddSC_AscensionHonorableCombat();
 void AddSC_AscensionFelCommutation();
@@ -902,6 +903,7 @@ void AddCoAScripts()
     AddSC_AscensionMercenary();
     AddSC_AscensionMercenaryCriminal();
     AddSC_AscensionHighRisk();
+    AddSC_AscensionHighRiskMaterials();
     AddSC_AscensionPresencePrivacy();
     AddSC_AscensionHonorableCombat();
     AddSC_AscensionFelCommutation();
