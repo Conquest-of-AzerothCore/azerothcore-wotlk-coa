@@ -10,9 +10,19 @@
     "spell": 92118,
     "clause": "Casting damaging spells now reduces your damaging spell cooldowns by $528312s1% of their remaining cooldown.",
     "labels": [
+      "92118 behaviour_metric_delta ip_own_timerend",
+      "92118 behaviour_metric_delta ip_own_shard",
+      "92118 behaviour_metric_delta ip_cut_timerend",
+      "92118 behaviour_metric_delta ip_cut_timerend_half",
+      "92118 behaviour_metric_delta ip_cut_shard",
+      "92118 behaviour_metric_delta ip_cut_melt",
+      "92118 behaviour_metric_delta ip_tick_control",
       "92118 effect_value 528312e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fb2-ip + i3e-pair"
   },
   {
     "spell": 92119,
@@ -471,9 +481,13 @@
     "spell": 520457,
     "clause": "Shield an ally with 10 charges of Infinite Shield for $d.",
     "labels": [
+      "520457 behaviour_metric_delta ten_hits",
       "520457 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b:h3b-is + i3e-pair"
   },
   {
     "spell": 520457,
@@ -486,14 +500,27 @@
   {
     "spell": 520457,
     "clause": "and lose 1 charge.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520457 behaviour_metric_delta charge_one",
+      "520457 behaviour_metric_delta ally_charge"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b:h3b-is + i3e-pair"
   },
   {
     "spell": 520457,
     "clause": "Can only occur once per sec and can only affect 1 target at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520457 behaviour_metric_delta icd_inside",
+      "520457 behaviour_metric_delta icd_after",
+      "520457 behaviour_metric_delta moves"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b:h3b-is + i3e-pair"
   },
   {
     "spell": 520780,
@@ -952,8 +979,14 @@
   {
     "spell": 560949,
     "clause": "Your periodic damage and healing effects can now critically strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560949 behaviour_metric_delta it_periodic_damage",
+      "560949 behaviour_metric_delta it_periodic_heal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "t4:t4a1 + i3e-pair"
   },
   {
     "spell": 561310,
@@ -1898,8 +1931,13 @@
   {
     "spell": 706083,
     "clause": "up to a maximum of 100% of their total health.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706083 behaviour_taken_hit capped"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b:h3b-vi + i3e-pair"
   },
   {
     "spell": 706083,
@@ -1939,9 +1977,14 @@
     "spell": 706096,
     "clause": "Your damaging and healing critical strikes now reduce the remaining cooldown of Ripple by $/1000;706783s1 sec.",
     "labels": [
+      "706096 behaviour_metric_delta heal_crit",
+      "706096 behaviour_metric_delta dmg_crit",
       "706096 effect_value 706783e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b:h3b-fa + i3e-pair"
   },
   {
     "spell": 706098,
@@ -2709,13 +2752,15 @@
     "spell": 803897,
     "clause": "While active, your damage taken is reduced by $s1% but any direct damage taken may end the effect.",
     "labels": [
+      "803897 behaviour_metric_delta breaks_direct",
       "803897 behaviour_metric_delta holds_no_damage",
+      "803897 behaviour_metric_delta periodic_holds",
       "803897 effect_value e0 #3"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fb"
+    "source_prove": "h3b:h3b-fb + i3e-pair"
   },
   {
     "spell": 802790,
@@ -2885,26 +2930,43 @@
     "spell": 804444,
     "clause": "When hit by a damaging critical strike, your damage taken is reduced by $804445s1%,",
     "labels": [
+      "804444 behaviour_metric_delta crit_stack",
+      "804444 behaviour_metric_delta plain_none",
+      "804444 behaviour_metric_delta taken_one",
+      "804444 behaviour_metric_delta taken_three",
       "804444 effect_value 804445e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b:h3b-soa + i3e-pair"
   },
   {
     "spell": 804444,
     "clause": "and healing received is increased by $804445s2% for $804445d,",
     "labels": [
+      "804444 behaviour_metric_delta expires",
+      "804444 behaviour_metric_delta healing_one",
+      "804444 behaviour_metric_delta healing_three",
       "804444 effect_value 804445e1 #1",
       "804444 spell_duration 804445 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b:h3b-soa + i3e-pair"
   },
   {
     "spell": 804444,
     "clause": "stacking $804445u times.",
     "labels": [
+      "804444 behaviour_metric_delta stacks_three",
       "804444 max_stacks 804445 #3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b:h3b-soa + i3e-pair"
   },
   {
     "spell": 804451,
@@ -2949,9 +3011,14 @@
     "spell": 804462,
     "clause": "Your Time Out! no longer breaks on damage, but reduces its damage reduction by $s3%.",
     "labels": [
+      "804462 behaviour_metric_delta holds_direct",
+      "804462 behaviour_metric_delta taken",
       "804462 effect_value e2 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b:h3b-fb + i3e-pair"
   },
   {
     "spell": 804478,
@@ -3154,9 +3221,13 @@
     "spell": 805851,
     "clause": "Increases the critical strike chance of Unmake by $s1%.",
     "labels": [
-      "805851 effect_value e0 #0"
+      "805851 effect_value e0 #0",
+      "805851 behaviour_metric_delta decon_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "t4:t4a1 + i3e-pair"
   },
   {
     "spell": 805854,
@@ -3577,8 +3648,19 @@
   {
     "spell": 806301,
     "clause": "Your Ripple channel performs a unique effect based on your active Aeon:",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806301 behaviour_metric_delta no_aeon",
+      "806301 behaviour_metric_delta renewal_ticks",
+      "806301 behaviour_metric_delta oblivion_ticks",
+      "806301 behaviour_metric_delta protection_present",
+      "806301 behaviour_metric_delta protection_gone",
+      "806301 behaviour_taken_hit res_delay",
+      "806301 behaviour_taken_hit res_over"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b:h3b-fd2 + i3e-pair"
   },
   {
     "spell": 806301,
@@ -3618,15 +3700,26 @@
     "spell": 806301,
     "clause": "Ripple now delays 30% of incoming direct Physical Damage to allies within $560396a1 yds for it's duration,",
     "labels": [
+      "806301 behaviour_taken_hit res_delay",
+      "806301 behaviour_taken_hit res_holy",
+      "806301 behaviour_hit_ratio res_periodic",
       "806301 effect_radius 560396e0 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b:h3b-fd2 + i3e-pair"
   },
   {
     "spell": 806301,
     "clause": "instead taking it over 5 seconds.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806301 behaviour_taken_hit res_over"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b:h3b-fd2 + i3e-pair"
   },
   {
     "spell": 806302,
@@ -3964,9 +4057,13 @@
     "spell": 807894,
     "clause": "Increases the critical strike chance of Unmake by $s1%.",
     "labels": [
-      "807894 effect_value e0 #0"
+      "807894 effect_value e0 #0",
+      "807894 behaviour_metric_delta decon_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "t4:t4a1 + i3e-pair"
   },
   {
     "spell": 807895,
