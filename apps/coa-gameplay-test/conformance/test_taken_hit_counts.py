@@ -65,7 +65,7 @@ def capped_entry(**changes) -> dict:
 
 
 def sum_arms(sum_band: list[int]) -> list[dict]:
-    return [{'name': 'zero', 'casts': [[804823, 'caster']], 'strikes': 1, 'counts': {'pain': 0}},
+    return [{'name': 'zero', 'casts': [[804823, 'caster']], 'strikes': 2, 'counts': {'pain': 0}},
             {'name': 'one', 'casts': [[804823, 'caster']], 'strikes': 1, 'counts': {'pain': 0},
              'sum_bands': {'blast': sum_band}}]
 
@@ -278,11 +278,11 @@ class CountsJudgeTests(unittest.TestCase):
         self.assertNotIn('bands', expectation.model['arms'][1])
         self.assertIn('the sum over the judged trials of each arm must also read one blast 400 to 410',
                       scenario['contract'])
-        spread = {'zero': [{'hits': 1}] * 2, 'one': [{'hits': 1, 'blast': 150}, {'hits': 1, 'blast': 255}]}
+        spread = {'zero': [{'hits': 2}] * 2, 'one': [{'hits': 1, 'blast': 150}, {'hits': 1, 'blast': 255}]}
         self.assertEqual(counts_verdict(expectation, spread).status, 'ok')
         for total in (399, 411):
             with self.subTest(total=total):
-                low = {'zero': [{'hits': 1}] * 2, 'one': [{'hits': 1, 'blast': 200}, {'hits': 1, 'blast': total - 200}]}
+                low = {'zero': [{'hits': 2}] * 2, 'one': [{'hits': 1, 'blast': 200}, {'hits': 1, 'blast': total - 200}]}
                 verdict = counts_verdict(expectation, low)
                 self.assertEqual(verdict.status, 'alert')
                 self.assertIn(f'blast {total} over 2 judged trials (must be 400 to 410)', verdict.explanation)
@@ -291,7 +291,7 @@ class CountsJudgeTests(unittest.TestCase):
     def test_the_sum_covers_only_the_judged_trials(self):
         _, [expectation] = behaviour_scenario(CLASS_FILE, leech_entry(arms=sum_arms([100, 110]), rising=[], equal=[],
                                                                       trials=4))
-        trials = {'zero': [{'hits': 1}] * 4,
+        trials = {'zero': [{'hits': 2}] * 4,
                   'one': [{'hits': 1, 'blast': 100}, {'hits': 0, 'blast': 900}, {'hits': 1, 'blast': 5},
                           {'hits': 0, 'blast': 900}]}
         self.assertEqual(counts_verdict(expectation, trials).status, 'ok')

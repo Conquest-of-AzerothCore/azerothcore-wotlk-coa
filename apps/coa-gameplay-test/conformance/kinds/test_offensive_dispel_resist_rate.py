@@ -362,11 +362,11 @@ class GateRenewalTests(unittest.TestCase):
         model = expectation.model
         rates = {CONTROL: 0.0, TREATMENT: 0.25}
         every = RENEWED_ENTRY['gate_renew_every']
-        ok = offensive_dispel_resist_verdict(base_verdict(expectation), renewed_runs(model, rates, 6), model)
+        ok = offensive_dispel_resist_verdict(base_verdict(expectation), renewed_runs(model, rates, 15), model)
         self.assertEqual(ok.status, 'ok')
         for kind in ('zero', 'skip'):
             with self.subTest(kind=kind):
-                runs = renewed_runs(model, rates, 6, **{kind: (TREATMENT, every + 1)})
+                runs = renewed_runs(model, rates, 15, **{kind: (TREATMENT, every + 1)})
                 verdict = offensive_dispel_resist_verdict(base_verdict(expectation), runs, model)
                 self.assertEqual(verdict.status, 'unmeasured')
                 self.assertIn(f'before trial {every + 1}', verdict.explanation)
