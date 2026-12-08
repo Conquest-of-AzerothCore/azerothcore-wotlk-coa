@@ -225,12 +225,13 @@
     "spell": 582760,
     "clause": "Blast an enemy and up to ${$x1-1} nearby enemies for ${$m1+0+$SP*0.250505} Chromatic Damage.",
     "labels": [
+      "582760 behaviour_hit_ratio slope_discordance",
       "582760 discordance_targets behaviour_fixed_count"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p18"
+    "source_prove": "i8-all (merged head pair)"
   },
   {
     "spell": 582760,
@@ -511,6 +512,8 @@
     "spell": 520386,
     "clause": "Your Wand attacks now reduce enemy attack power by ${-($300157m1+$300157ppl1)} for $300157d.",
     "labels": [
+      "520386 behaviour_metric_delta erode_se",
+      "520386 behaviour_metric_delta erode_cc",
       "520386 behaviour_metric_delta erode_wot",
       "520386 behaviour_metric_delta erode_aw",
       "520386 behaviour_metric_delta erode_amount",
@@ -520,7 +523,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)",
+    "source_prove": "i8-all (merged head pair)",
     "dropped_labels": [
       "520386 effect_value 300157e0 #0"
     ]
@@ -722,12 +725,13 @@
     "spell": 524853,
     "clause": "Create a timestorm around an enemy that causes them and up to $i nearby enemies to take ${($d*1000/$T1)*($m1+0+$SP*0.12)} Arcane damage,",
     "labels": [
+      "524853 behaviour_hit_ratio slope_arc",
       "524853 arc_targets behaviour_fixed_count"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p24"
+    "source_prove": "i8-all (merged head pair)"
   },
   {
     "spell": 524853,
@@ -1130,9 +1134,13 @@
     "spell": 570149,
     "clause": "Increases the bonus healing scaling of Accelerated Recovery by $s1%.",
     "labels": [
+      "570149 behaviour_hit_ratio rapid_slope",
       "570149 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i8-all (merged head pair)"
   },
   {
     "spell": 570149,
@@ -2624,10 +2632,16 @@
     "spell": 501777,
     "clause": "Accelerates the bodies natural healing process, healing the target for ${(($d*1000/$T1)*($m1+0+$bh*0.23))*((100+$887010ppl3)/100)} over $d.",
     "labels": [
-      "501777 aura_duration_ms #0",
-      "501777 effect_value #1"
+      "501777 behaviour_hit_ratio bh_slope",
+      "501777 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i8-all (merged head pair)",
+    "dropped_labels": [
+      "501777 effect_value #1"
+    ]
   },
   {
     "spell": 501777,
@@ -2837,9 +2851,15 @@
     "spell": 572628,
     "clause": "Reverse an ally's wound, healing them for ${($m1+0+$bh*0.9)*((100+$887010ppl3)/100)}.",
     "labels": [
-      "572628 effect_value #0"
+      "572628 behaviour_hit_ratio bh_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i8-all (merged head pair)",
+    "dropped_labels": [
+      "572628 effect_value #0"
+    ]
   },
   {
     "spell": 572628,
@@ -3310,9 +3330,15 @@
     "spell": 807458,
     "clause": "Fortify the current timeline, instantly healing all party and raid members for ${($m1+0+$SP*0.4)*((100+$887010ppl3)/100)}",
     "labels": [
-      "807458 effect_value e0 #0"
+      "807458 behaviour_hit_ratio sp_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i8-all (merged head pair) + sp-slope 112 trials pair",
+    "dropped_labels": [
+      "807458 effect_value e0 #0"
+    ]
   },
   {
     "spell": 807458,
