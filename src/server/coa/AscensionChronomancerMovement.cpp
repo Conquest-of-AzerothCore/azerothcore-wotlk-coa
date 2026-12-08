@@ -4,6 +4,7 @@
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
 #include "MotionMaster.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
@@ -31,7 +32,10 @@ enum ChronomancerMovement : uint32
     FrayMagic = 510236,
     Frayed = 510237,
     MassBabify = 520855,
-    Babified = 520499
+    Babified = 520499,
+    Slipstream = 707555,
+    SlipstreamPlacement = 707566,
+    SlipstreamWindow = 707567
 };
 
 bool CanRecordPosition(Unit* unit)
@@ -225,6 +229,99 @@ public:
             info->Effects[EFFECT_0].Effect = 0;
             info->_InitializeExplicitTargetMask();
         }
+        if (info->Id == SlipstreamPlacement && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_SUMMON)
+        {
+            info->Effects[EFFECT_0].Effect = 0;
+            info->_InitializeExplicitTargetMask();
+        }
+    }
+};
+
+Player* SlipstreamChronomancer(Unit* unit)
+{
+    Player* player = unit ? unit->ToPlayer() : nullptr;
+    return player && player->getClass() == CLASS_CHRONOMANCER && player->IsAlive() && player->IsInWorld() ?
+        player : nullptr;
+}
+
+Unit* SlipstreamTarget(Player* player)
+{
+    Aura* window = player ? player->GetAura(SlipstreamWindow, player->GetGUID()) : nullptr;
+    if (!window)
+        return nullptr;
+    Unit* target = ObjectAccessor::GetUnit(*player, ObjectGuid(window->GetScriptValue(Slipstream)));
+    return target && target != player && target->IsAlive() && target->IsInWorld() && player->InSamePhase(target) &&
+        target->HasAura(Slipstream, player->GetGUID()) ? target : nullptr;
+}
+
+class chronomancer_slipstream_window : public UnitScript
+{
+public:
+    chronomancer_slipstream_window() : UnitScript("chronomancer_slipstream_window", true,
+        {UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE}) { }
+
+    void OnAuraApply(Unit* target, Aura* aura) override
+    {
+        if (!target || !aura || aura->GetId() != Slipstream)
+            return;
+        Player* player = SlipstreamChronomancer(aura->GetCaster());
+        if (!player || player == target)
+            return;
+        Aura* window = player->AddAura(SlipstreamWindow, player);
+        if (!window)
+            return;
+        window->SetScriptValue(Slipstream, target->GetGUID().GetRawValue());
+        if (player->GetSpellMap().find(SlipstreamPlacement) == player->GetSpellMap().end())
+            player->learnSpell(SlipstreamPlacement, true);
+        player->SetTemporarySpellReplacement(Slipstream, SlipstreamPlacement);
+    }
+
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
+    {
+        if (!unit || !application)
+            return;
+        Aura* aura = application->GetBase();
+        if (aura->GetId() == Slipstream)
+        {
+            Player* player = aura->GetCaster() ? aura->GetCaster()->ToPlayer() : nullptr;
+            Aura* window = player ? player->GetAura(SlipstreamWindow, player->GetGUID()) : nullptr;
+            if (window && window->GetScriptValue(Slipstream) == unit->GetGUID().GetRawValue())
+                window->Remove();
+            return;
+        }
+        Player* player = unit->ToPlayer();
+        if (aura->GetId() != SlipstreamWindow || !player || aura->GetCasterGUID() != player->GetGUID())
+            return;
+        player->SetTemporarySpellReplacement(Slipstream, 0);
+        player->removeSpell(SlipstreamPlacement, SPEC_MASK_ALL, true);
+    }
+};
+
+class chronomancer_slipstream_placement : public AllSpellScript
+{
+public:
+    chronomancer_slipstream_placement() : AllSpellScript("chronomancer_slipstream_placement",
+        {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_CAST}) { }
+
+    void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
+    {
+        if (result == SPELL_CAST_OK && spell->GetSpellInfo()->Id == SlipstreamPlacement &&
+            !SlipstreamTarget(SlipstreamChronomancer(spell->GetCaster())))
+            result = SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
+    }
+
+    void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
+    {
+        if (info->Id != SlipstreamPlacement || !spell->m_targets.HasDst())
+            return;
+        Player* player = SlipstreamChronomancer(caster);
+        Unit* target = SlipstreamTarget(player);
+        if (!target)
+            return;
+        Position destination = *spell->m_targets.GetDstPos();
+        destination.SetOrientation(target->GetOrientation());
+        player->RemoveAurasDueToSpell(SlipstreamWindow, player->GetGUID());
+        target->NearTeleportTo(destination);
     }
 };
 
@@ -353,6 +450,8 @@ void AddSC_AscensionChronomancerMovement()
     new chronomancer_movement_contracts();
     new chronomancer_control_effects();
     new chronomancer_chronoglass_magnet();
+    new chronomancer_slipstream_window();
+    new chronomancer_slipstream_placement();
     RegisterCreatureAI(npc_ascension_infinite_clone);
     RegisterCreatureAI(npc_ascension_unstable_chronoglass);
     RegisterSpellScript(spell_ascension_rewind);

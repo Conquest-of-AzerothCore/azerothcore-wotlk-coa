@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Slipstream's second activation places the banished enemy (#12006)",
+  "contract": "Slipstream 707555 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): 'Target an enemy and slip them into a pocket dimension for $d, banishing them ... Activate this ability again before the duration expires to choose a new location to place that enemy within 20 yds.' 707555 banishes for 5000 ms (DurationIndex 28) with a 120000 ms RecoveryTime, so a second press of the same button met its own cooldown ('Spell is not ready yet', #12006). The second stage is 707566 (rank 'Summoner', TARGET_DEST_DEST, RangeIndex 3 = 20 yd, RecoveryTime 10000) and its window 707567 (rank 'Allower', 5000 ms, 'You may now pick the location to place your target!'). While the caster's banish lasts, the class code opens 707567, teaches 707566 for the window and puts it in Slipstream's place (SMSG_SUPERCEDED_SPELL 300, words 707555 then 707566), so the button casts 707566 at a ground point; the cast places the banished enemy there and closes the window. The dummy (entry 36, level 50, 100 % spell hit for the level-60 caster) stands 15 yd in front; 'near' 18 yd and 'far' 26 yd behind the caster mark the ground points. A point at 26 yd is refused out of range (97) and moves nothing; a second press of Slipstream with its cooldown running, aimed at 'near', moves the dummy onto 'near' and gives the button back; once the banish has expired the placement spell, even when known, is refused (173).",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "chronomancer",
+      "race": 1,
+      "class": 22,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "chronomancer",
+      "entry": 36,
+      "level": 50,
+      "health": 1000000,
+      "distance": 15,
+      "stationary": true
+    },
+    {
+      "id": "near",
+      "owner": "chronomancer",
+      "entry": 36,
+      "level": 50,
+      "health": 1000000,
+      "dx": -18,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "far",
+      "owner": "chronomancer",
+      "entry": 36,
+      "level": 50,
+      "health": 1000000,
+      "dx": -26,
+      "dy": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "chronomancer",
+      "spell": 707555
+    },
+    {
+      "action": "assert",
+      "label": "Before any banish the Slipstream button holds Slipstream",
+      "actor": "chronomancer",
+      "metric": "temporary_spell_replacement",
+      "spell": 707555,
+      "equals": 707555
+    },
+    {
+      "action": "assert",
+      "label": "Before any banish the placement spell is unknown",
+      "actor": "chronomancer",
+      "metric": "knows_spell",
+      "spell": 707566,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Banish the dummy 15 yd away",
+      "actor": "chronomancer",
+      "spell": 707555,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the dummy carries the caster's Slipstream banish",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 707555,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Slipstream starts its 120 s cooldown on the first cast",
+      "actor": "chronomancer",
+      "metric": "cooldown_ms",
+      "spell": 707555,
+      "min": 110000
+    },
+    {
+      "action": "assert",
+      "label": "The banish opens the caster's placement window",
+      "actor": "chronomancer",
+      "metric": "aura",
+      "spell": 707567,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The banish teaches the placement spell for the window",
+      "actor": "chronomancer",
+      "metric": "knows_spell",
+      "spell": 707566,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The Slipstream button now holds the placement spell",
+      "actor": "chronomancer",
+      "metric": "temporary_spell_replacement",
+      "spell": 707555,
+      "equals": 707566,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The client is told to swap Slipstream on its bars",
+      "actor": "chronomancer",
+      "metric": "server_packet_u32",
+      "opcode": 300,
+      "index": 0,
+      "equals": 707555,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The client is told the placement spell takes its place",
+      "actor": "chronomancer",
+      "metric": "server_packet_u32",
+      "opcode": 300,
+      "index": 1,
+      "equals": 707566,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Place the enemy 26 yd away (outside 20 yd)",
+      "actor": "chronomancer",
+      "spell": 707566,
+      "destination_unit": "far"
+    },
+    {
+      "action": "assert",
+      "label": "A point beyond 20 yd is refused as out of range",
+      "actor": "chronomancer",
+      "metric": "cast_failure",
+      "spell": 707566,
+      "equals": 97,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The refused placement leaves the dummy where it was",
+      "actor": "chronomancer",
+      "metric": "distance",
+      "target": "dummy",
+      "min": 14,
+      "max": 16
+    },
+    {
+      "action": "cast",
+      "label": "Press Slipstream again with its cooldown running, at a point 18 yd behind the caster",
+      "actor": "chronomancer",
+      "spell": 707555,
+      "destination_unit": "near"
+    },
+    {
+      "action": "assert",
+      "label": "The second press places the banished enemy at the chosen point",
+      "actor": "dummy",
+      "metric": "distance",
+      "target": "near",
+      "max": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The placed enemy stays banished",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 707555,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "One placement closes the window",
+      "actor": "chronomancer",
+      "metric": "aura",
+      "spell": 707567,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The Slipstream button is given back after the placement",
+      "actor": "chronomancer",
+      "metric": "temporary_spell_replacement",
+      "spell": 707555,
+      "equals": 707555,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The client is told Slipstream returns to its bars",
+      "actor": "chronomancer",
+      "metric": "server_packet_u32",
+      "opcode": 300,
+      "index": 1,
+      "equals": 707555,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The placement spell is withdrawn with the window",
+      "actor": "chronomancer",
+      "metric": "knows_spell",
+      "spell": 707566,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the 5 s banish expire",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the banish has expired",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 707555,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "learn",
+      "label": "Give the placement spell outside any window",
+      "actor": "chronomancer",
+      "spell": 707566
+    },
+    {
+      "action": "cast",
+      "label": "Cast the placement spell with no banish active",
+      "actor": "chronomancer",
+      "spell": 707566,
+      "destination_unit": "chronomancer"
+    },
+    {
+      "action": "assert",
+      "label": "Without an active banish the placement spell is refused",
+      "actor": "chronomancer",
+      "metric": "cast_failure",
+      "spell": 707566,
+      "equals": 173,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The refused cast moves nothing",
+      "actor": "dummy",
+      "metric": "distance",
+      "target": "near",
+      "max": 1
+    }
+  ]
+}

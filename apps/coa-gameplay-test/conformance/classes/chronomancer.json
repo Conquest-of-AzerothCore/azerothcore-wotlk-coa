@@ -17818,6 +17818,98 @@
       "observe_source": "520936 DurationIndex 32 = 6000 ms (SpellDuration.dbc); the roll is forced to 100 % (forced_roll); the remaining duration is read 1900 ms after the Unmake cast (its last periodic tick refreshes the buff)."
     },
     {
+      "spell": 707555,
+      "name": "Slipstream second activation places the banished enemy at the chosen point",
+      "kind": "metric_delta",
+      "variant": "slip_relocate",
+      "label_suffix": "slip_relocate",
+      "quote": "Activate this ability again before the duration expires to choose a new location to place that enemy within 20 yds.",
+      "trigger_spell": 707555,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "learn": [
+        707555,
+        707566
+      ],
+      "dummy_distance": 15,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 707566,
+          "delay_ms": 1000,
+          "destination_unit": "caster"
+        }
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 15,
+      "expected": 0,
+      "after_at_least": 0,
+      "after_at_most": 3,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "observe_source": "707555 Slipstream: stun + school immunity, 5000 ms; the second activation 707566 ('Slipstream', rank Summoner: TARGET_DEST_DEST, range 20 yd; its summon of 52119, absent from the world database, is dropped and the class code places the banished enemy at the point, ADR 0040). Tooltip: the enemy is placed at the chosen point within 20 yd. Chosen point = the caster's place, 15 yd from the dummy: the dummy reads within 3 yd of the caster 1500 ms after the second cast, inside the 5000 ms banish."
+    },
+    {
+      "spell": 707555,
+      "name": "Slipstream pressed again during the banish places the enemy (same button, cooldown running)",
+      "kind": "metric_delta",
+      "variant": "slip_again",
+      "label_suffix": "slip_again",
+      "quote": "Activate this ability again before the duration expires to choose a new location to place that enemy within 20 yds.",
+      "trigger_spell": 707555,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "learn": [
+        707555
+      ],
+      "dummy_distance": 15,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 707555,
+          "delay_ms": 1000,
+          "destination_unit": "caster",
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 15,
+      "expected": 0,
+      "after_at_least": 0,
+      "after_at_most": 3,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "observe_source": "707555 Slipstream (RecoveryTime 120000) banishes for 5000 ms. While the caster's banish lasts the class code teaches 707566 (not in learn here) and puts it in Slipstream's place (ADR 0040), so a second press of Slipstream itself, its 120 s cooldown left running, reaches 707566 through the cast redirect and places the banished enemy at the ground point. Chosen point = the caster's place, 15 yd from the dummy: the dummy reads within 3 yd of the caster 1500 ms after the second press, inside the 5000 ms banish (issue #12006: 'Spell is not ready yet')."
+    },
+    {
       "spell": 561310,
       "name": "Resynchronization blocks health regeneration (no gain in 5 s with 561388, a gain without)",
       "kind": "metric_delta",
