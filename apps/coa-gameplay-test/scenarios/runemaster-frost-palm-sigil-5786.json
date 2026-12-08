@@ -3,7 +3,8 @@
   "name": "Frost Palm Sigil copies 30% of one direct magic hit and slows its target (#5786)",
   "contract": [
     "Original 805381 explicitly applies 30% of the next direct Magic hit as Frost and the 808022 slow. Its helper 807825 already triggers that slow.",
-    "Normal casts must produce one copied hit, one slow, consume the base one-use sigil, and leave the following direct spell unempowered."
+    "Normal casts must produce one copied hit, one slow, consume the base one-use sigil, and leave the following direct spell unempowered.",
+    "Spell penetration 823764 removes the monster resistance roll."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -20,6 +21,8 @@
       "action": "wait",
       "ms": 3000
     },
+    {"action": "set_aura", "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "rm", "spell": 823764, "stacks": 1},
     {
       "action": "learn",
       "actor": "rm",

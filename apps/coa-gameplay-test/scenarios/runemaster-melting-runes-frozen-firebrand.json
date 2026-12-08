@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "name": "Runemaster Melting Runes raises Firebrand damage against Frozen targets by 25%",
+  "contract": [
+    "Melting Runes 803013 reads 'Weapon Engraving: Fire now deals $s1% increased damage against Frozen enemies.' Its",
+    "effect 0 is SPELL_AURA_OVERRIDE_CLASS_SCRIPTS with MiscValue 20007 (ASCENSION_CLASSMASK_AURASTATE_DAMAGE),",
+    "MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = 25, class mask family 38 word1 bit 4 (16), which Firebrand",
+    "653210 carries; no code read the raw selector, so the explosion was never raised. Frost Nova 122 (Frost school",
+    "root) maps to AURA_STATE_FROZEN through SpellInfo::GetAuraState. Expected: with the talent the explosion is",
+    "x1.25 on a Frozen target, x1.00 on an unfrozen target, and x1.00 on a Frozen target without the talent; the",
+    "landed explosion matches the native damage query. Penetration 823764 removes partial resists."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "rm",
+      "race": 1,
+      "class": 32,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "rm",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 197
+    },
+    {
+      "action": "add_item",
+      "actor": "rm",
+      "item": 12784
+    },
+    {
+      "action": "equip",
+      "actor": "rm",
+      "item": 12784,
+      "slot": 15
+    },
+    {
+      "action": "set_aura",
+      "label": "Spell penetration",
+      "actor": "rm",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Crit off",
+      "actor": "rm",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 653210
+    },
+    {
+      "action": "snapshot",
+      "label": "Firebrand explosion, target not frozen, no talent",
+      "actor": "rm",
+      "metric": "spell_damage_done",
+      "spell": 653210,
+      "periodic": true,
+      "target": "dummy",
+      "save_as": "base"
+    },
+    {
+      "action": "set_aura",
+      "label": "Frost Nova freezes the target",
+      "actor": "rm",
+      "spell": 122,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "rm"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the target is frozen",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 122,
+      "caster": "rm",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Control: a Frozen target without Melting Runes takes the plain explosion",
+      "actor": "rm",
+      "metric": "spell_damage_done",
+      "spell": 653210,
+      "periodic": true,
+      "target": "dummy",
+      "ratio_to": "base",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 803013
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Melting Runes is known",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 803013,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the explosion deals 25% more to a Frozen target",
+      "actor": "rm",
+      "metric": "spell_damage_done",
+      "spell": 653210,
+      "periodic": true,
+      "target": "dummy",
+      "ratio_to": "base",
+      "min": 1.248,
+      "max": 1.252
+    },
+    {
+      "action": "snapshot",
+      "actor": "rm",
+      "metric": "spell_damage_done",
+      "spell": 653210,
+      "periodic": true,
+      "target": "dummy",
+      "save_as": "frozen_boosted"
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "rm",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "target": "dummy",
+      "save_as": "landed_start"
+    },
+    {
+      "action": "cast",
+      "label": "Firebrand on the Frozen target",
+      "actor": "rm",
+      "spell": 653210,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Firebrand lands",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "rm",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the target is still frozen when the explosion lands",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 122,
+      "caster": "rm",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Firebrand expires",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "rm",
+      "equals": 0,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion land",
+      "ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "label": "Landed explosion on the Frozen target",
+      "actor": "rm",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "target": "dummy",
+      "relative_to": "landed_start",
+      "save_as": "landed_frozen"
+    },
+    {
+      "action": "set_aura",
+      "label": "The target thaws",
+      "actor": "rm",
+      "spell": 122,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "rm"
+    },
+    {
+      "action": "assert",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 122,
+      "caster": "rm",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Control: an unfrozen target takes the plain explosion with the talent",
+      "actor": "rm",
+      "metric": "spell_damage_done",
+      "spell": 653210,
+      "periodic": true,
+      "target": "dummy",
+      "ratio_to": "base",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown",
+      "ms": 1100
+    },
+    {
+      "action": "snapshot",
+      "actor": "rm",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "target": "dummy",
+      "save_as": "landed_thawed_start"
+    },
+    {
+      "action": "cast",
+      "label": "Firebrand on the unfrozen target",
+      "actor": "rm",
+      "spell": 653210,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Firebrand lands",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "rm",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Firebrand expires",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "rm",
+      "equals": 0,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion land",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the landed explosion on the unfrozen target is the Frozen one divided by 1.25",
+      "actor": "rm",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "target": "dummy",
+      "relative_to": "landed_thawed_start",
+      "ratio_to": "landed_frozen",
+      "min": 0.78,
+      "max": 0.82
+    },
+    {
+      "action": "unlearn",
+      "actor": "rm",
+      "spell": 803013
+    },
+    {
+      "action": "assert",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 803013,
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}

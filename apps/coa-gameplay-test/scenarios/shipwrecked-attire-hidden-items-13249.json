@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "name": "Shipwrecked Attire hands out the current Hidden items (#13249)",
+  "contract": "#13249: set cache 499669 (Shipwrecked Attire) listed the deprecated Hidden Wrists 599680, Hidden Shoulders 599681 and Hidden Waist 599683 in ethereal_bazaar_set_cache. Those items have no ItemAppearances row of their own, so the appearance alias maps them to disabled appearances and they cannot be used to hide a slot. The current items with the same displays are Hidden Wrists 499680 (display 67770), Hidden Shoulders 499681 (67771) and Hidden Waist 499683 (67769). rev_20261207_13249 points the cache at them. Expected: opening the cache hands out 499680, 499681 and 499683, no deprecated copy, and consumes the cache.",
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "p", "race": 1, "class": 17, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login hooks settle", "ms": 3000 },
+    { "action": "add_item", "actor": "p", "item": 499669 },
+    { "action": "add_item", "label": "An 18-slot bag for the seven pieces", "actor": "p", "item": 14156 },
+    { "action": "equip", "actor": "p", "item": 14156, "slot": 19 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "SETUP: at least seven slots are free", "actor": "p", "metric": "free_inventory_slots", "min": 7 },
+    { "action": "use_item", "label": "Open the Shipwrecked Attire cache", "actor": "p", "item": 499669, "spell": 60034 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "the cache opens without being refused", "actor": "p", "metric": "cast_failure", "spell": 60034, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: Hidden Wrists 499680 is handed out", "actor": "p", "metric": "item_count", "item": 499680, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Hidden Shoulders 499681 is handed out", "actor": "p", "metric": "item_count", "item": 499681, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Hidden Waist 499683 is handed out", "actor": "p", "metric": "item_count", "item": 499683, "equals": 1 },
+    { "action": "assert", "label": "no deprecated Hidden Wrists", "actor": "p", "metric": "item_count", "item": 599680, "equals": 0 },
+    { "action": "assert", "label": "no deprecated Hidden Shoulders", "actor": "p", "metric": "item_count", "item": 599681, "equals": 0 },
+    { "action": "assert", "label": "no deprecated Hidden Waist", "actor": "p", "metric": "item_count", "item": 599683, "equals": 0 },
+    { "action": "assert", "label": "the first set piece 499670 is still handed out", "actor": "p", "metric": "item_count", "item": 499670, "equals": 1 },
+    { "action": "assert", "label": "the cache itself is consumed", "actor": "p", "metric": "item_count", "item": 499669, "equals": 0 }
+  ]
+}

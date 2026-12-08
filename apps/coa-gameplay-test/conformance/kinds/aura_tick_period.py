@@ -14,8 +14,10 @@ from values import FORCE_CRIT_RATINGS, FORCED_CRIT_RATING, Expectation, TARGET, 
 KIND = 'aura_tick_period'
 ORDER = 68
 COOLDOWN_MODIFY = 'cooldown_modify'
+AURA_APPLY = 'aura_apply'
 STREAMS = {'spell_damage': 'spell_damage_count', 'spell_heal': 'spell_heal_count',
-           'spell_energize': 'spell_energize_count', COOLDOWN_MODIFY: 'spell_cooldown_modify_count'}
+           'spell_energize': 'spell_energize_count', COOLDOWN_MODIFY: 'spell_cooldown_modify_count',
+           AURA_APPLY: 'aura_apply_count'}
 UNITS = (CASTER, TARGET)
 GAP_EVENTS = 2
 FAILURE_METRIC = 'cast_failure'
@@ -156,6 +158,8 @@ def read_label(spec: TickPeriodSpec, read: str) -> str:
 
 
 def count_step(spec: TickPeriodSpec, label: str) -> dict:
+    if spec.stream == AURA_APPLY:
+        return measurement(label, spec.on, STREAMS[AURA_APPLY], spell=spec.event_spell)
     fields = {'spell': spec.event_spell}
     if spec.on is not None:
         fields['target'] = spec.on
@@ -251,6 +255,7 @@ def contract(spec: TickPeriodSpec, period: int, band: float) -> str:
     spell, effect = spec.amplitude
     events = (f'{spec.stream} events of {spec.event_spell}'
               + (f' on the {spec.on}' if spec.on else ' (the caster\'s cooldown-modify packets)')
+              + (' (new or refreshed applications of the aura)' if spec.stream == AURA_APPLY else '')
               + (f', power {spec.power}' if spec.power is not None else ''))
     arm = (f'Control arm: no {events} may be read over the window.' if spec.control else
            (f'The two events must lie {period} ms +- {band:g} ms apart (G-19), bracketed between the polls.'

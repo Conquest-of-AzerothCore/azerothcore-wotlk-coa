@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Normal Ice Engraving triggers stack Icebound Momentum and its extra Frost hit (#6354)",
-  "contract": "Native Ice Engraving hits apply the owner-specific twelve-second Icebound Momentum debuff, capped at eight stacks. Normal Primordial Blast then copies eight percent of its resolved damage as Frost once, without a second crit. Another Runemaster cannot use that owner\u2019s debuff. Expiry stops the copies.",
+  "contract": "Native Ice Engraving hits apply the owner-specific twelve-second Icebound Momentum debuff, capped at eight stacks. Normal Primordial Blast then copies eight percent of its resolved damage as Frost once. The copy 712491 rolls its own critical strike at the caster's Frost chance (live log of 2026-08-29, owner ruling O-p): its chance equals the Frost sheet chance (3.7175); with spell crits off (984954) the copy is eight percent of the Blast; with the chance forced to 100 (984954 effect 1) the copy of k is one critical hit of eight percent, rounded down, times the spell critical multiplier 1.5 (0.099 to 0.12 of a Blast of 120 or more; 0.08 at most without the critical strike). Another Runemaster cannot use that owner\u2019s debuff. Expiry stops the copies. Spell penetration 823764 removes the monster resistance roll.",
   "timeout_ms": 480000,
   "location": {
     "map": 0,
@@ -30,6 +30,16 @@
       "spell_hit_rating": 10000,
       "melee_hit_rating": 10000,
       "expertise_rating": 10000
+    },
+    {
+      "id": "k",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
     }
   ],
   "creatures": [
@@ -46,6 +56,48 @@
     {
       "action": "wait",
       "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "p",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Frost sheet chance of p (3.7175)",
+      "actor": "p",
+      "metric": "spell_crit_chance",
+      "school": 4,
+      "min": 3.71,
+      "max": 3.73
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the chance of the copy is the Frost sheet chance",
+      "actor": "p",
+      "metric": "spell_done_crit_chance_scripted",
+      "spell": 712491,
+      "target": "enemy",
+      "min": 3.71,
+      "max": 3.73
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: 984954 turns the spell crits of p off for the eight-percent read",
+      "actor": "p",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: and its weapon crit effect is set to 0",
+      "actor": "p",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 0
     },
     {
       "action": "add_item",
@@ -247,7 +299,8 @@
       "spell": 712491,
       "target": "enemy",
       "critical": true,
-      "equals": 0
+      "equals": 0,
+      "label": "SETUP: no critical copy while the spell crits of p are off"
     },
     {
       "action": "learn",
@@ -359,6 +412,114 @@
       "target": "enemy",
       "relative_to": "frost_copies",
       "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "k",
+      "spell": 800732
+    },
+    {
+      "action": "set_aura",
+      "actor": "k",
+      "spell": 10040,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "k",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "k",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: every spell of k is a critical strike",
+      "actor": "k",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 1,
+      "amount": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "k",
+      "power": 0,
+      "value": 20000
+    },
+    {
+      "action": "set_aura",
+      "actor": "k",
+      "target": "enemy",
+      "caster": "k",
+      "spell": 712490,
+      "stacks": 8
+    },
+    {
+      "action": "cast",
+      "actor": "k",
+      "spell": 800732,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "actor": "k",
+      "metric": "spell_damage_count",
+      "spell": 800732,
+      "target": "enemy",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "k",
+      "metric": "spell_damage_count",
+      "spell": 712491,
+      "target": "enemy",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "snapshot",
+      "actor": "k",
+      "metric": "spell_damage_total",
+      "save_as": "critical_blast_damage",
+      "spell": 800732,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the copy lands as a critical strike of its own",
+      "actor": "k",
+      "metric": "spell_damage_count",
+      "spell": 712491,
+      "target": "enemy",
+      "critical": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the critical Blast of k is large enough for the ratio band",
+      "actor": "k",
+      "metric": "spell_damage_total",
+      "spell": 800732,
+      "target": "enemy",
+      "min": 120
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: a critical copy is eight percent times 1.5",
+      "actor": "k",
+      "metric": "spell_damage_total",
+      "spell": 712491,
+      "target": "enemy",
+      "ratio_to": "critical_blast_damage",
+      "min": 0.099,
+      "max": 0.12
     }
   ]
 }

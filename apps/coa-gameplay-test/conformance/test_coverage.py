@@ -567,6 +567,20 @@ class EvidenceStatusTest(unittest.TestCase):
             with self.subTest(words=words):
                 self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [DATA])
 
+    def test_total_or_all_stats_promise_a_stat_read(self):
+        for metric in ('stat', 'stat_exact'):
+            label = f'561236 behaviour_metric_delta total_stats {metric}'
+            verdicts = [judged(label, BEHAVIOUR_METRIC_DELTA, metric, contrast=LEARNED_CONTRAST)]
+            for words in ('Enhance an ally, increasing their total stats by $s1%.',
+                          'Enhance all party and raid members, increasing their total stats by $s1%.',
+                          'all stats by $s2', 'Increases your Agility by 10%.'):
+                with self.subTest(metric=metric, words=words):
+                    self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [BEHAVIOUR])
+            for words in ('Increases your armor by 10%.', 'Increases all primary attributes by $s1%.',
+                          'Increases your stats by 10%.'):
+                with self.subTest(metric=metric, words=words):
+                    self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [DATA])
+
     def test_the_point_distance_rows_leave_the_unit_distance_rows_alone(self):
         self.assertEqual(STATE_PROMISES['distance_2d'],
                          r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*'

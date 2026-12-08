@@ -11,7 +11,8 @@ from proc_stacks import (STACK_EVENTS, baseline_casts_step, baseline_model as st
                          drain_steps as stack_drain_steps, drained_label, read_label, read_step, rule as stack_rule,
                          stack_model)
 import proc_target_state
-from proc_critical import (KEY as CRITICAL_KEY, control_model, control_steps, critical_fields, critical_rating,
+from proc_critical import (EXCLUSIONS as CRITICAL_EXCLUSIONS, KEY as CRITICAL_KEY, control_model, control_steps,
+                           critical_fields, critical_rating, excluded_spells, exclusion_model, exclusion_steps,
                            forced_player, rule as critical_rule)
 from profile import (CASTER, EQUIPMENT_SLOT_MAIN_HAND, INVTYPE_WEAPON, INVTYPE_WEAPON_MAIN_HAND, SETTLE_MS,
                      measurement, player_fixture, weapon_set_spells)
@@ -30,6 +31,8 @@ CHANCE_KIND = 'chance_pct'
 ADD_FLAT_MODIFIER = 107
 ADD_PCT_MODIFIER = 108
 SPELLMOD_CHANCE_OF_SUCCESS = 18
+SPELL_AURA_DUMMY = 4
+DUMMY_POINTS_KEYS = frozenset({'spell', 'points_spell', 'effect', 'while_held'})
 SPELLMOD_MAX_AURA_STACKS = 31
 PER_STACK_CHANCE = 'per_stack_chance'
 EVENT_MINION = 'event_minion'
@@ -110,6 +113,7 @@ VOLLEY_ICD = 'volley_icd'
 VOLLEY_KEYS = frozenset({'strikes', 'volleys', 'inside_ms', 'logged_trials'})
 VOLLEY_RESIDUAL = 1e-3
 VOLLEY_LABEL = 'volley'
+RESTORE_CHARGES = 'restore_charges'
 
 
 @dataclass(frozen=True)
@@ -126,7 +130,14 @@ def rate_band(p: float) -> float:
     return max(BAND_RELATIVE * p, BAND_POINTS)
 
 
+def certain_trials(z: float) -> int:
+    band = rate_band(1.0)
+    return math.ceil(z ** 2 * (1 - band) / band)
+
+
 def band_trials_needed(p: float) -> int:
+    if p >= 1:
+        return certain_trials(Z_99)
     return math.ceil(Z_99 ** 2 * p * (1 - p) / (rate_band(p) / 2) ** 2)
 
 
@@ -166,7 +177,7 @@ def residual_sizing(entry: dict, chance_pct: float) -> dict | None:
     if room <= 0:
         raise ValueError(f'Proc {aura} is under-sized: {MIN_DETECTABLE} {detectable:g} points equals the band, so '
                          f'no trial count leaves room for an interval')
-    trials = math.ceil(z ** 2 * p * (1 - p) / room ** 2)
+    trials = certain_trials(z) if p >= 1 else math.ceil(z ** 2 * p * (1 - p) / room ** 2)
     return {'target': float(target), 'z': z, 'confidence': 1 - target / 2, 'min_detectable': shift,
             'trials': trials, 'attempts': math.ceil(trials * EXCLUDED_OUTCOME_MARGIN)}
 
@@ -203,6 +214,8 @@ def proc_measurements(aura: int) -> dict[str, str]:
 
 
 def baseline_attempts(chance_pct: float) -> int:
+    if chance_pct >= 100:
+        return MINION_BASELINE_ATTEMPTS
     return max(MINION_BASELINE_ATTEMPTS, math.ceil(math.log(BASELINE_MISS_RISK) / math.log(1 - chance_pct / 100)))
 
 
@@ -337,13 +350,85 @@ def shares_proc_spell(class_file: dict, entry: dict) -> bool:
               if same_roll(entry, other) and other.get('proc_spell') == entry['proc_spell']) > 1
 
 
-def chance_modifiers(entry: dict) -> tuple[tuple[int, str], ...]:
+def dummy_points_item(item) -> bool:
+    return isinstance(item, dict) and set(item) == DUMMY_POINTS_KEYS \
+        and all(type(item[key]) is int and item[key] > 0 for key in ('spell', 'points_spell', 'while_held')) \
+        and type(item['effect']) is int and item['effect'] in EFFECTS
+
+
+def chance_modifier_item(item) -> bool:
+    if isinstance(item, dict):
+        return dummy_points_item(item)
+    if not isinstance(item, list | tuple):
+        return False
+    if len(item) == 2:
+        return isinstance(item[0], int) and isinstance(item[1], str)
+    return len(item) == 3 and all(type(part) is int and part > 0 for part in item[:2]) \
+        and type(item[2]) is int and item[2] in EFFECTS
+
+
+def chance_modifier(item) -> tuple[int, str | tuple[int, ...]]:
+    if isinstance(item, dict):
+        return item['spell'], (item['points_spell'], item['effect'], item['while_held'])
+    return (item[0], item[1]) if len(item) == 2 else (item[0], (item[1], item[2]))
+
+
+def chance_modifiers(entry: dict) -> tuple[tuple[int, str | tuple[int, ...]], ...]:
     raw = entry.get('chance_modifiers', ())
-    if not isinstance(raw, list | tuple) or not all(
-            isinstance(pair, list | tuple) and len(pair) == 2 and isinstance(pair[0], int)
-            and isinstance(pair[1], str) for pair in raw):
-        raise ValueError(f'Proc {entry["aura"]} chance_modifiers must list [spell, tooltip token] pairs')
-    return tuple((spell, token) for spell, token in raw)
+    if not isinstance(raw, list | tuple) or not all(chance_modifier_item(item) for item in raw):
+        raise ValueError(f'Proc {entry["aura"]} chance_modifiers must list [spell, tooltip token] pairs, [held or '
+                         f'learned spell, points spell, effect index] triples or {{spell, points_spell, effect, '
+                         f'while_held}} dummy points')
+    return tuple(chance_modifier(item) for item in raw)
+
+
+def token_modifiers(entry: dict) -> tuple[tuple[int, str], ...]:
+    return tuple((spell, source) for spell, source in chance_modifiers(entry) if isinstance(source, str))
+
+
+def held_modifier_stacks(entry: dict, spell: int) -> int | None:
+    return next((aura['stacks'] for aura in entry.get('attempt_auras', [])
+                 if aura['spell'] == spell and 'target' not in aura), None)
+
+
+def learned_modifiers(entry: dict) -> list[int]:
+    return [spell for spell, source in chance_modifiers(entry)
+            if isinstance(source, str) or held_modifier_stacks(entry, spell) is None]
+
+
+def dbc_modifier_points(class_file: dict, entry: dict, spell: int, points_spell: int, effect: int,
+                        while_held: int | None = None) -> dict:
+    from hits import effect_points
+    records = records_of(class_file)
+    where = f'Proc {entry["aura"]} chance modifier {spell}: {points_spell} Effect[{effect}]'
+    aura = records.field('Spell', points_spell, f'EffectApplyAuraName[{effect}]')
+    modifier = records.field('Spell', points_spell, f'EffectMiscValue[{effect}]')
+    if while_held is not None:
+        if aura != SPELL_AURA_DUMMY:
+            raise ValueError(f'{where} is aura {aura}, not the dummy aura {SPELL_AURA_DUMMY} the dummy points form '
+                             f'reads')
+        if held_modifier_stacks(entry, while_held) is None:
+            raise ValueError(f'{where} counts while {while_held} is held, which needs a caster attempt_auras fixture '
+                             f'of {while_held}')
+    elif aura != ADD_FLAT_MODIFIER or modifier != SPELLMOD_CHANCE_OF_SUCCESS:
+        raise ValueError(f'{where} is aura {aura} on modifier {modifier}, not a flat SPELLMOD_CHANCE_OF_SUCCESS '
+                         f'modifier')
+    if records.field('Spell', points_spell, f'EffectRealPointsPerLevel[{effect}]') \
+            or records.field('Spell', points_spell, f'EffectDieSides[{effect}]') > 1:
+        raise ValueError(f'{where} scales with level or rolls dice; its points are not one DBC value')
+    stacks = held_modifier_stacks(entry, spell)
+    limit = records.field('Spell', spell, 'StackAmount')
+    if stacks is not None and (stacks < 1 or (limit and stacks > limit)):
+        raise ValueError(f'{where}: the attempt aura holds {spell} at {stacks} stacks, not 1 to its StackAmount')
+    points = effect_points(records, points_spell, effect, reference_caster(class_file).level)
+    return {'spell': spell, 'points_spell': points_spell, 'effect': effect, 'stacks': stacks or 1,
+            'held': stacks is not None, 'points': points * (stacks or 1),
+            **({'while_held': while_held} if while_held is not None else {})}
+
+
+def dbc_modifiers(class_file: dict, entry: dict) -> list[dict]:
+    return [dbc_modifier_points(class_file, entry, spell, *source) for spell, source in chance_modifiers(entry)
+            if not isinstance(source, str)]
 
 
 def modifier_key(entry: dict) -> tuple:
@@ -380,8 +465,8 @@ def modifier_shown(class_file: dict, entry: dict, spell: int, token: str) -> tup
 
 def modifier_points(class_file: dict, entry: dict) -> float:
     records = records_of(class_file)
-    points = 0.0
-    for spell, token in chance_modifiers(entry):
+    points = float(sum(modifier['points'] for modifier in dbc_modifiers(class_file, entry)))
+    for spell, token in token_modifiers(entry):
         value, effect, _ = modifier_shown(class_file, entry, spell, token)
         aura = records.field('Spell', spell, f'EffectApplyAuraName[{effect}]')
         modifier = records.field('Spell', spell, f'EffectMiscValue[{effect}]')
@@ -393,7 +478,7 @@ def modifier_points(class_file: dict, entry: dict) -> float:
 
 
 def modifier_tooltips(class_file: dict, entry: dict) -> dict:
-    shown = {str(spell): modifier_shown(class_file, entry, spell, token)[2] for spell, token in chance_modifiers(entry)}
+    shown = {str(spell): modifier_shown(class_file, entry, spell, token)[2] for spell, token in token_modifiers(entry)}
     borrowed = {spell: tooltip for spell, tooltip in shown.items() if tooltip != int(spell)}
     return {'chance_modifier_tooltips': borrowed} if borrowed else {}
 
@@ -451,7 +536,7 @@ def proc_chance(class_file: dict, entry: dict) -> float:
         raise ValueError(f'The tooltip of {shown} shows no chance token {entry["chance_token"]}')
     if reduces_chance(entry):
         return event_chance(chance)
-    chance = chance + modifier_points(class_file, entry) if chance_modifiers(entry) else chance
+    chance = min(100.0, chance + modifier_points(class_file, entry)) if chance_modifiers(entry) else chance
     if per_stack_chance(entry):
         chance = min(100.0, chance + per_stack_points(class_file, entry) * per_stack_count(class_file, entry))
     return chance
@@ -602,7 +687,7 @@ def attack_baseline_steps(class_file: dict, entry: dict, plan: ProcPlan) -> list
 
 
 def aura_steps(entry: dict, class_file: dict | None = None) -> list[dict]:
-    modifiers = [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell, _ in chance_modifiers(entry)]
+    modifiers = [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned_modifiers(entry)]
     if applied_by(entry) is not None:
         return [{'action': 'set_aura', 'actor': CASTER, 'spell': entry['aura'], 'stacks': 1}] + modifiers
     steps = [{'action': 'learn', 'actor': CASTER, 'spell': entry['aura']}] + modifiers
@@ -753,6 +838,21 @@ def counts_charges(entry: dict) -> bool:
                                               and charge_spend(entry) != entry['proc_spell']):
         raise ValueError(f'Proc {entry["aura"]} counts charges of {entry["proc_spell"]}, not of a cast trigger')
     return True
+
+
+def restores_charges(entry: dict) -> bool:
+    restore = entry.get(RESTORE_CHARGES, False)
+    if type(restore) is not bool:
+        raise ValueError(f'Proc {entry["aura"]} {RESTORE_CHARGES} is true or false, not {restore!r}')
+    if restore and (entry['trigger']['action'] != CAST or counts_charges(entry)):
+        raise ValueError(f'Proc {entry["aura"]} {RESTORE_CHARGES} restores the charges of a cast trigger whose '
+                         f'events are not its charges (a spell_charges entry restores them already)')
+    return restore
+
+
+def restore_charges_rule(entry: dict) -> str:
+    return (f'; before every cast of {trigger_spell(entry)} (baseline, control and trials) its native charges are '
+            f'restored ({RESTORE_CHARGES}), so no attempt is refused for a spent charge')
 
 
 def charge_spend(entry: dict) -> int | None:
@@ -956,6 +1056,7 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
     per_trigger_limit(entry)
     trigger_spells(entry)
     trigger_lands_no_hit(entry)
+    restores_charges(entry)
     counts_effective_heals(entry)
     if striker_spell_trials(entry) and striker_spell_guard_labels(entry):
         refuse_absorb_fixtures(class_file, entry, STRIKER_SPELL_TRIALS)
@@ -963,6 +1064,8 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
         refuse_absorb_fixtures(class_file, entry, 'taken_hit block')
     chance = proc_chance(class_file, entry)
     needed = band_trials_needed(chance / 100) if entry.get('band') else trials_needed(chance / 100)
+    if chance >= 100 and residual_sizing(entry, chance):
+        needed = max(needed, residual_sizing(entry, chance)['trials'])
     from proc_avoided import is_avoided
     avoided = is_avoided(entry)
     if avoided:
@@ -1122,7 +1225,8 @@ def attempt_auras(entry: dict) -> list[dict]:
 
 def attempt_fixtures(entry: dict, class_file: dict | None = None) -> list[dict]:
     spell = charge_spell(entry)
-    fixtures = [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell}] if counts_charges(entry) else []
+    restored = counts_charges(entry) or restores_charges(entry)
+    fixtures = [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell}] if restored else []
     fixtures += charge_spend_steps(class_file, entry) if class_file is not None else []
     fixtures += attempt_auras(entry)
     if counts_effective_heals(entry):
@@ -1869,6 +1973,7 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     steps += attempt_steps(class_file, entry, plan, labels)
     if limit is None:
         steps += added_trial_steps(entry) + event_steps(entry) + energize_steps(entry) + excluded_trial_steps(entry)
+        steps += exclusion_steps(entry)
         steps += striker_spell_steps(entry) + taken_hit_block_guard_steps(entry)
         steps += heal_guard_steps(entry)
     steps += proc_target_state.end_steps(aura, target_state) if target_state else []
@@ -1891,6 +1996,10 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     if trigger_lands_no_hit(entry):
         contract += f' The trigger {trigger_spell(entry)} lands no hit of its own: {entry[TRIGGER_LANDS_NO_HIT]}'
     scenario = scenario_shell(class_file, name, contract, steps)
+    from proc_suppressed import apply as suppress_rolls, rule as suppressed_rule
+    if streams > 1 and entry.get('suppressed_rolls') is not None:
+        raise ValueError(f'Proc {aura} suppressed_rolls runs in one stream, not {streams}')
+    suppress_rolls(class_file, entry, scenario)
     if trigger_target(entry) == ALLY:
         scenario['players'].append({**player_fixture(class_file), 'id': ALLY})
     elif avoided:
@@ -1909,8 +2018,10 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
              'scheduled_attempts': plan.scheduled, 'part_attempts': plan.per_part * streams,
              'attempt_ms': plan.attempt_ms,
              'trigger': dict(entry['trigger']), 'proc_spell': entry['proc_spell'],
-             **chance_model(entry), **({'chance_modifiers': [list(pair) for pair in chance_modifiers(entry)]}
-                                        if chance_modifiers(entry) else {}), **modifier_tooltips(class_file, entry),
+             **chance_model(entry), **({'chance_modifiers': [list(pair) for pair in token_modifiers(entry)]}
+                                        if token_modifiers(entry) else {}), **modifier_tooltips(class_file, entry),
+             **({'chance_modifier_points': dbc_modifiers(class_file, entry)} if dbc_modifiers(class_file, entry)
+                else {}),
              **per_stack_model(class_file, entry),
              'event_metric': entry['event_metric'], 'events_per_proc': entry.get('events_per_proc', 1),
              'measurements': labels, 'event_labels': event_labels(entry, plan),
@@ -1971,6 +2082,10 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         model['band'] = rate_band(plan.chance_pct / 100)
     if critical and part == 0:
         model[CRITICAL_KEY] = control_model(entry, plan, hit_spells, event_steps(entry))
+    if excluded_spells(entry):
+        if streams > 1:
+            raise ValueError(f'Proc {aura} {CRITICAL_KEY} excludes echo casts, which needs a single stream')
+        model[CRITICAL_EXCLUSIONS] = exclusion_model(entry, labels['attempts'], scenario['steps'])
     residual = residual_sizing(entry, plan.chance_pct)
     if residual:
         model['residual'] = residual
@@ -1991,6 +2106,9 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
                  f'{residual["min_detectable"] * 100:g} points is outside the band')
     if critical:
         rule += critical_rule(entry, plan)
+    if restores_charges(entry):
+        rule += restore_charges_rule(entry)
+    rule += suppressed_rule(entry)
     if entry.get('trial_excluded_spells'):
         rule += (f'; the minion hits of {entry["trial_excluded_spells"]} are left out of the trials '
                  f'({entry["trial_excluded_reason"]})')

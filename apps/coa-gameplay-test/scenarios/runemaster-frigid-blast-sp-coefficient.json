@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "name": "Runemaster Frigid Blast hit scales with 0.65 of spell power",
+  "contract": "Frigid Blast 502858 tooltip: 'dealing ${$m1+0+$spfr*.65} Frost damage' (1.65 with Frigid Elements 707654, not learned here); the DBC EffectBonusMultiplier is 0 on every rank and live hits carry a stat term (mentor M-8-2), so the spell_bonus_data row of the chain's first rank 500118 (direct 0.65; the lookup falls back to the first rank) gives the stated term. At level 60 rank 502858 (BaseLevel 60) rolls 441..477; one real cast at the dummy 10 yd away: at spell power 0 the hit is (441..477) x 1.11 = 489..530 (class tuning aura 887020 effect 0, +11% against creatures); at spell power 20000 it is (441..477 + 13000) x 1.11 = 14919..14960, where no row gave 489..530. CalculateLevelPenalty is 1 (SpellLevel 60, caster level 60). Penetration 823764 removes partial resists; 984954 removes spell crits.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_power": 20000
+    },
+    {
+      "id": "caster_zero",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster_zero",
+      "spell": 502858
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 502858
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: spell power 0",
+      "actor": "caster_zero",
+      "metric": "spell_power",
+      "school": 4,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: spell power 20000",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 4,
+      "min": 20000,
+      "max": 20000
+    },
+    {
+      "action": "cast",
+      "label": "Frigid Blast at spell power 0",
+      "actor": "caster_zero",
+      "spell": 502858,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one landed Frigid Blast at spell power 0",
+      "actor": "caster_zero",
+      "metric": "spell_damage_count",
+      "spell": 502858,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: base hit (441..477) x 1.11 = 489..530 at spell power 0",
+      "actor": "caster_zero",
+      "metric": "spell_damage_total",
+      "spell": 502858,
+      "target": "dummy",
+      "min": 489,
+      "max": 530
+    },
+    {
+      "action": "cast",
+      "label": "Frigid Blast at spell power 20000",
+      "actor": "caster",
+      "spell": 502858,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one landed Frigid Blast at spell power 20000",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 502858,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: (441..477 + 0.65 x 20000) x 1.11 = 14919..14960 (489..530 without the row)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 502858,
+      "target": "dummy",
+      "min": 14915,
+      "max": 14965
+    }
+  ]
+}

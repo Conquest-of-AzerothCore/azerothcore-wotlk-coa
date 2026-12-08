@@ -177,3 +177,27 @@ class RadiusEdgeTests(unittest.TestCase):
             self.built(no_area)
         with self.assertRaises(ValueError):
             self.built({**LEEWAY_ENTRY, 'leeway': 'yes'})
+
+    def test_caster_auras_are_set_before_every_cast_of_both_arms(self):
+        entry = {**ENTRY, 'caster_auras': [500288, 823764]}
+        scenario, [expectation] = self.built(entry)
+        run.validate(scenario)
+        pending, casts = [], []
+        for step in scenario['steps']:
+            if step['action'] == 'set_aura' and step['spell'] in (500288, 823764):
+                self.assertEqual((step['actor'], step['stacks']), ('caster', 1))
+                pending.append(step['spell'])
+            elif step['action'] == 'cast' and step['spell'] == ENTRY['cast_spell']:
+                casts.append(pending)
+                pending = []
+        self.assertEqual(casts, [[500288, 823764]] * (2 * ENTRY['repeats']))
+        self.assertEqual(pending, [])
+        self.assertIn('500288, 823764 are set on the caster right before every cast of 504868', scenario['contract'])
+        plain, [plain_expectation] = self.built()
+        self.assertFalse([step for step in plain['steps']
+                          if step['action'] == 'set_aura' and step['spell'] in (500288, 823764)])
+        self.assertNotIn('Caster aura', plain['contract'])
+        self.assertEqual(expectation.model, plain_expectation.model)
+        for wrong in ([500288, 500288], [0], 500288, ['500288']):
+            with self.subTest(caster_auras=wrong), self.assertRaises(ValueError):
+                self.built({**ENTRY, 'caster_auras': wrong})

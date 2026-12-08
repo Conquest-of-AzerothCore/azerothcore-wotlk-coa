@@ -14,7 +14,8 @@
     "spells with mask2 0x20000. Expected: Fire Engraving alone gives no 500475, keeps the chance at 30 and no extra",
     "Fire hit; with the talent and the engraving, 500475 is on the Runemaster, the chance reads 35, and one Elemental",
     "Burst hit is followed by one 500474 hit worth 10% of it (integer truncation: 0.0985-0.1001 of a ~3700 hit); when",
-    "the engraving ends or the talent is removed, 500475 goes away, the chance is 30 again and no Fire hit follows."
+    "the engraving ends or the talent is removed, 500475 goes away, the chance is 30 again and no Fire hit follows.",
+    "Spell penetration 823764 removes the monster resistance roll."
   ],
   "timeout_ms": 120000,
   "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
@@ -26,6 +27,8 @@
   ],
   "steps": [
     {"action": "wait", "label": "Let spawn AI settle", "ms": 3000},
+    {"action": "set_aura", "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "rm", "spell": 823764, "stacks": 1},
     {"action": "learn", "actor": "rm", "spell": 502838},
 
     {"action": "set_aura", "label": "Fire Engraving, the equip spell of Weapon Engraving: Fire", "actor": "rm",

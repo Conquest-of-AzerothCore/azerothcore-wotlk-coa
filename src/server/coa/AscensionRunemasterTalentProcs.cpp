@@ -37,7 +37,8 @@ enum RunemasterTalentProcSpells : uint32
     SPELL_ICEBOUND_MOMENTUM = 712490,
     SPELL_ICEBOUND_MOMENTUM_DAMAGE = 712491,
     SPELL_WATER_ENGRAVING_FROST = 712492,
-    SPELL_ARCANE_ENGRAVING_DETONATION = 712493
+    SPELL_ARCANE_ENGRAVING_DETONATION = 712493,
+    SPELL_EXPANSIVE_ENGRAVER = 807496
 };
 
 bool IsRunemaster(Unit const* unit)
@@ -145,11 +146,20 @@ class aura_ascension_runemaster_air_engraving : public AuraScript
             (!info || info->Id != SPELL_ENGRAVING_AIR);
     }
 
+    int32 ReplicaPercent(AuraEffect const* effect, Unit const* target)
+    {
+        Unit* owner = GetTarget();
+        AuraEffect const* expansive = owner->GetAuraEffect(SPELL_EXPANSIVE_ENGRAVER, EFFECT_1);
+        if (!expansive || !target->HasAura(SPELL_ICEBOUND_MOMENTUM, owner->GetGUID()))
+            return effect->GetAmount();
+        return std::max(effect->GetAmount(), expansive->GetAmount());
+    }
+
     void CopyDamage(AuraEffect const* effect, ProcEventInfo& eventInfo)
     {
         PreventDefaultAction();
         uint64 const damage = uint64(eventInfo.GetDamageInfo()->GetDamage()) *
-            std::clamp(effect->GetAmount(), 0, 100) / 100;
+            std::clamp(ReplicaPercent(effect, eventInfo.GetActionTarget()), 0, 100) / 100;
         if (damage)
             GetTarget()->CastCustomSpell(SPELL_ENGRAVING_AIR, SPELLVALUE_BASE_POINT0,
                 int32(std::min<uint64>(damage, std::numeric_limits<int32>::max())), eventInfo.GetActionTarget(),
@@ -498,7 +508,8 @@ public:
             {
                 info->AscensionInheritsResolvedAmount = true;
                 info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
-                info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+                if (info->Id != SPELL_ICEBOUND_MOMENTUM_DAMAGE)
+                    info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
                 info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
                 info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
             }
@@ -506,6 +517,7 @@ public:
         if (info->Id != SPELL_LEY_POWER_STRIKE || info->Effects[EFFECT_0].Effect != SPELL_EFFECT_SCHOOL_DAMAGE)
             return;
         info->AscensionInheritsResolvedAmount = true;
+        info->AscensionInheritsPowerScaling = true;
         info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
     }
 };

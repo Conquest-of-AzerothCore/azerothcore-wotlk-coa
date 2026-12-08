@@ -3,6 +3,7 @@
   "exclusive": {
     "setis-world-boss-altar-loot": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "snowgrave-world-boss-instance": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
+    "ascension-reward-items": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "kazzak-throne-follows-release-stage": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "lfg-mythic-dungeons-follow-release-stage": "Sets the process-global raid release stage (.raidphase) that gates every raid map and Dungeon Finder difficulty",
     "bloodforged-high-risk-drop": "set_phase 1 affects live creatures outside the case's lane phase",
@@ -110,6 +111,7 @@
     "mythic-plus-edrim-sells-brc-items-8177": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-edrim-sells-normal-items-8313": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-edrim": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-upgrade-keeps-enchant-12657": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-member-leaves-group-bricks": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-owner-leaves-group-bricks-7354": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-owner-leaves-instance-bricks-7354": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",

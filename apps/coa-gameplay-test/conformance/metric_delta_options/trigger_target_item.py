@@ -1,7 +1,7 @@
 NAME = 'trigger_target_item'
 ORDER = 36
-METRIC_EVIDENCE = {'item_enchantment': 'state'}
-STATE_PROMISES = {'item_enchantment': r'reinforc\w*|enchant\w*'}
+METRIC_EVIDENCE = {'item_enchantment': 'state', 'item_enchantment_duration': 'state'}
+STATE_PROMISES = {'item_enchantment': r'reinforc\w*|enchant\w*|engrav\w*', 'item_enchantment_duration': r'hours?|hr'}
 
 
 def parse(raw) -> int:

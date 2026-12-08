@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -32,6 +33,14 @@ class TriggerTargetItemRowTests(unittest.TestCase):
         self.assertEqual(metric_evidence()['item_enchantment'], 'state')
         self.assertIn('enchant', state_promises()['item_enchantment'])
 
+    def test_the_enchantment_duration_read_is_state_promised_by_an_hour(self):
+        self.assertEqual(metric_evidence()['item_enchantment_duration'], 'state')
+        for words in ('for 1 hour', 'Lasts 1 hr.'):
+            with self.subTest(words=words):
+                self.assertRegex(words, rf"\b(?:{state_promises()['item_enchantment_duration']})\b")
+        self.assertRegex('Engrave a fire rune onto your weapon',
+                         re.compile(rf"\b(?:{state_promises()['item_enchantment']})\b", re.IGNORECASE))
+
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class TriggerTargetItemTests(unittest.TestCase):
@@ -53,6 +62,19 @@ class TriggerTargetItemTests(unittest.TestCase):
         retargeted = [{**{key: value for key, value in step.items() if key != 'target'}, 'target_item': SHIELD}
                       if step in trigger_casts(without) else step for step in without['steps']]
         self.assertEqual(with_item['steps'], retargeted)
+
+    def test_the_duration_read_names_the_item_and_its_enchantment_slot(self):
+        entry = reinforcement_entry(metric='item_enchantment_duration', expected=3597000, tolerance=1000)
+        scenario, _ = behaviour_scenario(load_class_file(18), entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        reads = [step for step in scenario['steps'] if step.get('metric') == 'item_enchantment_duration']
+        self.assertEqual(len(reads), 2)
+        for read in reads:
+            self.assertEqual((read['item'], read['slot']), (SHIELD, 1))
+        without_slot = {**scenario, 'steps': [{key: value for key, value in step.items() if key != 'slot'}
+                                              if step in reads else step for step in scenario['steps']]}
+        with self.assertRaisesRegex(ValueError, 'slot'):
+            run.validate(without_slot, run.SIMULATED_CLOCK)
 
     def test_refused_inputs(self):
         for changes in ({'trigger_target_item': 0}, {'trigger_target_item': True},

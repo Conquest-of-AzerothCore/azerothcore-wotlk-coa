@@ -46,3 +46,9 @@ default:
   trials.
 
 The contract states both. Barbarian: 706352 (fear Fear 6215, horror Death Coil 47860, p 0.0399, a 0.25, 20 parts each).
+
+`treatment_auras` (ADR 1628, any mode): a list of `[spell, stacks]` pairs set on the caster before every strike
+after the learn (treatment and low-health trials, every lockout trial), after the cleared auras; the control strikes
+without them. It holds the auras a real cast leaves on the caster when the resist comes from a cast aura rather than
+a passive (Runic Tattoos: Air 802630, whose aura exists only after the tattoo is cast). A held aura cannot be the
+strike spell or a cleared aura. Without the key the scenario is unchanged.
