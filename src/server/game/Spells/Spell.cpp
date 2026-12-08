@@ -4932,6 +4932,9 @@ void Spell::SendSpellStart()
 
     m_caster->SendMessageToSet(&data, true);
 
+    if (Map* map = m_caster->FindMap(); map && map->IsCombatLoggingEnabled())
+        sScriptMgr->OnCombatLogCast(map, m_caster, m_targets.GetUnitTarget(), m_spellInfo->Id, false);
+
     if (!m_spellInfo->IsChanneled() && m_caster->IsPlayer() && m_caster->ToPlayer()->NeedSendSpectatorData())
         ArenaSpectator::SendCommand_Spell(m_caster->FindMap(), m_caster->GetGUID(), "SPE", m_spellInfo->Id, m_timer);
 }
@@ -5065,6 +5068,16 @@ void Spell::SendSpellGo()
     }
 
     m_caster->SendMessageToSet(&data, true);
+
+    if (Map* map = m_caster->FindMap(); map && map->IsCombatLoggingEnabled())
+    {
+        sScriptMgr->OnCombatLogCast(map, m_caster, m_targets.GetUnitTarget(), m_spellInfo->Id, true);
+        for (TargetInfo const& targetInfo : m_UniqueTargetInfo)
+            if (targetInfo.missCondition != SPELL_MISS_NONE)
+                if (Unit const* target = ObjectAccessor::GetUnit(*m_caster, targetInfo.targetGUID))
+                    sScriptMgr->OnCombatLogMiss(map, m_caster, target, m_spellInfo->Id, true,
+                        uint8(targetInfo.missCondition), 0);
+    }
 }
 
 void Spell::WriteAmmoToPacket(WorldPacket* data)
@@ -5280,6 +5293,9 @@ void Spell::ExecuteLogEffectInterruptCast(uint8 effIndex, Unit* victim, uint32 s
     InitEffectExecuteData(effIndex);
     *m_effectExecuteData[effIndex] << victim->GetPackGUID();
     *m_effectExecuteData[effIndex] << uint32(spellId);
+
+    if (Map* map = m_caster->FindMap(); map && map->IsCombatLoggingEnabled())
+        sScriptMgr->OnCombatLogDispel(map, m_caster, victim, m_spellInfo->Id, spellId, CombatLogDispelOp::Interrupt);
 }
 
 void Spell::ExecuteLogEffectDurabilityDamage(uint8 effIndex, Unit* victim, int32 itemId, int32 slot)

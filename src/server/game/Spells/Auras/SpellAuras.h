@@ -49,6 +49,8 @@ private:
     uint8 _flags;                                  // Aura info flag
     uint8 _effectsToApply;                         // Used only at spell hit to determine which effect should be applied
     bool _needClientUpdate: 1;
+    bool _combatLogShown: 1;
+    uint8 _combatLogStacks;
 
     // xinef: stacking
     uint8 _disableMask;
