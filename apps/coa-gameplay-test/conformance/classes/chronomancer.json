@@ -12529,7 +12529,7 @@
       "target": "ally",
       "target_health_pct": 50,
       "ally_distance": 5,
-      "trials": 86,
+      "trials": 112,
       "expected": 0.32,
       "control": {
         "auras": [
@@ -17302,13 +17302,14 @@
         "stat": "spell_power",
         "school": 2,
         "coefficient": 0.250505,
-        "source": "tooltip ${$m1+0+$SP*0.250505} of Discordance 582760 (school mask 124, the lowest school of the mask read); spell_bonus_data row 503875 (chain head) direct_bonus 0.250505 (rev_20261208_03, owner card Q-ch-10 = A; there was no row and bm=0 before, coeff-inventory Table 1)",
+        "source": "tooltip ${$m1+0+$SP*0.250505} of Discordance 582760 (school mask 124, the lowest school of the mask read); spell_bonus_data row 503875 (chain head) direct_bonus 0.250505 (rev_20261208_03, owner card Q-ch-10 = A; there was no row and bm=0 before, coeff-inventory Table 1); done_effect 0 (ADR 1548): with the row the 1000 probe of Effect[0] carries the spell power term and moves between the arms, so the done factor is read as the difference of the probes at base 1000 and 2000",
         "held": [
           "attack_power"
         ],
-        "done_factor": true
+        "done_factor": true,
+        "done_effect": 0
       },
-      "expected_source": "tooltip ${$m1+0+$SP*0.250505} of Discordance 582760 (school mask 124, the lowest school of the mask read); spell_bonus_data row 503875 (chain head) direct_bonus 0.250505 (rev_20261208_03, owner card Q-ch-10 = A; there was no row and bm=0 before, coeff-inventory Table 1)",
+      "expected_source": "tooltip ${$m1+0+$SP*0.250505} of Discordance 582760 (school mask 124, the lowest school of the mask read); spell_bonus_data row 503875 (chain head) direct_bonus 0.250505 (rev_20261208_03, owner card Q-ch-10 = A; there was no row and bm=0 before, coeff-inventory Table 1); done_effect 0 (ADR 1548): with the row the 1000 probe of Effect[0] carries the spell power term and moves between the arms, so the done factor is read as the difference of the probes at base 1000 and 2000",
       "observe_source": ""
     },
     {
