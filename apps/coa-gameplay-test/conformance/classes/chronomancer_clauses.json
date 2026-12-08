@@ -301,8 +301,13 @@
   {
     "spell": 520045,
     "clause": "Casting Fortify Timeline now grants you Converge the Infinite.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520045 behaviour_metric_delta grant"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b3"
   },
   {
     "spell": 520045,
@@ -378,9 +383,12 @@
     "spell": 520707,
     "clause": "Fires off a Wand attack at an enemy and deals an additional $s2 Arcane damage.",
     "labels": [
-      "520707 effect_value #0"
+      "520707 behaviour_metric_delta additional_arcane"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "t3a1"
   },
   {
     "spell": 520707,
@@ -656,28 +664,48 @@
     "spell": 555729,
     "clause": "and healing done by Reverse Wound now increases all healing taken the target receives by $680843s1% for $680843d.",
     "labels": [
+      "555729 behaviour_metric_delta taken",
       "555729 effect_value 680843e0 #1",
       "555729 spell_duration 680843 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b7"
   },
   {
     "spell": 555737,
     "clause": "Guarantees healing done by Fabric of Time to critically strike and gives it an additional charge.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "555737 behaviour_metric_delta crit_all",
+      "572378 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b4"
   },
   {
     "spell": 555737,
     "clause": "2 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572378 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b4"
   },
   {
     "spell": 555737,
     "clause": "15 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572378 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b4"
   },
   {
     "spell": 555737,
@@ -1543,8 +1571,13 @@
   {
     "spell": 704488,
     "clause": "Healing done by Fortify Timeline now applies Mark of Order.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704488 behaviour_metric_delta applies"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b3"
   },
   {
     "spell": 704488,
@@ -1559,17 +1592,28 @@
     "spell": 704488,
     "clause": "Every $t1 sec for the duration,",
     "labels": [
-      "704488 aura_amplitude_ms #2"
+      "806269 behaviour_metric_delta stacks_1500",
+      "806269 behaviour_metric_delta stacks_3500",
+      "806269 behaviour_metric_delta stacks_6500"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b3"
   },
   {
     "spell": 704488,
     "clause": "they gain an additional stack of this effect, up to $u.",
     "labels": [
+      "806269 behaviour_metric_delta stacks_1500",
+      "806269 behaviour_metric_delta stacks_3500",
+      "806269 behaviour_metric_delta stacks_6500",
       "704488 max_stacks 806269 #3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b3"
   },
   {
     "spell": 704489,
@@ -1874,17 +1918,27 @@
     "spell": 706134,
     "clause": "Each cast of Fortify Timeline will now extend Accelerated Recovery by an additional $/1000;s1 seconds,",
     "labels": [
+      "706134 behaviour_metric_delta chron_1",
+      "706134 behaviour_metric_delta chron_4",
       "706134 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b2"
   },
   {
     "spell": 706134,
     "clause": "and the maximum length that Fortify Timeline can extend Accelerated Recovery by is increased by $/1000;s2 seonds.",
     "labels": [
+      "706134 behaviour_metric_delta chron_1",
+      "706134 behaviour_metric_delta chron_4",
       "706134 effect_value e1 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b2"
   },
   {
     "spell": 706777,
@@ -2061,9 +2115,14 @@
     "spell": 707657,
     "clause": "Overhealing done by Correct the Mistake now applies a heal over time effect to the ally equal to 30% of the healing done over $561231d.",
     "labels": [
+      "707657 behaviour_metric_delta hot_overheal",
+      "707657 behaviour_metric_delta hot_damaged",
       "707657 spell_duration 561231 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b5"
   },
   {
     "spell": 707828,
@@ -2183,7 +2242,8 @@
     "spell": 501777,
     "clause": "$?s706249[\r\n\r\nIncreases healing done to an ally by $570152s1%.][]",
     "labels": [],
-    "kind": "claim"
+    "kind": "no_claim",
+    "reason": "Owner ruling Q-ch-3 A (2026-12-08): Accelerated Mending 706249 is not obtainable (no CharacterAdvancement row, no automatic learning, absent from the starting tables and class scripts, 0 events of its buff 570152 in the 279 archived live logs); the conditional clause is unreachable and its passive check (entry 706249 mending) is removed."
   },
   {
     "spell": 504575,
@@ -2499,8 +2559,13 @@
   {
     "spell": 804435,
     "clause": "Affected attacks deal less damage per additional enemy hit.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804435 behaviour_metric_delta extra_target_less"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "t3b1"
   },
   {
     "spell": 804435,
@@ -2725,17 +2790,30 @@
     "spell": 807458,
     "clause": "and extending the duration of Accelerated Recovery on them by $/1000;s2 sec.",
     "labels": [
-      "807458 effect_value e1 #1"
+      "807458 behaviour_metric_delta ext_1",
+      "807458 behaviour_metric_delta ext_2",
+      "807458 behaviour_metric_delta ext_3",
+      "807458 behaviour_metric_delta ext_4"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b3"
   },
   {
     "spell": 807458,
     "clause": "Each cast of Accelerated Recovery can be extended by up to $/1000;s3 sec.",
     "labels": [
-      "807458 effect_value #2"
+      "807458 behaviour_metric_delta ext_1",
+      "807458 behaviour_metric_delta ext_2",
+      "807458 behaviour_metric_delta ext_3",
+      "807458 behaviour_metric_delta ext_4",
+      "807458 behaviour_metric_delta ext_fresh"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b3"
   },
   {
     "spell": 804492,
@@ -2805,9 +2883,14 @@
     "spell": 804505,
     "clause": "Your periodic damage and healing reduces the cooldown of your Fortify Timeline by $/1000;804506s1 sec.",
     "labels": [
+      "804505 behaviour_metric_delta src_periodic",
+      "804505 behaviour_metric_delta src_direct",
       "804505 effect_value 804506e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b5"
   },
   {
     "spell": 804753,
@@ -3148,12 +3231,13 @@
     "spell": 806293,
     "clause": "and Epoch now deals 100% of its healing done as damage to a nearby enemy.",
     "labels": [
-      "806293 behaviour_metric_delta copy_damaged"
+      "806293 behaviour_metric_delta copy_damaged",
+      "806293 behaviour_metric_delta copy_full"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p4"
+    "source_prove": "b5"
   },
   {
     "spell": 806293,
@@ -3207,9 +3291,13 @@
     "spell": 572361,
     "clause": "Your next Aeon used within $706774d will trigger with no cooldown or cost.",
     "labels": [
+      "572361 behaviour_metric_delta aeon_free",
       "572361 spell_duration 706774 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b4"
   },
   {
     "spell": 806300,

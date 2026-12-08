@@ -1981,30 +1981,6 @@
       "observe_source": "806290 tooltip 'Healing done by this ability cannot critically hit.': Impeccable Timing 560949 known, Ideal Time 807210 (+100% critical chance) on the caster, Aeon of Renewal active in the after phase only, one Epoch cast at the damaged caster: Epoch crits (1) and none of the Renewal ticks is critical (0)."
     },
     {
-      "spell": 706249,
-      "name": "Accelerated Mending (healing received by the Accelerated Recovery target is increased)",
-      "kind": "metric_delta",
-      "variant": "mending",
-      "label_suffix": "mending",
-      "quote": "now increases healing received by an ally by $570152s1%.",
-      "trigger_spell": 501777,
-      "gate_spell": 706249,
-      "target": "caster",
-      "cast_power": 1376,
-      "metric": "spell_healing_taken",
-      "fields": {
-        "spell": 504575,
-        "target": "caster"
-      },
-      "before_expected": 1000,
-      "expected": 1060,
-      "tolerance": 1,
-      "wait_ms": 1500,
-      "expire_ms": 16000,
-      "void_on_cast_failure": true,
-      "observe_source": "706249 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 570152 Effect[0] aura 118 MOD_HEALING_PCT BasePoints 5 + 1 = +6% on SchoolMask 127 (Spell.dbc). spell_healing_taken reads the incoming bonus of a heal of 1000: 1000 before the talent, 1060 with the talent after one real Accelerated Recovery at the caster."
-    },
-    {
       "spell": 92119,
       "name": "Aeon of Resilience (the passive teaches the Aeon)",
       "kind": "metric_delta",
