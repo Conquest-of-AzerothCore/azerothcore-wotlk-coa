@@ -7573,6 +7573,13 @@ private:
                 player->GetSession()->GetAccountId(), player->GetGUID().GetCounter(), step.get<uint32>("item"));
             return result ? double(result->Fetch()[0].Get<uint64>()) : 0.0;
         }
+        if (metric == "personal_bank_tab_rows")
+        {
+            auto const [ownerKind, owner] = BankMoneyOwner(player, step);
+            QueryResult result = CharacterDatabase.Query(
+                "SELECT COUNT(*) FROM mod_ascension_bank_tab WHERE owner_kind = {} AND owner_id = {}", ownerKind, owner);
+            return result ? double(result->Fetch()[0].Get<uint64>()) : 0.0;
+        }
         if (metric == "personal_bank_money" || metric == "personal_bank_money_row")
         {
             auto const [ownerKind, owner] = BankMoneyOwner(player, step);
@@ -9750,7 +9757,7 @@ private:
             record.put("result", Acore::StringFormat("{} bank rows refunded", refunded));
         }
         else if (action == "personal_bank_open" || action == "personal_bank_swap" ||
-                 action == "personal_bank_deposit_money")
+                 action == "personal_bank_deposit_money" || action == "personal_bank_buy_tab")
         {
             GameObject* vault = player->FindNearestGameObject(step.get<uint32>("entry"), 20.0f);
             Require(vault != nullptr, "No bank object of that entry within 20 yards");
@@ -9764,6 +9771,12 @@ private:
             {
                 WorldPacket packet(CMSG_GUILD_BANK_DEPOSIT_MONEY, 12);
                 packet << vault->GetGUID() << step.get<uint32>("copper");
+                sScriptMgr->CanPacketReceive(player->GetSession(), packet);
+            }
+            else if (action == "personal_bank_buy_tab")
+            {
+                WorldPacket packet(CMSG_GUILD_BANK_BUY_TAB, 9);
+                packet << vault->GetGUID() << uint8(step.get<uint32>("tab"));
                 sScriptMgr->CanPacketReceive(player->GetSession(), packet);
             }
             else

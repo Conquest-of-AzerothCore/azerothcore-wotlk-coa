@@ -761,6 +761,22 @@ class RunnerTests(unittest.TestCase):
             {'action': 'assert', 'actor': 'caster', 'metric': 'mail_min_expire_days', 'min': 364},
         ]
         self.assertIs(run.validate(scenario), scenario)
+        tab = copy.deepcopy(scenario)
+        tab['steps'] += [
+            {'action': 'personal_bank_buy_tab', 'actor': 'caster', 'entry': 475001, 'tab': 1},
+            {'action': 'assert', 'actor': 'caster', 'metric': 'personal_bank_tab_rows', 'bank_kind': 'realm',
+             'equals': 0},
+        ]
+        self.assertIs(run.validate(tab), tab)
+        for index, key, value in ((-2, 'tab', 6), (-2, 'tab', None), (-2, 'entry', None), (-1, 'bank_kind', 'guild')):
+            invalid = copy.deepcopy(tab)
+            if value is None:
+                del invalid['steps'][index][key]
+            else:
+                invalid['steps'][index][key] = value
+            with self.subTest(index=index, key=key, value=value):
+                with self.assertRaises(ValueError):
+                    run.validate(invalid)
         refund = copy.deepcopy(scenario)
         refund['steps'][-3]['actor'] = 'absent'
         with self.assertRaises(ValueError):

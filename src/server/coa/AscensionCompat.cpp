@@ -9824,6 +9824,7 @@ bool HandlePersonalBankActivate(Player* player, WorldPacket const& packet)
     if (itr == personalBankVaults.end())
     {
         AscensionPersonalBank::Closed(player);
+        AscensionPersonalBank::SendGuildKindHint(player);
         return false;
     }
 

@@ -800,20 +800,6 @@ void MoveWithinBank(Player* player, OpenBank& bank, uint8 tab, uint8 slot, uint8
                  uint16(split ? split : sourceCount), destTab);
 }
 
-[[nodiscard]] uint32 TabPrice(uint8 tab)
-{
-    switch (tab)
-    {
-        case 0: return sWorld->getIntConfig(CONFIG_GUILD_BANK_TAB_COST_0);
-        case 1: return sWorld->getIntConfig(CONFIG_GUILD_BANK_TAB_COST_1);
-        case 2: return sWorld->getIntConfig(CONFIG_GUILD_BANK_TAB_COST_2);
-        case 3: return sWorld->getIntConfig(CONFIG_GUILD_BANK_TAB_COST_3);
-        case 4: return sWorld->getIntConfig(CONFIG_GUILD_BANK_TAB_COST_4);
-        case 5: return sWorld->getIntConfig(CONFIG_GUILD_BANK_TAB_COST_5);
-        default: return 0;
-    }
-}
-
 template <typename T, typename Use>
 void WithBankPacket(WorldPacket const& packet, Use&& use)
 {
@@ -917,34 +903,14 @@ void HandleWithdrawMoney(Player* player, OpenBank& bank, WorldPacket const& pack
         });
 }
 
-void HandleBuyTab(Player* player, OpenBank& bank, WorldPacket const& packet)
+void RefuseBuyTab(Player* player, OpenBank const& bank, WorldPacket const& packet)
 {
     WithBankPacket<WorldPackets::Guild::GuildBankBuyTab>(packet,
-        [&](WorldPackets::Guild::GuildBankBuyTab& buy)
+        [&](WorldPackets::Guild::GuildBankBuyTab&)
         {
-            if (buy.Banker != bank.Vault || bank.Tabs >= BANK_TABS || uint8(buy.BankTab) != bank.Tabs)
-                return;
-
-            uint32 const price = TabPrice(bank.Tabs);
-            if (!price || !player->HasEnoughMoney(price))
-                return;
-
-            CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
-            player->ModifyMoney(-int32(price));
-            player->SaveGoldToDB(trans);
-            StoreTab(trans, bank, bank.Tabs);
-            CharacterDatabase.CommitTransaction(trans);
-            ++bank.Tabs;
-
-            SendBankData(player, bank, bank.OwnerKind == OWNER_REALM ? AscensionPersonalBank::REALM
-                                                                     : AscensionPersonalBank::PERSONAL,
-                         true);
-
-            LogBankEvent(bank, GUILD_BANK_LOG_WITHDRAW_MONEY, 0, player, price, 0);
-
-            LOG_INFO("coa",
-                     "Personal bank: {} bought tab {} ({} copper) as kind {} id {}",
-                     player->GetName(), bank.Tabs - 1, price, bank.OwnerKind, bank.OwnerId);
+            ChatHandler(player->GetSession()).SendSysMessage(bank.OwnerKind == OWNER_REALM
+                ? "Realm Bank tabs are unlocked with a Realm Bank Tab Voucher."
+                : "Personal Bank tabs are unlocked with a Personal Bank Tab Voucher.");
         });
 }
 
@@ -1165,6 +1131,13 @@ void SendKindHint(Player* player, uint8 kind)
     player->GetSession()->SendPacket(&packet);
 }
 
+void SendGuildKindHint(Player* player)
+{
+    WorldPacket packet(SMSG_BANK_PERMISSIONS, 2);
+    packet << uint8(0) << uint8(0);
+    player->GetSession()->SendPacket(&packet);
+}
+
 bool IsOpen(Player* player)
 {
     return player && openBanks.find(player->GetGUID().GetCounter()) != openBanks.end();
@@ -1241,7 +1214,7 @@ bool HandlePacket(Player* player, WorldPacket const& packet)
             HandleWithdrawMoney(player, bank, packet);
             return true;
         case CMSG_GUILD_BANK_BUY_TAB:
-            HandleBuyTab(player, bank, packet);
+            RefuseBuyTab(player, bank, packet);
             return true;
         case CMSG_GUILD_BANK_UPDATE_TAB:
             HandleUpdateTab(player, bank, packet);

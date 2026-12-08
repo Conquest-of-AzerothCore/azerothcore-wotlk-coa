@@ -133,7 +133,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'free_inventory_slots', 'mail_count', 'mail_item_count', 'mail_has_item', 'chat_log_rows', 'chat_log_dropped',
     'economy_log_rows', 'economy_log_queued', 'mail_money', 'mail_min_expire_days',
     'account_character_count', 'account_other_item_count', 'account_other_bank_item_count',
-    'personal_bank_money', 'personal_bank_money_row',
+    'personal_bank_money', 'personal_bank_money_row', 'personal_bank_tab_rows',
     'account_other_mail_count', 'account_other_foreign_mail_count', 'account_other_at_login_flag',
     'mail_pool_item_count', 'notifications', 'notification_contains',
     'bank_bag_slots', 'bank_shows', 'guild_bank_tabs',
@@ -404,6 +404,7 @@ ACTIONS = {
     'banker_activate': ({'actor'}, {'actor', 'target', 'owner', 'entry'}),
     'personal_bank_open': ({'actor', 'entry'}, {'actor', 'entry'}),
     'personal_bank_deposit_money': ({'actor', 'entry', 'copper'}, {'actor', 'entry', 'copper'}),
+    'personal_bank_buy_tab': ({'actor', 'entry', 'tab'}, {'actor', 'entry', 'tab'}),
     'personal_bank_store_money': ({'actor', 'bank_kind', 'copper'}, {'actor', 'bank_kind', 'copper', 'owner_id'}),
     'personal_bank_refund': ({'actor'}, {'actor'}),
     'personal_bank_swap': ({'actor', 'entry', 'direction'},
@@ -1252,6 +1253,10 @@ def validate(scenario, clock=REAL_CLOCK):
             require(step['actor'] in player_ids, f'{where}: {action} needs a player')
             number(step['entry'], f'{where}.entry', 1, 2**32 - 1, True)
             number(step['copper'], f'{where}.copper', 0, 2**32 - 1, True)
+        if action == 'personal_bank_buy_tab':
+            require(step['actor'] in player_ids, f'{where}: {action} needs a player')
+            number(step['entry'], f'{where}.entry', 1, 2**32 - 1, True)
+            number(step['tab'], f'{where}.tab', 0, 5, True)
         if action == 'personal_bank_refund':
             require(step['actor'] in player_ids, f'{where}: {action} needs a player')
         if action == 'personal_bank_store_money':
@@ -1812,7 +1817,7 @@ def validate(scenario, clock=REAL_CLOCK):
                 require('item' in step, f'{where}: metric needs the token to look for')
             if metric in ('mail_has_item', 'account_other_item_count', 'account_other_bank_item_count'):
                 require('item' in step, f'{where}: metric needs the item to look for')
-            if metric in ('personal_bank_money', 'personal_bank_money_row'):
+            if metric in ('personal_bank_money', 'personal_bank_money_row', 'personal_bank_tab_rows'):
                 require(step.get('bank_kind') in {'personal', 'realm'}, f'{where}: bank_kind must be personal or realm')
                 if 'owner_id' in step:
                     number(step['owner_id'], f'{where}.owner_id', 1, 2**63 - 1, True)
