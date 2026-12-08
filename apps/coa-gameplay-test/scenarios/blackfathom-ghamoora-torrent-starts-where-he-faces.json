@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "name": "Ghamoo-ra starts his Torrent sweep where he faces when the channel begins",
+  "contract": [
+    "Torrent (2102687) walks Ghomoo-ra Dummy (300206) along path 4200001 and Ghamoo-ra turns after it. The dummy",
+    "used to start on a random point of the path, so the sweep began anywhere around him. It now starts on the",
+    "path point nearest to the direction he faces his victim when the channel begins, so the cone opens where",
+    "he was looking. A World Trigger next to the player marks that direction: right after the channel begins,",
+    "Ghamoo-ra (who faces the dummy) also faces the marker."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 48,
+      "x": -436.0,
+      "y": 211.8,
+      "z": -53.0,
+      "o": 3.1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p is in a Heroic Blackfathom Deeps",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "label": "Mark the player's spot",
+      "actor": "p",
+      "as": "marker",
+      "entry": 21252,
+      "distance": 0.5
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "ghamoora",
+      "entry": 4887,
+      "distance": 3
+    },
+    {
+      "action": "attack",
+      "actor": "p",
+      "target": "ghamoora"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ghamoo-ra faces the player before the channel",
+      "actor": "p",
+      "metric": "nearby_creature_facing_offset",
+      "entry": 4887,
+      "target_entry": 21252,
+      "max": 0.35,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "His SmartAI channels Torrent at the dummy",
+      "actor": "p",
+      "metric": "nearby_creature_aura_count",
+      "entry": 300206,
+      "spell": 2102687,
+      "min": 1,
+      "within_ms": 16000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ghamoo-ra faces the dummy",
+      "actor": "p",
+      "metric": "nearby_creature_facing_offset",
+      "entry": 4887,
+      "target_entry": 300206,
+      "max": 0.2,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the sweep starts in the direction he faced, toward the player",
+      "actor": "p",
+      "metric": "nearby_creature_facing_offset",
+      "entry": 4887,
+      "target_entry": 21252,
+      "max": 0.35
+    }
+  ]
+}

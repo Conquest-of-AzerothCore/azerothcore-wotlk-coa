@@ -50,13 +50,31 @@ namespace
             return { node.X, node.Y, ground > INVALID_HEIGHT ? ground : node.Z };
         }
 
-        static void WalkPath(Creature* dummy)
+        static size_t FacedNode(Creature* boss, std::vector<WaypointNode> const& nodes)
+        {
+            float const facing = boss->GetVictim() ? boss->GetAngle(boss->GetVictim()) : boss->GetOrientation();
+            size_t best = 0;
+            float bestOffset = 2.0f * float(M_PI);
+            for (size_t i = 0; i < nodes.size(); ++i)
+            {
+                float offset = Position::NormalizeOrientation(boss->GetAngle(nodes[i].X, nodes[i].Y) - facing);
+                offset = std::min(offset, 2.0f * float(M_PI) - offset);
+                if (offset < bestOffset)
+                {
+                    bestOffset = offset;
+                    best = i;
+                }
+            }
+            return best;
+        }
+
+        static void WalkPath(Creature* boss, Creature* dummy)
         {
             WaypointPath const* path = sWaypointMgr->GetPath(TorrentPath);
             if (!path || path->Nodes.size() < 2)
                 return;
             std::vector<WaypointNode> const& nodes = path->Nodes;
-            size_t const first = urand(0, nodes.size() - 1);
+            size_t const first = FacedNode(boss, nodes);
             G3D::Vector3 const start = Ground(dummy, nodes[first]);
             dummy->NearTeleportTo(start.x, start.y, start.z, dummy->GetOrientation());
             Movement::PointsArray points;
@@ -85,6 +103,7 @@ namespace
             Creature* dummy = GetTarget()->ToCreature();
             if (!boss || !dummy)
                 return;
+            WalkPath(boss, dummy);
             _react = boss->GetReactState();
             boss->SetReactState(REACT_PASSIVE);
             boss->AttackStop();
@@ -92,7 +111,6 @@ namespace
             boss->GetMotionMaster()->Clear();
             boss->StopMoving();
             boss->RemoveUnitMovementFlag(MOVEMENTFLAG_MASK_MOVING);
-            WalkPath(dummy);
             boss->SetFacingToObject(dummy);
         }
 

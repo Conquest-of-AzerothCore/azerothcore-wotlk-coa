@@ -6,7 +6,7 @@
     "live he channels it at Ghomoo-ra Dummy (300206; live combat logs 2026-06-06 and 2026-08-17: the aura lands on",
     "the dummy, one dummy per fight), while ours cast it on himself. He now summons the dummy on the pull and his",
     "SmartAI casts Torrent at it, so the core sets it as the channel object, focuses it and turns him after it every",
-    "tick (TRACK_TARGET_IN_CHANNEL). The dummy starts on a random point of path 4200001 around his pool and walks it",
+    "tick (TRACK_TARGET_IN_CHANNEL). The dummy starts on the point of path 4200001 he faces and walks it",
     "on the ground during the channel (the #12399 sweep), stays for the fight and goes when he dies. The cone's",
     "damage is three times as high through the dungeon damage hooks."
   ],
