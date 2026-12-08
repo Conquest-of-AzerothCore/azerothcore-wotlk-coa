@@ -16,3 +16,10 @@ the number of setup casts so that the cap, if absent, would be exceeded with a n
 and no `attack_swings`. Absent, the scenario is unchanged.
 
 Named points: `setup_cast_steps` (every index, after phase), `fixtures` (contract sentence), `model`, `verdict`.
+
+`"pressed": true` (optional, ADR 1652, provisional): only a read at the cap whose previous read was at the cap too
+counts
+toward `at_cap` (a cast made with one of the creatures already up, the only cast that could have raised the count);
+`at_cap`
+is then at most the number of setup casts less one, and the verdict names the pressed reads. Spheres of Power 706434
+`one_sphere_pressed`: 300 Shocks, `at_cap` 25 (0.75^25 = 0.075%).

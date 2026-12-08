@@ -111,6 +111,19 @@ class StrikerFixtureTests(unittest.TestCase):
         self.assertNotIn('spell_hit_bonus', scenario['creatures'][0])
 
     @NEEDS_DBC
+    def test_the_creature_striker_can_stand_further_away_to_cast_a_ranged_strike(self):
+        scenario, _ = behaviour_scenario(CLASS_FILE, reflect_entry(striker_distance=12))
+        self.assertEqual(scenario['creatures'][0]['distance'], 12.0)
+        self.assertIn('the creature striker stands 12 yd from the caster', scenario['contract'])
+        plain, _ = behaviour_scenario(CLASS_FILE, reflect_entry())
+        self.assertEqual(plain['creatures'][0]['distance'], 3.0)
+        self.assertNotIn('the creature striker stands', plain['contract'])
+        for bad in ({'striker_distance': 2}, {'striker_distance': 41}, {'striker_distance': True},
+                    {'striker_distance': 12, 'striker_race': 2}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                behaviour_scenario(CLASS_FILE, reflect_entry(**bad))
+
+    @NEEDS_DBC
     def test_striker_fixtures_of_a_player_striker_are_refused(self):
         with self.assertRaises(ValueError):
             behaviour_scenario(CLASS_FILE, reflect_entry(striker_race=2))

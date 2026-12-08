@@ -3079,3 +3079,14 @@ Options with a module:
   crowd control; when `target_entry` is set, spawns two hostile creatures (`dummy`, `dummy2`) of that entry at 5 yd
   instead of two grouped allies, with optional explicit `cast_power` before each cast. Omitting both reproduces the
   grouped-ally scenario byte-for-byte.
+
+A `hit_ratio` arm may set `target_auras` (`[[spell, stacks], ...]`, ADR 1653, provisional): the auras are set on the
+cast or
+swing target by the caster before every observed cast or swing of that arm, after the entry-level `target_auras`, and
+removed after the arm, so a debuff on the target is contrasted between the arms (Flurry 707543 `debuff_damage`: 807464
+on
+the dummy in the treatment arm). Refused with a caster target or a versus pair.
+A `taken_hit` entry with a creature striker may set `striker_distance` (3 to 40 yd, ADR 1655, provisional): the striker
+stands that far from the caster, for a ranged strike the 3 yd default refuses (Shoot 6660: cast failed 128, too close).
+With `judge: "counts"`, the casts the striker made (`spell_go_count`, `caster: "striker"`) as `count_total` and the hits
+that landed (`spell_log_count`) read the outcome of a ranged attack: Storm Barrier 707204 `cage_ranged_taken`.
