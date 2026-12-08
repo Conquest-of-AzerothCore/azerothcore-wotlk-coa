@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Oblivion copies the full Epoch heal, including overhealing, as noncritical Frost/Arcane damage",
-  "contract": "Each fully overhealing Epoch deals its full logged heal as one 583921 hit within 15 yards. Spell.dbc gives 583921 AttributesEx2 0x20000000 (SPELL_ATTR2_CANT_CRIT), so its native per-spell crit chance is 0 even though the fixture's spell critical rating raises the character-sheet chance far above 100%. The targets are Harvest Golems (entry 36, a mechanical creature): a critter such as Dig Rat 3444 runs CritterAI, which flees from the first Oblivion hit and then evades home, leaving no valid enemy within 15 yards for the next Epoch.",
+  "contract": "Each fully overhealing Epoch deals its full logged heal as one 583921 hit within 15 yards. Spell.dbc gives 583921 AttributesEx2 0x20000000 (SPELL_ATTR2_CANT_CRIT), so its native per-spell crit chance is 0 even though the fixture's spell critical rating raises the character-sheet chance far above 100%. The targets are Harvest Golems (entry 36, a mechanical creature): a critter such as Dig Rat 3444 runs CritterAI, which flees from the first Oblivion hit and then evades home, leaving no valid enemy within 15 yards for the next Epoch. The Harvest Golems resist part of the Frost/Arcane hit through linear monster resistance (CoA.MonsterResistance.Enable): without spell penetration a run read 11.2% average resist and 97 of a 973 heal resisted, so the caster carries 823764 (aura 123, misc 126, -10000 target resistance) and every hit is read with 0 resisted.",
   "timeout_ms": 60000,
   "players": [
     {
@@ -47,6 +47,29 @@
       "actor": "chrono",
       "spell": 806293,
       "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Spell penetration 823764: the golems resist nothing",
+      "actor": "chrono",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_resist_chance",
+      "school": 4,
+      "target": "near",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_resist_chance",
+      "school": 6,
+      "target": "near",
+      "equals": 0
     },
     {
       "action": "assert",
@@ -119,6 +142,15 @@
       "target": "near",
       "relative_to": "full_damage_before",
       "save_as": "full_damage"
+    },
+    {
+      "action": "assert",
+      "label": "No part of the Oblivion hit was resisted",
+      "actor": "chrono",
+      "metric": "spell_resist_total",
+      "spell": 583921,
+      "target": "near",
+      "equals": 0
     },
     {
       "action": "set_aura",
@@ -203,6 +235,15 @@
       "target": "near",
       "relative_to": "boosted_damage_before",
       "save_as": "boosted_damage"
+    },
+    {
+      "action": "assert",
+      "label": "No part of the Oblivion hit was resisted",
+      "actor": "chrono",
+      "metric": "spell_resist_total",
+      "spell": 583921,
+      "target": "near",
+      "equals": 0
     },
     {
       "action": "assert",
