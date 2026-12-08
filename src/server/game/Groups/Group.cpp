@@ -1803,22 +1803,26 @@ void Group::CountTheRoll(Rolls::iterator rollI)
                         ItemTemplate const* pProto = sObjectMgr->GetItemTemplate(roll->itemid);
                         player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_CAST_SPELL, 13262); // Disenchant
 
-                        ItemPosCountVec dest;
-                        InventoryResult msg = player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, roll->itemid, item->count);
+                        Loot loot;
+                        loot.sourceItemEntry = roll->itemid;
+                        loot.FillLoot(pProto->DisenchantID, LootTemplates_Disenchant, player, true);
 
-                        if (msg == EQUIP_ERR_OK)
+                        uint32 max_slot = loot.GetMaxSlotInLootFor(player);
+                        for (uint32 i = 0; i < max_slot; ++i)
                         {
-                            player->AutoStoreLoot(pProto->DisenchantID, LootTemplates_Disenchant, true);
-                        }
-                        else
-                        {
-                            Loot loot;
-                            loot.FillLoot(pProto->DisenchantID, LootTemplates_Disenchant, player, true);
+                            LootItem* lootItem = loot.LootItemInSlot(i, player);
+                            if (!lootItem)
+                                continue;
 
-                            uint32 max_slot = loot.GetMaxSlotInLootFor(player);
-                            for(uint32 i = 0; i < max_slot; i++)
+                            ItemPosCountVec dest;
+                            InventoryResult msg = player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, lootItem->itemid, lootItem->count);
+                            if (msg == EQUIP_ERR_OK)
                             {
-                                LootItem* lootItem = loot.LootItemInSlot(i, player);
+                                Item* pItem = player->StoreNewItem(dest, lootItem->itemid, true, lootItem->randomPropertyId);
+                                player->SendNewItem(pItem, lootItem->count, false, false, true);
+                            }
+                            else
+                            {
                                 player->SendEquipError(msg, nullptr, nullptr, lootItem->itemid);
                                 player->SendItemRetrievalMail(lootItem->itemid, lootItem->count);
                             }
