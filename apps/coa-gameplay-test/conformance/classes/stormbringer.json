@@ -14439,6 +14439,86 @@
         "school": 3
       },
       "observe_source": "Electrifying Aura 560568 and N'zoth's Cunning 300888 are both Effect[0] APPLY_AREA_AURA_RAID aura 290 MOD_CRIT_PCT BasePoints 2 + 1 = +3% in spell_group 2000181 (stack_rule 3) and 2113015 (CoA class auras crit, stack_rule 1; pending_db_world/rev_20260908_05_guardian_completion.sql, read in lot L pass 1). The caster Nature spell critical chance is read with neither passive, after learning 560568 alone (+3 points) and after also learning 300888: it must stay at +3 points, not +6 (relation additive, as the Necromancer Chilling Presence 300958 entry)."
+    },
+    {
+      "spell": 578302,
+      "name": "Piercing Lightning 578302 (the dummy Nature resist chance falls from 12 to 0)",
+      "kind": "metric_delta",
+      "variant": "nature_resist",
+      "label_suffix": "nature_resist",
+      "quote": "Increases your Nature spell penetration by",
+      "trigger_spell": 60229,
+      "target": "dummy",
+      "cast_in_before": true,
+      "measure_actor": "caster",
+      "metric": "spell_resist_chance",
+      "fields": {
+        "school": 3,
+        "target": "dummy"
+      },
+      "before_expected": 12.0,
+      "expected": 0.0,
+      "tolerance": 0.05,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_spell": 578302,
+      "observe_source": "Piercing Lightning 578302 Effect[0] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE MiscValue 127, BasePoints -21 with EffectRealPointsPerLevel -1 (Spell.dbc): a penetration of 61 or more at level 60 (the value the tooltip shows as $m1 negated). The dummy is a level 60 creature: CoA.MonsterResistance (PerLevel 1.0, PerPercent 5.0) gives it 60 resistance (Unit.cpp:2656-2670) and an average resist chance of 60 / 5 = 12% (spell_resist_chance of the caster against the dummy, Unit::GetEffectiveResistChance), as the Tinker Blazewrought Titan 681306 titan_resist read; the penetration of at least 60 lowers it to 0 (resistance clamped at 0, Unit.cpp:2694). The read is taken around a real timed self cast of Greatness 60229 before and after a real learn of the passive."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578302,
+      "trigger_spell": 705669,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "name": "Piercing Lightning 578302 (Stormbreaker dispels a second beneficial magic effect)",
+      "variant": "dispels_two",
+      "label_suffix": "dispels_two",
+      "gate_spell": 578302,
+      "quote": "Stormbreaker now dispels $s2 additional magic effect",
+      "metric": "aura",
+      "fields": {
+        "spell": 1459
+      },
+      "fields_sum": {
+        "spell": 21562
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 800,
+      "observe_source": "Piercing Lightning 578302 Effect[1] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1 is the modifier type 3 of the DBC; the $s2 of the tooltip is its BasePoints 0 + 1 = 1) on the family mask of Stormbreaker 705669 (EffectSpellClassMask[4] 4 as read in the DBC). Arcane Intellect 1459 and Prayer of Fortitude 21562 (Dispel 1, magic) are set on the dummy before a real Stormbreaker cast (Elwynn, the location of the Stormbreaker entries): one of the two remains without the passive, none remains with it."
     }
   ],
   "player_observations": [],
