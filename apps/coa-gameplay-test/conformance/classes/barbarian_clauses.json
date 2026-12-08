@@ -1297,8 +1297,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c2-c2-b-fin1b",
-    "reason": "Mak'gora 801753 on the dummy at 9.6 s and gone at 10.6 s (10000 ms), both runs (fin1b)."
+    "source_prove": "lane-f11",
+    "reason": "Mak'gora 801753 on the dummy at 9.6 s and gone at 10.6 s (10000 ms), both runs (fin1b). F-bb-23 (3be759d783, ADR barbarian 0026): the Mak'Gora behaviour labels were re-proved 5/5 on the lane F11 build; I-10 reruns them 5x on the final build."
   },
   {
     "spell": 561360,
@@ -1310,8 +1310,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c2-c2-b-fin1b",
-    "reason": "Mak'gora healing received -20%: two Gift of Life heals land 777 more than the 1623 absorb (2 x 1200 - 1623), both runs (fin1b). Read as the cumulative landed heal total: spell_heal_max is cumulative across phases; a third heal lands at 1500 because the aura ends when its absorb is spent (diagnostic dg1-dg3, not a defect)."
+    "source_prove": "lane-f11",
+    "reason": "Mak'gora healing received -20%: two Gift of Life heals land 777 more than the 1623 absorb (2 x 1200 - 1623), both runs (fin1b). Read as the cumulative landed heal total: spell_heal_max is cumulative across phases; a third heal lands at 1500 because the aura ends when its absorb is spent (diagnostic dg1-dg3, not a defect). F-bb-23 (3be759d783, ADR barbarian 0026): the Mak'Gora behaviour labels were re-proved 5/5 on the lane F11 build; I-10 reruns them 5x on the final build."
   },
   {
     "spell": 561360,
@@ -1323,8 +1323,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c2-c2-b-fin1b",
-    "reason": "Mak'gora absorb: 1623 healing absorbed over the heals (1244 + 379 AP), both runs (fin1b)."
+    "source_prove": "lane-f11",
+    "reason": "Mak'gora absorb: 1623 healing absorbed over the heals (1244 + 379 AP), both runs (fin1b). F-bb-23 (3be759d783, ADR barbarian 0026): the Mak'Gora behaviour labels were re-proved 5/5 on the lane F11 build; I-10 reruns them 5x on the final build."
   },
   {
     "spell": 561394,
