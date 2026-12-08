@@ -9467,6 +9467,65 @@
         "source": "tooltip ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} of Epoch 504575 (Effect[0] SPELL_EFFECT_HEAL, SchoolMask 80 Frost and Arcane, spell power of the Frost school read): 0.5 of the spell power times the class tuning 887010 (x0.8 at level 60), so 0.4 heal per point; the QA Test +1000 SP aura 10030 (aura 345 flat spell power, all schools, which also feeds the healing bonus) sets it to 1000 (control) and 3000 (treatment); no Aeon, non-critical heals on a grouped ally at 50% health. Mentor M-1c-5 (lane F8 step 1): no spell_bonus_data row exists for the Epoch chain, so this entry is expected to alert until the coefficient row lands (F8 step 2)."
       },
       "expected_source": "tooltip ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} of Epoch 504575 (Effect[0] SPELL_EFFECT_HEAL, SchoolMask 80 Frost and Arcane, spell power of the Frost school read): 0.5 of the spell power times the class tuning 887010 (x0.8 at level 60), so 0.4 heal per point; the QA Test +1000 SP aura 10030 (aura 345 flat spell power, all schools, which also feeds the healing bonus) sets it to 1000 (control) and 3000 (treatment); no Aeon, non-critical heals on a grouped ally at 50% health. Mentor M-1c-5 (lane F8 step 1): no spell_bonus_data row exists for the Epoch chain, so this entry is expected to alert until the coefficient row lands (F8 step 2)."
+    },
+    {
+      "spell": 504575,
+      "name": "Epoch (the spell_bonus_data row gives the heal 0.5 of the spell power, times the class tuning)",
+      "kind": "hit_ratio",
+      "variant": "sp_coefficient",
+      "label_suffix": "sp_coefficient",
+      "quote": "healing them for ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)}",
+      "observe_spell": 504575,
+      "cast_power": 1376,
+      "learn": [
+        504575
+      ],
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected": 0.4,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 4,
+        "coefficient": 0.4,
+        "source": "tooltip ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} of Epoch 504575 (Effect[0] SPELL_EFFECT_HEAL, SchoolMask 80 Frost and Arcane, spell power of the Frost school read): 0.5 of the spell power times the class tuning 887010 (Effect[2] aura 136, x0.8 at level 60), so 0.4 heal per point; the QA Test +1000 SP aura 10030 (aura 345 flat spell power, all schools, which also feeds the healing bonus) sets it to 1000 (control) and 3000 (treatment); no Aeon, non-critical heals on a grouped ally at 50% health. Lane FC (F8 step 2, mentor M-1c-5, owner Q-ch-4 = A): the spell_bonus_data row 801270 direct_bonus 0.5 (chain head, every rank through spell_ranks) supplies the term; the 887010 factor is applied by SpellHealingBonusDone to the whole heal, as for Correct the Mistake 572352."
+      },
+      "expected_source": "tooltip ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} of Epoch 504575 (Effect[0] SPELL_EFFECT_HEAL, SchoolMask 80 Frost and Arcane, spell power of the Frost school read): 0.5 of the spell power times the class tuning 887010 (Effect[2] aura 136, x0.8 at level 60), so 0.4 heal per point; the QA Test +1000 SP aura 10030 (aura 345 flat spell power, all schools, which also feeds the healing bonus) sets it to 1000 (control) and 3000 (treatment); no Aeon, non-critical heals on a grouped ally at 50% health. Lane FC (F8 step 2, mentor M-1c-5, owner Q-ch-4 = A): the spell_bonus_data row 801270 direct_bonus 0.5 (chain head, every rank through spell_ranks) supplies the term; the 887010 factor is applied by SpellHealingBonusDone to the whole heal, as for Correct the Mistake 572352."
     }
   ],
   "player_observations": [],
