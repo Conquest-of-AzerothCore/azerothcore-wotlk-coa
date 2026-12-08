@@ -19418,6 +19418,486 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "705725 Effect[0] aura 220 MOD_RATING_FROM_STAT (CR_HASTE_SPELL from Intellect), BasePoints 19 + DieSides 1 = 20% ($s1): +20 spell haste rating at the reference Intellect 101 (sibling entry haste_rating, same run, exact). Read from the server, not from the tooltip: the cast speed multiplier is 1 before and 0.980392 = 1 / 1.02 after the learn, i.e. +2.0% haste for 20 rating (10 rating per percent at level 60, an observation of this run; direction and size: haste appears, scales with the rating read in the sibling entry)."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "before_expected": 0,
+      "after_at_least": 9500,
+      "after_at_most": 10400,
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "name": "Deluge via lot M (Conduction hit at +20000 spell power, 0 Conductive, pass 5)",
+      "variant": "conduction_m_sp0b",
+      "label_suffix": "conduction_m_sp0b",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy",
+        "critical": false
+      },
+      "expected": 9976,
+      "wait_ms": 900,
+      "observe_source": "Conduction 567560 tooltip $567560m1 x $<scalingbp> + 0.35 x the higher of Nature spell power (spfr equals spn at +20000, so spn x 0.35 = 7000): flat part 334 + 1 = 335 observed, raw 7335, x1.36 = 9976, band top x1.40; 0 Conductive."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "before_expected": 0,
+      "after_at_least": 38000,
+      "after_at_most": 42000,
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "name": "Deluge via lot M (Conduction hit at +20000 spell power, 10 Conductive and 567573, pass 5)",
+      "variant": "conduction_m_sp10b",
+      "label_suffix": "conduction_m_sp10b",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          567559,
+          10,
+          "caster",
+          "caster"
+        ],
+        [
+          567573,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy",
+        "critical": false
+      },
+      "expected": 39900,
+      "wait_ms": 900,
+      "observe_source": "Conduction 567560 'increased for each stack of Conductive' 567559; 567573 (the 567559 Effect[1] trigger, which set_aura does not run) ADD_PCT_MODIFIER 29+1 = +30 per stack on Conduction mask word 0 32768, 10 stacks of both: 1 + 0.30 x 10 = 4.0 x the 0-stack hit about 9976 (M-10-2, M-11-3)."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "after_at_least": 15600,
+      "after_at_most": 17600,
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "name": "Deluge via lot M (Conduction hit at +20000 Frost spell power only, 0 Conductive, pass 5)",
+      "variant": "conduction_m_frostb",
+      "label_suffix": "conduction_m_frostb",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          7697,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          7697,
+          0,
+          20000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy",
+        "critical": false
+      },
+      "expected": 16600,
+      "wait_ms": 900,
+      "observe_source": "Conduction 567560 tooltip: when Frost spell power (spfr) is higher than Nature (spn) the term is spfr x .585: 334 + 1 + 0.585 x 20000 = 12035 raw, x about 1.385 (the 0-stack arm's measured landed / raw 10157 / 7335) = 16668, Frost power only (aura 7697 amount 20000), 0 Conductive."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (area search control, aura on the dummy at 10 yd 1 s after the cast)",
+      "variant": "aura_10yd",
+      "label_suffix": "aura_10yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "area1",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 532751
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control 1 (M-11-3): the Stormfury area aura on a dummy 10 yd from the caster 1000 ms after the cast, before any tick: held inside / outside 30 yd."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (area search control, aura on the dummy at 20 yd 1 s after the cast)",
+      "variant": "aura_20yd",
+      "label_suffix": "aura_20yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "area2",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 532751
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control 1 (M-11-3): the Stormfury area aura on a dummy 20 yd from the caster 1000 ms after the cast, before any tick: held inside / outside 30 yd."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (area search control, aura on the dummy at 28.5 yd 1 s after the cast)",
+      "variant": "aura_28yd",
+      "label_suffix": "aura_28yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "area3",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 532751
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control 1 (M-11-3): the Stormfury area aura on a dummy 28.5 yd from the caster 1000 ms after the cast, before any tick: held inside / outside 30 yd."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (area search control, aura on the dummy at 34 yd 1 s after the cast)",
+      "variant": "aura_34yd",
+      "label_suffix": "aura_34yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "area4",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 1000,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 532751
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control 1 (M-11-3): the Stormfury area aura on a dummy 34 yd from the caster 1000 ms after the cast, before any tick: absent inside / outside 30 yd."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (zap control, zaps on the dummy at 10 yd by 2500 ms)",
+      "variant": "zap_10yd",
+      "label_suffix": "zap_10yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 532753,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control: zaps 532753 on the dummy 10 yd from the caster by 2500 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 532751,
+      "name": "Stormfury (zap control, zaps on the dummy at 34 yd by 2500 ms)",
+      "variant": "zap_34yd",
+      "label_suffix": "zap_34yd",
+      "quote": "enemies within $a1 yds of the caster are zapped with lightning,",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        10,
+        20,
+        28.5,
+        34
+      ],
+      "cast_in_before": false,
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 532753,
+        "target": "area4"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control: zaps 532753 on the dummy 34 yd from the caster by 2500 ms."
     }
   ],
   "player_observations": [],
