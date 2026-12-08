@@ -1385,6 +1385,877 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 806203 EffectAmplitude[0] = 2500 ms ($t1) and DurationIndex 28 = 5000 ms plus 5000 ms for the consumed fragment (10000 ms, tick times 2500, 5000, 7500): one fragment is set, consumed by the cast (0 stacks), and 7800 ms later floor(7800 / 2500) = 3 fragment(s) gained. A period of 3000 ms would read 2 (F1, decisions C-9: the server period is corrected by lane F1; until it is merged this entry alerts)."
+    },
+    {
+      "spell": 806291,
+      "name": "Aeon of Resilience (shared cooldown read on Aeon of Renewal)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806291,
+      "learn": [
+        806291,
+        806290
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806290
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "tolerance": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "806291 (Aeon of Resilience) and 806290 (Aeon of Renewal) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). One cast of 806291, then 806290, never cast, is read 500 ms later: 0 before, 5000 less the elapsed time after."
+    },
+    {
+      "spell": 806291,
+      "name": "Aeon of Resilience (Aeon of Renewal refused after the cast)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806290,
+      "learn": [
+        806291,
+        806290
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806290
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "setup_casts": [
+        806291
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "806291 (Aeon of Resilience) and 806290 (Aeon of Renewal) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). Without a cast of 806291 the cast of 806290 goes through (0, the control); 806291 is cast for real and 1600 ms later 806290 is refused with SPELL_FAILED_NOT_READY (67), the shared Category 68 cooldown."
+    },
+    {
+      "spell": 806290,
+      "name": "Aeon of Renewal (shared cooldown read on Aeon of Protection)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806290,
+      "learn": [
+        806290,
+        806292
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806292
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "tolerance": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "806290 (Aeon of Renewal) and 806292 (Aeon of Protection) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). One cast of 806290, then 806292, never cast, is read 500 ms later: 0 before, 5000 less the elapsed time after."
+    },
+    {
+      "spell": 806290,
+      "name": "Aeon of Renewal (Aeon of Protection refused after the cast)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806292,
+      "learn": [
+        806290,
+        806292
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806292
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "setup_casts": [
+        806290
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "806290 (Aeon of Renewal) and 806292 (Aeon of Protection) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). Without a cast of 806290 the cast of 806292 goes through (0, the control); 806290 is cast for real and 1600 ms later 806292 is refused with SPELL_FAILED_NOT_READY (67), the shared Category 68 cooldown."
+    },
+    {
+      "spell": 806292,
+      "name": "Aeon of Protection (shared cooldown read on Aeon of Oblivion)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806292,
+      "learn": [
+        806292,
+        806293
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806293
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "tolerance": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "806292 (Aeon of Protection) and 806293 (Aeon of Oblivion) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). One cast of 806292, then 806293, never cast, is read 500 ms later: 0 before, 5000 less the elapsed time after."
+    },
+    {
+      "spell": 806292,
+      "name": "Aeon of Protection (Aeon of Oblivion refused after the cast)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806293,
+      "learn": [
+        806292,
+        806293
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806293
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "setup_casts": [
+        806292
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "806292 (Aeon of Protection) and 806293 (Aeon of Oblivion) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). Without a cast of 806292 the cast of 806293 goes through (0, the control); 806292 is cast for real and 1600 ms later 806293 is refused with SPELL_FAILED_NOT_READY (67), the shared Category 68 cooldown."
+    },
+    {
+      "spell": 806293,
+      "name": "Aeon of Oblivion (shared cooldown read on Aeon of Resilience)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806293,
+      "learn": [
+        806293,
+        806291
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806291
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "tolerance": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "806293 (Aeon of Oblivion) and 806291 (Aeon of Resilience) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). One cast of 806293, then 806291, never cast, is read 500 ms later: 0 before, 5000 less the elapsed time after."
+    },
+    {
+      "spell": 806293,
+      "name": "Aeon of Oblivion (Aeon of Resilience refused after the cast)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "Shares a cooldown with other Aeon spells.",
+      "trigger_spell": 806291,
+      "learn": [
+        806293,
+        806291
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806291
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "setup_casts": [
+        806293
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "806293 (Aeon of Oblivion) and 806291 (Aeon of Resilience) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). Without a cast of 806293 the cast of 806291 goes through (0, the control); 806293 is cast for real and 1600 ms later 806291 is refused with SPELL_FAILED_NOT_READY (67), the shared Category 68 cooldown."
+    },
+    {
+      "spell": 804488,
+      "name": "Sands of Time (stacks after 5 Epoch casts)",
+      "kind": "metric_delta",
+      "variant": "stacks_after_5",
+      "label_suffix": "stacks_after_5",
+      "quote": "stacking 5 times. Upon spending the 5th stack, all stacks are consumed.",
+      "trigger_spell": 504575,
+      "learn": [
+        504575
+      ],
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "setup_casts": [
+        504575,
+        504575,
+        504575,
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804488,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Sands of Time 804488 StackAmount 6 in Spell.dbc, 5 in AscensionChronomancerTime.cpp ApplyTimeContracts; each real Epoch cast grants one stack (OnSpellCast). 5 Epoch casts 2600 ms apart on the caster: expected 5 stack(s) read 2000 ms after the last cast; 0 before any cast."
+    },
+    {
+      "spell": 804488,
+      "name": "Sands of Time (stacks after 6 Epoch casts)",
+      "kind": "metric_delta",
+      "variant": "stacks_after_6",
+      "label_suffix": "stacks_after_6",
+      "quote": "stacking 5 times. Upon spending the 5th stack, all stacks are consumed.",
+      "trigger_spell": 504575,
+      "learn": [
+        504575
+      ],
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "setup_casts": [
+        504575,
+        504575,
+        504575,
+        504575,
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804488,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Sands of Time 804488 StackAmount 6 in Spell.dbc, 5 in AscensionChronomancerTime.cpp ApplyTimeContracts; each real Epoch cast grants one stack (OnSpellCast). 6 Epoch casts 2600 ms apart on the caster: expected 0 stack(s) read 2000 ms after the last cast; 0 before any cast."
+    },
+    {
+      "spell": 804488,
+      "name": "Sands of Time (stacks after 7 Epoch casts)",
+      "kind": "metric_delta",
+      "variant": "stacks_after_7",
+      "label_suffix": "stacks_after_7",
+      "quote": "stacking 5 times. Upon spending the 5th stack, all stacks are consumed.",
+      "trigger_spell": 504575,
+      "learn": [
+        504575
+      ],
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "setup_casts": [
+        504575,
+        504575,
+        504575,
+        504575,
+        504575,
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804488,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Sands of Time 804488 StackAmount 6 in Spell.dbc, 5 in AscensionChronomancerTime.cpp ApplyTimeContracts; each real Epoch cast grants one stack (OnSpellCast). 7 Epoch casts 2600 ms apart on the caster: expected 1 stack(s) read 2000 ms after the last cast; 0 before any cast."
+    },
+    {
+      "spell": 806338,
+      "name": "Endless Sands (stacks after 1 Epoch casts)",
+      "kind": "metric_delta",
+      "variant": "epoch_grant_1",
+      "label_suffix": "epoch_grant_1",
+      "quote": "Casting Epoch now grants you Endless Sands.",
+      "trigger_spell": 504575,
+      "gate_spell": 806338,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806728,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "806338 Effect[0] aura 42 with EffectTriggerSpell 806728; AscensionChronomancerTime.cpp OnSpellCast casts 806728 (StackAmount 5) on each real Epoch cast while the talent aura is present. 1 Epoch cast(s) at the caster: aura_stacks of 806728 1 with the talent, 0 without."
+    },
+    {
+      "spell": 806338,
+      "name": "Endless Sands (stacks after 2 Epoch casts)",
+      "kind": "metric_delta",
+      "variant": "epoch_grant_2",
+      "label_suffix": "epoch_grant_2",
+      "quote": "Casting Epoch now grants you Endless Sands.",
+      "trigger_spell": 504575,
+      "gate_spell": 806338,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806728,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "806338 Effect[0] aura 42 with EffectTriggerSpell 806728; AscensionChronomancerTime.cpp OnSpellCast casts 806728 (StackAmount 5) on each real Epoch cast while the talent aura is present. 2 Epoch cast(s) at the caster: aura_stacks of 806728 2 with the talent, 0 without."
+    },
+    {
+      "spell": 806293,
+      "name": "Aeon of Oblivion (100% of the Epoch heal as damage, damaged caster)",
+      "kind": "metric_delta",
+      "variant": "copy_damaged",
+      "label_suffix": "copy_damaged",
+      "quote": "and Epoch now deals 100% of its healing done as damage to a nearby enemy.",
+      "trigger_spell": 504575,
+      "gate_spell": 806293,
+      "gate_timing": "start",
+      "target": "caster",
+      "dummy_distance": 8,
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          806293,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 583921,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 583921,
+              "target": "dummy"
+            },
+            "source": "Oblivion damage 583921 dealt to the dummy"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 504575
+            },
+            "source": "Epoch heal 504575 on the caster, including overhealing"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "expected": 1.0,
+            "tolerance": 0.01,
+            "source": "806293 Effect[2] aura 354 BasePoints 99 + 1 = 100% with TriggerSpell 583921 (Spell.dbc); AscensionChronomancerTime.cpp ApplyEpochAeon casts 583921 with the Epoch heal at the nearest enemy within 15 yd of the healed unit. Caster at 20000 of 500000 health, aura 806293 set in the after phase only, one Epoch cast at the caster, dummy 8 yd away: the damage of 583921 equals the Epoch heal."
+          }
+        ]
+      },
+      "observe_source": "806293 Effect[2] aura 354 BasePoints 99 + 1 = 100% with TriggerSpell 583921 (Spell.dbc); AscensionChronomancerTime.cpp ApplyEpochAeon casts 583921 with the Epoch heal at the nearest enemy within 15 yd of the healed unit. Caster at 20000 of 500000 health, aura 806293 set in the after phase only, one Epoch cast at the caster, dummy 8 yd away: the damage of 583921 equals the Epoch heal."
+    },
+    {
+      "spell": 807036,
+      "name": "Ideal Time (the guaranteed-crit aura is applied every 30 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "Every $t1 sec, your next ability is guaranteed to critically strike.",
+      "amplitude": [
+        807036,
+        0
+      ],
+      "stream": "aura_apply",
+      "event_spell": 807210,
+      "on": "caster",
+      "trigger_spell": 504575,
+      "trigger_target": "caster",
+      "learn": [
+        807036,
+        504575
+      ],
+      "events": 2,
+      "window_ms": 66000,
+      "poll_ms": 100,
+      "observe_source": "807036 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL, EffectAmplitude 30000 ms, TriggerSpell 807210 (Spell.dbc). The passive is learned and the applications of 807210 on the caster are read as game-time events: the two applications are one amplitude apart."
+    },
+    {
+      "spell": 806290,
+      "name": "Aeon of Renewal (Renewal ticks never critically hit)",
+      "kind": "metric_delta",
+      "variant": "renewal_no_crit",
+      "label_suffix": "renewal_no_crit",
+      "quote": "Healing done by this ability cannot critically hit.",
+      "trigger_spell": 504575,
+      "gate_spell": 560949,
+      "gate_timing": "start",
+      "target": "caster",
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "learn": [
+        806290
+      ],
+      "phase_auras": [
+        [
+          807210,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560355,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 504575,
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Epoch is forced to crit by Ideal Time 807210 (Effect[0] aura 290 BasePoints 99 + 1 = +100% critical chance) in both phases, a running total of one critical Epoch per phase; the crit is the premise of the claim"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 560355
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 1,
+            "source": "Renewal 560355 DurationIndex 27 = 3000 ms with a 1000 ms amplitude: three ticks by the DBC, at least two must land for the claim to be read"
+          }
+        ]
+      },
+      "observe_source": "806290 tooltip 'Healing done by this ability cannot critically hit.': Impeccable Timing 560949 known, Ideal Time 807210 (+100% critical chance) on the caster, Aeon of Renewal active in the after phase only, one Epoch cast at the damaged caster: Epoch crits (1) and none of the Renewal ticks is critical (0)."
+    },
+    {
+      "spell": 706249,
+      "name": "Accelerated Mending (healing received by the Accelerated Recovery target is increased)",
+      "kind": "metric_delta",
+      "variant": "mending",
+      "label_suffix": "mending",
+      "quote": "now increases healing received by an ally by $570152s1%.",
+      "trigger_spell": 501777,
+      "gate_spell": 706249,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 504575,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1060,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "706249 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 570152 Effect[0] aura 118 MOD_HEALING_PCT BasePoints 5 + 1 = +6% on SchoolMask 127 (Spell.dbc). spell_healing_taken reads the incoming bonus of a heal of 1000: 1000 before the talent, 1060 with the talent after one real Accelerated Recovery at the caster."
+    },
+    {
+      "spell": 92119,
+      "name": "Aeon of Resilience (the passive teaches the Aeon)",
+      "kind": "metric_delta",
+      "variant": "teaches",
+      "label_suffix": "teaches",
+      "quote": "Teaches you Aeon of Resilience.",
+      "trigger_spell": 504575,
+      "gate_spell": 92119,
+      "specialization": 31,
+      "unlearn_after_specialization": [
+        92119,
+        806291
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 806291
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "92119 tooltip 'Teaches you Aeon of Resilience.' with the link @s:806291:0@; Aeon of Resilience 806291 is the castable Aeon (Category 68). AscensionTaughtAbilityData.h row {22, 31, 10, 92119, 806291}: SynchronizeTaughtAbilities teaches 806291 when specialization 31 is active, level 10 is reached and 92119 is known. The caster switches to specialization 31, knows_spell of 806291 is read before and after the passive 92119 is learned."
+    },
+    {
+      "spell": 520042,
+      "name": "Keep Accelerating (Accelerated Recovery also lands on one nearby grouped ally)",
+      "kind": "metric_delta",
+      "variant": "spread",
+      "label_suffix": "spread",
+      "quote": "Your Accelerated Recovery now also applies to a nearby target.",
+      "trigger_spell": 501777,
+      "gate_spell": 520042,
+      "target": "caster",
+      "cast_power": 1376,
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0,
+        "ally3": 4.5
+      },
+      "ally_arm": {
+        "allies": 3,
+        "arms": [
+          {
+            "actors": [
+              "ally",
+              "ally2",
+              "ally3"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 501777,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Keep Accelerating 520118 MaxAffectedTargets 1: exactly one of the three grouped allies holds the caster's Accelerated Recovery after the talent, none before it"
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "520042 Effect[0] aura 42 with TriggerSpell 520118 (Spread aura effect 169, MaxAffectedTargets 1, radius index 23 = 40 yd). Accelerated Recovery 501777 is cast at the caster with three grouped allies 3 to 4.5 yd away: the caster holds it in both phases and, after the talent, exactly one ally holds the caster's copy (the sum over the three allies is 0 before and 1 after)."
+    },
+    {
+      "spell": 706098,
+      "name": "Epic Recovery (Epoch is cast again at 50% on up to two other allies with Accelerated Recovery)",
+      "kind": "metric_delta",
+      "variant": "copies",
+      "label_suffix": "copies",
+      "quote": "you now cast its highest known rank at $s1% efficiency on up to $542725i other allies affected by Accelerated Recovery.",
+      "trigger_spell": 504575,
+      "gate_spell": 706098,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0,
+        "ally3": 5.0,
+        "ally4": 6.0
+      },
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 504575,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": {
+          "ally": [
+            10000,
+            100000
+          ],
+          "ally2": [
+            10000,
+            100000
+          ],
+          "ally3": [
+            10000,
+            100000
+          ],
+          "ally4": [
+            10000,
+            100000
+          ]
+        },
+        "ally_auras": [
+          [
+            501777,
+            1,
+            "ally",
+            "caster"
+          ],
+          [
+            501777,
+            1,
+            "ally2",
+            "caster"
+          ],
+          [
+            501777,
+            1,
+            "ally3",
+            "caster"
+          ],
+          [
+            501777,
+            1,
+            "ally4",
+            "caster"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 504575,
+              "target": "ally"
+            },
+            "source": "Epoch 504575 heal on ally, including overhealing"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 504575,
+              "target": "ally2"
+            },
+            "source": "Epoch 504575 heal on ally2, including overhealing"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 504575,
+              "target": "ally3"
+            },
+            "source": "Epoch 504575 heal on ally3, including overhealing"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 504575,
+              "target": "ally3"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the second nearest other ally with Accelerated Recovery receives the second copy"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 504575,
+              "target": "ally4"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Epic Recovery Trigger 542725 MaxAffectedTargets 2: the third other ally with Accelerated Recovery gets no copy"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 1,
+            "denominator": 0,
+            "expected": 0.5,
+            "tolerance": 0.04,
+            "source": "Epic Recovery 706098 Effect[0] BasePoints 49 + 1 = 50% efficiency; the two Epoch rolls of 798..841 differ by at most 5.4%"
+          },
+          {
+            "numerator": 2,
+            "denominator": 0,
+            "expected": 0.5,
+            "tolerance": 0.04,
+            "source": "Epic Recovery 706098 Effect[0] BasePoints 49 + 1 = 50% efficiency; the two Epoch rolls of 798..841 differ by at most 5.4%"
+          }
+        ]
+      },
+      "observe_source": "706098 Effect[0] aura 42 with TriggerSpell 542725 (MaxAffectedTargets 2, radius index 23 = 40 yd) and BasePoints 49 + 1 = 50 (Spell.dbc); AscensionChronomancerTime.cpp CastEpicRecovery casts the highest known Epoch rank on up to MaxAffectedTargets nearby allies holding the caster's Accelerated Recovery. Four grouped allies hold the caster's Accelerated Recovery, one Epoch is cast at the first: the second and third get a copy of about half the heal, the fourth none, and nothing before the talent. Critical chance is removed (16255 at -100%) so the ratio reads the rolls only."
     }
   ],
   "player_observations": [],
