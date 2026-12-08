@@ -57,8 +57,15 @@ class OwnCastPositionTests(unittest.TestCase):
 
     def test_a_binder_activate_entry_takes_the_key_with_a_cast_in_both_phases(self):
         clause = 'You may speak to an Innkeeper in a different place to change your home location.'
-        keyed = self.verdict(entry(583403, 'inn_return', own_cast_position=True), -8949.95, -9458.0)
-        plain = self.verdict(entry(583403, 'inn_return'), -8949.95, -9458.0)
+
+        def inn_verdict(item):
+            _, [expectation] = self.built(item)
+            values = {expectation.model['before_label']: -8949.95, expectation.model['after_label']: -9458.0,
+                      '583403 binder_activate start x before': -9498.0, '583403 binder_activate start x after': -9498.0}
+            return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+
+        keyed = inn_verdict(entry(583403, 'inn_return', own_cast_position=True))
+        plain = inn_verdict(entry(583403, 'inn_return'))
         self.assertEqual((keyed.status, plain.status), ('ok', 'ok'))
         self.assertEqual(verdict_evidence(keyed, clause, {}), BEHAVIOUR)
         self.assertEqual(verdict_evidence(plain, clause, {}), DATA)
