@@ -72,3 +72,9 @@ Two-rate contrast with a non-zero baseline (ADR 1305, provisional), all optional
 Cultist: Horrific Visions 707753 on Dark Revelation 300313 (`6%` -> `16%`, 9 pooled parts, `9,000` control and
 `19,800` treatment hits, `residual_target` 0.001, `min_detectable` 4): learned contrast at 41 Insanity and condition
 contrast at 40 vs 41 Insanity.
+
+An optional `cast_target: "caster"` (ADR 1670, provisional) aims the trigger casts and the `prime_casts` at the
+caster instead of the dummy, for a trigger that only accepts a friendly unit (TARGET_UNIT_TARGET_ALLY). It needs
+`trial_casts` (no hit lands on the dummy) and states the target in the contract and in the model; without the key the
+scenario is unchanged. Chronomancer: Orderly Protector 806162 on Fabric of Time 806299 (TargetA 21), 2 % per stack
+of 704482.
