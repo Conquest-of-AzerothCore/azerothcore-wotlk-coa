@@ -748,6 +748,28 @@ class RunnerTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         run.validate(invalid)
 
+    def test_personal_bank_gold_steps(self):
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'] += [
+            {'action': 'personal_bank_store_money', 'actor': 'caster', 'bank_kind': 'realm', 'copper': 500,
+             'owner_id': 4000000000},
+            {'action': 'personal_bank_deposit_money', 'actor': 'caster', 'entry': 475001, 'copper': 5000},
+            {'action': 'assert', 'actor': 'caster', 'metric': 'personal_bank_money', 'bank_kind': 'personal',
+             'equals': 0},
+        ]
+        self.assertIs(run.validate(scenario), scenario)
+        for index, key, value in ((-3, 'bank_kind', 'guild'), (-3, 'copper', -1), (-3, 'owner_id', 0),
+                                  (-2, 'copper', -1), (-2, 'copper', 2**32), (-2, 'entry', None),
+                                  (-1, 'bank_kind', 'guild'), (-1, 'bank_kind', None)):
+            invalid = copy.deepcopy(scenario)
+            if value is None:
+                del invalid['steps'][index][key]
+            else:
+                invalid['steps'][index][key] = value
+            with self.subTest(index=index, key=key, value=value):
+                with self.assertRaises(ValueError):
+                    run.validate(invalid)
+
     def setUp(self):
         self.scenario = run.read_json(Path(__file__).parent / 'scenarios' / 'frostbolt.json')
 

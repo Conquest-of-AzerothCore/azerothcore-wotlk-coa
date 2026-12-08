@@ -133,6 +133,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'free_inventory_slots', 'mail_count', 'mail_item_count', 'mail_has_item', 'chat_log_rows', 'chat_log_dropped',
     'economy_log_rows', 'economy_log_queued',
     'account_character_count', 'account_other_item_count', 'account_other_bank_item_count',
+    'personal_bank_money', 'personal_bank_money_row',
     'account_other_mail_count', 'account_other_foreign_mail_count', 'account_other_at_login_flag',
     'mail_pool_item_count', 'notifications', 'notification_contains',
     'bank_bag_slots', 'bank_shows', 'guild_bank_tabs',
@@ -322,7 +323,7 @@ METRIC_FIELDS = {'actor', 'metric', 'notice', 'spell', 'power', 'field', 'mask',
                  'economy_item_of',
                   'guid', 'spawn_type', 'tolerance', 'map', 'z', 'glancing', 'blocked', 'resisted', 'victim_state',
                   'school_mask', 'rolls', 'stacks', 'target_entry', 'owned_entry', 'triggered', 'cumulative',
-                  'block_kind'} \
+                  'block_kind', 'bank_kind', 'owner_id'} \
     | TIMELINE_FIELDS | EVENT_TIME_FIELDS
 ACTIONS = {
     'stop_attack': ({'actor'}, {'actor'}),
@@ -402,6 +403,8 @@ ACTIONS = {
     'gossip_hello': ({'actor'}, {'actor', 'target', 'entry'}),
     'banker_activate': ({'actor'}, {'actor', 'target', 'owner', 'entry'}),
     'personal_bank_open': ({'actor', 'entry'}, {'actor', 'entry'}),
+    'personal_bank_deposit_money': ({'actor', 'entry', 'copper'}, {'actor', 'entry', 'copper'}),
+    'personal_bank_store_money': ({'actor', 'bank_kind', 'copper'}, {'actor', 'bank_kind', 'copper', 'owner_id'}),
     'personal_bank_swap': ({'actor', 'entry', 'direction'},
                            {'actor', 'entry', 'direction', 'item', 'slot', 'count', 'inventory_slot'}),
     'binder_activate': ({'actor'}, {'actor', 'target', 'owner', 'entry'}),
@@ -1244,6 +1247,16 @@ def validate(scenario, clock=REAL_CLOCK):
         if action == 'mapless_loot_hook':
             require(step['actor'] in player_ids, f'{where}: mapless loot needs a player')
             require(step.get('store') in {'mail', 'gameobject'}, f'{where}: unsupported mapless loot store')
+        if action == 'personal_bank_deposit_money':
+            require(step['actor'] in player_ids, f'{where}: {action} needs a player')
+            number(step['entry'], f'{where}.entry', 1, 2**32 - 1, True)
+            number(step['copper'], f'{where}.copper', 0, 2**32 - 1, True)
+        if action == 'personal_bank_store_money':
+            require(step['actor'] in player_ids, f'{where}: {action} needs a player')
+            require(step['bank_kind'] in {'personal', 'realm'}, f'{where}: bank_kind must be personal or realm')
+            number(step['copper'], f'{where}.copper', 0, 2**63 - 1, True)
+            if 'owner_id' in step:
+                number(step['owner_id'], f'{where}.owner_id', 1, 2**63 - 1, True)
         if action == 'personal_bank_swap':
             require(step['direction'] in {'deposit', 'withdraw'}, f'{where}: invalid bank direction')
             number(step.get('slot', 0), f'{where}.slot', 0, 97, True)
@@ -1796,6 +1809,10 @@ def validate(scenario, clock=REAL_CLOCK):
                 require('item' in step, f'{where}: metric needs the token to look for')
             if metric in ('mail_has_item', 'account_other_item_count', 'account_other_bank_item_count'):
                 require('item' in step, f'{where}: metric needs the item to look for')
+            if metric in ('personal_bank_money', 'personal_bank_money_row'):
+                require(step.get('bank_kind') in {'personal', 'realm'}, f'{where}: bank_kind must be personal or realm')
+                if 'owner_id' in step:
+                    number(step['owner_id'], f'{where}.owner_id', 1, 2**63 - 1, True)
             if metric == 'mail_pool_item_count':
                 require('cache' in step, f'{where}: metric needs the cache item it checks against')
             if metric == 'notification_contains':

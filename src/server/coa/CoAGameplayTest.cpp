@@ -14,6 +14,7 @@
 #include "AscensionItemLadder.h"
 #include "AscensionItemScaling.h"
 #include "AscensionNativeItemScaling.h"
+#include "AscensionPersonalBank.h"
 #include "AscensionPingConfig.h"
 #include "AscensionQuestLog.h"
 #include "AscensionSpecialization.h"
@@ -185,6 +186,16 @@ void Require(bool condition, std::string const& message)
 {
     if (!condition)
         throw std::runtime_error(message);
+}
+
+std::pair<uint8, uint64> BankMoneyOwner(Player* player, Tree const& step)
+{
+    std::string const kind = step.get<std::string>("bank_kind");
+    Require(kind == "personal" || kind == "realm", "bank_kind must be personal or realm");
+    uint8 const ownerKind = kind == "realm" ? uint8(AscensionPersonalBank::REALM) : uint8(AscensionPersonalBank::PERSONAL);
+    uint64 const owner = ownerKind == AscensionPersonalBank::REALM ? uint64(player->GetSession()->GetAccountId())
+                                                                  : uint64(player->GetGUID().GetCounter());
+    return {ownerKind, step.get<uint64>("owner_id", owner)};
 }
 
 std::list<GameObject*> OwnedGameObjects(Player* player, uint32 entry)
@@ -7561,6 +7572,15 @@ private:
                 player->GetSession()->GetAccountId(), player->GetGUID().GetCounter(), step.get<uint32>("item"));
             return result ? double(result->Fetch()[0].Get<uint64>()) : 0.0;
         }
+        if (metric == "personal_bank_money" || metric == "personal_bank_money_row")
+        {
+            auto const [ownerKind, owner] = BankMoneyOwner(player, step);
+            QueryResult result = CharacterDatabase.Query(
+                "SELECT money FROM mod_ascension_bank_money WHERE owner_kind = {} AND owner_id = {}", ownerKind, owner);
+            if (metric == "personal_bank_money_row")
+                return result ? 1.0 : 0.0;
+            return result ? double(result->Fetch()[0].Get<uint64>()) : 0.0;
+        }
         if (metric == "account_other_bank_item_count")
         {
             QueryResult result = CharacterDatabase.Query(
@@ -9689,7 +9709,21 @@ private:
             packet << guid;
             player->GetSession()->HandleBankerActivateOpcode(packet);
         }
-        else if (action == "personal_bank_open" || action == "personal_bank_swap")
+        else if (action == "personal_bank_store_money")
+        {
+            auto const [ownerKind, owner] = BankMoneyOwner(player, step);
+            uint64 const copper = step.get<uint64>("copper");
+            if (copper)
+                CharacterDatabase.DirectExecute(
+                    "REPLACE INTO mod_ascension_bank_money (owner_kind, owner_id, money) VALUES ({}, {}, {})",
+                    ownerKind, owner, copper);
+            else
+                CharacterDatabase.DirectExecute(
+                    "DELETE FROM mod_ascension_bank_money WHERE owner_kind = {} AND owner_id = {}", ownerKind, owner);
+            record.put("result", Acore::StringFormat("owner kind {} id {} holds {} copper", ownerKind, owner, copper));
+        }
+        else if (action == "personal_bank_open" || action == "personal_bank_swap" ||
+                 action == "personal_bank_deposit_money")
         {
             GameObject* vault = player->FindNearestGameObject(step.get<uint32>("entry"), 20.0f);
             Require(vault != nullptr, "No bank object of that entry within 20 yards");
@@ -9697,6 +9731,12 @@ private:
             {
                 WorldPacket packet(CMSG_GUILD_BANKER_ACTIVATE, 9);
                 packet << vault->GetGUID() << uint8(1);
+                sScriptMgr->CanPacketReceive(player->GetSession(), packet);
+            }
+            else if (action == "personal_bank_deposit_money")
+            {
+                WorldPacket packet(CMSG_GUILD_BANK_DEPOSIT_MONEY, 12);
+                packet << vault->GetGUID() << step.get<uint32>("copper");
                 sScriptMgr->CanPacketReceive(player->GetSession(), packet);
             }
             else

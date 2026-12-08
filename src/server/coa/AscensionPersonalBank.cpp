@@ -25,7 +25,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <limits>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -279,7 +278,7 @@ void SendRights(Player* player, uint8 tabs)
     WorldPackets::Guild::GuildPermissionsQueryResults rights;
     rights.RankID = 0;
     rights.Flags = GR_RIGHT_ALL;
-    rights.WithdrawGoldLimit = int32(BANK_SLOTS * BANK_TABS);
+    rights.WithdrawGoldLimit = 0;
     rights.NumTabs = int8(std::min<uint8>(tabs, BANK_TABS));
     for (uint8 tab = 0; tab < BANK_TABS; ++tab)
     {
@@ -293,7 +292,7 @@ void SendRights(Player* player, uint8 tabs)
 void SendTabList(Player* player, OpenBank const& bank, uint8 tab, bool sendAllSlots)
 {
     WorldPackets::Guild::GuildBankQueryResults packet;
-    packet.Money = bank.Money;
+    packet.Money = 0;
     packet.Tab = tab;
     packet.FullUpdate = sendAllSlots;
     packet.WithdrawalsRemaining = BANK_SLOTS;
@@ -882,23 +881,12 @@ void HandleSwapItems(Player* player, OpenBank& bank, WorldPacket const& packet)
         });
 }
 
-void HandleDepositMoney(Player* player, OpenBank& bank, WorldPacket const& packet)
+void RefuseDepositMoney(Player* player, WorldPacket const& packet)
 {
     WithBankPacket<WorldPackets::Guild::GuildBankDepositMoney>(packet,
-        [&](WorldPackets::Guild::GuildBankDepositMoney& deposit)
+        [&](WorldPackets::Guild::GuildBankDepositMoney&)
         {
-            if (deposit.Banker != bank.Vault || !deposit.Money || !player->HasEnoughMoney(deposit.Money))
-                return;
-
-            CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
-            player->ModifyMoney(-int32(deposit.Money));
-            player->SaveGoldToDB(trans);
-            bank.Money += deposit.Money;
-            StoreMoney(trans, bank);
-            CharacterDatabase.CommitTransaction(trans);
-
-            SendTabChanged(player, bank, 0);
-            LogBankEvent(bank, GUILD_BANK_LOG_DEPOSIT_MONEY, 0, player, deposit.Money, 0);
+            ChatHandler(player->GetSession()).SendSysMessage("This bank does not store gold.");
         });
 }
 
@@ -1073,7 +1061,7 @@ void HandleWithdrawAllowanceQuery(Player* player, OpenBank&, WorldPacket const& 
         [&](WorldPackets::Guild::GuildBankRemainingWithdrawMoneyQuery&)
         {
             WorldPackets::Guild::GuildBankRemainingWithdrawMoney result;
-            result.RemainingWithdrawMoney = std::numeric_limits<int32>::max();
+            result.RemainingWithdrawMoney = 0;
             player->GetSession()->SendPacket(result.Write());
         });
 }
@@ -1245,7 +1233,7 @@ bool HandlePacket(Player* player, WorldPacket const& packet)
             HandleSwapItems(player, bank, packet);
             return true;
         case CMSG_GUILD_BANK_DEPOSIT_MONEY:
-            HandleDepositMoney(player, bank, packet);
+            RefuseDepositMoney(player, packet);
             return true;
         case CMSG_GUILD_BANK_WITHDRAW_MONEY:
             HandleWithdrawMoney(player, bank, packet);
