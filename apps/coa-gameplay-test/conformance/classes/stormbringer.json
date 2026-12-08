@@ -626,6 +626,61 @@
         }
       ],
       "sized_attempts": 8700
+    },
+    {
+      "aura": 92096,
+      "name": "Electrocutioner (chance with 100 Static, Q-sb-7 A)",
+      "tooltip": "Dealing spell damage now has a $92096h% chance to grant you |cffffffffElectrocutioner|r.",
+      "chance_token": "$92096h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "trigger": {
+        "action": "cast",
+        "spell": 504634
+      },
+      "trigger_text": "Dealing spell damage",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 804592,
+      "events_per_proc": 1,
+      "base_mana_per_attempt": true,
+      "proc_spell_source": "Electrocutioner 804592 is cast on the caster by the script (AscensionStormbringerTalents.cpp:268-271, CastSpell(player, 804592, true)) after a landed non-triggered damaging hit of a Stormbringer spell when the caster knows 92096 or 500068 and roll_chance_i(StaticScaledChance) succeeds; StaticScaledChance = ProcChance 5 + Static / 5, so with Static 0 the chance is the DBC ProcChance 5. The events are the casts of 804592.",
+      "handler": "AscensionStormbringerTalents.cpp:268-271 (OnSpellHitResult, no spell_proc row: the PROC_TRIGGER_SPELL aura of 92096 never procs natively, ProcFlags 0). One roll per landed Shock 504634. Thunder Ward 800098 held as a precondition keeps Static at 0 (it blocks gains, M-1-4), so both the DBC reading and the Static-scaled reading give 5% (M-5-5, claim 0 now; the rise with Static is claim 2, lane F F-13). Lane F F-13: StaticScaledChance = ProcChance x (1 + Static 803102 Effect[1] 5% x stacks), 5 x (1 + 5 x 100 / 100) = 30% at 100 Static (M-8-1).",
+      "dbc": {
+        "92096": {
+          "ProcChance": 5,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist"
+        },
+        {
+          "spell": 800098,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Thunder Ward 800098 blocks Static gains so Static stays 0 and the rolled chance is the base ProcChance (M-5-5)"
+        },
+        {
+          "spell": 803102,
+          "stacks": 100,
+          "source": "the stack aura of per_stack_chance: 100 Static held before every attempt"
+        }
+      ],
+      "sized_attempts": 38200,
+      "per_stack_chance": {
+        "mode": "percent_of_base",
+        "aura": 803102,
+        "effect": 1,
+        "added": 0,
+        "source": "Thunder Ward 800098 blocks Static gains, so the Shock trigger adds no stack before the roll (M-1-4)"
+      }
     }
   ],
   "triggers": [],
@@ -14284,6 +14339,90 @@
         "reach": 40
       },
       "observe_source": "Control of cage_range: the same Shock cast at the creature 40 yd away without the cage aura is out of range (35 yd): no landed hit."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300610,
+      "quote": "affected enemies now take $s1% increased damage from you",
+      "observe_spell": 504634,
+      "name": "Thundershocker 300610 (a rooted enemy takes 30 percent more damage from the caster)",
+      "variant": "rooted_dmg",
+      "label_suffix": "rooted_dmg",
+      "expected": 1.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts_wait_ms": 1000
+      },
+      "treatment": {
+        "learn": [
+          300610
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts_wait_ms": 1000
+      },
+      "expected_source": "Thundershocker 300610 Effect[0] ADD_FLAT_MODIFIER MiscValue 23 (SPELLMOD_EFFECT3) BasePoints 29 + 1 = +30 ($s1) on SpellClassMask word 2 = 2, the family flags of the Eye of the Storm root 807712 (the contract's SPELL_EYE_OF_THE_STORM_ROOT) whose Effect[2] is aura 271 MOD_DAMAGE_FROM_CASTER MiscValue 127 BasePoints -1 + 1 = 0 percent without the passive: a dummy holding that root from the caster takes 30 percent more from the caster's Shock 504634 hits, with the passive learned in the treatment only; 823764 on the caster, the root set on the dummy by the caster (target_auras) before every cast. Lead wait (M-8-2): casts_wait_ms 1000 in both arms makes a trial 4600 ms, longer than the 4000 ms root, so every trial sets a fresh root (set_aura keeps an aura already held) and the 2000 ms Shock hit lands 3000 ms into it.",
+      "parts": 5,
+      "learn": [
+        504634
+      ],
+      "target_auras": [
+        [
+          807712,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300610,
+      "quote": "affected enemies now take $s1% increased damage from you",
+      "observe_spell": 504634,
+      "name": "Thundershocker 300610 (control: an enemy not rooted takes the same damage with the passive)",
+      "variant": "unrooted_ctl",
+      "label_suffix": "unrooted_ctl",
+      "expected": 1.0,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300610
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Control of rooted_dmg: the same Shock hits on a dummy without the root 807712, with and without the passive: ratio 1.0.",
+      "parts": 3,
+      "learn": [
+        504634
+      ]
     }
   ],
   "player_observations": [],
