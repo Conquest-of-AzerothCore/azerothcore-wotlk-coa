@@ -19524,6 +19524,45 @@
         "hit_arm": true
       },
       "observe_source": "Ride the Lightning 800099 tooltip ${$m3+0+$SP*.5}: raw 548 + 0.5 x 20000 = 10548, x1.36 = 14345, band top raw x 1.40 = 14767 (limit 14900)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707220,
+      "quote": "increased damage to enemies affected by",
+      "observe_spell": 707220,
+      "name": "Thunder Wave (50 percent more damage to an enemy affected by Volt)",
+      "variant": "volt_bonus",
+      "label_suffix": "volt_bonus",
+      "expected": 1.5,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "learn": [
+        707220
+      ],
+      "parts": 5,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          501409
+        ],
+        "casts_wait_ms": 1600
+      },
+      "expected_source": "Volt 501409 Effect[2] (the $504900s1 of the tooltip, same mask word 2 = 4) aura 271 MOD_DAMAGE_FROM_CASTER; 504900 Effect[0] aura 271 MOD_DAMAGE_FROM_CASTER BasePoints 49 + 1 = +50% ($504900s1) with the class mask word 2 = 4 shared by Thunder Wave 707220 (SpellFamilyFlags[2] 36): Thunder Wave hits on a dummy without and with a real Volt 501409 cast on it, 823764 on the caster, non-critical: ratio 1.5."
     }
   ],
   "player_observations": [],
