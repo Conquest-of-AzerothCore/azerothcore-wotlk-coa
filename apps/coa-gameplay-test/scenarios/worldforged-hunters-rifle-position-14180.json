@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "name": "Worldforged Hunter's Rifle lies on the Azurelode Mine camp table (#14180)",
+  "contract": "#14180 reported the Hunter's Rifle pickup (gameobject entry 515039, guid 6941199, drops item 515003) at the Azurelode Mine camp, Hillsbrad Foothills, as not in its correct position. The realm-map pin lies 8.2 yd from the realm sighting, and rev_20261006_65 dropped it onto the bare terrain there (50.2902). rev_20261207_14180 restores first-pass row 6900392 (-1006.300, 50.404, 52.638), the sighting on the Westfalltable model under the large tent. Expected: the rifle lies at that spot under the tent roof and opens with loot. The floor search starts 2 yd above the object, above the tent roof, so the ground-gap metrics are not asserted here.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -1006.3,
+    "y": 48.0,
+    "z": 52.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 515039,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the rifle lies at its first-pass realm spot on the camp table (-1006.300, 50.404, 52.638) instead of 8.6 yd away on open ground",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -1006.3,
+      "y": 50.404,
+      "z": 52.638,
+      "max": 0.3,
+      "guid": 6941199,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "the tent roof is above it, clear of the model",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 1.2,
+      "guid": 6941199,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 515039
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

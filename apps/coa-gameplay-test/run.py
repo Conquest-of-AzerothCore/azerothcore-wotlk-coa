@@ -135,7 +135,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'account_character_count', 'account_other_item_count', 'account_other_bank_item_count',
     'account_other_mail_count', 'account_other_foreign_mail_count', 'account_other_at_login_flag',
     'mail_pool_item_count', 'notifications', 'notification_contains',
-    'bank_bag_slots', 'bank_shows', 'guild_bank_tabs',
+    'bank_bag_slots', 'bank_shows', 'bank_item_count', 'guild_bank_tabs',
     'system_messages',
     'system_message_contains', 'whispers_received', 'whisper_contains', 'challenge_start_responses',
     'challenge_start_code',
@@ -333,7 +333,8 @@ ACTIONS = {
     'fall': ({'actor', 'height'}, {'actor', 'height'}),
     'level_scaling_packet': ({'actor', 'value'}, {'actor', 'value'}),
     'client_packet': ({'actor', 'opcode'},
-                      {'actor', 'opcode', 'fields', 'consumed', 'early', 'cast_before', 'pet_loading_before'}),
+                      {'actor', 'opcode', 'fields', 'consumed', 'early', 'cast_before', 'pet_loading_before',
+                       'process_queued'}),
     'discover_taxi_node': ({'actor', 'entry'}, {'actor', 'entry'}),
     'specialization': ({'actor', 'id'}, {'actor', 'id', 'entries', 'refused'}),
     'advancement_rank': ({'actor', 'entry', 'rank'}, {'actor', 'entry', 'rank', 'refused'}),
@@ -1266,6 +1267,8 @@ def validate(scenario, clock=REAL_CLOCK):
         if action == 'discover_taxi_node':
             number(step['entry'], f'{where}.entry', 1, 2**31 - 1, True)
         if action == 'client_packet':
+            if 'process_queued' in step:
+                require(type(step['process_queued']) is bool, f'{where}: process_queued must be boolean')
             if 'cast_before' in step:
                 number(step['cast_before'], f'{where}.cast_before', 1, 2**32 - 1, True)
             if 'pet_loading_before' in step:
@@ -1758,8 +1761,10 @@ def validate(scenario, clock=REAL_CLOCK):
                 number(step['school'], f'{where}.school', 0, 6, True)
             if metric in {'carried_item_level', 'carried_item_required_level', 'carried_item_armor',
                           'carried_item_scaling_level', 'carried_item_stat', 'loot_offered_item_count',
-                          'forced_loot_count'}:
+                          'forced_loot_count', 'bank_item_count'}:
                 require('item' in step, f'{where}: metric needs item')
+            if metric == 'bank_item_count':
+                require(step['actor'] in player_ids, f'{where}: bank_item_count needs a player')
             if metric == 'item_count':
                 require(('item' in step) != ('items' in step), f'{where}: metric needs item or items')
                 if 'items' in step:
