@@ -2963,6 +2963,9 @@ Options with a module:
   (ADR 1596, provisional)
 - [`teleport_site`](metric_delta_options/teleport_site.md): the caster teleported once, right after the base steps,
   to cited coordinates, such as a flying area for a flight form (ADR 1474, provisional)
+- [`binder_activate`](metric_delta_options/binder_activate.md): with `teleport_site`, an innkeeper summoned at the
+  site and the caster's home moved to it in the after phase, before a self-cast teleport to the home bind cast 40 yd
+  away in both phases (ADR 1671, provisional)
 - [`submerge_arms`](metric_delta_options/submerge_arms.md): pairs `teleport_site` at surface water with an identical
   `control` player arm, submerges both by `dive_dz` (after casting the form on `caster` only), proves submersion on
   both arms and form survival on `caster`, and checks `SMSG_START_MIRROR_TIMER` (473, `BREATH_TIMER = 1`)
@@ -2972,6 +2975,9 @@ Options with a module:
   strike (ADR 0735)
 - [`expiry_below_after`](metric_delta_options/expiry_below_after.md): the expired reading judged below the after
   reading and at or above its floor, for a decay without a stated rate (ADR 0738)
+- [`before_at_least`](metric_delta_options/before_at_least.md): the before reading judged as at least a floor at or
+  below `before_expected`, the mirror of `after_at_least`, for a before value the tooltip does not state (ADR 1673,
+  provisional)
 - [`refill_power_after_setup_casts`](metric_delta_options/refill_power_after_setup_casts.md): the caster's power set to
   `cast_power` after every setup cast, refused for a claim about a resource (ADR 1207)
 - [`summoned_pet_power`](metric_delta_options/summoned_pet_power.md): the current pet's power set after the last setup

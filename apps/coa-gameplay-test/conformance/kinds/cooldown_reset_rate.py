@@ -44,6 +44,7 @@ class CooldownResetRateSpec:
     control_residual: dict | None = None
     prime_casts: tuple[int, ...] = ()
     prime_wait_ms: int = 0
+    cast_target: str = TARGET
 
 
 def kind_residual(spell: int, entry: dict, chance_pct: float) -> dict | None:
@@ -89,6 +90,18 @@ def prime_casts_of(spell: int, entry: dict, trigger_spell: int) -> tuple[tuple[i
     if entry.get('trial_casts') is not True:
         raise ValueError(f'{spell} {KIND} prime_casts needs trial_casts: the handler rolls on the trigger cast')
     return tuple(raw), wait
+
+
+def cast_target_of(spell: int, entry: dict) -> str:
+    raw = entry.get('cast_target')
+    if raw is None:
+        return TARGET
+    if raw != CASTER:
+        raise ValueError(f'{spell} {KIND} cast_target is {CASTER!r} (the trigger and prime casts at the caster), not '
+                         f'{raw!r}')
+    if entry.get('trial_casts') is not True:
+        raise ValueError(f'{spell} {KIND} cast_target {CASTER!r} needs trial_casts: no damaging hit lands on the dummy')
+    return CASTER
 
 
 def minimum_trials(chance_pct: float, residual: dict | None) -> int:
@@ -146,7 +159,8 @@ def cooldown_reset_rate_spec(entry: dict) -> CooldownResetRateSpec:
                                    for name in ('reset_between_attempts', 'base_mana_per_attempt', 'trial_casts')),
                                  base_learn=base_learn, control_chance_pct=control_chance,
                                  control_attempt_auras=control_auras, control_residual=control_residual,
-                                 prime_casts=primes, prime_wait_ms=prime_wait_ms)
+                                 prime_casts=primes, prime_wait_ms=prime_wait_ms,
+                                 cast_target=cast_target_of(spell, entry))
     if spec.dummy_distance is not None and not 0 < spec.dummy_distance <= MAX_DUMMY_DISTANCE_YD:
         raise ValueError(f'{spec.spell} {KIND} places the dummy {spec.dummy_distance:g} yd away, outside (0, '
                          f'{MAX_DUMMY_DISTANCE_YD}] yd')
@@ -220,14 +234,14 @@ def cooldown_reset_rate_scenario(class_file: dict, spec: CooldownResetRateSpec) 
 
     prime = [step for spell in spec.prime_casts for step in (
         {'action': 'reset_cooldown', 'actor': CASTER, 'spell': spell},
-        {'action': 'cast', 'actor': CASTER, 'spell': spell, 'target': TARGET},
+        {'action': 'cast', 'actor': CASTER, 'spell': spell, 'target': spec.cast_target},
         {'action': 'wait', 'label': 'prime', 'ms': spec.prime_wait_ms})]
 
     def casts(count: int, refill: list[dict]) -> list[dict]:
         return [step for _ in range(count) for step in (
             *prime,
             *refill,
-            {'action': 'cast', 'actor': CASTER, 'spell': spec.trigger_spell, 'target': TARGET},
+            {'action': 'cast', 'actor': CASTER, 'spell': spec.trigger_spell, 'target': spec.cast_target},
             {'action': 'wait', 'label': 'cast', 'ms': spec.cast_wait_ms})]
 
     def reads(phase: str) -> list[dict]:
@@ -254,8 +268,9 @@ def cooldown_reset_rate_scenario(class_file: dict, spec: CooldownResetRateSpec) 
     needed = minimum_trials(spec.chance_pct, spec.residual)
     trial = f'completed cast of {spec.trigger_spell}' if spec.trial_casts else f'damaging hit of {spec.trigger_spell}'
     confidence = f'{spec.residual["confidence"]:g}' if spec.residual else '99%'
+    at = 'the dummy' if spec.cast_target == TARGET else 'the caster itself'
     if spec.control_chance_pct is None:
-        lead = (f'{spec.trigger_spell} is cast at the dummy {spec.control_casts} times before {spec.talent} is '
+        lead = (f'{spec.trigger_spell} is cast at {at} {spec.control_casts} times before {spec.talent} is '
                 f'learned (control: no SMSG_CLEAR_COOLDOWN of {spec.reset_spell}) and {spec.casts} times after; '
                 f'the clear-cooldown packets of {spec.reset_spell} per {trial} '
                 f'must hold {spec.chance_pct:g}% in a Wilson {confidence} interval inside the G-20 band.')
@@ -272,7 +287,7 @@ def cooldown_reset_rate_scenario(class_file: dict, spec: CooldownResetRateSpec) 
                     f'{list(control_auras)} vs treatment auras {list(spec.attempt_auras)})'
                     if spec.talent in spec.base_learn else
                     f'with {list(spec.base_learn)} learned before control and {spec.talent} learned before treatment')
-        lead = (f'{spec.trigger_spell} is cast at the dummy {spec.control_casts} times in control and {spec.casts} '
+        lead = (f'{spec.trigger_spell} is cast at {at} {spec.control_casts} times in control and {spec.casts} '
                 f'times in treatment {contrast}; the clear-cooldown packets of {spec.reset_spell} per {trial} must '
                 f'hold {spec.control_chance_pct:g}% in control (at least {control_needed} trials) and '
                 f'{spec.chance_pct:g}% in treatment (at least {needed} trials), each in a Wilson {confidence} '
@@ -299,7 +314,7 @@ def cooldown_reset_rate_scenario(class_file: dict, spec: CooldownResetRateSpec) 
                            if fixture_resets(spec, 1) else '.')
                         if spec.reset_between_attempts else '')
                      + (f' Before each cast the harness resets the cooldown of {list(spec.prime_casts)} and the '
-                        f'caster casts them at the dummy, {spec.prime_wait_ms} ms apart, so they are on cooldown when '
+                        f'caster casts them at {at}, {spec.prime_wait_ms} ms apart, so they are on cooldown when '
                         f'{spec.trigger_spell} rolls'
                         + (f'; each fixture reset sends one SMSG_CLEAR_COOLDOWN of {spec.reset_spell}, so the control '
                            f'must read exactly one packet per fixture reset (else alert) and the fixture resets are '
@@ -329,6 +344,8 @@ def cooldown_reset_rate_scenario(class_file: dict, spec: CooldownResetRateSpec) 
              'reads': {mark: reset_mark(spec, mark) for mark in marks}}
     if spec.residual:
         model['residual'] = spec.residual
+    if spec.cast_target != TARGET:
+        model['cast_target'] = spec.cast_target
     if spec.control_chance_pct is not None:
         model['control_chance_pct'] = spec.control_chance_pct
         model['control_minimum_trials'] = minimum_trials(spec.control_chance_pct, spec.control_residual)

@@ -410,3 +410,35 @@ class CooldownResetRatePrimeCastTests(unittest.TestCase):
         scenario, _ = behaviour_scenario(load_fixture_class_file(23), ENTRY)
         self.assertFalse(any(step.get('label') == 'prime' for step in scenario['steps']))
         self.assertNotIn('on cooldown when', scenario['contract'])
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CooldownResetRateCastTargetTests(unittest.TestCase):
+    AT_CASTER = {**ENTRY, 'casts': 800, 'parts': 4, 'trial_casts': True, 'prime_casts': [FLAT_COST_TRIGGER],
+                 'prime_wait_ms': 1600, 'cast_target': 'caster'}
+
+    def test_the_trigger_and_prime_casts_target_the_caster(self):
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), self.AT_CASTER)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        casts = [step for step in scenario['steps'] if step['action'] == 'cast']
+        self.assertEqual(len(casts), 2000)
+        self.assertEqual({step['target'] for step in casts}, {'caster'})
+        self.assertEqual(expectation.model['cast_target'], 'caster')
+        self.assertIn('is cast at the caster itself', scenario['contract'])
+        self.assertIn('casts them at the caster itself', scenario['contract'])
+
+    def test_without_the_key_the_scenario_and_model_are_unchanged(self):
+        plain = {key: value for key, value in self.AT_CASTER.items() if key != 'cast_target'}
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), plain)
+        at_caster, _ = behaviour_scenario(load_fixture_class_file(23), self.AT_CASTER)
+        self.assertNotIn('cast_target', expectation.model)
+        self.assertEqual({step['target'] for step in scenario['steps'] if step['action'] == 'cast'}, {'dummy'})
+        self.assertEqual([{**step, 'target': 'dummy'} if step['action'] == 'cast' else step
+                          for step in at_caster['steps']], scenario['steps'])
+
+    def test_cast_target_is_the_caster_with_trial_casts(self):
+        bad = [{**self.AT_CASTER, 'cast_target': 'dummy'}, {**self.AT_CASTER, 'cast_target': 'ally'},
+               {**self.AT_CASTER, 'cast_target': True}, {**ENTRY, 'cast_target': 'caster'}]
+        for entry in bad:
+            with self.subTest(entry=entry), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), entry)
