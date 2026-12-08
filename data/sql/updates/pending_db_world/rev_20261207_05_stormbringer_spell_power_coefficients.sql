@@ -7,6 +7,8 @@
 -- Volt (500928, 501403-501411) ${($d*1000/$T1)*($m1+0+$spn*.19)}, 0.19 per tick.
 -- Updraft (802354, 570161-570166) ${($d*1000/$t1)*($m1+0+$spn*0.0683)}, 0.0683 per tick; Stormflow (567555,
 -- 572861-572867) ${($d*1000/$T1)*($m1+0+$SP*.2)}, 0.2 per tick.
+-- Thunder Wave 707220 ${$m1+0+$spa*.65} (school mask Nature + Arcane: the row takes the spell power of either
+-- school); Ride the Lightning 800099 strike ${$m3+0+$SP*.5}.
 DELETE FROM `spell_bonus_data` WHERE `entry` IN (
     500040, 501388, 501389, 501390, 501391, 501392, 501393, 501394, 501395, 501396, 501397, 501398, 501399, 801847,
     501433, 501434, 501435, 501436, 501437, 567518, 567519, 567520, 801844, 501421, 501422, 501423, 501424, 501425,
@@ -14,7 +16,7 @@ DELETE FROM `spell_bonus_data` WHERE `entry` IN (
     805288, 807254, 807255, 807256, 807257, 807258, 807259, 500038, 501469, 501470, 501471, 501472, 501473, 501474,
     501475, 532753, 804036, 570138, 570139, 570140, 570141, 500928, 501403, 501404, 501405, 501406, 501407, 501408,
     501409, 501410, 501411, 802354, 570161, 570162, 570163, 570164, 570165, 570166, 567555, 572861, 572862, 572863,
-    572864, 572865, 572866, 572867);
+    572864, 572865, 572866, 572867, 707220, 800099);
 INSERT INTO `spell_bonus_data` (`entry`, `direct_bonus`, `dot_bonus`, `ap_bonus`, `ap_dot_bonus`, `comments`) VALUES
 (500040, 1, 0, 0, 0, 'Stormbringer Call Lightning - SP'),
 (501388, 1, 0, 0, 0, 'Stormbringer Call Lightning - SP'),
@@ -103,4 +105,6 @@ INSERT INTO `spell_bonus_data` (`entry`, `direct_bonus`, `dot_bonus`, `ap_bonus`
 (572864, 0, 0.2, 0, 0, 'Stormbringer Stormflow - SP'),
 (572865, 0, 0.2, 0, 0, 'Stormbringer Stormflow - SP'),
 (572866, 0, 0.2, 0, 0, 'Stormbringer Stormflow - SP'),
-(572867, 0, 0.2, 0, 0, 'Stormbringer Stormflow - SP');
+(572867, 0, 0.2, 0, 0, 'Stormbringer Stormflow - SP'),
+(707220, 0.65, 0, 0, 0, 'Stormbringer Thunder Wave - SP'),
+(800099, 0.5, 0, 0, 0, 'Stormbringer Ride the Lightning - SP');
