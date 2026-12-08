@@ -559,8 +559,8 @@
         }
       ],
       "base_mana_per_attempt": true,
-      "proc_spell_source": "Electrocute 501428 (instant, DmgClass 1): the script (AscensionStormbringerTalents.cpp:292-295) recasts the spell that hit with the triggered flag when the caster knows 804828, so the proc spell is Electrocute itself and the events are its casts less the completed player casts of the trigger. A triggered recast is excluded from the roll (spell->IsTriggered()), so a recast never rolls and never chains (M-1-5 W2 loops, W4 chance, W5 once per cast). Electrocute has TargetAuraState 13 (below 35% health) and no Electrocutioner is held: target_state_before_trials holds the dummy at 30% so the triggered recast is accepted (M-6-3 design 1).",
-      "handler": "AscensionStormbringerTalents.cpp:292-295: a landed non-triggered Electrocute (first rank of the chain 501428) with damage, caster knowing 804828, roll_chance_i(TalentProcChance(804828)) = the DBC ProcChance 25 (no spell_proc row, ProcFlags 0: the PROC_TRIGGER_SPELL effect never procs natively); CastSpell(target, same spell, triggered).",
+      "proc_spell_source": "Electrocute 501428 (instant, DmgClass 1): the script (AscensionStormbringerTalents.cpp OnSpellHitResult) recasts the spell that hit with the triggered flag when the caster knows 804828, so the proc spell is Electrocute itself and the events are its casts less the completed player casts of the trigger. A triggered recast is excluded from the roll (spell->IsTriggered()), so a recast never rolls and never chains (M-1-5 W2 loops, W4 chance, W5 once per cast). Design 2 (M-6-3, owner answer Q-sb-10 A): Electrocutioner 804592 is set before every attempt on a full-health dummy; the script rolls and recasts while 804592 is still held (lane F round 11, F-15), so the recast is accepted above 35% health and carries Fast as Lightning when known. Replaces design 1 (the dummy held at 30% health without Electrocutioner), which the tool cannot keep beside it (same proc key); the below-35% recast stays covered by scenario stormbringer-fix-random-chance-procs-never-strikes-twice.",
+      "handler": "AscensionStormbringerTalents.cpp OnSpellHitResult (before ConsumeElectrocutioner): a landed non-triggered Electrocute (first rank of the chain 501428) with damage, caster knowing 804828, roll_chance_i(TalentProcChance(804828)) = the DBC ProcChance 25 (no spell_proc row, ProcFlags 0: the PROC_TRIGGER_SPELL effect never procs natively); CastSpell(target, same spell, triggered).",
       "dbc": {
         "804828": {
           "ProcChance": 25,
@@ -578,11 +578,13 @@
           "spell": 823764,
           "stacks": 1,
           "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist"
+        },
+        {
+          "spell": 804592,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Electrocutioner 804592 lifts the 35% target health gate of Electrocute for one cast (M-1-5 W1), set before every attempt"
         }
-      ],
-      "target_state_before_trials": {
-        "wait_ms": 1000
-      }
+      ]
     },
     {
       "aura": 92096,

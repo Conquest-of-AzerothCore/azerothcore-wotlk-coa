@@ -282,6 +282,12 @@ public:
     {
         Player* player = spell->GetCaster()->ToPlayer();
         SpellInfo const* info = spell->GetSpellInfo();
+        if (player && player->getClass() == CLASS_STORMBRINGER && damage && miss == SPELL_MISS_NONE &&
+            !spell->IsTriggered() && target && target != player && !player->IsFriendlyTo(target) &&
+            player->HasSpell(SPELL_NEVER_STRIKES_TWICE) &&
+            sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_ELECTROCUTE &&
+            roll_chance_i(TalentProcChance(SPELL_NEVER_STRIKES_TWICE)))
+            player->CastSpell(target, info->Id, true);
         if (player)
             ConsumeElectrocutioner(spell, player);
         if (!player || player->getClass() != CLASS_STORMBRINGER || info->SpellFamilyName != 22 ||
@@ -317,11 +323,6 @@ public:
                 SpreadVolt(player, target, spread->MaxAffectedTargets,
                     spread->Effects[EFFECT_0].CalcRadius(player));
         }
-
-        if (damage && !spell->IsTriggered() && player->HasSpell(SPELL_NEVER_STRIKES_TWICE) &&
-            sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_ELECTROCUTE &&
-            roll_chance_i(TalentProcChance(SPELL_NEVER_STRIKES_TWICE)))
-            player->CastSpell(target, info->Id, true);
 
         if (damage && !spell->IsTriggered() && (info->SpellFamilyFlags[1] & TORRENTIAL_WRATH_FAMILY_FLAG_ONE) &&
             (info->SpellFamilyFlags[2] & TORRENTIAL_WRATH_FAMILY_FLAG_TWO) && player->HasAura(SPELL_CONDUCTIVE))
