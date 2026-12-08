@@ -15201,6 +15201,169 @@
         ]
       ],
       "observe_source": "806410 DurationIndex 29 = 12000 ms (SpellDuration.dbc). One Deluge cast with 806409 learned: the aura is held 300 ms before 12 s and gone 300 ms after."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801859,
+      "name": "Stormcloud (Torrential Wrath on a clouded enemy erupts a Geyser)",
+      "variant": "geyser",
+      "label_suffix": "geyser",
+      "quote": "causes a Geyser to erupt beneath them,",
+      "trigger_spell": 503359,
+      "gate_spell": 801859,
+      "setup_casts": [
+        801859
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "wait_ms": 4500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800374,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "801859 tooltip: Torrential Wrath on an enemy affected by Stormcloud erupts a Geyser (800374, Frost damage). Control: Torrential Wrath 503359 at Static 100 without the cloud deals no 800374 hit; treatment: a real Stormcloud cast at the dummy first, then Torrential Wrath: one Geyser hit."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801802,
+      "name": "Summon: Thunder Orb (the orb lasts 16 sec), end bracket",
+      "variant": "orb_lifetime",
+      "label_suffix": "orb_lifetime",
+      "quote": "Summon a Thunder Orb at the target location for $d",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50074
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 15500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          15000,
+          16000
+        ],
+        "expired": [
+          16000,
+          17000
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "801802 DurationIndex 387 = 16000 ms (SpellDuration.dbc); the script summons the orb 50074 with TEMPSUMMON_TIMED_OR_DEAD_DESPAWN for that duration. One owned orb is present 500 ms before the end and none 500 ms after."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801868,
+      "name": "Orb Shock (the debuff stacks up to 6 times)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $u times.",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "wait_ms": 13000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801868
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "observe_source": "801868 StackAmount 6, applied by the Thunder Orb periodic 801863 (EffectAmplitude 2000 ms) on the enemy at the orb: seven pulses by 13 s leave 6 stacks, never 7."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 806374,
+      "name": "Conduit (the enemy debuff stacks up to 4 times)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking up to $806393u times.",
+      "trigger_spell": 807111,
+      "gate_spell": 806374,
+      "forced_roll": 806374,
+      "learn": [
+        560020,
+        804020
+      ],
+      "setup_casts": [
+        807111,
+        807111,
+        807111,
+        807111
+      ],
+      "setup_wait_ms": 3000,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "cast_power": 1535,
+      "wait_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806393
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "observe_source": "806393 StackAmount 4, proc of 806374 (60%, forced by forced_roll 806374 so each landed Brine proc fires): five Brine casts at the dummy leave 4 stacks of Conduit on it, never 5; none without the talent.",
+      "refill_power_after_setup_casts": {
+        "power": 0
+      }
     }
   ],
   "player_observations": [],
