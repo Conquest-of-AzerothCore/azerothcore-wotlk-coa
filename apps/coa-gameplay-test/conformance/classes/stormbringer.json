@@ -29848,6 +29848,1182 @@
       ],
       "observe_source": "Storm Barrier 707204 Effect[1] aura 107 SPELLMOD_EFFECT2 BasePoints -101 + 1 = -100 on 560032 Effect[1] aura 185 MOD_ATTACKER_RANGED_HIT_CHANCE (Lightning Cage hook, fix note 07). The striker (creature 36) casts Shoot 6660 (DmgClass 3, hunter family) at the caster six times per trial; the casts it makes are read as spell_go_count and the hits that landed as spell_log_count. Control without the passive: at least 36 of 48 land (natural miss); treatment: none lands.",
       "striker_distance": 12
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707543,
+      "name": "Flurry (total damage of the DoT at 0 spell power)",
+      "variant": "dot_sp0",
+      "label_suffix": "dot_sp0",
+      "quote": "dealing ${($807555d*1000/$807555T1)*($807555m1+$807555ppl1+$spn*.2)} Nature damage over $807555d,",
+      "trigger_spell": 707543,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807555,
+        "target": "dummy",
+        "critical": false,
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 1000,
+      "wait_ms": 16000,
+      "dummy_distance": 8,
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          706668,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 1100,
+      "after_at_most": 1170,
+      "observe_source": "807555 Effect[0] PERIODIC_DAMAGE every 3000 ms for 21000 ms = 7 ticks, BasePoints 58 + DieSides 1 + 2.5 per level above SpellLevel 40 (109 at level 60, tooltip m1 + ppl1) plus the owner's Nature spell power x 0.2 (tooltip $spn*.2, added to the base amount at cast: AscensionStormbringerPet.cpp:146-148); the DoT is cast by the pet. Observed: 7 ticks of 162 each at 0 spell power (1134, die-free; the factor over 109 is not explained by the DBC) and 29932 at 20000 spell power: the slope is 7 x 0.2 x 20000 = 28000 x 1.03 (a flat DoT would read 1134). Crits off 16255; spell penetration 823764."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707543,
+      "name": "Flurry (total damage of the DoT at 20000 spell power)",
+      "variant": "dot_sp20000",
+      "label_suffix": "dot_sp20000",
+      "quote": "dealing ${($807555d*1000/$807555T1)*($807555m1+$807555ppl1+$spn*.2)} Nature damage over $807555d,",
+      "trigger_spell": 707543,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807555,
+        "target": "dummy",
+        "critical": false,
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 1000,
+      "wait_ms": 16000,
+      "dummy_distance": 8,
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          706668,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 29200,
+      "after_at_most": 30700,
+      "observe_source": "807555 Effect[0] PERIODIC_DAMAGE every 3000 ms for 21000 ms = 7 ticks, BasePoints 58 + DieSides 1 + 2.5 per level above SpellLevel 40 (109 at level 60, tooltip m1 + ppl1) plus the owner's Nature spell power x 0.2 (tooltip $spn*.2, added to the base amount at cast: AscensionStormbringerPet.cpp:146-148); the DoT is cast by the pet. Observed: 7 ticks of 162 each at 0 spell power (1134, die-free; the factor over 109 is not explained by the DBC) and 29932 at 20000 spell power: the slope is 7 x 0.2 x 20000 = 28000 x 1.03 (a flat DoT would read 1134). Crits off 16255; spell penetration 823764.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707543,
+      "name": "Flurry (the debuff lowers the target's resistances)",
+      "variant": "resist_reduction",
+      "label_suffix": "resist_reduction",
+      "quote": "and reducing their resistances by ${-($807464m1+$807464ppl1)},",
+      "trigger_spell": 707543,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "resistance",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 130,
+      "expected": 56,
+      "wait_ms": 4000,
+      "dummy_distance": 8,
+      "measure_actor": "dummy",
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          706668,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          48169,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          24448,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707546,
+      "name": "Enveloping Winds (armor amount on yourself)",
+      "variant": "armor_amount_self",
+      "label_suffix": "armor_amount_self",
+      "quote": "Additionally, you now emanate an aura around you, increasing the Armor of party and raid members by ${$707547m1}.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 111,
+      "expected": 1251,
+      "wait_ms": 5600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707546,
+      "name": "Enveloping Winds (armor amount on a grouped ally)",
+      "variant": "armor_amount_ally",
+      "label_suffix": "armor_amount_ally",
+      "quote": "Additionally, you now emanate an aura around you, increasing the Armor of party and raid members by ${$707547m1}.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 111,
+      "expected": 1251,
+      "wait_ms": 5600,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707546,
+      "name": "Enveloping Winds (a second Enveloping Winds source in the group does not stack)",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 1251,
+      "expected": 1251,
+      "wait_ms": 5600,
+      "ally_setup_casts": {
+        "learn": [
+          707546
+        ],
+        "spells": [
+          60235
+        ],
+        "settle_ms": 500
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 712431,
+      "name": "Aurat Scripts (a Gale without the empowerment)",
+      "variant": "gale_plain",
+      "label_suffix": "gale_plain",
+      "quote": "increasing its damage by 200%.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570141,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1535,
+      "after_at_least": 595,
+      "after_at_most": 648,
+      "observe_source": "570141 Effect[0] SCHOOL_DAMAGE BasePoints 423 + DieSides 36 (424..459) + 1.564 per level above SpellLevel 56 (6.3) = 430..465 raw, crits off 16255, spell penetration 823764, class tuning 887004 x PvE power about x1.386 on both arms: 596..645 (observed 603, 608, 609, 610, 642). 500019 Effect[0] ADD_PCT_MODIFIER 199 + 1 = +200% on Gale (class mask word 1 131072): x3 = 1788..1935."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 712431,
+      "name": "Aurat Scripts (the empowerment 500019 triples the next Gale)",
+      "variant": "gale_empowered",
+      "label_suffix": "gale_empowered",
+      "quote": "increasing its damage by 200%.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570141,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 1860,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1535,
+      "after_at_least": 1780,
+      "after_at_most": 1940,
+      "observe_source": "570141 Effect[0] SCHOOL_DAMAGE BasePoints 423 + DieSides 36 (424..459) + 1.564 per level above SpellLevel 56 (6.3) = 430..465 raw, crits off 16255, spell penetration 823764, class tuning 887004 x PvE power about x1.386 on both arms: 596..645 (observed 603, 608, 609, 610, 642). 500019 Effect[0] ADD_PCT_MODIFIER 199 + 1 = +200% on Gale (class mask word 1 131072): x3 = 1788..1935.",
+      "after_auras": [
+        [
+          500019,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 712431,
+      "name": "Aurat Scripts (pet damage has a 15% chance to empower the next Gale, 20 pooled parts)",
+      "variant": "chance",
+      "label_suffix": "chance",
+      "quote": "Your pet damage has a $500032h% chance to empower your next Gale,",
+      "trigger_spell": 712431,
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 500019
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "dummy_distance": 8,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "attack_swings": 480,
+      "gate_spell": 712431,
+      "after_at_least": 1,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 2
+      },
+      "same_arm_ratio": {
+        "metric": "pet_melee_hits",
+        "fields": {},
+        "ratio": 0.15,
+        "least": 600,
+        "source": "ProcChance 15 of 712488 (DBC), the tooltip's $500032h; the owner casts 500019 on each successful roll of the Air Elemental's damage (AscensionStormbringerPet.cpp:157-161)",
+        "parts": 20
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300839,
+      "name": "Hurricanes (a Shock without the unshackled state)",
+      "variant": "shock_plain",
+      "label_suffix": "shock_plain",
+      "quote": "Casting Unshackle now unshackles you, increasing your damage dealt by $570129s1% for $570129d.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504634,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1535,
+      "after_at_least": 665,
+      "after_at_most": 740,
+      "observe_source": "504634 Effect[0] SCHOOL_DAMAGE BasePoints 481 + DieSides 50 (482..531) x the class tuning 887004 and PvE power about x1.386 = 668..736 (observed 703, 716); 570129 Effect[0] MOD_DAMAGE_PERCENT_DONE 14 + 1 = 15%: x1.15 = 768..846; the Shock of the after phase alone (Hurricanes known from the start, no cast in the control phase)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300839,
+      "name": "Hurricanes (a Shock after Unshackle, 15% more damage)",
+      "variant": "shock_hurricane",
+      "label_suffix": "shock_hurricane",
+      "quote": "Casting Unshackle now unshackles you, increasing your damage dealt by $570129s1% for $570129d.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504634,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1535,
+      "after_at_least": 768,
+      "after_at_most": 846,
+      "observe_source": "504634 Effect[0] SCHOOL_DAMAGE BasePoints 481 + DieSides 50 (482..531) x the class tuning 887004 and PvE power about x1.386 = 668..736 (observed 703, 716); 570129 Effect[0] MOD_DAMAGE_PERCENT_DONE 14 + 1 = 15%: x1.15 = 768..846; the Shock of the after phase alone (Hurricanes known from the start, no cast in the control phase).",
+      "setup_casts": [
+        706625
+      ],
+      "setup_wait_ms": 700
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704209,
+      "name": "Comforting Winds (the owner's damage hastes the Air Elemental by 10% at the cap of 5 stacks)",
+      "variant": "pet_cap_haste",
+      "label_suffix": "pet_cap_haste",
+      "quote": "Your damage dealt now increases the haste of your Air Elemental by $584237s1% for $584237d,",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0.004,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 500941
+      },
+      "before_expected": 1.0,
+      "expected": 0.909091,
+      "wait_ms": 3000,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        },
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        }
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704209,
+      "name": "Comforting Winds (the Air Elemental's damage hastes you by 10% at the cap of 5 stacks)",
+      "variant": "owner_cap_haste",
+      "label_suffix": "owner_cap_haste",
+      "quote": "Damage dealt by your Air Elemental now increases your haste by $584237s1% for $584237d,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 0.004,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.909091,
+      "wait_ms": 500,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 16000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705715,
+      "name": "Gift of Air (the extension is 1.5 s: Tailwind gone by 16.8 s)",
+      "variant": "tailwind_extend_gone",
+      "label_suffix": "tailwind_extend_gone",
+      "quote": "In addition, your critical strikes now extend the duration of your Tailwind by $/1000;583254S1 sec.",
+      "trigger_spell": 804035,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 17500,
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 804035
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4800,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "force_crit": "spell",
+      "learn": [
+        504634
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 504634,
+          "target": "dummy",
+          "delay_ms": 12000,
+          "reset_cooldown": true,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1535
+          }
+        }
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705715
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (the marker is held at 7.5 s)",
+      "variant": "window_held",
+      "label_suffix": "window_held",
+      "quote": "Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy,",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 807134
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7500,
+      "dummy_distance": 8,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "select_dummy": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (the marker is gone by 8.5 s without a strike)",
+      "variant": "window_gone",
+      "label_suffix": "window_gone",
+      "quote": "Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy,",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 807134
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 8500,
+      "dummy_distance": 8,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "select_dummy": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (allies still run at +30% 13.5 s after the cast)",
+      "variant": "speed_held",
+      "label_suffix": "speed_held",
+      "quote": "and increasing the movement speed of all nearby allies by $807131s1% for $807131d.",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0.002,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "wait_ms": 7500,
+      "dummy_distance": 8,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "select_dummy": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (allies are back to normal speed 18.5 s after the cast)",
+      "variant": "speed_gone",
+      "label_suffix": "speed_gone",
+      "quote": "and increasing the movement speed of all nearby allies by $807131s1% for $807131d.",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0.002,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.0,
+      "wait_ms": 12500,
+      "dummy_distance": 8,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "select_dummy": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500042,
+      "name": "Windsurf (the first melee swing at you is intercepted)",
+      "variant": "intercept_first",
+      "label_suffix": "intercept_first",
+      "quote": "Command your Air Elemental to windsurf to you, intercepting the next melee or ranged attack made against you,",
+      "trigger_spell": 500042,
+      "target": "caster",
+      "tolerance": 0.01,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "melee_attacks_taken",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 2500,
+      "expected_ratio": 0.0,
+      "target_attack_window": {
+        "engage_ms": 1000,
+        "land_ms": 500
+      },
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1400,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500042,
+      "name": "Windsurf (the redirect aura 537152 is armed on you)",
+      "variant": "intercept_armed",
+      "label_suffix": "intercept_armed",
+      "quote": "Command your Air Elemental to windsurf to you, intercepting the next melee or ranged attack made against you,",
+      "trigger_spell": 500042,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 537152
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 700,
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1400,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500042,
+      "name": "Windsurf (the redirect aura 537152 is gone after its 15 s)",
+      "variant": "intercept_expired",
+      "label_suffix": "intercept_expired",
+      "quote": "Command your Air Elemental to windsurf to you, intercepting the next melee or ranged attack made against you,",
+      "trigger_spell": 500042,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 537152
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 16500,
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1400,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
