@@ -13131,7 +13131,7 @@
     },
     {
       "spell": 92149,
-      "name": "Earthshaping (casting Geode Barrage generates 1 Earthshaping stack)",
+      "name": "Earthshaping (each landed Geode Barrage stone generates 1 Earthshaping stack, 3 per cast)",
       "kind": "metric_delta",
       "variant": "gen_geode_barrage",
       "label_suffix": "gen_geode_barrage",
@@ -13145,12 +13145,12 @@
         "spell": 680441
       },
       "before_expected": 0,
-      "expected": 1,
+      "expected": 3,
       "tolerance": 0,
       "wait_ms": 2800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "AscensionCustomResourceData.h:429-430 grants 1 stack of Earthshaping 680441 on Cast of Geode Barrage 502776 when passive 92149 is known. Before learning 92149: 0 stacks; after: 1 stack. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+      "observe_source": "AscensionPrimalistTalents.cpp primalist_talent_casts grants 1 stack of Earthshaping 680441 for each landed Geode Barrage stone 803138 (three per cast of 502776) when passive 92149 is known; one stack per stone is the PR author's ruling for #15088 (review on 2026-12-07 of original Ascension footage). Before learning 92149: 0 stacks; after: 3 stacks. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
     },
     {
       "spell": 92149,
