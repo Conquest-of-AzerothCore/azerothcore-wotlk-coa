@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionPrimalistEarthshaping.h"
 #include "Pet.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -18,6 +19,7 @@ enum PrimalistAbilitySpells : uint32
 {
     SPELL_GEODE_BARRAGE_DAMAGE = 803138,
     SPELL_GEODE_BARRAGE_RAGE = 802885,
+    SPELL_EARTHSHAPING_TALENT = 92149,
     SPELL_FOCUS_RANK_1 = 680936,
     SPELL_FOCUS_RANK_2 = 681477
 };
@@ -135,6 +137,8 @@ public:
             return;
         spell->SetScriptValue(SPELL_GEODE_BARRAGE_RAGE, 1);
         player->CastSpell(player, SPELL_GEODE_BARRAGE_RAGE, true);
+        if (player->HasAura(SPELL_EARTHSHAPING_TALENT))
+            GrantAscensionPrimalistEarthshaping(player);
     }
 
     void OnSpellCritChance(Spell* spell, Unit* target, float& chance) override

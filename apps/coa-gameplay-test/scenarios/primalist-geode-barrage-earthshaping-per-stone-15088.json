@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "name": "Primalist Geode Barrage grants one Earthshaping stack per landed stone (#15088)",
+  "contract": [
+    "#15088: Geode Barrage gave one Earthshaping 680441 stack per cast. Earthshaping 92149 reads 'Casting Geode",
+    "Barrage and your Seismic abilities now generate Earthshaping'; the PR author's ruling (review on 2026-12-07 of",
+    "original Ascension footage) is one stack per stone that hits. Geode Barrage 502771 is aura 227 with amplitude 500",
+    "over 1 s and triggers the stone 803138, three per cast (primalist-geode-barrage). Expected: without 92149 three",
+    "stones land and grant no stack; with 92149 three stones land and Earthshaping reads 3 stacks, not the 1 a",
+    "per-cast rule gives. Earthshaping lasts 20 s, so the 4 s wait cannot expire it. Spell hit rating 10000 removes",
+    "misses, so every stone lands."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "primalist", "race": 1, "class": 31, "level": 22, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "bear", "owner": "primalist", "entry": 1188, "level": 19, "health": 100000, "distance": 12 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 5000 },
+    { "action": "learn", "actor": "primalist", "spell": 502771 },
+    { "action": "unlearn", "actor": "primalist", "spell": 92149, "all_specs": true },
+    { "action": "set_aura", "actor": "primalist", "spell": 680441, "stacks": 0 },
+    { "action": "snapshot", "actor": "primalist", "metric": "spell_damage_count", "spell": 803138, "target": "bear",
+      "save_as": "control_count" },
+    { "action": "cast", "actor": "primalist", "spell": 502771, "target": "bear", "label": "control" },
+    { "action": "wait", "ms": 4000 },
+    { "action": "assert", "label": "Control: three stones land without the Earthshaping talent", "actor": "primalist",
+      "metric": "spell_damage_count", "spell": 803138, "target": "bear", "relative_to": "control_count",
+      "equals": 3 },
+    { "action": "assert", "label": "Control: no Earthshaping without 92149", "actor": "primalist",
+      "metric": "aura_stacks", "spell": 680441, "equals": 0 },
+    { "action": "learn", "actor": "primalist", "spell": 92149 },
+    { "action": "set_aura", "actor": "primalist", "spell": 680441, "stacks": 0 },
+    { "action": "snapshot", "actor": "primalist", "metric": "spell_damage_count", "spell": 803138, "target": "bear",
+      "save_as": "talent_count" },
+    { "action": "cast", "actor": "primalist", "spell": 502771, "target": "bear", "label": "talent" },
+    { "action": "wait", "ms": 4000 },
+    { "action": "assert", "label": "Three stones land with the Earthshaping talent", "actor": "primalist",
+      "metric": "spell_damage_count", "spell": 803138, "target": "bear", "relative_to": "talent_count",
+      "equals": 3 },
+    { "action": "assert", "label": "DISCRIMINATING: one Earthshaping stack per landed stone, three per cast",
+      "actor": "primalist", "metric": "aura_stacks", "spell": 680441, "equals": 3 }
+  ]
+}
