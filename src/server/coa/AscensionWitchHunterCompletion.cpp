@@ -474,8 +474,6 @@ void ApplyContracts(SpellInfo* info)
             info->ProcFlags = 0;
     if (id == 520793 || id == 574337)
         info->AscensionInheritsPowerScaling = true;
-    if (id == 574336)
-        info->Effects[EFFECT_0].BasePoints = 79;
     if (id == 520278)
         info->Effects[EFFECT_0].BasePoints = 279;
 }

@@ -5257,21 +5257,11 @@
         ]
       }
     ],
-    "text_source": {
-      "table": "coa_client_spell_description",
-      "file": "rev_20261207_02_witch_hunter_shadowstorm_noctis_balance.sql",
-      "commit": null,
-      "pr": null,
-      "basis": "owner_ruling",
-      "ruling": "Owner balance and tooltip alignment decision (2026-12-07): Noctis Blade 80% heal.",
-      "spell": 680615,
-      "dbc_differs": "Description differs from Spell.dbc"
-    },
     "reason": "Reference search (G-11): ~/CoaServer/reference carries 680615 only in skill_line_ability.csv (no value); the archived video-deepdive tooltip (older state, never an expected value) reads '100% Weapon Damage plus 35' at 42 mana; coa-history: 680615 has 0 events, the ranks 680613, 680614 and 802280 log Noctis Blade damage (SPELL_DAMAGE 39, 2 and 16 events) with no value to calibrate the tooltip's 253. Expected values from the DBC and item 2529 only (see the observe_source of the entries)."
   },
   {
     "spell": 680615,
-    "clause": "scaling with your parry rating, and healing you for 80% of the damage dealt.",
+    "clause": "scaling with your parry rating, and healing you for ${$574336m1}% of the damage dealt.",
     "kind": "claim",
     "claims": [
       {
@@ -5281,23 +5271,14 @@
         ]
       },
       {
-        "claim": "and healing you for 80% of the damage dealt.",
+        "claim": "and healing you for ${$574336m1}% of the damage dealt.",
         "labels": [
+          "680615 effect_value 574336e0 #2",
           "680615 574337 behaviour_ratio noctis_heal"
         ]
       }
     ],
-    "text_source": {
-      "table": "coa_client_spell_description",
-      "file": "rev_20261207_02_witch_hunter_shadowstorm_noctis_balance.sql",
-      "commit": null,
-      "pr": null,
-      "basis": "owner_ruling",
-      "ruling": "Owner balance and tooltip alignment decision (2026-12-07): Noctis Blade 80% heal.",
-      "spell": 680615,
-      "dbc_differs": "Description differs from Spell.dbc"
-    },
-    "reason": "Owner balance decision (2026-12-07): restored Noctis Blade heal from 70% to 80% of damage dealt; tooltip updated via coa_client_spell_description."
+    "reason": "Reference search (G-11): the heal ratio in the archived logs (coa-history, spell 'Noctis Blade', heal 574337 over the rank damage 680613, 680614, 802280) is 534/1068 = 0.50, 438/877 = 0.50 and 197/303 = 0.65, and the video-deepdive tooltip reads 72%: older states, evidence not authority; the current tooltip says $574336m1 = 100 (BasePoints 99 + 1). The tooltip states no coefficient for the parry rating, so the claim measured is the dependence, against the same hit at 0 rating in the same pair."
   },
   {
     "spell": 803638,
