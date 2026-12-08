@@ -280,9 +280,17 @@
     "spell": 510236,
     "clause": "Stop your enemies' timeline, interrupting their spell cast for $d.",
     "labels": [
-      "510236 aura_duration_ms #0"
+      "510236 behaviour_metric_delta interrupt",
+      "510236 behaviour_metric_delta lockout_held",
+      "510236 behaviour_metric_delta lockout_free"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair",
+    "dropped_labels": [
+      "510236 aura_duration_ms #0"
+    ]
   },
   {
     "spell": 510236,
@@ -465,8 +473,13 @@
   {
     "spell": 520188,
     "clause": "Casting Unmake on a target will remove this effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520188 behaviour_metric_delta unmake_removes"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 520386,
@@ -564,14 +577,24 @@
   {
     "spell": 520855,
     "clause": "While babified, enemies will rapidly regenerate health.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520855 behaviour_metric_delta regen"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 520855,
     "clause": "Scales with modifiers to Babify.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520855 behaviour_metric_delta mass_cast"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 520874,
@@ -1430,9 +1453,15 @@
     "spell": 583403,
     "clause": "Fly through time back to $z.",
     "labels": [
-      "583403 effect_value #0"
+      "583403 behaviour_metric_delta return_x"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair",
+    "dropped_labels": [
+      "583403 effect_value #0"
+    ]
   },
   {
     "spell": 583403,
@@ -1615,8 +1644,13 @@
   {
     "spell": 680808,
     "clause": "Reduces the cast time of your Babify by 0.25 sec",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680808 behaviour_metric_delta babify_cast"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 680808,
@@ -2177,14 +2211,24 @@
   {
     "spell": 706969,
     "clause": "3 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706969 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 706969,
     "clause": "15 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706969 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 706969,
@@ -2414,15 +2458,26 @@
     "spell": 803578,
     "clause": "and $q mana.",
     "labels": [
-      "803578 effect_value #1"
+      "803578 behaviour_cast_combat peaceful mana"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair",
+    "dropped_labels": [
+      "803578 effect_value #1"
+    ]
   },
   {
     "spell": 803578,
     "clause": "Cannot be cast when in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803578 behaviour_cast_combat peaceful refusal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 802597,
@@ -2542,32 +2597,59 @@
   {
     "spell": 801271,
     "clause": "Restore the continuum at target location for all allies and enemies, removing all beneficial magic effects from enemies and harmful magic effects from allies.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801271 behaviour_metric_delta dispel"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 801271,
     "clause": "This dispel is potent enough to remove magic effects that are normally undispellable",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801271 behaviour_metric_delta shield"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 801277,
     "clause": "Blast enemies in a frontal cone with time fractals, knocking them back slightly.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801277 behaviour_metric_delta moved"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 801277,
     "clause": "The knockback repeats 1 additional time after 2 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801277 behaviour_metric_delta count_1",
+      "801277 behaviour_metric_delta count_2",
+      "801277 behaviour_metric_delta count_after"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 801281,
     "clause": "Place a gravity bomb on the target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801281 behaviour_metric_delta placed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 801281,
@@ -2800,8 +2882,13 @@
   {
     "spell": 802790,
     "clause": "Swap places with a target player.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802790 behaviour_metric_delta swap_caster"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 802790,
@@ -3033,14 +3120,29 @@
   {
     "spell": 804461,
     "clause": "Removes harmful magic effects from the target, and can only affect 1 target at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804461 behaviour_metric_delta removes_magic",
+      "804461 behaviour_metric_delta single_first",
+      "804461 behaviour_metric_delta single_second"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 804461,
     "clause": "Only works on Humanoids and Beasts.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804461 behaviour_metric_delta humanoid",
+      "804461 behaviour_metric_delta beast",
+      "804461 behaviour_metric_delta undead_refused",
+      "804461 behaviour_metric_delta mechanical_refused"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 804462,
@@ -3169,9 +3271,15 @@
     "spell": 807949,
     "clause": "and $q1 mana.",
     "labels": [
-      "807949 effect_value #1"
+      "807949 behaviour_cast_combat peaceful mana"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair",
+    "dropped_labels": [
+      "807949 effect_value #1"
+    ]
   },
   {
     "spell": 807949,
@@ -3223,8 +3331,14 @@
   {
     "spell": 804753,
     "clause": "Teleports the caster to the Caverns of Time in Tanaris.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804753 behaviour_metric_delta caverns_map",
+      "804753 behaviour_metric_delta caverns_x"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 805844,
@@ -3249,8 +3363,13 @@
   {
     "spell": 805847,
     "clause": "$?s805844[\r\n\r\nWhile rooted, targets take $s2% increased damage.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805844 behaviour_metric_delta clasp_damage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1z + i5a-pair"
   },
   {
     "spell": 805851,
