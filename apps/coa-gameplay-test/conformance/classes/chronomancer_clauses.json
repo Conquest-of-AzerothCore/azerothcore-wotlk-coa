@@ -153,25 +153,36 @@
     "spell": 503825,
     "clause": "Periodic damage dealt now has a $h% chance to launch an Anomaly Spike at your target.",
     "labels": [
-      "503825 effect_value #0"
+      "503825 behaviour_metric_delta spike_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 503825,
     "clause": "Deals ${$cond($gt($spa, $sps), $m1*$<scalingbp>+$spa*.25, $m1*$<scalingbp>+$sps*.25)} Chromatic Damage.",
     "labels": [
-      "503825 effect_value 503826e0 #1"
+      "503826 behaviour_metric_delta spike_damage",
+      "503826 behaviour_metric_delta spike_damage_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 503831,
     "clause": "Damage dealt by Anomaly Spikes now also increases your damage and critical strike chance with Chromatic Shard by $s1% per stack.",
     "labels": [
+      "503831 behaviour_hit_ratio unearthed_damage",
       "503831 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 503836,
@@ -236,17 +247,24 @@
     "spell": 504886,
     "clause": "Periodic damage dealt now has a $h% chance to launch an Anomaly Spike at your target.",
     "labels": [
-      "504886 effect_value #0"
+      "504886 behaviour_metric_delta spike_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 504886,
     "clause": "Deals ${$cond($gt($spa, $sps), $m1*$<scalingbp>+$spa*.25, $m1*$<scalingbp>+$sps*.25)} Chromatic Damage.",
     "labels": [
-      "504886 effect_value 503826e0 #1"
+      "503826 behaviour_metric_delta spike_damage",
+      "503826 behaviour_metric_delta spike_damage_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 510236,
@@ -953,8 +971,16 @@
   {
     "spell": 570067,
     "clause": "Transform into an Incarnate of Chaos, instantly resetting the cooldown of Chromatic Shard, allowing you to cast it while moving, and causing your next cast to not incur a cooldown.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "570067 behaviour_metric_delta ic_reset",
+      "570067 behaviour_metric_delta ic_next_free",
+      "570067 behaviour_metric_delta ic_once",
+      "570067 behaviour_metric_delta ic_moving"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 570067,
@@ -1010,10 +1036,14 @@
     "spell": 572357,
     "clause": "and damage dealt by Chromatic Shard now increases the target's spell damage taken by $572405s1% for $572405d.",
     "labels": [
+      "572357 behaviour_metric_delta debuff_applied",
       "572357 effect_value 572405e0 #1",
       "572357 spell_duration 572405 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 572395,
@@ -1157,10 +1187,13 @@
     "spell": 572722,
     "clause": "Periodic critical damage dealt now has a $h% chance to grant Null Orbs for $572723d.",
     "labels": [
-      "572722 effect_value #0",
+      "572722 behaviour_metric_delta nullorbs_rate",
       "572722 spell_duration 572723 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 572722,
@@ -1290,8 +1323,13 @@
   {
     "spell": 582356,
     "clause": "Your Discordances used with Chronological are now guaranteed to critically strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "582356 behaviour_crit_rate excruciating_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 583245,
@@ -1313,17 +1351,24 @@
     "spell": 583245,
     "clause": "In addition, periodic damage dealt now reduces the cooldown of Incarnation of Chaos by $/1000;583258S1 sec.",
     "labels": [
+      "583245 behaviour_metric_delta chaotic_time_cut",
       "583245 effect_value 583258e0 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 583248,
     "clause": "Your Chromatic Shard now has a $h% chance to strike again and incur no cooldown.",
     "labels": [
-      "583248 effect_value #0"
+      "583248 behaviour_metric_delta aeon_restrike"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 583403,
@@ -1343,9 +1388,13 @@
     "spell": 592008,
     "clause": "Every $t1 sec,",
     "labels": [
-      "592008 aura_amplitude_ms #0"
+      "592008 behaviour_metric_delta chron_period",
+      "592008 behaviour_metric_delta chron_buff"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 592008,
@@ -1636,17 +1685,25 @@
     "spell": 704489,
     "clause": "Increases the chance to trigger Anomaly Spikes by $s1%",
     "labels": [
+      "704489 behaviour_metric_delta erasion_rate",
       "704489 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 704489,
     "clause": "and their damage by $s2%.",
     "labels": [
+      "704489 behaviour_metric_delta erasion_damage",
       "704489 effect_value e1 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 704490,
@@ -1667,9 +1724,14 @@
     "spell": 706040,
     "clause": "Increases the critical damage of Discordance and Chromatic Shard by $s1%.",
     "labels": [
+      "706040 behaviour_hit_ratio crit_discordance",
+      "706040 behaviour_hit_ratio crit_shard",
       "706040 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 706046,
@@ -1721,9 +1783,13 @@
     "spell": 706059,
     "clause": "Your Chromatic Shard and Anomaly Spikes now deal an additional $s1% their damage dealt as Chromatic Damage all nearby enemies.",
     "labels": [
+      "706059 behaviour_metric_delta shifting_blast",
       "706059 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 706063,
@@ -2378,26 +2444,43 @@
     "spell": 567544,
     "clause": "Fling a shard of chaos at an enemy, dealing ${$m1+0+$SP*2} Chromatic Damage, piercing immunities and resistances.",
     "labels": [
+      "567544 behaviour_metric_delta pierce_immune",
+      "567544 behaviour_metric_delta immune_control",
       "567544 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 567544,
     "clause": "Dealing damage with Anomaly Spikes reduces the cast time of this ability by $503829s1% for $503829d,",
     "labels": [
+      "567544 behaviour_metric_delta stack_gain",
+      "567544 behaviour_metric_delta cast_time_1",
+      "567544 behaviour_metric_delta cast_time_3",
+      "567544 behaviour_metric_delta cast_time_10",
       "567544 effect_value 503829e0 #1",
       "567544 spell_duration 503829 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 567544,
     "clause": "stacking $503829u times.",
     "labels": [
+      "567544 behaviour_metric_delta stack_cap",
+      "567544 behaviour_metric_delta stack_nine_ten",
       "567544 max_stacks 503829 #3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 801294,
@@ -3546,11 +3629,14 @@
     "spell": 806337,
     "clause": "Periodic damage dealt now has a $h% chance to grant you $504726s1% increased haste for $504726d.",
     "labels": [
-      "806337 effect_value #0",
+      "806337 behaviour_metric_delta hourglass_rate",
       "806337 effect_value 504726e0 #1",
       "806337 spell_duration 504726 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 806338,
@@ -3633,26 +3719,39 @@
     "spell": 807569,
     "clause": "While Incarnation of Chaos is active, all damage dealt now has a $h% chance to lock yourself in a time loop for $807571d, making you unable to cast any spells other than Chromatic Shard.",
     "labels": [
-      "807569 effect_value #0",
+      "807569 behaviour_metric_delta loop_active_hits",
+      "807569 behaviour_metric_delta loop_inactive",
+      "807569 behaviour_metric_delta loop_rate",
       "807569 spell_duration 807571 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 807569,
     "clause": "While active, you cast Chromatic Shard free of cost, repeating every $807571t1 sec.",
     "labels": [
-      "807569 aura_amplitude_ms #2"
+      "807569 behaviour_metric_delta loop_casts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 807578,
     "clause": "Increases the duration of Incarnation of Chaos by $/1000;s2 sec and while active your Melt Reality now has no cooldown.",
     "labels": [
+      "807578 behaviour_metric_delta cf_duration",
+      "807578 behaviour_metric_delta cf_melt_free",
       "807578 effect_value e1 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 807588,
@@ -3681,18 +3780,29 @@
     "spell": 807690,
     "clause": "At the end of the duration of Clasp of Infinity, you launch an Anomaly Spike at affected enemies and their damage dealt is reduced by $525050s2% for $525050d.",
     "labels": [
+      "807690 behaviour_metric_delta eot_spike",
+      "807690 behaviour_metric_delta eot_debuff",
       "807690 effect_value 525050e1 #0",
       "807690 spell_duration 525050 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 807690,
     "clause": "Deals ${$cond($gt($spa, $sps), $m1*$<scalingbp>+$spa*.25, $m1*$<scalingbp>+$sps*.25)} Chromatic Damage.",
     "labels": [
-      "807690 effect_value 503826e0 #2"
+      "503826 behaviour_metric_delta spike_damage",
+      "503826 behaviour_metric_delta spike_damage_sp",
+      "807690 behaviour_metric_delta eot_spike",
+      "807690 behaviour_metric_delta eot_spike_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n1fin2"
   },
   {
     "spell": 807691,
