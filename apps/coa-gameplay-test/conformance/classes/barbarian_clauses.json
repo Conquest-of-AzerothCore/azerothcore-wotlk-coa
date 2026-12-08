@@ -1239,9 +1239,10 @@
     "spell": 561359,
     "clause": "Casting Unbridled Rage now causes you to begin swinging your weapon around you, dealing ${$560932m1+$560932ppl1+$AP*.3} Physical damage to up to $560932i nearby enemies every second for $560933d.",
     "labels": [
-      "561359 effect_value 560932e0 #0",
       "561359 behaviour_metric_delta whirl_ticks",
-      "561359 behaviour_metric_delta whirl_target_cap"
+      "561359 behaviour_metric_delta whirl_target_cap",
+      "561359 behaviour_hit_ratio whirl_ap",
+      "561359 behaviour_metric_delta whirl_base"
     ],
     "kind": "claim",
     "text_source": {
@@ -1256,8 +1257,8 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c2-c2-b3-fin3",
-    "reason": "Unbridled Rage with the talent: 7 hits of 560932 on a dummy over the aura, and 5 hits at most with six units in range, both runs. 7 ticks (6 s aura plus the talent 1 s, designs-m10 D-m10-3); the spell_duration 560933 alert (7000 against 6000) stays a class-report reason, no owner card. The readback label 561359 spell_duration 560933 #2 (7000 against 6000: the granting talent's own +1000 ms duration modifier is not modelled, D-m10-3 / M-10-5; live windows end at 7 s) cannot be read by the tool and is dropped (precedent: row 358 in I-9b, rows 57 81 143 148 in I-9a); whirl_ticks 7 ticks and whirl_target_cap carry the claim. The readback label 561359 spell_duration 560933 #2 (6000 expected, 7000 read in the c0 base) is dropped (C-112, D-m10-3 / M-10-5: the 7th tick is Brutality 561359 itself adding 1000 ms, no defect); whirl_ticks and whirl_target_cap carry the claim."
+    "source_prove": "c2-c2-f",
+    "reason": "Unbridled Rage with the talent: 7 hits of 560932 on a dummy over the aura, and 5 hits at most with six units in range, both runs. 7 ticks (6 s aura plus the talent 1 s, designs-m10 D-m10-3); the spell_duration 560933 alert (7000 against 6000) stays a class-report reason, no owner card. The readback label 561359 spell_duration 560933 #2 (7000 against 6000: the granting talent's own +1000 ms duration modifier is not modelled, D-m10-3 / M-10-5; live windows end at 7 s) cannot be read by the tool and is dropped (precedent: row 358 in I-9b, rows 57 81 143 148 in I-9a); whirl_ticks 7 ticks and whirl_target_cap carry the claim. The readback label 561359 spell_duration 560933 #2 (6000 expected, 7000 read in the c0 base) is dropped (C-112, D-m10-3 / M-10-5: the 7th tick is Brutality 561359 itself adding 1000 ms, no defect); whirl_ticks and whirl_target_cap carry the claim. Tick amount (C-117, C2-F): whirl_base one tick 284 / 281 against 283.2 +- 2.6 (560932 BasePoints 149, die 4, 1.69 per level at 60, + 0.3 x 379 AP, Unbridled Rage +10% Physical), whirl_ap stat_slope 0.3: +580.1 per hit against +580.3, ok in both runs. The readback label 561359 effect_value 560932e0 #0 is replaced by these two behaviour labels; whirl_ticks (7 ticks = the 6 s token + the talent's own +1000 ms, D-m10-3) and whirl_target_cap stay."
   },
   {
     "spell": 561360,
