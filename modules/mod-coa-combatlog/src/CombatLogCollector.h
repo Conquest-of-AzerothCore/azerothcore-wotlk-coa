@@ -11,7 +11,9 @@
 namespace CoaCombatLog
 {
     // Creates the sink of a newly eligible instance; meta is its first event, already pushed by the collector.
-    // Returning nullptr leaves the instance unlogged. Called from map threads without collector locks held.
+    // Returning nullptr leaves the instance unlogged. No collector lock is held during the call, but it can run
+    // under the MapInstanced::Lock and MapMgr locks (map creation): the factory must not block, must not do
+    // synchronous I/O and must not call back into MapMgr or MapInstanced.
     using SinkFactory = std::function<std::unique_ptr<ICombatLogSink>(MetaEvent const& meta, Config const& cfg)>;
 
     // Without a factory no instance is activated, so the core hooks stay disabled on every map.

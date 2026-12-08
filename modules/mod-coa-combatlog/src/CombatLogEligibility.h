@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <charconv>
+#include <optional>
 #include <set>
 #include <string>
 #include <string_view>
@@ -15,6 +16,42 @@ namespace CoaCombatLog
     constexpr std::size_t REALM_SLUG_MAX_LENGTH = 32;
     constexpr std::size_t BOOT_ID_MAX_LENGTH = 32;
     constexpr std::size_t INSTANCE_UID_MAX_LENGTH = 128;
+
+    struct ActiveWorldBossPull
+    {
+        uint64 guid = 0;
+        uint32 entry = 0;
+        std::string name;
+    };
+
+    // At most one World Boss encounter window per map, as the decoder keeps only one open: the first boss to
+    // start it owns it, and every other boss-flagged creature is ignored until the owner ends it.
+    class WorldBossPullTracker
+    {
+    public:
+        bool IsOpen() const { return _active.has_value(); }
+
+        bool TryStart(uint64 guid, uint32 entry, std::string name)
+        {
+            if (_active)
+                return false;
+            _active = ActiveWorldBossPull{ guid, entry, std::move(name) };
+            return true;
+        }
+
+        // Closes the window and returns it, only for the guid that owns it.
+        std::optional<ActiveWorldBossPull> End(uint64 guid)
+        {
+            if (!_active || _active->guid != guid)
+                return std::nullopt;
+            std::optional<ActiveWorldBossPull> pull = std::move(_active);
+            _active.reset();
+            return pull;
+        }
+
+    private:
+        std::optional<ActiveWorldBossPull> _active;
+    };
 
     struct Config
     {

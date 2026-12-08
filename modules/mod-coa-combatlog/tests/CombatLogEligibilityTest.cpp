@@ -322,3 +322,30 @@ TEST(CombatLogEligibility, RemainingLinesMatchTheContract)
     EXPECT_EQ(Line(9, EndEvent{ EndReason::CrashRecovery, 12, 3 }),
         "{\"e\":\"end\",\"t\":9,\"reason\":\"crash_recovery\",\"events\":12,\"dropped\":3}");
 }
+
+TEST(CombatLogEligibility, OneWorldBossPullWindowPerMapIgnoresFlaggedAdds)
+{
+    WorldBossPullTracker tracker;
+    EXPECT_FALSE(tracker.IsOpen());
+    EXPECT_TRUE(tracker.TryStart(0xB055, 978080, "Kaldros Depthbreaker"));
+    EXPECT_TRUE(tracker.IsOpen());
+    EXPECT_FALSE(tracker.TryStart(0xB055, 978080, "Kaldros Depthbreaker"));
+
+    // An add carrying the boss flag engages and dies while the main boss window is open.
+    EXPECT_FALSE(tracker.TryStart(0xADD, 978081, "Flagged Add"));
+    EXPECT_FALSE(tracker.End(0xADD).has_value());
+    EXPECT_TRUE(tracker.IsOpen());
+
+    std::optional<ActiveWorldBossPull> const closed = tracker.End(0xB055);
+    ASSERT_TRUE(closed.has_value());
+    EXPECT_EQ(closed->guid, 0xB055u);
+    EXPECT_EQ(closed->entry, 978080u);
+    EXPECT_EQ(closed->name, "Kaldros Depthbreaker");
+    EXPECT_FALSE(tracker.IsOpen());
+    EXPECT_FALSE(tracker.End(0xB055).has_value());
+
+    EXPECT_TRUE(tracker.TryStart(0x5EC0, 978090, "Second Boss"));
+    std::optional<ActiveWorldBossPull> const second = tracker.End(0x5EC0);
+    ASSERT_TRUE(second.has_value());
+    EXPECT_EQ(second->entry, 978090u);
+}

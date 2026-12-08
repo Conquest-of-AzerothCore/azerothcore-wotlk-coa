@@ -240,7 +240,7 @@ namespace
         std::unordered_set<uint64> units;
         std::unordered_map<uint64, RosterRecord> roster;
         std::unordered_map<uint32, EncounterIdentity> encounters;
-        std::unordered_set<uint64> worldBossPulls;
+        WorldBossPullTracker worldBossPull;
         uint64 significantEvents = 0;
 
         void Push(int64 timeMs, CombatLogPayload&& payload)
@@ -571,17 +571,17 @@ namespace
             if (!state || !state->worldBossMap)
                 return;
 
-            uint64 const guid = boss->GetGUID().GetRawValue();
             {
                 std::lock_guard guard(state->lock);
-                if (!state->active || state->worldBossPulls.contains(guid))
+                if (!state->active || state->worldBossPull.IsOpen())
                     return;
             }
 
             std::vector<RosterSnapshot> rosters = BuildMapRosters(map);
             int64 const now = NowMs();
             std::lock_guard guard(state->lock);
-            if (!state->active || !state->worldBossPulls.insert(guid).second)
+            if (!state->active ||
+                !state->worldBossPull.TryStart(boss->GetGUID().GetRawValue(), boss->GetEntry(), boss->GetName()))
                 return;
             for (RosterSnapshot& roster : rosters)
                 state->ApplyRoster(std::move(roster), now);
@@ -601,9 +601,11 @@ namespace
 
             int64 const now = NowMs();
             std::lock_guard guard(state->lock);
-            if (!state->active || !state->worldBossPulls.erase(boss->GetGUID().GetRawValue()))
+            if (!state->active)
                 return;
-            state->Push(now, EncounterEndEvent{ boss->GetEntry(), boss->GetEntry(), boss->GetName(), kill });
+            // enc_end repeats the identity of enc_start: the decoder drops an end whose id does not match.
+            if (std::optional<ActiveWorldBossPull> const pull = state->worldBossPull.End(boss->GetGUID().GetRawValue()))
+                state->Push(now, EncounterEndEvent{ pull->entry, pull->entry, pull->name, kill });
         }
 
     private:
@@ -664,6 +666,15 @@ namespace
         std::atomic<bool> _missingFactoryLogged{ false };
     };
 
+    std::set<uint32> LoadMapIdList(char const* option, char const* fallback)
+    {
+        std::string const text = sConfigMgr->GetOption<std::string>(option, fallback);
+        std::set<uint32> ids = ParseMapIdList(text);
+        if (ids.empty() && text.find_first_not_of(" \t\r\n") != std::string::npos)
+            LOG_WARN("module", "CoaCombatLog: {} \"{}\" holds no valid map id, using an empty list", option, text);
+        return ids;
+    }
+
     Config LoadConfig()
     {
         Config defaults;
@@ -679,10 +690,8 @@ namespace
         cfg.spoolMaxBytes = sConfigMgr->GetOption<uint64>("CoaCombatLog.SpoolMaxBytes", defaults.spoolMaxBytes);
         cfg.flushIntervalMs = sConfigMgr->GetOption<uint32>("CoaCombatLog.FlushIntervalMs", defaults.flushIntervalMs);
         cfg.queueCapacity = sConfigMgr->GetOption<uint32>("CoaCombatLog.QueueCapacity", defaults.queueCapacity);
-        cfg.worldBossMapIds = ParseMapIdList(sConfigMgr->GetOption<std::string>("CoaCombatLog.WorldBossMapIds",
-            "880,881,882,883,884,889,890"));
-        cfg.raidMapIds = ParseMapIdList(sConfigMgr->GetOption<std::string>("CoaCombatLog.RaidMapIds",
-            "249,309,409,469,509,531,533"));
+        cfg.worldBossMapIds = LoadMapIdList("CoaCombatLog.WorldBossMapIds", "880,881,882,883,884,889,890");
+        cfg.raidMapIds = LoadMapIdList("CoaCombatLog.RaidMapIds", "249,309,409,469,509,531,533");
         cfg.minSignificantEvents = sConfigMgr->GetOption<uint32>("CoaCombatLog.MinSignificantEvents",
             defaults.minSignificantEvents);
 
