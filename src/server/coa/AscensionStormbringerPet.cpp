@@ -190,8 +190,8 @@ class aura_ascension_air_invigoration : public AuraScript
         if (owner && owner->HasActiveSpell(SPELL_AURAT_SCRIPTS) &&
             roll_chance_i(sSpellMgr->GetSpellInfo(SPELL_AURAT_SCRIPTS_PROC)->ProcChance))
         {
-            owner->CastSpell(owner, SPELL_AURAT_GALE, true);
-            if (Aura* empowerment = owner->GetAura(SPELL_AURAT_GALE, owner->GetGUID()))
+            GetTarget()->CastSpell(owner, SPELL_AURAT_GALE, true);
+            if (Aura* empowerment = owner->GetAura(SPELL_AURAT_GALE, GetTarget()->GetGUID()))
                 empowerment->SetCharges(1);
         }
     }
