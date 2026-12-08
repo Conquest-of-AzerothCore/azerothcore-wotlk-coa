@@ -273,6 +273,8 @@ constexpr uint32 SPELL_ANCESTRAL_KEG_DRINK = 570762;
 constexpr uint32 SPELL_FROZEN_TANKARD_STUN = 800280;
 constexpr uint32 SPELL_BARBED_SPEAR_HEALING_DEBUFF = 560879;
 constexpr uint32 SPELL_NO_SURVIVORS = 805864;
+constexpr uint32 SPELL_SENJINS_GUIDANCE = 707661;
+constexpr uint32 SPELL_JAVELIN_TOSS = 504217;
 
 bool EnrageSource(SpellInfo const* info)
 {
@@ -353,6 +355,20 @@ private:
                 return true;
         }
         return false;
+    }
+};
+
+class barbarian_senjins_guidance_javelin : public GlobalScript
+{
+public:
+    barbarian_senjins_guidance_javelin() : GlobalScript("barbarian_senjins_guidance_javelin",
+        { GLOBALHOOK_ON_SPELL_MOD_FAMILY_MASK }) { }
+
+    void OnSpellModFamilyMask(SpellInfo const* affect, SpellInfo const* check, SpellModifier const*,
+        bool& affected) override
+    {
+        if (affect->Id == SPELL_SENJINS_GUIDANCE && check->Id == SPELL_JAVELIN_TOSS)
+            affected = true;
     }
 };
 
@@ -746,6 +762,7 @@ void AddAscensionBarbarianCompletionScripts()
     new barbarian_ancestor_appearance();
     new barbarian_barbaric_rage();
     new barbarian_frozen_tankard();
+    new barbarian_senjins_guidance_javelin();
     new barbarian_scaling();
     new barbarian_casts();
     new barbarian_ancestral_keg_combat();
