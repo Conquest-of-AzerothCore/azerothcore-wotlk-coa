@@ -20743,7 +20743,8 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "560128 StackAmount 10 ($560128u). 9 stacks of 560128 by the caster on the dummy in both phases; with 560129 learned and its roll forced (560129 SPELLMOD_CHANCE_OF_SUCCESS mutant), a setup Wand of Time and the trigger Wand of Time each add a stack: 9 + 2 capped at 10. Without the talent 9 stays 9."
+      "observe_source": "560128 StackAmount 10 ($560128u). 9 stacks of 560128 by the caster on the dummy in both phases; with 560129 learned and its roll forced (560129 SPELLMOD_CHANCE_OF_SUCCESS mutant), a setup Wand of Time and the trigger Wand of Time each add a stack: 9 + 2 capped at 10. Without the talent 9 stays 9.",
+      "trigger_reset_after_setup": true
     },
     {
       "spell": 560397,
@@ -20909,7 +20910,8 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Shimmer 806303 StackAmount 3. 2 stacks set; Aeon of Resilience 806291 (setup) and Aeon of Renewal 806290 (trigger) are two Aeon activations (chronomancer_talent_casts casts 806303 per non-triggered Aeon with 806302): 2 + 2 capped at 3. Two different Aeons so no toggle-off; the fixture resets the shared 5 s cooldown."
+      "observe_source": "Shimmer 806303 StackAmount 3. 2 stacks set; Aeon of Resilience 806291 (setup) and Aeon of Renewal 806290 (trigger) are two Aeon activations (chronomancer_talent_casts casts 806303 per non-triggered Aeon with 806302): 2 + 2 capped at 3. Two different Aeons so no toggle-off; the fixture resets the shared 5 s cooldown.",
+      "trigger_reset_after_setup": true
     },
     {
       "spell": 806728,
