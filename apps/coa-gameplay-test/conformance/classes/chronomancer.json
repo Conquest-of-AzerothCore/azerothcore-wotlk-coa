@@ -17347,7 +17347,7 @@
     },
     {
       "spell": 706130,
-      "name": "Splitting Time: Crystal Cannon strikes 2 additional nearby enemies (probe: hits of 560134)",
+      "name": "Splitting Time: each Crystal Cannon attack strikes the target and 2 additional nearby enemies (hits of 560134 summed over the dummies)",
       "kind": "metric_delta",
       "variant": "st_targets",
       "label_suffix": "st_targets",
@@ -17362,7 +17362,8 @@
       "measure_actor": "caster",
       "metric": "spell_damage_count",
       "fields": {
-        "spell": 560134
+        "spell": 560134,
+        "target": "dummy"
       },
       "before_expected": 2,
       "expected": 8,
@@ -17374,6 +17375,7 @@
         4.0,
         5.0
       ],
+      "area_sum": true,
       "phase_auras": [
         [
           823764,
@@ -17383,7 +17385,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806216 (Wand Mastery, learned in both phases, its roll forced on a Wand of Time) Effect[0] aura 42 -> 704481 (Crystal Cannon: 560134 every 500 ms, two attacks); 706130 Effect[0] aura 107 misc 17 (SPELLMOD_JUMP_TARGETS) BasePoints 1 + 1 = +2 ($s1) on class mask word 2 4096 (560134). The hits of 560134 on every enemy are counted, cumulative over the phases; the expected 8 (2 + 2 x 3) is the probe of 'each attack strikes the target and 2 additional enemies'."
+      "observe_source": "Spell.dbc 806216 (Wand Mastery, learned in both phases, its roll forced on a Wand of Time) Effect[0] aura 42 -> 704481 (Crystal Cannon: 560134 every 500 ms, two attacks); 706130 Effect[0] aura 107 misc 17 (SPELLMOD_JUMP_TARGETS) BasePoints 1 + 1 = +2 ($s1) on class mask word 2 4096 (560134, EffectChainTarget 0). The hits of 560134 are read on the dummy and on each area dummy and summed, cumulative over the phases: 2 before (2 attacks x 1 target), 2 + 6 after (2 attacks x 3 targets: the target and $s1 = 2 additional)."
     },
     {
       "spell": 520386,

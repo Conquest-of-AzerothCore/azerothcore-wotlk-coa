@@ -50,7 +50,8 @@ enum ChronomancerTalentSpells : uint32
     SPELL_THE_BIEKO_EFFECT_CUT = 707312,
     SPELL_RESONANCE = 706079,
     SPELL_RESONANCE_HASTEN_CUT = 570084,
-    SPELL_CRYSTAL_CANNON = 704481
+    SPELL_CRYSTAL_CANNON = 704481,
+    SPELL_CRYSTAL_CANNON_DAMAGE = 560134
 };
 
 constexpr uint32 TimeguardHeavyHitPercent = 20;
@@ -542,6 +543,27 @@ public:
     }
 };
 
+constexpr uint32 SplittingTime = 706130;
+constexpr uint32 CrystalCannonDamageFamilyFlag2 = 0x00001000;
+
+void ApplySplittingTimeTargetContract(SpellInfo* info)
+{
+    if (info->Id != SplittingTime)
+        return;
+
+    SpellEffectInfo& effect = info->Effects[EFFECT_0];
+    if (!effect.IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) || effect.MiscValue != SPELLMOD_JUMP_TARGETS ||
+        effect.SpellClassMask != flag96(0, 0, CrystalCannonDamageFamilyFlag2))
+    {
+        LOG_ERROR("coa", "Skipped unexpected Splitting Time record {}", info->Id);
+        return;
+    }
+
+    SpellInfo const* cannon = sSpellMgr->GetSpellInfo(SPELL_CRYSTAL_CANNON_DAMAGE);
+    if (cannon && !cannon->Effects[EFFECT_0].ChainTarget)
+        ++effect.BasePoints;
+}
+
 constexpr uint32 BlackHoleRank1 = 707557;
 constexpr uint32 BlackHoleRank2 = 707743;
 constexpr uint32 MeltRealityAndUnmakeFamilyFlags1 = 512 | 33554432;
@@ -578,6 +600,7 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
     if (info->SpellFamilyName != 28)
         return;
     ApplyBlackHoleSlowedDamageContract(info);
+    ApplySplittingTimeTargetContract(info);
     if (info->Id == SPELL_ROLL_BACK)
     {
         info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DISPEL;
