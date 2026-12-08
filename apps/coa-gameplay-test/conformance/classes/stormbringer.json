@@ -24908,6 +24908,19 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          530414,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          530414,
+          0,
+          100
         ]
       ]
     },
@@ -27563,6 +27576,19 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          530414,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          530414,
+          0,
+          100
         ]
       ]
     },
@@ -30344,6 +30370,19 @@
           1,
           "dummy",
           "dummy"
+        ],
+        [
+          530414,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          530414,
+          0,
+          100
         ]
       ]
     },
@@ -33284,10 +33323,10 @@
         "pet": true
       },
       "before_expected": 0,
-      "expected": 88,
+      "expected": 112,
       "wait_ms": 300,
-      "after_at_least": 85,
-      "after_at_most": 89,
+      "after_at_least": 111,
+      "after_at_most": 113,
       "measure_actor": "caster",
       "select_dummy": true,
       "summoned_pet": {
@@ -33301,6 +33340,12 @@
           [
             806016,
             true
+          ]
+        ],
+        "pet_auras": [
+          [
+            680918,
+            10
           ]
         ]
       },
@@ -33337,7 +33382,7 @@
           100
         ]
       ],
-      "observe_source": "Windpelt 806016 (the Air Elemental's autocast damage spell, Nature, family 22 flags[2] 16384) is the pet spell the class mask of Effect[0] covers (the only damage spell of the pet's list with that bit: 300836 Breath of Air and 804022 Blessing of Air carry it too but are a knockback and a haste aura): Effect[0] of 705721 is aura 108 ADD_PCT_MODIFIER misc 0 (damage), class mask word 2 = 16384, +0% (none for the control). The smallest non-critical, unresisted Windpelt hit of the pet is its first cast at 0 stacks of Invigoration (the pet's own damage raises it 3% a stack afterwards), so the three states are read on the same first cast.",
+      "observe_source": "Windpelt 806016 (the Air Elemental's autocast damage spell, Nature, family 22 flags[2] 16384) is the pet spell the class mask of Effect[0] covers (the only damage spell of the pet's list with that bit: 300836 Breath of Air and 804022 Blessing of Air carry it too but are a knockback and a haste aura): Effect[0] of 705721 is aura 108 ADD_PCT_MODIFIER misc 0 (damage), class mask word 2 = 16384, +0% (none for the control). Invigoration 680918 is pinned at its cap of 10 stacks on the pet (+3% each, the pet's own hits keep it there), so the read no longer depends on how many melee swings landed before the first Windpelt (at 0 stacks it read 86 / 94 / 103, one stack more 88 / 97 / 106); the smallest non-critical, unresisted Windpelt hit at the cap is 112 / 123 / 134 (86 x 1.30, +10%, +20%), the same three states read on the same first cast.",
       "gate_spell": 500042
     },
     {
@@ -33362,10 +33407,10 @@
         "pet": true
       },
       "before_expected": 0,
-      "expected": 97,
+      "expected": 123,
       "wait_ms": 300,
-      "after_at_least": 93,
-      "after_at_most": 99,
+      "after_at_least": 122,
+      "after_at_most": 124,
       "measure_actor": "caster",
       "select_dummy": true,
       "summoned_pet": {
@@ -33379,6 +33424,12 @@
           [
             806016,
             true
+          ]
+        ],
+        "pet_auras": [
+          [
+            680918,
+            10
           ]
         ]
       },
@@ -33415,7 +33466,7 @@
           100
         ]
       ],
-      "observe_source": "Windpelt 806016 (the Air Elemental's autocast damage spell, Nature, family 22 flags[2] 16384) is the pet spell the class mask of Effect[0] covers (the only damage spell of the pet's list with that bit: 300836 Breath of Air and 804022 Blessing of Air carry it too but are a knockback and a haste aura): Effect[0] of 705721 is aura 108 ADD_PCT_MODIFIER misc 0 (damage), class mask word 2 = 16384, +10% (none for the control). The smallest non-critical, unresisted Windpelt hit of the pet is its first cast at 0 stacks of Invigoration (the pet's own damage raises it 3% a stack afterwards), so the three states are read on the same first cast."
+      "observe_source": "Windpelt 806016 (the Air Elemental's autocast damage spell, Nature, family 22 flags[2] 16384) is the pet spell the class mask of Effect[0] covers (the only damage spell of the pet's list with that bit: 300836 Breath of Air and 804022 Blessing of Air carry it too but are a knockback and a haste aura): Effect[0] of 705721 is aura 108 ADD_PCT_MODIFIER misc 0 (damage), class mask word 2 = 16384, +10% (none for the control). Invigoration 680918 is pinned at its cap of 10 stacks on the pet (+3% each, the pet's own hits keep it there), so the read no longer depends on how many melee swings landed before the first Windpelt (at 0 stacks it read 86 / 94 / 103, one stack more 88 / 97 / 106); the smallest non-critical, unresisted Windpelt hit at the cap is 112 / 123 / 134 (86 x 1.30, +10%, +20%), the same three states read on the same first cast."
     },
     {
       "kind": "metric_delta",
@@ -33439,10 +33490,10 @@
         "pet": true
       },
       "before_expected": 0,
-      "expected": 106,
+      "expected": 134,
       "wait_ms": 300,
-      "after_at_least": 102,
-      "after_at_most": 108,
+      "after_at_least": 133,
+      "after_at_most": 135,
       "measure_actor": "caster",
       "select_dummy": true,
       "summoned_pet": {
@@ -33456,6 +33507,12 @@
           [
             806016,
             true
+          ]
+        ],
+        "pet_auras": [
+          [
+            680918,
+            10
           ]
         ]
       },
@@ -33492,7 +33549,7 @@
           100
         ]
       ],
-      "observe_source": "Windpelt 806016 (the Air Elemental's autocast damage spell, Nature, family 22 flags[2] 16384) is the pet spell the class mask of Effect[0] covers (the only damage spell of the pet's list with that bit: 300836 Breath of Air and 804022 Blessing of Air carry it too but are a knockback and a haste aura): Effect[0] of 707799 is aura 108 ADD_PCT_MODIFIER misc 0 (damage), class mask word 2 = 16384, +20% (none for the control). The smallest non-critical, unresisted Windpelt hit of the pet is its first cast at 0 stacks of Invigoration (the pet's own damage raises it 3% a stack afterwards), so the three states are read on the same first cast."
+      "observe_source": "Windpelt 806016 (the Air Elemental's autocast damage spell, Nature, family 22 flags[2] 16384) is the pet spell the class mask of Effect[0] covers (the only damage spell of the pet's list with that bit: 300836 Breath of Air and 804022 Blessing of Air carry it too but are a knockback and a haste aura): Effect[0] of 707799 is aura 108 ADD_PCT_MODIFIER misc 0 (damage), class mask word 2 = 16384, +20% (none for the control). Invigoration 680918 is pinned at its cap of 10 stacks on the pet (+3% each, the pet's own hits keep it there), so the read no longer depends on how many melee swings landed before the first Windpelt (at 0 stacks it read 86 / 94 / 103, one stack more 88 / 97 / 106); the smallest non-critical, unresisted Windpelt hit at the cap is 112 / 123 / 134 (86 x 1.30, +10%, +20%), the same three states read on the same first cast."
     }
   ],
   "player_observations": [],
