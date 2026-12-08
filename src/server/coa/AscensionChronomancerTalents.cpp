@@ -291,25 +291,29 @@ class spell_ascension_the_bieko_effect : public SpellScript
 {
     PrepareSpellScript(spell_ascension_the_bieko_effect);
 
-    void ReduceRemainingCooldown(SpellEffIndex effIndex)
+    void ReduceCooldownByFullCooldownPct(SpellEffIndex effIndex)
     {
         PreventHitDefaultEffect(effIndex);
         Player* player = GetHitUnit() ? GetHitUnit()->ToPlayer() : nullptr;
         int32 const spellId = GetSpellInfo()->Effects[effIndex].MiscValue;
-        if (!player || spellId <= 0)
+        SpellInfo const* reduced = spellId > 0 ? sSpellMgr->GetSpellInfo(uint32(spellId)) : nullptr;
+        if (!player || !reduced)
             return;
-        uint32 remaining = player->GetSpellCooldownDelay(uint32(spellId));
+        uint32 remaining = 0;
         for (uint32 rankId = sSpellMgr->GetFirstSpellInChain(uint32(spellId)); rankId;
             rankId = sSpellMgr->GetNextSpellInChain(rankId))
             remaining = std::max(remaining, player->GetSpellCooldownDelay(rankId));
-        if (int32 const reduction = int32(CalculatePct(remaining, std::clamp(GetEffectValue(), 0, 100))))
+        if (!remaining)
+            return;
+        if (int32 const reduction = int32(CalculatePct(reduced->GetRecoveryTime(),
+            std::clamp(GetEffectValue(), 0, 100))))
             ModifyAscensionCooldown(player, uint32(spellId), -reduction, false);
     }
 
     void Register() override
     {
-        OnEffectHitTarget += SpellEffectFn(spell_ascension_the_bieko_effect::ReduceRemainingCooldown, EFFECT_ALL,
-            AscensionReduceRemainingCooldownPctEffect);
+        OnEffectHitTarget += SpellEffectFn(spell_ascension_the_bieko_effect::ReduceCooldownByFullCooldownPct,
+            EFFECT_ALL, AscensionReduceRemainingCooldownPctEffect);
     }
 };
 
