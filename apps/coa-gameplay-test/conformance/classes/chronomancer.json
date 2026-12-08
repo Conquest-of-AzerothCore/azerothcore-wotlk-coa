@@ -25194,6 +25194,786 @@
       "expire_ms": 500
     },
     {
+      "spell": 707555,
+      "name": "Slipstream banishes the enemy for 5 s",
+      "kind": "metric_delta",
+      "variant": "slip_lasts",
+      "label_suffix": "slip_lasts",
+      "quote": "Target an enemy and slip them into a pocket dimension for $d, banishing them and making them immune to damage.",
+      "trigger_spell": 707555,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 707555,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 4750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4600,
+          4999
+        ],
+        "expired": [
+          5001,
+          5550
+        ]
+      },
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 707555 DurationIndex 28 = 5000 ms ($d), instant, aura 12 stun + aura 39 school immunity on the target (TargetA 6). Read with no cast (0), 4750 ms after the cast starts (1) and 5250 ms after it (0): the end lies in (4750, 5250] ms against the stated 5000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 803897,
+      "name": "Time Out!: stasis lasts 6 s",
+      "kind": "metric_delta",
+      "variant": "stasis_lasts",
+      "label_suffix": "stasis_lasts",
+      "quote": "Enter a stasis for $802228d,",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 802228,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 5700,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          5550,
+          5950
+        ],
+        "expired": [
+          6050,
+          6600
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Time Out! 803897 (instant) puts the caster in 802228 (DurationIndex = 6000 ms, $802228d); duration fixture of 706055. Read with no cast (0), 5700 ms after the cast starts (1) and 6300 ms after it (0): the end lies in (5700, 6300] ms against the stated 6000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804492,
+      "name": "Infinite Clone lasts 10 s",
+      "kind": "metric_delta",
+      "variant": "clone_lasts",
+      "label_suffix": "clone_lasts",
+      "quote": "Create an Infinite Clone of yourself for $801299d that records your current location, health, and mana.",
+      "trigger_spell": 804492,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50071
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9350,
+          9750
+        ],
+        "expired": [
+          10250,
+          10800
+        ]
+      },
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "observe_source": "804492 Effect[0] 140 FORCE_CAST -> 801299 Effect[0] 28 SUMMON creature 50071 (SummonProperties 61), DurationIndex 1 = 10000 ms ($801299d). Read with no cast (0), 9500 ms after the cast starts (1) and 10500 ms after it (0): the end lies in (9500, 10500] ms against the stated 10000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 805847,
+      "name": "Clasp of Infinity roots the enemy for 4 s",
+      "kind": "metric_delta",
+      "variant": "clasp_root_lasts",
+      "label_suffix": "clasp_root_lasts",
+      "quote": "Conjure a magical binding upon an enemy that bounces to nearby enemies, rooting them in place for $d.",
+      "trigger_spell": 805847,
+      "target": "dummy",
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 3800,
+      "expiry_wait_ms": 400,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          3650,
+          3999
+        ],
+        "expired": [
+          4001,
+          4500
+        ]
+      },
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 805847 DurationIndex 35 = 4000 ms ($d), instant, Effect[0] aura 26 MOD_ROOT on the target (chain 8). Read with no cast (0), 3800 ms after the cast starts (1) and 4200 ms after it (0): the end lies in (3800, 4200] ms against the stated 4000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806315,
+      "name": "Temporal Anomaly lasts 10 s",
+      "kind": "metric_delta",
+      "variant": "anomaly_lasts",
+      "label_suffix": "anomaly_lasts",
+      "quote": "Augment reality for $d,",
+      "trigger_spell": 806315,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 806315,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9350,
+          9750
+        ],
+        "expired": [
+          10250,
+          10800
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 806315 DurationIndex = 10000 ms ($d), instant, on the caster (end_heal fixture without the strike). Read with no cast (0), 9500 ms after the cast starts (1) and 10500 ms after it (0): the end lies in (9500, 10500] ms against the stated 10000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 500116,
+      "name": "Discovery lasts 30 s (held at 29000 ms)",
+      "kind": "metric_delta",
+      "variant": "disc_lasts_held",
+      "label_suffix": "disc_lasts_held",
+      "quote": "Casting Artificers's Wand and Wand of Time now grants Discovery for $704197d,",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 704197,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 29000,
+      "game_time": {
+        "after": [
+          28850,
+          29250
+        ]
+      },
+      "gate_spell": 500116,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "500116 Effect[0] aura 42 -> 704197 (Discovery, DurationIndex = 30000 ms, $704197d) on a Wand of Time 520707 hit (instant, Speed 35, about 86 ms at 3 yd; disc_gain fixture). Read 29000 ms after the trigger cast starts: without the gate the effect ends about 0 ms after it (reads 0), with the gate about 30000 (+ up to 100 ms of travel) ms (reads 1). The held and gone pair brackets the treatment end in (29000, 31100] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 500116,
+      "name": "Discovery lasts 30 s (gone at 31100 ms)",
+      "kind": "metric_delta",
+      "variant": "disc_lasts_gone",
+      "label_suffix": "disc_lasts_gone",
+      "quote": "Casting Artificers's Wand and Wand of Time now grants Discovery for $704197d,",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 704197,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 31100,
+      "game_time": {
+        "after": [
+          30850,
+          31400
+        ]
+      },
+      "gate_spell": 500116,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "500116 Effect[0] aura 42 -> 704197 (Discovery, DurationIndex = 30000 ms, $704197d) on a Wand of Time 520707 hit (instant, Speed 35, about 86 ms at 3 yd; disc_gain fixture). Read 31100 ms after the trigger cast starts: without the gate the effect ends about 0 ms after it (reads 0), with the gate about 30000 (+ up to 100 ms of travel) ms (reads 0). The held and gone pair brackets the treatment end in (29000, 31100] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680390,
+      "name": "Temporal Swiftness: Frostbolt's chill on the caster is 25 % shorter (held)",
+      "kind": "metric_delta",
+      "variant": "magic_cut_held",
+      "label_suffix": "magic_cut_held",
+      "quote": "and reducing the duration of Magic spells on you by $s2%.",
+      "trigger_spell": 680390,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "dummy_casts_at_caster": {
+        "spell": 116,
+        "casts": 1,
+        "gap_ms": 3000,
+        "lead_ms": 100,
+        "hit": true
+      },
+      "select_dummy": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2030,
+      "expire_ms": 5500,
+      "observe_source": "680390 Effect[1] -25 % duration of Magic spells on the caster ($s2). magic_duration fixture: the dummy casts Frostbolt 116 at the caster (lead 100 ms, gap 3000 ms); its readback 3480 ms left without the buff and 2230 with it at the read point (gap end). Read 2030 ms after that point: without the buff the chill ends about 3480 ms after it (1), with it about 2230 ms (1). Held/gone bracket the shortened end in (2030, 2430] ms against 2230 (5000 x 0.75 = 3750 total).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680390,
+      "name": "Temporal Swiftness: Frostbolt's chill on the caster is 25 % shorter (gone)",
+      "kind": "metric_delta",
+      "variant": "magic_cut_gone",
+      "label_suffix": "magic_cut_gone",
+      "quote": "and reducing the duration of Magic spells on you by $s2%.",
+      "trigger_spell": 680390,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "dummy_casts_at_caster": {
+        "spell": 116,
+        "casts": 1,
+        "gap_ms": 3000,
+        "lead_ms": 100,
+        "hit": true
+      },
+      "select_dummy": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2430,
+      "expire_ms": 5500,
+      "observe_source": "680390 Effect[1] -25 % duration of Magic spells on the caster ($s2). magic_duration fixture: the dummy casts Frostbolt 116 at the caster (lead 100 ms, gap 3000 ms); its readback 3480 ms left without the buff and 2230 with it at the read point (gap end). Read 2430 ms after that point: without the buff the chill ends about 3480 ms after it (1), with it about 2230 ms (0). Held/gone bracket the shortened end in (2030, 2430] ms against 2230 (5000 x 0.75 = 3750 total).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680971,
+      "name": "Destabilize Time: enemy casting speed reduced by 10 % for 20 s",
+      "kind": "metric_delta",
+      "variant": "slow_lasts",
+      "label_suffix": "slow_lasts",
+      "quote": "Reduces enemy casting speed by $570761s1% for $d,",
+      "trigger_spell": 680971,
+      "target": "enemy",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.1,
+      "tolerance": 0.005,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 19000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 1.0,
+      "game_time": {
+        "after": [
+          18850,
+          19250
+        ],
+        "expired": [
+          20750,
+          21300
+        ]
+      },
+      "expire_ms": 500,
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "680971 (instant, DurationIndex 18 = 20000 ms, $d) on the enemy player (race 2, no_extend fixture, the enemy does not cast); MatchSlow (AscensionChronomancerTalents.cpp:209-224) adds 570761 Effect[0] aura 65 BasePoints -11 + 1 = -10 % with the 680971 duration; -10 % multiplies the cast time by 1.10 (ApplyCastTimePercentMod). Read with no cast (1.0), 19000 ms after the cast starts (1.1) and 21000 ms after it (1.0): the end lies in (19000, 21000] ms against the stated 20000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706055,
+      "name": "Expediting Time: Time Out! stasis is 40 % shorter (held at 3400 ms)",
+      "kind": "metric_delta",
+      "variant": "to_cut_held",
+      "label_suffix": "to_cut_held",
+      "quote": "Reduces the channel time of your Time Out! by $s1%.",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 802228,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3400,
+      "game_time": {
+        "after": [
+          3250,
+          3599
+        ]
+      },
+      "gate_spell": 706055,
+      "expire_ms": 3100,
+      "observe_source": "706055 Effect[0] -40 % ($s1) on Time Out!: 802228 6000 ms -> 3600 ms (duration readback 5700 -> 3300 at 300 ms). Read 3400 ms after the trigger cast starts: without the gate the effect ends about 6000 ms after it (reads 1), with the gate about 3600 ms (reads 1). The held and gone pair brackets the treatment end in (3400, 3800] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706055,
+      "name": "Expediting Time: Time Out! stasis is 40 % shorter (gone at 3800 ms)",
+      "kind": "metric_delta",
+      "variant": "to_cut_gone",
+      "label_suffix": "to_cut_gone",
+      "quote": "Reduces the channel time of your Time Out! by $s1%.",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 802228,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3800,
+      "game_time": {
+        "after": [
+          3601,
+          4100
+        ]
+      },
+      "gate_spell": 706055,
+      "expire_ms": 2700,
+      "observe_source": "706055 Effect[0] -40 % ($s1) on Time Out!: 802228 6000 ms -> 3600 ms (duration readback 5700 -> 3300 at 300 ms). Read 3800 ms after the trigger cast starts: without the gate the effect ends about 6000 ms after it (reads 1), with the gate about 3600 ms (reads 0). The held and gone pair brackets the treatment end in (3400, 3800] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706063,
+      "name": "Chaos Omen: Gravity Bomb explodes 3 s sooner",
+      "kind": "metric_delta",
+      "variant": "bomb_faster",
+      "label_suffix": "bomb_faster",
+      "quote": "and its explosion occurs $/1000;s2 sec faster.",
+      "trigger_spell": 801281,
+      "gate_spell": 706063,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "event_first_ms",
+      "fields": {
+        "spell": 801282,
+        "stream": "spell_damage",
+        "target": "dummy",
+        "since_spell": 801281
+      },
+      "before_expected": 6074,
+      "expected": 3074,
+      "tolerance": 200,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Gravity Bomb 801281 (cast 1500 ms, Speed 40: about 75 ms at 3 yd) Effect[0] aura 23 amplitude 5999 -> 801282 (the explosion damage); Chaos Omen 706063 Effect[2] aura 107 misc 19 (SPELLMOD_ACTIVATION_TIME) BasePoints -3001 + 1 = -3000 ($/1000;s2) and Effect[1] misc 1 -3000 duration on class mask word 1 2147483648 (801281). First 801282 damage measured from the 801281 cast end: 75 + 5999 = about 6074 ms without the talent, 75 + 2999 = 3074 with it (tolerance 200 ms covers travel and ticks).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706777,
+      "name": "Eternal: Decomposition lasts 3 s longer (held at 23800 ms)",
+      "kind": "metric_delta",
+      "variant": "eternal_decomp_held",
+      "label_suffix": "eternal_decomp_held",
+      "quote": "and Decomposition by $/1000;s2 sec.",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 802597,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 23800,
+      "game_time": {
+        "after": [
+          23650,
+          23999
+        ]
+      },
+      "gate_spell": 706777,
+      "measure_actor": "dummy",
+      "expire_ms": 500,
+      "learn": [
+        92120
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706777 Effect[1] aura 107 SPELLMOD_DURATION +3000 ms ($/1000;s2) on Decomposition 802597 (instant, 21000 ms with 92120, dt_decomp readback 20500 at 500 ms): 21000 without, 24000 with. Read 23800 ms after the trigger cast starts: without the gate the effect ends about 21000 ms after it (reads 0), with the gate about 24000 ms (reads 1). The held and gone pair brackets the treatment end in (23800, 24200] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706777,
+      "name": "Eternal: Decomposition lasts 3 s longer (gone at 24200 ms)",
+      "kind": "metric_delta",
+      "variant": "eternal_decomp_gone",
+      "label_suffix": "eternal_decomp_gone",
+      "quote": "and Decomposition by $/1000;s2 sec.",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 802597,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 24200,
+      "game_time": {
+        "after": [
+          24001,
+          24500
+        ]
+      },
+      "gate_spell": 706777,
+      "measure_actor": "dummy",
+      "expire_ms": 500,
+      "learn": [
+        92120
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706777 Effect[1] aura 107 SPELLMOD_DURATION +3000 ms ($/1000;s2) on Decomposition 802597 (instant, 21000 ms with 92120, dt_decomp readback 20500 at 500 ms): 21000 without, 24000 with. Read 24200 ms after the trigger cast starts: without the gate the effect ends about 21000 ms after it (reads 0), with the gate about 24000 ms (reads 0). The held and gone pair brackets the treatment end in (23800, 24200] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707553,
+      "name": "Distorted Time: Decomposition lasts 3 s longer (held at 23800 ms)",
+      "kind": "metric_delta",
+      "variant": "distorted_decomp_held",
+      "label_suffix": "distorted_decomp_held",
+      "quote": "and increases the duration of Decomposition by $/1000;s1 sec.",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 802597,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 23800,
+      "game_time": {
+        "after": [
+          23650,
+          23999
+        ]
+      },
+      "gate_spell": 707553,
+      "measure_actor": "dummy",
+      "expire_ms": 500,
+      "learn": [
+        92120
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707553 Effect[0] +3000 ms ($/1000;s1) on Decomposition (dt_decomp fixture, readback 20500 -> 23500 at 500 ms): 21000 without, 24000 with. Read 23800 ms after the trigger cast starts: without the gate the effect ends about 21000 ms after it (reads 0), with the gate about 24000 ms (reads 1). The held and gone pair brackets the treatment end in (23800, 24200] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707553,
+      "name": "Distorted Time: Decomposition lasts 3 s longer (gone at 24200 ms)",
+      "kind": "metric_delta",
+      "variant": "distorted_decomp_gone",
+      "label_suffix": "distorted_decomp_gone",
+      "quote": "and increases the duration of Decomposition by $/1000;s1 sec.",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 802597,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 24200,
+      "game_time": {
+        "after": [
+          24001,
+          24500
+        ]
+      },
+      "gate_spell": 707553,
+      "measure_actor": "dummy",
+      "expire_ms": 500,
+      "learn": [
+        92120
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707553 Effect[0] +3000 ms ($/1000;s1) on Decomposition (dt_decomp fixture, readback 20500 -> 23500 at 500 ms): 21000 without, 24000 with. Read 24200 ms after the trigger cast starts: without the gate the effect ends about 21000 ms after it (reads 0), with the gate about 24000 ms (reads 0). The held and gone pair brackets the treatment end in (23800, 24200] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 805854,
+      "name": "Crown of Power: Melt Reality ticks every 3 s (min interval)",
+      "kind": "metric_delta",
+      "variant": "crown_interval_min",
+      "label_suffix": "crown_interval_min",
+      "quote": "Increases the tick rate of Melt Reality by $s1%.",
+      "trigger_spell": 572835,
+      "gate_spell": 805854,
+      "target": "dummy",
+      "metric": "event_interval_min_ms",
+      "fields": {
+        "spell": 572835,
+        "stream": "spell_damage",
+        "target": "dummy",
+        "since_spell": 572835
+      },
+      "before_expected": 4000,
+      "expected": 3000,
+      "tolerance": 100,
+      "wait_ms": 39500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "805854 Effect[0] -25 % amplitude ($s1) on Melt Reality 572835 (cast 2500 ms, DurationIndex 36000 ms, amplitude 4000; melt_ticks 9 ticks): every interval between Melt Reality ticks on the dummy, min of them: 4000 ms without the talent, 3000 with it. Author change: since_spell 572835 added to the read: without it the interval metric also spans the gap between the last before-phase tick and the first after-phase tick (measured max 7016 / 6991 ms in both runs of d2b3 = 40000 + 5500 - 38500 = 7000 computed from the two 39500 ms phases, the cast time 2500 ms and the 3000 ms amplitude); the stated 3000 ms is read only inside the cast of the treatment phase. No expectation changed.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 805854,
+      "name": "Crown of Power: Melt Reality ticks every 3 s (max interval)",
+      "kind": "metric_delta",
+      "variant": "crown_interval_max",
+      "label_suffix": "crown_interval_max",
+      "quote": "Increases the tick rate of Melt Reality by $s1%.",
+      "trigger_spell": 572835,
+      "gate_spell": 805854,
+      "target": "dummy",
+      "metric": "event_interval_max_ms",
+      "fields": {
+        "spell": 572835,
+        "stream": "spell_damage",
+        "target": "dummy",
+        "since_spell": 572835
+      },
+      "before_expected": 4000,
+      "expected": 3000,
+      "tolerance": 100,
+      "wait_ms": 39500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "805854 Effect[0] -25 % amplitude ($s1) on Melt Reality 572835 (cast 2500 ms, DurationIndex 36000 ms, amplitude 4000; melt_ticks 9 ticks): every interval between Melt Reality ticks on the dummy, max of them: 4000 ms without the talent, 3000 with it. Author change: since_spell 572835 added to the read: without it the interval metric also spans the gap between the last before-phase tick and the first after-phase tick (measured max 7016 / 6991 ms in both runs of d2b3 = 40000 + 5500 - 38500 = 7000 computed from the two 39500 ms phases, the cast time 2500 ms and the 3000 ms amplitude); the stated 3000 ms is read only inside the cast of the treatment phase. No expectation changed.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806302,
+      "name": "Shimmering Shard: Aeon of Renewal grants Shimmer for 20 s (held at 19000 ms)",
+      "kind": "metric_delta",
+      "variant": "shimmer_lasts_held",
+      "label_suffix": "shimmer_lasts_held",
+      "quote": "and healing for $806303d,",
+      "trigger_spell": 806290,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 806303,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19000,
+      "game_time": {
+        "after": [
+          18850,
+          19250
+        ]
+      },
+      "gate_spell": 806302,
+      "expire_ms": 500,
+      "learn": [
+        806290
+      ],
+      "cast_power": 1376,
+      "observe_source": "chronomancer_talent_casts (AscensionChronomancerTalents.cpp:461-464): an Aeon activation (806290, instant) with Shimmering Shard 806302 casts Shimmer 806303 (DurationIndex 18 = 20000 ms, $806303d, StackAmount 3) on the caster. Read 19000 ms after the trigger cast starts: without the gate the effect ends about 0 ms after it (reads 0), with the gate about 20000 ms (reads 1). The held and gone pair brackets the treatment end in (19000, 21000] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806302,
+      "name": "Shimmering Shard: Aeon of Renewal grants Shimmer for 20 s (gone at 21000 ms)",
+      "kind": "metric_delta",
+      "variant": "shimmer_lasts_gone",
+      "label_suffix": "shimmer_lasts_gone",
+      "quote": "and healing for $806303d,",
+      "trigger_spell": 806290,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 806303,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 21000,
+      "game_time": {
+        "after": [
+          20750,
+          21300
+        ]
+      },
+      "gate_spell": 806302,
+      "expire_ms": 500,
+      "learn": [
+        806290
+      ],
+      "cast_power": 1376,
+      "observe_source": "chronomancer_talent_casts (AscensionChronomancerTalents.cpp:461-464): an Aeon activation (806290, instant) with Shimmering Shard 806302 casts Shimmer 806303 (DurationIndex 18 = 20000 ms, $806303d, StackAmount 3) on the caster. Read 21000 ms after the trigger cast starts: without the gate the effect ends about 0 ms after it (reads 0), with the gate about 20000 ms (reads 0). The held and gone pair brackets the treatment end in (19000, 21000] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
       "spell": 300873,
       "name": "Infinity Stone: a grouped ally gains 3% crit",
       "kind": "metric_delta",
