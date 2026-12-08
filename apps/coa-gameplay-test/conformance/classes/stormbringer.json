@@ -24637,6 +24637,533 @@
           "reset_cooldown": false
         }
       ]
+    },
+    {
+      "spell": 578302,
+      "name": "Piercing Lightning 578302 (a dummy with +60 Nature resistance: the resist chance falls from 24 to 12, a penetration of exactly 60)",
+      "kind": "metric_delta",
+      "variant": "nature_resist_exact",
+      "label_suffix": "nature_resist_exact",
+      "quote": "Increases your Nature spell penetration by",
+      "trigger_spell": 60229,
+      "target": "dummy",
+      "cast_in_before": true,
+      "measure_actor": "caster",
+      "metric": "spell_resist_chance",
+      "fields": {
+        "school": 3,
+        "target": "dummy"
+      },
+      "before_expected": 24.0,
+      "expected": 12.0,
+      "tolerance": 0.05,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_spell": 578302,
+      "observe_source": "Piercing Lightning 578302 Effect[0] aura 123 MOD_TARGET_RESISTANCE misc 127 BasePoints -21, EffectRealPointsPerLevel -1, DieSides 1, SpellLevel 20: SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517) gives -21 + (60 - 20) x -1 + 1 = -60 at level 60, a penetration of exactly 60 ($m1 negated). The dummy is a level 60 creature with a linear resistance of 60 (Unit.cpp:2656-2670, CoA.MonsterResistance PerLevel 1, PerPercent 5) plus Nature Resistance 10599 (aura 143 MOD_RESISTANCE_EXCLUSIVE misc 8, BasePoints 59 + 1 = 60) set on it: 120 resistance, a resist chance of 120 / 5 = 24% before the learn and (120 - 60) / 5 = 12% after it (the cap is 75%, CoA.MonsterResistance.MaxReductionPct). The first entry nature_resist reads a clamp at 0; this one reads the exact amount. Read around a real timed self cast of Greatness 60229 before and after a real learn of the passive.",
+      "phase_auras": [
+        [
+          10599,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705667,
+      "quote": "Increases the spell power scaling of",
+      "observe_spell": 501395,
+      "name": "Invoking Storms 705667 (Call Lightning spell power term +15 percent: slope 1.15 per spell power point)",
+      "variant": "call_sp",
+      "label_suffix": "call_sp",
+      "expected": 1.15,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        501395,
+        705667
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 1.15,
+        "source": "Call Lightning 501395 tooltip coefficient 1.0 x (1 + 15/100) from 705667 Effect[0] aura 108 ADD_PCT_MODIFIER misc 41 BasePoints 14 + 1",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Invoking Storms 705667 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 41 (SPELLMOD_BONUS_MULTIPLIER) +15% on Call Lightning (501395), whose tooltip states $spn*1. The talent is learned in both arms; two Nature spell powers at one level (QA Test +1000 SP 10030 Effect[0] set to 1000 in the control arm and 3000 in the treatment arm, spell_power school 3 read before every cast); the per-hit difference is the coefficient 1.15 x the read difference x the damage-done factor (spell_damage_done probe of the spell, which carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial. The base slope 1 of the same spell is the sp_slope entry of 501395."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705667,
+      "quote": "Increases the spell power scaling of",
+      "observe_spell": 567520,
+      "name": "Invoking Storms 705667 (Arm of Thorim spell power term +15 percent: slope 1.38 per spell power point)",
+      "variant": "arm_sp",
+      "label_suffix": "arm_sp",
+      "expected": 1.38,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        567520,
+        705667
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 1.38,
+        "source": "Arm of Thorim 567520 tooltip coefficient 1.2 x (1 + 15/100) from 705667 Effect[0] aura 108 ADD_PCT_MODIFIER misc 41 BasePoints 14 + 1",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Invoking Storms 705667 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 41 (SPELLMOD_BONUS_MULTIPLIER) +15% on Arm of Thorim (567520), whose tooltip states $spn*1.2. The talent is learned in both arms; two Nature spell powers at one level (QA Test +1000 SP 10030 Effect[0] set to 1000 in the control arm and 3000 in the treatment arm, spell_power school 3 read before every cast); the per-hit difference is the coefficient 1.38 x the read difference x the damage-done factor (spell_damage_done probe of the spell, which carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial. The base slope 1.2 of the same spell is the sp_slope entry of 567520."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707793,
+      "quote": "Increases the spell power scaling of",
+      "observe_spell": 501395,
+      "name": "Invoking Storms 707793 (Call Lightning spell power term +30 percent: slope 1.3 per spell power point)",
+      "variant": "call_sp",
+      "label_suffix": "call_sp",
+      "expected": 1.3,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        501395,
+        707793
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 1.3,
+        "source": "Call Lightning 501395 tooltip coefficient 1.0 x (1 + 30/100) from 707793 Effect[0] aura 108 ADD_PCT_MODIFIER misc 41 BasePoints 29 + 1",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Invoking Storms 707793 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 41 (SPELLMOD_BONUS_MULTIPLIER) +30% on Call Lightning (501395), whose tooltip states $spn*1. The talent is learned in both arms; two Nature spell powers at one level (QA Test +1000 SP 10030 Effect[0] set to 1000 in the control arm and 3000 in the treatment arm, spell_power school 3 read before every cast); the per-hit difference is the coefficient 1.3 x the read difference x the damage-done factor (spell_damage_done probe of the spell, which carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial. The base slope 1 of the same spell is the sp_slope entry of 501395."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707793,
+      "quote": "Increases the spell power scaling of",
+      "observe_spell": 567520,
+      "name": "Invoking Storms 707793 (Arm of Thorim spell power term +30 percent: slope 1.56 per spell power point)",
+      "variant": "arm_sp",
+      "label_suffix": "arm_sp",
+      "expected": 1.56,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        567520,
+        707793
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 1.56,
+        "source": "Arm of Thorim 567520 tooltip coefficient 1.2 x (1 + 30/100) from 707793 Effect[0] aura 108 ADD_PCT_MODIFIER misc 41 BasePoints 29 + 1",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Invoking Storms 707793 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 41 (SPELLMOD_BONUS_MULTIPLIER) +30% on Arm of Thorim (567520), whose tooltip states $spn*1.2. The talent is learned in both arms; two Nature spell powers at one level (QA Test +1000 SP 10030 Effect[0] set to 1000 in the control arm and 3000 in the treatment arm, spell_power school 3 read before every cast); the per-hit difference is the coefficient 1.56 x the read difference x the damage-done factor (spell_damage_done probe of the spell, which carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial. The base slope 1.2 of the same spell is the sp_slope entry of 567520."
+    },
+    {
+      "spell": 801869,
+      "name": "Titanstorm 801869 (Electrocute takes exactly 1.5 s off the Arm of Thorim cooldown)",
+      "kind": "metric_delta",
+      "variant": "arm_cut_el_ms",
+      "label_suffix": "arm_cut_el_ms",
+      "quote": "now reduces the cooldown of",
+      "trigger_spell": 501428,
+      "setup_casts": [
+        567520
+      ],
+      "setup_wait_ms": 1600,
+      "gate_spell": 801869,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804592,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 567520
+      },
+      "before_expected": 19000,
+      "expected": 17500,
+      "tolerance": 400,
+      "wait_ms": 400,
+      "expire_ms": 25000,
+      "observe_source": "Titanstorm 801869 Effect[0] PROC_TRIGGER_SPELL 801854 (ProcFlags 327680); 801854 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN MiscValue 801847 (Arm of Thorim chain, RecoveryTime 20000) and Effect[1] MiscValue 560030 (Lightning Cage, RecoveryTime 180000), BasePoints -1501 + 0 = -1500 ms ($/1000;801854S1 = 1.5 s). Arm of Thorim is cast (cast time about 1.0 s at Static 1), Electrocute 1.6 s after the Arm cast starts (Electrocutioner 804592 lifts the health gate), the remaining Arm cooldown is read 0.4 s later: 20000 - (2000 - 1022) = about 19000 ms without the passive, about 17500 ms with it learned between the phases; tolerance 400 excludes the 0 and 3000 ms cuts."
+    },
+    {
+      "spell": 801869,
+      "name": "Titanstorm 801869 (Electrocute takes exactly 1.5 s off the Lightning Cage cooldown)",
+      "kind": "metric_delta",
+      "variant": "cage_cut_el_ms",
+      "label_suffix": "cage_cut_el_ms",
+      "quote": "now reduces the cooldown of",
+      "trigger_spell": 501428,
+      "setup_casts": [
+        560030
+      ],
+      "setup_wait_ms": 1600,
+      "gate_spell": 801869,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804592,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 560030
+      },
+      "before_expected": 178000,
+      "expected": 176500,
+      "tolerance": 400,
+      "wait_ms": 400,
+      "expire_ms": 25000,
+      "observe_source": "Titanstorm 801869 Effect[0] PROC_TRIGGER_SPELL 801854 (ProcFlags 327680); 801854 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN MiscValue 801847 (Arm of Thorim chain, RecoveryTime 20000) and Effect[1] MiscValue 560030 (Lightning Cage, RecoveryTime 180000), BasePoints -1501 + 0 = -1500 ms ($/1000;801854S1 = 1.5 s). Lightning Cage is cast (instant), Electrocute 1.6 s later, the remaining Cage cooldown is read 0.4 s after that: 180000 - 2000 = about 178000 ms without the passive, about 176500 ms with it; tolerance 400 excludes the 0 and 3000 ms cuts."
+    },
+    {
+      "spell": 801869,
+      "name": "Titanstorm 801869 (Call Lightning takes exactly 1.5 s off the Arm of Thorim cooldown)",
+      "kind": "metric_delta",
+      "variant": "arm_cut_cl_ms",
+      "label_suffix": "arm_cut_cl_ms",
+      "quote": "now reduces the cooldown of",
+      "trigger_spell": 501395,
+      "setup_casts": [
+        567520,
+        560030
+      ],
+      "setup_wait_ms": 1600,
+      "gate_spell": 801869,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 567520
+      },
+      "before_expected": 14300,
+      "expected": 12800,
+      "tolerance": 400,
+      "wait_ms": 3500,
+      "expire_ms": 25000,
+      "observe_source": "Titanstorm 801869 Effect[0] PROC_TRIGGER_SPELL 801854 (ProcFlags 327680); 801854 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN MiscValue 801847 (Arm of Thorim chain, RecoveryTime 20000) and Effect[1] MiscValue 560030 (Lightning Cage, RecoveryTime 180000), BasePoints -1501 + 0 = -1500 ms ($/1000;801854S1 = 1.5 s). Arm of Thorim is cast at Static 1 (1.6 s wait), Lightning Cage is cast (+50 Static, the cost of Call Lightning, 1.6 s wait), Call Lightning is cast and the remaining Arm cooldown is read 3.5 s after its cast starts: 20000 - (6700 - 1022) = about 14300 ms without the passive, about 12800 ms with it; tolerance 400 excludes the 0 and 3000 ms cuts."
+    },
+    {
+      "spell": 801869,
+      "name": "Titanstorm 801869 (Call Lightning takes exactly 1.5 s off the Lightning Cage cooldown)",
+      "kind": "metric_delta",
+      "variant": "cage_cut_cl_ms",
+      "label_suffix": "cage_cut_cl_ms",
+      "quote": "now reduces the cooldown of",
+      "trigger_spell": 501395,
+      "setup_casts": [
+        567520,
+        560030
+      ],
+      "setup_wait_ms": 1600,
+      "gate_spell": 801869,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 560030
+      },
+      "before_expected": 174900,
+      "expected": 173400,
+      "tolerance": 400,
+      "wait_ms": 3500,
+      "expire_ms": 25000,
+      "observe_source": "Titanstorm 801869 Effect[0] PROC_TRIGGER_SPELL 801854 (ProcFlags 327680); 801854 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN MiscValue 801847 (Arm of Thorim chain, RecoveryTime 20000) and Effect[1] MiscValue 560030 (Lightning Cage, RecoveryTime 180000), BasePoints -1501 + 0 = -1500 ms ($/1000;801854S1 = 1.5 s). Same sequence as arm_cut_cl_ms, reading the remaining Lightning Cage cooldown: 180000 - (6700 - 1600) = about 174900 ms without the passive, about 173400 ms with it; tolerance 400 excludes the 0 and 3000 ms cuts."
     }
   ],
   "player_observations": [],
