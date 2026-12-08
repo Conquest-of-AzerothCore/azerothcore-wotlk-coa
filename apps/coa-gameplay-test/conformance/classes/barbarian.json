@@ -350,6 +350,27 @@
       "trial_attempts_reason": "Legacy of the Amani procs on 25% of the Spear hits (ProcChance 25), so about one scheduled cast in four yields a strike to measure",
       "dummy_distance": 15,
       "observe_source": "EffectTriggerSpell[0] of 706804 is 707660; the handler casts 707660 at the target with 40% of the event damage (AscensionBarbarianEvents.cpp:305-307); $s1 = 40 (Effect[0] BasePoints of 706804). 707660 ignores armor, crit and modifiers by code (AscensionBarbarianCompletion.cpp:175-181), so its hit is 0.40 of the Spear hit that rolled it."
+    },
+    {
+      "aura": 705158,
+      "effect": 0,
+      "kind": "magnitude_ratio",
+      "name": "Frostbite (Breath of The North bleeds for 30% of its damage)",
+      "tooltip": "Breath of The North now causes the target to bleed for an additional 30% of its damage over $300870d.",
+      "trigger": {
+        "action": "cast",
+        "spell": 802391,
+        "target": "dummy"
+      },
+      "trigger_text": "Breath of The North",
+      "trigger_spell_text": "Breath of The North 802391 (CasterAuraSpell 806055)",
+      "trigger_metric": "spell_damage_total",
+      "observe_spell": 300870,
+      "observe_metric": "spell_damage_total",
+      "expected_ratio": 0.3,
+      "per_trigger_text": "bleed for an additional 30% of its damage",
+      "dummy_distance": 5,
+      "observe_source": "AscensionBarbarianEvents.cpp:202 (705158 passes Breath hits) and :318 Bleed(300870, 30%); 300870 periodic amplitude 2000, DurationIndex 32 = 6000 ms (c0 300870 d 6000). Ratio of the 300870 total to the Breath hit = 0.30 (tooltip). Fixture: 806055 Empty Tankard (CasterAuraSpell of 802391)."
     }
   ],
   "talent_modifiers": [],
@@ -16083,6 +16104,810 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "705235 Effect[0] aura 286 SPELL_AURA_ABILITY_PERIODIC_CRIT, EffectSpellClassMask word 2 65536, matches Born in Blood 560521 (family 18, SpellFamilyFlags[2] 65536, Effect[0] aura 8 PERIODIC_HEAL, DmgClass 1, SchoolMask 1; Spell.dbc). Fix F-bb-22 (ADR barbarian 0025): the tick takes the caster's melee critical strike chance (PLAYER_CRIT_PERCENTAGE, the BASE_ATTACK field the engine picks for aura 286; the tooltip names no stat, mentor reading M-12-1). Forced melee crit rating (force_crit melee): the chance is 0 before the learn and above 100% after, so 0 of 4 and 5 of 5 heals are critical with no sampled roll."
+    },
+    {
+      "spell": 560517,
+      "name": "Skullseeker (critical strike chance +25 above 80% health)",
+      "kind": "metric_delta",
+      "variant": "above",
+      "label_suffix": "above",
+      "quote": "Increases your critical strike chance against enemies above 80% health by $s1%.",
+      "trigger_spell": 501034,
+      "gate_spell": 560517,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 501034,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "tolerance": 0.05,
+      "cast_in_before": false,
+      "phase_target_health_pct": [
+        99,
+        81
+      ],
+      "expected_gain": 25,
+      "observe_source": "560517 Effect aura 112 +25 crit ($s1 = 25, c0 readback ok); condition row AscensionConditionalCombatData.h:28 (selector 21010, condition 28 = target above 80% health); Smash 501034 with phase aura 705213. Read as spell_taken_crit_chance (the target-side native path that holds the conditional modifier, Unit.cpp:10778; Felsworn 802180 precedent); spell_done_crit_chance_scripted reads 0 for this mechanism."
+    },
+    {
+      "spell": 560517,
+      "name": "Skullseeker (no bonus at or below 80% health)",
+      "kind": "metric_delta",
+      "variant": "below",
+      "label_suffix": "below",
+      "quote": "Increases your critical strike chance against enemies above 80% health by $s1%.",
+      "trigger_spell": 501034,
+      "gate_spell": 560517,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 501034,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0.05,
+      "cast_in_before": false,
+      "phase_target_health_pct": [
+        99,
+        79
+      ],
+      "expected_gain": 0,
+      "observe_source": "Same row (AscensionConditionalCombatData.h:28): target below 80% health, gain 0 (zero arm of the partnered contrast). Read as spell_taken_crit_chance (the target-side native path that holds the conditional modifier, Unit.cpp:10778; Felsworn 802180 precedent); spell_done_crit_chance_scripted reads 0 for this mechanism."
+    },
+    {
+      "spell": 560564,
+      "name": "You Want Axe? (an emptied Berserker Axe casts again after an enraged Spear)",
+      "kind": "metric_delta",
+      "variant": "axe_recast",
+      "label_suffix": "axe_recast",
+      "quote": "While enraged, casting Spears now refreshes 3 charges of Berserker Axe",
+      "trigger_spell": 503413,
+      "gate_spell": 560564,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        503413,
+        503413,
+        503413,
+        560558
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503413
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionBarbarianCompletion.cpp:559 (Spear + Enraged + 560564 casts 804341 and RestoreSpellChargeCategory(60, 3)); 503413 Berserker Axe has 3 native charges (existing refresh_charges entry). Three axe casts empty the charges; an enraged Barbed Spear 560558 refills them, so a fourth axe cast goes (spell_go_count 1) only with 560564 learned. Read as the result of the fourth Berserker Axe cast: spell_go_count is cumulative across both phases and counts the setup casts, so the result code is read instead: SPELL_FAILED_NOT_READY 67 with the three charges spent, 0 (cast accepted) once the enraged Barbed Spear 560558 has refreshed them."
+    },
+    {
+      "spell": 560880,
+      "name": "To The Bone (Guts Spilled crit chance +10)",
+      "kind": "metric_delta",
+      "variant": "guts_crit",
+      "label_suffix": "guts_crit",
+      "quote": "Increases the critical strike chance of Guts Spilled by $s2%",
+      "trigger_spell": 520577,
+      "gate_spell": 560880,
+      "target": "dummy",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 520577,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.05,
+      "cast_in_before": false,
+      "observe_source": "560880 Effect[1] flat crit modifier +10 on Guts Spilled 520577 ($s2 = 10, c0 readback ok)."
+    },
+    {
+      "spell": 560880,
+      "name": "To The Bone (Guts Spilled applies Break)",
+      "kind": "metric_delta",
+      "variant": "applies_break",
+      "label_suffix": "applies_break",
+      "quote": "and it now applies Break to the target",
+      "trigger_spell": 520577,
+      "gate_spell": 560880,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "wait_ms": 500,
+      "expire_ms": 31000,
+      "metric": "aura",
+      "fields": {
+        "spell": 561019
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionBarbarianEvents.cpp:180 (560880 passes direct hits of 520577) and :256-259 (casts 561019, twice on a crit)."
+    },
+    {
+      "spell": 560880,
+      "name": "To The Bone (two Break stacks reduce the dummy's armor by 8%, 4% each)",
+      "kind": "metric_delta",
+      "variant": "break_armor",
+      "label_suffix": "break_armor",
+      "quote": "it now applies Break to the target and critically striking with it will apply an additional stack.@s:560934:0@",
+      "trigger_spell": 520577,
+      "gate_spell": 560880,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "wait_ms": 500,
+      "expire_ms": 31000,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 528,
+      "expected": 485.76,
+      "expected_ratio": 0.92,
+      "tolerance": 0.005,
+      "void_on_cast_failure": true,
+      "observe_source": "561019 Effect[0] armor -4% ($561019s1 = -4, c0 ok); dummy armor 528 (561326 Guardian 705336 shape) x 0.96 = 506.88. Fixture: the +10% crit chance of 560880 doubles a stack on 10% of the casts (read 485 = 528 x 0.92 in one run of fin1), so the read forces the ranged crit: two stacks (crit_two_stacks) of 4% each give 528 x 0.92 = 485.76.",
+      "force_crit": "ranged"
+    },
+    {
+      "spell": 560880,
+      "name": "To The Bone (Break lasts 30 s)",
+      "kind": "metric_delta",
+      "variant": "break_expiry",
+      "label_suffix": "break_expiry",
+      "quote": "it now applies Break to the target and critically striking with it will apply an additional stack.@s:560934:0@",
+      "trigger_spell": 520577,
+      "gate_spell": 560880,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 561019
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 29000,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          28500,
+          29700
+        ],
+        "expired": [
+          30300,
+          31500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$561019d = 30000 ms (c0 readback 561019 d 30000); aura held at 29 s, gone at 30.3-31.5 s (game time)."
+    },
+    {
+      "spell": 560880,
+      "name": "To The Bone (a critical Guts Spilled applies two stacks)",
+      "kind": "metric_delta",
+      "variant": "crit_two_stacks",
+      "label_suffix": "crit_two_stacks",
+      "quote": "and critically striking with it will apply an additional stack.",
+      "trigger_spell": 520577,
+      "gate_spell": 560880,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "wait_ms": 500,
+      "expire_ms": 31000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561019
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionBarbarianEvents.cpp:256-259: a critical Guts Spilled casts 561019 twice (tooltip: critically striking applies an additional stack). Fixture: Guts Spilled 520577 is a ranged spell (DmgClass 3), so the forced critical uses the ranged rating (melee force left it non-critical)."
+    },
+    {
+      "spell": 560880,
+      "name": "break_cap",
+      "kind": "metric_delta",
+      "variant": "break_cap",
+      "label_suffix": "break_cap",
+      "quote": "@s:560934:0@",
+      "trigger_spell": 520577,
+      "gate_spell": 560880,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "force_crit": "ranged",
+      "phase_auras": [
+        [
+          561019,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561019
+      },
+      "before_expected": 4,
+      "expected": 5,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 31000,
+      "void_on_cast_failure": true,
+      "observe_source": "561019 StackAmount 5 ($561019u = 5, c0 ok): 4 preset stacks + 2 from a forced-crit Guts Spilled read 5, not 6. Fixture: Guts Spilled 520577 is a ranged spell (DmgClass 3), so the forced critical uses the ranged rating (melee force left it non-critical)."
+    },
+    {
+      "spell": 561326,
+      "name": "Battering Ram (armor penetration +10% with a two-handed weapon)",
+      "kind": "hit_ratio",
+      "variant": "armor_penetration",
+      "label_suffix": "armor_penetration",
+      "quote": "Your melee attacks bypass $s1% of enemy armor while a two-handed weapon is equipped.",
+      "expected": 1.0345,
+      "observe_spell": 501034,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          561326
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 5,
+      "expected_source": "561326 Effect[0] aura 227 PERIODIC_TRIGGER_SPELL_WITH_VALUE BasePoints 9 + 1 = 10 ($s1), amplitude 10000, trigger 561362 (aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT). Engine rule as Guardian Mace Training 705336: dummy armor 528 + 5000 (Lesser Armor 673) = 5528, C = 5500, cap (5528+5500)/3 = 3676, 10% removed = 367.6; ratio 11028 / 10660.4 = 1.0345. Default set Brutality (two-handed). Fixture: void_on_cast_failure removed (the off-hand companion cast is refused 27 in every Smash, as in C2-B1 300879)."
+    },
+    {
+      "spell": 681063,
+      "name": "Reckful (Smash 30% chance to not trigger a cooldown)",
+      "kind": "cooldown_reset_rate",
+      "label_suffix": "smash_reset_rate",
+      "quote": "Your Smash now has a $h% chance to not trigger a cooldown.",
+      "talent": 681063,
+      "trigger_spell": 501034,
+      "reset_spell": 501034,
+      "chance_pct": 30,
+      "trial_casts": true,
+      "reset_between_attempts": true,
+      "cast_power": 100,
+      "control_casts": 50,
+      "casts": 1550,
+      "parts": 19,
+      "cast_wait_ms": 2200,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "variant": "smash_reset_rate",
+      "radius_reason": "681063 ProcChance 30 ($h) (Spell.dbc); AscensionBarbarianCompletion.cpp:581-586 roll_chance_i(30) then RemoveSpellCooldown on Smash; Smash 501034 RecoveryTime 3000. Bloodmage 704659 shape.",
+      "attempt_auras": [
+        {
+          "spell": 705213,
+          "stacks": 1,
+          "source": "precondition fixture: Smash 501034 requires the Enraged state (refused 22 without it, C2-B1 573256)"
+        }
+      ]
+    },
+    {
+      "spell": 705162,
+      "name": "crit_held",
+      "kind": "metric_delta",
+      "variant": "crit_held",
+      "label_suffix": "crit_held",
+      "quote": "Critical strikes extend the duration of the buff by $/1000;573259s1 sec.",
+      "trigger_spell": 560558,
+      "gate_spell": 705162,
+      "setup_casts": [
+        501062
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560946
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 19000,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          18950,
+          19300
+        ],
+        "expired": [
+          19850,
+          20200
+        ]
+      },
+      "observe_source": "560946 DurationIndex 18 = 20000 ms; 573259 Effect[0] +1000 ms (Spell.dbc). Buff from Ancestral Roar 501062 at -1.6 s; forced-crit Barbed Spear at 0 -> ends at 19.4 s with the extension, 18.4 s without. Read held at 18.7-19.05 s, gone at 19.6-19.95 s. Unverified: game_time counts from the trigger cast. Fixture: read windows moved to 19.0-19.3 s and 19.85-20.2 s after the trigger: the Roar buff (20 s) was cast about 1.2-1.6 s of game time before the trigger, so without the extension it ends at 18.4-18.8 s and with +1 s at 19.4-19.8 s; 19.0-19.3 s discriminates both. The before phase casts only the Roar (trigger_only_after): 705162 is learned from the start, so the before reading is the unextended 20 s buff already ended.",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 705162,
+      "name": "plain_ends",
+      "kind": "metric_delta",
+      "variant": "plain_ends",
+      "label_suffix": "plain_ends",
+      "quote": "Critical strikes extend the duration of the buff by $/1000;573259s1 sec.",
+      "trigger_spell": 501062,
+      "gate_spell": 705162,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560946
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 19700,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          19600,
+          19950
+        ],
+        "expired": [
+          20300,
+          20650
+        ]
+      },
+      "observe_source": "Control: 560946 DurationIndex 18 = 20000 ms without a crit: held at 19.6-19.95 s, gone at 20.3-20.65 s."
+    },
+    {
+      "spell": 705214,
+      "name": "Hodir's Revenge (enemies hit by Frozen Tankard take +50% damage from you)",
+      "kind": "hit_ratio",
+      "variant": "tankard_vuln",
+      "label_suffix": "tankard_vuln",
+      "quote": "Enemies damaged by your Frozen Tankard now take $560125s1% increased damage from you for $560125d.",
+      "expected": 1.5,
+      "observe_spell": 501034,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 807809,
+            "target": "dummy"
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "learn": [
+          705214
+        ],
+        "casts": [
+          {
+            "spell": 807809,
+            "target": "dummy"
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 83,
+      "parts": 4,
+      "expected_source": "705214 triggers 560125 aura 271 MOD_DAMAGE_FROM_CASTER +50% ($560125s1 = 50, c0 ok), all-schools mask by ApplyContracts (AscensionBarbarianCompletion.cpp); AscensionBarbarianEvents.cpp:217, :319. Non-critical Smash 501034 hits after Frozen Tankard 807809 (rank at 60, AscensionSpellProgressionData.h:153) on the dummy, without and with 705214. Fixture: void_on_cast_failure removed (the off-hand companion cast is refused 27 in every Smash, as in C2-B1 300879)."
+    },
+    {
+      "spell": 705214,
+      "name": "Hodir's Revenge (560125 lasts 6 s)",
+      "kind": "metric_delta",
+      "variant": "vuln_expiry",
+      "label_suffix": "vuln_expiry",
+      "quote": "Enemies damaged by your Frozen Tankard now take $560125s1% increased damage from you for $560125d.",
+      "trigger_spell": 807809,
+      "gate_spell": 705214,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 560125
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5500,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5400,
+          5900
+        ],
+        "expired": [
+          6100,
+          6600
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$560125d = 6000 ms (c0 readback 560125 d 6000): held 5.4-5.9 s, gone 6.1-6.6 s after Frozen Tankard 807809."
+    },
+    {
+      "spell": 705227,
+      "name": "damage_572614",
+      "kind": "hit_ratio",
+      "variant": "damage_572614",
+      "label_suffix": "damage_572614",
+      "quote": "Increases the damage of Throw Weapon, Gutspiller, and Guts Spilled by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 572614,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705227
+        ]
+      },
+      "critical": false,
+      "trials": 65,
+      "void_on_cast_failure": true,
+      "expected_source": "705227 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 9 + 1 = 10% ($s1, c0 ok) on Throw Weapon 572614. Fixture: the dummy stands at 15 yd (Throw Weapon is refused 128 at 3 yd).",
+      "dummy_distance": 15,
+      "parts": 6
+    },
+    {
+      "spell": 705227,
+      "name": "damage_520577",
+      "kind": "hit_ratio",
+      "variant": "damage_520577",
+      "label_suffix": "damage_520577",
+      "quote": "Increases the damage of Throw Weapon, Gutspiller, and Guts Spilled by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 520577,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705227
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "705227 Effect[0] +10% ($s1) on Guts Spilled 520577."
+    },
+    {
+      "spell": 805835,
+      "name": "Vital Spirit (Spirit of Bloodshed reaches a dummy at 15 yd)",
+      "kind": "metric_delta",
+      "variant": "radius_extended",
+      "label_suffix": "radius_extended",
+      "quote": "Increases the range of your Spirit spells by $s1 yds.",
+      "trigger_spell": 712468,
+      "gate_spell": 805835,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 712681
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "805835 Effect misc 6 (radius) +10 on Spirit spells (family [0] 65536: 712467, 707764, 712468, 712681); SpellRadius 45/13 = 10 yd -> 20 yd. Dummy at 15 yd reached only with the learn. Fixture: the dummy is held at 30%/29% health (712681 carries TargetAuraState 13, target below 35% health) and the aura is read within its 1.5 s duration.",
+      "phase_target_health_pct": [
+        30,
+        29
+      ]
+    },
+    {
+      "spell": 805835,
+      "name": "Vital Spirit (Spirit of Bloodshed does not reach a dummy at 26 yd)",
+      "kind": "metric_delta",
+      "variant": "radius_capped",
+      "label_suffix": "radius_capped",
+      "quote": "Increases the range of your Spirit spells by $s1 yds.",
+      "trigger_spell": 712468,
+      "gate_spell": 805835,
+      "target": "dummy",
+      "dummy_distance": 26,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 712681
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Same: 26 yd is beyond 10 + 10 yd, no aura in either arm. Fixture: the area test adds the dummy combat reach (a dummy at 12 yd is hit at the base 10 yd radius, at 15 yd it is not, so the reach is below 5 yd): 26 yd lies beyond 20 yd plus any such reach. Fixture: the dummy is held at 30%/29% health (712681 carries TargetAuraState 13, target below 35% health) and the aura is read within its 1.5 s duration.",
+      "phase_target_health_pct": [
+        30,
+        29
+      ]
+    },
+    {
+      "spell": 850043,
+      "kind": "hit_ratio",
+      "name": "Killing Spree (attack power term 0.3)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "quote": "Charge at an enemy, dealing ${$m2+0+$AP*0.3} Physical damage.",
+      "expected": 0.3,
+      "observe_spell": 850022,
+      "cast_spell": 850043,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "relocate_before_cast": {
+        "dx": -10
+      },
+      "dummy_distance": 12,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            850025,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            850025,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.3,
+        "source": "tooltip ${$m2+0+$AP*0.3} of Killing Spree 850043"
+      },
+      "expected_source": "850043 Effect[1] ${$m2+0+$AP*0.3} (tooltip): slope 0.30 damage per attack power between AP fixtures 1000 and 3000 (10031 aura amounts); 850025 set so the charge is allowed (CasterAuraSpell); damage spell 850022."
+    },
+    {
+      "spell": 850043,
+      "name": "Killing Spree (refused without Ready to Kill, accepted with it)",
+      "kind": "caster_aura_gate",
+      "quote": "Can only be used within $850025d of scoring a killing blow or applying Born in Blood.",
+      "observe_source": "850043 CasterAuraSpell 850025 (Ready to Kill, Spell.dbc, sha 4e4ed9ba): caster_aura_gate attempts 850043 without the aura (SPELL_FAILED_CASTER_AURASTATE 22, Spell.cpp:5967-5968) and with it set (accepted). Fixture: metric_delta sets the CasterAuraSpell of its trigger before every cast, so the gate arm is this kind; ready_expiry shows Born in Blood 560521 applying it."
+    },
+    {
+      "spell": 850043,
+      "name": "Killing Spree (Ready to Kill holds 5.7 s, ended 6.3 s after Born in Blood)",
+      "kind": "metric_delta",
+      "variant": "ready_expiry",
+      "label_suffix": "ready_expiry",
+      "quote": "Can only be used within $850025d of scoring a killing blow or applying Born in Blood.",
+      "trigger_spell": 560521,
+      "target": "caster",
+      "measure_actor": "caster",
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 850025
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5700,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5600,
+          5950
+        ],
+        "expired": [
+          6200,
+          6550
+        ]
+      },
+      "observe_source": "$850025d = 6000 ms (c0 readback 850025 d 6000): held 5.6-5.95 s, gone 6.2-6.55 s after Born in Blood."
     }
   ],
   "player_observations": [],
