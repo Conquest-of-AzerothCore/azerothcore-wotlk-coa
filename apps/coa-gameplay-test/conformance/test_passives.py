@@ -1324,6 +1324,12 @@ class CodeRankChainTargetTest(unittest.TestCase):
         self.assertEqual(reached_ranks(self.ECHO_OF_NOZDORMU_RANKS | {self.ECHO_HELPER}, 60, chains),
                          {567590, self.ECHO_HELPER})
 
+    def test_the_spells_triggered_by_chained_cast_ranks_follow_the_character_level(self):
+        arcane_missiles = ((5143, ((5144, 16),)),)
+        self.assertEqual(class_level_ranks({7268, 7269}, 60, arcane_missiles), [7269])
+        self.assertEqual(class_level_ranks({7268, 7269}, 10, arcane_missiles), [7268])
+        self.assertEqual(class_level_ranks({7268, 7269}, 60), [7268, 7269])
+
     def test_without_the_class_file_chain_every_echo_of_nozdormu_rank_stays_a_target(self):
         self.assertEqual(class_level_ranks(self.ECHO_OF_NOZDORMU_RANKS, 60), sorted(self.ECHO_OF_NOZDORMU_RANKS))
         self.assertEqual(class_code_chains(load_class_file(19)), ())

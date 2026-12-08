@@ -88,13 +88,13 @@ def code_rank_chains(dbc_dir: Path, class_file: dict | None) -> dict[int, list[t
     entries = (class_file or {}).get(CODE_RANK_CHAINS, [])
     if not entries:
         return {}
-    rank_ids = {rank for entry in entries for rank in entry.get('ranks', []) if isinstance(rank, int)}
+    rank_ids = {rank for entry in entries for rank in entry.get('ranks', []) if type(rank) is int}
     levels = rows_by_identity(dataset(Path(dbc_dir)), 'Spell', rank_ids, ['SpellLevel'])
     chains: dict[int, list[tuple[int, int]]] = {}
     declared: set[int] = set()
     for entry in entries:
         ranks = entry.get('ranks')
-        if (not isinstance(ranks, list) or len(ranks) < 2 or not all(isinstance(rank, int) for rank in ranks)
+        if (not isinstance(ranks, list) or len(ranks) < 2 or not all(type(rank) is int for rank in ranks)
                 or len(set(ranks)) != len(ranks) or entry.get('first') != ranks[0] or not entry.get('citation')):
             raise ValueError(f'{CODE_RANK_CHAINS}: {entry!r} needs "first", two or more distinct "ranks" that start '
                              f'with it, and a "citation"')
@@ -144,8 +144,9 @@ def reached_class_ranks(dbc_dir: Path, progression_header: Path, class_file: dic
     return tuple(sorted(reached.items()))
 
 
-def ranks_above_level(dbc_dir: Path, class_id: int, progression_header: Path, level: int) -> frozenset[int]:
-    chains = progression_chains(dataset(dbc_dir), progression_header, class_id)
+def ranks_above_level(dbc_dir: Path, class_id: int, progression_header: Path, level: int,
+                      code_chains: dict[int, list[tuple[int, int]]] | None = None) -> frozenset[int]:
+    chains = progression_chains(dataset(dbc_dir), progression_header, class_id, code_chains)
     return frozenset(rank for chain in chains.values() for rank, required_level in chain if required_level > level)
 
 

@@ -3,7 +3,8 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
-from classes import PROGRESSION_HEADER, ClassSpell, class_spells, code_rank_chains, progression_chains, table_rows
+from classes import (PROGRESSION_HEADER, ClassSpell, class_spells, code_rank_chains, progression_chains, table_rows,
+                     triggered_chains)
 from hits import creature_fixture
 from kinds import kind_labels
 from procs import entry_proc_label
@@ -300,11 +301,16 @@ def class_code_chains(class_file: dict) -> CodeChains:
                  sorted(code_rank_chains(class_file.get('dbc_dir', DBC_DIR), class_file).items()))
 
 
+@lru_cache(maxsize=None)
 def chained_ranks(code_chains: CodeChains) -> dict[int, tuple[int, tuple[tuple[int, int], ...]]]:
     ranks = progression_ranks(PROGRESSION_HEADER)
     if not code_chains:
         return ranks
     ranks = dict(ranks)
+    casts = {first_spell: list(chain) for first_spell, chain in code_chains}
+    for first_spell, chain in triggered_chains(dataset(DBC_DIR), casts).items():
+        for spell in [first_spell] + [rank for rank, _ in chain]:
+            ranks.setdefault(spell, (first_spell, tuple(chain)))
     for first_spell, chain in code_chains:
         for spell in [first_spell] + [rank for rank, _ in chain]:
             ranks[spell] = (first_spell, chain)

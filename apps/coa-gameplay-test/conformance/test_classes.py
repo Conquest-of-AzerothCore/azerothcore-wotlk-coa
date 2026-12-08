@@ -152,6 +152,11 @@ class FixtureClassSpellTest(unittest.TestCase):
         self.assertEqual(ranks_above_level(self.directory, 19, self.header, 20), {201, 202, 203})
         self.assertEqual(ranks_above_level(self.directory, 20, self.header, 9), {401})
 
+    def test_ranks_above_level_include_the_ranks_a_class_file_chains(self):
+        chains = {100: [(101, 30)]}
+        self.assertEqual(ranks_above_level(self.directory, 19, self.header, 20, chains), {101, 201, 202, 203})
+        self.assertEqual(ranks_above_level(self.directory, 19, self.header, 60, chains), {203})
+
     def test_multi_rank_talent_replacements_of_the_class_chain_from_their_first_rank(self):
         replacements = replacement_header_for(self.header)
         self.assertEqual(talent_replacement_chains(replacements, 22), {500: [(501, 18), (502, 52)]})
@@ -357,6 +362,10 @@ class CodeRankChainTest(unittest.TestCase):
         for entry in invalid:
             with self.subTest(entry=entry), self.assertRaises(ValueError):
                 code_rank_chains(DBC_DIR, self.declared(**entry))
+
+    def test_a_boolean_is_not_a_declared_rank(self):
+        with self.assertRaisesRegex(ValueError, 'two or more distinct "ranks"'):
+            code_rank_chains(DBC_DIR, self.declared(ranks=[ECHO_OF_NOZDORMU_RANKS[0], True]))
 
     def test_a_declared_chain_cannot_take_a_rank_that_a_server_header_chains(self):
         with self.assertRaises(ValueError):
