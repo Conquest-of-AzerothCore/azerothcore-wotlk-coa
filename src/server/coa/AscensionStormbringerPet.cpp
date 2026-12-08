@@ -296,7 +296,7 @@ public:
 
     void OnLoadSpellCustomAttr(SpellInfo* info) override
     {
-        if (info && info->Id == SPELL_FLURRY_DEBUFF && info->SpellFamilyName == 22 &&
+        if (info && info->Id == SPELL_FLURRY_DEBUFF &&
             info->Effects[EFFECT_1].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN)
             info->Effects[EFFECT_1].BasePoints = info->Effects[EFFECT_1].CalcBaseValue(2);
         if (info && info->Id == SPELL_FLURRY_DOT && info->SpellFamilyName == 22)

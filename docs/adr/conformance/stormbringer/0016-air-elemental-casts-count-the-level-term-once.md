@@ -41,3 +41,11 @@ which is summoned at its owner's level, once.
   `stormbringer-flurry-dot-level-term` (7 ticks of 111, then 2219 at +1000 spell power).
 - ADR 0013's amendment carries a correction: the strike's base did not move from the pet's level to the owner's; the
   amendment counted the level term twice.
+
+## Amendment (2026-12-08, ADR 0018)
+
+The Flurry route also lands the curse 807464 on the target, and its Magic damage taken modifier counts on the DoT
+ticks: the reads above (111, 4225, 2219 at +1000) carry the curse's DBC -2%. Under ADR 0018 (+2%) the same ticks read
+116 and 4398 (812 / 30786, 2310 at +1000), a ratio of 1.02 / 0.98. "111 = 109 x 1.019" was therefore a coincidence of
+rounding. The untraced spell-power residue is consistent with a +3% damage-done multiplier on the pet (x 0.98 =
++0.94% of the slope); that source is a hypothesis, not read.
