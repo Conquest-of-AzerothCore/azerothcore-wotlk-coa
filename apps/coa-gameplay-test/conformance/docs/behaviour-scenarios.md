@@ -784,7 +784,8 @@ Two more opt-in fields (ADR 1639, provisional) serve a charged spell that needs 
 sets each aura right before every cast, the over-cast attempt included. Absent, both leave the scenario, model and
 judge unchanged. Stormbringer: Stormbreaker 705669, a hostile dispel refused in the Northshire sanctuary, casts in
 Elwynn with Arcane Intellect 1459 and Prayer of Fortitude 21562 on the dummy and spell penetration 823764 on the
-caster (3 charges, 15000 ms from SpellChargesCategory 40; the tooltip says 12 sec).
+caster (3 charges, 15000 ms from SpellChargesCategory 40; the tooltip says 12 sec). `phase_auras` also funds a
+resource spender: Updraft 570166 (20 Static per cast, CasterAuraSpell 681016) with Static 803102 at 100 stacks.
 
 ### Cast-gate scenarios (`behaviour_cast_gate`, `kind: "cast_gate"`)
 
