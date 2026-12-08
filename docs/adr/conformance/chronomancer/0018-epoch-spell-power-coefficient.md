@@ -34,7 +34,7 @@ the base roll after tuning (M-1c-5): a power term exists on live, but spell powe
 
 ## Decision
 
-One new file `data/sql/updates/pending_db_world/rev_20261208_01_chronomancer_epoch_spell_power.sql`:
+One new file `data/sql/updates/pending_db_world/rev_20261208_02_chronomancer_epoch_spell_power.sql`:
 `spell_bonus_data` row `801270`, `direct_bonus` 0.5, every other column 0. The heal is (base + 0.5 x bonus healing)
 x 0.8 at level 60. The QA spell power aura `10030` (aura 345 plus aura 135) feeds the healing bonus, so the slope is
 0.4 heal per point.
