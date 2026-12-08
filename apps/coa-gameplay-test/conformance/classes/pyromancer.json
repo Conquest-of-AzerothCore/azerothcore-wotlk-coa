@@ -2828,7 +2828,7 @@
       "kind": "metric_delta",
       "variant": "keep_direct_small",
       "label_suffix": "keep_direct_small",
-      "quote": "Direct damage dealt will break the effect.",
+      "quote": "Enough direct damage will break the effect.",
       "trigger_spell": 502056,
       "metric": "aura",
       "fields": {
@@ -3196,7 +3196,7 @@
       "kind": "metric_delta",
       "variant": "keep_periodic",
       "label_suffix": "keep_periodic",
-      "quote": "Direct damage dealt will break the effect.",
+      "quote": "Enough direct damage will break the effect.",
       "trigger_spell": 502056,
       "metric": "aura",
       "fields": {
@@ -3429,7 +3429,7 @@
       "kind": "metric_delta",
       "variant": "break_direct_large",
       "label_suffix": "break_direct_large",
-      "quote": "Direct damage dealt will break the effect.",
+      "quote": "Enough direct damage will break the effect.",
       "trigger_spell": 502056,
       "metric": "aura",
       "fields": {
@@ -11613,7 +11613,7 @@
       "kind": "metric_delta",
       "variant": "ticks",
       "label_suffix": "ticks",
-      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
+      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every 1 sec to enemies beneath you for $520404d.",
       "trigger_spell": 520402,
       "metric": "spell_damage_count",
       "fields": {
@@ -11653,7 +11653,7 @@
       "kind": "metric_delta",
       "variant": "areas_held",
       "label_suffix": "areas_held",
-      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
+      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every 1 sec to enemies beneath you for $520404d.",
       "trigger_spell": 520402,
       "metric": "dynamic_object_count",
       "fields": {
@@ -11691,7 +11691,7 @@
       "kind": "metric_delta",
       "variant": "areas_gone",
       "label_suffix": "areas_gone",
-      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
+      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every 1 sec to enemies beneath you for $520404d.",
       "trigger_spell": 520402,
       "metric": "dynamic_object_count",
       "fields": {
@@ -11735,7 +11735,7 @@
       "kind": "metric_delta",
       "variant": "tick_sp0",
       "label_suffix": "tick_sp0",
-      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
+      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every 1 sec to enemies beneath you for $520404d.",
       "trigger_spell": 520402,
       "metric": "spell_damage_max",
       "fields": {
@@ -11789,7 +11789,7 @@
       "kind": "metric_delta",
       "variant": "tick_sp1000",
       "label_suffix": "tick_sp1000",
-      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
+      "quote": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every 1 sec to enemies beneath you for $520404d.",
       "trigger_spell": 520402,
       "metric": "spell_damage_max",
       "fields": {
@@ -24986,7 +24986,7 @@
       "kind": "metric_delta",
       "variant": "shield_share",
       "label_suffix": "shield_share",
-      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done, plus ${$floor($704277ppl1)} and 30% of your Spirit, for $704277d.",
       "trigger_spell": 572894,
       "metric": "aura_amount",
       "fields": {
@@ -25047,7 +25047,7 @@
       "kind": "metric_delta",
       "variant": "overheal_share",
       "label_suffix": "overheal_share",
-      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done, plus ${$floor($704277ppl1)} and 30% of your Spirit, for $704277d.",
       "trigger_spell": 572894,
       "metric": "aura_amount",
       "fields": {
@@ -25108,7 +25108,7 @@
       "kind": "metric_delta",
       "variant": "noncrit_none",
       "label_suffix": "noncrit_none",
-      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done, plus ${$floor($704277ppl1)} and 30% of your Spirit, for $704277d.",
       "trigger_spell": 572894,
       "metric": "aura",
       "fields": {
@@ -25161,7 +25161,7 @@
       "kind": "metric_delta",
       "variant": "on_at_7s",
       "label_suffix": "on_at_7s",
-      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done, plus ${$floor($704277ppl1)} and 30% of your Spirit, for $704277d.",
       "trigger_spell": 572894,
       "metric": "aura",
       "fields": {
@@ -25214,7 +25214,7 @@
       "kind": "metric_delta",
       "variant": "off_at_9s",
       "label_suffix": "off_at_9s",
-      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done, plus ${$floor($704277ppl1)} and 30% of your Spirit, for $704277d.",
       "trigger_spell": 572894,
       "metric": "aura",
       "fields": {
@@ -26117,7 +26117,7 @@
       "kind": "metric_delta",
       "variant": "wrath_sp0",
       "label_suffix": "wrath_sp0",
-      "quote": "Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
+      "quote": "Unleash your wrath, dealing ${$m1+$ppl1+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
       "trigger_spell": 502019,
       "metric": "spell_damage_total",
       "fields": {
@@ -26189,7 +26189,7 @@
       "kind": "metric_delta",
       "variant": "wrath_sp1000",
       "label_suffix": "wrath_sp1000",
-      "quote": "Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
+      "quote": "Unleash your wrath, dealing ${$m1+$ppl1+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
       "trigger_spell": 502019,
       "metric": "spell_damage_total",
       "fields": {
@@ -26267,7 +26267,7 @@
       "kind": "metric_delta",
       "variant": "no_resist",
       "label_suffix": "no_resist",
-      "quote": "Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
+      "quote": "Unleash your wrath, dealing ${$m1+$ppl1+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
       "trigger_spell": 502019,
       "metric": "spell_damage_total",
       "fields": {
@@ -26344,7 +26344,7 @@
       "kind": "metric_delta",
       "variant": "no_absorb",
       "label_suffix": "no_absorb",
-      "quote": "Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
+      "quote": "Unleash your wrath, dealing ${$m1+$ppl1+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.",
       "trigger_spell": 802173,
       "metric": "spell_damage_total",
       "fields": {
@@ -36411,7 +36411,7 @@
       "kind": "metric_delta",
       "variant": "first_fear_fails",
       "label_suffix": "first_fear_fails",
-      "quote": "The next fear effect used against the target will fail, using up the ward.",
+      "quote": "The next fear effect used against a warded party member will fail, using up the ward of the whole party.",
       "trigger_spell": 520488,
       "metric": "aura",
       "fields": {
@@ -36454,7 +36454,7 @@
       "kind": "metric_delta",
       "variant": "ward_used_up",
       "label_suffix": "ward_used_up",
-      "quote": "The next fear effect used against the target will fail, using up the ward.",
+      "quote": "The next fear effect used against a warded party member will fail, using up the ward of the whole party.",
       "trigger_spell": 520488,
       "metric": "aura",
       "fields": {
@@ -36497,7 +36497,7 @@
       "kind": "metric_delta",
       "variant": "second_fear_lands",
       "label_suffix": "second_fear_lands",
-      "quote": "The next fear effect used against the target will fail, using up the ward.",
+      "quote": "The next fear effect used against a warded party member will fail, using up the ward of the whole party.",
       "trigger_spell": 520488,
       "metric": "aura",
       "fields": {
@@ -43424,7 +43424,7 @@
       "kind": "metric_delta",
       "variant": "ticks",
       "label_suffix": "ticks",
-      "quote": "Burn an enemy, inflicting $o Fire damage over $d.",
+      "quote": "Burn an enemy, inflicting ${$m1*7+$spfi*0.09*7} to ${$M1*7+$spfi*0.09*7} Fire damage over $d.",
       "trigger_spell": 502029,
       "metric": "spell_damage_count",
       "fields": {
@@ -43486,7 +43486,7 @@
       "kind": "metric_delta",
       "variant": "total_sp0",
       "label_suffix": "total_sp0",
-      "quote": "Burn an enemy, inflicting $o Fire damage over $d.",
+      "quote": "Burn an enemy, inflicting ${$m1*7+$spfi*0.09*7} to ${$M1*7+$spfi*0.09*7} Fire damage over $d.",
       "trigger_spell": 502029,
       "metric": "spell_damage_total",
       "fields": {
@@ -43550,7 +43550,7 @@
       "kind": "metric_delta",
       "variant": "tick_sp0",
       "label_suffix": "tick_sp0",
-      "quote": "Burn an enemy, inflicting $o Fire damage over $d.",
+      "quote": "Burn an enemy, inflicting ${$m1*7+$spfi*0.09*7} to ${$M1*7+$spfi*0.09*7} Fire damage over $d.",
       "trigger_spell": 502029,
       "metric": "spell_damage_total",
       "fields": {
@@ -43614,7 +43614,7 @@
       "kind": "metric_delta",
       "variant": "tick_sp1000",
       "label_suffix": "tick_sp1000",
-      "quote": "Burn an enemy, inflicting $o Fire damage over $d.",
+      "quote": "Burn an enemy, inflicting ${$m1*7+$spfi*0.09*7} to ${$M1*7+$spfi*0.09*7} Fire damage over $d.",
       "trigger_spell": 502029,
       "metric": "spell_damage_total",
       "fields": {
@@ -43682,7 +43682,7 @@
       "kind": "metric_delta",
       "variant": "tick_sp10000",
       "label_suffix": "tick_sp10000",
-      "quote": "Burn an enemy, inflicting $o Fire damage over $d.",
+      "quote": "Burn an enemy, inflicting ${$m1*7+$spfi*0.09*7} to ${$M1*7+$spfi*0.09*7} Fire damage over $d.",
       "trigger_spell": 502029,
       "metric": "spell_damage_total",
       "fields": {
@@ -43750,7 +43750,7 @@
       "kind": "metric_delta",
       "variant": "gone_after",
       "label_suffix": "gone_after",
-      "quote": "Burn an enemy, inflicting $o Fire damage over $d.",
+      "quote": "Burn an enemy, inflicting ${$m1*7+$spfi*0.09*7} to ${$M1*7+$spfi*0.09*7} Fire damage over $d.",
       "trigger_spell": 502029,
       "metric": "aura",
       "fields": {
@@ -43812,7 +43812,7 @@
       "kind": "metric_delta",
       "variant": "backlash_sp0",
       "label_suffix": "backlash_sp0",
-      "quote": "If Ignite is dispelled it will cause ${$803455m2+$spfi*1.5} Fire damage to the dispeller.",
+      "quote": "If Ignite is dispelled it will cause ${$803455m2+$803455ppl2+$spfi*1.5} Fire damage to the dispeller.",
       "trigger_spell": 502029,
       "metric": "spell_damage_total",
       "fields": {
@@ -43880,7 +43880,7 @@
       "kind": "metric_delta",
       "variant": "backlash_sp1000",
       "label_suffix": "backlash_sp1000",
-      "quote": "If Ignite is dispelled it will cause ${$803455m2+$spfi*1.5} Fire damage to the dispeller.",
+      "quote": "If Ignite is dispelled it will cause ${$803455m2+$803455ppl2+$spfi*1.5} Fire damage to the dispeller.",
       "trigger_spell": 502029,
       "metric": "spell_damage_total",
       "fields": {
@@ -43952,7 +43952,7 @@
       "kind": "metric_delta",
       "variant": "dispel_removed",
       "label_suffix": "dispel_removed",
-      "quote": "If Ignite is dispelled it will cause ${$803455m2+$spfi*1.5} Fire damage to the dispeller.",
+      "quote": "If Ignite is dispelled it will cause ${$803455m2+$803455ppl2+$spfi*1.5} Fire damage to the dispeller.",
       "trigger_spell": 502029,
       "metric": "aura",
       "fields": {
@@ -44018,7 +44018,7 @@
       "kind": "metric_delta",
       "variant": "before_dispel_on",
       "label_suffix": "before_dispel_on",
-      "quote": "If Ignite is dispelled it will cause ${$803455m2+$spfi*1.5} Fire damage to the dispeller.",
+      "quote": "If Ignite is dispelled it will cause ${$803455m2+$803455ppl2+$spfi*1.5} Fire damage to the dispeller.",
       "trigger_spell": 502029,
       "metric": "aura",
       "fields": {
@@ -44080,7 +44080,7 @@
       "kind": "metric_delta",
       "variant": "no_dispel_none",
       "label_suffix": "no_dispel_none",
-      "quote": "If Ignite is dispelled it will cause ${$803455m2+$spfi*1.5} Fire damage to the dispeller.",
+      "quote": "If Ignite is dispelled it will cause ${$803455m2+$803455ppl2+$spfi*1.5} Fire damage to the dispeller.",
       "trigger_spell": 502029,
       "metric": "spell_damage_total",
       "fields": {
@@ -51875,7 +51875,7 @@
       "kind": "metric_delta",
       "variant": "self_root_burned",
       "label_suffix": "self_root_burned",
-      "quote": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants them stun,",
+      "quote": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants nearby allies stun,",
       "trigger_spell": 802167,
       "metric": "rooted",
       "fields": {},
@@ -51934,7 +51934,7 @@
       "kind": "metric_delta",
       "variant": "self_slow_burned",
       "label_suffix": "self_slow_burned",
-      "quote": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants them stun,",
+      "quote": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants nearby allies stun,",
       "trigger_spell": 802167,
       "metric": "aura",
       "fields": {
@@ -51995,7 +51995,7 @@
       "kind": "metric_delta",
       "variant": "ally_in",
       "label_suffix": "ally_in",
-      "quote": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants them stun,",
+      "quote": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants nearby allies stun,",
       "trigger_spell": 802167,
       "metric": "aura",
       "fields": {
@@ -52062,7 +52062,7 @@
       "kind": "metric_delta",
       "variant": "ally_out",
       "label_suffix": "ally_out",
-      "quote": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants them stun,",
+      "quote": "Burns off all movement impairing effects from all party and raid members in a $a1 yd radius around you and grants nearby allies stun,",
       "trigger_spell": 802167,
       "metric": "aura",
       "fields": {
@@ -53034,7 +53034,7 @@
       "kind": "metric_delta",
       "variant": "launch",
       "label_suffix": "launch",
-      "quote": "Launch into the air, dealing $520220s3 Fire damage,",
+      "quote": "Launch into the air, dealing ${$520220m3+$520220ppl3} Fire damage,",
       "trigger_spell": 520218,
       "metric": "spell_damage_total",
       "fields": {
@@ -53098,7 +53098,7 @@
       "kind": "metric_delta",
       "variant": "landing",
       "label_suffix": "landing",
-      "quote": "Upon landing, deal $520219s2 Fire damage,",
+      "quote": "Upon landing, deal ${$520219m2+$520219ppl2} Fire damage,",
       "trigger_spell": 520218,
       "metric": "spell_damage_total",
       "fields": {
@@ -65554,7 +65554,7 @@
       "kind": "metric_delta",
       "variant": "absorbed_share",
       "label_suffix": "absorbed_share",
-      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.",
+      "quote": "Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done, plus ${$floor($704277ppl1)} and 30% of your Spirit, for $704277d.",
       "trigger_spell": 572894,
       "metric": "spell_absorb_total",
       "fields": {
