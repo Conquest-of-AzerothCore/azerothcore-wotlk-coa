@@ -3875,7 +3875,7 @@
     },
     {
       "spell": 572578,
-      "name": "Timerend deals more instances of damage under haste (count)",
+      "name": "Timerend deals more instances of damage under haste (count, 1000 ms x cast speed)",
       "kind": "metric_delta",
       "variant": "timerend_haste_count",
       "label_suffix": "timerend_haste_count",
@@ -3888,8 +3888,7 @@
         "target": "dummy"
       },
       "before_expected": 6,
-      "expected": 13,
-      "after_at_least": 13,
+      "expected": 15,
       "tolerance": 0,
       "wait_ms": 6600,
       "expire_ms": 500,
@@ -3910,7 +3909,135 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Timerend 572578 lasts 6000 ms with a 1000 ms period: 6 ticks without haste. QA Test +100 Haste Rating 10033 at 5 stacks is set in the second phase only; the counter is cumulative over both casts, so at least 6 + 7 = 13 events must have been logged (more instances in the same duration)."
+      "observe_source": "Timerend 572578 lasts 6000 ms (DurationIndex 32) with a 1000 ms period (EffectAmplitude[0]): 6 ticks without haste. Owner answer Q-ch-8 = A (standard haste, class ADR 0019): the period is the aura amplitude x the caster cast speed read at the application, the lifespan kept, no tick at 0 s. With the cast speed 0.666667 with QA Test +100 Haste Rating 10033 at 5 stacks (entry 572578 haste_cast_speed, read in the same run) the period is int(1000 x 0.666667) = 666 ms: floor(6000 / 666) = 9 ticks. The counter is cumulative over both casts: 6 + 9 = 15."
+    },
+    {
+      "spell": 572578,
+      "name": "Timerend reads haste at the application (haste removed 1 s after the cast: same count)",
+      "kind": "metric_delta",
+      "variant": "timerend_haste_snapshot",
+      "label_suffix": "timerend_haste_snapshot",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 572578,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572578,
+        "target": "dummy"
+      },
+      "before_expected": 6,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Snapshot arm of ADR 0019: the cast speed is read when the aura is applied. As timerend_haste_count, but the client cancels the haste fixture 10033 1000 ms after the cast in the treatment phase: the hasted aura keeps its 666 ms period, 6 + 9 = 15 cumulative events (a live read would give fewer).",
+      "cancel_aura_after_ms": {
+        "spell": 10033,
+        "ms": 1000
+      }
+    },
+    {
+      "spell": 572578,
+      "name": "Timerend rank 4 also deals more instances under haste (count)",
+      "kind": "metric_delta",
+      "variant": "timerend_haste_rank4",
+      "label_suffix": "timerend_haste_rank4",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 501833,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501833,
+        "target": "dummy"
+      },
+      "before_expected": 6,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Lower-rank arm of ADR 0019: Timerend rank 4 501833 (EffectAmplitude[0] 1000 ms, DurationIndex 32 = 6000 ms, chained to 801291 by spell_ranks) gets the same rule: 6 ticks without haste, 9 with the cast speed 0.666667 with QA Test +100 Haste Rating 10033 at 5 stacks (entry 572578 haste_cast_speed, read in the same run); cumulative 6 + 9 = 15.",
+      "learn": [
+        501833
+      ]
+    },
+    {
+      "spell": 572578,
+      "name": "Timerend keeps its 6 s under Gift of the Timeways and haste",
+      "kind": "metric_delta",
+      "variant": "timerend_gift_duration",
+      "label_suffix": "timerend_gift_duration",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 572578,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572578,
+        "caster": "caster"
+      },
+      "measure_actor": "dummy",
+      "before_expected": 5500,
+      "expected": 5500,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 6500,
+      "after_auras": [
+        [
+          503903,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Gift of the Timeways 503903 (aura 316 SPELL_AURA_PERIODIC_HASTE, mask Timerend 0x01000000) also makes the engine shorten the aura by the cast speed (Spell.cpp duration haste, Unit::HasDurationShorteningPeriodicHaste); ADR 0019 restores the lifespan (chronomancer_timerend_lifespan) so the tooltip clause holds with or without the Gift. QA Test +100 Haste Rating 10033 at 5 stacks in both phases, 503903 in the second only: 5500 ms remain 500 ms after the cast in both (4000 ms if the Gift shortened it)."
     },
     {
       "spell": 572835,
@@ -4016,7 +4143,7 @@
     },
     {
       "spell": 572835,
-      "name": "Melt Reality deals more instances of damage under haste (count)",
+      "name": "Melt Reality deals more instances of damage under haste (count, 4000 ms x cast speed)",
       "kind": "metric_delta",
       "variant": "melt_haste_count",
       "label_suffix": "melt_haste_count",
@@ -4029,8 +4156,7 @@
         "target": "dummy"
       },
       "before_expected": 9,
-      "expected": 19,
-      "after_at_least": 19,
+      "expected": 22,
       "tolerance": 0,
       "wait_ms": 39500,
       "expire_ms": 500,
@@ -4051,7 +4177,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Melt Reality 572835 lasts 36000 ms with a 4000 ms period: 9 ticks without haste. QA Test +100 Haste Rating 10033 at 5 stacks is set in the second phase only; the counter is cumulative over both casts, so at least 9 + 10 = 19 events must have been logged (more instances in the same duration)."
+      "observe_source": "Melt Reality 572835 lasts 36000 ms (DurationIndex 325) with a 4000 ms period (EffectAmplitude[0]): 9 ticks without haste. ADR 0019 (Q-ch-8 = A): effect 0 period = amplitude x the cast speed read at the application, lifespan kept, no tick at 0 s. With the cast speed 0.666667 with QA Test +100 Haste Rating 10033 at 5 stacks (entry 572578 haste_cast_speed, read in the same run): int(4000 x 0.666667) = 2666 ms, floor(36000 / 2666) = 13 ticks; cumulative 9 + 13 = 22."
     },
     {
       "spell": 574345,
@@ -4246,7 +4372,7 @@
         "stream": "spell_damage",
         "target": "dummy"
       },
-      "before_expected": 1000,
+      "before_expected": 666,
       "expected": 900,
       "after_at_least": 1,
       "after_at_most": 950,
@@ -4276,7 +4402,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 572578 EffectAmplitude 1000 ms; Gift of the Timeways aura 503903 (SPELL_AURA_PERIODIC_HASTE, mask Timerend 0x01000000) shortens the period by the caster's cast speed (SpellAuraEffects.cpp:729). QA Test +100 Haste Rating 10033 at 5 stacks is on the caster in both phases; 503903 is set in the second phase only (the real grant is the gift_grant entry). The shortest gap between two damage events of 572578 on the dummy: 1000 ms without 503903, at most 950 ms (G-19 band) with it."
+      "observe_source": "Spell.dbc 572578 EffectAmplitude 1000 ms. Since ADR 0019 (owner answer Q-ch-8 = A) Timerend always benefits from haste: with QA Test +100 Haste Rating 10033 at 5 stacks on the caster in both phases (cast speed 0.666667) the first phase reads int(1000 x 0.666667) = 666 ms; Gift of the Timeways 503903 (SPELL_AURA_PERIODIC_HASTE, mask Timerend 0x01000000, set in the second phase only; the real grant is the gift_grant entry) hastes the same period once, not twice: at most 950 ms (G-19 band) in the second phase. Shortest gap between two damage events of 572578 on the dummy."
     },
     {
       "spell": 704487,
@@ -5589,6 +5715,49 @@
       "observe_source": "Spell.dbc 572835 EffectAmplitude[0] 4000 ms; 805854 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME (misc 19), BasePoints -26 + 1 = -25 % ($s1): 4000 x 0.75 = 3000 ms. The periodic effect amplitude of the Melt Reality aura on the dummy: 4000 without the talent, 3000 with it."
     },
     {
+      "spell": 805854,
+      "name": "Crown of Power with haste: Melt Reality ticks every 3000 ms x cast speed (recorded)",
+      "kind": "metric_delta",
+      "variant": "crown_haste_interval",
+      "label_suffix": "crown_haste_interval",
+      "quote": "Increases the tick rate of Melt Reality by $s1%.",
+      "trigger_spell": 572835,
+      "gate_spell": 572835,
+      "learn": [
+        805854
+      ],
+      "target": "dummy",
+      "metric": "event_interval_min_ms",
+      "fields": {
+        "spell": 572835,
+        "stream": "spell_damage",
+        "target": "dummy"
+      },
+      "before_expected": 3000,
+      "expected": 2000,
+      "tolerance": 100,
+      "wait_ms": 39500,
+      "expire_ms": 500,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Hasted arm of mentor M-1g-5, recorded: Crown of Power 805854 (aura 108 SPELLMOD_ACTIVATION_TIME -25 %) known in both phases gives Melt Reality 572835 a 3000 ms amplitude (crown_period); ADR 0019 multiplies the aura amplitude by the cast speed read at the application: int(3000 x 0.666667) = 2000 ms with the cast speed 0.666667 with QA Test +100 Haste Rating 10033 at 5 stacks (entry 572578 haste_cast_speed, read in the same run). Shortest gap between two damage events on the dummy."
+    },
+    {
       "spell": 680946,
       "name": "Paradox: casting Melt Reality grants the Paradox aura 680947",
       "kind": "metric_delta",
@@ -6009,27 +6178,24 @@
     },
     {
       "spell": 572578,
-      "name": "Timerend's period under haste (diagnostic)",
+      "name": "Timerend's period under haste (shortest gap between ticks, 1000 ms x cast speed)",
       "kind": "metric_delta",
       "variant": "timerend_haste_amplitude",
       "label_suffix": "timerend_haste_amplitude",
       "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
       "trigger_spell": 572578,
       "target": "dummy",
-      "metric": "aura_amplitude_ms",
+      "metric": "event_interval_min_ms",
       "fields": {
         "spell": 572578,
-        "caster": "caster",
-        "effect": 0
+        "stream": "spell_damage",
+        "target": "dummy"
       },
-      "measure_actor": "dummy",
       "before_expected": 1000,
-      "expected": 500,
-      "after_at_least": 1,
-      "after_at_most": 950,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 6500,
+      "expected": 666,
+      "tolerance": 100,
+      "wait_ms": 6600,
+      "expire_ms": 500,
       "after_auras": [
         [
           10033,
@@ -6047,31 +6213,55 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Timerend 572578 EffectAmplitude 1000 ms; with QA Test +100 Haste Rating 10033 at 5 stacks (second phase) the applied aura's effect amplitude must fall at least 5 % (950 ms or less) if haste raises the number of instances; 1000 ms means no haste effect on the period."
+      "observe_source": "Re-pointed by mentor M-1g-5 from aura_amplitude_ms (the class hook of ADR 0019 keeps the aura amplitude field at the DBC value and drives the periodic timer) to the metric of 704487 gift_timerend_interval. Timerend 572578 EffectAmplitude[0] 1000 ms: shortest gap between two damage events on the dummy 1000 ms without haste, int(1000 x 0.666667) = 666 ms with the cast speed 0.666667 with QA Test +100 Haste Rating 10033 at 5 stacks (entry 572578 haste_cast_speed, read in the same run); tolerance 100 ms for the tick jitter of the server clock."
+    },
+    {
+      "spell": 572578,
+      "name": "Haste fixture: QA Test +100 Haste Rating 10033 at 5 stacks sets the cast speed to 1 / 1.5",
+      "kind": "metric_delta",
+      "variant": "haste_cast_speed",
+      "label_suffix": "haste_cast_speed",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 60235,
+      "gate_spell": 60235,
+      "target": "caster",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.666667,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Fixture read for the haste arms of claims 209 and 364 (ADR 0019): the caster cast_speed_multiplier (UNIT_MOD_CAST_SPEED) is 1.0 without the fixture and 0.666667 with QA Test +100 Haste Rating 10033 at 5 stacks (aura 189, misc 917504, 500 haste rating at level 60), the value the hook multiplies the period by."
     },
     {
       "spell": 572835,
-      "name": "Melt Reality's period under haste (diagnostic)",
+      "name": "Melt Reality's period under haste (shortest gap between ticks, 4000 ms x cast speed)",
       "kind": "metric_delta",
       "variant": "melt_haste_amplitude",
       "label_suffix": "melt_haste_amplitude",
       "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
       "trigger_spell": 572835,
       "target": "dummy",
-      "metric": "aura_amplitude_ms",
+      "metric": "event_interval_min_ms",
       "fields": {
         "spell": 572835,
-        "caster": "caster",
-        "effect": 0
+        "stream": "spell_damage",
+        "target": "dummy"
       },
-      "measure_actor": "dummy",
       "before_expected": 4000,
-      "expected": 2000,
-      "after_at_least": 1,
-      "after_at_most": 3800,
-      "tolerance": 0,
-      "wait_ms": 3000,
-      "expire_ms": 36500,
+      "expected": 2666,
+      "tolerance": 100,
+      "wait_ms": 39500,
+      "expire_ms": 500,
       "after_auras": [
         [
           10033,
@@ -6089,7 +6279,49 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Melt Reality 572835 EffectAmplitude 4000 ms; with QA Test +100 Haste Rating 10033 at 5 stacks (second phase) the applied aura's effect amplitude must fall at least 5 % (3800 ms or less) if haste raises the number of instances; 4000 ms means no haste effect on the period."
+      "observe_source": "Re-pointed by mentor M-1g-5 from aura_amplitude_ms to event_interval_min_ms (the hook of ADR 0019 drives the periodic timer, the amplitude field keeps the DBC 4000 ms). Shortest gap between two damage events of 572835 on the dummy: 4000 ms without haste, int(4000 x 0.666667) = 2666 ms with the cast speed 0.666667 with QA Test +100 Haste Rating 10033 at 5 stacks (entry 572578 haste_cast_speed, read in the same run); tolerance 100 ms."
+    },
+    {
+      "spell": 572835,
+      "name": "Melt Reality under haste: the Mind Melt trigger (effect 1) keeps its 4000 ms period",
+      "kind": "metric_delta",
+      "variant": "melt_haste_mind_melt",
+      "label_suffix": "melt_haste_mind_melt",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 572835,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572851,
+        "caster": "caster"
+      },
+      "learn": [
+        572771
+      ],
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 46000,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "ADR 0019 hastes Melt Reality effect 0 only. Effect 1 (aura 23, EffectAmplitude 4000 ms) triggers Mind Melt 572851 (StackAmount 5; 572771 learned in both phases adds 15000 ms to its duration). Read 8000 ms after the cast start: without haste the 2500 ms cast plus 4000 ms gives one stack (next at 10500); with the cast speed 0.666667 with QA Test +100 Haste Rating 10033 at 5 stacks (entry 572578 haste_cast_speed, read in the same run) the 1667 ms cast plus 4000 ms still gives one (next at 9667); a hasted effect 1 (2666 ms) would give two (4333 and 7000). expire_ms 46000 lets the first phase Melt Reality (36 s) and its last Mind Melt stack (15 s) expire before the second phase."
     },
     {
       "spell": 807458,

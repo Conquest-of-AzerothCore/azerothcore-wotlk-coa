@@ -57,7 +57,13 @@ enum ChronomancerSecondarySpells : uint32
     SPELL_INFINITE_SHIELD_HEAL = 520458,
     SPELL_AEON_REND = 583248,
     SPELL_TIME_LOOP_SHARD = 807989,
-    SPELL_CAVERNS_OF_TIME = 520166
+    SPELL_CAVERNS_OF_TIME = 520166,
+    SPELL_TIMEREND = 801291
+};
+
+enum ChronomancerHastedPeriodKeys : uint32
+{
+    HASTED_PERIOD_KEY = 1
 };
 
 constexpr uint32 ChronomancerSpellFamily = 28;
@@ -739,6 +745,89 @@ public:
             cut->Effects[EFFECT_0].CalcValue(player));
     }
 };
+
+bool IsTimerend(uint32 id)
+{
+    return sSpellMgr->GetFirstSpellInChain(id) == SPELL_TIMEREND;
+}
+
+bool HasHastedPeriod(uint32 id)
+{
+    return IsTimerend(id) || sSpellMgr->GetFirstSpellInChain(id) == SPELL_MELT_REALITY;
+}
+
+int32 HastedPeriod(Unit const* caster, AuraEffect const* effect)
+{
+    int32 const amplitude = effect->GetAmplitude();
+    SpellInfo const* info = effect->GetSpellInfo();
+    if (caster->HasAuraTypeWithAffectMask(SPELL_AURA_PERIODIC_HASTE, info) ||
+        info->HasAttribute(SPELL_ATTR5_SPELL_HASTE_AFFECTS_PERIODIC))
+        return amplitude;
+    return std::max(1, int32(amplitude * caster->GetFloatValue(UNIT_MOD_CAST_SPEED)));
+}
+
+class chronomancer_hasted_periods : public UnitScript
+{
+public:
+    chronomancer_hasted_periods() : UnitScript("chronomancer_hasted_periods", true,
+        {UNITHOOK_ON_AURA_APPLY, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK}) { }
+
+    void OnAuraApply(Unit*, Aura* aura) override
+    {
+        if (!aura || !HasHastedPeriod(aura->GetId()))
+            return;
+        Unit* caster = aura->GetCaster();
+        AuraEffect* effect = aura->GetEffect(EFFECT_0);
+        if (!caster || !effect || effect->GetAuraType() != SPELL_AURA_PERIODIC_DAMAGE || effect->GetAmplitude() <= 0)
+            return;
+        int32 const period = HastedPeriod(caster, effect);
+        bool const refreshed = aura->GetScriptValue(HASTED_PERIOD_KEY) != 0;
+        aura->SetScriptValue(HASTED_PERIOD_KEY, uint64(period));
+        effect->ResetTicks();
+        effect->SetPeriodicTimer(refreshed ? std::min(effect->GetPeriodicTimer(), period) : period);
+    }
+
+    void ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32&, SpellInfo const* info) override
+    {
+        if (!target || !attacker || !info || !HasHastedPeriod(info->Id))
+            return;
+        Aura* aura = target->GetAura(info->Id, attacker->GetGUID());
+        AuraEffect* effect = aura ? aura->GetEffect(EFFECT_0) : nullptr;
+        if (!effect || !aura->GetScriptValue(HASTED_PERIOD_KEY))
+            return;
+        int32 const overdue = effect->GetPeriodicTimer() - effect->GetAmplitude();
+        int32 const next = int32(aura->GetScriptValue(HASTED_PERIOD_KEY));
+        if (overdue + next > aura->GetDuration())
+        {
+            effect->SetPeriodicTimer(aura->GetDuration() + effect->GetAmplitude());
+            return;
+        }
+        effect->ResetTicks();
+        effect->SetPeriodicTimer(overdue + next);
+    }
+};
+
+class chronomancer_timerend_lifespan : public AllSpellScript
+{
+public:
+    chronomancer_timerend_lifespan() : AllSpellScript("chronomancer_timerend_lifespan",
+        {ALLSPELLHOOK_ON_HIT_RESULT}) { }
+
+    void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32, uint32, bool) override
+    {
+        Unit* caster = spell->GetOriginalCaster();
+        SpellInfo const* info = spell->GetSpellInfo();
+        if (!caster || !target || miss != SPELL_MISS_NONE || !IsTimerend(info->Id) ||
+            !caster->HasDurationShorteningPeriodicHaste(info))
+            return;
+        if (Aura* aura = target->GetAura(info->Id, caster->GetGUID()))
+            if (int32 const lifespan = aura->CalcMaxDuration(caster); lifespan > aura->GetMaxDuration())
+            {
+                aura->SetMaxDuration(lifespan);
+                aura->SetDuration(lifespan);
+            }
+    }
+};
 }
 
 void AddSC_AscensionChronomancerSecondary()
@@ -749,6 +838,8 @@ void AddSC_AscensionChronomancerSecondary()
     new chronomancer_secondary_metadata();
     new chronomancer_bronze_timeways();
     new chronomancer_converge_the_infinite();
+    new chronomancer_hasted_periods();
+    new chronomancer_timerend_lifespan();
     RegisterSpellScript(spell_ascension_melt_copy);
     RegisterSpellScript(aura_ascension_desynchronization);
     RegisterSpellScript(aura_ascension_infinite_shield);
