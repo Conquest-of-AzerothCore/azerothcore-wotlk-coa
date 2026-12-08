@@ -17861,7 +17861,7 @@
       "wait_ms": 1500,
       "expire_ms": 6000,
       "void_on_cast_failure": true,
-      "observe_source": "707555 Slipstream: stun + school immunity, 5000 ms; the second activation 707566 ('Slipstream', rank Summoner: TARGET_DEST_DEST, range 20 yd; its summon of 52119, absent from the world database, is dropped and the class code places the banished enemy at the point, ADR 0040). Tooltip: the enemy is placed at the chosen point within 20 yd. Chosen point = the caster's place, 15 yd from the dummy: the dummy reads within 3 yd of the caster 1500 ms after the second cast, inside the 5000 ms banish."
+      "observe_source": "707555 Slipstream: stun + school immunity, 5000 ms; the second activation 707566 ('Slipstream', rank Summoner: TARGET_DEST_DEST, range 20 yd; its summon of 52119, absent from the world database, is dropped and the class code places the banished enemy at the point, ADR 0037). Tooltip: the enemy is placed at the chosen point within 20 yd. Chosen point = the caster's place, 15 yd from the dummy: the dummy reads within 3 yd of the caster 1500 ms after the second cast, inside the 5000 ms banish."
     },
     {
       "spell": 707555,
@@ -17907,7 +17907,7 @@
       "wait_ms": 1500,
       "expire_ms": 6000,
       "void_on_cast_failure": true,
-      "observe_source": "707555 Slipstream (RecoveryTime 120000) banishes for 5000 ms. While the caster's banish lasts the class code teaches 707566 (not in learn here) and puts it in Slipstream's place (ADR 0040), so a second press of Slipstream itself, its 120 s cooldown left running, reaches 707566 through the cast redirect and places the banished enemy at the ground point. Chosen point = the caster's place, 15 yd from the dummy: the dummy reads within 3 yd of the caster 1500 ms after the second press, inside the 5000 ms banish (issue #12006: 'Spell is not ready yet')."
+      "observe_source": "707555 Slipstream (RecoveryTime 120000) banishes for 5000 ms. While the caster's banish lasts the class code teaches 707566 (not in learn here) and puts it in Slipstream's place (ADR 0037), so a second press of Slipstream itself, its 120 s cooldown left running, reaches 707566 through the cast redirect and places the banished enemy at the ground point. Chosen point = the caster's place, 15 yd from the dummy: the dummy reads within 3 yd of the caster 1500 ms after the second press, inside the 5000 ms banish (issue #12006: 'Spell is not ready yet')."
     },
     {
       "spell": 561310,

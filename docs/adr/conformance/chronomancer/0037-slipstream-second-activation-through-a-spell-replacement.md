@@ -1,4 +1,4 @@
-# 0040. Slipstream's second activation through a temporary spell replacement
+# 0037. Slipstream's second activation through a temporary spell replacement
 
 - Status: accepted
 - Date: 2026-12-08
