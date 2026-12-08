@@ -13,6 +13,9 @@
 -- the client 0.30 is cleared at load). Only the Stormbringer's Stormcloud route casts it.
 -- Orb Shock 801868, the Thunder Orb pulse ${$m1+0+$spn*0.04}: the owner casts it (Orb Shock 801863 on the orb
 -- triggers it from its caster), and the client 0.15 is cleared at load.
+-- Thunder Fist 800020 (Thunder King's bonus hit on a damaging critical strike) "scaling with your spell power" gives
+-- no figure: 0.3 per the owner's answer Q-sb-11 B (2026-12-08, read from a live combat log); school mask Nature +
+-- Arcane, so the row takes the spell power of either school.
 DELETE FROM `spell_bonus_data` WHERE `entry` IN (
     500040, 501388, 501389, 501390, 501391, 501392, 501393, 501394, 501395, 501396, 501397, 501398, 501399, 801847,
     501433, 501434, 501435, 501436, 501437, 567518, 567519, 567520, 801844, 501421, 501422, 501423, 501424, 501425,
@@ -20,7 +23,7 @@ DELETE FROM `spell_bonus_data` WHERE `entry` IN (
     805288, 807254, 807255, 807256, 807257, 807258, 807259, 500038, 501469, 501470, 501471, 501472, 501473, 501474,
     501475, 532753, 804036, 570138, 570139, 570140, 570141, 500928, 501403, 501404, 501405, 501406, 501407, 501408,
     501409, 501410, 501411, 802354, 570161, 570162, 570163, 570164, 570165, 570166, 567555, 572861, 572862, 572863,
-    572864, 572865, 572866, 572867, 707220, 800099, 800374, 801868);
+    572864, 572865, 572866, 572867, 707220, 800099, 800374, 801868, 800020);
 INSERT INTO `spell_bonus_data` (`entry`, `direct_bonus`, `dot_bonus`, `ap_bonus`, `ap_dot_bonus`, `comments`) VALUES
 (500040, 1, 0, 0, 0, 'Stormbringer Call Lightning - SP'),
 (501388, 1, 0, 0, 0, 'Stormbringer Call Lightning - SP'),
@@ -113,4 +116,5 @@ INSERT INTO `spell_bonus_data` (`entry`, `direct_bonus`, `dot_bonus`, `ap_bonus`
 (707220, 0.65, 0, 0, 0, 'Stormbringer Thunder Wave - SP'),
 (800099, 0.5, 0, 0, 0, 'Stormbringer Ride the Lightning - SP'),
 (800374, 0.25, 0, 0, 0, 'Stormbringer Geyser - SP'),
-(801868, 0.04, 0, 0, 0, 'Stormbringer Orb Shock - SP');
+(801868, 0.04, 0, 0, 0, 'Stormbringer Orb Shock - SP'),
+(800020, 0.3, 0, 0, 0, 'Stormbringer Thunder Fist - SP');

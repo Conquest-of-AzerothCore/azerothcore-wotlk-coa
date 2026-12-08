@@ -29253,6 +29253,64 @@
         "amount": 20000,
         "hit_arm": true
       }
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "before_expected": 0,
+      "after_at_least": 13000,
+      "after_at_most": 13500,
+      "spell": 804591,
+      "name": "Thunder King (Thunder Fist at +20000 spell power)",
+      "variant": "thunder_fist_sp",
+      "label_suffix": "thunder_fist_sp",
+      "quote": "damaging critical strikes deal bonus Spellstorm Damage scaling with your spell power, and grant",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800020,
+        "target": "dummy"
+      },
+      "expected": 13248,
+      "force_crit": "spell",
+      "setup_casts": [
+        804591
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "gate_spell": 804591,
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_spell": 501395,
+      "wait_ms": 2600,
+      "observe_source": "Thunder Fist 800020 (BasePoints 372, DieSides 2: 373..374) forced critical at +20000 spell power. Owner answer Q-sb-11 B (2026-12-08): spell_bonus_data direct_bonus 0.3 (rev_20261207_05; school mask Nature + Arcane, SpellLevel 59, MaxLevel 0, no level penalty): (373..374 + 6000) x 1.36 (887004) x 1.019 (the fixture gear's PvE power, lane F round 8) x 1.5 critical = 13248..13250; read 13248, then 13246 in both prove runs (lane F round 11). Without the row the hit read 775 at +20000 (lot X); coefficient 0.29 / 0.31 would read about 12833 / 13664."
     }
   ],
   "player_observations": [],
