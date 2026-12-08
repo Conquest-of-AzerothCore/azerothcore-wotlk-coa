@@ -174,7 +174,10 @@ def main() -> None:
     assert "('CASE', 1278049, 1, 1, 0, 0, 0, 0, 1)" in completion_sql
     assert "('BEDLAM'" not in completion_sql
     assert "('BONZO'" not in completion_sql
-    assert "CHAR_SEL_MANASTORM_COMPLETION_REWARD" in rewards_cpp
+    # Completion reward state is read once for the whole group (ManastormStageReads).
+    stage_reads_cpp = (SRC / "ManastormStageReads.cpp").read_text(encoding="utf-8")
+    assert "FROM character_manastorm_completion_reward_state" in stage_reads_cpp
+    assert "memberReads.CompletionRewards.find(rule.Key)" in rewards_cpp
     assert "transaction->Append(saveState)" in rewards_cpp
     assert "rule.EndgameOnly && track != TrackBit(true)" in rewards_cpp
     assert "urand(0, 1) == 0 ? rule.ItemEntry : 1278048" in rewards_cpp

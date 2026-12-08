@@ -582,6 +582,7 @@ def main():
     rewards = (MODULE / 'ManastormRewards.cpp').read_text()
     sources = [(MODULE / 'ManastormClientBridge.cpp', ['char const* ValidateEnter(']),
                (MODULE / 'ManastormRewards.cpp', ['bool ManastormRewards::LoadWeeklyCacheAllowance(',
+                'bool ManastormRewards::BuildWeeklyCacheAllowance(',
                 'bool ManastormRewards::PrepareNormalCacheReward(',
                 'std::vector<ManastormRewardVisibilityRecord>\nManastormRewards::BuildVisibilityRecords('])]
     methods = '\n'.join(method(path.read_text(), signature) for path, signatures in sources for signature in signatures)

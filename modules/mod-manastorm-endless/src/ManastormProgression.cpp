@@ -16,6 +16,7 @@
 #include "ManastormRun.h"
 #include "ManastormRewards.h"
 #include "ManastormExperience.h"
+#include "ManastormStageReads.h"
 #include "ObjectAccessor.h"
 
 namespace
@@ -132,37 +133,6 @@ void AddCachedCompletedDepth(ObjectGuid::LowType characterGuid, std::size_t inde
         list.insert(position, depth);
 }
 
-bool IsUnlockCompleted(
-    ObjectGuid::LowType characterGuid,
-    uint32 unlockId,
-    bool& completed,
-    std::string& error)
-{
-    completed = false;
-
-    QueryResult result =
-        CharacterDatabase.Query(
-            "SELECT COUNT(*) "
-            "FROM `character_manastorm_unlock` "
-            "WHERE `guid` = {} "
-            "AND `unlock_id` = {}",
-            characterGuid,
-            unlockId);
-
-    if (!result)
-    {
-        error =
-            "Unable to query character Manastorm "
-            "unlock state.";
-
-        return false;
-    }
-
-    completed =
-        result->Fetch()[0].Get<uint64>() != 0;
-
-    return true;
-}
 }
 
 bool ManastormProgression::LoadCompletedDepthLists(
@@ -573,6 +543,21 @@ bool ManastormProgression::CommitStageCompletion(
                     run.GetMode(),
                     run.IsEndgame());
 
+    // Read every member's rows up front, one query per table for the whole group.
+    std::vector<uint32> unlockIds;
+    for (ManastormUnlockDefinition const* directUnlock : directUnlocks)
+        if (directUnlock)
+            unlockIds.push_back(directUnlock->UnlockId);
+    if (triggeredUnlock)
+        unlockIds.push_back(triggeredUnlock->UnlockId);
+
+    ManastormStageReads reads;
+    if (!ManastormStageReads::Load(run.GetMembers(), uint8(run.GetMode()), trackBit, run.GetDepth(),
+        run.IsEndgame(), unlockIds, reads, error))
+    {
+        return false;
+    }
+
     CharacterDatabaseTransaction transaction = CharacterDatabase.BeginTransaction();
 
     // Rewards and progression are one durable stage-completion unit.
@@ -585,6 +570,7 @@ bool ManastormProgression::CommitStageCompletion(
     if (!ManastormRewards::Instance()
         .PrepareStageCompletion(
             run,
+            reads,
             transaction,
             pendingCommit->coaTokenClaims,
             pendingCommit->rewardPublications,
@@ -593,32 +579,14 @@ bool ManastormProgression::CommitStageCompletion(
         return false;
     }
 
-    if (!ManastormExperience::Instance().PrepareCompletion(run, transaction, error))
+    if (!ManastormExperience::Instance().PrepareCompletion(run, reads, transaction, error))
         return false;
 
     for (ObjectGuid::LowType characterGuid :
         run.GetMembers())
     {
-        uint32 pendingUnlockId = 0;
-
-        QueryResult pending =
-            CharacterDatabase.Query(
-                "SELECT `unlock_id` "
-                "FROM `character_manastorm_pending_unlock` "
-                "WHERE `guid` = {} "
-                "AND `mode` = {} "
-                "AND `track` = {} "
-                "LIMIT 1",
-                characterGuid,
-                uint32(uint8(run.GetMode())),
-                uint32(trackBit));
-
-        if (pending)
-        {
-            pendingUnlockId =
-                pending->Fetch()[0]
-                    .Get<uint32>();
-        }
+        ManastormStageMemberReads const& memberReads = reads.For(characterGuid);
+        uint32 const pendingUnlockId = memberReads.PendingUnlockId;
 
         uint32 completedUnlockId = 0;
         uint32 completionMessageId = 0;
@@ -666,18 +634,7 @@ bool ManastormProgression::CommitStageCompletion(
             if (!directUnlock)
                 continue;
 
-            bool alreadyCompleted = false;
-
-            if (!IsUnlockCompleted(
-                characterGuid,
-                directUnlock->UnlockId,
-                alreadyCompleted,
-                error))
-            {
-                return false;
-            }
-
-            if (alreadyCompleted)
+            if (memberReads.CompletedUnlocks.count(directUnlock->UnlockId))
                 continue;
 
             transaction->Append(
@@ -703,16 +660,8 @@ bool ManastormProgression::CommitStageCompletion(
             triggeredUnlock->UnlockId !=
                 completedUnlockId)
         {
-            bool alreadyCompleted = false;
-
-            if (!IsUnlockCompleted(
-                characterGuid,
-                triggeredUnlock->UnlockId,
-                alreadyCompleted,
-                error))
-            {
-                return false;
-            }
+            bool const alreadyCompleted =
+                memberReads.CompletedUnlocks.count(triggeredUnlock->UnlockId) != 0;
 
             // Only one pending NEXT-RUN introduction
             // is allowed for each character/mode.
