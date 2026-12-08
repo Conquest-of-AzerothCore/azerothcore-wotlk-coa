@@ -7,6 +7,10 @@
 --           RewardItem 1497885 x1 and 205001 x1, RequiredNpcOrGo 500226 x1, title, objectives, details and
 --           completion log text.
 --   500226 Frostclaw: level 33, rank 3, type 1 (Beast).
+--   500000: QuestType 2, QuestLevel -1, MinLevel 20, QuestSortID 36, Flags 4168, RewardItem 499185 x1 and
+--           375250 x2500, RequiredNpcOrGo 499455 x1, title, objectives, details and completion log text.
+--   499455 Grumpus: rank 3, type 7 (Humanoid), type_flags 76, display 49166, HealthModifier 130,
+--           ManaModifier 65.
 --
 -- Placeholders (not captured; chosen for this restoration):
 --   200169 givers/enders  13433 Wulmort Jinglepocket (Ironforge) and 13418 Kaymard Copperpinch (Orgrimmar), the
@@ -17,6 +21,19 @@
 --   500226 faction        14; health modifier 4; damage modifier 1; no loot; MovementType 0.
 --   500226 spawn          guid 12142449 on the Giant Yeti plateau of the Alterac Mountains, respawn 300 s,
 --                         present only during game event 2 (Winter Veil).
+--   500000 givers/enders  13433 and 13418, as for 200169. The captured completion log names "Riko", which no
+--                         archive holds as a spawned creature.
+--   500000 reward text    quest_offer_reward RewardText.
+--   499455 level          35 (Alterac Mountains band); CoA has no holiday or world-boss level scaling.
+--   499455 faction        14; unit_class 2, so the captured ManaModifier pays for its spells; damage modifier 1;
+--                         no loot; MovementType 0.
+--   499455 spawn          guid 12142450 in the Alterac Mountains, respawn 300 s, present only during game
+--                         event 2 (Winter Veil).
+--   499455 SmartAI        three stock spells, each cast by a stock creature:
+--                           3131 Frost Breath (Mountain Yeti 2250, Alterac Mountains)
+--                           10101 Knock Away (Ursangous 12678 and 28 others)
+--                           11831 Frost Nova (Murloc Tidehunter 127 and 45 others)
+--                         Every first timer ends within nine seconds of combat.
 
 DELETE FROM `creature_template` WHERE `entry` = 500226;
 INSERT INTO `creature_template` (`entry`, `name`, `subname`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
@@ -70,3 +87,74 @@ INSERT INTO `creature_questender` (`id`, `quest`) VALUES
 DELETE FROM `game_event_seasonal_questrelation` WHERE `questId` = 200169;
 INSERT INTO `game_event_seasonal_questrelation` (`questId`, `eventEntry`) VALUES
 (200169, 2);
+
+DELETE FROM `creature_template` WHERE `entry` = 499455;
+INSERT INTO `creature_template` (`entry`, `name`, `subname`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
+    `speed_walk`, `speed_run`, `detection_range`, `rank`, `dmgschool`, `DamageModifier`, `BaseAttackTime`,
+    `RangeAttackTime`, `BaseVariance`, `RangeVariance`, `unit_class`, `unit_flags`, `unit_flags2`, `type`,
+    `type_flags`, `lootid`, `AIName`, `MovementType`, `HoverHeight`, `HealthModifier`, `ManaModifier`,
+    `ArmorModifier`, `ExperienceModifier`, `RegenHealth`, `ScriptName`, `VerifiedBuild`) VALUES
+(499455, 'Grumpus', NULL, 35, 35, 0, 14, 0, 1, 1.14286, 18, 3, 0, 1, 2000, 2000, 1, 1, 2, 0, 2048, 7, 76, 0,
+    'SmartAI', 0, 1, 130, 65, 1, 1, 1, '', 0);
+
+DELETE FROM `creature_template_model` WHERE `CreatureID` = 499455;
+INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`,
+    `VerifiedBuild`) VALUES
+(499455, 0, 49166, 1, 1, 0);
+
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 499455 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`,
+    `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `event_param5`,
+    `event_param6`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`,
+    `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`,
+    `target_param4`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES
+(499455, 0, 0, 0, 0, 0, 100, 0, 2000, 4000, 12000, 16000, 0, 0, 11, 3131, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
+    0, 'Grumpus - In Combat - Cast ''Frost Breath'''),
+(499455, 0, 1, 0, 0, 0, 100, 0, 5000, 7000, 15000, 20000, 0, 0, 11, 10101, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
+    0, 'Grumpus - In Combat - Cast ''Knock Away'''),
+(499455, 0, 2, 0, 0, 0, 100, 0, 8000, 9000, 20000, 25000, 0, 0, 11, 11831, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+    0, 'Grumpus - In Combat - Cast ''Frost Nova''');
+
+DELETE FROM `game_event_creature` WHERE `guid` = 12142450;
+DELETE FROM `creature` WHERE `guid` = 12142450;
+INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`,
+    `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`,
+    `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`,
+    `CreateObject`, `Comment`) VALUES
+(12142450, 499455, 0, 0, 0, 1, 1, 0, 380.9, -48.5, 145.2, 3.1, 300, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, 0,
+    'Grumpus, Winter Veil quest 500000');
+INSERT INTO `game_event_creature` (`eventEntry`, `guid`) VALUES
+(2, 12142450);
+
+DELETE FROM `quest_template` WHERE `ID` = 500000;
+INSERT INTO `quest_template` (`ID`, `QuestType`, `QuestLevel`, `MinLevel`, `QuestSortID`, `RewardMoney`, `Flags`,
+    `RewardItem1`, `RewardAmount1`, `RewardItem2`, `RewardAmount2`, `LogTitle`, `LogDescription`,
+    `QuestDescription`, `AreaDescription`, `QuestCompletionLog`, `RequiredNpcOrGo1`, `RequiredNpcOrGoCount1`,
+    `VerifiedBuild`) VALUES
+(500000, 2, -1, 20, 36, 0, 4168, 499185, 1, 375250, 2500, 'Winter Veil Emergency: Grumpus!',
+    'Travel to the Alterac Mountains and defeat Grumpus in order to save Winter Veil!',
+    CONCAT('Have a wondrous Winter Veil, $n!$B$BWhile most people enjoy the feast of Winter Veil, there are ',
+        'people out there who wish to see it canceled. Obviously, we must do everything we can to stop them ',
+        'from ruining Winter Veil.$B$BLocated in the Alterac Mountains, Grumpus resides in the snowy area ',
+        'waiting for the perfect time to strike. The amount of hatred he has for Winter Veil is too much and ',
+        'we must stop him!'),
+    '', 'Return to Riko.', 499455, 1, 0);
+
+DELETE FROM `quest_offer_reward` WHERE `ID` = 500000;
+INSERT INTO `quest_offer_reward` (`ID`, `RewardText`, `VerifiedBuild`) VALUES
+(500000, CONCAT('Grumpus will not be ruining anyone''s Winter Veil this year! You have done a great ',
+    'service, $N. Take this present, with the thanks of every child in the city.'), 0);
+
+DELETE FROM `creature_queststarter` WHERE `quest` = 500000;
+INSERT INTO `creature_queststarter` (`id`, `quest`) VALUES
+(13418, 500000),
+(13433, 500000);
+
+DELETE FROM `creature_questender` WHERE `quest` = 500000;
+INSERT INTO `creature_questender` (`id`, `quest`) VALUES
+(13418, 500000),
+(13433, 500000);
+
+DELETE FROM `game_event_seasonal_questrelation` WHERE `questId` = 500000;
+INSERT INTO `game_event_seasonal_questrelation` (`questId`, `eventEntry`) VALUES
+(500000, 2);
