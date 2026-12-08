@@ -291,7 +291,7 @@ class SourceSelectionTests(unittest.TestCase):
                           return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
             check_source.execute([*heavy, *light], jobs=1)
         timeouts = [call.kwargs['timeout'] for call in run.call_args_list]
-        self.assertEqual(timeouts, [240, 240, 240, 120, 120])
+        self.assertEqual(timeouts, [600, 600, 600, 300, 300])
 
     def test_every_snapshot_check_command_is_heavy(self):
         commands = check_source.snapshot_commands()

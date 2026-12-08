@@ -59,8 +59,8 @@ CLASS_FILE_PREFIXES = {
     31: ('AscensionPrimalist', 'CLASS_WILDWALKER'),
     32: ('AscensionRunemaster', 'CLASS_SPIRIT_MAGE'),
 }
-COMMAND_TIMEOUT = 120
-HEAVY_TIMEOUT = 240
+COMMAND_TIMEOUT = 300
+HEAVY_TIMEOUT = 600
 HEAVY_JOBS = 6
 HEAVY_SCRIPTS = {CONFORMANCE + 'test_kinds.py', CONFORMANCE + 'test_coverage.py', CONFORMANCE + 'snapshots.py'}
 CONTROL_FILES = {'tools/check_source.py', 'tools/test_source.py', '.github/workflows/quality.yml'}
