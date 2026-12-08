@@ -18,7 +18,9 @@ enum ChronomancerCorrectTheMistakeSpells : uint32
 {
     SPELL_CORRECT_THE_MISTAKE = 572352,
     SPELL_BRONZE_TIMEWAYS = 807309,
-    SPELL_ENDLESS_SANDS = 806728
+    SPELL_ENDLESS_SANDS = 806728,
+    SPELL_CONVERGE_THE_INFINITE_BUFF = 520840,
+    SPELL_CONVERGE_THE_INFINITE_CUT = 520931
 };
 
 enum ChronomancerSecondarySpells : uint32
@@ -667,6 +669,49 @@ public:
                 player->CastSpell(player, SPELL_ENDLESS_SANDS, true);
     }
 };
+
+void CutCooldownByFullCooldownPct(Player* player, uint32 spellId, int32 pct)
+{
+    SpellInfo const* info = sSpellMgr->GetSpellInfo(spellId);
+    if (!info || pct <= 0)
+        return;
+    uint32 remaining = 0;
+    for (uint32 rank = sSpellMgr->GetFirstSpellInChain(spellId); rank; rank = sSpellMgr->GetNextSpellInChain(rank))
+        remaining = std::max(remaining, player->GetSpellCooldownDelay(rank));
+    if (!remaining)
+        return;
+    if (int32 const cut = int32(CalculatePct(info->GetRecoveryTime(), std::min(pct, 100))))
+        ModifyAscensionCooldown(player, spellId, -cut, false);
+}
+
+class chronomancer_converge_the_infinite : public AllSpellScript
+{
+public:
+    chronomancer_converge_the_infinite() : AllSpellScript("chronomancer_converge_the_infinite",
+        {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_HIT_RESULT}) { }
+
+    void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
+    {
+        if (!SecondaryChronomancer(caster) || spell->IsTriggered() || !IsCorrectTheMistake(info->Id))
+            return;
+        for (Aura const* aura : spell->m_appliedMods)
+            if (aura && aura->GetId() == SPELL_CONVERGE_THE_INFINITE_BUFF)
+                spell->SetScriptValue(SPELL_CONVERGE_THE_INFINITE_BUFF, 1);
+    }
+
+    void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32, uint32, bool) override
+    {
+        Player* player = SecondaryChronomancer(spell->GetCaster());
+        if (!player || !target || miss != SPELL_MISS_NONE ||
+            !spell->GetScriptValue(SPELL_CONVERGE_THE_INFINITE_BUFF))
+            return;
+        SpellInfo const* cut = sSpellMgr->GetSpellInfo(SPELL_CONVERGE_THE_INFINITE_CUT);
+        if (!cut || cut->Effects[EFFECT_0].MiscValue <= 0)
+            return;
+        CutCooldownByFullCooldownPct(player, uint32(cut->Effects[EFFECT_0].MiscValue),
+            cut->Effects[EFFECT_0].CalcValue(player));
+    }
+};
 }
 
 void AddSC_AscensionChronomancerSecondary()
@@ -676,6 +721,7 @@ void AddSC_AscensionChronomancerSecondary()
     new chronomancer_secondary_hits();
     new chronomancer_secondary_metadata();
     new chronomancer_bronze_timeways();
+    new chronomancer_converge_the_infinite();
     RegisterSpellScript(spell_ascension_melt_copy);
     RegisterSpellScript(aura_ascension_desynchronization);
     RegisterSpellScript(aura_ascension_infinite_shield);
