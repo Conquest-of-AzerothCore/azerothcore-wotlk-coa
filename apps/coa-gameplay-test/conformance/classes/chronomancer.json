@@ -21306,6 +21306,44 @@
       "observe_source": "706099 Effect[0] aura 42 -> 712371 (aura 23 every 2000 ms, DurationIndex 29 = 12000 ms) -> 707312: three SPELL_EFFECT 192 effects BasePoints 9 + 1 = 10% on 802790, 806315 and 806165 (RecoveryTime 120000 each). Owner Q-ch-2 = B (decisions C-36, lane FB class ADR 0008): 10% of the full cooldown, 12000 ms per tick, six ticks over one Hasten (lane FB measured -72000). Hasten 801304 (instant, StartRecoveryTime 0) cast at the caster right after the priming cast. Dimensional Divergence 802790 (instant, swaps places with a target player) cast at the grouped ally: ends 48000 ms after the priming cast with the talent. Arms at 48500 ms (refused without, through with) and 47500 ms (refused with)."
     },
     {
+      "spell": 520855,
+      "name": "Mass Babify with Life Cycles lands on the dummy by 880 ms (cast time 750 against 1000 ms)",
+      "kind": "metric_delta",
+      "variant": "mass_cast_aura",
+      "label_suffix": "mass_cast_aura",
+      "quote": "Scales with modifiers to Babify.",
+      "trigger_spell": 520855,
+      "gate_spell": 680808,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520855
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 880,
+      "game_time": {
+        "after": [
+          870,
+          960
+        ]
+      },
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "680808 Life Cycles Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -251 + 1 = -250 ms on class mask word 0 2097152, which Babify 804461 and Mass Babify 520855 both carry (the Babify modifier applies to Mass Babify as the text says). Mass Babify CastingTimeIndex 4 = 1000 ms, all effects at the caster. Event read, no cast-time state: the babify aura 520855 on the dummy 880 ms after the cast start is absent without Life Cycles (cast ends at 1000 ms) and present with it (cast ends at 750 ms)."
+    },
+    {
       "spell": 804505,
       "name": "Timeline Tether: the 15 ticks of Accelerated Recovery cut Fortify Timeline by 15 s (cost gate)",
       "kind": "cost_gate",
@@ -25193,6 +25231,650 @@
       "tolerance": 0,
       "wait_ms": 11000,
       "expire_ms": 500
+    },
+    {
+      "spell": 503836,
+      "name": "Unstable Chronoglass takes the next 3 enemy spell casts aimed at the caster",
+      "kind": "metric_delta",
+      "variant": "redirect3",
+      "label_suffix": "redirect3",
+      "quote": "Place an Unstable Chronoglass at target location for $d that will redirect the next 3 offensive enemy spell casts onto itself.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "learn": [
+        503836
+      ],
+      "setup_casts": [
+        503836
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1000,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 4,
+        "wait_ms": 400,
+        "triggered": false
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 4,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_go_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker"
+            },
+            "before_expected": 4,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "the striker cast 41394 four times in each phase (cumulative 4 then 8)"
+          }
+        ]
+      },
+      "observe_source": "503836 Effect[0] SPELL_EFFECT_SUMMON 506015 at TARGET_DEST_DEST (the caster's place, setup_target caster), 30000 ms. Tooltip: the next 3 offensive enemy casts go to the glass. Striker Light of the Naaru 41394 (1100 Holy) four times at the caster: 4 hits on the caster without the glass (cumulative 4), 1 more with it (cumulative 5); Greatness 60235 is the inert trigger (Bloodmage 806310 precedent)."
+    },
+    {
+      "spell": 503836,
+      "name": "Unstable Chronoglass stands 30 s",
+      "kind": "metric_delta",
+      "variant": "glass_lasts",
+      "label_suffix": "glass_lasts",
+      "quote": "Place an Unstable Chronoglass at target location for $d that will redirect the next 3 offensive enemy spell casts onto itself.",
+      "trigger_spell": 503836,
+      "destination_unit": "caster",
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "learn": [
+        503836
+      ],
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 506015
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 29500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          29400,
+          29700
+        ],
+        "expired": [
+          30400,
+          30700
+        ]
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "503836 30000 ms ($d), instant (CastingTimeIndex 1): the summoned glass 506015 is owned 29500 ms after the cast and gone at 30500 ms (band 27000..33000)."
+    },
+    {
+      "spell": 561310,
+      "name": "Desynchronization disarms the main hand",
+      "kind": "metric_delta",
+      "variant": "desync_main",
+      "label_suffix": "desync_main",
+      "quote": "Shift an enemy out of sync with the present, causing their grip to fail, disarming their melee and ranged weapons for $d.",
+      "trigger_spell": 561310,
+      "target": "dummy",
+      "target_entry": 46,
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "learn": [
+        561310
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          561310,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "unit_flag_set",
+      "fields": {
+        "field": 1,
+        "mask": 2097152,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1750,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561310 Effect[0] aura 67 SPELL_AURA_MOD_DISARM (UNIT_FLAG_DISARMED 0x200000), Effect[1] aura 278 MOD_DISARM_RANGED (UNIT_FLAG2 0x400), Effect[2] aura 254 MOD_DISARM_OFFHAND (UNIT_FLAG2 0x80), EffectMechanic 3 each, 1250 ms, range 30 yd. Read 500 ms after the cast ends."
+    },
+    {
+      "spell": 561310,
+      "name": "Desynchronization lasts 6 s",
+      "kind": "metric_delta",
+      "variant": "desync_lasts",
+      "label_suffix": "desync_lasts",
+      "quote": "Shift an enemy out of sync with the present, causing their grip to fail, disarming their melee and ranged weapons for $d.",
+      "trigger_spell": 561310,
+      "target": "dummy",
+      "target_entry": 46,
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "learn": [
+        561310
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          561310,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 561310,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 6900,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          6800,
+          7100
+        ],
+        "expired": [
+          7600,
+          7850
+        ]
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561310 6000 ms ($d; lot C1's note said 8000, the DBC row says 6000), applied when the 1250 ms cast ends: held 6900 ms after the cast start (5650 after the landing), gone at 7700 (6450), band 5400..6600."
+    },
+    {
+      "spell": 706973,
+      "name": "Backtrack yanks the enemy back to the marked location",
+      "kind": "metric_delta",
+      "variant": "backtrack_return",
+      "label_suffix": "backtrack_return",
+      "quote": "Marks an enemy's location, yanking them back to the location after $d.",
+      "trigger_spell": 706973,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "learn": [
+        706973
+      ],
+      "dummy_distance": 20,
+      "dummy_walk_out": {
+        "dx": 20,
+        "walk_ms": 3000
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 40,
+      "expected": 27.8,
+      "tolerance": 1.5,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706973 Effect[1] SPELL_AURA_DUMMY, 3500 ms ($d, DurationIndex 551), CastingTimeIndex 10 = 1000 ms; aura_ascension_backtrack records the target's position when the aura is applied (at the end of the 1000 ms cast) and NearTeleportTo it at expiry (AscensionChronomancerMovement.cpp:139-175). The dummy (Harvest Golem 36, speed_run 1.14286 = 8 yd/s) starts 20 yd from the caster and is run 20 yd out right after the cast starts (walk 3000 ms, done at 40 yd). Without Backtrack (before phase) it ends at 40 yd. With it the marked point is where the dummy stood when the aura applied: 20 yd + 8 yd/s x about 1 s = about 28 yd (first design, start 10 yd and dx 10: 17.82 and 17.84 yd measured in both runs, prove u1b: the dummy had walked 7.8 of its 10 yd when the aura applied; a longer walk from 10 yd put the walk-back step behind the caster, where the map has no ground); the dummy is yanked back to it at 4500 ms, after its walk ended, and read at 5000 ms."
+    },
+    {
+      "spell": 801281,
+      "name": "Gravity Bomb explodes after 6 s, not before",
+      "kind": "metric_delta",
+      "variant": "explode_timing",
+      "label_suffix": "explode_timing",
+      "quote": "After $d they explode for ${($801282m1+$801282ppl1+$SP*1.2+$RAP*0.3)} Chromatic Damage in a $801254a1 yds radius.",
+      "trigger_spell": 801281,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "learn": [
+        801281
+      ],
+      "dummy_distance": 5,
+      "area_dummies": [
+        12.0,
+        25.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801282,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 7000,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 1,
+      "game_time": {
+        "after": [
+          6900,
+          7300
+        ],
+        "expired": [
+          7900,
+          8100
+        ]
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801281 Effect[0] PERIODIC_TRIGGER_SPELL 801282 amplitude 5999, 6000 ms ($d), cast 1500 ms; 801282 SCHOOL_DAMAGE at TARGET_UNIT_DEST_AREA_ENEMY radius index 13 = 10 yd ($801254a1 = radius index 13 = 10 yd). area1 stands 7 yd from the bombed dummy: no 801282 hit 5500 ms after the landing, one at 6500 ms. area2 (20 yd from it, beyond the 15 yd pull of 801254) is a second read if wanted (expected 0)."
+    },
+    {
+      "spell": 801281,
+      "name": "Gravity Bomb explosion: 979 + 0.3 x ranged attack power at 0 spell power",
+      "kind": "metric_delta",
+      "variant": "explode_amount",
+      "label_suffix": "explode_amount",
+      "quote": "After $d they explode for ${($801282m1+$801282ppl1+$SP*1.2+$RAP*0.3)} Chromatic Damage in a $801254a1 yds radius.",
+      "trigger_spell": 801281,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "learn": [
+        801281
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 801282,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 986,
+      "after_at_least": 986,
+      "after_at_most": 987,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801282 BasePoints 966 + 1 = 967 at SpellLevel 58, 6 per level, MaxLevel 60: 979 at 60 (the tooltip's $m1+$ppl1 shows 973; the DBC computation wins, M-2-7); spell_bonus_data 801282 (1.2, 0, 0.3, 0) (coeff-inventory, rev_20260919_45); reference ranged attack power 25 x 0.3 = 7.5: 986.5 at 0 spell power; PEN, crits off."
+    },
+    {
+      "spell": 801281,
+      "name": "Dark Star: the Gravity Bomb target takes 0% more damage from the caster (as displayed)",
+      "kind": "hit_ratio",
+      "variant": "darkstar_ratio",
+      "label_suffix": "darkstar_ratio",
+      "quote": "The initial target takes $s2% increased damage from you during the delay.",
+      "observe_spell": 520707,
+      "cast_power": 1376,
+      "target_auras": [
+        [
+          801281,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706062
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 4,
+      "expected": 1.0,
+      "expected_source": "801281 Effect[1] SPELL_AURA_DUMMY BasePoints -1 + 1 = 0 ($s2 = 0, M-2-11); Dark Star 706062 Effect[0] SPELLMOD_COOLDOWN -60000 on Gravity Bomb, Effect[1] dummy. Non-critical Wand of Time 520707 hits on the dummy carrying the caster's Gravity Bomb 801281 (target_auras, ADR 0542), without and with Dark Star learned: ratio 1.00. Trials as Barbarian 705214 (83 x 4 parts); the author raises them if the kind's band check refuses at 0.1 % residual."
+    },
+    {
+      "spell": 520855,
+      "name": "Mass Babify: damage dealt breaks the babify",
+      "kind": "metric_delta",
+      "variant": "mass_dmg_breaks",
+      "label_suffix": "mass_dmg_breaks",
+      "quote": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+      "trigger_spell": 520855,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "learn": [
+        520855,
+        801292
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520855,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 801292,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520855
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520855 AuraInterruptFlags 524290 (0x80002: AURA_INTERRUPT_FLAG_TAKE_DAMAGE 0x2), 40000 ms, 1000 ms, radius index 13 = 10 yd. Control: the dummy keeps the babify 5500 ms after the cast. Treatment: Chromatic Shard 801292 (3500 ms cast) hits it 1700 ms after (the 1000 ms cast of Mass Babify and its global cooldown are over; at 500 ms the shard was refused with SPELL_FAILED_SPELL_IN_PROGRESS in prove u1k): the aura is gone."
+    },
+    {
+      "spell": 804461,
+      "name": "Babify: damage dealt breaks the babify",
+      "kind": "metric_delta",
+      "variant": "babify_dmg_breaks",
+      "label_suffix": "babify_dmg_breaks",
+      "quote": "Transform the enemy into a baby, preventing it from acting for $520499d (8 sec vs players), damage dealt will interrupt this effect.",
+      "trigger_spell": 804461,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "learn": [
+        804461,
+        801292
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520499,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 801292,
+          "delay_ms": 2300,
+          "target": "dummy"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520499
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520499 AuraInterruptFlags 524290 (TAKE_DAMAGE 0x2). Creature 6 (the target_entry of the existing 804461 humanoid entry): babified in both phases; in the treatment Chromatic Shard 801292 hits it after the 520499 landing: gone; the control keeps it."
+    },
+    {
+      "spell": 1200006,
+      "name": "Hourglass of Time (ritual, hourglass and party summon)",
+      "kind": "summon_ritual",
+      "variant": "hourglass_ritual",
+      "label_suffix": "hourglass_ritual",
+      "quote": "Places a Chromatic Hourglass which merges allies' timeline into your own, allowing you and another ally to summon party and raid members to your current location.",
+      "ritual_entry": 194109,
+      "stone_entry": 194112,
+      "portal_entry": 179944,
+      "observe_source": "1200006 Effect[0] SPELL_EFFECT_TRANS_DOOR MiscValue 194109 (TARGET_DEST_CASTER_FRONT), 120000 ms. rev_1789370063248101100.sql: GO 194109 'Hourglass of Time Ritual' type 18 SUMMONING_RITUAL data0 2 (the caster and one helper), data1 1200007 (5000 ms cast, TRANS_DOOR 194112); GO 194112 'Hourglass of Time' type 23 MEETINGSTONE ('native meeting-stone rules') -> the native summon chain of Blood Covenant (23598 -> 59782 -> portal 179944) -> summon_pending on the faraway member."
+    },
+    {
+      "spell": 561310,
+      "name": "Desynchronization disarms the ranged weapon",
+      "kind": "metric_delta",
+      "variant": "desync_ranged",
+      "label_suffix": "desync_ranged",
+      "quote": "Shift an enemy out of sync with the present, causing their grip to fail, disarming their melee and ranged weapons for $d.",
+      "trigger_spell": 561310,
+      "target": "dummy",
+      "target_entry": 46,
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "learn": [
+        561310
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          561310,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "unit_flag_set",
+      "fields": {
+        "field": 2,
+        "mask": 1024,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1750,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561310 Effect[0] aura 67 SPELL_AURA_MOD_DISARM (UNIT_FLAG_DISARMED 0x200000), Effect[1] aura 278 MOD_DISARM_RANGED (UNIT_FLAG2 0x400), Effect[2] aura 254 MOD_DISARM_OFFHAND (UNIT_FLAG2 0x80), EffectMechanic 3 each, 1250 ms, range 30 yd. Read 500 ms after the cast ends."
+    },
+    {
+      "spell": 561310,
+      "name": "Desynchronization disarms the off hand",
+      "kind": "metric_delta",
+      "variant": "desync_offhand",
+      "label_suffix": "desync_offhand",
+      "quote": "Shift an enemy out of sync with the present, causing their grip to fail, disarming their melee and ranged weapons for $d.",
+      "trigger_spell": 561310,
+      "target": "dummy",
+      "target_entry": 46,
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "learn": [
+        561310
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          561310,
+          0,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "unit_flag_set",
+      "fields": {
+        "field": 2,
+        "mask": 128,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1750,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561310 Effect[0] aura 67 SPELL_AURA_MOD_DISARM (UNIT_FLAG_DISARMED 0x200000), Effect[1] aura 278 MOD_DISARM_RANGED (UNIT_FLAG2 0x400), Effect[2] aura 254 MOD_DISARM_OFFHAND (UNIT_FLAG2 0x80), EffectMechanic 3 each, 1250 ms, range 30 yd. Read 500 ms after the cast ends."
+    },
+    {
+      "spell": 801281,
+      "name": "Gravity Bomb explosion spell power term: 1.2",
+      "kind": "hit_ratio",
+      "variant": "slope_gb_sp",
+      "label_suffix": "slope_gb_sp",
+      "quote": "After $d they explode for ${($801282m1+$801282ppl1+$SP*1.2+$RAP*0.3)} Chromatic Damage in a $801254a1 yds radius.",
+      "observe_spell": 801282,
+      "cast_power": 1376,
+      "learn": [
+        801281
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 1.2,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 1.2,
+        "source": "tooltip $SP*1.2 of Gravity Bomb 801281 (the explosion 801282, SPELL_EFFECT_SCHOOL_DAMAGE, school mask 124, the lowest school 2 read); spell_bonus_data 801282 (1.2, 0, 0.3, 0). QA Test +1000 Spell Power 10030 Effect[0] at 1000 (control) and 3000 (treatment), ranged attack power held; spell penetration 823764 in both arms. cast_spell 801281 and observe_spell 801282 as rap_slope.",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "cast_spell": 801281,
+      "cast_wait_ms": 6500,
+      "expected_source": "tooltip $SP*1.2 of Gravity Bomb 801281 (the explosion 801282, SPELL_EFFECT_SCHOOL_DAMAGE, school mask 124, the lowest school 2 read); spell_bonus_data 801282 (1.2, 0, 0.3, 0). QA Test +1000 Spell Power 10030 Effect[0] at 1000 (control) and 3000 (treatment), ranged attack power held; spell penetration 823764 in both arms. cast_spell 801281 and observe_spell 801282 as rap_slope."
     },
     {
       "spell": 555729,
