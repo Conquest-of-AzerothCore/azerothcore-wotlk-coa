@@ -1,14 +1,18 @@
 {
   "schema": 1,
-  "name": "Reaper Reliquary of the Lost: each orb leaves when its Soul Bolt launches",
+  "name": "Reaper Reliquary of the Lost: left, right, then head orb launch with their projectiles",
   "contract": [
     "#14534 and #11637: Reliquary of the Lost 500631 'transforms' stored Reaped Souls into Soul Bolts that",
-    "'launch forward over 5 seconds'. With 3 souls the cast puts three orb auras on the caster (Visual Reaper",
-    "Skull Bolt 500621, 500622, 500623, DurationIndex 8 = 15000 ms) and fires Attack Reaper Skull Bolt",
-    "500618/500619/500620 at 0, 2.5 and 5 sec, each launching Soul Bolt 500627. Before the fix the orbs stayed",
-    "for their full 15 sec after the last bolt left, so the reports saw balls that stay still and do nothing.",
-    "Expected: the orb matching each bolt is gone once that bolt fires, the later orbs are still there until",
-    "their own bolt, and all three Soul Bolts still damage the enemy in front of the caster."
+    "'launch forward over 5 seconds'; the reports saw orbs that stay still and do nothing. The PR author's review",
+    "of original Ascension footage on 2026-12-08: the first bolt leaves after 1-2 sec, from the orb above the left",
+    "shoulder, then the right shoulder, then above the head, each with a visible projectile. Client data: orb",
+    "500622 sits 1 yd to the left (SpellVisualKitModelAttach offset +1), 500621 1 yd to the right (-1) and 500623",
+    "above the head; the Visual Only bolts 500636 (left), 500635 (right) and 500637 carry the projectile models",
+    "and name Soul Bolt 500627 as their missile trigger, which is cleared so they stay visual. The damage stays on",
+    "Attack Reaper Skull Bolt 500618-500620 (cone, missile 500627). Launch times 1.5, 3.25 and 5 sec are the PR",
+    "author's call inside the footage's 1-2 sec start and the tooltip's 5 sec. Expected with 3 souls: no bolt in",
+    "the first second; left orb and 500636 at 1.5 sec, right orb and 500635 at 3.25, head orb and 500637 at 5;",
+    "exactly three Soul Bolt hits."
   ],
   "players": [
     {
@@ -32,14 +36,36 @@
     }
   ],
   "steps": [
-    { "action": "wait", "ms": 5000 },
-    { "action": "learn", "actor": "reaper", "spell": 500631 },
-    { "action": "set_aura", "actor": "reaper", "spell": 500363, "stacks": 3 },
-    { "action": "set_aura", "actor": "reaper", "spell": 803031, "stacks": 1 },
-    { "action": "cast", "actor": "reaper", "spell": 500631, "target": "enemy" },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500631
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500631,
+      "target": "enemy"
+    },
     {
       "action": "assert",
-      "label": "The third orb is created by the cast",
+      "label": "The head orb is created by the cast",
       "actor": "reaper",
       "metric": "aura",
       "spell": 500623,
@@ -48,33 +74,110 @@
     },
     {
       "action": "assert",
-      "label": "REGRESSION the first orb is gone once the first Soul Bolt fires at once",
+      "label": "The left orb is created by the cast",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500622,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The right orb is created by the cast",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500621,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Stay under the first launch at 1.5 sec",
+      "ms": 900
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION no bolt leaves in the first second: the right orb is still up",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500621,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION no bolt leaves in the first second: the left orb is still up",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500622,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "No projectile yet",
+      "actor": "reaper",
+      "metric": "spell_cast_count",
+      "spell": 500636,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the left orb leaves first, at 1.5 sec",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500622,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the left orb's projectile 500636 is launched",
+      "actor": "reaper",
+      "metric": "spell_cast_count",
+      "spell": 500636,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The right projectile waits for its turn",
+      "actor": "reaper",
+      "metric": "spell_cast_count",
+      "spell": 500635,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The right orb waits for its turn",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500621,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the right orb leaves second, at 3.25 sec",
       "actor": "reaper",
       "metric": "aura",
       "spell": 500621,
       "equals": 0,
-      "within_ms": 1000
+      "within_ms": 2500
     },
     {
       "action": "assert",
-      "label": "The second orb waits for its own bolt",
+      "label": "REGRESSION the right orb's projectile 500635 is launched",
       "actor": "reaper",
-      "metric": "aura",
-      "spell": 500622,
+      "metric": "spell_cast_count",
+      "spell": 500635,
       "equals": 1
     },
     {
       "action": "assert",
-      "label": "REGRESSION the second orb is gone once the second Soul Bolt fires at 2.5 sec",
+      "label": "The head projectile waits for its turn",
       "actor": "reaper",
-      "metric": "aura",
-      "spell": 500622,
-      "equals": 0,
-      "within_ms": 3500
+      "metric": "spell_cast_count",
+      "spell": 500637,
+      "equals": 0
     },
     {
       "action": "assert",
-      "label": "The third orb waits for its own bolt",
+      "label": "The head orb waits for its turn",
       "actor": "reaper",
       "metric": "aura",
       "spell": 500623,
@@ -82,22 +185,44 @@
     },
     {
       "action": "assert",
-      "label": "REGRESSION the third orb is gone once the third Soul Bolt fires at 5 sec, not at 15 sec",
+      "label": "REGRESSION the head orb leaves last, at 5 sec",
       "actor": "reaper",
       "metric": "aura",
       "spell": 500623,
       "equals": 0,
-      "within_ms": 4000
+      "within_ms": 2500
     },
     {
       "action": "assert",
-      "label": "All three Soul Bolts still damage the enemy",
+      "label": "REGRESSION the head orb's projectile 500637 is launched",
+      "actor": "reaper",
+      "metric": "spell_cast_count",
+      "spell": 500637,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Three Soul Bolts damage the enemy",
       "actor": "reaper",
       "metric": "spell_damage_count",
       "spell": 500627,
       "target": "enemy",
       "min": 3,
       "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let any projectile that could carry extra damage land",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the projectiles are visual only: exactly three Soul Bolt hits",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500627,
+      "target": "enemy",
+      "equals": 3
     }
   ]
 }

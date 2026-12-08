@@ -33,6 +33,8 @@ constexpr uint32 SPELL_HARVESTING_GROUNDS_SLOW = 707591;
 constexpr uint32 NPC_HARVESTING_GROUNDS = 300662;
 constexpr uint32 SPELL_LIMBO = 800845;
 constexpr uint32 SPELL_SINISTER_LITANY = 805185;
+constexpr uint32 SPELL_RELIQUARY_SOUL_BOLT = 500627;
+constexpr std::array<uint32, 3> ReliquaryProjectiles = {500635, 500636, 500637};
 constexpr uint32 SPELL_SOULBENDER = 804004;
 constexpr uint32 SPELL_SOULBENDER_ENERGIZE = 355463;
 constexpr uint32 SPELL_DECIMATE = 500523;
@@ -93,6 +95,12 @@ public:
 
         if (info->Id == SPELL_LIMBO && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_DUMMY)
             info->Effects[EFFECT_0].Effect = SPELL_EFFECT_HEAL_PCT;
+
+        if (std::find(ReliquaryProjectiles.begin(), ReliquaryProjectiles.end(), info->Id) !=
+                ReliquaryProjectiles.end() &&
+            info->Effects[EFFECT_0].Effect == SPELL_EFFECT_TRIGGER_MISSILE &&
+            info->Effects[EFFECT_0].TriggerSpell == SPELL_RELIQUARY_SOUL_BOLT)
+            info->Effects[EFFECT_0].TriggerSpell = 0;
 
         if (info->Id == SPELL_SINISTER_LITANY &&
             info->Effects[EFFECT_2].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_DONE &&
