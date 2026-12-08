@@ -15364,6 +15364,207 @@
       "refill_power_after_setup_casts": {
         "power": 0
       }
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 524954,
+      "gate_spell": 524954,
+      "name": "Static Electricity (a Torrential Wrath critical strike spawns an Electrified Water Elemental for 20 sec), end bracket",
+      "variant": "elemental_lifetime",
+      "label_suffix": "elemental_lifetime",
+      "quote": "Critical strikes with Torrential Wrath now spawn an Electrified Water Elemental to aid you in combat for $/1000;573451s1 sec.",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 310603
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 22500,
+      "expiry_wait_ms": 1100,
+      "game_time": {
+        "after": [
+          22000,
+          23000
+        ],
+        "expired": [
+          23000,
+          24200
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "524954 Effect[0] aura 42 triggers 573451 (EffectBasePoints 19999 + 1 = 20000 ms), whose EffectTriggerSpell 573438 summons creature 310603 (rev_20260922_10_stormbringer_electrified_waters.sql). A forced-critical Torrential Wrath 503359 (3000 ms cast) summons one elemental that is still owned at 22.5 s and gone at 23.6 s (cast end about 3.0-3.3 s + 20 s).",
+      "trigger_spell": 503359,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 524954,
+      "gate_spell": 524954,
+      "name": "Static Electricity (the dissipating elemental refunds 2 sec of Drown)",
+      "variant": "elemental_refund",
+      "label_suffix": "elemental_refund",
+      "quote": "When an Electrified Water Elemental dissipates, the cooldown of your Drown is reduced by $/1000;573442S1 sec.",
+      "setup_casts": [
+        572764
+      ],
+      "setup_wait_ms": 2000,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 572764
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 24500,
+      "observe_source": "573442 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN MiscValue 806407 BasePoints -2001 + 1 = -2000 ms (Drown chain 806407..572764). Drown is cast first so it has a cooldown; one cooldown modification of Drown is seen after the elemental of a forced-critical Torrential Wrath dissipates at about 23 s.",
+      "trigger_spell": 503359,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 573436,
+      "gate_spell": 573436,
+      "name": "Electrified Waters (a critical Torrential Wrath on a Drowned enemy spawns an elemental for 20 sec), end bracket",
+      "variant": "elemental_lifetime",
+      "label_suffix": "elemental_lifetime",
+      "quote": "spawn an Electrified Water Elemental to aid you in combat for $573438d.",
+      "setup_casts": [
+        572764
+      ],
+      "setup_only_after": false,
+      "setup_wait_ms": 2000,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 310603
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 22500,
+      "expiry_wait_ms": 1100,
+      "game_time": {
+        "after": [
+          22000,
+          23000
+        ],
+        "expired": [
+          23000,
+          24200
+        ]
+      },
+      "gate_timing": "start",
+      "observe_source": "573436 Effect[0] aura 42 triggers 573437 -> 573438 (DurationIndex 18 = 20000 ms) summoning creature 310603 on a direct critical strike against an enemy under Drown. Drown 572764 is cast at the dummy first; a forced-critical Torrential Wrath leaves one elemental owned at 22.5 s and none at 23.6 s.",
+      "trigger_spell": 503359,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_only_after": true
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 573436,
+      "gate_spell": 573436,
+      "name": "Electrified Waters (the dissipating elemental refunds 2 sec of Drown)",
+      "variant": "elemental_refund",
+      "label_suffix": "elemental_refund",
+      "quote": "When an Electrified Water Elemental dissipates, the cooldown of your Drown is reduced by $/1000;573442S1 sec.",
+      "setup_casts": [
+        572764
+      ],
+      "setup_wait_ms": 2000,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 572764
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 24500,
+      "observe_source": "573442 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, -2000 ms of Drown. Same setup as the lifetime entry: one cooldown modification of Drown after the elemental dissipates.",
+      "trigger_spell": 503359,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
