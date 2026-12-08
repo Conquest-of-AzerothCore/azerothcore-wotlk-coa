@@ -11301,6 +11301,972 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 704489 Effect[1] aura 108 SPELLMOD_DAMAGE (misc 0) BasePoints 19 + 1 = +20 % ($s2) on the class mask of Anomaly Spikes (word 0 0x8000000). One Anomaly Spike 503826 cast at the dummy in both phases: about 159 without (157 to 161, the spike_damage entry) and 159 x 1.2 = about 191 with Erasion learned."
+    },
+    {
+      "spell": 680456,
+      "name": "Temporal Restoration: regeneration kept in combat 0 -> 9.863",
+      "kind": "metric_delta",
+      "variant": "regen_interrupted",
+      "label_suffix": "regen_interrupted",
+      "quote": "allows $s2% of your mana regeneration to continue during combat",
+      "trigger_spell": 680456,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "metric": "mana_regen_interrupted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 9.863,
+      "expected_gain": 9.863,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680456 Effect[1] aura 134 SPELL_AURA_MOD_MANA_REGEN_INTERRUPT BasePoints 24 + 1 = 25 ($s2) and Effect[0] aura 219 MOD_MANA_REGEN_FROM_STAT (Spirit, 25). Player::UpdateManaRegen (StatSystem.cpp:1105-1145): the combat rate is the mp5 part (the whole aura 219 bonus, 135 * 25 / 500 = 6.75 per second) plus 25% of the Spirit regeneration (0.25 * 12.4521 = 3.113), 9.863 per second against 0 before the cast. The 0.25 of the first trial was an incorrect expectation (M-1d item 5); the second term is the 25% of the text."
+    },
+    {
+      "spell": 572635,
+      "name": "Accelerate: healing taken +80 (probe Greater Heal 48062)",
+      "kind": "metric_delta",
+      "variant": "heal",
+      "label_suffix": "heal",
+      "quote": "and healing spells by up to $s2.",
+      "trigger_spell": 572635,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 48062,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1128,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572635 Effect[1] aura 115 SPELL_AURA_MOD_HEALING MiscValue 126, BasePoints 79 + 1 = 80 ($s2). Unit::SpellHealingBonusTaken (Unit.cpp:11060-11250) adds int(80 * coefficient * level factor) to the base amount: Greater Heal 48062 has spell_bonus_data direct_bonus 1.611 and SpellLevel 73 (level factor 1 for a level 60 player, CalculateLevelPenalty Unit.cpp:3725), so a 1000 probe reads 1000 + int(80 * 1.611) = 1128 after a real cast, 1000 before. The first trial's probe 2050 (SpellLevel 1) has a level factor of 0.03 and read no change: an incorrect probe, not a defect."
+    },
+    {
+      "spell": 524856,
+      "name": "Hands of Time: Accelerate healing +80 -> +100",
+      "kind": "metric_delta",
+      "variant": "hands_accel_heal",
+      "label_suffix": "hands_accel_heal",
+      "quote": "Increases the effectiveness of your Accelerate and Decelerate spells by $s1%.",
+      "trigger_spell": 572635,
+      "gate_spell": 524856,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 48062,
+        "target": "caster"
+      },
+      "before_expected": 1128,
+      "expected": 1161,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "524856 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS +25% on the class mask word 2 0x40000000 that Accelerate carries: the aura 115 amount 80 becomes 100 (80 * 1.25), so the 1000 Greater Heal 48062 probe reads 1000 + int(100 * 1.611) = 1161 after the learn and a recast, 1128 before."
+    },
+    {
+      "spell": 680390,
+      "name": "Temporal Swiftness: a Magic debuff on the caster lasts 25% less",
+      "kind": "metric_delta",
+      "variant": "magic_duration",
+      "label_suffix": "magic_duration",
+      "quote": "and reducing the duration of Magic spells on you by $s2%.",
+      "trigger_spell": 680390,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "dummy_casts_at_caster": {
+        "spell": 116,
+        "casts": 1,
+        "gap_ms": 3000,
+        "lead_ms": 100,
+        "hit": true
+      },
+      "select_dummy": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 3480,
+      "expected": 2230,
+      "tolerance": 150,
+      "wait_ms": 0,
+      "expire_ms": 5500,
+      "void_on_cast_failure": true,
+      "observe_source": "680390 Effect[1] aura 245 SPELL_AURA_MOD_AURA_DURATION_BY_DISPEL MiscValue 1 (DISPEL_MAGIC), BasePoints -26 + 1 = -25 ($s2). Unit::ModSpellDuration (Unit.cpp:13157-13218) takes it off a Dispel 1 aura on the caster: Frostbolt 116 (Dispel 1, DurationIndex 28 = 5000 ms) cast by the dummy (spell_hit_bonus 100, a real untriggered cast) lasts 5000 ms without the buff and 3750 ms with it; the aura is read a fixed time after the landing (about 600 ms) in both phases, about 1520 ms after the landing (Frostbolt casts 1300 ms and lands about 1480 ms after its start; the read is 3000 ms after the start in both phases): 5000 - 1520 = 3480 without the buff and 3750 - 1520 = 2230 with it, tolerance 150 ms (a cut of 20% instead of 25% would read 2480)."
+    },
+    {
+      "spell": 706084,
+      "name": "Entropy Overload (slows resisted 20% more often)",
+      "kind": "debuff_resist_rate",
+      "variant": "slow_resist",
+      "label_suffix": "slow_resist",
+      "quote": "Increases your chance to resist movement slowing effects by $s1%.",
+      "mode": "added",
+      "strike_spell": 116,
+      "base_chance_pct": 3.99,
+      "added_chance_pct": 20,
+      "parts": 16,
+      "observe_source": "706084 Effect[0] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE MiscValue 11 (MECHANIC_SNARE), BasePoints 19 + 1 = 20 ($s1). Unit::MagicSpellHitResult (Unit.cpp:3951-4090): a level 60 striker (creature 36, no spell hit bonus) against the level 60 caster has modHitChance 96, tmp = 400 and rand = irand(1, 10000), a miss when rand < 400, so p = 399/10000 = 0.0399; then tmp += GetMechanicResistChance * 100 (the largest SPELL_AURA_MOD_MECHANIC_RESISTANCE over the spell's effect mechanics, Unit.cpp:3726-3743) and a resist when rand < tmp: 0.0399 + 0.20 with the passive. Strike: Frostbolt 116 (Effect[0] aura 33 MOD_DECREASE_SPEED mechanic 11 snare; a snare has no diminishing returns immunity on a player, the vehicle of the Boots of Elvenkind 704317 and Entropy Reversal entries). The control arm runs before the real learn of 706084."
+    },
+    {
+      "spell": 536263,
+      "name": "Temporal Resilience: the attacker's swing time +20%",
+      "kind": "metric_delta",
+      "variant": "attacker_slow",
+      "label_suffix": "attacker_slow",
+      "quote": "While active, if an enemy strikes you, they will have their time between their attacks increased by",
+      "trigger_spell": 536263,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "dummy_casts_at_caster": {
+        "spell": 34580,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 100,
+        "hit": true
+      },
+      "measure_actor": "dummy",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2000,
+      "expected": 2400,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "536263 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers Temporally Warped 536265 (Effect[0] aura 192 MOD_MELEE_RANGED_HASTE, BasePoints -21 + 1 = -20, DurationIndex 28 = 5000 ms) on the striker; spell_proc 536263 ProcFlags 40 (taken melee auto attack or melee class spell), SpellTypeMask 1, SpellPhaseMask 2, HitMask 3, Chance 0 so the spell's own ProcChance 100 applies. Unit::ApplyAttackTimePercentMod (Unit.cpp:15133-15150): a -20 haste multiplies the base swing time by 1.2, the 20% of the text. The dummy's Impale 34580 (melee class spell, hit bonus 100) strikes the caster 100 ms after the cast."
+    },
+    {
+      "spell": 806165,
+      "name": "Temporal Focus: immune to banish (Banish 710 from the dummy)",
+      "kind": "metric_delta",
+      "variant": "immune_banish",
+      "label_suffix": "immune_banish",
+      "quote": "You lock yourself into a perfect moment, removing and becoming immune to banish, silence, and interrupt effects for $d.",
+      "trigger_spell": 806165,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "metric": "spell_immune",
+      "fields": {
+        "spell": 710,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806165 Effect[1] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 18 (MECHANIC_BANISH), DurationIndex 1 = 10000 ms. The harness reads Unit::IsImmunedToSpell of Banish 710 (spell Mechanic 18) cast by the dummy: 0 before the cast, 1 after a real cast of Temporal Focus."
+    },
+    {
+      "spell": 806165,
+      "name": "Temporal Focus: immune to silence (Silence 15487 from the dummy)",
+      "kind": "metric_delta",
+      "variant": "immune_silence",
+      "label_suffix": "immune_silence",
+      "quote": "You lock yourself into a perfect moment, removing and becoming immune to banish, silence, and interrupt effects for $d.",
+      "trigger_spell": 806165,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "metric": "spell_immune",
+      "fields": {
+        "spell": 15487,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806165 Effect[0] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 9 (MECHANIC_SILENCE), DurationIndex 1 = 10000 ms. The harness reads Unit::IsImmunedToSpell of Silence 15487 (spell Mechanic 9) cast by the dummy: 0 before the cast, 1 after a real cast of Temporal Focus."
+    },
+    {
+      "spell": 806165,
+      "name": "Temporal Focus: immune to interrupt (Counterspell 2139 from the dummy)",
+      "kind": "metric_delta",
+      "variant": "immune_interrupt",
+      "label_suffix": "immune_interrupt",
+      "quote": "You lock yourself into a perfect moment, removing and becoming immune to banish, silence, and interrupt effects for $d.",
+      "trigger_spell": 806165,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "metric": "spell_immune",
+      "fields": {
+        "spell": 2139,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806165 Effect[2] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 26 (MECHANIC_INTERRUPT), DurationIndex 1 = 10000 ms. The harness reads Unit::IsImmunedToSpell of Counterspell 2139 (spell Mechanic 26) cast by the dummy: 0 before the cast, 1 after a real cast of Temporal Focus."
+    },
+    {
+      "spell": 806165,
+      "name": "Temporal Focus removes an existing Banish 710",
+      "kind": "metric_delta",
+      "variant": "removes_banish",
+      "label_suffix": "removes_banish",
+      "quote": "You lock yourself into a perfect moment, removing and becoming immune to banish, silence, and interrupt effects for $d.",
+      "trigger_spell": 806165,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          710,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 710
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806165 carries SPELL_ATTR1_IMMUNITY_PURGES_EFFECT (AttributesEx 32768) and the mechanic immunity of Effect[0..2]: an existing Banish 710 set on the caster by the dummy in both phases reads present before the cast and removed after a real cast of Temporal Focus (the spell has no silence prevention and SPELL_ATTR5_ALLOW_WHILE_STUNNED, so it is castable under the aura)."
+    },
+    {
+      "spell": 806165,
+      "name": "Temporal Focus removes an existing Silence 15487",
+      "kind": "metric_delta",
+      "variant": "removes_silence",
+      "label_suffix": "removes_silence",
+      "quote": "You lock yourself into a perfect moment, removing and becoming immune to banish, silence, and interrupt effects for $d.",
+      "trigger_spell": 806165,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          15487,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 15487
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806165 carries SPELL_ATTR1_IMMUNITY_PURGES_EFFECT (AttributesEx 32768) and the mechanic immunity of Effect[0..2]: an existing Silence 15487 set on the caster by the dummy in both phases reads present before the cast and removed after a real cast of Temporal Focus (the spell has no silence prevention and SPELL_ATTR5_ALLOW_WHILE_STUNNED, so it is castable under the aura)."
+    },
+    {
+      "name": "Infinite Keeper vortex strikes an enemy 3 yd from the caster (inside the 8 yd radius): 6 events",
+      "variant": "keeper_radius_in",
+      "label_suffix": "keeper_radius_in",
+      "quote": "erupt in a vortex of sand,",
+      "fields": {
+        "spell": 806313,
+        "target": "area1"
+      },
+      "expected": 6,
+      "observe_source": "806313 radius index 14 = 8 yd, EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms. area1 stands 3 yd from the caster and the struck dummy is 3 yd from it too, so area1 is within 6 yd of the vortex centre at most: 6 periodic damage events from the caster. Arm of the radius pair keeper_radius_out.",
+      "spell": 806312,
+      "kind": "metric_delta",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "area_dummies": [
+        3.0,
+        14.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "name": "Infinite Keeper vortex does not strike an enemy beyond 8 yd: 0 events",
+      "variant": "keeper_radius_out",
+      "label_suffix": "keeper_radius_out",
+      "quote": "erupt in a vortex of sand,",
+      "fields": {
+        "spell": 806313,
+        "target": "area2"
+      },
+      "expected": 0,
+      "observe_source": "806313 radius index 14 = 8 yd. area2 stands 14 yd from the caster and the struck dummy 3 yd from it on the same line (every fixture creature is placed along +x of the player, CoAGameplayTest.cpp:4117), so area2 is 11 yd from the vortex centre (the persistent area aura is centred on the struck dummy); the first design at 12 yd (9 yd from the centre) read 6 events, which the unit's bounding radius in the range check can explain: 0 events, with the in-range arm keeper_radius_in reading 6 so that a vortex that exists is proven.",
+      "spell": 806312,
+      "kind": "metric_delta",
+      "trigger_spell": 574345,
+      "gate_spell": 806312,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "area_dummies": [
+        3.0,
+        14.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706114,
+      "name": "Gift of the Infinite Dragonflight: spell power 40% of Spirit (54 at 135 Spirit)",
+      "kind": "metric_delta",
+      "variant": "spell_power",
+      "label_suffix": "spell_power",
+      "quote": "Increases your spell damage by $s1% of your Spirit",
+      "trigger_spell": 60229,
+      "gate_spell": 706114,
+      "target": "caster",
+      "metric": "spell_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 54,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706114 Effect[0] aura 174 SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT MiscValue 126 (magic schools), MiscValueB 4 (Spirit), BasePoints 39 + 1 = 40 ($s1): 40% of the 135 Spirit of the reference character (Human) is 54 spell power on every magic school, 0 before the real learn."
+    },
+    {
+      "spell": 706114,
+      "name": "Gift of the Infinite Dragonflight: spell hit rating 3% of Spirit (4 at 135 Spirit)",
+      "kind": "metric_delta",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and your spell hit rating by $s3% of your Spirit.",
+      "trigger_spell": 60229,
+      "gate_spell": 706114,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 7
+      },
+      "player_ratings": {
+        "spell_hit_rating": 0
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706114 Effect[2] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT MiscValue 128 (CR_HIT_SPELL), MiscValueB 4 (Spirit), BasePoints 2 + 1 = 3 ($s3): 3% of 135 Spirit = 4.05 rating (an integer rating after the engine truncation), 0 before the real learn with the class file's spell hit rating fixture set to 0 for this scenario."
+    },
+    {
+      "spell": 805844,
+      "name": "Eternity: a rooted enemy takes 15% more damage from the caster (Clasp of Infinity)",
+      "kind": "metric_delta",
+      "variant": "clasp_damage",
+      "label_suffix": "clasp_damage",
+      "quote": "Your Clasp of Infinity now increases your damage dealt to the target by $s1%.",
+      "trigger_spell": 805847,
+      "gate_spell": 805844,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_taken",
+      "fields": {
+        "target": "caster",
+        "spell": 567544
+      },
+      "before_expected": 1000,
+      "expected": 1150,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "805844 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2), BasePoints 14 + 1 = 15 ($s1) on Clasp of Infinity 805847 (class mask word 0 0x800000); Clasp Effect[1] is aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER MiscValue 127, BasePoints -1 + 1 = 0 (the text '$s2% increased damage' reads 0 without Eternity). A 1000 probe of Chromatic Shard 567544 (family 28) from the caster on the rooted dummy reads 1000 after a Clasp cast without Eternity and 1150 with it."
+    },
+    {
+      "spell": 560528,
+      "name": "Unmake spell power term per tick: 0.12",
+      "kind": "hit_ratio",
+      "variant": "unmake_slope_base",
+      "label_suffix": "unmake_slope_base",
+      "quote": "In addition, your Unmake and Timerend gain an additional $s2% bonus spell scaling.",
+      "observe_spell": 574345,
+      "cast_power": 1376,
+      "learn": [
+        574345
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.12,
+      "cast_wait_ms": 4300,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.12,
+        "source": "tooltip ${$m1+0+$SP*0.12+...} of Unmake 574345 and spell_bonus_data dot_bonus 0.12 (issue #12124); no Infinite Horizon learned: the control of the slope",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "tooltip ${$m1+0+$SP*0.12+...} of Unmake 574345 and spell_bonus_data dot_bonus 0.12 (issue #12124); no Infinite Horizon learned: the control of the slope",
+      "observe_source": ""
+    },
+    {
+      "spell": 560528,
+      "name": "Unmake spell power term per tick: 0.144",
+      "kind": "hit_ratio",
+      "variant": "unmake_slope_horizon",
+      "label_suffix": "unmake_slope_horizon",
+      "quote": "In addition, your Unmake and Timerend gain an additional $s2% bonus spell scaling.",
+      "observe_spell": 574345,
+      "cast_power": 1376,
+      "learn": [
+        574345,
+        560528
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.144,
+      "cast_wait_ms": 4300,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.144,
+        "source": "560528 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 24 (SPELLMOD_BONUS_MULTIPLIER), BasePoints 19 + 1 = +20 ($s2) on class mask word 1 0x3000000 which Unmake carries (SpellFamilyFlags[1] 33554432): Unit::SpellDamageBonusDone applies the pct modifier to the coefficient (Unit.cpp:10104-10120), 0.12 x 1.2 = 0.144 per tick",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "560528 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 24 (SPELLMOD_BONUS_MULTIPLIER), BasePoints 19 + 1 = +20 ($s2) on class mask word 1 0x3000000 which Unmake carries (SpellFamilyFlags[1] 33554432): Unit::SpellDamageBonusDone applies the pct modifier to the coefficient (Unit.cpp:10104-10120), 0.12 x 1.2 = 0.144 per tick",
+      "observe_source": ""
+    },
+    {
+      "spell": 572628,
+      "name": "Reverse Wound (the heal follows 0.9 of the bonus healing)",
+      "kind": "hit_ratio",
+      "variant": "bh_slope",
+      "label_suffix": "bh_slope",
+      "quote": "Reverse an ally's wound, healing them for",
+      "observe_spell": 572628,
+      "cast_power": 1376,
+      "learn": [
+        572628
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 20,
+      "expected": 0.72,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.72,
+        "source": "tooltip ${($m1+0+$bh*0.9)*((100+$887010ppl3)/100)} of Reverse Wound 572628 (Effect[0] SPELL_EFFECT_HEAL, Holy, tooltip_readers BH school 2): 0.9 of the bonus healing, which the QA Test +1000 SP aura 10030 (aura 345, all schools) sets to 1000 (control) and 3000 (treatment), times 0.8 of the class tuning (the 887010 factor is in the tooltip: 0.9 x 0.8 = 0.72); non-critical heals on a grouped ally at 50% health."
+      },
+      "expected_source": "tooltip ${($m1+0+$bh*0.9)*((100+$887010ppl3)/100)} of Reverse Wound 572628 (Effect[0] SPELL_EFFECT_HEAL, Holy, tooltip_readers BH school 2): 0.9 of the bonus healing, which the QA Test +1000 SP aura 10030 (aura 345, all schools) sets to 1000 (control) and 3000 (treatment), times 0.8 of the class tuning (the 887010 factor is in the tooltip: 0.9 x 0.8 = 0.72); non-critical heals on a grouped ally at 50% health.",
+      "observe_source": ""
+    },
+    {
+      "spell": 807458,
+      "name": "Fortify Timeline (the heal follows 0.4 of the spell power)",
+      "kind": "hit_ratio",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "quote": "Fortify the current timeline, instantly healing all party and raid members for",
+      "observe_spell": 807458,
+      "cast_power": 1376,
+      "learn": [
+        807458
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 86,
+      "expected": 0.32,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.32,
+        "source": "tooltip ${($m1+0+$SP*0.4)*((100+$887010ppl3)/100)} of Fortify Timeline 807458 (Effect[0] SPELL_EFFECT_HEAL, TARGET_UNIT_CASTER_AREA_RAID radius index 23): 0.4 of the spell power, aura 10030 at 1000 (control) and 3000 (treatment), times 0.8 of the class tuning: 0.4 x 0.8 = 0.32; non-critical heals on the grouped ally at 50% health."
+      },
+      "expected_source": "tooltip ${($m1+0+$SP*0.4)*((100+$887010ppl3)/100)} of Fortify Timeline 807458 (Effect[0] SPELL_EFFECT_HEAL, TARGET_UNIT_CASTER_AREA_RAID radius index 23): 0.4 of the spell power, aura 10030 at 1000 (control) and 3000 (treatment), times 0.8 of the class tuning: 0.4 x 0.8 = 0.32; non-critical heals on the grouped ally at 50% health.",
+      "observe_source": ""
+    },
+    {
+      "spell": 501777,
+      "name": "Accelerated Recovery (each tick follows 0.23 of the bonus healing)",
+      "kind": "hit_ratio",
+      "variant": "bh_slope",
+      "label_suffix": "bh_slope",
+      "quote": "Accelerates the bodies natural healing process",
+      "observe_spell": 501777,
+      "cast_power": 1376,
+      "learn": [
+        501777
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 15,
+      "expected": 0.184,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.184,
+        "source": "tooltip ${(($d*1000/$T1)*($m1+0+$bh*0.23))*((100+$887010ppl3)/100)} of Accelerated Recovery 501777 (Effect[0] SPELL_AURA_PERIODIC_HEAL, amplitude 1000 ms, 15000 ms, Holy, tooltip_readers BH school 2): each tick takes 0.23 of the bonus healing, aura 10030 at 1000 (control) and 3000 (treatment), times 0.8 of the class tuning: 0.184 per tick; non-critical ticks on a grouped ally at 50% health."
+      },
+      "expected_source": "tooltip ${(($d*1000/$T1)*($m1+0+$bh*0.23))*((100+$887010ppl3)/100)} of Accelerated Recovery 501777 (Effect[0] SPELL_AURA_PERIODIC_HEAL, amplitude 1000 ms, 15000 ms, Holy, tooltip_readers BH school 2): each tick takes 0.23 of the bonus healing, aura 10030 at 1000 (control) and 3000 (treatment), times 0.8 of the class tuning: 0.184 per tick; non-critical ticks on a grouped ally at 50% health.",
+      "observe_source": "",
+      "cast_wait_ms": 15500
+    },
+    {
+      "spell": 572360,
+      "name": "Correct the Mistake (the heal follows 0.42 of the bonus healing; spell_bonus_data row 0.42)",
+      "kind": "hit_ratio",
+      "variant": "bh_slope",
+      "label_suffix": "bh_slope",
+      "quote": "healing them for",
+      "observe_spell": 572360,
+      "cast_power": 1376,
+      "learn": [
+        572360
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 36,
+      "expected": 0.336,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.336,
+        "source": "tooltip ${($m1+0+$BH*0.42)*((100+$887010ppl3)/100)} of Correct the Mistake 572360 (Effect[0] SPELL_EFFECT_HEAL, Holy; spell_bonus_data row 572352 direct_bonus 0.42, inherited by the rank chain): 0.42 of the bonus healing, aura 10030 at 1000 (control) and 3000 (treatment), times 0.8 of the class tuning: 0.336. This is the control of the slope arms of the spells without a bonus row (Reverse Wound, Accelerated Recovery, Fortify Timeline); non-critical heals on a grouped ally at 50% health."
+      },
+      "expected_source": "tooltip ${($m1+0+$BH*0.42)*((100+$887010ppl3)/100)} of Correct the Mistake 572360 (Effect[0] SPELL_EFFECT_HEAL, Holy; spell_bonus_data row 572352 direct_bonus 0.42, inherited by the rank chain): 0.42 of the bonus healing, aura 10030 at 1000 (control) and 3000 (treatment), times 0.8 of the class tuning: 0.336. This is the control of the slope arms of the spells without a bonus row (Reverse Wound, Accelerated Recovery, Fortify Timeline); non-critical heals on a grouped ally at 50% health.",
+      "observe_source": ""
+    },
+    {
+      "spell": 572361,
+      "name": "Fabric of Time (the heal follows 0.85 of the bonus healing; spell_bonus_data row 0.85)",
+      "kind": "hit_ratio",
+      "variant": "bh_slope",
+      "label_suffix": "bh_slope",
+      "quote": "Alter the fabric of time, healing an ally for",
+      "observe_spell": 572361,
+      "cast_power": 1376,
+      "learn": [
+        572361
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 20,
+      "expected": 0.68,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.68,
+        "source": "tooltip ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)} of Fabric of Time 572361 (Effect[1] SPELL_EFFECT_HEAL, Holy; spell_bonus_data row 806299 direct_bonus 0.85, inherited by the rank chain): 0.85 of the bonus healing, aura 10030 at 1000 (control) and 3000 (treatment), times 0.8 of the class tuning: 0.68; non-critical heals on a grouped ally at 50% health."
+      },
+      "expected_source": "tooltip ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)} of Fabric of Time 572361 (Effect[1] SPELL_EFFECT_HEAL, Holy; spell_bonus_data row 806299 direct_bonus 0.85, inherited by the rank chain): 0.85 of the bonus healing, aura 10030 at 1000 (control) and 3000 (treatment), times 0.8 of the class tuning: 0.68; non-critical heals on a grouped ally at 50% health.",
+      "observe_source": ""
+    },
+    {
+      "spell": 706131,
+      "name": "Timeless: Unmake costs 160 with 1 Endless Sands stack",
+      "kind": "metric_delta",
+      "variant": "stack_1",
+      "label_suffix": "stack_1",
+      "quote": "While Endless Sands is active, the mana costs of your spells and abilities is reduced by $s1% per stack.",
+      "trigger_spell": 60229,
+      "gate_spell": 706131,
+      "target": "caster",
+      "phase_auras": [
+        [
+          806728,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 574345
+      },
+      "before_expected": 165,
+      "expected": 160,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706131 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2), BasePoints -4 + 1 = -3 ($s1) on Endless Sands 806728 (class mask word 2 0x800000), whose Effect[1] is aura 72 MOD_POWER_COST_SCHOOL_PCT (MiscValue 127) with 0 base: each stack takes 3% off the cost of every spell. Unmake 574345 costs 12% of the base mana 1376 = 165; with 1 stack(s) of 806728 held in both phases the cost reads 165 before the real learn of 706131 and about 160 after (3% off)."
+    },
+    {
+      "spell": 706131,
+      "name": "Timeless: Unmake costs 150 with 3 Endless Sands stacks",
+      "kind": "metric_delta",
+      "variant": "stack_3",
+      "label_suffix": "stack_3",
+      "quote": "While Endless Sands is active, the mana costs of your spells and abilities is reduced by $s1% per stack.",
+      "trigger_spell": 60229,
+      "gate_spell": 706131,
+      "target": "caster",
+      "phase_auras": [
+        [
+          806728,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 574345
+      },
+      "before_expected": 165,
+      "expected": 150,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706131 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2), BasePoints -4 + 1 = -3 ($s1) on Endless Sands 806728 (class mask word 2 0x800000), whose Effect[1] is aura 72 MOD_POWER_COST_SCHOOL_PCT (MiscValue 127) with 0 base: each stack takes 3% off the cost of every spell. Unmake 574345 costs 12% of the base mana 1376 = 165; with 3 stack(s) of 806728 held in both phases the cost reads 165 before the real learn of 706131 and about 150 after (9% off)."
+    },
+    {
+      "spell": 706131,
+      "name": "Timeless: Unmake costs 140 with 5 Endless Sands stacks",
+      "kind": "metric_delta",
+      "variant": "stack_5",
+      "label_suffix": "stack_5",
+      "quote": "While Endless Sands is active, the mana costs of your spells and abilities is reduced by $s1% per stack.",
+      "trigger_spell": 60229,
+      "gate_spell": 706131,
+      "target": "caster",
+      "phase_auras": [
+        [
+          806728,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 574345
+      },
+      "before_expected": 165,
+      "expected": 140,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706131 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2), BasePoints -4 + 1 = -3 ($s1) on Endless Sands 806728 (class mask word 2 0x800000), whose Effect[1] is aura 72 MOD_POWER_COST_SCHOOL_PCT (MiscValue 127) with 0 base: each stack takes 3% off the cost of every spell. Unmake 574345 costs 12% of the base mana 1376 = 165; with 5 stack(s) of 806728 held in both phases the cost reads 165 before the real learn of 706131 and about 140 after (15% off)."
     }
   ],
   "player_observations": [],
