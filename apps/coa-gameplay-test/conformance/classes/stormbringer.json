@@ -13565,6 +13565,435 @@
       "expected": 1,
       "wait_ms": 600,
       "expire_ms": 16500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707619,
+      "trigger_spell": 705669,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "tolerance": 0.0005,
+      "void_on_cast_failure": true,
+      "expire_ms": 1500,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "name": "Pulse Conversion (a Stormbreaker dispel heals 3% of maximum health, share of maximum health)",
+      "variant": "heals_share",
+      "label_suffix": "heals_share",
+      "gate_spell": 707619,
+      "quote": "Dispelling a magic effect with Stormbreaker now heals you for $504830s1% of your maximum health.",
+      "caster_health_pct": 50,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504830
+      },
+      "before_expected": 0,
+      "expected": 0.03,
+      "wait_ms": 800,
+      "ratio_to_metric": {
+        "metric": "max_health"
+      },
+      "observe_source": "Stormbreaker 705669 dispels one of two beneficial magic effects (1459, 21562) on the dummy at Elwynn; Pulse Conversion 707619 aura 42 triggers Heal 3% Max 504830 (BasePoints 2 + DieSides 1 = 3 percent): the 504830 heal total over the caster's maximum health (ratio_to_metric max_health, read on the caster) must be 3 percent; the caster is held at 50 percent health so the heal is not capped."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 654545,
+      "trigger_spell": 654545,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "name": "Call of the Maelstrom (only one target at a time: a second cast frees the first elemental)",
+      "variant": "single_target_enemy",
+      "label_suffix": "single_target_enemy",
+      "quote": "Only one target can be banished at a time.",
+      "target": "enemy",
+      "enemy_player_race": 6,
+      "select_dummy": true,
+      "target_entry": 5889,
+      "dummy_distance": 8,
+      "setup_target": "dummy",
+      "measure_actor": "dummy",
+      "setup_in_before": true,
+      "setup_casts": [
+        654545
+      ],
+      "setup_wait_ms": 2500,
+      "fields": {
+        "spell": 654545,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 2500,
+      "enemy_casts_before": [
+        33891
+      ],
+      "observe_source": "Elemental player fixture: an enemy Tauren (race 6) casts Tree of Life 33891 on itself before the trigger (enemy_casts_before; SpellShapeshiftForm 2 'Tree of Life' has creatureType 4 Elemental, Unit::GetCreatureType returns the form's creatureType for a player, Unit.cpp:13534-13537), so the player is a valid target of 654545 (TargetCreatureType 8 = Elemental). Precedent: Hir'eek's Jinx 803325 jinx_player_lasts (Cat Form)."
+    },
+    {
+      "kind": "cast_time_cut",
+      "spell": 705657,
+      "repeats": 3,
+      "treatment_learn": [
+        705657
+      ],
+      "name": "Studious (Shock cast time -15%)",
+      "variant": "cast_end_shock",
+      "label_suffix": "cast_end_shock",
+      "quote": "Reduces the cast time of $?s92098[Brine][Shock] by $s1%.",
+      "cast_spell": 504634,
+      "cast_target": "dummy",
+      "dummy_distance": 8,
+      "cast_power": 1535,
+      "base_cast_ms": 2000,
+      "expected_pct": 15,
+      "windows": [
+        [
+          1850,
+          2150
+        ],
+        [
+          1550,
+          1850
+        ]
+      ],
+      "observe_source": "Studious 705657 aura 108 pct modifier misc 10 (SPELLMOD_CASTING_TIME), base points -16 + 1 = -15% ($s1): Shock 504634 CastingTimeIndex 5 = 2000 ms, 1700 ms with the talent. Cast ends read by polling the casting state every millisecond (ADR 1457, M-7-3 fallback: event_first_ms since_spell reads from SMSG_SPELL_GO and read 175 ms in both arms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807233,
+      "name": "Predictable Weather (the second Storm Alert within 30 sec is not instant)",
+      "variant": "second_not_instant",
+      "label_suffix": "second_not_instant",
+      "quote": "Every 30 sec, your next Storm Alert or Torrential Wrath is instant cast.",
+      "trigger_spell": 707905,
+      "gate_spell": 807233,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 707905
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "Talent 807233 learned (gate). The trigger cast of Storm Alert 707905 is instant (cumulative spell_go_count of 707905 reads 1); 1700 ms later (past the 1500 ms global cooldown, which refused a cast at 700 ms: NOT_READY 67) the same spell is cast again: inside the 30 s cadence it takes the 1800 ms cast time, so 600 ms after it the count is still 1.",
+      "after_trigger_casts": [
+        {
+          "spell": 707905,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807233,
+      "name": "Predictable Weather (a Storm Alert 31 s after the first is instant again)",
+      "variant": "next_after_30s",
+      "label_suffix": "next_after_30s",
+      "quote": "Every 30 sec, your next Storm Alert or Torrential Wrath is instant cast.",
+      "trigger_spell": 707905,
+      "gate_spell": 807233,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 707905
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "Same as second_not_instant but phase 2 is cast 31000 ms after phase 1: the 30 s cadence has returned, the cast completes within 600 ms and the cumulative spell_go_count of 707905 reads 2.Talent 807233 learned (gate). The trigger cast of Storm Alert 707905 is instant (cumulative spell_go_count of 707905 reads 1); 31000 ms later the same spell is cast again: the cadence has returned, it is instant and the count reads 2.",
+      "after_trigger_casts": [
+        {
+          "spell": 707905,
+          "delay_ms": 31000,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578315,
+      "trigger_spell": 578315,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "aura",
+      "fields": {
+        "spell": 503323
+      },
+      "name": "Call of the Storm (does not stack with Call of the Wind: the caster's own Wind is replaced)",
+      "variant": "no_stack_wind",
+      "label_suffix": "no_stack_wind",
+      "quote": "@ext:Does not stack with Call of the Wind.:ext@",
+      "target": "caster",
+      "measure_actor": "caster",
+      "setup_casts": [
+        503323
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "spell_group 1171 (rev_20260929_88_stormbringer_calls_exclusivity.sql, rev_20261030_100) holds the Call of the Storm and Call of the Wind ranks with stack rule 2 (one Call per caster on each recipient). The caster casts Call of the Wind 503323 (Level-60 rank) on itself (setup, before phase), then Call of the Storm 578315 on itself: Wind is gone."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804040,
+      "trigger_spell": 804833,
+      "gate_spell": 804040,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "tolerance": 2,
+      "void_on_cast_failure": true,
+      "name": "Storm Channeling (Stormcloak adds armor of its Intellect share)",
+      "variant": "armor_int",
+      "label_suffix": "armor_int",
+      "quote": "While Stormcloak is active your Armor is now increased by $s1% of your Intellect.",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 112,
+      "expected": 617,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "Storm Channeling 804040 Effect[0] aura 107 flat modifier misc 23, BasePoints 499 + 1 = 500, class mask word 1 33554432 = the Stormcloak helper 805161, whose Effect[2] is aura 182 MOD_RESISTANCE_OF_STAT_PERCENT (misc 1 armor, misc B 3 Intellect): Stormcloak 804833 cast, armor 112 without the talent and 617 with it: +505 = 500% of the reference character's Intellect 101 (stat read in every scenario)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 800699,
+      "quote": "Your Storm Ascendance now increases Nature damage dealt by an additional $s1%.",
+      "observe_spell": 504634,
+      "name": "Power Surge (Storm Ascendance raises Shock hits a further 10 points)",
+      "variant": "ascendance_surge",
+      "label_suffix": "ascendance_surge",
+      "expected": 1.0833,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          681110
+        ]
+      },
+      "treatment": {
+        "learn": [
+          800699
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          681110
+        ]
+      },
+      "expected_source": "Storm Ascendance 681110 Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE misc 126 (all magic schools), BasePoints 19 + 1 = +20%; Power Surge 800699 Effect[0] aura 107 flat modifier misc 12 (SPELLMOD_EFFECT2), BasePoints 9 + 1 = +10, class mask word 2 = 1 (Storm Ascendance family flags[2] 1): the Ascendance bonus becomes +30%. A real Ascendance cast is made before every Shock in both arms; Shock hits are non-critical with 823764: treatment / control = 1.30 / 1.20 = 1.0833.",
+      "parts": 3
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705677,
+      "trigger_spell": 500923,
+      "gate_spell": 705677,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "tolerance": 0,
+      "name": "Storm Rider (Gale Guard can be cast again 5 sec sooner)",
+      "variant": "gale_guard_cd",
+      "label_suffix": "gale_guard_cd",
+      "quote": "Reduces the cooldown of Gale Guard and Cloudburst by $/1000;s1 sec.",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500923
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 500923,
+          "delay_ms": 41500,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "observe_source": "Storm Rider 705677 Effect[0] aura 107 flat modifier misc 11 (SPELLMOD_COOLDOWN), BasePoints -5001 + 1 = -5000 ms, class masks word 1 2048 / word 2 8388608 (Gale Guard / Cloudburst). The spell 500923 has RecoveryTime 45000 ms: a second cast 41500 ms after the first is refused without the talent (not ready) and goes with it (40000 ms cooldown). cast_failure of the second cast reads 67 (SPELL_FAILED_NOT_READY) in the control phase and 0 with the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705677,
+      "trigger_spell": 801838,
+      "gate_spell": 705677,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "tolerance": 0,
+      "name": "Storm Rider (Cloudburst can be cast again 5 sec sooner)",
+      "variant": "cloudburst_cd",
+      "label_suffix": "cloudburst_cd",
+      "quote": "Reduces the cooldown of Gale Guard and Cloudburst by $/1000;s1 sec.",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801838
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 801838,
+          "delay_ms": 31500,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "observe_source": "Storm Rider 705677 Effect[0] aura 107 flat modifier misc 11 (SPELLMOD_COOLDOWN), BasePoints -5001 + 1 = -5000 ms, class masks word 1 2048 / word 2 8388608 (Gale Guard / Cloudburst). The spell 801838 has RecoveryTime 35000 ms: a second cast 31500 ms after the first is refused without the talent (not ready) and goes with it (30000 ms cooldown). cast_failure of the second cast reads 67 (SPELL_FAILED_NOT_READY) in the control phase and 0 with the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806412,
+      "trigger_spell": 807111,
+      "gate_spell": 806412,
+      "learn": [
+        560020,
+        804020
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "force_crit": "spell",
+      "setup_casts": [
+        500932
+      ],
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Waterfall (a critical Brine hit takes 0.5 sec off the Gust of Wind cooldown)",
+      "variant": "gust_cooldown",
+      "label_suffix": "gust_cooldown",
+      "quote": "Dealing critical damage now reduces all of your cooldowns by $/1000;807661S1 sec.",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500932
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 500932,
+          "delay_ms": 33000,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "observe_source": "Waterfall 806412 Effect[0] aura 42 proc trigger of 807661, whose three Effect aura 165 (ASCENSION_MODIFY_COOLDOWN) points -501 + 1 = -500 ms list spells 707365 (Overload Mechanical, a Tinker spell), 500932 (Gust of Wind, RecoveryTime 35000) and 503352 (Torrential Wrath). Gust of Wind is cast (setup, GCD 1600 ms), a forced-critical Brine 807111 follows, and 33000 ms after it Gust of Wind is cast again without a cooldown reset: refused without the talent (cast_failure 67 NOT_READY), cast with it (0). The same attempt at 33500 ms is cast in both phases (probe y23: 33000 ok, 33500 / 34000 / 34500 alert), so the cooldown ends between those times and the talent shortens it by at most 500 ms."
     }
   ],
   "player_observations": [],
