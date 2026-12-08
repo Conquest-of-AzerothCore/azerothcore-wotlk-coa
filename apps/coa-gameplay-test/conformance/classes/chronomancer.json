@@ -16897,13 +16897,19 @@
         ],
         [
           572127,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          572127,
           1,
           "dummy",
           "caster"
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. No code in src/server/coa reads 572127 or 806209 (no consumption). "
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0023). "
     },
     {
       "spell": 572127,
@@ -16934,6 +16940,12 @@
         ],
         [
           572127,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          572127,
           1,
           "dummy",
           "caster"
@@ -16946,7 +16958,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. No code in src/server/coa reads 572127 or 806209 (no consumption). ",
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0023). ",
       "setup_casts": [
         804438
       ],
@@ -16981,6 +16993,12 @@
         ],
         [
           572127,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          572127,
           1,
           "dummy",
           "caster"
@@ -16993,7 +17011,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. No code in src/server/coa reads 572127 or 806209 (no consumption). ",
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0023). ",
       "setup_casts": [
         804435
       ],
@@ -17028,6 +17046,12 @@
         ],
         [
           572127,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          572127,
           1,
           "dummy",
           "caster"
@@ -17040,7 +17064,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. No code in src/server/coa reads 572127 or 806209 (no consumption). ",
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0023). ",
       "setup_casts": [
         806203
       ],
@@ -17076,6 +17100,12 @@
         ],
         [
           572127,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          572127,
           1,
           "dummy",
           "caster"
@@ -17088,7 +17118,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. No code in src/server/coa reads 572127 or 806209 (no consumption). ",
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0023). ",
       "setup_casts": [
         804438
       ],
@@ -17249,6 +17279,10 @@
           [
             10030,
             1
+          ],
+          [
+            804455,
+            1
           ]
         ],
         "aura_amounts": [
@@ -17268,6 +17302,10 @@
           [
             10030,
             1
+          ],
+          [
+            804455,
+            1
           ]
         ],
         "aura_amounts": [
@@ -17282,13 +17320,13 @@
         "stat": "spell_power",
         "school": 6,
         "coefficient": 0.3,
-        "source": "tooltip ${$cond($gt($spa, $sph), $m1+0+$spa*0.3, $m1+0+$sph*0.3)} of Shatter Echo 572417 (Arcane, spa and sph read equal with the flat aura 10030); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+        "source": "tooltip ${$cond($gt($spa, $sph), $m1+0+$spa*0.3, $m1+0+$sph*0.3)} of Shatter Echo 572417 (Arcane, spa and sph read equal with the flat aura 10030); no spell_bonus_data row, bm=0 (coeff-inventory Table 1); one Echo Fragment 804455 is set in both arms before the damage-done read, since every cast consumes the one it needs and the tooltip raises the whole hit by $804455s3% per fragment consumed (804455 Effect[2] SPELLMOD_DAMAGE +40 on family 28 word 2 0x4)",
         "held": [
           "attack_power"
         ],
         "done_factor": true
       },
-      "expected_source": "tooltip ${$cond($gt($spa, $sph), $m1+0+$spa*0.3, $m1+0+$sph*0.3)} of Shatter Echo 572417 (Arcane, spa and sph read equal with the flat aura 10030); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+      "expected_source": "tooltip ${$cond($gt($spa, $sph), $m1+0+$spa*0.3, $m1+0+$sph*0.3)} of Shatter Echo 572417 (Arcane, spa and sph read equal with the flat aura 10030); no spell_bonus_data row, bm=0 (coeff-inventory Table 1); one Echo Fragment 804455 is set in both arms before the damage-done read, since every cast consumes the one it needs and the tooltip raises the whole hit by $804455s3% per fragment consumed (804455 Effect[2] SPELLMOD_DAMAGE +40 on family 28 word 2 0x4)",
       "observe_source": ""
     },
     {
@@ -17372,7 +17410,7 @@
       ],
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 20,
+      "trials": 26,
       "expected": 0.212,
       "control": {
         "auras": [

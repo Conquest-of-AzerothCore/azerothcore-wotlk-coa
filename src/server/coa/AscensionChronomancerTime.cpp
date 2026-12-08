@@ -555,6 +555,128 @@ public:
     }
 };
 
+enum ThreadSpells : uint32
+{
+    WandOfTime = 520175,
+    ThreadsOfEternity = 806209,
+    ThreadOfEternity = 572127,
+    FluxEmitter = 804435,
+    ParadoxCannon = 806203,
+    ThreadSingularityCoreFirst = 572170,
+    ThreadSingularityCoreLast = 572172,
+    ThreadFluxEmitter = 572167,
+    ThreadFluxEmitterShare = 807628,
+    ThreadFluxEmitterExplosion = 572168,
+    ThreadParadoxCannon = 572165,
+    ThreadParadoxCannonBuff = 572166
+};
+
+uint32 ThreadSingularityCoreInstances()
+{
+    uint32 instances = 0;
+    for (uint32 id : {ThreadSingularityCoreFirst, ThreadSingularityCoreLast})
+        if (SpellInfo const* info = sSpellMgr->GetSpellInfo(id))
+            for (SpellEffectInfo const& effect : info->Effects)
+                if (effect.Effect == SPELL_EFFECT_TRIGGER_SPELL && effect.TriggerSpell == SingularityCoreTrigger)
+                    ++instances;
+    return instances;
+}
+
+class chronomancer_threads_of_eternity : public AllSpellScript
+{
+public:
+    chronomancer_threads_of_eternity() : AllSpellScript("chronomancer_threads_of_eternity",
+        {ALLSPELLHOOK_ON_HIT_RESULT}) { }
+
+    void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32 damage, uint32, bool) override
+    {
+        Player* player = Chronomancer(spell->GetCaster());
+        if (!player || !target || miss != SPELL_MISS_NONE || !IsRank(spell->GetSpellInfo()->Id, WandOfTime) ||
+            !player->HasAura(ThreadsOfEternity) || !target->HasAura(ThreadOfEternity, player->GetGUID()))
+            return;
+        if (AuraEffect const* core = player->GetAuraEffect(SingularityCore, EFFECT_0, player->GetGUID()))
+        {
+            for (uint32 instance = ThreadSingularityCoreInstances(); instance; --instance)
+                player->CastSpell(target, SingularityCoreTrigger, true, nullptr, core);
+        }
+        else if (player->HasAura(FluxEmitter, player->GetGUID()))
+        {
+            uint64 share = uint64(damage) * uint64(std::clamp(Amount(ThreadFluxEmitterShare), 0, 100)) / 100;
+            player->CastCustomSpell(ThreadFluxEmitter, SPELLVALUE_BASE_POINT0,
+                int32(std::min<uint64>(share, INT32_MAX)), target, true);
+        }
+        else if (player->HasAura(ParadoxCannon, player->GetGUID()))
+            player->CastSpell(target, ThreadParadoxCannon, true);
+        else
+            return;
+        target->RemoveAurasDueToSpell(ThreadOfEternity, player->GetGUID());
+    }
+};
+
+class chronomancer_thread_contracts : public GlobalScript
+{
+public:
+    chronomancer_thread_contracts() : GlobalScript("chronomancer_thread_contracts",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (!info || info->SpellFamilyName != 28)
+            return;
+        if (info->Id == ThreadParadoxCannonBuff)
+            info->ProcCharges = 1;
+        if (info->Id == ThreadParadoxCannonBuff || info->Id == ThreadFluxEmitterExplosion)
+            for (SpellEffectInfo& effect : info->Effects)
+                if (effect.Effect == SPELL_EFFECT_REMOVE_AURA && effect.TriggerSpell == ThreadOfEternity)
+                    effect.Effect = 0;
+    }
+};
+
+enum WeaponTermSpells : uint32
+{
+    ShatterEcho = 804503,
+    DiscoveryHit = 806201
+};
+
+class chronomancer_weapon_power_terms : public UnitScript
+{
+public:
+    chronomancer_weapon_power_terms() : UnitScript("chronomancer_weapon_power_terms", true,
+        {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE}) { }
+
+    void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
+    {
+        Player* player = caster && caster->IsPlayer() ? caster->GetSpellModOwner() : nullptr;
+        if (!player || player->getClass() != CLASS_CHRONOMANCER || !info || index != EFFECT_0 ||
+            info->Effects[EFFECT_0].Effect != SPELL_EFFECT_NORMALIZED_WEAPON_DMG)
+            return;
+        bool const shatterEcho = IsRank(info->Id, ShatterEcho);
+        if (!shatterEcho && info->Id != DiscoveryHit)
+            return;
+        AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+        float const arcane = float(std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_ARCANE)));
+        if (shatterEcho)
+            value += std::max(arcane, float(std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_HOLY)))) * 0.3f;
+        else
+            value += arcane * 0.212f + std::max(0.0f, terms.Stat(STAT_SPIRIT)) * 0.25f +
+                std::max(0.0f, terms.AttackPower(RANGED_ATTACK)) * 0.1f;
+        value = std::clamp(value, 0.0f, float(std::numeric_limits<int32>::max() / 2));
+    }
+};
+
+class chronomancer_weapon_term_contracts : public GlobalScript
+{
+public:
+    chronomancer_weapon_term_contracts() : GlobalScript("chronomancer_weapon_term_contracts",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info && info->SpellFamilyName == 28 && IsRank(info->Id, ShatterEcho))
+            info->AscensionFlatAfterWeaponPercent = true;
+    }
+};
+
 class chronomancer_time_contracts : public GlobalScript
 {
 public:
@@ -573,6 +695,10 @@ void AddSC_AscensionChronomancerTime()
     new chronomancer_time_casts();
     new chronomancer_time_scaling();
     new chronomancer_time_contracts();
+    new chronomancer_threads_of_eternity();
+    new chronomancer_thread_contracts();
+    new chronomancer_weapon_power_terms();
+    new chronomancer_weapon_term_contracts();
     RegisterSpellScript(aura_ascension_timeline_tether);
     RegisterSpellScript(aura_ascension_time_out_break);
     RegisterSpellScript(aura_ascension_borrowed_time);
