@@ -61,6 +61,7 @@ enum TimeSpells : uint32
     RapidAccelerationHeal = 804500,
     SingularityCoreTrigger = 804437,
     SingularityCore = 804438,
+    CheatingTimeExtension = 524944,
     SpellRangeThirtyYards = 4
 };
 
@@ -147,6 +148,26 @@ void ExtendRecovery(Player* player, Unit* target)
         recovery->SetMaxDuration(recovery->GetMaxDuration() + extension);
         recovery->SetDuration(recovery->GetDuration() + extension);
     }
+}
+
+void ExtendContinuum(Unit* caster, Unit* target, uint32 continuum, int32 extension)
+{
+    if (!caster || !target || !continuum)
+        return;
+    Aura* aura = target->GetAuraOfRankedSpell(continuum, caster->GetGUID());
+    if (!aura)
+        aura = target->GetAuraOfRankedSpell(continuum);
+    if (!aura)
+        return;
+    int64 duration = int64(aura->GetDuration()) + extension;
+    if (duration <= 0)
+    {
+        aura->Remove();
+        return;
+    }
+    if (aura->GetMaxDuration() > 0)
+        duration = std::min<int64>(duration, aura->GetMaxDuration());
+    aura->SetDuration(int32(std::min<int64>(duration, std::numeric_limits<int32>::max())));
 }
 
 void ApplyRapidAcceleration(Player* player, Unit* target, Aura* recovery)
@@ -259,6 +280,9 @@ public:
         Player* player = Chronomancer(caster);
         if (!player)
             return;
+        if (info->Id == CheatingTimeExtension)
+            ExtendContinuum(player, player, info->Effects[EFFECT_0].MiscValue,
+                spell->CalculateSpellDamage(EFFECT_0, nullptr));
         for (uint32 aeon : {RenewalAeon, ResilienceAeon, ProtectionAeon, OblivionAeon})
             if (info->Id == aeon)
                 for (uint32 other : {RenewalAeon, ResilienceAeon, ProtectionAeon, OblivionAeon})
@@ -427,6 +451,8 @@ void ApplyTimeContracts(SpellInfo* info)
     }
     if (IsRank(info->Id, Fortify))
         info->Effects[EFFECT_1].Effect = 0;
+    if (info->Id == CheatingTimeExtension && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_ASCENSION_REFRESH_AURA)
+        info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DUMMY;
     if (info->Id == Sands)
         info->StackAmount = 5;
     if (info->Id == TimeOut || info->Id == TimeOutRankTwo || info->Id == TimeOutRankThree)
@@ -484,19 +510,20 @@ class spell_ascension_time_is_a_circle : public SpellScript
 {
     PrepareSpellScript(spell_ascension_time_is_a_circle);
 
-    void ExtendSingularityCore(SpellEffIndex)
+    void ExtendContinuumSpells(SpellEffIndex effIndex)
     {
+        PreventHitDefaultEffect(effIndex);
         Unit* caster = GetCaster();
-        if (!Chronomancer(caster))
-            return;
-        if (Aura* core = caster->GetAuraOfRankedSpell(SingularityCore, caster->GetGUID()))
-            core->SetDuration(core->GetDuration() + GetEffectValue());
+        Unit* target = GetHitUnit() ? GetHitUnit() : caster;
+        ExtendContinuum(caster, target, GetSpellInfo()->Effects[effIndex].MiscValue, GetEffectValue());
+        if (effIndex == EFFECT_0 && Chronomancer(caster))
+            ExtendContinuum(caster, caster, SingularityCore, GetEffectValue());
     }
 
     void Register() override
     {
-        OnEffectHitTarget += SpellEffectFn(spell_ascension_time_is_a_circle::ExtendSingularityCore,
-            EFFECT_0, SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION);
+        OnEffectHitTarget += SpellEffectFn(spell_ascension_time_is_a_circle::ExtendContinuumSpells,
+            EFFECT_ALL, SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION);
     }
 };
 
