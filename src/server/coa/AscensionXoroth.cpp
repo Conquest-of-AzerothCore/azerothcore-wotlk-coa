@@ -1,10 +1,12 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionXoroth.h"
 #include "CellImpl.h"
+#include "CharmInfo.h"
 #include "Creature.h"
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
 #include "ObjectAccessor.h"
+#include "ObjectMgr.h"
 #include "Pet.h"
 #include "Player.h"
 #include "Random.h"
@@ -13,6 +15,8 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include <algorithm>
+#include <array>
+#include <cmath>
 #include <memory>
 #include <mutex>
 #include <unordered_map>
@@ -264,21 +268,58 @@ void Refresh(Player* player)
         player->removeSpell(520661, SPEC_MASK_ALL, false);
     if (Pet* pet = player->GetPet(); pet && pet->GetEntry() == 510100)
     {
-        if (!pet->HasAura(520662))
-            Cast(player, pet, 520662);
+        if (pet->IsAlive() && !pet->isBeingLoaded())
+        {
+            if (!pet->HasAura(520662))
+                Cast(player, pet, 520662);
+            if (Aura* scaling = pet->GetAura(520662))
+            {
+                int32 apBonus = int32(std::max(0.0f, player->GetTotalAttackPowerValue(BASE_ATTACK)));
+                int32 stamBonus = int32(std::max(0.0f, std::floor(player->GetStat(STAT_STAMINA) * 0.75f)));
+                bool wasFullHealth = pet->GetHealth() >= pet->GetMaxHealth();
+                if (AuraEffect* apEff = scaling->GetEffect(EFFECT_0); apEff && apEff->GetAmount() != apBonus)
+                    apEff->ChangeAmount(apBonus);
+                if (AuraEffect* stamEff = scaling->GetEffect(EFFECT_1); stamEff && stamEff->GetAmount() != stamBonus)
+                {
+                    stamEff->ChangeAmount(stamBonus);
+                    if (wasFullHealth)
+                        pet->SetFullHealth();
+                }
+            }
+            PetLevelInfo const* levelInfo = sObjectMgr->GetPetLevelInfo(pet->GetEntry(), pet->GetLevel());
+            float baseArmor = levelInfo && levelInfo->armor > 0 ? float(levelInfo->armor) : float(pet->GetLevel() * 50);
+            float targetArmor = baseArmor + std::floor(float(player->GetArmor()) * 0.35f);
+            if (pet->GetFlatModifierValue(UNIT_MOD_ARMOR, BASE_VALUE) != targetArmor)
+            {
+                pet->SetStatFlatModifier(UNIT_MOD_ARMOR, BASE_VALUE, targetArmor);
+                pet->UpdateArmor();
+            }
+        }
         if (pet->HasSpell(800444))
         {
             pet->ToggleAutocast(sSpellMgr->GetSpellInfo(800444), false);
             pet->removeSpell(800444, false);
         }
         bool learned = false;
-        for (uint32 id : {630930, 630931})
+        auto ensurePetSpell = [&](uint32 id) {
             if (!pet->HasSpell(id))
             {
                 pet->learnSpell(id);
-                pet->ToggleAutocast(sSpellMgr->GetSpellInfo(id), true);
+                if (SpellInfo const* info = sSpellMgr->GetSpellInfo(id))
+                {
+                    pet->ToggleAutocast(info, true);
+                    if (CharmInfo* charm = pet->GetCharmInfo())
+                        charm->SetSpellAutocast(info, true);
+                }
                 learned = true;
             }
+        };
+        for (uint32 id : {630930u, 630931u})
+            ensurePetSpell(id);
+        if (pet->GetLevel() >= 40)
+            ensurePetSpell(630933);
+        if (pet->GetLevel() >= 58)
+            ensurePetSpell(520666);
         if (learned)
         {
             player->PetSpellInitialize();
@@ -305,7 +346,7 @@ void Unleash(Player* player, Unit* center, float strength, bool pet)
     uint32 spell = active == 801053   ? 802857
                    : active == 802344 ? 802856
                    : active == 802345 ? 802855
-                   : active == 804786 ? 560817
+                   : active == 804786 ? (pet ? 561041u : 560817u)
                    : active == 801054 ? 801055
                                       : 0;
     if (!spell)
@@ -318,7 +359,7 @@ void Unleash(Player* player, Unit* center, float strength, bool pet)
     for (Unit* target : Nearby(center, 10.0f))
         if (player->IsValidAttackTarget(target) && center->IsWithinLOSInMap(target))
         {
-            Cast(player, target, spell);
+            Cast(spell == 561041 ? center : player, target, spell);
             if (++n == 10)
                 break;
         }
@@ -341,12 +382,28 @@ void Spread(Player* player, Unit* target)
             source.push_back(aura);
     }
     uint32 count = 0;
-    for (Unit* enemy : Nearby(target, 10.0f))
+    for (Unit* enemy : Nearby(target, 6.0f))
     {
         if (enemy == target || !player->IsValidAttackTarget(enemy) || !target->IsWithinLOSInMap(enemy))
             continue;
         bool copied = false;
         for (Aura* old : source)
+        {
+            bool alreadyPresent = false;
+            if (Named(old->GetSpellInfo(), 806965))
+            {
+                for (auto const& pair : enemy->GetAppliedAuras())
+                    if (pair.second->GetBase()->GetCasterGUID() == player->GetGUID() &&
+                        Named(pair.second->GetBase()->GetSpellInfo(), 806965))
+                    {
+                        alreadyPresent = true;
+                        break;
+                    }
+            }
+            else
+                alreadyPresent = enemy->HasAura(old->GetId(), player->GetGUID());
+            if (alreadyPresent)
+                continue;
             if (Aura* aura = player->AddAura(old->GetId(), enemy))
             {
                 aura->SetMaxDuration(old->GetMaxDuration());
@@ -361,6 +418,7 @@ void Spread(Player* player, Unit* target)
                         }
                 copied = true;
             }
+        }
         if (copied && ++count == 3)
             break;
     }
@@ -420,10 +478,49 @@ class xoroth_player : public PlayerScript
 class xoroth_greater_imp_pet : public PetScript
 {
 public:
-    xoroth_greater_imp_pet() : PetScript("xoroth_greater_imp_pet", { PETHOOK_CAN_UNLEARN_SPELL_SET }) { }
+    xoroth_greater_imp_pet()
+        : PetScript("xoroth_greater_imp_pet",
+                    { PETHOOK_CAN_UNLEARN_SPELL_SET, PETHOOK_ON_CALCULATE_MAX_TALENT_POINTS_FOR_LEVEL })
+    {
+    }
     bool CanUnlearnSpellSet(Pet* pet, uint32, uint32 spell) override
     {
         return pet->GetEntry() != 510100 || (spell != 630930 && spell != 630931);
+    }
+    void OnCalculateMaxTalentPointsForLevel(Pet* pet, uint8, uint8&) override
+    {
+        if (pet->GetEntry() != 510100 || pet->isBeingLoaded())
+            return;
+        Player* owner = AscensionXoroth::Owner(pet->GetOwner());
+        if (!owner)
+            return;
+        auto& state = AscensionXoroth::State(owner);
+        if (state.impGuid != pet->GetGUID())
+        {
+            state.impGuid = pet->GetGUID();
+            state.impInitMask = 0;
+        }
+        bool changed = false;
+        constexpr uint32 spells[4] = {630930u, 630931u, 630933u, 520666u};
+        for (uint8 bit = 0; bit < 4; ++bit)
+        {
+            if (state.impInitMask & (1u << bit))
+                continue;
+            uint32 id = spells[bit];
+            if (auto it = pet->m_spells.find(id); it != pet->m_spells.end() && it->second.state == PETSPELL_NEW)
+            {
+                state.impInitMask |= uint8(1u << bit);
+                if (SpellInfo const* info = sSpellMgr->GetSpellInfo(id))
+                {
+                    pet->ToggleAutocast(info, true);
+                    if (CharmInfo* charm = pet->GetCharmInfo())
+                        charm->SetSpellAutocast(info, true);
+                    changed = true;
+                }
+            }
+        }
+        if (changed)
+            owner->PetSpellInitialize();
     }
 };
 }

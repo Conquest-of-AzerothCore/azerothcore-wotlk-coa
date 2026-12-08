@@ -28,9 +28,11 @@ struct XorothState
     EventMap timers;
     TaskScheduler scheduler;
     std::vector<ObjectGuid> imps;
+    ObjectGuid impGuid;
     uint64 sequence = 0;
     uint32 fire = 0;
     uint32 blood = 0;
+    uint8 impInitMask = 0;
     uint8 bellowsResult = 0;
     float unleash = 1;
     bool event = false;

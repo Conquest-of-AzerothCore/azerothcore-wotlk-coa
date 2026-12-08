@@ -140,8 +140,9 @@ class aura_ascension_xoroth_lifecycle : public AuraScript
             return;
         uint32 id = GetId();
         auto mode = GetTargetApplication()->GetRemoveMode();
-        if (Named(GetSpellInfo(), 806965) && mode == AURA_REMOVE_BY_EXPIRE && player->HasAura(802619) &&
-            GetTarget()->IsAlive())
+        if (Named(GetSpellInfo(), 806965) &&
+            (mode == AURA_REMOVE_BY_EXPIRE || mode == AURA_REMOVE_BY_DEATH) &&
+            player->HasAura(802619))
         {
             uint64 amount = GetAura()->GetScriptValue(802619) * std::max(0, Amount(802619)) / 100;
             if (amount)

@@ -47,7 +47,9 @@ Position ImpPosition(Player* player)
 {
     float distance, angle;
     ImpFormation(uint32(State(player).imps.size()), distance, angle);
-    return player->GetNearPosition(distance, angle);
+    Position pos = player->GetPosition();
+    player->MovePositionToFirstCollision(pos, distance, angle);
+    return pos;
 }
 }
 namespace
