@@ -428,12 +428,14 @@
       "300839 spell_duration 570129 #1",
       "300839 behaviour_metric_delta hurricane_aura",
       "300839 behaviour_metric_delta hurricane_held",
-      "300839 behaviour_metric_delta hurricane_gone"
+      "300839 behaviour_metric_delta hurricane_gone",
+      "300839 behaviour_metric_delta shock_plain",
+      "300839 behaviour_metric_delta shock_hurricane"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "p11"
   },
   {
     "spell": 300961,
@@ -706,12 +708,15 @@
       "500042 behaviour_metric_delta moving_shock",
       "500042 behaviour_metric_delta moving_aeroblast",
       "500042 behaviour_metric_delta moving_gone",
-      "500042 behaviour_metric_delta moving_late"
+      "500042 behaviour_metric_delta moving_late",
+      "500042 behaviour_metric_delta intercept_first",
+      "500042 behaviour_metric_delta intercept_armed",
+      "500042 behaviour_metric_delta intercept_expired"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p05"
+    "source_prove": "p12"
   },
   {
     "spell": 500069,
@@ -2099,12 +2104,13 @@
       "704209 effect_value 584237e0 #0",
       "704209 spell_duration 584237 #1",
       "704209 behaviour_metric_delta pet_haste",
-      "704209 behaviour_metric_delta pet_stack"
+      "704209 behaviour_metric_delta pet_stack",
+      "704209 behaviour_metric_delta pet_cap_haste"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p03"
+    "source_prove": "p11"
   },
   {
     "spell": 704209,
@@ -2122,12 +2128,13 @@
       "704209 effect_value 584237e0 #3",
       "704209 spell_duration 584237 #4",
       "704209 behaviour_metric_delta owner_haste",
-      "704209 behaviour_metric_delta owner_stack"
+      "704209 behaviour_metric_delta owner_stack",
+      "704209 behaviour_metric_delta owner_cap_haste"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p03"
+    "source_prove": "p11"
   },
   {
     "spell": 704209,
@@ -2834,12 +2841,13 @@
     "clause": "In addition, your critical strikes now extend the duration of your Tailwind by $/1000;583254S1 sec.",
     "labels": [
       "705715 effect_value 583254e0 #1",
-      "705715 behaviour_metric_delta tailwind_extend"
+      "705715 behaviour_metric_delta tailwind_extend",
+      "705715 behaviour_metric_delta tailwind_extend_gone"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "p11"
   },
   {
     "spell": 705715,
@@ -3049,14 +3057,24 @@
   {
     "spell": 706434,
     "clause": "Can only have 1 Power Sphere up at a time.",
-    "labels": [],
+    "labels": [
+      "706434 behaviour_metric_delta one_sphere_pressed"
+    ],
     "kind": "claim"
   },
   {
     "spell": 706434,
     "clause": "Power Sphere will redirect its movement towards enemies you cast Stormflow on.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706434 behaviour_metric_delta redirect_area",
+      "706434 behaviour_metric_delta redirect_dummy",
+      "706434 behaviour_metric_delta no_flow_dummy",
+      "706434 behaviour_metric_delta no_flow_area"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p60"
   },
   {
     "spell": 706434,
@@ -3277,7 +3295,9 @@
     "spell": 707204,
     "clause": "While Lightning Cage is active your Magic Damage taken is now reduced by $s1% and you are unable to be hit by ranged attacks.",
     "labels": [
-      "707204 effect_value e0 #0"
+      "707204 effect_value e0 #0",
+      "707204 behaviour_hit_ratio cage_magic_taken",
+      "707204 behaviour_taken_hit cage_ranged_taken"
     ],
     "kind": "claim"
   },
@@ -3390,31 +3410,34 @@
     "labels": [
       "707543 effect_value 807555e0 #0",
       "707543 spell_duration 807555 #1",
-      "707543 behaviour_metric_delta flurry_dot"
+      "707543 behaviour_metric_delta flurry_dot",
+      "707543 behaviour_metric_delta dot_sp0",
+      "707543 behaviour_metric_delta dot_sp20000"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "p09"
   },
   {
     "spell": 707543,
     "clause": "and reducing their resistances by ${-($807464m1+$807464ppl1)},",
     "labels": [
-      "707543 effect_value 807464e0 #2",
-      "707543 behaviour_metric_delta debuff_aura"
+      "707543 behaviour_metric_delta debuff_aura",
+      "707543 behaviour_metric_delta resist_reduction"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p08"
+    "source_prove": "p09"
   },
   {
     "spell": 707543,
     "clause": "and increasing their Magic damage taken by $807464s2%.",
     "labels": [
       "707543 effect_value 807464e1 #3",
-      "707543 behaviour_metric_delta debuff_aura"
+      "707543 behaviour_metric_delta debuff_aura",
+      "707543 behaviour_hit_ratio debuff_damage"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -3438,18 +3461,26 @@
     "labels": [
       "707546 effect_value 707547e0 #0",
       "707546 behaviour_metric_delta armor_aura_self",
-      "707546 behaviour_metric_delta armor_aura_ally"
+      "707546 behaviour_metric_delta armor_aura_ally",
+      "707546 behaviour_metric_delta armor_amount_self",
+      "707546 behaviour_metric_delta armor_amount_ally"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p08"
+    "source_prove": "p09"
   },
   {
     "spell": 707546,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707546 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09",
+    "promise_of": "Additionally, you now emanate an aura around you, increasing the Armor of party and raid members by ${$707547m1}."
   },
   {
     "spell": 707548,
@@ -3847,15 +3878,24 @@
     "spell": 712431,
     "clause": "Your pet damage has a $500032h% chance to empower your next Gale,",
     "labels": [
-      "712431 effect_value #1"
+      "712431 behaviour_metric_delta chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 712431,
     "clause": "increasing its damage by 200%.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "712431 behaviour_metric_delta gale_plain",
+      "712431 behaviour_metric_delta gale_empowered"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 800098,
@@ -4549,7 +4589,8 @@
     "clause": "While active, damaging critical strikes deal bonus Spellstorm Damage scaling with your spell power, and grant Raging Storm.",
     "labels": [
       "804591 behaviour_metric_delta thunder_fist",
-      "804591 behaviour_metric_delta raging_storm"
+      "804591 behaviour_metric_delta raging_storm",
+      "804591 behaviour_metric_delta thunder_fist_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -4621,7 +4662,8 @@
     "clause": "providing the Stormbringer and $ghis:her; allies with something to drink.",
     "labels": [
       "808073 behaviour_metric_delta tankards",
-      "808073 behaviour_metric_delta tankard_drink"
+      "808073 behaviour_metric_delta tankard_drink",
+      "808073 behaviour_metric_delta ally_tankard_drink"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -4727,15 +4769,22 @@
       "804830 spell_duration 807134 #0",
       "804830 behaviour_metric_delta strike_once",
       "804830 behaviour_metric_delta marker_armed",
-      "804830 behaviour_metric_delta marker_consumed"
+      "804830 behaviour_metric_delta marker_consumed",
+      "804830 behaviour_metric_delta window_held",
+      "804830 behaviour_metric_delta window_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 804830,
     "clause": "dealing ${$807133m1+$807133ppl1+$spa*1} Nature damage",
     "labels": [
-      "804830 effect_value 807133e0 #1"
+      "804830 effect_value 807133e0 #1",
+      "804830 behaviour_metric_delta strike_sp0",
+      "804830 behaviour_metric_delta strike_sp20000"
     ],
     "kind": "claim"
   },
@@ -4745,9 +4794,14 @@
     "labels": [
       "804830 effect_value 807131e0 #2",
       "804830 spell_duration 807131 #3",
-      "804830 behaviour_metric_delta speed_ally"
+      "804830 behaviour_metric_delta speed_ally",
+      "804830 behaviour_metric_delta speed_held",
+      "804830 behaviour_metric_delta speed_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 804833,
@@ -4788,7 +4842,8 @@
     "spell": 804833,
     "clause": "Stormcloak has a $805161s2% chance to resist dispel effects.",
     "labels": [
-      "804833 effect_value 805161e1 #2"
+      "804833 effect_value 805161e1 #2",
+      "804833 behaviour_metric_delta resist_cast"
     ],
     "kind": "claim"
   },
