@@ -103,6 +103,9 @@ ARMOR_OF_FAITH_BASE_POINTS, ARMOR_OF_FAITH_PER_LEVEL, ARMOR_OF_FAITH_BASE_LEVEL 
 SERPENTS_FANG = 552783
 EPOCH, CHRONOMANCER_CLASS_AURA = 504575, 887010
 EPOCH_HEAL_TEXT = '${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)}'
+HUMAN, CHRONOMANCER, EPOCH_SKILL_LINE, REFERENCE_SKILL = 1, 22, 81, 300.0
+LEVEL_60_CHRONOMANCER = replace(LEVEL_60_TEMPLAR, race=HUMAN, class_id=CHRONOMANCER,
+                                skills={EPOCH_SKILL_LINE: REFERENCE_SKILL})
 SERPENTS_FANG_HEAL_TEXT = '${$560202m1+$560202ppl1}'
 SERPENTS_FANG_HEAL_BASE_POINTS, SERPENTS_FANG_HEAL_PER_LEVEL = 44, 1.89
 SERPENTS_FANG_HEAL_BASE_LEVEL, SERPENTS_FANG_HEAL_MAX_LEVEL = 4, 10
@@ -375,17 +378,18 @@ class ClientDbcTooltipTest(unittest.TestCase):
         return displayed(self.read(EPOCH, caster), EPOCH_HEAL_TEXT).value
 
     def test_known_aura_factor_reads_one_with_the_class_switch(self):
-        known = replace(LEVEL_60_TEMPLAR, token_reads=frozenset({KNOWN_AURA_FACTORS}),
+        known = replace(LEVEL_60_CHRONOMANCER, token_reads=frozenset({KNOWN_AURA_FACTORS}),
                         known_auras=frozenset({CHRONOMANCER_CLASS_AURA}))
-        per_level = Tooltip(Records(self.dbc), EPOCH, LEVEL_60_TEMPLAR).per_level_points(CHRONOMANCER_CLASS_AURA, 2)
+        per_level = Tooltip(Records(self.dbc), EPOCH, LEVEL_60_CHRONOMANCER).per_level_points(
+            CHRONOMANCER_CLASS_AURA, 2)
         self.assertLess(per_level, 0)
-        self.assertAlmostEqual(self.epoch_heal(LEVEL_60_TEMPLAR), self.epoch_heal(known) * (100 + per_level) / 100,
-                               places=3)
+        self.assertAlmostEqual(self.epoch_heal(LEVEL_60_CHRONOMANCER),
+                               self.epoch_heal(known) * (100 + per_level) / 100, places=3)
 
     def test_known_aura_factor_needs_both_the_switch_and_the_known_aura(self):
-        plain = self.epoch_heal(LEVEL_60_TEMPLAR)
-        switch_only = replace(LEVEL_60_TEMPLAR, token_reads=frozenset({KNOWN_AURA_FACTORS}))
-        aura_only = replace(LEVEL_60_TEMPLAR, known_auras=frozenset({CHRONOMANCER_CLASS_AURA}))
+        plain = self.epoch_heal(LEVEL_60_CHRONOMANCER)
+        switch_only = replace(LEVEL_60_CHRONOMANCER, token_reads=frozenset({KNOWN_AURA_FACTORS}))
+        aura_only = replace(LEVEL_60_CHRONOMANCER, known_auras=frozenset({CHRONOMANCER_CLASS_AURA}))
         self.assertEqual(self.epoch_heal(switch_only), plain)
         self.assertEqual(self.epoch_heal(aura_only), plain)
 

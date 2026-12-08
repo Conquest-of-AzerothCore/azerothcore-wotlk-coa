@@ -193,7 +193,7 @@ citation.
 A class whose `token_reads` lists `per_level_max_level` stops that level at the spell's `MaxLevel` when it is above
 0, as `SpellEffectInfo::CalcValue` does (ADR 1478); the Libram and Eternal Blessing formula spells have `MaxLevel` 0.
 A class whose `token_reads` lists `known_aura_factors` reads `$<id>pplN` as 0 when `<id>` is one of its
-`known_auras` (`CasterStats.known_auras`, copied by `profile.character_of`). Chronomancer heals print
+`known_auras` (`CasterStats.known_auras`, which `profile.character_of` fills only under the switch). Chronomancer heals print
 `${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)}`: the class aura 887010 effect 2 (aura 136, -20 % healing done at level
 60) is already in the text. `SpellEffectInfo::CalcValue` does not carry it, so an `effect_value` read compares the
 bare formula, and the hit model folds the known aura's aura 136 once, so a `hit_mean` heal carries the factor once.

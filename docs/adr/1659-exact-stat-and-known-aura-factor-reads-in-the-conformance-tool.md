@@ -69,7 +69,8 @@ Starcaller (finished) prints `$887014ppl3`; 887014 effect 2 has no per-level poi
 ### Decision
 
 Option 3. `token_reads` name `known_aura_factors`: `Tooltip.math_variable` returns 0 for `$<id>pplN` when `<id>` is
-in `CasterStats.known_auras` (copied from the class file by `profile.character_of`). An `effect_value` read compares
+in `CasterStats.known_auras` (copied from the class file by `profile.character_of` under the switch only, so the
+`CasterStats` of every other class is unchanged). An `effect_value` read compares
 the bare formula with `CalcValue`; a heal hit carries the factor once, through the known modifier.
 
 ## Consequences
