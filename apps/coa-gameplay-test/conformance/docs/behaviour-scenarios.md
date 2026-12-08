@@ -2822,7 +2822,8 @@ Options with a module:
   `after_trigger` stamps an aura the trigger applies after its cast completes (ADR 1284, provisional)
 - [`attack_power_arms`](metric_delta_options/attack_power_arms.md): a control and a learned arm read again at a
   higher attack power (a fixture aura, its gain read), the learned gain positive and strictly larger at the higher
-  attack power, no coefficient (ADR 1284, provisional)
+  attack power, no coefficient (ADR 1284, provisional); `recast` repeats the treatment cast at the higher attack
+  power on a running maximum, and an event log is refused without it (ADR 1644, provisional)
 - [`stat_arms`](metric_delta_options/stat_arms.md): direction-only strict monotonicity over three or more measured stat
   values with an unrelated-stat control in `passive` or `active_recast` mode, forbidding any expected figure (ADR 1295,
   provisional)

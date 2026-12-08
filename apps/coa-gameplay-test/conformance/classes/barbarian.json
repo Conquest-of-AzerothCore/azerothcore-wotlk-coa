@@ -21128,6 +21128,58 @@
       "dummy_distance": 15,
       "expected_source": "705227 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 9 + 1 = 10% ($s1, c0 ok) on Gutspiller 806887: the hits read are the ticks of 806887 Effect[1] (aura 227, amplitude 6000); same fixture as the 806887 spilled_rap entry without the RAP arm.",
       "cast_wait_ms": 6500
+    },
+    {
+      "spell": 573064,
+      "kind": "metric_delta",
+      "label_suffix": "ale_ap",
+      "tolerance": 30,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "trigger_spell": 573064,
+      "learn": [
+        573064
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false,
+        "pet_auras": [
+          [
+            62531,
+            1
+          ],
+          [
+            6560,
+            1
+          ]
+        ]
+      },
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 805785,
+        "target": "dummy",
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "void_on_cast_failure": true,
+      "attack_power_arms": {
+        "aura": 10031,
+        "wait_ms": 500,
+        "recast": true,
+        "source": "QA Test +1000 Melee and Ranged AP 10031"
+      },
+      "variant": "ale_ap",
+      "quote": "Empower your Honored Ancestor's melee attacks to deal additional Frost damage scaling with your attack power.",
+      "name": "573064 ale_ap",
+      "observe_source": "tooltip states no coefficient: direction only. The Barbarian's melee attack power is read at each proc (AscensionBarbarianEvents.cpp:339-353, base + 0.2 x AP, a local choice, not judged); the learned arm recasts at the raised attack power; largest non-critical 805785 hit of the pet on the dummy; the rank helper 573065 rolls 25..27 and the code adds 200 per 1000 attack power, so a gain of 30 is far above a flat hit's spread and far below the stated term."
     }
   ],
   "player_observations": [],
