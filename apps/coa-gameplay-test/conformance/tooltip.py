@@ -50,8 +50,9 @@ PROC_CHARGES = 'proc_charges'
 NUMBERLESS_CONDITIONALS = 'numberless_conditionals'
 BONUS_HEALING = 'bonus_healing'
 PER_LEVEL_MAX_LEVEL = 'per_level_max_level'
+KNOWN_AURA_FACTORS = 'known_aura_factors'
 TOKEN_READS = frozenset({MISC_VALUE, FIRST_EFFECT, CHAIN_TARGETS, PROC_CHARGES, NUMBERLESS_CONDITIONALS,
-                         BONUS_HEALING, PER_LEVEL_MAX_LEVEL})
+                         BONUS_HEALING, PER_LEVEL_MAX_LEVEL, KNOWN_AURA_FACTORS})
 FIRST_PROC_FLAG = 1
 FIRST_PROC_FLAG_PERIOD_MS = 5000
 HASTED_PERIOD_ATTRIBUTE_EX5 = 0x2000
@@ -109,6 +110,7 @@ class CasterStats:
     max_mana: float | None = None
     readers: frozenset[str] = frozenset()
     replacement_ranks: tuple[tuple[int, int], ...] = ()
+    known_auras: frozenset[int] = frozenset()
 
     def reached_rank(self, spell_id: int) -> int:
         return dict(self.replacement_ranks).get(spell_id, spell_id)
@@ -575,6 +577,8 @@ class Tooltip:
         if name[:-1].lower() == 'ppl' and name[-1:] in EFFECT_DIGITS:
             spell_id = self.spell_reference(digits)
             effect = int(name[-1]) - 1
+            if self.reads(KNOWN_AURA_FACTORS) and spell_id in self.caster.known_auras:
+                return 0.0, self.own_effect(spell_id, effect), spell_id
             return self.per_level_points(spell_id, effect), self.own_effect(spell_id, effect), spell_id
         if name in ('h', 'H', 'u', 'U', 'i', 'I', 'd', 'D'):
             spell_id = self.spell_reference(digits)

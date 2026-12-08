@@ -502,7 +502,8 @@ def character_of(class_file: dict, skills: dict[int, float]) -> dict:
             'race': class_file.get('race'), 'class_id': class_file.get('class_id'),
             'token_reads': token_reads(class_file), 'readers': frozenset(tooltip_readers(class_file)),
             'replacement_ranks': reached_class_ranks(class_file.get('dbc_dir', DBC_DIR), PROGRESSION_HEADER,
-                                                     class_file)}
+                                                     class_file),
+            'known_auras': frozenset(class_file.get('known_auras', []))}
 
 
 def caster_stats_from(measured: Mapping[str, float], class_file: dict,

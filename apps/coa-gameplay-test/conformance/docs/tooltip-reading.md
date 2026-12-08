@@ -135,6 +135,7 @@ default, so finished classes keep their scenarios. `profile.character_of` copies
 | `numberless_conditionals` | `$?...[A][B]` whose branches read no value and no unreadable entry | nothing | none |
 | `bonus_healing` | `$bh`, `$BH` | `healing_power` read for schools 1 to 6, used when all six are equal | as `$SP` |
 | `per_level_max_level` | `$pplN`, `$<id>pplN` | the level stops at the spell's `MaxLevel` when it is above 0 and below the caster level, as the server (ADR 1478) | as `$mN` |
+| `known_aura_factors` | `$<id>pplN` of a spell the class file lists in `known_auras` | 0: the known aura's per-level modifier is folded once by the hit model, never by the reader (ADR 1659) | as `$mN` |
 
 A `misc_value` token is never compared with `CalcValue` (a resurrection's `$q1` mana is not its health effect): the
 value scenario reports it `unmodelled`, and a behaviour label (`peaceful_resurrect`, `cast_combat` with
@@ -191,6 +192,13 @@ Libram's reported 188 matches `EffectRealPointsPerLevel × (60 − BaseLevel)` e
 citation.
 A class whose `token_reads` lists `per_level_max_level` stops that level at the spell's `MaxLevel` when it is above
 0, as `SpellEffectInfo::CalcValue` does (ADR 1478); the Libram and Eternal Blessing formula spells have `MaxLevel` 0.
+A class whose `token_reads` lists `known_aura_factors` reads `$<id>pplN` as 0 when `<id>` is one of its
+`known_auras` (`CasterStats.known_auras`, copied by `profile.character_of`). Chronomancer heals print
+`${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)}`: the class aura 887010 effect 2 (aura 136, -20 % healing done at level
+60) is already in the text. `SpellEffectInfo::CalcValue` does not carry it, so an `effect_value` read compares the
+bare formula, and the hit model folds the known aura's aura 136 once, so a `hit_mean` heal carries the factor once.
+Without the switch the token reads its per-level points: the `effect_value` expectation carries a factor
+`CalcValue` lacks, and a `hit_mean` heal carries it twice (ADR 1659).
 
 ### `$<name>` resolved against the spell it names
 

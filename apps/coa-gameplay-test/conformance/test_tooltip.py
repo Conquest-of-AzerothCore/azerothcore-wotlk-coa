@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from unittest import mock
 
+from tooltip import KNOWN_AURA_FACTORS
 from tooltip import (MAX_EXPANSION_DEPTH, PER_LEVEL_MAX_LEVEL, PER_TICK, TOKEN_READS, CasterStats, DataSet, Displayed, ForcedPoints,
                      Readout, Records, Tooltip, Unreadable, client_spell_level, period_reading, read_tooltip,
                      weapon_skill_spells)
@@ -100,6 +101,8 @@ ARMOR_OF_FAITH = 804930
 ARMOR_OF_FAITH_FORMULA = 801546
 ARMOR_OF_FAITH_BASE_POINTS, ARMOR_OF_FAITH_PER_LEVEL, ARMOR_OF_FAITH_BASE_LEVEL = 165, 1.4, 31
 SERPENTS_FANG = 552783
+EPOCH, CHRONOMANCER_CLASS_AURA = 504575, 887010
+EPOCH_HEAL_TEXT = '${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)}'
 SERPENTS_FANG_HEAL_TEXT = '${$560202m1+$560202ppl1}'
 SERPENTS_FANG_HEAL_BASE_POINTS, SERPENTS_FANG_HEAL_PER_LEVEL = 44, 1.89
 SERPENTS_FANG_HEAL_BASE_LEVEL, SERPENTS_FANG_HEAL_MAX_LEVEL = 4, 10
@@ -367,6 +370,24 @@ class ClientDbcTooltipTest(unittest.TestCase):
         expected = (SERPENTS_FANG_HEAL_BASE_POINTS + 1
                     + SERPENTS_FANG_HEAL_PER_LEVEL * (8 - SERPENTS_FANG_HEAL_BASE_LEVEL))
         self.assertAlmostEqual(reading.values[0].value, expected, places=3)
+
+    def epoch_heal(self, caster):
+        return displayed(self.read(EPOCH, caster), EPOCH_HEAL_TEXT).value
+
+    def test_known_aura_factor_reads_one_with_the_class_switch(self):
+        known = replace(LEVEL_60_TEMPLAR, token_reads=frozenset({KNOWN_AURA_FACTORS}),
+                        known_auras=frozenset({CHRONOMANCER_CLASS_AURA}))
+        per_level = Tooltip(Records(self.dbc), EPOCH, LEVEL_60_TEMPLAR).per_level_points(CHRONOMANCER_CLASS_AURA, 2)
+        self.assertLess(per_level, 0)
+        self.assertAlmostEqual(self.epoch_heal(LEVEL_60_TEMPLAR), self.epoch_heal(known) * (100 + per_level) / 100,
+                               places=3)
+
+    def test_known_aura_factor_needs_both_the_switch_and_the_known_aura(self):
+        plain = self.epoch_heal(LEVEL_60_TEMPLAR)
+        switch_only = replace(LEVEL_60_TEMPLAR, token_reads=frozenset({KNOWN_AURA_FACTORS}))
+        aura_only = replace(LEVEL_60_TEMPLAR, known_auras=frozenset({CHRONOMANCER_CLASS_AURA}))
+        self.assertEqual(self.epoch_heal(switch_only), plain)
+        self.assertEqual(self.epoch_heal(aura_only), plain)
 
     def test_amplitude_tokens(self):
         tempest = self.read(RIGHTEOUS_TEMPEST, SKILLED_TEMPLAR)
