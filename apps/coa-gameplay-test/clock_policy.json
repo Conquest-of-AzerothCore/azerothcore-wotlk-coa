@@ -121,6 +121,7 @@
     "mythic-plus-start-window-and-preparation": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-wing-rewards": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-release-stage-0-and-caps": "Sets the process-global Mythic+ release stage (.mythic stage), which would change concurrent cases",
-    "mythic-plus-release-stage-keystone-stays-at-cap": "Sets the process-global Mythic+ release stage (.mythic stage), which would change concurrent cases"
+    "mythic-plus-release-stage-keystone-stays-at-cap": "Sets the process-global Mythic+ release stage (.mythic stage), which would change concurrent cases",
+    "mythic-plus-pack-tactics-ends-with-run": "Sets the process-global Mythic+ release stage and affix week (.mythic stage, .mythic week) that other cases read"
   }
 }
