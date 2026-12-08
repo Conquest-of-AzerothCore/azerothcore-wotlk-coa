@@ -251,6 +251,73 @@
   "disabled_foreign_effects": [],
   "foreign_aura_grants": [],
   "effect_overrides": [],
+  "per_tick_literal_totals": [
+    {
+      "spell": 800791,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    },
+    {
+      "spell": 502020,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    },
+    {
+      "spell": 502021,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    },
+    {
+      "spell": 502022,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    },
+    {
+      "spell": 502023,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    },
+    {
+      "spell": 502024,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    },
+    {
+      "spell": 502025,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    },
+    {
+      "spell": 502026,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    },
+    {
+      "spell": 502027,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    },
+    {
+      "spell": 502028,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    },
+    {
+      "spell": 502029,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    },
+    {
+      "spell": 502030,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    },
+    {
+      "spell": 502031,
+      "effect": 0,
+      "reason": "Ignite text ${$m1*7+$spfi*0.09*7} of rev_20261207_05_pyromancer_client_texts.sql is a total over the 7 ticks of effect 0 (class ADR 0007), judged per tick (M-2j-1)"
+    }
+  ],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],
   "literal_tokens": [],

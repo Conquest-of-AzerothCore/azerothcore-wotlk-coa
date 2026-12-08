@@ -373,6 +373,48 @@ class CompareTest(unittest.TestCase):
         bad = self.value_run([item], [text], [assert_step(labels[0], '380'), assert_step(labels[1], '384')], reader)[label]
         self.assertEqual(bad.status, 'alert')
 
+    def own_per_tick_verdict(self, read, check='aura_amount'):
+        label = f'1001 {check} e0 #0'
+        text = '${$m1*7+$spfi*0.09*7}'
+        item = expectation(label, check, text, 'read flat per tick', 0, {'ticks': 7})
+        reader = constant_reader(Displayed(text, 63.0, 0, 'flat'))
+        return self.value_run([item], [text], [assert_step(label, read)], reader)[label]
+
+    def test_an_own_literal_total_is_judged_against_one_tick(self):
+        for check in ('aura_amount', 'effect_value'):
+            verdict = self.own_per_tick_verdict('9', check)
+            self.assertEqual((verdict.status, verdict.expected), ('ok', 9.0), check)
+            self.assertIn('divided by its 7 ticks', verdict.explanation)
+            self.fresh()
+
+    def test_seeded_mutant_reading_an_own_literal_total_as_one_tick_alerts(self):
+        verdict = self.own_per_tick_verdict('63')
+        self.assertEqual((verdict.status, verdict.expected), ('alert', 9.0))
+
+    def test_an_own_literal_total_one_point_or_one_tick_off_alerts(self):
+        for read in ('8', '10', str(63 / 6), str(63 / 8)):
+            verdict = self.own_per_tick_verdict(read)
+            self.assertEqual((verdict.status, verdict.expected), ('alert', 9.0), read)
+            self.fresh()
+
+    def test_a_rolled_own_literal_total_is_judged_in_the_roll_over_its_ticks(self):
+        text = '${$m1*7+$spfi*0.09*7}'
+
+        def tokens(caster, forced):
+            roll = forced[2] if forced else 95
+            return [Displayed(text, 7.0 * roll, 0, 'flat')]
+
+        reader = FakeTooltips(tokens, {(RANK, 0): (94, 2)})
+        label = '1001 aura_amount e0 #0'
+        item = expectation(label, 'aura_amount', text, 'read flat per tick', 0, {'ticks': 7})
+        within = self.value_run([item], [text], [assert_step(label, '95')], reader)[label]
+        self.assertEqual((within.status, within.expected), ('measured', 95.5))
+        self.assertIn('divided by 7 ticks', within.explanation)
+        self.assertIn('more than the scenario holds', within.explanation)
+        self.fresh()
+        bad = self.value_run([item], [text], [assert_step(label, '665')], reader)[label]
+        self.assertEqual(bad.status, 'alert')
+
     def rolled_verdict(self, reads, value_of_roll=lambda roll: roll, samples=None):
         text = '${$m1+0+$AP*0.45}'
         label = '1001 effect_value e0 #0'
