@@ -2269,10 +2269,6 @@ Four kinds can set auras around their casts. Without the fields every scenario i
   `school_prohibited` after the cast until it reads 1 (within the cast time + 2000 ms), and the pair is timed from
   that poll (`expiry.expiry_arm`), retried at 10% with `ten_percent_shift`; Ley Lock 800995 (500 ms cast, 2500 ms
   lockout) is locked 2399-2474 ms and free 2574-2699 ms after the poll that saw it begin.
-  Optional `duration_mod_effect` (an effect index of the entry's `spell`, ADR 1665, provisional): the stated end adds
-  that effect's flat amount, refused unless it is aura 107 (flat modifier) with misc 1 (duration) whose class mask
-  meets the family flags of `interrupt_spell`; Constant Burning 707126 effect 1 raises Spellburn 800808's 5000 ms
-  lockout to 6000 ms. One arm, the entry `spell` learned before the cast; not with `talent_arm`.
   Optional `talent_arm` (`{"effect", "source"}`, ADR 1614, provisional): the entry `spell` is a talent (not the cast
   or interrupt spell) whose `effect` is a flat SPELLMOD_DURATION modifier (aura 107, MiscValue 1) of the interrupt
   spell (same family, class mask overlaps its family flags, no per-level or dice points). The scenario then runs two
