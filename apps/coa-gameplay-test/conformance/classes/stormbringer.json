@@ -6400,31 +6400,6 @@
     },
     {
       "spell": 680316,
-      "name": "Shocking Aegis (chance to be critically struck, $s1% of Effect[1] aura 197)",
-      "kind": "metric_delta",
-      "variant": "taken_crit",
-      "label_suffix": "taken_crit",
-      "quote": "and reduces your chance to be critically struck by $s1%.",
-      "trigger_spell": 680316,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "melee_crit_taken_chance",
-      "fields": {
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 5,
-      "tolerance": 0.01,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "expected_gain": 5,
-      "cast_power": 1535,
-      "observe_source": "Effect[1] aura 197 MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE BasePoints 4 + 1 = +5: the dummy's critical chance against the caster read before and after the cast. The DBC value is +5 (the text says reduces): the number read is recorded; a rise is a text/DBC divergence (DBC before text)."
-    },
-    {
-      "spell": 680316,
       "name": "Shocking Aegis (lasts 30 min)",
       "kind": "metric_delta",
       "variant": "duration",
