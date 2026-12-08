@@ -68,6 +68,7 @@ enum TimeSpells : uint32
     ReverseWoundExtension = 804679,
     Saviour = 706109,
     ClassTuning = 887010,
+    OrderlyReset = 712444,
     SpellRangeThirtyYards = 4
 };
 
@@ -200,6 +201,20 @@ void ApplyRapidAcceleration(Player* player, Unit* target, Aura* recovery)
             int32(std::min<uint64>(heal, uint64(std::numeric_limits<int32>::max()))), target, true);
 }
 
+void RollOrderlyReset(Player* player, SpellInfo const* info)
+{
+    SpellInfo const* orderly = sSpellMgr->GetSpellInfo(Orderly);
+    if (!orderly || !player->HasAura(OrderlyTalent) || info->SpellFamilyName != orderly->SpellFamilyName ||
+        !(info->SpellFamilyFlags & orderly->Effects[EFFECT_0].SpellClassMask))
+        return;
+    Aura const* stacks = player->GetAura(Orderly);
+    AuraEffect const* perStack = stacks ? stacks->GetEffect(EFFECT_1) : nullptr;
+    float chance = perStack ? float(std::max(0, perStack->GetAmount())) : 0.0f;
+    player->ApplySpellMod(OrderlyTalent, SPELLMOD_CHANCE_OF_SUCCESS, chance);
+    if (roll_chance_f(chance))
+        player->CastSpell(player, OrderlyReset, true);
+}
+
 void ApplyEpochAeon(Player* player, Unit* target, uint32 healing, uint32 healingIncludingOverheal)
 {
     if (player->HasAura(ResilienceAeon))
@@ -294,6 +309,8 @@ public:
         Player* player = Chronomancer(caster);
         if (!player)
             return;
+        if (!spell->IsTriggered())
+            RollOrderlyReset(player, info);
         if (info->Id == CheatingTimeExtension)
             ExtendContinuum(player, player, info->Effects[EFFECT_0].MiscValue,
                 spell->CalculateSpellDamage(EFFECT_0, nullptr));

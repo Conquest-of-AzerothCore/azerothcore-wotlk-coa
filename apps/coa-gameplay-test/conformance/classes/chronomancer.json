@@ -7421,6 +7421,134 @@
       "observe_source": "806162 Effect[0] dummy (contract) and AscensionChronomancerTime.cpp OnSpellHitResult: casts Orderly Protector 704482 when the Epoch hit healed (`healing` is the effective heal). Caster at 500000 of 500000 health, one Epoch cast at the caster: the tooltip says 'healing done'; the entry expects a stack only when something was healed (observation, not a fix request if it differs)."
     },
     {
+      "spell": 806162,
+      "name": "Orderly Protector: with one stack and the roll forced, Fabric of Time resets its own cooldown",
+      "kind": "metric_delta",
+      "variant": "reset_forced",
+      "label_suffix": "reset_forced",
+      "quote": "Each stack gives you a $704482s2% chance when you cast Fabric of Time to reset its own cooldown.",
+      "gate_spell": 806162,
+      "target": "caster",
+      "cast_power": 1376,
+      "measure_actor": "caster",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 572361,
+      "forced_roll": {
+        "talent": 806162,
+        "forced_percent": 5000
+      },
+      "phase_auras": [
+        [
+          704482,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572361
+      },
+      "before_expected": 14500,
+      "expected": 0,
+      "tolerance": 1000,
+      "observe_source": "Orderly Protector stack 704482 Effect[1] aura 107 misc 18 (SPELLMOD_CHANCE_OF_SUCCESS) BasePoints 1 + 1 = 2 per stack ($704482s2); 712444 Effect[0] SPELL_EFFECT_ASCENSION_RESET_COOLDOWN MiscValue 806299 (chain 806299 ... 572361, MiscValueB 1 also clears Category 19), Effect[1] restores 1 charge of category 328. The class hook (AscensionChronomancerTime.cpp RollOrderlyReset, on the completed non-triggered cast of a spell 704482 Effect[0] names, class mask word 2 0x100) rolls the 704482 Effect[1] amount (2 x stacks) through the talent's SPELLMOD_CHANCE_OF_SUCCESS and casts 712444. One stack set in both phases; the roll is forced (2% x 51 = 102%). Fabric of Time 572361 RecoveryTime 15000: about 14500 read 500 ms after the cast without the talent, 0 with it."
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector: with no stack Fabric of Time never resets, even with the roll forced",
+      "kind": "metric_delta",
+      "variant": "reset_zero_stacks",
+      "label_suffix": "reset_zero_stacks",
+      "quote": "Each stack gives you a $704482s2% chance when you cast Fabric of Time to reset its own cooldown.",
+      "gate_spell": 806162,
+      "target": "caster",
+      "cast_power": 1376,
+      "measure_actor": "caster",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 572361,
+      "forced_roll": {
+        "talent": 806162,
+        "forced_percent": 5000
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572361
+      },
+      "before_expected": 14500,
+      "expected": 14500,
+      "tolerance": 1000,
+      "observe_source": "Control of reset_forced without the 704482 stack: the chance is 2% x 0 stacks = 0, and a percent modifier (the forcing mutant) leaves a 0 base at 0 (Player::ApplySpellMod skips percent modifiers on a null base), so the cooldown stays: about 14500 read 500 ms after the cast with and without the talent."
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector: with Timeblender's charged Fabric of Time a forced reset gives back the spent charge",
+      "kind": "metric_delta",
+      "variant": "reset_charge",
+      "label_suffix": "reset_charge",
+      "quote": "Each stack gives you a $704482s2% chance when you cast Fabric of Time to reset its own cooldown.",
+      "gate_spell": 806162,
+      "target": "caster",
+      "cast_power": 1376,
+      "measure_actor": "caster",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 572378,
+      "forced_roll": {
+        "talent": 806162,
+        "forced_percent": 5000
+      },
+      "phase_auras": [
+        [
+          704482,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 572378
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "Timeblender's Fabric of Time 572378 (SpellCharges 572378 -> SpellChargesCategory 328, 2 charges, 15000 ms recharge; the same class mask word 2 0x100). One stack of 704482 in both phases, roll forced as in reset_forced: 712444 Effect[1] SPELL_EFFECT_ASCENSION_RESTORE_SPELL_CHARGES category 328, 1 charge. The charge is spent when the cast starts its cooldown (Player::AddSpellAndCategoryCooldowns -> ConsumeSpellCharge, Spell.cpp SendSpellCooldown, before the cast hook) and the harness reset_cooldown fixture clears the cooldown only, not charges (CoAGameplayTest.cpp reset_cooldown -> RemoveSpellCooldown). Charges read 500 ms after each cast, cumulative over the phases: 2 - 1 = 1 before (talent not learned); the after cast spends the second charge and the reset gives it back: 1 after; without the restore it would read 0 (control reset_charge_zero_stacks)."
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector: with no stack Timeblender's Fabric of Time charge is not given back, even with the roll forced",
+      "kind": "metric_delta",
+      "variant": "reset_charge_zero_stacks",
+      "label_suffix": "reset_charge_zero_stacks",
+      "quote": "Each stack gives you a $704482s2% chance when you cast Fabric of Time to reset its own cooldown.",
+      "gate_spell": 806162,
+      "target": "caster",
+      "cast_power": 1376,
+      "measure_actor": "caster",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 572378,
+      "forced_roll": {
+        "talent": 806162,
+        "forced_percent": 5000
+      },
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 572378
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "observe_source": "Control of reset_charge without the 704482 stack: chance 2% x 0 = 0 (a percent modifier leaves a 0 base at 0, Player::ApplySpellMod). 572378 charges read 500 ms after each cast, cumulative: 2 - 1 = 1 before, 1 - 1 = 0 after (the harness reset_cooldown clears no charge; 15000 ms recharge)."
+    },
+    {
       "spell": 707657,
       "name": "Overcorrection (Correct the Mistake on a overheal caster)",
       "kind": "metric_delta",
