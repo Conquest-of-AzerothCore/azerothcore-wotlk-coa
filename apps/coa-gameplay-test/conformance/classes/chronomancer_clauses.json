@@ -174,9 +174,14 @@
     "spell": 500116,
     "clause": "your next Wand of Time or Artificer's Wand causes an additional ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
     "labels": [
-      "500116 effect_value 806201e0 #2"
+      "500116 effect_value 806201e0 #2",
+      "704197 behaviour_hit_ratio slope_discovery",
+      "704197 behaviour_hit_ratio spirit_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 503825,
@@ -1163,17 +1168,25 @@
     "spell": 561310,
     "clause": "Upon removal, they are resynced, preventing them from regenerating their health for $561388d.",
     "labels": [
-      "561310 spell_duration 561388 #1"
+      "561310 spell_duration 561388 #1",
+      "561310 behaviour_metric_delta resync_no_regen"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 570061,
     "clause": "Your Flux Emitter now strikes $s2 additional enemy.",
     "labels": [
-      "570061 effect_value e1 #0"
+      "570061 effect_value e1 #0",
+      "570061 behaviour_metric_delta si_targets"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 570067,
@@ -1232,9 +1245,16 @@
     "spell": 570149,
     "clause": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
     "labels": [
-      "570149 effect_value e1 #1"
+      "570149 effect_value e1 #1",
+      "570149 behaviour_hit_ratio rapid_heal_slope",
+      "570149 behaviour_hit_ratio rapid_tick_p0",
+      "570149 behaviour_hit_ratio rapid_heal_p0",
+      "570149 behaviour_hit_ratio rapid_heal_p0 mean_ratio"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 572360,
@@ -1321,9 +1341,16 @@
     "spell": 572527,
     "clause": "Reduces the cooldown of Waves of Time by $/1000;s1 sec.",
     "labels": [
-      "572527 effect_value e0 #0"
+      "572527 effect_value e0 #0",
+      "572527 behaviour_metric_delta tw_wand_rank1",
+      "572527 cost_gate 801277 tw_gate without",
+      "572527 cost_gate 801277 tw_gate with",
+      "572527 cost_gate 801277 tw_gate beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 572631,
@@ -1487,9 +1514,13 @@
     "spell": 574308,
     "clause": "Increases your ranged attack power by $s1% of your Spirit",
     "labels": [
-      "574308 effect_value e0 #0"
+      "574308 effect_value e0 #0",
+      "574308 behaviour_hit_ratio spirit_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 574308,
@@ -1627,9 +1658,9 @@
       "583403 behaviour_metric_delta return_x"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c1z + i5a-pair",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)",
     "dropped_labels": [
       "583403 effect_value #0"
     ]
@@ -1637,8 +1668,13 @@
   {
     "spell": 583403,
     "clause": "You may speak to an Innkeeper in a different place to change your home location.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "583403 behaviour_metric_delta inn_return"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 592008,
@@ -2373,12 +2409,13 @@
     "clause": "Your Crystal Cannon now strikes $s1 additional nearby enemies.",
     "labels": [
       "706130 behaviour_metric_delta st_targets",
-      "706130 effect_value e0 #0"
+      "706130 effect_value e0 #0",
+      "706130 behaviour_metric_delta st_targets_flux"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i7-all (merged head pair)"
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 706131,
@@ -2583,8 +2620,14 @@
   {
     "spell": 707555,
     "clause": "Activate this ability again before the duration expires to choose a new location to place that enemy within 20 yds.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707555 behaviour_metric_delta slip_relocate",
+      "707555 behaviour_metric_delta slip_again"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 707556,
@@ -2918,11 +2961,17 @@
     "spell": 801281,
     "clause": "After $d they explode for ${($801282m1+$801282ppl1+$SP*1.2+$RAP*0.3)} Chromatic Damage in a $801254a1 yds radius.",
     "labels": [
-      "801281 aura_duration_ms #0",
-      "801281 effect_value 801282e0 #1",
-      "801281 effect_radius 801254e0 #2"
+      "801281 effect_radius 801254e0 #2",
+      "801281 behaviour_hit_ratio rap_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)",
+    "dropped_labels": [
+      "801281 aura_duration_ms #0",
+      "801281 effect_value 801282e0 #1"
+    ]
   },
   {
     "spell": 801281,
@@ -2983,32 +3032,58 @@
   {
     "spell": 801294,
     "clause": "You rewind back to your last Infinite Clone, setting your health, mana, and position to what it was when the clone was created.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801294 behaviour_metric_delta rewind_x",
+      "801294 behaviour_metric_delta rewind_health",
+      "801294 behaviour_metric_delta rewind_mana"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 801294,
     "clause": "Enemies in your initial location are slowed by $572883s1%",
     "labels": [
-      "801294 effect_value 572883e0 #0"
+      "801294 behaviour_metric_delta rewind_slow"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)",
+    "dropped_labels": [
+      "801294 effect_value 572883e0 #0"
+    ]
   },
   {
     "spell": 801294,
     "clause": "and your movement speed is increased by $s3% for $d.",
     "labels": [
+      "801294 behaviour_metric_delta rewind_speed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)",
+    "dropped_labels": [
       "801294 effect_value e2 #1",
       "801294 aura_amount e2 #1",
       "801294 aura_duration_ms #2"
-    ],
-    "kind": "claim"
+    ]
   },
   {
     "spell": 801294,
     "clause": "Usable while stunned, feared, or disoriented.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801294 behaviour_metric_delta rewind_stunned",
+      "801294 behaviour_metric_delta rewind_feared",
+      "801294 behaviour_metric_delta rewind_disoriented"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 572628,
@@ -3155,9 +3230,9 @@
       "802790 behaviour_metric_delta swap_caster"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c1z + i5a-pair"
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 802790,
@@ -3572,7 +3647,24 @@
     "spell": 807949,
     "clause": "Can be cast while dead, but cannot be used in combat.",
     "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Can be cast while dead,",
+        "labels": [
+          "807949 behaviour_cast_combat peaceful dead"
+        ]
+      },
+      {
+        "claim": "but cannot be used in combat.",
+        "labels": [
+          "807949 behaviour_cast_combat peaceful refusal"
+        ]
+      }
+    ],
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 572417,
@@ -3632,9 +3724,9 @@
       "804753 behaviour_metric_delta caverns_x"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c1z + i5a-pair"
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 805844,
@@ -3924,9 +4016,13 @@
     "spell": 806216,
     "clause": "launching 2 quick lesser Wand auto attacks at the enemy over $704481d, scaling with Spirit.",
     "labels": [
-      "806216 spell_duration 704481 #1"
+      "806216 spell_duration 704481 #1",
+      "806216 behaviour_hit_ratio spirit_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
   },
   {
     "spell": 806216,

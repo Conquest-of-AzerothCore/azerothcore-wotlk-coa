@@ -14483,7 +14483,8 @@
         "source": "Innkeeper Farley (creature_template 295: faction 12, npcflag 66179 with UNIT_NPC_FLAG_INNKEEPER), the innkeeper of apps/coa-gameplay-test/scenarios/innkeeper-hearthstone-5671.json"
       },
       "observe_source": "583403 Effect[0] SPELL_EFFECT_TELEPORT_UNITS TargetA 1 TargetB 9 TARGET_DEST_HOME; CastingTimeIndex 16 = 1500 ms. CMSG_BINDER_ACTIVATE -> WorldSession::SendBindPoint (NPCHandler.cpp:317-337) casts bind spell 3286 at the player; Spell::EffectBind (SpellEffects.cpp:7417-7444) binds at the player's position. Before: the reference character (race 1, class 22) is bound at its playercreateinfo start (map 0, -8949.95, -132.493, 83.5312; existing entry 583403 return_x read -8949.95). After: bound at the inn site (-9458, 42), the innkeeper summoned 5 yd along +x; tolerance 10 covers that walk.",
-      "cast_in_before": true
+      "cast_in_before": true,
+      "own_cast_position": true
     },
     {
       "spell": 510236,
@@ -21577,6 +21578,36 @@
       "tolerance": 0,
       "wait_ms": 12500,
       "expire_ms": 500
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector: 2% Fabric of Time reset per stack (10 stacks)",
+      "kind": "cooldown_reset_rate",
+      "variant": "fabric_reset",
+      "label_suffix": "fabric_reset_rate",
+      "quote": "Each stack gives you a $704482s2% chance when you cast Fabric of Time to reset its own cooldown.",
+      "talent": 806162,
+      "trigger_spell": 806299,
+      "reset_spell": 806299,
+      "cast_target": "caster",
+      "chance_pct": 20,
+      "attempt_auras": [
+        {
+          "spell": 704482,
+          "stacks": 10,
+          "source": "precondition fixture: 10 Orderly Protector stacks on the caster before every cast (the claim is the reset per stack, not how the stacks are gained)"
+        }
+      ],
+      "reset_between_attempts": true,
+      "base_mana_per_attempt": true,
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "casts": 1700,
+      "control_casts": 100,
+      "cast_wait_ms": 1700,
+      "parts": 12,
+      "observe_source": "704482 Effect[1] SPELLMOD_CHANCE_OF_SUCCESS +2 per stack ($704482s2) on mask [0, 2048, 0] (707602, the reset proc carrier, ProcChance 1); 712444 resets 806299 (MiscValue). Rank 806299 is the level-60 Fabric of Time (AscensionSpellProgressionData.h:1371 {22, 806299, 572361, 60}); 18% base mana, RecoveryTime 15000 reset by the fixture before every cast (one SMSG_CLEAR_COOLDOWN per fixture reset, subtracted). Fabric of Time is TargetA 21 (TARGET_UNIT_TARGET_ALLY): cast at the caster (cast_target). Expected 10 x 2% = 20%. Sizing as Sun Cleric Piety (20%, residual 0.001, min_detectable 4): 1700 casts x 12 parts."
     },
     {
       "spell": 806290,
