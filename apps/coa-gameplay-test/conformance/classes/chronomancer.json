@@ -15228,6 +15228,2215 @@
         50,
         49
       ]
+    },
+    {
+      "spell": 500116,
+      "name": "Discovery: one Wand of Time hit adds one Discovery stack (0 -> 1)",
+      "kind": "metric_delta",
+      "variant": "disc_gain",
+      "label_suffix": "disc_gain",
+      "quote": "Casting Artificers's Wand and Wand of Time now grants Discovery for $704197d,",
+      "trigger_spell": 520707,
+      "gate_spell": 500116,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704197
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 500116 Effect[0] aura 42 -> 704197 (StackAmount 4, $704197u), Effect[1] aura 42 -> 806201 (bonus hit); spell_proc 500116 (pending rev_20260918_31): wand hit on Wand of Time / Artificer's Wand, ProcFlags 256, Chance 100; rev_20261116_01 script spell_ascension_discovery: the bonus hit only at 3 stacks, consumed through 524963. 704197 cleared before each phase: 0 without the talent, exactly 1 with it after one Wand of Time 520707."
+    },
+    {
+      "spell": 500116,
+      "name": "Discovery: one Artificer's Wand cast (two wand attacks) adds Discovery stacks",
+      "kind": "metric_delta",
+      "variant": "disc_gain_artificer",
+      "label_suffix": "disc_gain_artificer",
+      "quote": "Casting Artificers's Wand and Wand of Time now grants Discovery for $704197d,",
+      "trigger_spell": 561357,
+      "gate_spell": 500116,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704197
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "learn": [
+        804478
+      ],
+      "observe_source": "Spell.dbc 500116 Effect[0] aura 42 -> 704197 (StackAmount 4, $704197u), Effect[1] aura 42 -> 806201 (bonus hit); spell_proc 500116 (pending rev_20260918_31): wand hit on Wand of Time / Artificer's Wand, ProcFlags 256, Chance 100; rev_20261116_01 script spell_ascension_discovery: the bonus hit only at 3 stacks, consumed through 524963. One full Artificer's Wand cast 561357 (two wand attacks of 561064, 1000 ms apart); the stack count after it is the record (M-1-6: +1 stack per wand cast)."
+    },
+    {
+      "spell": 704197,
+      "name": "Discovery: at 2 stacks the next Wand of Time deals no bonus hit",
+      "kind": "metric_delta",
+      "variant": "disc_two_hit",
+      "label_suffix": "disc_two_hit",
+      "quote": "At 3 stacks,",
+      "trigger_spell": 520707,
+      "gate_spell": 500116,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806201,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 500116 Effect[0] aura 42 -> 704197 (StackAmount 4, $704197u), Effect[1] aura 42 -> 806201 (bonus hit); spell_proc 500116 (pending rev_20260918_31): wand hit on Wand of Time / Artificer's Wand, ProcFlags 256, Chance 100; rev_20261116_01 script spell_ascension_discovery: the bonus hit only at 3 stacks, consumed through 524963. 2 stacks set before each phase, one Wand of Time 520707 cast in each: 0 hits of 806201 in both."
+    },
+    {
+      "spell": 704197,
+      "name": "Discovery: at 2 stacks the Wand of Time makes the third stack",
+      "kind": "metric_delta",
+      "variant": "disc_two_stacks",
+      "label_suffix": "disc_two_stacks",
+      "quote": "At 3 stacks,",
+      "trigger_spell": 520707,
+      "gate_spell": 500116,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704197
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 500116 Effect[0] aura 42 -> 704197 (StackAmount 4, $704197u), Effect[1] aura 42 -> 806201 (bonus hit); spell_proc 500116 (pending rev_20260918_31): wand hit on Wand of Time / Artificer's Wand, ProcFlags 256, Chance 100; rev_20261116_01 script spell_ascension_discovery: the bonus hit only at 3 stacks, consumed through 524963. 2 stacks before: unchanged 2 without the talent, 3 with it."
+    },
+    {
+      "spell": 704197,
+      "name": "Discovery: at 3 stacks the next Wand of Time deals one bonus hit 806201",
+      "kind": "metric_delta",
+      "variant": "disc_three_hit",
+      "label_suffix": "disc_three_hit",
+      "quote": "At 3 stacks,",
+      "trigger_spell": 520707,
+      "gate_spell": 500116,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806201,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 500116 Effect[0] aura 42 -> 704197 (StackAmount 4, $704197u), Effect[1] aura 42 -> 806201 (bonus hit); spell_proc 500116 (pending rev_20260918_31): wand hit on Wand of Time / Artificer's Wand, ProcFlags 256, Chance 100; rev_20261116_01 script spell_ascension_discovery: the bonus hit only at 3 stacks, consumed through 524963. 3 stacks set before each phase, one Wand of Time cast in each: 0 hits of 806201 without the talent, exactly 1 with it."
+    },
+    {
+      "spell": 704197,
+      "name": "Discovery: the bonus hit consumes the stacks (3 -> 0)",
+      "kind": "metric_delta",
+      "variant": "disc_three_consumed",
+      "label_suffix": "disc_three_consumed",
+      "quote": "At 3 stacks,",
+      "trigger_spell": 520707,
+      "gate_spell": 500116,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704197
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 500116 Effect[0] aura 42 -> 704197 (StackAmount 4, $704197u), Effect[1] aura 42 -> 806201 (bonus hit); spell_proc 500116 (pending rev_20260918_31): wand hit on Wand of Time / Artificer's Wand, ProcFlags 256, Chance 100; rev_20261116_01 script spell_ascension_discovery: the bonus hit only at 3 stacks, consumed through 524963. 3 stacks set before each phase; 3 stay without the talent, 0 after the bonus hit with it (Discovery Trigger 524963 REMOVE_AURA 704197)."
+    },
+    {
+      "spell": 500116,
+      "name": "Discovery: at the cap of 4 stacks the next Wand of Time deals one bonus hit",
+      "kind": "metric_delta",
+      "variant": "disc_four_hit",
+      "label_suffix": "disc_four_hit",
+      "quote": "stacking $704197u times.",
+      "trigger_spell": 520707,
+      "gate_spell": 500116,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806201,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 500116 Effect[0] aura 42 -> 704197 (StackAmount 4, $704197u), Effect[1] aura 42 -> 806201 (bonus hit); spell_proc 500116 (pending rev_20260918_31): wand hit on Wand of Time / Artificer's Wand, ProcFlags 256, Chance 100; rev_20261116_01 script spell_ascension_discovery: the bonus hit only at 3 stacks, consumed through 524963. 704197 StackAmount 4 ($704197u): 4 stacks set before each phase; the Wand of Time hit with the talent deals one 806201 hit."
+    },
+    {
+      "spell": 560130,
+      "name": "Archaeology: one Discovery stack restores 3 % of base mana (41 of 1376)",
+      "kind": "metric_delta",
+      "variant": "arch_mana",
+      "label_suffix": "arch_mana",
+      "quote": "Your Discovery now also generates $s1% of your base mana and health.",
+      "trigger_spell": 520707,
+      "gate_spell": 560130,
+      "learn": [
+        500116
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 808,
+      "expected": 849,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560130 Effect[0] and Effect[1] aura 107 (ADD_FLAT_MODIFIER) misc 12 and 23 (SPELLMOD_EFFECT2 / EFFECT3) BasePoints 2 + 1 = +3 ($s1) on class mask word 0 0x40 (Discovery 704197, whose Effect[1] 181 restores a percent of base health and Effect[2] 166 a percent of base mana: both -1 + 1 = 0 without the modifier, SpellEffects.cpp:487-505 and 1038-1049, a restore needs damage > 0). Mana set to 1000 before each phase, regeneration off, one Wand of Time 520707 (14 % of 1376 = 192): 808 without Archaeology; with it the Discovery stack adds floor(1376 x 3 / 100) = 41 (player_class_stats class 22 level 60 BaseMana 1376): 849.",
+      "phase_power": [
+        0,
+        1000,
+        1000
+      ]
+    },
+    {
+      "spell": 560130,
+      "name": "Archaeology: one Discovery stack restores 3 % of base health (42 of 1410)",
+      "kind": "metric_delta",
+      "variant": "arch_health",
+      "label_suffix": "arch_health",
+      "quote": "Your Discovery now also generates $s1% of your base mana and health.",
+      "trigger_spell": 520707,
+      "gate_spell": 560130,
+      "learn": [
+        500116
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 10000,
+      "expected": 10042,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560130 Effect[0] and Effect[1] aura 107 (ADD_FLAT_MODIFIER) misc 12 and 23 (SPELLMOD_EFFECT2 / EFFECT3) BasePoints 2 + 1 = +3 ($s1) on class mask word 0 0x40 (Discovery 704197, whose Effect[1] 181 restores a percent of base health and Effect[2] 166 a percent of base mana: both -1 + 1 = 0 without the modifier, SpellEffects.cpp:487-505 and 1038-1049, a restore needs damage > 0). Health set to 10000 of 20000 before each phase, regeneration off: 10000 without Archaeology; with it the Discovery stack heals floor(1410 x 3 / 100) = 42 (player_class_stats class 22 level 60 BaseHP 1410): 10042 (no 0.8 factor on this restore, recorded).",
+      "caster_health": [
+        10000,
+        20000
+      ]
+    },
+    {
+      "spell": 560130,
+      "name": "Archaeology: at 3 stacks the bonus-hit cast restores mana once (41 of 1376), not twice",
+      "kind": "metric_delta",
+      "variant": "arch_mana_three",
+      "label_suffix": "arch_mana_three",
+      "quote": "Your Discovery now also generates $s1% of your base mana and health.",
+      "trigger_spell": 520707,
+      "gate_spell": 560130,
+      "learn": [
+        500116
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 808,
+      "expected": 849,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560130 Effect[0] and Effect[1] aura 107 (ADD_FLAT_MODIFIER) misc 12 and 23 (SPELLMOD_EFFECT2 / EFFECT3) BasePoints 2 + 1 = +3 ($s1) on class mask word 0 0x40 (Discovery 704197, whose Effect[1] 181 restores a percent of base health and Effect[2] 166 a percent of base mana: both -1 + 1 = 0 without the modifier, SpellEffects.cpp:487-505 and 1038-1049, a restore needs damage > 0). ",
+      "phase_power": [
+        0,
+        1000,
+        1000
+      ]
+    },
+    {
+      "spell": 560130,
+      "name": "Archaeology: at 3 stacks the bonus-hit cast restores health once (42 of 1410), not twice",
+      "kind": "metric_delta",
+      "variant": "arch_health_three",
+      "label_suffix": "arch_health_three",
+      "quote": "Your Discovery now also generates $s1% of your base mana and health.",
+      "trigger_spell": 520707,
+      "gate_spell": 560130,
+      "learn": [
+        500116
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 10000,
+      "expected": 10042,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560130 Effect[0] and Effect[1] aura 107 (ADD_FLAT_MODIFIER) misc 12 and 23 (SPELLMOD_EFFECT2 / EFFECT3) BasePoints 2 + 1 = +3 ($s1) on class mask word 0 0x40 (Discovery 704197, whose Effect[1] 181 restores a percent of base health and Effect[2] 166 a percent of base mana: both -1 + 1 = 0 without the modifier, SpellEffects.cpp:487-505 and 1038-1049, a restore needs damage > 0). ",
+      "caster_health": [
+        10000,
+        20000
+      ]
+    },
+    {
+      "spell": 520386,
+      "name": "Erode Armaments: a Wand of Time hit puts the attack power debuff 300157 on the enemy",
+      "kind": "metric_delta",
+      "variant": "erode_wot",
+      "label_suffix": "erode_wot",
+      "quote": "Your Wand attacks now reduce enemy attack power by ${-($300157m1+$300157ppl1)} for $300157d.",
+      "trigger_spell": 520707,
+      "gate_spell": 520386,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 300157,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 520386 Effect[0] aura 42 -> 300157 (Effect[0] aura ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -24 + 1 = -23, RealPointsPerLevel -3.85, DurationIndex 28); spell_proc 520386 (pending rev_20260918_38): family 28 mask 0/1048576/512 (Wand of Time and Artificer's Wand damage), ProcFlags 256, Chance 100. "
+    },
+    {
+      "spell": 520386,
+      "name": "Erode Armaments: an Artificer's Wand cast puts the attack power debuff 300157 on the enemy",
+      "kind": "metric_delta",
+      "variant": "erode_aw",
+      "label_suffix": "erode_aw",
+      "quote": "Your Wand attacks now reduce enemy attack power by ${-($300157m1+$300157ppl1)} for $300157d.",
+      "trigger_spell": 561357,
+      "gate_spell": 520386,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 300157,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 520386 Effect[0] aura 42 -> 300157 (Effect[0] aura ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -24 + 1 = -23, RealPointsPerLevel -3.85, DurationIndex 28); spell_proc 520386 (pending rev_20260918_38): family 28 mask 0/1048576/512 (Wand of Time and Artificer's Wand damage), ProcFlags 256, Chance 100. ",
+      "learn": [
+        804478
+      ]
+    },
+    {
+      "spell": 520386,
+      "name": "Erode Armaments: the debuff takes 207 attack power from the enemy (23 + 3.85 x 48 levels)",
+      "kind": "metric_delta",
+      "variant": "erode_amount",
+      "label_suffix": "erode_amount",
+      "quote": "Your Wand attacks now reduce enemy attack power by ${-($300157m1+$300157ppl1)} for $300157d.",
+      "trigger_spell": 520707,
+      "gate_spell": 520386,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 300157,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": -207,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 520386 Effect[0] aura 42 -> 300157 (Effect[0] aura ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -24 + 1 = -23, RealPointsPerLevel -3.85, DurationIndex 28); spell_proc 520386 (pending rev_20260918_38): family 28 mask 0/1048576/512 (Wand of Time and Artificer's Wand damage), ProcFlags 256, Chance 100. 300157 Effect[0] BasePoints -24 + DieSides 1 = -23, EffectRealPointsPerLevel -3.85 x (60 - BaseLevel 12 = 48) = -184.8: -207 (int32 truncation). The tooltip token -($300157m1 + $300157ppl1) shows 26.85 (the per-level points not multiplied): a text/DBC divergence, status 2 text-align, G-44 (DBC wins)."
+    },
+    {
+      "spell": 560129,
+      "name": "Elder Wand: 30 % chance per Wand of Time hit to apply the Elder Wand debuff 560128",
+      "kind": "flat_chance_rate",
+      "variant": "elder_rate",
+      "label_suffix": "elder_rate",
+      "quote": "Your Wand attacks now have a $h% chance to increase the damage of Artificer's Wand against the target by $560128s1% for $560128d,",
+      "chance_pct": 30,
+      "trigger_spell": 520707,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every hit lands for damage and enters the proc check (test-only aura, no player cast)"
+        }
+      ],
+      "cast_wait_ms": 3000,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 520707,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 560128
+      },
+      "cycles": 183,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 8,
+        "source": "Wand of Time / Artificer's Wand hit one enemy (the Wand of Time jump radius is 7.5 yd and needs Flux Emitter, not learned); the streams stand 100/(streams-1) = 14.3 yd apart (beyond 8 + 2 x 2 yd) and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 560129 ProcChance 30 ($h), Effect[0] aura 42 -> 560128 (aura 271 +3 %, StackAmount 10); spell_proc 560129 (rev_20260919_60 + rev_20261126_12461): family 28 mask 0/1048576/4628, ProcFlags 256, SpellPhaseMask 2, Chance 30. Each cycle casts Wand of Time 520707 at its dummy and waits; the trials are its landed hits on the dummy, the events the 560128 casts. Control: 3 x 1 x 16 x 8 = 384 trials, expects 0 events. Treatment: 183 x 1 x 16 x 8 = 23424 trials (>= 23327, the flip-proof size for 30 % with the band over 16 parts)."
+    },
+    {
+      "spell": 520386,
+      "name": "Erode Armaments: a Shatter Echo hit (a wand attack by the Elder Wand definition, live logs #12461)",
+      "kind": "metric_delta",
+      "variant": "erode_se",
+      "label_suffix": "erode_se",
+      "quote": "Your Wand attacks now reduce enemy attack power by ${-($300157m1+$300157ppl1)} for $300157d.",
+      "trigger_spell": 572417,
+      "gate_spell": 520386,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 300157,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 520386 Effect[0] aura 42 -> 300157 (Effect[0] aura ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -24 + 1 = -23, RealPointsPerLevel -3.85, DurationIndex 28); spell_proc 520386 (pending rev_20260918_38): family 28 mask 0/1048576/512 (Wand of Time and Artificer's Wand damage), ProcFlags 256, Chance 100. "
+    },
+    {
+      "spell": 520386,
+      "name": "Erode Armaments: Crystal Cannon attacks (Discordance with Crystal Cannon 806204 learned)",
+      "kind": "metric_delta",
+      "variant": "erode_cc",
+      "label_suffix": "erode_cc",
+      "quote": "Your Wand attacks now reduce enemy attack power by ${-($300157m1+$300157ppl1)} for $300157d.",
+      "trigger_spell": 582760,
+      "gate_spell": 520386,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 300157,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 520386 Effect[0] aura 42 -> 300157 (Effect[0] aura ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -24 + 1 = -23, RealPointsPerLevel -3.85, DurationIndex 28); spell_proc 520386 (pending rev_20260918_38): family 28 mask 0/1048576/512 (Wand of Time and Artificer's Wand damage), ProcFlags 256, Chance 100. ",
+      "learn": [
+        806204
+      ]
+    },
+    {
+      "spell": 560129,
+      "name": "Elder Wand: one Wand of Time hit rolls once (forced: one 560128 cast)",
+      "kind": "metric_delta",
+      "variant": "elder_wot",
+      "label_suffix": "elder_wot",
+      "quote": "Your Wand attacks now have a $h% chance to increase the damage of Artificer's Wand against the target by $560128s1% for $560128d,",
+      "trigger_spell": 520707,
+      "gate_spell": 560129,
+      "forced_roll": 560129,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 560128
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560129 Effect[0] aura 42 -> 560128; spell_proc 560129 family 28 mask 0/1048576/4628 (Wand of Time, Artificer's Wand, Crystal Cannon, Shatter Echo), AttributesMask 2. The roll is forced to 100 % (forced_roll, SPELLMOD_CHANCE_OF_SUCCESS +1000 %): the 560128 casts of one source are counted, cumulative over the two phases (0 without the talent)."
+    },
+    {
+      "spell": 560129,
+      "name": "Elder Wand: an Artificer's Wand cast rolls on each of its two wand attacks (forced: two casts)",
+      "kind": "metric_delta",
+      "variant": "elder_aw",
+      "label_suffix": "elder_aw",
+      "quote": "Your Wand attacks now have a $h% chance to increase the damage of Artificer's Wand against the target by $560128s1% for $560128d,",
+      "trigger_spell": 561357,
+      "gate_spell": 560129,
+      "forced_roll": 560129,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 560128
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560129 Effect[0] aura 42 -> 560128; spell_proc 560129 family 28 mask 0/1048576/4628 (Wand of Time, Artificer's Wand, Crystal Cannon, Shatter Echo), AttributesMask 2. The roll is forced to 100 % (forced_roll, SPELLMOD_CHANCE_OF_SUCCESS +1000 %): the 560128 casts of one source are counted, cumulative over the two phases (0 without the talent).",
+      "learn": [
+        804478
+      ]
+    },
+    {
+      "spell": 560129,
+      "name": "Elder Wand: a Shatter Echo hit rolls (forced: one cast)",
+      "kind": "metric_delta",
+      "variant": "elder_se",
+      "label_suffix": "elder_se",
+      "quote": "Your Wand attacks now have a $h% chance to increase the damage of Artificer's Wand against the target by $560128s1% for $560128d,",
+      "trigger_spell": 572417,
+      "gate_spell": 560129,
+      "forced_roll": 560129,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 560128
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560129 Effect[0] aura 42 -> 560128; spell_proc 560129 family 28 mask 0/1048576/4628 (Wand of Time, Artificer's Wand, Crystal Cannon, Shatter Echo), AttributesMask 2. The roll is forced to 100 % (forced_roll, SPELLMOD_CHANCE_OF_SUCCESS +1000 %): the 560128 casts of one source are counted, cumulative over the two phases (0 without the talent)."
+    },
+    {
+      "spell": 560129,
+      "name": "Elder Wand: Crystal Cannon attacks roll (Discordance with 806204 learned; forced)",
+      "kind": "metric_delta",
+      "variant": "elder_cc",
+      "label_suffix": "elder_cc",
+      "quote": "Your Wand attacks now have a $h% chance to increase the damage of Artificer's Wand against the target by $560128s1% for $560128d,",
+      "trigger_spell": 582760,
+      "gate_spell": 560129,
+      "forced_roll": 560129,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 560128
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560129 Effect[0] aura 42 -> 560128; spell_proc 560129 family 28 mask 0/1048576/4628 (Wand of Time, Artificer's Wand, Crystal Cannon, Shatter Echo), AttributesMask 2. The roll is forced to 100 % (forced_roll, SPELLMOD_CHANCE_OF_SUCCESS +1000 %): the 560128 casts of one source are counted, cumulative over the two phases (0 without the talent).",
+      "learn": [
+        806204
+      ]
+    },
+    {
+      "spell": 560129,
+      "name": "Elder Wand: the Singularity Core extra hit 804437 does not roll (one Wand of Time with Singularity Core up: one cast)",
+      "kind": "metric_delta",
+      "variant": "elder_sc",
+      "label_suffix": "elder_sc",
+      "quote": "Your Wand attacks now have a $h% chance to increase the damage of Artificer's Wand against the target by $560128s1% for $560128d,",
+      "trigger_spell": 520707,
+      "gate_spell": 560129,
+      "forced_roll": 560129,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 560128
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560129 Effect[0] aura 42 -> 560128; spell_proc 560129 family 28 mask 0/1048576/4628 (Wand of Time, Artificer's Wand, Crystal Cannon, Shatter Echo), AttributesMask 2. The roll is forced to 100 % (forced_roll, SPELLMOD_CHANCE_OF_SUCCESS +1000 %): the 560128 casts of one source are counted, cumulative over the two phases (0 without the talent).",
+      "setup_casts": [
+        804438
+      ],
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 300873,
+      "name": "Infinity Stone group stack cap (with Chilling Presence 300958)",
+      "kind": "group_stack_cap",
+      "label_suffix": "stack_cap",
+      "variant": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300958,
+      "partner_effect": 0,
+      "personal_effect": 1,
+      "relation": "additive",
+      "tolerance": 0.0001,
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "observe_source": "Spell.dbc 300873 Effect[0] aura 290 (MOD_CRIT_PCT, raid area aura, BasePoints 2 + 1 = +3 $s1) and Effect[1] aura 350 (ASCENSION_MOD_CRIT_CHANCE, caster, +3 $s2); spell groups 2000181 (stack_rule 3) and 2113015 (stack_rule 1, 'CoA class auras: crit:SPELL_AURA_MOD_CRIT_PCT'). The caster's own crit is read with the talent alone, then with Chilling Presence 300958 too: the area auras share the cap (the stronger one), the personal +3 of Effect[1] stays."
+    },
+    {
+      "spell": 520875,
+      "name": "Reverse Engineering: 15 % chance per periodic Unmake tick to grant the haste buff 520936",
+      "kind": "flat_chance_rate",
+      "variant": "re_rate",
+      "label_suffix": "re_rate",
+      "quote": "Periodic damage and healing now has a $h% chance to increase your haste by $520936s1% for $520936d and grant allies Replenishment.",
+      "chance_pct": 15,
+      "trigger_spell": 574345,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every hit lands for damage and enters the proc check (test-only aura, no player cast)"
+        }
+      ],
+      "cast_wait_ms": 4000,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 574345,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 520936
+      },
+      "cycles": 16,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 7,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 5.0,
+        "source": "Unmake 574345 Effect[0] TargetA 6 (one enemy); 520936 and 1257670 are caster-side (TargetA 1); the streams stand 100/(streams-1) yd apart (beyond 5 + 2 x 2 yd) and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 520875 ProcChance 15 ($h), Effect[0] aura 42 -> 1257670 (Replenishment), Effect[1] aura 42 -> 520936 (haste, DurationIndex 32); spell_proc 520875: ProcFlags 262144 (DONE_PERIODIC), SpellTypeMask 3 (damage and heal), SpellPhaseMask 2, Chance 15. Each cycle casts Unmake 574345 (7 periodic ticks) and waits 4000 ms; the trials are its periodic damage events on the dummy, the events the 520936 casts. Control: 3 x 7 x 16 x 8 = 2688 trials, expects 0 events. Treatment: 16 x 7 x 16 x 8 = 14336 trials (>= 14163, the flip-proof size for 15 % with the band over 16 parts)."
+    },
+    {
+      "spell": 680373,
+      "name": "Borrowed Time: two Physical hits 200 ms apart give one heal",
+      "kind": "metric_delta",
+      "variant": "bt_inside_second",
+      "label_suffix": "bt_inside_second",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 680373,
+      "cast_in_before": false,
+      "target": "caster",
+      "caster_health": [
+        50000,
+        100000
+      ],
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 92559,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 2,
+        "wait_ms": 200,
+        "in_before": true,
+        "triggered": false
+      },
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 680374
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 92559,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "before_expected": 2,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "the strikes landed on the caster in both phases (a running total)"
+          }
+        ]
+      },
+      "observe_source": "Spell.dbc 680373 Effect[0] aura 354, BasePoints 9 + 1 = 10 % ($s1), TriggerSpell 680374 (heal); spell_proc 680373 ProcFlags 1048576 (TAKEN_DAMAGE), SchoolMask 1 (Physical), Cooldown 1000 ms (pending SQL, AscensionChronomancerTime.cpp aura_ascension_borrowed_time). Void Zone 92559 (SchoolMask 1, a creature strike) lands 2 times 200 ms apart in the before phase (talent unlearned: 0 heals of 680374) and again in the after phase with the talent; heal events of 680374 are the running total."
+    },
+    {
+      "spell": 680373,
+      "name": "Borrowed Time: two Physical hits 1200 ms apart give two heals",
+      "kind": "metric_delta",
+      "variant": "bt_after_second",
+      "label_suffix": "bt_after_second",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 680373,
+      "cast_in_before": false,
+      "target": "caster",
+      "caster_health": [
+        50000,
+        100000
+      ],
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 92559,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 2,
+        "wait_ms": 1200,
+        "in_before": true,
+        "triggered": false
+      },
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 680374
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 92559,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "before_expected": 2,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "the strikes landed on the caster in both phases (a running total)"
+          }
+        ]
+      },
+      "observe_source": "Spell.dbc 680373 Effect[0] aura 354, BasePoints 9 + 1 = 10 % ($s1), TriggerSpell 680374 (heal); spell_proc 680373 ProcFlags 1048576 (TAKEN_DAMAGE), SchoolMask 1 (Physical), Cooldown 1000 ms (pending SQL, AscensionChronomancerTime.cpp aura_ascension_borrowed_time). Void Zone 92559 (SchoolMask 1, a creature strike) lands 2 times 1200 ms apart in the before phase (talent unlearned: 0 heals of 680374) and again in the after phase with the talent; heal events of 680374 are the running total."
+    },
+    {
+      "spell": 706079,
+      "name": "Resonance: 35 % chance per Artificer's Wand cast to cut the cooldown of Hasten",
+      "kind": "flat_chance_rate",
+      "variant": "res_rate",
+      "label_suffix": "res_rate",
+      "quote": "Casting Artificer's Wand or Crystal Cannon now has a $h% chance to reduce the cooldown of Hasten by $/1000;570084s1 sec.",
+      "chance_pct": 35,
+      "trigger_spell": 561357,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every hit lands for damage and enters the proc check (test-only aura, no player cast)"
+        }
+      ],
+      "cast_wait_ms": 3500,
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 561357
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 570084
+      },
+      "cycles": 198,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 8,
+        "source": "Wand of Time / Artificer's Wand hit one enemy (the Wand of Time jump radius is 7.5 yd and needs Flux Emitter, not learned); the streams stand 100/(streams-1) = 14.3 yd apart (beyond 8 + 2 x 2 yd) and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 706079 ProcChance 35 ($h), Effect[0] aura 42 -> 570084 (SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, misc 801304 Hasten, BasePoints -1001 + 1 = -1000 ms); spell_proc 706079: family mask 0/0/4608, ProcFlags 256, SpellPhaseMask 2, AttributesMask 2 (triggered spells can proc). The trial is the Artificer's Wand cast 561357 (one per cast: the claim says 'casting'), the event the casts of the proc payload 570084 (the SMSG_MODIFY_COOLDOWN packet for Hasten 801304 is only sent while Hasten is on cooldown: ModifyAscensionRankCooldown resets a spell with no cooldown left without a packet). Control: 3 x 1 x 16 x 8 = 384 trials, expects 0 events. Treatment: 198 x 1 x 16 x 8 = 25344 trials (>= 25271, the flip-proof size for 35 % with the band over 16 parts).",
+      "learn": [
+        804478
+      ]
+    },
+    {
+      "spell": 706079,
+      "name": "Resonance: one Artificer's Wand cast with the roll forced (rolls per cast)",
+      "kind": "metric_delta",
+      "variant": "res_aw",
+      "label_suffix": "res_aw",
+      "quote": "Casting Artificer's Wand or Crystal Cannon now has a $h% chance to reduce the cooldown of Hasten by $/1000;570084s1 sec.",
+      "trigger_spell": 561357,
+      "gate_spell": 706079,
+      "forced_roll": 706079,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 570084
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 706079 Effect[0] aura 42 -> 570084 (cooldown cut of Hasten 801304); spell_proc 706079 family mask 0/0/4608, AttributesMask 2. The roll is forced to 100 % (forced_roll): the 570084 casts of one source, cumulative over the two phases, are counted: how many rolls one cast makes.",
+      "learn": [
+        804478
+      ]
+    },
+    {
+      "spell": 706079,
+      "name": "Resonance: Crystal Cannon cast with the roll forced (Discordance with 806204 learned)",
+      "kind": "metric_delta",
+      "variant": "res_cc",
+      "label_suffix": "res_cc",
+      "quote": "Casting Artificer's Wand or Crystal Cannon now has a $h% chance to reduce the cooldown of Hasten by $/1000;570084s1 sec.",
+      "trigger_spell": 582760,
+      "gate_spell": 706079,
+      "forced_roll": 706079,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 570084
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 706079 Effect[0] aura 42 -> 570084 (cooldown cut of Hasten 801304); spell_proc 706079 family mask 0/0/4608, AttributesMask 2. The roll is forced to 100 % (forced_roll): the 570084 casts of one source, cumulative over the two phases, are counted: how many rolls one cast makes.",
+      "learn": [
+        806204
+      ]
+    },
+    {
+      "spell": 706079,
+      "name": "Resonance: a Wand of Time with the roll forced does not cut Hasten",
+      "kind": "metric_delta",
+      "variant": "res_wot",
+      "label_suffix": "res_wot",
+      "quote": "Casting Artificer's Wand or Crystal Cannon now has a $h% chance to reduce the cooldown of Hasten by $/1000;570084s1 sec.",
+      "trigger_spell": 520707,
+      "gate_spell": 706079,
+      "forced_roll": 706079,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 570084
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 706079 Effect[0] aura 42 -> 570084 (cooldown cut of Hasten 801304); spell_proc 706079 family mask 0/0/4608, AttributesMask 2. The roll is forced to 100 % (forced_roll): the 570084 casts of one source, cumulative over the two phases, are counted: how many rolls one cast makes."
+    },
+    {
+      "spell": 807588,
+      "name": "Temporal Convergence: 40 % chance per Wand of Time hit to reset the Wand of Time cooldown",
+      "kind": "flat_chance_rate",
+      "variant": "tc_rate",
+      "label_suffix": "tc_rate",
+      "quote": "Your Wand of Time now has a $h% chance to reset its own cooldown.",
+      "chance_pct": 40,
+      "trigger_spell": 520707,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every hit lands for damage and enters the proc check (test-only aura, no player cast)"
+        }
+      ],
+      "cast_wait_ms": 5500,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 520707,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 807756
+      },
+      "cycles": 209,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 8,
+        "source": "Wand of Time / Artificer's Wand hit one enemy (the Wand of Time jump radius is 7.5 yd and needs Flux Emitter, not learned); the streams stand 100/(streams-1) = 14.3 yd apart (beyond 8 + 2 x 2 yd) and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 807588 ProcChance 40 ($h), Effect[0] aura 42 -> 807756 (SPELL_EFFECT_ASCENSION_RESET_COOLDOWN, misc 520175); spell_proc 807588: family mask 0/1048576/0, ProcFlags 256, SpellPhaseMask 2, Chance 40. Each cycle casts Wand of Time 520707 and waits 5500 ms; the trials are its landed hits on the dummy, the events the 807756 casts. Control: 3 x 1 x 16 x 8 = 384 trials, expects 0 events. Treatment: 209 x 1 x 16 x 8 = 26752 trials (>= 26660, the flip-proof size for 40 % with the band over 16 parts)."
+    },
+    {
+      "spell": 807588,
+      "name": "Temporal Convergence: with the roll forced the Wand of Time cooldown is reset",
+      "kind": "metric_delta",
+      "variant": "tc_reset",
+      "label_suffix": "tc_reset",
+      "quote": "Your Wand of Time now has a $h% chance to reset its own cooldown.",
+      "trigger_spell": 520707,
+      "gate_spell": 807588,
+      "forced_roll": 807588,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 520707
+      },
+      "before_expected": 3000,
+      "expected": 0,
+      "tolerance": 1000,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 520707 RecoveryTime 5000 ms, CategoryRecoveryTime 5000 ms; 807756 SPELL_EFFECT_ASCENSION_RESET_COOLDOWN misc 520175 (the level-1 Wand of Time; the cast spell at level 60 is 520707). Remaining cooldown of 520707 read 500 ms after the cast: about 4500 ms without the talent, 0 with the roll forced if the reset reaches the rank in use."
+    },
+    {
+      "spell": 806216,
+      "name": "Wand Mastery: 25 % chance per Wand of Time hit to unleash Crystal Cannon",
+      "kind": "flat_chance_rate",
+      "variant": "wm_rate",
+      "label_suffix": "wm_rate",
+      "quote": "Wand of Time and Shatter Echo now have a $h% chance to unleash Crystal Cannon,",
+      "chance_pct": 25,
+      "trigger_spell": 520707,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every hit lands for damage and enters the proc check (test-only aura, no player cast)"
+        }
+      ],
+      "cast_wait_ms": 5500,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 520707,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 704481
+      },
+      "cycles": 163,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 8,
+        "source": "Wand of Time / Artificer's Wand hit one enemy (the Wand of Time jump radius is 7.5 yd and needs Flux Emitter, not learned); the streams stand 100/(streams-1) = 14.3 yd apart (beyond 8 + 2 x 2 yd) and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 806216 ProcChance 25 ($h), Effect[0] aura 42 -> 704481 (Crystal Cannon aura: periodic trigger 560134 every 500 ms); Paradox Cannon 806203 Effect[1] aura 107 misc 18 (SPELLMOD_CHANCE_OF_SUCCESS) BasePoints 9 + 1 = +10 ($806203s2); spell_proc 806216: family mask 0/1048576/16, ProcFlags 256, SpellPhaseMask 2, Chance 25. Each cycle casts Wand of Time 520707 and waits 5500 ms; trials are its landed hits on the dummy, events the 704481 casts. Control: 3 x 1 x 16 x 8 = 384 trials, expects 0 events. Treatment: 163 x 1 x 16 x 8 = 20864 trials (>= 20828, the flip-proof size for 25 % with the band over 16 parts)."
+    },
+    {
+      "spell": 806216,
+      "name": "Wand Mastery with Paradox Cannon active: 25 % + 10 = 35 % per Wand of Time hit",
+      "kind": "flat_chance_rate",
+      "variant": "wm_rate_paradox",
+      "label_suffix": "wm_rate_paradox",
+      "quote": "While Paradox Cannon is active, the chance to trigger this effect is increased by $806203s2%.",
+      "chance_pct": 35,
+      "trigger_spell": 520707,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every hit lands for damage and enters the proc check (test-only aura, no player cast)"
+        },
+        {
+          "spell": 806203,
+          "stacks": 1,
+          "source": "precondition fixture: Paradox Cannon on the caster (+10 chance of success on Wand Mastery)"
+        }
+      ],
+      "cast_wait_ms": 5500,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 520707,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 704481
+      },
+      "cycles": 198,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 8,
+        "source": "Wand of Time / Artificer's Wand hit one enemy (the Wand of Time jump radius is 7.5 yd and needs Flux Emitter, not learned); the streams stand 100/(streams-1) = 14.3 yd apart (beyond 8 + 2 x 2 yd) and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 806216 ProcChance 25 ($h), Effect[0] aura 42 -> 704481 (Crystal Cannon aura: periodic trigger 560134 every 500 ms); Paradox Cannon 806203 Effect[1] aura 107 misc 18 (SPELLMOD_CHANCE_OF_SUCCESS) BasePoints 9 + 1 = +10 ($806203s2); spell_proc 806216: family mask 0/1048576/16, ProcFlags 256, SpellPhaseMask 2, Chance 25. Each cycle casts Wand of Time 520707 and waits 5500 ms; trials are its landed hits on the dummy, events the 704481 casts. Paradox Cannon 806203 is set on the caster as a precondition fixture before every cast (it also generates fragments, which do not change the chance). Control: 3 x 1 x 16 x 8 = 384 trials, expects 0 events. Treatment: 198 x 1 x 16 x 8 = 25344 trials (>= 25271, the flip-proof size for 35 % with the band over 16 parts)."
+    },
+    {
+      "spell": 806216,
+      "name": "Wand Mastery: a Wand of Time hit with the roll forced unleashes one Crystal Cannon",
+      "kind": "metric_delta",
+      "variant": "wm_wot",
+      "label_suffix": "wm_wot",
+      "quote": "Wand of Time and Shatter Echo now have a $h% chance to unleash Crystal Cannon,",
+      "trigger_spell": 520707,
+      "gate_spell": 806216,
+      "forced_roll": 806216,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 704481
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806216 Effect[0] aura 42 -> 704481; spell_proc 806216 family mask 0/1048576/16. The roll is forced to 100 % (forced_roll); the 704481 casts of one source are counted, cumulative over the two phases (0 without the talent)."
+    },
+    {
+      "spell": 806216,
+      "name": "Wand Mastery: a Shatter Echo hit with the roll forced unleashes one Crystal Cannon",
+      "kind": "metric_delta",
+      "variant": "wm_se",
+      "label_suffix": "wm_se",
+      "quote": "Wand of Time and Shatter Echo now have a $h% chance to unleash Crystal Cannon,",
+      "trigger_spell": 572417,
+      "gate_spell": 806216,
+      "forced_roll": 806216,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 704481
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806216 Effect[0] aura 42 -> 704481; spell_proc 806216 family mask 0/1048576/16. The roll is forced to 100 % (forced_roll); the 704481 casts of one source are counted, cumulative over the two phases (0 without the talent)."
+    },
+    {
+      "spell": 806216,
+      "name": "Wand Mastery: an Artificer's Wand cast does not roll (negative control)",
+      "kind": "metric_delta",
+      "variant": "wm_aw",
+      "label_suffix": "wm_aw",
+      "quote": "Wand of Time and Shatter Echo now have a $h% chance to unleash Crystal Cannon,",
+      "trigger_spell": 561357,
+      "gate_spell": 806216,
+      "forced_roll": 806216,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 704481
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806216 Effect[0] aura 42 -> 704481; spell_proc 806216 family mask 0/1048576/16. The roll is forced to 100 % (forced_roll); the 704481 casts of one source are counted, cumulative over the two phases (0 without the talent).",
+      "learn": [
+        804478
+      ]
+    },
+    {
+      "spell": 806216,
+      "name": "Wand Mastery: the Crystal Cannon it unleashes launches 2 quick Wand attacks (560134)",
+      "kind": "metric_delta",
+      "variant": "wm_hits",
+      "label_suffix": "wm_hits",
+      "quote": "Wand of Time and Shatter Echo now have a $h% chance to unleash Crystal Cannon,",
+      "trigger_spell": 520707,
+      "gate_spell": 806216,
+      "forced_roll": 806216,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560134,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806216 Effect[0] aura 42 -> 704481; spell_proc 806216 family mask 0/1048576/16. The roll is forced to 100 % (forced_roll); the 704481 casts of one source are counted, cumulative over the two phases (0 without the talent)."
+    },
+    {
+      "spell": 806209,
+      "name": "Threads of Eternity: Discordance damage applies Thread of Eternity to the enemy",
+      "kind": "metric_delta",
+      "variant": "th_apply",
+      "label_suffix": "th_apply",
+      "quote": "Damage dealt by Discordance now applies Thread of Eternity to enemies.",
+      "trigger_spell": 582760,
+      "gate_spell": 806209,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572127,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. No code in src/server/coa reads 572127 or 806209 (no consumption). ",
+      "learn": [
+        520166
+      ]
+    },
+    {
+      "spell": 572127,
+      "name": "Threads of Eternity: a Wand of Time with no Continuum spell active leaves the Thread (control)",
+      "kind": "metric_delta",
+      "variant": "th_wot_no_continuum",
+      "label_suffix": "th_wot_no_continuum",
+      "quote": "You may consume this debuff with Wand of Time to gain an additional effect based on your active Continuum Spell.",
+      "trigger_spell": 520707,
+      "gate_spell": 806209,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572127
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572127,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. No code in src/server/coa reads 572127 or 806209 (no consumption). "
+    },
+    {
+      "spell": 572127,
+      "name": "Threads of Eternity: a Wand of Time consumes the Thread while Singularity Core is active",
+      "kind": "metric_delta",
+      "variant": "th_consume_core",
+      "label_suffix": "th_consume_core",
+      "quote": "You may consume this debuff with Wand of Time to gain an additional effect based on your active Continuum Spell.",
+      "trigger_spell": 520707,
+      "gate_spell": 806209,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572127
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572127,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. No code in src/server/coa reads 572127 or 806209 (no consumption). ",
+      "setup_casts": [
+        804438
+      ],
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 572127,
+      "name": "Threads of Eternity: a Wand of Time consumes the Thread while Flux Emitter is active",
+      "kind": "metric_delta",
+      "variant": "th_consume_flux",
+      "label_suffix": "th_consume_flux",
+      "quote": "You may consume this debuff with Wand of Time to gain an additional effect based on your active Continuum Spell.",
+      "trigger_spell": 520707,
+      "gate_spell": 806209,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572127
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572127,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. No code in src/server/coa reads 572127 or 806209 (no consumption). ",
+      "setup_casts": [
+        804435
+      ],
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 572127,
+      "name": "Threads of Eternity: a Wand of Time consumes the Thread while Paradox Cannon is active",
+      "kind": "metric_delta",
+      "variant": "th_consume_paradox",
+      "label_suffix": "th_consume_paradox",
+      "quote": "You may consume this debuff with Wand of Time to gain an additional effect based on your active Continuum Spell.",
+      "trigger_spell": 520707,
+      "gate_spell": 806209,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572127
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572127,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. No code in src/server/coa reads 572127 or 806209 (no consumption). ",
+      "setup_casts": [
+        806203
+      ],
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 572127,
+      "name": "Threads of Eternity with Singularity Core: the Wand of Time triggers 3 instances of Singularity Core damage (804437)",
+      "kind": "metric_delta",
+      "variant": "th_core_hits",
+      "label_suffix": "th_core_hits",
+      "quote": "Singularity Core: Triggers 3 instances of Singularity Core damage.",
+      "trigger_spell": 520707,
+      "gate_spell": 806209,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804437,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572127,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. No code in src/server/coa reads 572127 or 806209 (no consumption). ",
+      "setup_casts": [
+        804438
+      ],
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 804435,
+      "name": "Flux Emitter lasts 10 s with one Echo Fragment (5 s + 5 s)",
+      "kind": "metric_delta",
+      "variant": "flux_duration_1",
+      "label_suffix": "flux_duration_1",
+      "quote": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "trigger_spell": 804435,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10000,
+      "tolerance": 600,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 804435 DurationIndex 28 (5000 ms) + Echo Fragment 804455 Effect[1] 5000 ms per fragment ($/1000;804455s2); one fragment set before the cast: 10000 ms. The text says '3 sec': a text/DBC divergence (M-1c-7 Q-e-1: server = DBC = live, status 2 text-align, claims 265 and 273)."
+    },
+    {
+      "spell": 804438,
+      "name": "Singularity Core lasts 10 s with one Echo Fragment (5 s + 5 s)",
+      "kind": "metric_delta",
+      "variant": "singularity_duration_1",
+      "label_suffix": "singularity_duration_1",
+      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "trigger_spell": 804438,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804438,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10000,
+      "tolerance": 600,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 804438 DurationIndex 28 (5000 ms) + Echo Fragment 804455 Effect[1] 5000 ms per fragment ($/1000;804455s2); one fragment set before the cast: 10000 ms. The text says '3 sec': a text/DBC divergence (M-1c-7 Q-e-1: server = DBC = live, status 2 text-align, claims 265 and 273)."
+    },
+    {
+      "spell": 524853,
+      "name": "Arc Collision spell power term per tick: 0.12",
+      "kind": "hit_ratio",
+      "variant": "slope_arc",
+      "label_suffix": "slope_arc",
+      "quote": "Create a timestorm around an enemy that causes them and up to $i nearby enemies to take ${($d*1000/$T1)*($m1+0+$SP*0.12)} Arcane damage,",
+      "observe_spell": 524853,
+      "cast_power": 1376,
+      "learn": [
+        524853
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.12,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 6,
+        "coefficient": 0.12,
+        "source": "tooltip ${($d*1000/$T1)*($m1+0+$SP*0.12)} of Arc Collision 524853 (Arcane, per tick); no spell_bonus_data row, bm=0 (coeff-inventory Table 1); the QA Test +1000 SP aura 10030 at 1000 (control) and 3000 (treatment)",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "tooltip ${($d*1000/$T1)*($m1+0+$SP*0.12)} of Arc Collision 524853 (Arcane, per tick); no spell_bonus_data row, bm=0 (coeff-inventory Table 1); the QA Test +1000 SP aura 10030 at 1000 (control) and 3000 (treatment)",
+      "observe_source": "",
+      "cast_wait_ms": 6500
+    },
+    {
+      "spell": 572417,
+      "name": "Shatter Echo spell power term: 0.3",
+      "kind": "hit_ratio",
+      "variant": "slope_se",
+      "label_suffix": "slope_se",
+      "quote": "Launch a distorted echo from your wand at an enemy, dealing $s2% Ranged Weapon damage plus ${$cond($gt($spa, $sph), $m1+0+$spa*0.3, $m1+0+$sph*0.3)} Arcane damage.",
+      "observe_spell": 572417,
+      "cast_power": 1376,
+      "learn": [
+        572417
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.3,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 6,
+        "coefficient": 0.3,
+        "source": "tooltip ${$cond($gt($spa, $sph), $m1+0+$spa*0.3, $m1+0+$sph*0.3)} of Shatter Echo 572417 (Arcane, spa and sph read equal with the flat aura 10030); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "tooltip ${$cond($gt($spa, $sph), $m1+0+$spa*0.3, $m1+0+$sph*0.3)} of Shatter Echo 572417 (Arcane, spa and sph read equal with the flat aura 10030); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+      "observe_source": ""
+    },
+    {
+      "spell": 582760,
+      "name": "Discordance spell power term: 0.250505",
+      "kind": "hit_ratio",
+      "variant": "slope_discordance",
+      "label_suffix": "slope_discordance",
+      "quote": "Blast an enemy and up to ${$x1-1} nearby enemies for ${$m1+0+$SP*0.250505} Chromatic Damage.",
+      "observe_spell": 582760,
+      "cast_power": 1376,
+      "learn": [
+        520166
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.250505,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.250505,
+        "source": "tooltip ${$m1+0+$SP*0.250505} of Discordance 582760 (school mask 124, the lowest school of the mask read); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "tooltip ${$m1+0+$SP*0.250505} of Discordance 582760 (school mask 124, the lowest school of the mask read); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+      "observe_source": ""
+    },
+    {
+      "spell": 704197,
+      "name": "Discovery bonus hit spell power term: 0.212",
+      "kind": "hit_ratio",
+      "variant": "slope_discovery",
+      "label_suffix": "slope_discovery",
+      "quote": "your next Wand of Time or Artificer's Wand causes an additional ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+      "observe_spell": 806201,
+      "cast_power": 1376,
+      "learn": [
+        806201
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.212,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 6,
+        "coefficient": 0.212,
+        "source": "tooltip ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} of Discovery 500116 (the bonus hit 806201, Arcane); only the spell power term is read (Spirit and ranged attack power are not slope stats of this kind); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "tooltip ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} of Discovery 500116 (the bonus hit 806201, Arcane); only the spell power term is read (Spirit and ranged attack power are not slope stats of this kind); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+      "observe_source": ""
+    },
+    {
+      "spell": 570061,
+      "name": "Sporadic Incantations: Flux Emitter strikes one additional enemy (3 + 1 hits of a Wand of Time)",
+      "kind": "metric_delta",
+      "variant": "si_targets",
+      "label_suffix": "si_targets",
+      "quote": "Your Flux Emitter now strikes $s2 additional enemy.",
+      "trigger_spell": 520707,
+      "gate_spell": 570061,
+      "setup_casts": [
+        804435
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520707
+      },
+      "before_expected": 3,
+      "expected": 7,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "area_dummies": [
+        3.0,
+        4.0,
+        5.0,
+        6.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 804435 Effect[0] BasePoints 2 + 1 = 3 ($m1, 'up to $m1-1 additional enemies'); 570061 Effect[1] aura 107 misc 3 (SPELLMOD_EFFECT1) $s2 = +1. Four extra dummies stand 3 to 6 yd from the primary; Flux Emitter is cast as a setup cast with one fragment; the hits of 520707 on every enemy are counted, cumulative over the phases: 3 in the before phase, 3 + 4 after."
+    },
+    {
+      "spell": 706130,
+      "name": "Splitting Time: Crystal Cannon strikes 2 additional nearby enemies (probe: hits of 560134)",
+      "kind": "metric_delta",
+      "variant": "st_targets",
+      "label_suffix": "st_targets",
+      "quote": "Your Crystal Cannon now strikes $s1 additional nearby enemies.",
+      "trigger_spell": 520707,
+      "gate_spell": 706130,
+      "learn": [
+        806216
+      ],
+      "forced_roll": 806216,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560134
+      },
+      "before_expected": 2,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "area_dummies": [
+        3.0,
+        4.0,
+        5.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806216 (Wand Mastery, learned in both phases, its roll forced on a Wand of Time) Effect[0] aura 42 -> 704481 (Crystal Cannon: 560134 every 500 ms, two attacks); 706130 Effect[0] aura 107 misc 17 (SPELLMOD_JUMP_TARGETS) BasePoints 1 + 1 = +2 ($s1) on class mask word 2 4096 (560134). The hits of 560134 on every enemy are counted, cumulative over the phases; the expected 8 (2 + 2 x 3) is the probe of 'each attack strikes the target and 2 additional enemies'."
+    },
+    {
+      "spell": 520386,
+      "name": "Erode Armaments: the attack power debuff lasts 5 s",
+      "kind": "metric_delta",
+      "variant": "erode_duration",
+      "label_suffix": "erode_duration",
+      "quote": "Your Wand attacks now reduce enemy attack power by ${-($300157m1+$300157ppl1)} for $300157d.",
+      "trigger_spell": 520707,
+      "gate_spell": 520386,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 300157,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5000,
+      "tolerance": 600,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 520386 Effect[0] aura 42 -> 300157 (Effect[0] aura ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -24 + 1 = -23, RealPointsPerLevel -3.85, DurationIndex 28); spell_proc 520386 (pending rev_20260918_38): family 28 mask 0/1048576/512 (Wand of Time and Artificer's Wand damage), ProcFlags 256, Chance 100. 300157 DurationIndex 28 = 5000 ms (SpellDuration.dbc); the remaining duration of the debuff on the enemy is read 300 ms after the Wand of Time cast."
+    },
+    {
+      "spell": 560129,
+      "name": "Elder Wand: the damage debuff lasts 15 s (forced roll)",
+      "kind": "metric_delta",
+      "variant": "elder_duration",
+      "label_suffix": "elder_duration",
+      "quote": "Your Wand attacks now have a $h% chance to increase the damage of Artificer's Wand against the target by $560128s1% for $560128d,",
+      "trigger_spell": 520707,
+      "gate_spell": 560129,
+      "forced_roll": 560129,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 560128,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 15000,
+      "tolerance": 600,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "560128 DurationIndex 8 = 15000 ms (SpellDuration.dbc); the roll is forced to 100 % (forced_roll); the remaining duration of 560128 is read 300 ms after one Wand of Time. The debuff sits on the enemy."
+    },
+    {
+      "spell": 520875,
+      "name": "Reverse Engineering: the haste buff lasts 6 s (forced roll, one Unmake)",
+      "kind": "metric_delta",
+      "variant": "re_duration",
+      "label_suffix": "re_duration",
+      "quote": "Periodic damage and healing now has a $h% chance to increase your haste by $520936s1% for $520936d and grant allies Replenishment.",
+      "trigger_spell": 574345,
+      "gate_spell": 520875,
+      "forced_roll": 520875,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 520936,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 6000,
+      "tolerance": 900,
+      "wait_ms": 1900,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "520936 DurationIndex 32 = 6000 ms (SpellDuration.dbc); the roll is forced to 100 % (forced_roll); the remaining duration is read 1900 ms after the Unmake cast (its last periodic tick refreshes the buff)."
     }
   ],
   "player_observations": [],
