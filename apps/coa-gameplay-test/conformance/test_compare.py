@@ -407,9 +407,10 @@ class CompareTest(unittest.TestCase):
         reader = FakeTooltips(tokens, {(RANK, 0): (94, 2)})
         label = '1001 aura_amount e0 #0'
         item = expectation(label, 'aura_amount', text, 'read flat per tick', 0, {'ticks': 7})
-        ok = self.value_run([item], [text], [assert_step(label, '95')], reader)[label]
-        self.assertEqual((ok.status, ok.expected), ('ok', 95.5))
-        self.assertIn('divided by 7 ticks', ok.explanation)
+        within = self.value_run([item], [text], [assert_step(label, '95')], reader)[label]
+        self.assertEqual((within.status, within.expected), ('measured', 95.5))
+        self.assertIn('divided by 7 ticks', within.explanation)
+        self.assertIn('more than the scenario holds', within.explanation)
         self.fresh()
         bad = self.value_run([item], [text], [assert_step(label, '665')], reader)[label]
         self.assertEqual(bad.status, 'alert')
