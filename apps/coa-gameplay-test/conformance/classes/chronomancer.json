@@ -12695,7 +12695,7 @@
     },
     {
       "spell": 570149,
-      "name": "Rapid Acceleration: the instant heal 804500 follows 15% of the 15 ticks of Accelerated Recovery",
+      "name": "Rapid Acceleration: the instant heal 804500 follows 15% of the 15 ticks the target receives, times the class factor",
       "kind": "hit_ratio",
       "variant": "rapid_heal_slope",
       "label_suffix": "rapid_heal_slope",
@@ -12714,7 +12714,7 @@
       "target_health_pct": 50,
       "ally_distance": 5,
       "trials": 20,
-      "expected": 0.4761,
+      "expected": 0.38088,
       "control": {
         "auras": [
           [
@@ -12748,10 +12748,145 @@
       "stat_slope": {
         "stat": "spell_power",
         "school": 2,
-        "coefficient": 0.4761,
-        "source": "Rapid Acceleration 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2): on every Accelerated Recovery hit the class hook (AscensionChronomancerTime.cpp ApplyRapidAcceleration) casts 804500 for 15% of the periodic amount x the total ticks (DurationIndex 8 15000 ms / amplitude 1000 ms = 15); 804500 takes no power term of its own (BonusMultiplier 0, no spell_bonus_data row) and ignores caster modifiers, so it grows only through the tick: 0.15 x 15 x 0.2116 (row 800857 dot_bonus 0.23 x 1.15 of $s1 x 0.8 of 887010) = 0.4761 per point of bonus healing; aura 10030 at 1000 (control) and 3000 (treatment); one 804500 heal per Accelerated Recovery cast on a grouped ally at 50% health."
+        "coefficient": 0.38088,
+        "source": "Rapid Acceleration 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2): on every Accelerated Recovery hit the class hook (AscensionChronomancerTime.cpp ApplyRapidAcceleration) casts 804500 for 15% x the 15 ticks of the rank (DurationIndex 8 15000 ms / amplitude 1000 ms) x the tick after the caster's healing done modifiers x the class factor of 887010 Effect[2] (-20% at 60, 0.8): mentor M-3-10, live median 1.789 x the received tick on 2,197 pairs (2026-08-09 to 08-24) = 0.15 x 15 x 0.8. 804500 takes no power term of its own (BonusMultiplier 0, no spell_bonus_data row) and ignores caster modifiers, so it grows only through the tick: 0.15 x 15 x 0.8 x 0.2116 (the received tick slope: row 800857 dot_bonus 0.23 x 1.15 of $s1 x 0.8 of 887010) = 0.38088 per point of bonus healing (+761.8 for +2000); aura 10030 at 1000 (control) and 3000 (treatment); one 804500 heal per Accelerated Recovery cast on a grouped ally at 50% health."
       },
-      "expected_source": "Rapid Acceleration 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2): on every Accelerated Recovery hit the class hook (AscensionChronomancerTime.cpp ApplyRapidAcceleration) casts 804500 for 15% of the periodic amount x the total ticks (DurationIndex 8 15000 ms / amplitude 1000 ms = 15); 804500 takes no power term of its own (BonusMultiplier 0, no spell_bonus_data row) and ignores caster modifiers, so it grows only through the tick: 0.15 x 15 x 0.2116 (row 800857 dot_bonus 0.23 x 1.15 of $s1 x 0.8 of 887010) = 0.4761 per point of bonus healing; aura 10030 at 1000 (control) and 3000 (treatment); one 804500 heal per Accelerated Recovery cast on a grouped ally at 50% health.",
+      "expected_source": "Rapid Acceleration 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2): on every Accelerated Recovery hit the class hook (AscensionChronomancerTime.cpp ApplyRapidAcceleration) casts 804500 for 15% x the 15 ticks of the rank (DurationIndex 8 15000 ms / amplitude 1000 ms) x the tick after the caster's healing done modifiers x the class factor of 887010 Effect[2] (-20% at 60, 0.8): mentor M-3-10, live median 1.789 x the received tick on 2,197 pairs (2026-08-09 to 08-24) = 0.15 x 15 x 0.8. 804500 takes no power term of its own (BonusMultiplier 0, no spell_bonus_data row) and ignores caster modifiers, so it grows only through the tick: 0.15 x 15 x 0.8 x 0.2116 (the received tick slope: row 800857 dot_bonus 0.23 x 1.15 of $s1 x 0.8 of 887010) = 0.38088 per point of bonus healing (+761.8 for +2000); aura 10030 at 1000 (control) and 3000 (treatment); one 804500 heal per Accelerated Recovery cast on a grouped ally at 50% health.",
+      "observe_source": "",
+      "cast_wait_ms": 1600,
+      "cast_spell": 501777
+    },
+    {
+      "spell": 570149,
+      "name": "Rapid Acceleration at 0 bonus healing: Accelerated Recovery ticks are the same with Eternal learned",
+      "kind": "hit_ratio",
+      "variant": "rapid_tick_p0",
+      "label_suffix": "rapid_tick_p0",
+      "quote": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+      "observe_spell": 501777,
+      "cast_power": 1376,
+      "learn": [
+        501777,
+        570149
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 15,
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            0
+          ]
+        ],
+        "learn": [
+          706777
+        ]
+      },
+      "expected_source": "Eternal 706777 Effect[0] aura 107 misc 1 (SPELLMOD_DURATION) +6000 ms on class mask word 1 0x10000000 (Accelerated Recovery) changes the duration only, not the tick amount: control (aura 10030 at 0) and treatment (the same, Eternal learned) read the same non-critical tick of 501777 at 0 bonus healing. Partner of the 804500 ratio entry rapid_heal_p0 (each cast lands 15 ticks inside the 15500 ms cast wait without Eternal).",
+      "observe_source": "",
+      "cast_wait_ms": 15500
+    },
+    {
+      "spell": 570149,
+      "name": "Rapid Acceleration at 0 bonus healing: 804500 is 15% x 15 ticks x 0.8 = 1.8 ticks, and Eternal does not raise it",
+      "kind": "hit_ratio",
+      "variant": "rapid_heal_p0",
+      "label_suffix": "rapid_heal_p0",
+      "quote": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+      "observe_spell": 804500,
+      "cast_power": 1376,
+      "learn": [
+        501777,
+        570149
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 20,
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            0
+          ]
+        ],
+        "learn": [
+          706777
+        ]
+      },
+      "mean_ratio": {
+        "of": "570149 behaviour_hit_ratio rapid_tick_p0",
+        "arm": "control",
+        "expected": 0.12,
+        "per_cast": {
+          "hits": 1,
+          "of_hits": 15,
+          "source": "one 804500 heal per Accelerated Recovery cast (ApplyRapidAcceleration on the hit); 15 ticks per cast of 501777 (DurationIndex 8 15000 ms / amplitude 1000 ms) inside the 15500 ms cast wait of rapid_tick_p0",
+          "shared_auras": [
+            [
+              10030,
+              1
+            ]
+          ]
+        }
+      },
+      "expected_source": "Mentor M-3-10: 804500 = $s2 15% x 15 (DBC duration / amplitude of the rank, not the extended count) x the received tick x the class factor 0.8 of 887010 Effect[2] (live median 1.789 x the received tick). Per cast: 804500 over 15 received ticks = 0.15 x 0.8 = 0.12 (1.80 ticks) at 0 bonus healing (aura 10030 at 0); the treatment arm learns Eternal 706777 (+6000 ms, 21 ticks), and 804500 stays the same (ratio 1.0): the count is the rank's 15, not the extended one.",
       "observe_source": "",
       "cast_wait_ms": 1600,
       "cast_spell": 501777
