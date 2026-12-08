@@ -20885,14 +20885,14 @@
     },
     {
       "spell": 570149,
-      "name": "Rapid Acceleration: the instant heal is 15% of the whole periodic heal",
+      "name": "Rapid Acceleration: the instant heal is 15% of the whole periodic heal times the class factor",
       "kind": "metric_delta",
       "variant": "ra_instant",
       "label_suffix": "ra_instant",
       "quote": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
       "cast_power": 1376,
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2); Accelerated Recovery 501777 15000 ms, 1000 ms amplitude (15 ticks). After phase only: one Accelerated Recovery at a grouped ally at 10000 of 100000 health, crits removed (16255 at -100); heal of 804500 over the sum of the 15 ticks: 0.15.",
+      "observe_source": "Spell.dbc 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2); Accelerated Recovery 501777 15000 ms, 1000 ms amplitude (15 ticks). After phase only: one Accelerated Recovery at a grouped ally at 10000 of 100000 health, crits removed (16255 at -100); heal of 804500 over the sum of the 15 ticks: 0.15 x 0.8 = 0.12 (class ADR 0034, M-3-10: 0.15 x 15 received ticks x the class factor 887010 Effect[2] -20% at level 60 = 1.8 ticks).",
       "trigger_spell": 501777,
       "gate_spell": 570149,
       "target": "ally",
@@ -20964,9 +20964,9 @@
           {
             "numerator": 0,
             "denominator": 1,
-            "expected": 0.15,
+            "expected": 0.12,
             "tolerance": 0.005,
-            "source": "570149 Effect[1] 14+1 = 15% of the total periodic effect"
+            "source": "570149 Effect[1] 14+1 = 15% of the total periodic effect, times the class factor 0.8 (887010 Effect[2] -20% at level 60; class ADR 0034, M-3-10): 0.12"
           }
         ]
       }
