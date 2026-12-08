@@ -312,7 +312,7 @@ class UndispellableBuffTests(unittest.TestCase):
         self.assertNotIn(TREATMENT_CONTROL, expectation.model['rates'])
 
 
-RENEWED_ENTRY = {**GATED_ENTRY, 'gate_renew_every': 10}
+RENEWED_ENTRY = {**GATED_ENTRY, 'gate_renew_every': 10, 'parts': 15}
 
 
 def renewed_runs(model: dict, rates: dict, parts: int, skip: tuple | None = None, zero: tuple | None = None) -> list:
