@@ -15771,6 +15771,993 @@
       "label_suffix": "agility_heal",
       "variant": "agility_heal",
       "observe_source": "The server adds Agility x 0.1 to effect 0 of Born in Blood 560521 while 705235 is known (AscensionBarbarianCompletion.cpp:314-315), a value with no tooltip source, not judged. Born in Blood 560521: instant self cast, no cost, Effect[0] aura 8 PERIODIC_HEAL amplitude 1000 ms, Effect[1] aura 24 PERIODIC_ENERGIZE, 4000 ms (Spell.dbc); 705235 raises the tick rate by 25% (AscensionBarbarianCompletion.cpp:476-481) and lets the heals crit (Effect[0] aura 286), so the sample of a cast is its mean non-critical heal (sample heal, ADR 1620), not its total. cast_wait_ms 4300 lets each 4000 ms aura end before the next cast. Agility fixture: +300 Agility with the attack power held equal (power_companions); the Agility and the attack power are read before and after each arm, and a fixture that moves inside an arm voids the run. Reference search 2026-12-07: coa-history spell 560521: 102721 SPELL_PERIODIC_HEAL events in 43 logs, 0 crits, mean 111; 705235: 0 events in 279 logs (passive). Direction only (no figure judged), the Felsworn 574145 shape (mentor D-94, B-PTD)."
+    },
+    {
+      "spell": 300497,
+      "name": "Bloodthirsty (one Physical crit extends Outrage by 2000 ms: 12000 ms)",
+      "kind": "metric_delta",
+      "variant": "extend_two",
+      "label_suffix": "extend_two",
+      "quote": "Increases the effectiveness of your Outrage by $s1%.",
+      "trigger_spell": 801759,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801759
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9800,
+      "expire_ms": 500,
+      "gate_spell": 300497,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          11500,
+          11900
+        ],
+        "expired": [
+          12100,
+          12700
+        ]
+      },
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "melee",
+      "learn": [
+        501034
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501034,
+          "target": "dummy",
+          "delay_ms": 1800,
+          "reset_cooldown": true
+        }
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "300497 e0 aura 108 SPELLMOD_EFFECT1 (Misc 3) BasePoints 99+1=+100% on mask word1 65536 = 560016; 560016 e0 177 BasePoints 999+1=1000 ms; 801759 DurationIndex 1=10000 ms (Spell.dbc, /srv/coa/server-data/dbc, SpellDuration.dbc). Server budget cap 10000->20000 ms with 300497: AscensionBarbarianEvents.cpp:337 (path only)"
+    },
+    {
+      "spell": 561331,
+      "kind": "metric_delta",
+      "label_suffix": "ram_armor",
+      "tolerance": 1,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "trigger_spell": 60235,
+      "gate_spell": 561331,
+      "target": "dummy",
+      "metric": "armor_reduced_damage",
+      "fields": {
+        "spell": 501034,
+        "target": "dummy"
+      },
+      "before_expected": 913,
+      "expected": 929,
+      "void_on_cast_failure": true,
+      "variant": "ram_armor",
+      "quote": "Your melee attacks bypass $s1% of enemy armor while a two-handed weapon is equipped.",
+      "name": "561331 ram_armor",
+      "observe_source": "561331 e0 aura 227 period 10000 ms value BasePoints 19+1=20 -> 561362 aura 280 ARMOR_PENETRATION_PCT (Spell.dbc, /srv/coa/server-data/dbc); 913/929 per 1000 vs armor 528 (706558 armor_ignore, 20% ignored) Fixture: the gate is learned between the phases (gate_timing between) and the read waits 10500 ms after the cast: with the gate learned at the start the before phase already carried the periodic 10 s aura."
+    },
+    {
+      "spell": 561331,
+      "kind": "metric_delta",
+      "label_suffix": "ram_trigger",
+      "tolerance": 0,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "trigger_spell": 60235,
+      "gate_spell": 561331,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 561362
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "variant": "ram_trigger",
+      "quote": "Your melee attacks bypass $s1% of enemy armor while a two-handed weapon is equipped.",
+      "name": "561331 ram_trigger",
+      "observe_source": "561331 e0 aura 227 period 10000 ms value BasePoints 19+1=20 -> 561362 aura 280 ARMOR_PENETRATION_PCT (Spell.dbc, /srv/coa/server-data/dbc); 913/929 per 1000 vs armor 528 (706558 armor_ignore, 20% ignored) Fixture: the gate is learned between the phases (gate_timing between) and the read waits 10500 ms after the cast: with the gate learned at the start the before phase already carried the periodic 10 s aura."
+    },
+    {
+      "spell": 801753,
+      "name": "801753 makgora_ends",
+      "kind": "metric_delta",
+      "variant": "makgora_ends",
+      "label_suffix": "makgora_ends",
+      "quote": "Challenge an enemy to a duel to the death for $d,",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801753
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "gate_spell": 561360,
+      "phase_target_health_pct": [
+        99,
+        15
+      ],
+      "measure_actor": "dummy",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expiry_wait_ms": 10000,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "801753 DurationIndex 1 = 10000 ms (Spell.dbc, /srv/coa/server-data/dbc)"
+    },
+    {
+      "spell": 801753,
+      "name": "801753 makgora_lasts",
+      "kind": "metric_delta",
+      "variant": "makgora_lasts",
+      "label_suffix": "makgora_lasts",
+      "quote": "Challenge an enemy to a duel to the death for $d,",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801753
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "gate_spell": 561360,
+      "phase_target_health_pct": [
+        99,
+        15
+      ],
+      "measure_actor": "dummy",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expiry_wait_ms": 9000,
+      "after_expiry_expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "801753 DurationIndex 1 = 10000 ms (Spell.dbc, /srv/coa/server-data/dbc)"
+    },
+    {
+      "spell": 801753,
+      "name": "801753 makgora_heal_cut",
+      "kind": "metric_delta",
+      "variant": "makgora_heal_cut",
+      "label_suffix": "makgora_heal_cut",
+      "quote": "reducing their healing received by $s1%",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 23783,
+        "target": "dummy",
+        "caster_entry": 299
+      },
+      "before_expected": 3000,
+      "expected": 3777,
+      "tolerance": 2,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "gate_spell": 561360,
+      "expected_gain": 777,
+      "phase_target_health_pct": [
+        99,
+        15
+      ],
+      "measure_actor": "caster",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target_entry": 299,
+      "target_casts": [
+        23783,
+        23783
+      ],
+      "enemy_cast_wait_ms": 500,
+      "observe_source": "801753 e0 aura 319 HEALING_RECEIVED_PCT BasePoints -21+1=-20 (Spell.dbc, /srv/coa/server-data/dbc); spell_heal_max reads SpellHealEvent.heal after absorb (CoAGameplayTest.cpp:6229-6262, Unit.h:412-420) Fixture: spell_heal_max is cumulative over both phases (it cannot fall from 1500 to 1200), so the cumulative landed heal total is read. Two heals: before 2 x 1500 = 3000; after 2 x 1200 minus the 1623 absorbed = 777 more (3777). A third heal is not used: the absorb is spent by the second heal and the aura (cut included) ends with it, so the third lands at 1500 (diagnostic dg1-dg3: gains 0, 777, 2277)."
+    },
+    {
+      "spell": 801753,
+      "name": "801753 makgora_absorb",
+      "kind": "metric_delta",
+      "variant": "makgora_absorb",
+      "label_suffix": "makgora_absorb",
+      "quote": "and absorbing the next ${$m2+0+$AP*1} healing done to them.",
+      "trigger_spell": 501034,
+      "target": "dummy",
+      "metric": "spell_heal_absorb_total",
+      "fields": {
+        "spell": 23783,
+        "target": "dummy",
+        "caster": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1623,
+      "tolerance": 2,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "gate_spell": 561360,
+      "expected_gain": 1623,
+      "phase_target_health_pct": [
+        99,
+        15
+      ],
+      "measure_actor": "caster",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target_entry": 299,
+      "target_casts": [
+        23783,
+        23783,
+        23783
+      ],
+      "enemy_cast_wait_ms": 500,
+      "observe_source": "801753 e1 aura 301 SCHOOL_HEAL_ABSORB BasePoints 1243+1=1244 + AP 379 x 1 (tooltip ${$m2+0+$AP*1}, class file AP 379)"
+    },
+    {
+      "spell": 561397,
+      "name": "561397 once_gone",
+      "kind": "metric_delta",
+      "variant": "once_gone",
+      "label_suffix": "once_gone",
+      "quote": "Once applied it cannot be applied again.",
+      "trigger_spell": 804136,
+      "gate_spell": 561397,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "setup_casts": [
+        560558
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804141
+      },
+      "before_expected": 0,
+      "wait_ms": 13900,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "expected": 0,
+      "measure_actor": "caster",
+      "observe_source": "804141 DurationIndex 8 = 15000 ms (Spell.dbc, /srv/coa/server-data/dbc); 561397 condition !HasAura(804141) (AscensionBarbarianEvents.cpp:211) Fixture: the duration window keys copied from applied_once are dropped (they belong to the aura_duration_ms metric; the aura presence is read at 14.5 s / 15.5 s after the first crit: 1600 ms setup + wait)."
+    },
+    {
+      "spell": 561397,
+      "name": "561397 once_held",
+      "kind": "metric_delta",
+      "variant": "once_held",
+      "label_suffix": "once_held",
+      "quote": "Once applied it cannot be applied again.",
+      "trigger_spell": 804136,
+      "gate_spell": 561397,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "setup_casts": [
+        560558
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804141
+      },
+      "before_expected": 0,
+      "wait_ms": 12900,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "expected": 1,
+      "measure_actor": "caster",
+      "observe_source": "804141 DurationIndex 8 = 15000 ms (Spell.dbc, /srv/coa/server-data/dbc); 561397 condition !HasAura(804141) (AscensionBarbarianEvents.cpp:211) Fixture: the duration window keys copied from applied_once are dropped (they belong to the aura_duration_ms metric; the aura presence is read at 14.5 s / 15.5 s after the first crit: 1600 ms setup + wait)."
+    },
+    {
+      "spell": 804141,
+      "name": "804141 lasts_gone",
+      "kind": "metric_delta",
+      "variant": "lasts_gone",
+      "label_suffix": "lasts_gone",
+      "quote": "Lasts $d.",
+      "trigger_spell": 560558,
+      "gate_spell": 561397,
+      "gate_timing": "start",
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "after_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804141
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 15500,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "804141 DurationIndex 8 = 15000 ms (Spell.dbc, /srv/coa/server-data/dbc)"
+    },
+    {
+      "spell": 804141,
+      "name": "804141 lasts_held",
+      "kind": "metric_delta",
+      "variant": "lasts_held",
+      "label_suffix": "lasts_held",
+      "quote": "Lasts $d.",
+      "trigger_spell": 560558,
+      "gate_spell": 561397,
+      "gate_timing": "start",
+      "target": "dummy",
+      "dummy_distance": 15,
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "after_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804141
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14500,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "804141 DurationIndex 8 = 15000 ms (Spell.dbc, /srv/coa/server-data/dbc)"
+    },
+    {
+      "spell": 804141,
+      "kind": "metric_delta",
+      "label_suffix": "chance_stacks",
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "trigger_spell": 572614,
+      "gate_spell": 561397,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "setup_casts": [
+        503406,
+        560558
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          572531,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572531
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "void_on_cast_failure": true,
+      "variant": "chance_stacks",
+      "quote": "While active, every offensive ranged ability used increases its chance to trigger by $572531s1%.",
+      "name": "804141 chance_stacks",
+      "observe_source": "572531 e0 aura 107 SPELLMOD_CHANCE_OF_SUCCESS (Misc 18) BasePoints 1+1=2, StackAmount 20 (Spell.dbc, /srv/coa/server-data/dbc); one 572531 cast per qualifying ability (AscensionBarbarianEvents.cpp:335) Fixture: Berserker 804141 is set in the after phase only (the stacks of 572531 follow the aura, not the learn of 561397: with it set in both phases the before read was already 3).",
+      "after_auras": [
+        [
+          804141,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705211,
+      "name": "705211 icd_one_stack",
+      "kind": "metric_delta",
+      "variant": "icd_one_stack",
+      "label_suffix": "icd_one_stack",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 802391,
+      "gate_spell": 705211,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          500061,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805813,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805813
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "area_dummies": [
+        4.0
+      ],
+      "observe_source": "spell_proc Cooldown 1000 for 705211 (rev_20260908_06 line 33); 705211 condition Frost crit (AscensionBarbarianEvents.cpp:212-213); 807861 icd_once precedent"
+    },
+    {
+      "spell": 705211,
+      "name": "705211 icd_one_stack_hits",
+      "kind": "metric_delta",
+      "variant": "icd_one_stack_hits",
+      "label_suffix": "icd_one_stack_hits",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 802391,
+      "gate_spell": 705211,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          500061,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805813,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802391,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "area_dummies": [
+        4.0
+      ],
+      "area_sum": true,
+      "expected_gain": 2,
+      "observe_source": "spell_proc Cooldown 1000 for 705211 (rev_20260908_06 line 33); 705211 condition Frost crit (AscensionBarbarianEvents.cpp:212-213); 807861 icd_once precedent"
+    },
+    {
+      "spell": 705238,
+      "kind": "metric_delta",
+      "label_suffix": "entrails_agility",
+      "tolerance": 0.5,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "trigger_spell": 806887,
+      "gate_spell": 705238,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 133,
+      "expected": 134.33,
+      "void_on_cast_failure": true,
+      "variant": "entrails_agility",
+      "quote": "Damage dealt by bleed effects now increases your Agility by $783102s1% for $783102d,",
+      "name": "705238 entrails_agility",
+      "observe_source": "783102 e0 aura 137 TOTAL_STAT_PERCENTAGE Misc 1 (Agility) BasePoints 0+1=1, DurationIndex 31=8000 ms (Spell.dbc, /srv/coa/server-data/dbc); Gutspiller 806887 Mechanic 15 (bleed), periodic 2000 ms over DurationIndex 29=12000 ms; Agility 133 = class file reference stat 1; condition AscensionBarbarianEvents.cpp:191-192"
+    },
+    {
+      "spell": 705238,
+      "kind": "metric_delta",
+      "label_suffix": "entrails_ends",
+      "tolerance": 0,
+      "wait_ms": 20500,
+      "expire_ms": 21000,
+      "trigger_spell": 806887,
+      "gate_spell": 705238,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 783102
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "void_on_cast_failure": true,
+      "variant": "entrails_ends",
+      "quote": "Damage dealt by bleed effects now increases your Agility by $783102s1% for $783102d,",
+      "name": "705238 entrails_ends",
+      "observe_source": "783102 e0 aura 137 TOTAL_STAT_PERCENTAGE Misc 1 (Agility) BasePoints 0+1=1, DurationIndex 31=8000 ms (Spell.dbc, /srv/coa/server-data/dbc); Gutspiller 806887 Mechanic 15 (bleed), periodic 2000 ms over DurationIndex 29=12000 ms; Agility 133 = class file reference stat 1; condition AscensionBarbarianEvents.cpp:191-192"
+    },
+    {
+      "spell": 705238,
+      "kind": "metric_delta",
+      "label_suffix": "entrails_gain",
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "trigger_spell": 806887,
+      "gate_spell": 705238,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 783102
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "void_on_cast_failure": true,
+      "variant": "entrails_gain",
+      "quote": "Damage dealt by bleed effects now increases your Agility by $783102s1% for $783102d,",
+      "name": "705238 entrails_gain",
+      "observe_source": "783102 e0 aura 137 TOTAL_STAT_PERCENTAGE Misc 1 (Agility) BasePoints 0+1=1, DurationIndex 31=8000 ms (Spell.dbc, /srv/coa/server-data/dbc); Gutspiller 806887 Mechanic 15 (bleed), periodic 2000 ms over DurationIndex 29=12000 ms; Agility 133 = class file reference stat 1; condition AscensionBarbarianEvents.cpp:191-192"
+    },
+    {
+      "spell": 705238,
+      "kind": "metric_delta",
+      "label_suffix": "entrails_lasts",
+      "tolerance": 0,
+      "wait_ms": 19500,
+      "expire_ms": 21000,
+      "trigger_spell": 806887,
+      "gate_spell": 705238,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 783102
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "void_on_cast_failure": true,
+      "variant": "entrails_lasts",
+      "quote": "Damage dealt by bleed effects now increases your Agility by $783102s1% for $783102d,",
+      "name": "705238 entrails_lasts",
+      "observe_source": "783102 e0 aura 137 TOTAL_STAT_PERCENTAGE Misc 1 (Agility) BasePoints 0+1=1, DurationIndex 31=8000 ms (Spell.dbc, /srv/coa/server-data/dbc); Gutspiller 806887 Mechanic 15 (bleed), periodic 2000 ms over DurationIndex 29=12000 ms; Agility 133 = class file reference stat 1; condition AscensionBarbarianEvents.cpp:191-192"
+    },
+    {
+      "spell": 705238,
+      "kind": "metric_delta",
+      "label_suffix": "entrails_cap",
+      "tolerance": 0,
+      "wait_ms": 6100,
+      "expire_ms": 500,
+      "trigger_spell": 806887,
+      "gate_spell": 705238,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "after_trigger_casts": [
+        {
+          "spell": 520577,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 520577,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 520577,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 520577,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": true
+        }
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 783102
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "void_on_cast_failure": true,
+      "variant": "entrails_cap",
+      "quote": "stacking $783102u times.",
+      "name": "705238 entrails_cap",
+      "observe_source": "783102 StackAmount 10 (Spell.dbc, /srv/coa/server-data/dbc) Fixture: delay_ms is relative to the previous step (cast times 1.6, 3.2, 4.8, 6.4 s need 1600 ms each, not cumulative values) and the read follows the last cast by 6100 ms (12.5 s after the trigger, inside the 8 s aura of the last bleed hit)."
+    },
+    {
+      "spell": 503413,
+      "kind": "metric_delta",
+      "label_suffix": "armor_ends",
+      "tolerance": 0,
+      "wait_ms": 20500,
+      "expire_ms": 500,
+      "trigger_spell": 503413,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 561020
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "void_on_cast_failure": true,
+      "variant": "armor_ends",
+      "quote": "and reducing their armor by $561020s1% for $561020d,",
+      "name": "503413 armor_ends",
+      "observe_source": "806960 e1 triggers 561020 per axe; 561020 e0 aura 101 MOD_RESISTANCE_PCT Misc 1 (armor) BasePoints -5 + 1 = -4% ($561020s1) per stack, DurationIndex 18=20000 ms (Spell.dbc, /srv/coa/server-data/dbc); dummy armor 528 (706558 source): 528 x (1 - 0.08)"
+    },
+    {
+      "spell": 503413,
+      "kind": "metric_delta",
+      "label_suffix": "armor_lasts",
+      "tolerance": 0,
+      "wait_ms": 19500,
+      "expire_ms": 500,
+      "trigger_spell": 503413,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 561020
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "void_on_cast_failure": true,
+      "variant": "armor_lasts",
+      "quote": "and reducing their armor by $561020s1% for $561020d,",
+      "name": "503413 armor_lasts",
+      "observe_source": "806960 e1 triggers 561020 per axe; 561020 e0 aura 101 MOD_RESISTANCE_PCT Misc 1 (armor) BasePoints -5 + 1 = -4% ($561020s1) per stack, DurationIndex 18=20000 ms (Spell.dbc, /srv/coa/server-data/dbc); dummy armor 528 (706558 source): 528 x (1 - 0.08)"
+    },
+    {
+      "spell": 503413,
+      "kind": "metric_delta",
+      "label_suffix": "armor_two_stacks",
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "trigger_spell": 503413,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 528,
+      "expected": 485.76,
+      "void_on_cast_failure": true,
+      "variant": "armor_two_stacks",
+      "quote": "and reducing their armor by $561020s1% for $561020d,",
+      "name": "503413 armor_two_stacks",
+      "observe_source": "806960 e1 triggers 561020 per axe; 561020 e0 aura 101 MOD_RESISTANCE_PCT Misc 1 (armor) BasePoints -5 + 1 = -4% ($561020s1) per stack, DurationIndex 18=20000 ms (Spell.dbc, /srv/coa/server-data/dbc); dummy armor 528 (706558 source): 528 x (1 - 0.08)"
+    },
+    {
+      "spell": 503413,
+      "kind": "metric_delta",
+      "label_suffix": "armor_cap",
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "trigger_spell": 503413,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "setup_casts": [
+        503413,
+        503413
+      ],
+      "setup_wait_ms": 1100,
+      "phase_auras": [
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561020
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "void_on_cast_failure": true,
+      "variant": "armor_cap",
+      "quote": "stacking up to $561020u times.",
+      "name": "503413 armor_cap",
+      "observe_source": "561020 StackAmount 5 (Spell.dbc, /srv/coa/server-data/dbc); 503413 3 charges (charge_recharge ok)"
+    },
+    {
+      "spell": 804749,
+      "kind": "metric_delta",
+      "label_suffix": "maiming_ends",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "trigger_spell": 806892,
+      "gate_spell": 804749,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        806892
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 806892
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expiry_wait_ms": 13000,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "variant": "maiming_ends",
+      "quote": "Removes the minimum range from Maiming Spear and increases its duration by $s2%.",
+      "name": "804749 maiming_ends",
+      "observe_source": "804749 e0 aura 312 IGNORE_MIN_RANGE, e1 aura 108 SPELLMOD_DURATION BasePoints 29+1=30, mask word0 4096 = 806892 (Spell.dbc, /srv/coa/server-data/dbc); 806892 RangeIndex 113 Flags 2 (ranged: min = melee range, Spell.cpp:7423-7428), DurationIndex 1=10000 ms"
+    },
+    {
+      "spell": 804749,
+      "kind": "metric_delta",
+      "label_suffix": "maiming_lasts",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "trigger_spell": 806892,
+      "gate_spell": 804749,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        806892
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 806892
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expiry_wait_ms": 12000,
+      "after_expiry_expected": 1,
+      "void_on_cast_failure": true,
+      "variant": "maiming_lasts",
+      "quote": "Removes the minimum range from Maiming Spear and increases its duration by $s2%.",
+      "name": "804749 maiming_lasts",
+      "observe_source": "804749 e0 aura 312 IGNORE_MIN_RANGE, e1 aura 108 SPELLMOD_DURATION BasePoints 29+1=30, mask word0 4096 = 806892 (Spell.dbc, /srv/coa/server-data/dbc); 806892 RangeIndex 113 Flags 2 (ranged: min = melee range, Spell.cpp:7423-7428), DurationIndex 1=10000 ms"
+    },
+    {
+      "spell": 804749,
+      "kind": "metric_delta",
+      "label_suffix": "no_min_range",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "trigger_spell": 806892,
+      "gate_spell": 804749,
+      "learn": [
+        806892
+      ],
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806892
+      },
+      "before_expected": 128,
+      "expected": 0,
+      "expected_gain": -128,
+      "variant": "no_min_range",
+      "quote": "Removes the minimum range from Maiming Spear and increases its duration by $s2%.",
+      "name": "804749 no_min_range",
+      "observe_source": "804749 e0 aura 312 IGNORE_MIN_RANGE, e1 aura 108 SPELLMOD_DURATION BasePoints 29+1=30, mask word0 4096 = 806892 (Spell.dbc, /srv/coa/server-data/dbc); 806892 RangeIndex 113 Flags 2 (ranged: min = melee range, Spell.cpp:7423-7428), DurationIndex 1=10000 ms"
+    },
+    {
+      "spell": 807861,
+      "kind": "metric_delta",
+      "label_suffix": "kill_extends",
+      "tolerance": 0,
+      "wait_ms": 8150,
+      "expire_ms": 500,
+      "trigger_spell": 501034,
+      "gate_spell": 807861,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_target_health_pct": [
+        30,
+        29
+      ],
+      "after_target_health": 1,
+      "phase_auras": [
+        [
+          801761,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 801761
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "variant": "kill_extends",
+      "quote": "Killing blows extend the duration of your Unbridled Rage by $/1000;577978S1 sec.",
+      "name": "807861 kill_extends",
+      "observe_source": "577978 e0 177 BasePoints 499+1=500 ms on 801761; 801761 DurationIndex 31=8000 ms (Spell.dbc, /srv/coa/server-data/dbc); kill path AscensionBarbarianEvents.cpp:203-204 Fixture: void_on_cast_failure removed (the off-hand companion cast is refused 27 in every Smash, as in C2-B1 300879 and C2-B2)."
     }
   ],
   "player_observations": [],
