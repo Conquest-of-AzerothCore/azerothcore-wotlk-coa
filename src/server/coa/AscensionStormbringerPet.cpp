@@ -23,6 +23,8 @@ enum AirElementalSpells : uint32
     SPELL_FLURRY_READY = 807465,
     SPELL_FLURRY_DOT = 807555,
     SPELL_FLURRY_DEBUFF = 807464,
+    SPELL_SKYFALL_READY = 807134,
+    SPELL_SKYFALL_STRIKE = 807133,
     SPELL_COMFORTING_WINDS = 704209,
     SPELL_COMFORTING_WINDS_PET_BOND = 584238,
     SPELL_GIFT_OF_AIR_PET = 804033,
@@ -119,7 +121,7 @@ class aura_ascension_air_invigoration : public AuraScript
     bool Validate(SpellInfo const*) override
     {
         return ValidateSpellInfo({SPELL_GENERATE_INVIGORATION, SPELL_AURAT_SCRIPTS_PROC, SPELL_AURAT_GALE,
-            SPELL_FLURRY_READY, SPELL_FLURRY_DOT});
+            SPELL_FLURRY_READY, SPELL_FLURRY_DOT, SPELL_SKYFALL_READY, SPELL_SKYFALL_STRIKE});
     }
 
     bool CheckProc(ProcEventInfo& event)
@@ -145,6 +147,11 @@ class aura_ascension_air_invigoration : public AuraScript
                 int32(owner->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_NATURE) * 0.2f);
             GetTarget()->CastCustomSpell(SPELL_FLURRY_DOT, SPELLVALUE_BASE_POINT0, amount,
                 event.GetActionTarget(), true);
+        }
+        if (owner && GetTarget()->HasAura(SPELL_SKYFALL_READY, GetTarget()->GetGUID()))
+        {
+            GetTarget()->RemoveAurasDueToSpell(SPELL_SKYFALL_READY, GetTarget()->GetGUID());
+            GetTarget()->CastSpell(event.GetActionTarget(), SPELL_SKYFALL_STRIKE, true);
         }
         if (owner && owner->HasActiveSpell(SPELL_AURAT_SCRIPTS) &&
             roll_chance_i(sSpellMgr->GetSpellInfo(SPELL_AURAT_SCRIPTS_PROC)->ProcChance))

@@ -24637,6 +24637,444 @@
           "reset_cooldown": false
         }
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801859,
+      "name": "Stormcloud (Geyser hit amount at 0 spell power)",
+      "variant": "geyser_sp0",
+      "label_suffix": "geyser_sp0",
+      "quote": "dealing ${$800374m1+$800374ppl1+$spfr*.25} Frost damage",
+      "trigger_spell": 503359,
+      "gate_spell": 801859,
+      "setup_casts": [
+        801859
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "wait_ms": 4500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800374,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 850,
+      "observe_source": "800374 Effect[0] SCHOOL_DAMAGE BasePoints 536 + DieSides 97 (537..633) + EffectRealPointsPerLevel 1.084 per level above SpellLevel 29 (about 34 at level 60) + $spfr*.25 = 0 Frost spell power term; class tuning 887004 (observed about x1.386 on Stormflow ticks, lane F round 7) and 823764, crits off 16255 -100: a real Stormcloud cast then Torrential Wrath, one Geyser hit. Band from the formula, observation only for the factor.",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 700,
+      "after_at_most": 1000
+    },
+    {
+      "kind": "metric_delta",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801859,
+      "name": "Stormcloud (Geyser hit amount at 20000 spell power)",
+      "variant": "geyser_sp20000",
+      "label_suffix": "geyser_sp20000",
+      "quote": "dealing ${$800374m1+$800374ppl1+$spfr*.25} Frost damage",
+      "trigger_spell": 503359,
+      "gate_spell": 801859,
+      "setup_casts": [
+        801859
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "wait_ms": 4500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800374,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 7787,
+      "observe_source": "800374 Effect[0] SCHOOL_DAMAGE BasePoints 536 + DieSides 97 (537..633) + EffectRealPointsPerLevel 1.084 x (60 - SpellLevel 29) = 33.6, so 570.6..666.6 raw, + the spell_bonus_data row 0.25 x 20000 Frost spell power = 5000 (Q-sb-3 A, text $spfr*.25; the client 0.30 is cleared by StockCoefficientSpells). Done multiplier 1.3858 = class tuning 887004 1.36 (spell_damage_done reads 1360 on the fixed 1000 base, stormbringer-spell-power-coefficients) x the level-60 fixture's PvE power 1.019 (lane F round 8): 5570.6 x 1.3858 = 7720 .. 5666.6 x 1.3858 = 7853. The 0 spell power arm reads 826 / 851 (r10-g) = 791..924 model. No term would stay under 924; the client 0.30 would give 8106..8239. Crits off, 823764.",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 7700,
+      "after_at_most": 7880
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801868,
+      "name": "Orb Shock (first pulse amount at 0 spell power)",
+      "variant": "pulse_sp0",
+      "label_suffix": "pulse_sp0",
+      "quote": "Deals ${$m1+0+$spn*0.04} Nature Damage",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 801868,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 21,
+      "after_at_least": 20,
+      "after_at_most": 23,
+      "wait_ms": 500,
+      "observe_source": "801868 Effect[0] SCHOOL_DAMAGE BasePoints 15 + DieSides 1 = 16, no points per level, cannot crit (SPELL_ATTR2_CANT_CRIT); the owner casts the pulse (r10 probe: hits attributed to the player, 0 to the orb 50074). Done multiplier: class tuning 887004 1.36 (spell_damage_done reads 1360 on the fixed 1000 base), x the PvE power 1.019 when the fixture's gear carries it (lane F round 8), so 1.36..1.3858. 0 spell power: 16 x 1.36 = 21.8 .. 16 x 1.3858 = 22.2, truncated; read 21 (lot M t78, r10 probe 42 over 2 pulses)."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801868,
+      "name": "Orb Shock (first pulse amount at 20000 spell power)",
+      "variant": "pulse_sp20000",
+      "label_suffix": "pulse_sp20000",
+      "quote": "Deals ${$m1+0+$spn*0.04} Nature Damage",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 801868,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 1120,
+      "after_at_least": 1100,
+      "after_at_most": 1145,
+      "wait_ms": 500,
+      "observe_source": "801868 Effect[0] SCHOOL_DAMAGE BasePoints 15 + DieSides 1 = 16, no points per level, cannot crit (SPELL_ATTR2_CANT_CRIT); the owner casts the pulse (r10 probe: hits attributed to the player, 0 to the orb 50074). Done multiplier: class tuning 887004 1.36 (spell_damage_done reads 1360 on the fixed 1000 base), x the PvE power 1.019 when the fixture's gear carries it (lane F round 8), so 1.36..1.3858. 20000 spell power: the spell_bonus_data row 0.04 (Q-sb-3 A, text $spn*0.04; the client 0.15 is cleared by StockCoefficientSpells) adds 800: 816 x 1.36 = 1109.8 .. 816 x 1.3858 = 1130.8. No term stays at 21-22; the client 0.15 would give about 4100.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (the next damage of the Air Elemental strikes the enemy once)",
+      "variant": "strike_once",
+      "label_suffix": "strike_once",
+      "quote": "Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy,",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807133,
+        "target": "dummy",
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "807133 Effect[0] SCHOOL_DAMAGE at the victim, cast by the pet when its next damage consumes 807134 (ADR 0013); over 6000 ms of pet attacks (several hits) exactly one strike: the marker is consumed once."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (allies gain 30% movement speed)",
+      "variant": "speed_ally",
+      "label_suffix": "speed_ally",
+      "quote": "and increasing the movement speed of all nearby allies by $807131s1% for $807131d.",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0.002,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "wait_ms": 1000,
+      "dummy_distance": 8,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "807133 Effect[1] TRIGGER_SPELL 807131: APPLY_AREA_AURA_RAID MOD_INCREASE_SPEED, BasePoints 29 + 1 = 30% on the pet's raid within EffectRadiusIndex 10; DurationIndex 8. The ally's run speed rate reads 1.30 after the strike."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (the Air Elemental holds the Skyfall marker 807134 before its next damage)",
+      "variant": "marker_armed",
+      "label_suffix": "marker_armed",
+      "quote": "Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy,",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 807134
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 300,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "804830 Effect[0] FORCE_CAST 807134 on the pet (TARGET_UNIT_PET); 807134 is aura 42 PROC_TRIGGER_SPELL -> 807133, DurationIndex 31 (8000 ms), ProcFlags 0: read 300 ms after the cast with a 100 ms attack window, before the pet's first hit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (the Air Elemental's next damage consumes the Skyfall marker 807134)",
+      "variant": "marker_consumed",
+      "label_suffix": "marker_consumed",
+      "quote": "Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy,",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 807134
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 300,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "The pet's next damage (Invigoration proc 806020 on the Air Elemental) removes 807134 and casts 807133 at the victim (ADR 0013): after 6000 ms of pet attacks the marker is gone. Pair with marker_armed (1 before the first hit)."
     }
   ],
   "player_observations": [],
