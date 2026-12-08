@@ -18132,6 +18132,95 @@
       "observe_source": "520936 DurationIndex 32 = 6000 ms (SpellDuration.dbc); the roll is forced to 100 % (forced_roll); the remaining duration is read 1900 ms after the Unmake cast (its last periodic tick refreshes the buff)."
     },
     {
+      "spell": 92118,
+      "name": "Infinite Power: Timerend's own cast cuts 10% off its fresh 20 s cooldown (cost gate)",
+      "kind": "cost_gate",
+      "variant": "ip_gate_own",
+      "label_suffix": "ip_gate_own",
+      "quote": "Casting damaging spells now reduces your damaging spell cooldowns by $528312s1% of their remaining cooldown.",
+      "gated_spell": 572578,
+      "resource": "cooldown",
+      "reduction": 2000,
+      "target": "dummy",
+      "cast_power": 1376,
+      "cast_auras": [
+        {
+          "spell": 572578,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        }
+      ],
+      "observe_source": "92118 Effect[0] aura 42 -> 503946, effects 0-2 SPELL_EFFECT 192 (percent of the remaining cooldown) on Timerend 801291 chain, Chromatic Shard 801292, Melt Reality 806335; BasePoints 9 + 1 = 10% ($528312s1, 528312 Effect[0] 192 BasePoints 9). Timerend 572578 CategoryRecoveryTime 20000 ms (Category 887), instant. Amendment M-1b 7 (June live logs: Timerend cooldown starting at 18 s): the cast cuts 10% of its own fresh 20000 ms, 18000 ms. Arms 18500 ms after the priming cast: refused (67) without, through with; 17500 ms with: refused."
+    },
+    {
+      "spell": 92118,
+      "name": "Infinite Power: an Unmake cast cuts 10% of the remaining Timerend cooldown (cost gate)",
+      "kind": "cost_gate",
+      "variant": "ip_gate_unmake",
+      "label_suffix": "ip_gate_unmake",
+      "quote": "Casting damaging spells now reduces your damaging spell cooldowns by $528312s1% of their remaining cooldown.",
+      "gated_spell": 572578,
+      "resource": "cooldown",
+      "reduction": 3430,
+      "target": "dummy",
+      "cast_power": 1376,
+      "after_casts": [
+        [
+          574345,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 1700,
+      "margin_ms": 250,
+      "cast_auras": [
+        {
+          "spell": 572578,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        },
+        {
+          "spell": 574345,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        }
+      ],
+      "observe_source": "As ip_gate_own; Unmake 574345 (CastingTimeIndex 5 = 2000 ms) cast 1700 ms after the priming Timerend, so its cast ends at 3700 ms. With the talent: 20000 - 2000 (own cut) = 18000 ms at 0, 14300 ms left at 3700 ms, minus 10% of the remaining = 1430 ms: the cooldown ends 16570 ms after the priming cast (reduction 2000 + 1430 = 3430). Without the talent it ends at 20000 ms. margin 250: through at 16820 ms, refused at 16320 ms. A cut of 10% of the full cooldown (2000 ms at 3700) would end it at 16000 ms and let the beyond arm through; no cut by Unmake ends it at 18000 ms and refuses the with arm."
+    },
+    {
+      "spell": 500115,
+      "name": "Infinite Sands: Infinite Clone cooldown 180 s cut by 60 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "is_gate",
+      "label_suffix": "is_gate",
+      "quote": "Reduces the cooldown of Infinite Clone by $/1000;s1 sec.",
+      "gated_spell": 804492,
+      "resource": "cooldown",
+      "reduction": 60000,
+      "target": "caster",
+      "cast_power": 1376,
+      "observe_source": "500115 Effect[0] aura 107 SPELLMOD_COOLDOWN (misc 11) BasePoints -60001 + 1 = -60000 ms ($/1000;s1 = 60) on class mask word 0 524288 = Infinite Clone 804492 SpellFamilyFlags[0]; 804492 RecoveryTime 180000, instant, self. Arms 120500 ms after the priming cast: refused (67) without, through with; 119500 ms with: refused. Accelerated clock only."
+    },
+    {
+      "spell": 520854,
+      "name": "Procrastination: Timeguard cooldown 120 s cut by 30 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "tg_gate",
+      "label_suffix": "tg_gate",
+      "quote": "Reduces the cooldown of Timeguard by $/1000;s1 sec.",
+      "gated_spell": 804441,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "target": "caster",
+      "cast_power": 1376,
+      "observe_source": "520854 Effect[0] aura 107 SPELLMOD_COOLDOWN BasePoints -30001 + 1 = -30000 ms on class mask word 2 134217728 = Timeguard 804441 SpellFamilyFlags[2]; 804441 RecoveryTime 120000, instant, cast at the caster (existing cd_cut fixture). Arms at 90500 ms (refused without, through with) and 89500 ms (refused with)."
+    },
+    {
       "spell": 572527,
       "name": "Timewalking: Waves of Time cooldown 20 s cut by 4 s (cost gate)",
       "kind": "cost_gate",
@@ -18153,6 +18242,752 @@
         }
       ],
       "observe_source": "572527 Effect[0] aura 107 SPELLMOD_COOLDOWN BasePoints -4001 + 1 = -4000 ms on class mask word 0 4096 / word 1 8; Waves of Time 801277 SpellFamilyFlags[1] 8, RecoveryTime and CategoryRecoveryTime 20000, instant frontal cone. Arms at 16500 ms (refused without, through with) and 15500 ms (refused with)."
+    },
+    {
+      "spell": 706063,
+      "name": "Chaos Omen: Gravity Bomb cooldown 90 s cut by 30 s (cost gate, timed from the cast end)",
+      "kind": "cost_gate",
+      "variant": "co_gate",
+      "label_suffix": "co_gate",
+      "quote": "Reduces the cooldown of your Gravity Bomb by $/1000;s1 sec,",
+      "gated_spell": 801281,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "target": "dummy",
+      "cast_power": 1376,
+      "cooldown_from_cast_end": true,
+      "cast_auras": [
+        {
+          "spell": 801281,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        }
+      ],
+      "observe_source": "706063 Effect[0] aura 107 SPELLMOD_COOLDOWN BasePoints -30001 + 1 = -30000 ms on class mask word 1 2147483648 = Gravity Bomb SpellFamilyFlags[1]; 801281 is the level 58-60 rank (SpellLevel 58, MaxLevel 60), RecoveryTime 90000, CastingTimeIndex 16 = 1500 ms, so the cooldown starts at the cast end (cooldown_from_cast_end). Arms 60500 ms after the cast end (refused without, through with) and 59500 ms (refused with)."
+    },
+    {
+      "spell": 706128,
+      "name": "Infinity: Infinite Shield has no cooldown (cost gate, removal)",
+      "kind": "cost_gate",
+      "variant": "inf_gate",
+      "label_suffix": "inf_gate",
+      "quote": "Removes the cooldown of Infinite Shield.",
+      "gated_spell": 520457,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "target": "caster",
+      "cast_power": 1376,
+      "observe_source": "706128 Effect[0] aura 107 SPELLMOD_COOLDOWN BasePoints -15001 + 1 = -15000 ms on class mask word 0 512 = Infinite Shield 520457 SpellFamilyFlags[0]; 520457 RecoveryTime 15000, StartRecoveryTime 1500, instant: the whole cooldown is removed. Arms just past the global cooldown after the priming cast: refused (67) without, through with (no beyond arm for a removal)."
+    },
+    {
+      "spell": 706133,
+      "name": "Fate Twister: Unstable Chronoglass cooldown 60 s cut by 30 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "ft_gate",
+      "label_suffix": "ft_gate",
+      "quote": "Reduces the cooldown of Unstable Chronoglass by $/1000;s1 sec.",
+      "gated_spell": 503836,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "target": "dummy",
+      "cast_power": 1376,
+      "observe_source": "706133 Effect[0] aura 107 SPELLMOD_COOLDOWN BasePoints -30001 + 1 = -30000 ms on class mask word 1 4 = Unstable Chronoglass 503836 SpellFamilyFlags[1]; 503836 RecoveryTime 60000, instant, placed at the dummy's position (a destination spell takes the target unit as its destination). Arms at 30500 ms (refused without, through with) and 29500 ms (refused with)."
+    },
+    {
+      "spell": 707553,
+      "name": "Distorted Time: Timerend cooldown 20 s cut by 2 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "dt_gate",
+      "label_suffix": "dt_gate",
+      "quote": "Reduces the cooldown of Timerend by $/1000;s2 sec",
+      "gated_spell": 572578,
+      "resource": "cooldown",
+      "reduction": 2000,
+      "target": "dummy",
+      "cast_power": 1376,
+      "cast_auras": [
+        {
+          "spell": 572578,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        }
+      ],
+      "observe_source": "707553 Effect[1] aura 107 SPELLMOD_COOLDOWN BasePoints -2001 + 1 = -2000 ms ($/1000;s2) on class mask word 1 16777216 = Timerend 572578 SpellFamilyFlags[1]; 572578 CategoryRecoveryTime 20000, instant. Infinite Power 92118 is not learned. Arms at 18500 ms (refused without, through with) and 17500 ms (refused with)."
+    },
+    {
+      "spell": 807578,
+      "name": "Chaos Fusion: Melt Reality is ready again during Incarnation of Chaos",
+      "kind": "metric_delta",
+      "variant": "cf_melt_ready",
+      "label_suffix": "cf_melt_ready",
+      "quote": "while active your Melt Reality now has no cooldown.",
+      "trigger_spell": 572835,
+      "gate_spell": 807578,
+      "setup_casts": [
+        570067,
+        572835
+      ],
+      "setup_wait_ms": 3000,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572835
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "807578 Effect[0] aura 42 -> 807755 (aura 108 SPELLMOD_COOLDOWN -100% on Melt Reality) when Incarnation of Chaos 570067 is cast (existing cf_melt_free fixture). Melt Reality 572835 CategoryRecoveryTime 30000 (Category 732), CastingTimeIndex 19 = 2500 ms. Each phase: Incarnation of Chaos, Melt Reality 3000 ms later (its cast ends at 5500 ms), then Melt Reality again 3000 ms after that: refused (67 SPELL_FAILED_NOT_READY) without the talent (30 s cooldown running), through (0) with it."
+    },
+    {
+      "spell": 807578,
+      "name": "Chaos Fusion: Incarnation of Chaos still on at 16.5 s",
+      "kind": "metric_delta",
+      "variant": "cf_held",
+      "label_suffix": "cf_held",
+      "quote": "Increases the duration of Incarnation of Chaos by $/1000;s2 sec",
+      "trigger_spell": 570067,
+      "gate_spell": 807578,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 570067,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 16500,
+      "game_time": {
+        "after": [
+          16400,
+          16900
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "570067 DurationIndex 8 = 15000 ms; 807578 Effect[1] aura 107 SPELLMOD_DURATION (misc 1) BasePoints 2999 + 1 = +3000 ms ($/1000;s2) on class mask word 2 8192 = 570067 SpellFamilyFlags[2]: 18000 ms with the talent. Read 16500 ms after the cast: gone without the talent, held with it."
+    },
+    {
+      "spell": 807578,
+      "name": "Chaos Fusion: Incarnation of Chaos over at 18.5 s",
+      "kind": "metric_delta",
+      "variant": "cf_gone",
+      "label_suffix": "cf_gone",
+      "quote": "Increases the duration of Incarnation of Chaos by $/1000;s2 sec",
+      "trigger_spell": 570067,
+      "gate_spell": 807578,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 570067,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 18500,
+      "game_time": {
+        "after": [
+          18400,
+          18900
+        ]
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "As cf_held, read 18500 ms after the cast: over in both phases, so the duration with the talent lies in (16500, 18500] ms against the stated 15000 + 3000."
+    },
+    {
+      "spell": 520840,
+      "name": "Converge the Infinite: Fortify Timeline ready again 50.9 s after a buffed Correct the Mistake on 1 ally",
+      "kind": "metric_delta",
+      "variant": "conv_ready",
+      "label_suffix": "conv_ready",
+      "quote": "Successfully healing an ally in this way reduces the cooldown of Fortify Timeline by $520931s1%.",
+      "trigger_spell": 807458,
+      "gate_spell": 520045,
+      "target": "caster",
+      "cast_power": 1376,
+      "ally_offsets": {
+        "ally": 3.0
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          10000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572360,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Correct the Mistake heals the ally once per phase (running total 1 then 2), precondition of the unit count"
+          }
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 572360,
+          "delay_ms": 1600,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 807458,
+          "delay_ms": 49300,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807458
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520045 Effect[0] aura 42 -> 520840 (10000 ms) when Fortify Timeline 807458 is cast (existing grant entry). 520931 Effect[0] 192 BasePoints 7 + 1 = 8% on Fortify Timeline 804491 chain (RecoveryTime and CategoryRecoveryTime 60000). Owner Q-ch-2 = B (decisions C-36): a share of the full cooldown, 8% x 60000 = 4800 ms per unit the buffed Correct the Mistake heals, the caster included (lane FB, class ADR 0007; measured with 1 ally: 2 units, 9600 ms). Each phase: Fortify Timeline (trigger), Correct the Mistake 572360 1600 ms later (2500 ms + 1000 ms from 520840 Effect[2]) with one grouped ally at 3 yd, then Fortify Timeline attempted again without a cooldown reset (after_trigger_casts in both phases). With the talent the cooldown ends 50400 ms after the trigger cast, without it 60000 ms. Attempt 1600 + 49300 = 50900 ms after the trigger: refused (67) without the talent, through (0) with it. A cut of 8% of the remaining time (twice) would end the cooldown near 51600 ms and refuse it.",
+      "learn": [
+        572360,
+        807458
+      ]
+    },
+    {
+      "spell": 520840,
+      "name": "Converge the Infinite: Fortify Timeline still cooling down 49.9 s after it",
+      "kind": "metric_delta",
+      "variant": "conv_beyond",
+      "label_suffix": "conv_beyond",
+      "quote": "Successfully healing an ally in this way reduces the cooldown of Fortify Timeline by $520931s1%.",
+      "trigger_spell": 807458,
+      "gate_spell": 520045,
+      "target": "caster",
+      "cast_power": 1376,
+      "ally_offsets": {
+        "ally": 3.0
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          10000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572360,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Correct the Mistake heals the ally once per phase (running total 1 then 2), precondition of the unit count"
+          }
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 572360,
+          "delay_ms": 1600,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 807458,
+          "delay_ms": 48300,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807458
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520045 Effect[0] aura 42 -> 520840 (10000 ms) when Fortify Timeline 807458 is cast (existing grant entry). 520931 Effect[0] 192 BasePoints 7 + 1 = 8% on Fortify Timeline 804491 chain (RecoveryTime and CategoryRecoveryTime 60000). Owner Q-ch-2 = B (decisions C-36): a share of the full cooldown, 8% x 60000 = 4800 ms per unit the buffed Correct the Mistake heals, the caster included (lane FB, class ADR 0007; measured with 1 ally: 2 units, 9600 ms). Each phase: Fortify Timeline (trigger), Correct the Mistake 572360 1600 ms later (2500 ms + 1000 ms from 520840 Effect[2]) with one grouped ally at 3 yd, then Fortify Timeline attempted again without a cooldown reset (after_trigger_casts in both phases). With the talent the cooldown ends 50400 ms after the trigger cast, without it 60000 ms. Attempt at 49900 ms: refused in both phases, so the cut is below 10100 ms (not three units or more).",
+      "learn": [
+        572360,
+        807458
+      ]
+    },
+    {
+      "spell": 520173,
+      "name": "Tripping the Rift: a Clasp of Infinity cast cuts Backtrack's 40 s cooldown by 10 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "rift_gate",
+      "label_suffix": "rift_gate",
+      "quote": "Casting Clasp of Infinity now reduces the cooldown of Backtrack by $/1000;521214s1 sec.",
+      "gated_spell": 706973,
+      "resource": "cooldown",
+      "reduction": 10000,
+      "target": "dummy",
+      "cast_power": 1376,
+      "after_casts": [
+        [
+          805847,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 1600,
+      "margin_ms": 1500,
+      "cast_auras": [
+        {
+          "spell": 706973,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        },
+        {
+          "spell": 805847,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        }
+      ],
+      "observe_source": "520173 Effect[0] aura 42 -> 521214 Effect[0] SPELL_EFFECT 165 BasePoints -10001 + 1 = -10000 ms on Backtrack 706973 (MiscValue). 706973 RecoveryTime 40000, CastingTimeIndex 10 = 1000 ms: its cooldown starts at its cast end, about 1000 ms after the priming command, so margin_ms is 1500: with the talent the cooldown ends about 31000 ms after the command, without it about 41000. Arms at 31500 ms (refused without, through with) and 28500 ms (refused with): the cut lies in [9500, 12500) ms. Clasp of Infinity 805847 (instant, StartRecoveryTime 0) is cast 1600 ms after the priming Backtrack (cooldown_from_cast_end is refused with after_casts, hence the margin)."
+    },
+    {
+      "spell": 572378,
+      "name": "Timeblender Fabric of Time: an Aeon cast after it starts no shared cooldown",
+      "kind": "metric_delta",
+      "variant": "aeon_ready",
+      "label_suffix": "aeon_ready",
+      "quote": "Your next Aeon used within $706774d will trigger with no cooldown.",
+      "trigger_spell": 806290,
+      "learn": [
+        806290,
+        806291,
+        572378
+      ],
+      "setup_casts": [
+        572378
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "after_trigger_casts": [
+        {
+          "spell": 806291,
+          "delay_ms": 1600,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806291
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "572378 Effect[0] SPELL_EFFECT 64 -> 706774 (aura 108 SPELLMOD_COOLDOWN BasePoints -101 + 1 = -100% on class mask word 1 64 = the four Aeons, DurationIndex 31 = 8000 ms). The Aeons share Category 68 (CategoryRecoveryTime 5000). Each phase casts Aeon of Renewal 806290 (trigger), then Aeon of Resilience 806291 1600 ms later without a cooldown reset: refused (67) in the before phase (shared 5000 ms cooldown); in the after phase a real Fabric of Time 572378 is cast 1600 ms before Renewal, so Renewal starts no cooldown and Resilience goes through (0). Lane F14 (ProcCharges 1) keeps one Aeon only (existing one_aeon entry)."
+    },
+    {
+      "spell": 583245,
+      "name": "Chaotic Time: seven Unmake ticks (roll forced) cut Incarnation of Chaos by 7 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "chaos_gate",
+      "label_suffix": "chaos_gate",
+      "quote": "In addition, periodic damage dealt now reduces the cooldown of Incarnation of Chaos by $/1000;583258S1 sec.",
+      "gated_spell": 570067,
+      "resource": "cooldown",
+      "reduction": 7000,
+      "target": "dummy",
+      "cast_power": 1376,
+      "after_casts": [
+        [
+          574345,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 1700,
+      "forced_roll": 583245,
+      "cast_auras": [
+        {
+          "spell": 574345,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        }
+      ],
+      "observe_source": "583245 Effect[2] aura 42 -> 583258 Effect[0] SPELL_EFFECT 165 BasePoints -1001 + 1 = -1000 ms ($/1000;583258S1 = 1 sec) on Incarnation of Chaos 570067 (RecoveryTime and CategoryRecoveryTime 180000, instant, self). forced_roll 583245 as the passing chaotic_time_cut entry (lot N1: 7 Unmake ticks, 174300 -> 167300 read). Unmake 574345 cast at the dummy 1700 ms after the priming Incarnation: 7 ticks x 1000 ms. Arms at 173500 ms (refused without, through with) and 172500 ms (refused with): exactly 7 cuts of 1000 ms. Accelerated clock only."
+    },
+    {
+      "spell": 706096,
+      "name": "A Ripple In Time: a critical Epoch cuts Ripple's 30 s cooldown by 1 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "ripple_heal_gate",
+      "label_suffix": "ripple_heal_gate",
+      "quote": "Your damaging and healing critical strikes now reduce the remaining cooldown of Ripple by $/1000;706783s1 sec.",
+      "gated_spell": 806296,
+      "resource": "cooldown",
+      "reduction": 1000,
+      "target": "caster",
+      "cast_power": 1376,
+      "after_casts": [
+        [
+          504575,
+          "caster"
+        ]
+      ],
+      "after_wait_ms": 1600,
+      "force_crit": "spell",
+      "caster_health_pct": 50,
+      "observe_source": "706096 Effect[0] aura 42 -> 706783 Effect[0] SPELL_EFFECT 165 BasePoints -1001 + 1 = -1000 ms on Ripple 806296 (RecoveryTime 30000, channel 5000 ms, cooldown from the cast as the passing heal_crit entry read: 25788 at 4212 ms). Epoch 504575 cast at the damaged caster 1600 ms after the priming Ripple, crit forced (force_crit spell). Arms at 29500 ms (refused without, through with) and 28500 ms (refused with)."
+    },
+    {
+      "spell": 706096,
+      "name": "A Ripple In Time: a critical Chromatic Shard cuts Ripple's 30 s cooldown by 1 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "ripple_dmg_gate",
+      "label_suffix": "ripple_dmg_gate",
+      "quote": "Your damaging and healing critical strikes now reduce the remaining cooldown of Ripple by $/1000;706783s1 sec.",
+      "gated_spell": 806296,
+      "resource": "cooldown",
+      "reduction": 1000,
+      "target": "dummy",
+      "cast_power": 1376,
+      "after_casts": [
+        [
+          801292,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 1600,
+      "force_crit": "spell",
+      "cast_auras": [
+        {
+          "spell": 801292,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        }
+      ],
+      "observe_source": "As ripple_heal_gate with Chromatic Shard 801292 (CastingTimeIndex 3500 ms cast, missile) cast at the dummy 1600 ms after the priming Ripple, crit forced; the hit lands about 5500 ms after the priming cast (lot H3 fix note H3-2 was an incorrect test, M-1f-2). Arms at 29500 ms (refused without, through with) and 28500 ms (refused with)."
+    },
+    {
+      "spell": 706099,
+      "name": "The Bieko Effect: one Hasten cuts Temporal Focus by 6 x 12 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "bieko_tf_gate",
+      "label_suffix": "bieko_tf_gate",
+      "quote": "While Hasten is active the cooldowns of Dimensional Divergence, Temporal Anomaly, and Temporal Focus are reduced by $707312s1% every $712371t1 sec.",
+      "gated_spell": 806165,
+      "resource": "cooldown",
+      "reduction": 72000,
+      "target": "caster",
+      "cast_power": 1376,
+      "after_casts": [
+        [
+          801304,
+          "caster"
+        ]
+      ],
+      "after_wait_ms": 100,
+      "observe_source": "706099 Effect[0] aura 42 -> 712371 (aura 23 every 2000 ms, DurationIndex 29 = 12000 ms) -> 707312: three SPELL_EFFECT 192 effects BasePoints 9 + 1 = 10% on 802790, 806315 and 806165 (RecoveryTime 120000 each). Owner Q-ch-2 = B (decisions C-36, lane FB class ADR 0008): 10% of the full cooldown, 12000 ms per tick, six ticks over one Hasten (lane FB measured -72000). Hasten 801304 (instant, StartRecoveryTime 0) cast at the caster right after the priming cast. Temporal Focus 806165 (instant, self): the cooldown ends 48000 ms after the priming cast with the talent. Arms at 48500 ms (refused without, through with) and 47500 ms (refused with). A cut of 10% of the remaining time per tick leaves about 69 s and refuses the with arm."
+    },
+    {
+      "spell": 706099,
+      "name": "The Bieko Effect: one Hasten cuts Temporal Anomaly by 6 x 12 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "bieko_ta_gate",
+      "label_suffix": "bieko_ta_gate",
+      "quote": "While Hasten is active the cooldowns of Dimensional Divergence, Temporal Anomaly, and Temporal Focus are reduced by $707312s1% every $712371t1 sec.",
+      "gated_spell": 806315,
+      "resource": "cooldown",
+      "reduction": 72000,
+      "target": "caster",
+      "cast_power": 1376,
+      "after_casts": [
+        [
+          801304,
+          "caster"
+        ]
+      ],
+      "after_wait_ms": 100,
+      "observe_source": "706099 Effect[0] aura 42 -> 712371 (aura 23 every 2000 ms, DurationIndex 29 = 12000 ms) -> 707312: three SPELL_EFFECT 192 effects BasePoints 9 + 1 = 10% on 802790, 806315 and 806165 (RecoveryTime 120000 each). Owner Q-ch-2 = B (decisions C-36, lane FB class ADR 0008): 10% of the full cooldown, 12000 ms per tick, six ticks over one Hasten (lane FB measured -72000). Hasten 801304 (instant, StartRecoveryTime 0) cast at the caster right after the priming cast. Temporal Anomaly 806315 (instant, self): ends 48000 ms after the priming cast with the talent. Arms at 48500 ms (refused without, through with) and 47500 ms (refused with)."
+    },
+    {
+      "spell": 706099,
+      "name": "The Bieko Effect: one Hasten cuts Dimensional Divergence by 6 x 12 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "bieko_dd_gate",
+      "label_suffix": "bieko_dd_gate",
+      "quote": "While Hasten is active the cooldowns of Dimensional Divergence, Temporal Anomaly, and Temporal Focus are reduced by $707312s1% every $712371t1 sec.",
+      "gated_spell": 802790,
+      "resource": "cooldown",
+      "reduction": 72000,
+      "target": "ally",
+      "cast_power": 1376,
+      "after_casts": [
+        [
+          801304,
+          "caster"
+        ]
+      ],
+      "after_wait_ms": 100,
+      "observe_source": "706099 Effect[0] aura 42 -> 712371 (aura 23 every 2000 ms, DurationIndex 29 = 12000 ms) -> 707312: three SPELL_EFFECT 192 effects BasePoints 9 + 1 = 10% on 802790, 806315 and 806165 (RecoveryTime 120000 each). Owner Q-ch-2 = B (decisions C-36, lane FB class ADR 0008): 10% of the full cooldown, 12000 ms per tick, six ticks over one Hasten (lane FB measured -72000). Hasten 801304 (instant, StartRecoveryTime 0) cast at the caster right after the priming cast. Dimensional Divergence 802790 (instant, swaps places with a target player) cast at the grouped ally: ends 48000 ms after the priming cast with the talent. Arms at 48500 ms (refused without, through with) and 47500 ms (refused with)."
+    },
+    {
+      "spell": 804505,
+      "name": "Timeline Tether: the 15 ticks of Accelerated Recovery cut Fortify Timeline by 15 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "tether_gate",
+      "label_suffix": "tether_gate",
+      "quote": "Your periodic damage and healing reduces the cooldown of your Fortify Timeline by $/1000;804506s1 sec.",
+      "gated_spell": 807458,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "target": "caster",
+      "cast_power": 1376,
+      "after_casts": [
+        [
+          501777,
+          "caster"
+        ]
+      ],
+      "after_wait_ms": 1600,
+      "caster_health_pct": 50,
+      "observe_source": "804505 Effect[0] aura 42 -> 804506 Effect[0] SPELL_EFFECT 165 BasePoints -1001 + 1 = -1000 ms on Fortify Timeline 804491 chain (807458 RecoveryTime 60000, instant). Accelerated Recovery 501777 (DurationIndex 8 = 15000 ms, Effect[0] aura 8 amplitude 1000: 15 ticks, the tooltip's $d*1000/$T1) cast at the caster at 50% health 1600 ms after the priming Fortify: 15 x 1000 ms by 16600 ms (passing src_periodic read 5 ticks at 7100 ms). Arms at 45500 ms (refused without, through with) and 44500 ms (refused with)."
+    },
+    {
+      "spell": 572361,
+      "name": "Fabric of Time: an Aeon cast after it starts no shared cooldown",
+      "kind": "metric_delta",
+      "variant": "aeon_ready",
+      "label_suffix": "aeon_ready",
+      "quote": "Your next Aeon used within $706774d will trigger with no cooldown or cost.",
+      "trigger_spell": 806290,
+      "learn": [
+        806290,
+        806291,
+        572361
+      ],
+      "setup_casts": [
+        572361
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "after_trigger_casts": [
+        {
+          "spell": 806291,
+          "delay_ms": 1600,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806291
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "572361 Effect[0] SPELL_EFFECT 64 -> 706774 (aura 108 SPELLMOD_COOLDOWN and SPELLMOD_COST, BasePoints -101 + 1 = -100% on the four Aeons, 8000 ms). Each phase casts Aeon of Renewal 806290 (trigger), then Aeon of Resilience 806291 1600 ms later without a cooldown reset: refused (67) before (shared Category 68, 5000 ms); after a real Fabric of Time cast 1600 ms before Renewal, Renewal starts no cooldown and Resilience goes through (0)."
+    },
+    {
+      "spell": 572361,
+      "name": "Fabric of Time: the next Aeon costs no mana",
+      "kind": "metric_delta",
+      "variant": "aeon_no_cost",
+      "label_suffix": "aeon_no_cost",
+      "quote": "Your next Aeon used within $706774d will trigger with no cooldown or cost.",
+      "trigger_spell": 806290,
+      "learn": [
+        806290,
+        572361
+      ],
+      "setup_casts": [
+        572361
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1211,
+      "expected": 1129,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "706774 Effect[1] aura 108 SPELLMOD_COST (misc 14) BasePoints -101 + 1 = -100% on the Aeons. Aeon of Renewal 806290 costs ManaCostPercentage 12 of the base mana 1376 = 165 (passing aeon_free arm read 1211). Own-cast contrast: a real Fabric of Time 572361 (ManaCostPercentage 18 = 247) in the after phase only, regeneration off, no refill (refused for a cost claim): 1376 - 165 = 1211 after the Aeon without Fabric of Time; 1376 - 247 - 0 = 1129 after Fabric of Time and the free Aeon (the passing aeon_free arm read 1129); a paid Aeon would leave 964."
+    },
+    {
+      "spell": 706099,
+      "name": "The Bieko Effect: Temporal Focus ready 104.5 s after its cast when Hasten came at 100 s (2 s tick period)",
+      "kind": "metric_delta",
+      "variant": "bieko_period_ready",
+      "label_suffix": "bieko_period_ready",
+      "quote": "While Hasten is active the cooldowns of Dimensional Divergence, Temporal Anomaly, and Temporal Focus are reduced by $707312s1% every $712371t1 sec.",
+      "trigger_spell": 806165,
+      "gate_spell": 706099,
+      "learn": [
+        806165,
+        801304
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "after_trigger_casts": [
+        {
+          "spell": 801304,
+          "delay_ms": 100000,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 806165,
+          "delay_ms": 4500,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806165
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706099 Effect[0] aura 42 -> 712371 (aura 23 every 2000 ms, DurationIndex 29 = 12000 ms, no start-at-apply attribute: Attributes 0, AttributesEx 136) -> 707312: three SPELL_EFFECT 192 effects BasePoints 9 + 1 = 10% on 802790, 806315 and 806165 (RecoveryTime 120000 each). Temporal Focus 806165 is cast as the trigger; Hasten 801304 is cast 100000 ms after it (20000 ms left on the cooldown); ticks at 102000 ms (18000 left, cut to 6000) and 104000 ms (4000 left, cut to nothing): ready at 104000 ms with a 2 s period, 102000 ms with a 1 s period or an immediate first tick, 106000 ms with 3 s. Each phase runs the same casts and attempts Temporal Focus again without a cooldown reset; the Bieko aura exists in the after phase only. Replaces the three-arm cost gate bieko_period_gate, whose beyond arm read a Hasten of the previous arm still ticking into the next arm's cooldown (diagnosis in lot K1 report.md)."
+    },
+    {
+      "spell": 706099,
+      "name": "The Bieko Effect: Temporal Focus still cooling down 103.5 s after its cast when Hasten came at 100 s (not a 1 s period)",
+      "kind": "metric_delta",
+      "variant": "bieko_period_beyond",
+      "label_suffix": "bieko_period_beyond",
+      "quote": "While Hasten is active the cooldowns of Dimensional Divergence, Temporal Anomaly, and Temporal Focus are reduced by $707312s1% every $712371t1 sec.",
+      "trigger_spell": 806165,
+      "gate_spell": 706099,
+      "learn": [
+        806165,
+        801304
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "after_trigger_casts": [
+        {
+          "spell": 801304,
+          "delay_ms": 100000,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 806165,
+          "delay_ms": 3500,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806165
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706099 Effect[0] aura 42 -> 712371 (aura 23 every 2000 ms, DurationIndex 29 = 12000 ms, no start-at-apply attribute: Attributes 0, AttributesEx 136) -> 707312: three SPELL_EFFECT 192 effects BasePoints 9 + 1 = 10% on 802790, 806315 and 806165 (RecoveryTime 120000 each). Temporal Focus 806165 is cast as the trigger; Hasten 801304 is cast 100000 ms after it (20000 ms left on the cooldown); ticks at 102000 ms (18000 left, cut to 6000) and 104000 ms (4000 left, cut to nothing): ready at 104000 ms with a 2 s period, 102000 ms with a 1 s period or an immediate first tick, 106000 ms with 3 s. Each phase runs the same casts and attempts Temporal Focus again without a cooldown reset; the Bieko aura exists in the after phase only. Replaces the three-arm cost gate bieko_period_gate, whose beyond arm read a Hasten of the previous arm still ticking into the next arm's cooldown (diagnosis in lot K1 report.md)."
+    },
+    {
+      "spell": 572527,
+      "name": "Timewalking: the Wand of Time in use at level 60 keeps its 5 s cooldown (mask spill control)",
+      "kind": "metric_delta",
+      "variant": "tw_wand_control",
+      "label_suffix": "tw_wand_control",
+      "quote": "Reduces the cooldown of Waves of Time by $/1000;s1 sec.",
+      "trigger_spell": 520707,
+      "gate_spell": 572527,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 520707
+      },
+      "before_expected": 3000,
+      "expected": 3000,
+      "tolerance": 700,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "572527 Effect[0] class mask word 0 4096 / word 1 8 names Waves of Time only (text). Wand of Time 520707 (level 52 rank, RecoveryTime 5000) SpellFamilyFlags[0] 16777216, [1] 1048576: no bit of the mask. Remaining cooldown read 2000 ms after the cast: 3000 ms with and without the talent; a 4000 ms cut would read 0."
     },
     {
       "spell": 572527,
