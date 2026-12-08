@@ -17,9 +17,17 @@ and no `attack_swings`. Absent, the scenario is unchanged.
 
 Named points: `setup_cast_steps` (every index, after phase), `fixtures` (contract sentence), `model`, `verdict`.
 
+`void_on_cast_failure` (ADR 1657, provisional): an entry that declares it is voided by a refused cast. `model` carries
+the declared value (`true` or the `except` pairs) inside the `setup_count_max` model, and `verdict` applies the
+`void_on_cast_failure` judge to its own `ok`, `alert` or `unmeasured` last, so the status becomes `unmeasured` with the
+refusals appended. Before, the status of `setup_count_max` (ORDER 32) replaced the void of ORDER 27. Entries without the
+declaration, and every other option, keep their verdict. Only the Stormbringer class file uses `setup_count_max`.
+
 `"pressed": true` (optional, ADR 1652, provisional): only a read at the cap whose previous read was at the cap too
 counts
 toward `at_cap` (a cast made with one of the creatures already up, the only cast that could have raised the count);
 `at_cap`
 is then at most the number of setup casts less one, and the verdict names the pressed reads. Spheres of Power 706434
-`one_sphere_pressed`: 300 Shocks, `at_cap` 25 (0.75^25 = 0.075%).
+`one_sphere_pressed` (ADR 1657): 300 Electrocute casts 501428 at a dummy 34 yd away, one every 1700 ms, `at_cap` 25
+(0.75^25 = 0.075%). Pressed reads count only when the casts are evenly spaced and hit at once: an interval shorter than
+the cast time refuses every other cast, which `void_on_cast_failure` now reports as `unmeasured`.
