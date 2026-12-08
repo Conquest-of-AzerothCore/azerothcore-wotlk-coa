@@ -3,6 +3,7 @@
 #include "ManastormClientUIFixes.h"
 #include "ManastormMobilityClient.h"
 #include "ManastormPotionClient.h"
+#include "ManastormProgression.h"
 #include "ManastormRewards.h"
 #include "ManastormMgr.h"
 
@@ -825,6 +826,7 @@ public:
         {
             ObjectGuid::LowType const guid = player->GetGUID().GetCounter();
             ManastormRewards::Instance().InvalidateCharacterCache(guid);
+            ManastormProgression::ForgetCompletedDepthLists(guid);
             ManastormClientBridge::Instance().ClearPendingLoadoutUpdates(guid);
         }
     }
@@ -832,6 +834,7 @@ public:
     void OnPlayerDeleteFromDB(CharacterDatabaseTransaction transaction, uint32 guid) override
     {
         ManastormRewards::Instance().InvalidateCharacterCache(guid);
+        ManastormProgression::ForgetCompletedDepthLists(guid);
         for (auto index : {CHAR_DEL_MANASTORM_COA_TOKEN_WINDOW, CHAR_DEL_MANASTORM_COA_TOKEN_CLEARS})
         {
             auto* statement = CharacterDatabase.GetPreparedStatement(index);

@@ -8,6 +8,8 @@
 #include <atomic>
 #include <limits>
 #include <memory>
+#include <mutex>
+#include <unordered_map>
 #include <utility>
 #include "ManastormDataStore.h"
 #include "ManastormMgr.h"
@@ -99,8 +101,36 @@ struct PendingStageCompletion
     std::vector<std::shared_ptr<ManastormRewardPublication>> rewardPublications;
     ManastormCoATokenClaims coaTokenClaims;
     std::vector<ObjectGuid::LowType> members;
+    // (character, depth) rows the transaction inserts into
+    // character_manastorm_completed_depth, all in completedDepthIndex.
+    std::vector<std::pair<ObjectGuid::LowType, uint32>> completedDepths;
+    std::size_t completedDepthIndex = 0;
     bool shouldSettleExperience = false;
 };
+
+// Completed-depth lists of online characters. The client progress push reads
+// them for every group member on every floor, join and entry; the table only
+// grows through CommitStageCompletion, which adds to the cache after it commits.
+// Insertion is idempotent, so a read that already saw the committed row is fine.
+std::mutex sCompletedDepthMutex;
+std::unordered_map<ObjectGuid::LowType, ManastormCompletedDepthLists> sCompletedDepthCache;
+
+std::size_t CompletedDepthIndex(uint8 mode, uint8 track)
+{
+    return std::size_t(mode - 1) + (track == ManastormTrackBits::Endgame ? 4u : 0u);
+}
+
+void AddCachedCompletedDepth(ObjectGuid::LowType characterGuid, std::size_t index, uint32 depth)
+{
+    std::lock_guard<std::mutex> lock(sCompletedDepthMutex);
+    auto itr = sCompletedDepthCache.find(characterGuid);
+    if (itr == sCompletedDepthCache.end())
+        return;
+    std::vector<uint32>& list = itr->second[index];
+    auto const position = std::lower_bound(list.begin(), list.end(), depth);
+    if (position == list.end() || *position != depth)
+        list.insert(position, depth);
+}
 
 bool IsUnlockCompleted(
     ObjectGuid::LowType characterGuid,
@@ -154,27 +184,46 @@ bool ManastormProgression::LoadCompletedDepthLists(
         return false;
     }
 
+    {
+        std::lock_guard<std::mutex> lock(sCompletedDepthMutex);
+        auto itr = sCompletedDepthCache.find(characterGuid);
+        if (itr != sCompletedDepthCache.end())
+        {
+            depths = itr->second;
+            return true;
+        }
+    }
+
     if (!EnsureCharacterProgressionTables(
         error))
     {
         return false;
     }
 
+    // Only online characters are cached (the entry is dropped at logout).
+    bool const cache = ObjectAccessor::FindConnectedPlayer(
+        ObjectGuid::Create<HighGuid::Player>(characterGuid)) != nullptr;
+
     QueryResult result =
         CharacterDatabase.Query(
             "SELECT `mode`, `track`, `depth` "
             "FROM `character_manastorm_completed_depth` "
             "WHERE `guid` = {} "
+            "UNION ALL SELECT 0, 0, 0 "
             "ORDER BY `track`, `mode`, `depth`",
             characterGuid);
 
-    if (!result)
-        return true;
-
-    do
+    bool read = false;
+    if (result) do
     {
         Field* fields =
             result->Fetch();
+
+        if (!fields[0].Get<uint8>() && !fields[1].Get<uint8>() && !fields[2].Get<uint32>())
+        {
+            read = true;
+            continue;
+        }
 
         uint8 const mode =
             fields[0].Get<uint8>();
@@ -216,7 +265,20 @@ bool ManastormProgression::LoadCompletedDepthLists(
             depth);
     } while (result->NextRow());
 
+    if (cache && read)
+    {
+        std::lock_guard<std::mutex> lock(sCompletedDepthMutex);
+        sCompletedDepthCache.try_emplace(characterGuid, depths);
+    }
+
     return true;
+}
+
+void ManastormProgression::ForgetCompletedDepthLists(
+    ObjectGuid::LowType characterGuid)
+{
+    std::lock_guard<std::mutex> lock(sCompletedDepthMutex);
+    sCompletedDepthCache.erase(characterGuid);
 }
 
 bool ManastormProgression::LoadBestCompletedDepths(
@@ -726,6 +788,9 @@ bool ManastormProgression::CommitStageCompletion(
             uint32(trackBit),
             recordedDepth);
 
+        if (recordedDepth)
+            pendingCommit->completedDepths.emplace_back(characterGuid, recordedDepth);
+
         if (queueTriggeredUnlock)
         {
             transaction->Append(
@@ -813,6 +878,11 @@ bool ManastormProgression::CommitStageCompletion(
     }
 
     pendingCommit->members = run.GetMembers();
+    uint8 const mode = uint8(run.GetMode());
+    if (mode < 1 || mode > 4)
+        pendingCommit->completedDepths.clear();
+    else
+        pendingCommit->completedDepthIndex = CompletedDepthIndex(mode, trackBit);
     pendingCommit->shouldSettleExperience = ManastormExperience::Instance().ShouldSettleAfterCompletion(run);
 
     TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(transaction);
@@ -830,6 +900,8 @@ bool ManastormProgression::CommitStageCompletion(
         pendingCommit->coaTokenClaims.Keep();
         for (ObjectGuid::LowType guid : pendingCommit->members)
             ManastormRewards::Instance().InvalidateCharacterCache(guid);
+        for (auto const& [guid, depth] : pendingCommit->completedDepths)
+            AddCachedCompletedDepth(guid, pendingCommit->completedDepthIndex, depth);
 
         ManastormRewards::Instance().PublishCommitted(pendingCommit->rewardPublications);
 

@@ -625,6 +625,13 @@ def main():
         db.execute('CREATE TABLE character_manastorm_completed_depth (guid INTEGER, mode INTEGER, track INTEGER, depth INTEGER)')
         db.execute('INSERT INTO character_manastorm_completed_depth VALUES (1,1,1,100)')
         db.commit()
+        progression = (ROOT / 'modules/mod-manastorm-endless/src/ManastormProgression.cpp').read_text()
+        depth_query = re.search(r'"(SELECT `mode`, `track`, `depth` "\s*"FROM `character_manastorm_completed_depth` "[^;]*?)",\s*characterGuid\)', progression)
+        assert depth_query, 'completed-depth list query'
+        depth_sql = ''.join(re.findall(r'"([^"]*)"', '"' + depth_query.group(1) + '"')).replace('{}', '?')
+        assert db.execute(depth_sql, (2,)).fetchall() == [(0, 0, 0)]
+        assert db.execute(depth_sql, (1,)).fetchall() == [(0, 0, 0), (1, 1, 100)]
+        assert 'if (cache && read)' in progression
         clear = sql('CHAR_SEL_MANASTORM_FIRST_CLEAR')
         assert db.execute(clear, (1,1,1,100)).fetchone()[0] == 1
         assert db.execute(clear, (1,2,1,100)).fetchone()[0] == 0
