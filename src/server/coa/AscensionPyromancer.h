@@ -31,7 +31,7 @@ struct PyromancerState
     uint32 aspectRemaining = 0, earth = 0, ignis = 0;
     uint32 surgeMs = 0;
     float surgeRate = 0.0f;
-    bool event = false, refreshing = false;
+    bool event = false, refreshing = false, invoking = false;
 };
 Player* Owner(Unit const* unit);
 PyromancerState& State(Player* player);
