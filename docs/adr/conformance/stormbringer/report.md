@@ -261,6 +261,18 @@ its mentor ruling:
 - Claim 171, Flux Arc: the splash reaches marked enemies only; the text says "nearby enemies" (DEC C-82).
 - Updraft ranks: the tooltip coefficient 0.0683 is applied; the client multiplier 0.07 is cleared by
   `StockCoefficientSpells` (2.4% apart) (LF r7).
+- Claim 330, Crushing Pressure 803564: the text gives one figure, `$803567s2` = 20%, for movement impairing, fear and
+  horrify effects; the DBC and the server give +20% for snare and root (803567) and +15% for fear (803564 Effect[2])
+  and horror (803569); measured 19990 -> 22990 ms for fear and 2990 -> 3440 ms for horror (M-3-7, M-4-5).
+- Claim 177, Stormy Days 705655: "tick rate +25%" (a 1600 ms period); the DBC is -25% of the period
+  (SPELLMOD_ACTIVATION_TIME), 2000 -> 1500 ms, a rate of +33% (M-5-3, M-8).
+- Thunder Wave 707220: the text writes `$m1+0`; the server adds the per-level term, 16 levels x 1.65 = +26 at level 60
+  (SpellLevel 44) (M-1). The same `$m1+0` form with a non-zero `EffectRealPointsPerLevel` holds for Call Lightning
+  501395, Arm of Thorim 567520, Electrocute 501428, Discharge 807259, Invigorating Surge 501475, Gale 570141, Volt
+  501409, Aeroblast 501455 and Shock 504634, and `$m3+0` for Ride the Lightning 800099 (DBC read); their top ranks
+  sit closer to level 60, so the term is smaller. What the client renders for these tokens is not verified.
+- Claim 118, Shockingly Powerful 572310: "trigger Conductive"; the DBC triggers Conduction 567560, as the server does
+  (M-2-15; proven by the `crit_conduction` entries).
 
 Not on the list: the Flurry sign (Q-sb-12 A chose the text), Tome of Lightning (Q-sb-9 B, server equals the text),
 Shocking Aegis (Q-sb-8 A, text).
