@@ -529,9 +529,21 @@ def max_mana_steps(texts) -> list[dict]:
     return [measurement(MAX_MANA_LABEL, CASTER, 'max_power', power=POWER_MANA)]
 
 
-def bonus_healing_steps(class_file: dict, texts) -> list[dict]:
+def reader_healing_power_steps(class_file: dict) -> list[dict]:
     label = bonus_healing_label(class_file)
-    if label is None or not any(BONUS_HEALING_TOKEN.search(text) for text in texts):
+    if label is None:
         return []
     school = tooltip_readers(class_file)[BONUS_HEALING_READER]['school']
     return [measurement(label, CASTER, 'healing_power', school=school)]
+
+
+def bonus_healing_steps(class_file: dict, texts) -> list[dict]:
+    if not any(BONUS_HEALING_TOKEN.search(text) for text in texts):
+        return []
+    return reader_healing_power_steps(class_file)
+
+
+def reference_bonus_healing_steps(class_file: dict, texts) -> list[dict]:
+    if bonus_healing_label(class_file) not in class_file.get('reference_stats', {}):
+        return []
+    return bonus_healing_steps(class_file, texts)

@@ -32,7 +32,12 @@ Two readers are opt-in per class file (ADR 1443, provisional), so a class that d
 unchanged. `tooltip_readers` (`[{"token": "BH", "school": <1-6>, "reason": ...}, {"token": "f", "reason": ...}]`):
 `BH` resolves `$BH`/`$bh` to the healing power of that school (`Unit::SpellBaseHealingBonusDone`); a value scenario
 whose readable tokens use it reads the `healing_power` metric into the `healing_power <school>` label next to its
-base stats, and compare takes the caster's bonus healing from that label. `f` resolves `$fN`/`$<id>fN` (inside
+base stats, and compare takes the caster's bonus healing from that label. Hit and periodic-total scenarios size
+their heal from `reference_stats`: only when the class file's `reference_stats` holds that `healing_power <school>`
+label (measured by the naked run, which reads it for a listed `BH` reader, [scaffolding](scaffolding.md)) is a
+`$BH` heal modelled there, and its scenario reads the label after the learn so compare rebuilds the model from the
+run (ADR 1660; Chronomancer `healing_power 2` 0.0). Without it the hit stays `unmodelled` (`effect <n> has no
+readable tooltip value`), as on Pyromancer, Starcaller and Tinker. `f` resolves `$fN`/`$<id>fN` (inside
 `${...}` only) to `EffectDamageMultiplier[N-1]`, a DBC constant with no `effect_index`. Only the Starcaller lists
 them (`BH` with school 6, Arcane, the school its server contract uses).
 One unmatched `)` as the last character before the closing `}` is dropped (ADR 0994): Shadow Rage 680275 states

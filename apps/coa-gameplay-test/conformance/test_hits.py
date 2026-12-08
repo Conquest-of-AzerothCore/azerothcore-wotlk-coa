@@ -2082,5 +2082,35 @@ class PlainWeaponAndDawnBladeHitTests(unittest.TestCase):
                 reference_hit_model(self.witch_hunter(plain_weapon_hits=[bad]), bad)
 
 
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class ReferenceBonusHealingHitTest(unittest.TestCase):
+    REVERSE_WOUND = 801303
+    REVERSE_WOUND_RANK = 572628
+    HEALING_POWER = 'healing_power 2'
+
+    @classmethod
+    def setUpClass(cls):
+        cls.chronomancer = load_class_file(22)
+        cls.spell = ClassSpell(cls.REVERSE_WOUND, 'Reverse Wound', (cls.REVERSE_WOUND_RANK,), cls.REVERSE_WOUND_RANK,
+                               0, False)
+
+    def part(self, class_file: dict):
+        return hit_parts(class_file, self.spell, 2)[0]
+
+    def test_a_bh_heal_with_the_reference_healing_power_is_modelled_and_read(self):
+        self.assertIn(self.HEALING_POWER, self.chronomancer['reference_stats'])
+        scenario, expectations = self.part(self.chronomancer)
+        self.assertEqual(expectations[0].check, 'hit_mean')
+        reads = [step for step in scenario['steps'] if step.get('metric') == 'healing_power']
+        self.assertEqual([(step['label'], step['school']) for step in reads], [(self.HEALING_POWER, 2)])
+
+    def test_without_the_reference_healing_power_the_bh_heal_is_unmodelled(self):
+        stats = {key: value for key, value in self.chronomancer['reference_stats'].items()
+                 if key != self.HEALING_POWER}
+        scenario, expectations = self.part({**self.chronomancer, 'reference_stats': stats})
+        self.assertEqual(expectations[0].check, 'unmodelled')
+        self.assertFalse([step for step in scenario['steps'] if step.get('metric') == 'healing_power'])
+
+
 if __name__ == '__main__':
     unittest.main()

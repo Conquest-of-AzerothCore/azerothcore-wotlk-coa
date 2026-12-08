@@ -115,6 +115,15 @@ class TooltipReadersTest(unittest.TestCase):
             with self.subTest(class_file=class_file, texts=texts):
                 self.assertEqual(profile.bonus_healing_steps(class_file, texts), [])
 
+    def test_a_hit_reads_bonus_healing_only_when_the_reference_stats_hold_it(self):
+        referenced = {**self.OPTED, 'reference_stats': {'healing_power 6': 0.0}}
+        self.assertEqual(profile.reference_bonus_healing_steps(referenced, ['${$m1+$BH*.87}']),
+                         profile.bonus_healing_steps(self.OPTED, ['${$m1+$BH*.87}']))
+        for class_file, texts in ((self.OPTED, ['${$m1+$BH*.87}']), (referenced, ['${$m1+$SP*0.3}']),
+                                  ({**self.OPTED, 'reference_stats': {'healing_power 2': 0.0}}, ['$BH'])):
+            with self.subTest(class_file=class_file, texts=texts):
+                self.assertEqual(profile.reference_bonus_healing_steps(class_file, texts), [])
+
     def test_the_measured_bonus_healing_reaches_only_an_opted_in_caster(self):
         measured = {**self.MEASURED, 'healing_power 6': 321.0}
         opted = profile.caster_stats_from(measured, self.OPTED)
