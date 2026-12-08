@@ -4,7 +4,8 @@
   "contract": [
     "The report holds Storm Alert707906 rank3, Brine807111 rank7, Torrential Wrath503359 rank9, Updraft570166 (raw rank6), and Aeroblast501455 rank7 after Lightning prestige. All require level56 or58 in installed Spell.dbc and current trainer data.",
     "Explicit fixture grants represent the reported legacy holdings; Lightning does not currently acquire Wind or Maelstrom replacements.",
-    "Normal Chromie prestige must forget and deactivate every high rank, with all five still absent at level10."
+    "Normal Chromie prestige must forget and deactivate every high rank, with all five still absent at level10.",
+    "Prestige requires the realm level cap: the module reads MaxPlayerLevel once at config load (CoAPrestige.cpp LoadConfig, ResolveRequiredLevel), 80 in the harness, so a per-case max_player_level would not reach it; the fixture is level 80 as in #9931 and still holds the level-56/58 ranks."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -12,7 +13,7 @@
       "id": "prestiger",
       "race": 1,
       "class": 16,
-      "level": 60
+      "level": 80
     }
   ],
   "steps": [

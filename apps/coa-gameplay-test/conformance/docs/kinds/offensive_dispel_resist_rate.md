@@ -40,6 +40,14 @@ Magic dispel) at `target` (`"caster"` by default, or `"ally"` for a grouped ally
   backing state even when removing `gate_cast` drains the resource so `treatment` and `gate_off` differ strictly by
   `gate_cast`. Omitting `gate_auras` leaves the generated scenario byte-identical.
 
+- `gate_renew_every` (optional, requires `gate_cast`; a positive whole number; ADR 1672, provisional): before every
+  trial that follows `gate_renew_every` trials of a `control` or `treatment` arm, the gate is cast again (the same
+  steps as the first cast: `reset_cooldown`, `gate_auras`, required auras, the cast, `gate_settle_ms`) and read
+  present (`<prefix> <arm> gate renewed before trial <n>`; an absent or missing read voids the arm as `unmeasured`).
+  `gate_off` is never renewed. It serves a gate shorter than the arm: Stormcloak 804833 lasts 15 s while the sizing
+  asks thousands of trials. Omitting it leaves the generated scenario and model byte-identical. A gate that is also
+  the entry's own `spell` is not supported (the control arm would cast an unlearned spell).
+
 ## Sizing, judgement and refusals
 
 - Interior rates (`0 < p < 1`) are judged by their pooled Wilson 99% interval inside the G-20 band
@@ -64,6 +72,20 @@ spell twice are refused.
 Tinker: Nanobot Cleanser 502537 and Nanobot Swarm 803449 `undispellable` (claims 55 and 333; control buff Power Word:
 Fortitude 48161 on a grouped ally): 0 of 50 control survivals, 50 of 50 treatment survivals with 0 of 50 for the
 control buff beside it, in both runs.
+
+## A buff the entry's own cast puts on the caster (ADR 1678, provisional)
+
+`cast_buff: true` with `control_buff` (a Magic buff: another spell than `buff_spell` and `spell`) and an optional
+`cast_power` serves a clause whose resisting aura comes with the spell itself (Stormcloak 804833 and its companion
+805161). `control` applies `control_buff` alone and expects it dispelled (survive rate 0). Each `treatment` trial
+removes
+`spell` and `buff_spell`, sets the power (`cast_power`, for a percent-cost spell), resets the cooldown, casts `spell`
+afresh at the caster, waits `gate_settle_ms` (the global cooldown), reads `buff_spell` (it must be on the caster before
+the dispel: otherwise the verdict is `unmeasured`), has the striker dispel once, and reads `buff_spell` (judged against
+`treatment_resist_pct`) and `spell` (recorded in the verdict detail as `treatment_cast`, not judged). Refused: with
+`gate_cast`, `gate_auras`, `control_buff_spell` or an ally target; a missing or repeated `control_buff`; `control_buff`
+and `cast_power` without `cast_buff`. Absent keys: unchanged. Stormcloak probe: companion survived 25 and 32 of 50,
+Stormcloak itself was present in 41 and 42 of 50.
 
 ## Buff carrying its own dispel resistance (ADR 1655)
 

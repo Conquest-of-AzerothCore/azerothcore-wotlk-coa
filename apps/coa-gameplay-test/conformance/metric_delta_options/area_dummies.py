@@ -246,8 +246,11 @@ def fixtures(class_file: dict, spec, distances: tuple[float, ...], scenario: dic
         return edge_fixtures(class_file, spec, distances.edge, primary, names, scenario)
     scenario['creatures'] += [{**primary, 'id': name, 'distance': distance}
                               for name, distance in zip(names, distances)]
+    at_them = any(target in names for target in dict(getattr(spec, 'options', ())).get('setup_cast_targets', ()))
     scenario['contract'] += (f' {len(distances)} more dummies ({", ".join(names)}) stand at {list(distances)} yd '
-                             f'from the caster, copies of the dummy; setup casts never target them.')
+                             f'from the caster, copies of the dummy;'
+                             + (' only the setup casts named by setup_cast_targets target them.' if at_them
+                                else ' setup casts never target them.'))
 
 
 def cone_label(spec, read: str) -> str:

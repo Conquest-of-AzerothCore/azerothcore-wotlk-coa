@@ -1978,11 +1978,12 @@ def phase_aura(raw, units: frozenset[str] = PHASE_AURA_UNITS) -> tuple[int, int,
 
 
 def phase_aura_units(entry: dict) -> frozenset[str]:
+    units = PHASE_AURA_UNITS | ({ENEMY_PLAYER} if entry.get('enemy_player_race') else set())
     if entry.get('area_dummies') is None:
-        return PHASE_AURA_UNITS
+        return units
     from metric_delta_options import area_dummies
     count = len(area_dummies.parse(entry['area_dummies']))
-    return PHASE_AURA_UNITS | {area_dummies.area_dummy_id(index) for index in range(count)}
+    return units | {area_dummies.area_dummy_id(index) for index in range(count)}
 
 
 def phase_aura_step(aura: tuple[int, int, str, str]) -> dict:
@@ -2064,6 +2065,9 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         raise ValueError(f'{spec.spell} strikes {struck} without those ally_arm allies in its scenario')
     if spec.setup_only_after and not spec.setup_casts:
         raise ValueError(f'{spec.spell} sets setup_only_after without a setup_casts to withhold then apply')
+    if spec.setup_only_after and spec.expiry_wait_ms is not None:
+        raise ValueError(f'{spec.spell} sets setup_only_after with expiry_wait_ms, but that layout never reads an '
+                         f'expiry')
     if (spec.expiry_wait_ms is None) != (spec.after_expiry_expected is None):
         raise ValueError(f'{spec.spell} must set expiry_wait_ms and after_expiry_expected together')
     if spec.setup_in_before and (spec.cast_in_before or not spec.setup_casts or spec.gate_timing != 'between'
@@ -7644,6 +7648,21 @@ class ChargeRechargeSpec:
     setup_casts: tuple[int, ...] = ()
     cancel_auras: tuple[int, ...] = ()
     unlearn: tuple[int, ...] = ()
+    location: dict | None = None
+    phase_auras: tuple[tuple[int, int, str, str], ...] = ()
+
+
+def kind_location(entry: dict) -> dict | None:
+    from metric_delta_options import location
+    return None if entry.get(location.NAME) is None else location.parse(entry[location.NAME])
+
+
+def located(scenario: dict, place: dict | None):
+    if place is None:
+        return
+    scenario['location'] = dict(place)
+    scenario['contract'] += (f' The scenario starts on map {place["map"]} at ({place["x"]:g}, {place["y"]:g}, '
+                             f'{place["z"]:g}).')
 
 
 def charge_recharge_label(spec: ChargeRechargeSpec, moment: str) -> str:
@@ -7712,6 +7731,7 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
         if facts.mana_cost > 0 and not facts.mana_cost_percentage and not facts.mana_cost_per_level:
             steps.extend(pay_power_steps(facts.power_type, facts.mana_cost))
         steps += required_aura_steps(facts)
+        steps += [phase_aura_step(aura) for aura in spec.phase_auras]
         cast = {'action': 'cast', 'actor': CASTER, 'spell': spec.spell}
         if spec.target != CASTER:
             cast['target'] = spec.target
@@ -7789,6 +7809,12 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
     if spec.unlearn:
         scenario['contract'] += (f' The caster unlearns {list(spec.unlearn)} right after learning {spec.spell}, so '
                                  f'their modifiers leave the cast and recharge timing.')
+    if spec.phase_auras:
+        auras = [list(aura) for aura in spec.phase_auras]
+        scenario['contract'] += (f' Right before every cast the harness sets the auras {auras} '
+                                 f'([spell, stacks, on, by]), so a cast that needs them, such as a dispel of the '
+                                 f'dummy\'s beneficial magic, is refused only for want of a charge.')
+    located(scenario, spec.location)
     if waited_ms(scenario['steps']) >= RUN_DEFAULT_TIMEOUT_MS:
         timed(scenario, waited_ms(scenario['steps']))
 
@@ -7816,7 +7842,8 @@ def charge_recharge_spec(entry: dict) -> ChargeRechargeSpec:
                               entry.get('tolerance', DEFAULT_CHARGE_RECHARGE_TOLERANCE),
                               None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
                               charge_at_cast_end(entry), tuple(entry.get('setup_casts', ())),
-                              tuple(entry.get('cancel_auras', ())), tuple(entry.get('unlearn', ())))
+                              tuple(entry.get('cancel_auras', ())), tuple(entry.get('unlearn', ())),
+                              kind_location(entry), tuple(phase_aura(raw) for raw in entry.get('phase_auras', ())))
 
 
 def charge_at_cast_end(entry: dict) -> bool:
@@ -7849,11 +7876,12 @@ class HitArm:
     gate: hit_ratio_owned.Gate | None = None
     retire: hit_ratio_owned.Retire | None = None
     cast_power: int | None = None
+    target_auras: tuple[tuple[int, int], ...] = ()
 
 
 HIT_ARM_FIELDS = frozenset({'auras', 'casts', 'learn', 'target_health_pct', 'aura_amounts', 'target_aura_amounts',
                             'casts_wait_ms', 'auras_after_required', 'caster_health_pct', hit_ratio_owned.AURAS,
-                            hit_ratio_owned.GATE, hit_ratio_owned.RETIRE, 'cast_power'})
+                            hit_ratio_owned.GATE, hit_ratio_owned.RETIRE, 'cast_power', 'target_auras'})
 HIT_ARM_ENTRY_HEALTH_KEYS = ('caster_health', 'caster_health_pct')
 HIT_ARM_MAX_CASTS_WAIT_MS = 30000
 
@@ -8021,6 +8049,11 @@ def hit_arm(raw: dict) -> HitArm:
             len({spell for spell, _, _ in target_amounts}) != len(target_amounts):
         raise ValueError(f'hit_ratio arm target_aura_amounts {list(target_amounts)} set one effect 0-2 of distinct '
                          f'auras')
+    target_auras = tuple((int(spell), int(stacks)) for spell, stacks in raw.get('target_auras', ()))
+    if any(spell < 1 or not 0 < stacks < 256 for spell, stacks in target_auras) \
+            or len({spell for spell, _ in target_auras}) != len(target_auras):
+        raise ValueError(f'hit_ratio arm target_auras {list(target_auras)} are [spell, stacks] of distinct spells with '
+                         f'1 to 255 stacks')
     casts, routes = hit_arm_casts(list(raw.get('casts', ())))
     lead = raw.get('casts_wait_ms', 0)
     if type(lead) is not int or not 0 <= lead <= HIT_ARM_MAX_CASTS_WAIT_MS:
@@ -8036,7 +8069,7 @@ def hit_arm(raw: dict) -> HitArm:
                   None if health is None else int(health), amounts, target_amounts, routes, lead, after,
                   caster_health, hit_ratio_owned.parse_auras(raw.get(hit_ratio_owned.AURAS)),
                   hit_ratio_owned.parse_gate(raw.get(hit_ratio_owned.GATE)),
-                  hit_ratio_owned.parse_retire(raw.get(hit_ratio_owned.RETIRE)), power)
+                  hit_ratio_owned.parse_retire(raw.get(hit_ratio_owned.RETIRE)), power, target_auras)
 
 
 def checked_arm_leads(records: Records, spec: HitRatioSpec, observed: tuple[int, ...], swinging: bool) -> None:
@@ -8109,6 +8142,15 @@ def hit_ratio_target_amount_steps(spec: HitRatioSpec, arm: HitArm) -> list[dict]
     return [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 1, 'target': spec.target,
              'caster': CASTER, 'effect': effect, 'amount': amount}
             for spell, effect, amount in arm.target_aura_amounts]
+
+
+def hit_ratio_arm_target_aura_steps(spec: HitRatioSpec, arm: HitArm) -> list[dict]:
+    return [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks, 'target': spec.target,
+             'caster': CASTER} for spell, stacks in arm.target_auras]
+
+
+def hit_ratio_arm_target_auras(spec: HitRatioSpec) -> bool:
+    return any(getattr(spec, name).target_auras for name in HIT_RATIO_ARMS)
 
 
 def hit_ratio_target_amounts(spec: HitRatioSpec) -> bool:
@@ -8203,6 +8245,7 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
                 if spec.refresh:
                     steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks}
                               for spell, stacks in arm.auras]
+                steps += hit_ratio_arm_target_aura_steps(spec, arm)
                 steps += hit_ratio_target_amount_steps(spec, arm)
                 steps += hit_arm_cast_steps(records, arm)
                 if spec.versus is not None:
@@ -8218,6 +8261,8 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
             steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0} for spell, _ in arm.auras]
             steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0, 'target': spec.target,
                        'caster': CASTER} for spell, _, _ in arm.target_aura_amounts]
+            steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0, 'target': spec.target,
+                       'caster': CASTER} for spell, _ in arm.target_auras]
             steps += [{'action': 'unlearn', 'actor': CASTER, 'spell': spell} for spell in arm.learn]
             if spec.versus is not None and name == HIT_RATIO_ARMS[-1]:
                 steps += hit_ratio_versus.dummy_steps(versus_prefix)
@@ -8245,6 +8290,7 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
             steps += hit_ratio_owned.aura_steps(arm)
             steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks, 'target': spec.target,
                        'caster': CASTER} for spell, stacks in spec.target_auras]
+            steps += hit_ratio_arm_target_aura_steps(spec, arm)
             steps += hit_ratio_target_amount_steps(spec, arm)
             if spec.clear_target_diminishing:
                 steps.append({'action': 'clear_diminishing', 'actor': CASTER, 'target': spec.target})
@@ -8296,6 +8342,8 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
         steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0} for spell, _ in arm.auras]
         steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0, 'target': spec.target,
                    'caster': CASTER} for spell, _, _ in arm.target_aura_amounts]
+        steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0, 'target': spec.target,
+                   'caster': CASTER} for spell, _ in arm.target_auras]
         steps += [{'action': 'unlearn', 'actor': CASTER, 'spell': spell} for spell in arm.learn]
     return steps
 
@@ -8451,6 +8499,9 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
     if spec.target_auras and (swinging or spec.target == CASTER):
         raise ValueError(f'{spec.spell} hit_ratio target_auras hold a fixture on the cast target, not on the caster '
                          f'or a swing')
+    if hit_ratio_arm_target_auras(spec) and (spec.target == CASTER or (swinging and spec.versus is not None)):
+        raise ValueError(f'{spec.spell} hit_ratio arm target_auras set an arm fixture on the cast or swing target, '
+                         f'not on the caster or a versus pair')
     if spec.clear_observed and (swinging or spec.target == spec.caster or spec.rate):
         raise ValueError(f'{spec.spell} hit_ratio clear_observed removes the observed spell\'s aura from the cast '
                          f'target before each read, which needs a cast target other than the caster and no swings '
@@ -8652,6 +8703,12 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
     if spec.target_auras:
         scenario['contract'] += (f'; the fixture auras {list(spec.target_auras)} are set on the {spec.target} by the '
                                  f'caster before every observed cast')
+    if hit_ratio_arm_target_auras(spec):
+        pairs = [[list(aura) for aura in getattr(spec, name).target_auras] for name in HIT_RATIO_ARMS]
+        scenario['contract'] += (f'; the arm fixture auras [spell, stacks] {pairs[0]} / {pairs[1]} are set on the '
+                                 f'{spec.target} by the caster before every '
+                                 f'{"swing" if swinging else "observed cast"} of that arm only and removed after the '
+                                 f'arm')
     if hit_ratio_target_amounts(spec):
         control, treatment = spec.control.target_aura_amounts, spec.treatment.target_aura_amounts
         scenario['contract'] += (f'; the arm fixture auras [spell, effect, amount] {list(control)} / {list(treatment)} '
@@ -9197,6 +9254,7 @@ class TakenArm:
     counts: tuple[tuple[str, int], ...] = ()
     require: tuple[tuple[str, int], ...] = ()
     bands: tuple[tuple[str, float, float], ...] = ()
+    sum_bands: tuple[tuple[str, float, float], ...] = ()
 
 
 TAKEN_HIT_AURA_CASTERS = (TARGET,)
@@ -9260,11 +9318,26 @@ class TakenHitSpec:
     count_total: tuple[str, ...] = ()
     rising: tuple[str, ...] = ()
     equal: tuple[tuple[str, str], ...] = ()
+    striker_distance: float | None = None
 
 
 TAKEN_HIT_STRUCK = (CASTER, ALLY)
 TAKEN_HIT_HEALTH_SETTLE_MS = 1000
 TAKEN_HIT_TRANSFER_KEYS = ('transfer', 'transfer absorb', 'transfer count')
+
+
+TAKEN_HIT_STRIKER_DISTANCE_RANGE = (3.0, 40.0)
+
+
+def taken_hit_striker_distance(entry: dict) -> float | None:
+    raw = entry.get('striker_distance')
+    if raw is None:
+        return None
+    low, high = TAKEN_HIT_STRIKER_DISTANCE_RANGE
+    if type(raw) not in (int, float) or not low <= raw <= high or entry.get('striker_race'):
+        raise ValueError(f'{entry["spell"]} taken_hit striker_distance is the creature striker\'s distance in '
+                         f'yards, {low:g} to {high:g}, not {raw!r}, and never with striker_race')
+    return float(raw)
 
 
 def ally_cast_targets(spec: TakenHitSpec) -> bool:
@@ -9601,12 +9674,14 @@ def taken_extension_validate(spec: TakenHitSpec):
             raise ValueError(f'{spec.spell} taken_hit count read {name!r} needs a new name and a metric')
     stated = set(spec.count_total) | set(spec.rising) | {name for pair in spec.equal for name in pair}
     stated |= {name for arm in spec.arms for name, _ in (*arm.counts, *arm.require)}
-    stated |= {name for arm in spec.arms for name, _, _ in arm.bands}
+    stated |= {name for arm in spec.arms for name, _, _ in (*arm.bands, *arm.sum_bands)}
     if any(not counting or low > high or name in dict(arm.counts) or name in dict(arm.require)
-           for arm in spec.arms for name, low, high in arm.bands):
-        raise ValueError(f'{spec.spell} taken_hit arm bands go with the counts judge, as a low edge not above its '
-                         f'high edge, on a read the arm does not count exactly')
+           for arm in spec.arms for name, low, high in (*arm.bands, *arm.sum_bands)):
+        raise ValueError(f'{spec.spell} taken_hit arm bands and sum_bands go with the counts judge, as a low edge not '
+                         f'above its high edge, on a read the arm does not count exactly')
     states = {name for name, fields in spec.count_reads if dict(fields).get('state')}
+    if any(name in states for arm in spec.arms for name, _, _ in arm.sum_bands):
+        raise ValueError(f'{spec.spell} taken_hit arm sum_bands sum count reads, not the state reads {sorted(states)}')
     if any(name not in states for arm in spec.arms for name, _ in arm.require) or states & set(spec.count_total):
         raise ValueError(f'{spec.spell} taken_hit arm requirements name state reads, which count_total leaves out')
     if not stated <= set(names) or any(len(set(pair)) != 2 for pair in spec.equal) or (
@@ -9651,7 +9726,7 @@ def taken_hit_scenario(class_file: dict, spec: TakenHitSpec) -> tuple[dict, list
     if waited + TIMEOUT_MARGIN_MS > MAX_SCENARIO_MS:
         raise NotModelled(f'{spec.spell} taken_hit waits {waited} ms, beyond one scenario\'s {MAX_SCENARIO_MS} ms')
     striker = {'id': STRIKER, 'owner': CASTER, 'entry': spec.striker_entry, 'level': class_file['level'],
-               'health': STRIKER_HEALTH, 'distance': STRIKER_DISTANCE, 'stationary': True,
+               'health': STRIKER_HEALTH, 'distance': spec.striker_distance or STRIKER_DISTANCE, 'stationary': True,
                **({'spell_hit_bonus': 100} if taken_striker_casts(spec) or spec.striker_spell_hit else {})}
     creatures = ([] if spec.striker_race else [striker]) + ([creature_fixture(class_file)] if TARGET in targets else [])
     creatures += [{**creature_fixture(class_file), 'id': name, 'distance': distance} for name, distance in spec.targets]
@@ -9689,6 +9764,8 @@ def taken_hit_scenario(class_file: dict, spec: TakenHitSpec) -> tuple[dict, list
         'timeout_ms': waited + TIMEOUT_MARGIN_MS}
     if spec.striker_race:
         scenario['location'] = dict(TAKEN_HIT_PVP_LOCATION)
+    if spec.striker_distance is not None:
+        scenario['contract'] += f'; the creature striker stands {spec.striker_distance:g} yd from the caster'
     if spec.struck == ALLY:
         scenario['contract'] += taken_hit_ally_contract(spec)
     scenario['contract'] += taken_striker_contract(spec)
@@ -9797,6 +9874,7 @@ def taken_counts_expectation(spec: TakenHitSpec, entry, label: str) -> Expectati
     arms = [{'name': arm.name, 'strikes': taken_arm_strikes(spec, arm), 'counts': dict(arm.counts),
              **({'require': dict(arm.require)} if arm.require else {}),
              **({'bands': {name: [low, high] for name, low, high in arm.bands}} if arm.bands else {}),
+             **({'sum_bands': {name: [low, high] for name, low, high in arm.sum_bands}} if arm.sum_bands else {}),
              'marks': {str(mark): {name: taken_hit_mark(spec, arm.name, mark, name) for name in names}
                        for mark in ('start', *range(1, spec.trials + 1))}} for arm in spec.arms]
     model = {'kind': 'taken_counts', 'arms': arms, 'trials': spec.trials,
@@ -9824,6 +9902,10 @@ def taken_counts_contract(spec: TakenHitSpec) -> str:
         text += '; each judged trial must also read ' + '; '.join(
             f'{arm.name} ' + ', '.join(f'{name} {low:g} to {high:g}' for name, low, high in arm.bands)
             for arm in spec.arms if arm.bands)
+    if any(arm.sum_bands for arm in spec.arms):
+        text += '; the sum over the judged trials of each arm must also read ' + '; '.join(
+            f'{arm.name} ' + ', '.join(f'{name} {low:g} to {high:g}' for name, low, high in arm.sum_bands)
+            for arm in spec.arms if arm.sum_bands)
     if spec.rising:
         text += f'; every judged {", ".join(spec.rising)} rises strictly from arm to arm in the listed order'
     if spec.equal:
@@ -9842,7 +9924,8 @@ def taken_arm(raw: dict) -> TakenArm:
     unknown = set(raw) - {'name', 'auras', 'casts', 'after_casts', 'absorb', 'share_pct', 'debt_removed_pct',
                           'strikes', 'opening_casts', 'select', 'select_settle_ms', 'checks', 'reduction',
                           'returned_pct', 'refresh', 'learn', 'unlearn', 'transfer_pct', 'striker_casts',
-                          'opening_settle_ms', 'prime_gap_ms', 'cap_pct', 'counts', 'require', 'bands'}
+                          'opening_settle_ms', 'prime_gap_ms', 'cap_pct', 'counts', 'require', 'bands',
+                          'sum_bands'}
     if unknown:
         raise ValueError(f'taken_hit arm fields {sorted(unknown)} are not known')
     return TakenArm(raw['name'], tuple((int(aura[0]), int(aura[1]), *(str(by) for by in aura[2:]))
@@ -9862,7 +9945,9 @@ def taken_arm(raw: dict) -> TakenArm:
                     None if raw.get('prime_gap_ms') is None else int(raw['prime_gap_ms']), int(raw.get('cap_pct', 0)),
                     tuple((str(name), int(count)) for name, count in raw.get('counts', {}).items()),
                     tuple((str(name), int(value)) for name, value in raw.get('require', {}).items()),
-                    tuple((str(name), float(low), float(high)) for name, (low, high) in raw.get('bands', {}).items()))
+                    tuple((str(name), float(low), float(high)) for name, (low, high) in raw.get('bands', {}).items()),
+                    tuple((str(name), float(low), float(high))
+                          for name, (low, high) in raw.get('sum_bands', {}).items()))
 
 
 def absorb_term(raw: dict) -> AbsorbTerm:
@@ -9892,7 +9977,8 @@ def taken_hit_spec(entry: dict) -> TakenHitSpec:
                               for name, fields in entry.get('count_reads', {}).items()),
                         tuple(str(name) for name in entry.get('count_total', ())),
                         tuple(str(name) for name in entry.get('rising', ())),
-                        tuple((str(a), str(b)) for a, b in entry.get('equal', ())))
+                        tuple((str(a), str(b)) for a, b in entry.get('equal', ())),
+                        taken_hit_striker_distance(entry))
 
 
 THREAT_REDIRECT_SWINGS = 3
@@ -11487,6 +11573,7 @@ class DispelCountSpec:
     group: bool | None = None
     matched_wait: bool = False
     target: str = DISPEL_COUNT_TARGET
+    location: dict | None = None
 
 
 def dispel_count_check(spec: DispelCountSpec) -> str:
@@ -11641,6 +11728,7 @@ def dispel_count_scenario(class_file: dict, spec: DispelCountSpec) -> tuple[dict
     if not on_ally:
         scenario['players'] = [player_fixture(class_file)]
         scenario['creatures'] = [creature_fixture(class_file)]
+    located(scenario, spec.location)
     expectations = []
     for arm in spec.arms:
         for dispel_type, count in arm.expected:
@@ -11674,7 +11762,7 @@ def dispel_count_spec(entry: dict) -> DispelCountSpec:
     return DispelCountSpec(entry['spell'], entry['name'], entry['quote'], entry['cast_spell'], debuffs, arms,
                            entry.get('trials', DISPEL_COUNT_TRIALS), entry.get('wait_ms', DISPEL_COUNT_WAIT_MS),
                            entry.get('label_suffix', ''), entry.get('group'), entry.get('matched_wait', False),
-                           target)
+                           target, kind_location(entry))
 
 
 def behaviour_entries(class_file: dict, spell_ids: list[int] | None) -> list[dict]:

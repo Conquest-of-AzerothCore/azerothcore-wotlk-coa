@@ -17078,6 +17078,11 @@ float Unit::MeleeSpellMissChance(Unit const* victim, WeaponAttackType attType, i
     if (attType == RANGED_ATTACK && victim->HasAura(806295))
         return 100.0f;
 
+    if (attType == RANGED_ATTACK)
+        if (AuraEffect const* stormBarrier = victim->GetAuraEffect(560032, EFFECT_1))
+            if (stormBarrier->GetAmount() <= -100)
+                return 100.0f;
+
     //calculate miss chance
     float missChance = victim->GetUnitMissChance(attType);
 

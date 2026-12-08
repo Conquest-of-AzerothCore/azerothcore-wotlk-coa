@@ -5,7 +5,7 @@ from pathlib import Path
 from statistics import NormalDist
 
 from behaviours import (BEHAVIOUR_METRIC_DELTA, STRIKER, STRIKER_DISTANCE, STRIKER_HEALTH, behaviour_entry,
-                        prose_rule, required_aura_steps, waited_ms)
+                        gate_cast_steps, prose_rule, required_aura_steps, waited_ms)
 from compare import Run, Verdict, banded_rate, missing_measurement, rate_judgement
 from hits import MAX_SCENARIO_MS, timed
 from procs import Z_99, rate_band, wilson_interval
@@ -17,6 +17,7 @@ KIND = 'offensive_dispel_resist_rate'
 ORDER = 56
 CONTROL, TREATMENT, GATE_OFF = 'control', 'treatment', 'gate_off'
 TREATMENT_CONTROL = 'treatment_control'
+TREATMENT_CAST = 'treatment_cast'
 STRIKER_ENTRY = 36
 DEFAULT_DISPEL_SPELL = 527
 SPELL_EFFECT_DISPEL = 38
@@ -54,6 +55,10 @@ class OffensiveDispelResistSpec:
     buff_source: str = ''
     gate_auras: tuple[tuple[int, int], ...] = ()
     control_buff_spell: int | None = None
+    gate_renew_every: int | None = None
+    cast_buff: bool = False
+    control_buff: int | None = None
+    cast_power: int | None = None
 
 
 def clamped_survive_rate(resist_pct: float) -> float:
@@ -218,6 +223,39 @@ def parse_gate_auras(spell: int, raw) -> tuple[tuple[int, int], ...]:
     return tuple(parsed)
 
 
+def parse_gate_renew_every(spell: int, raw) -> int | None:
+    if raw is None:
+        return None
+    if type(raw) is not int or raw < 1:
+        raise ValueError(f'{spell} {KIND} gate_renew_every must be a positive whole number of trials, not {raw!r}')
+    return raw
+
+
+def parse_cast_buff(spell: int, raw) -> bool:
+    if raw is None:
+        return False
+    if type(raw) is not bool:
+        raise ValueError(f'{spell} {KIND} cast_buff must be true or false, not {raw!r}')
+    return raw
+
+
+def check_cast_buff(spec: OffensiveDispelResistSpec):
+    if not spec.cast_buff:
+        if spec.control_buff is not None or spec.cast_power is not None:
+            raise ValueError(f'{spec.spell} {KIND} control_buff and cast_power belong to a cast_buff entry')
+        return
+    if spec.cast_power is not None and spec.cast_power < 0:
+        raise ValueError(f'{spec.spell} {KIND} cast_power is a power of at least 0')
+    if spec.control_buff is None:
+        raise ValueError(f'{spec.spell} {KIND} cast_buff needs control_buff, the Magic buff the control arm has '
+                         f'dispelled without {spec.spell}')
+    if spec.gate_cast is not None or spec.gate_auras or spec.control_buff_spell is not None \
+            or spec.target != CASTER or spec.control_buff in (spec.buff_spell, spec.spell):
+        raise ValueError(f'{spec.spell} {KIND} cast_buff casts {spec.spell} itself at the caster: no gate_cast, '
+                         f'gate_auras, control_buff_spell or ally target, and control_buff is another buff than '
+                         f'buff_spell')
+
+
 def treatment_resist_pct(entry: dict) -> float:
     if 'treatment_resist_pct' not in entry and entry.get('control_buff_spell') is not None:
         return 100.0
@@ -255,10 +293,17 @@ def offensive_dispel_resist_spec(entry: dict) -> OffensiveDispelResistSpec:
         None if entry.get('control_trials') is None else int(entry['control_trials']),
         str(entry.get('buff_source', '')),
         gate_auras,
-        None if entry.get('control_buff_spell') is None else int(entry['control_buff_spell']))
+        None if entry.get('control_buff_spell') is None else int(entry['control_buff_spell']),
+        parse_gate_renew_every(spell, entry.get('gate_renew_every')),
+        parse_cast_buff(spell, entry.get('cast_buff')),
+        None if entry.get('control_buff') is None else int(entry['control_buff']),
+        None if entry.get('cast_power') is None else int(entry['cast_power']))
     check_undispellable(spec)
+    check_cast_buff(spec)
     if spec.gate_auras and spec.gate_cast is None:
         raise ValueError(f'{spell} {KIND} gate_auras requires gate_cast')
+    if spec.gate_renew_every is not None and spec.gate_cast is None:
+        raise ValueError(f'{spell} {KIND} gate_renew_every requires gate_cast')
     if spec.target not in TARGETS:
         raise ValueError(f'{spell} {KIND} target must be one of {TARGETS}, not {spec.target!r}')
     if spec.parts < 1 or not 0 < spec.residual < 1 or spec.gate_settle_ms < 0:
@@ -309,6 +354,8 @@ def clear_steps(spec: OffensiveDispelResistSpec) -> list[dict]:
     steps = [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': 0, 'target': spec.target}
              for aura in spec.clear_auras]
     buffs = (spec.buff_spell,) if spec.control_buff_spell is None else (spec.buff_spell, spec.control_buff_spell)
+    if spec.cast_buff:
+        buffs = (spec.buff_spell, spec.spell, spec.control_buff)
     for buff in buffs:
         steps.append({'action': 'set_aura', 'actor': CASTER, 'spell': buff, 'stacks': 0,
                       'target': spec.target, 'caster': CASTER})
@@ -316,6 +363,8 @@ def clear_steps(spec: OffensiveDispelResistSpec) -> list[dict]:
 
 
 def applied_buff(spec: OffensiveDispelResistSpec, arm: str) -> int:
+    if spec.cast_buff and arm == CONTROL:
+        return spec.control_buff
     return spec.control_buff_spell if arm == CONTROL and spec.control_buff_spell is not None else spec.buff_spell
 
 
@@ -323,9 +372,54 @@ def co_applied(spec: OffensiveDispelResistSpec, arm: str) -> bool:
     return arm == TREATMENT and spec.control_buff_spell is not None and not resisted_buff(spec)
 
 
+def renewal_trials(spec: OffensiveDispelResistSpec, arm: str, count: int) -> range:
+    if spec.gate_renew_every is None or arm == GATE_OFF:
+        return range(0)
+    return range(spec.gate_renew_every + 1, count + 1, spec.gate_renew_every)
+
+
+def gate_on_steps(records: Records, spec: OffensiveDispelResistSpec) -> list[dict]:
+    steps = [{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.gate_cast}]
+    steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks}
+              for aura, stacks in spec.gate_auras]
+    steps += required_aura_steps(facts_of(records, spec.gate_cast))
+    steps.append({'action': 'cast', 'actor': CASTER, 'spell': spec.gate_cast, 'target': CASTER})
+    if spec.gate_settle_ms:
+        steps.append({'action': 'wait', 'label': f'{KIND} gate settle', 'ms': spec.gate_settle_ms})
+    return steps
+
+
+def cast_label(prefix: str, trial: int) -> str:
+    return f'{prefix} {TREATMENT_CAST} {trial} survived'
+
+
+def before_label(prefix: str, trial: int) -> str:
+    return f'{prefix} {TREATMENT_CAST} {trial} before'
+
+
+def cast_trial_steps(records: Records, spec: OffensiveDispelResistSpec, prefix: str, trial: int) -> list[dict]:
+    steps = [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': 0, 'target': spec.target,
+              'caster': CASTER} for aura in (spec.spell, spec.buff_spell)]
+    if spec.cast_power is not None:
+        steps.append({'action': 'set_power', 'actor': CASTER, 'power': facts_of(records, spec.spell).power_type,
+                      'value': spec.cast_power})
+    steps += gate_cast_steps(records, spec.spell)
+    if spec.gate_settle_ms:
+        steps.append({'action': 'wait', 'label': f'{KIND} cast settle', 'ms': spec.gate_settle_ms})
+    steps.append(measurement(before_label(prefix, trial), spec.target, 'aura', spell=spec.buff_spell))
+    steps.append({'action': 'cast', 'actor': STRIKER, 'spell': spec.dispel_spell, 'target': spec.target})
+    steps.append(measurement(read_label(prefix, TREATMENT, trial), spec.target, 'aura', spell=spec.buff_spell))
+    steps.append(measurement(cast_label(prefix, trial), spec.target, 'aura', spell=spec.spell))
+    return steps
+
+
 def arm_steps(records: Records, spec: OffensiveDispelResistSpec, arm: str, count: int) -> list[dict]:
     prefix = check_label(spec)
     steps = clear_steps(spec)
+    if spec.cast_buff and arm == TREATMENT:
+        for trial in range(1, count + 1):
+            steps += cast_trial_steps(records, spec, prefix, trial)
+        return steps + clear_steps(spec)
     if spec.gate_cast is not None:
         gate_auras = [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks}
                       for aura, stacks in spec.gate_auras]
@@ -335,15 +429,15 @@ def arm_steps(records: Records, spec: OffensiveDispelResistSpec, arm: str, count
             if spec.gate_settle_ms:
                 steps.append({'action': 'wait', 'label': f'{KIND} gate off settle', 'ms': spec.gate_settle_ms})
         else:
-            steps.append({'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.gate_cast})
-            steps += gate_auras
-            steps += required_aura_steps(facts_of(records, spec.gate_cast))
-            steps.append({'action': 'cast', 'actor': CASTER, 'spell': spec.gate_cast, 'target': CASTER})
-            if spec.gate_settle_ms:
-                steps.append({'action': 'wait', 'label': f'{KIND} gate settle', 'ms': spec.gate_settle_ms})
+            steps += gate_on_steps(records, spec)
         steps.append(measurement(gate_label(prefix, arm, 'before'), CASTER, 'aura', spell=spec.gate_cast))
     buff = applied_buff(spec, arm)
+    renewals = renewal_trials(spec, arm, count)
     for trial in range(1, count + 1):
+        if trial in renewals:
+            steps += gate_on_steps(records, spec)
+            steps.append(measurement(gate_label(prefix, arm, f'renewed before trial {trial}'), CASTER, 'aura',
+                                     spell=spec.gate_cast))
         steps.append({'action': 'set_aura', 'actor': CASTER, 'spell': buff, 'stacks': 1,
                       'target': spec.target, 'caster': CASTER})
         if co_applied(spec, arm):
@@ -389,10 +483,16 @@ def scenario_contract(spec: OffensiveDispelResistSpec) -> str:
     gate_note = (f' Gate {spec.gate_cast} is cast before control and treatment (read present before and after each '
                  f'arm) and removed before gate_off (read absent before and after: {trials[GATE_OFF]} trials/part, '
                  f'expected survive rate {rates[GATE_OFF]:.4f}).' if spec.gate_cast is not None else '')
+    if spec.gate_renew_every is not None:
+        gate_note += (f' The gate is cast again before every trial that follows {spec.gate_renew_every} trials of a '
+                      f'control or treatment arm, and read present after each renewal, so a gate that outlasts its '
+                      f'own duration cannot run out inside an arm.')
     if resisted_buff(spec):
         return resisted_contract(spec, holder, buff_note, trials, risk)
     if spec.control_buff_spell is not None:
         return undispellable_contract(spec, holder, buff_note, trials, risk)
+    if spec.cast_buff:
+        return cast_buff_contract(spec, buff_note, rates, trials, risk)
     return (f'Offensive dispel survival through Aura::CalcDispelChance (SpellAuras.cpp:1153-1178, resistChance clamped '
             f'to [0, 100], survive rate = clamp(resist, 0, 100) / 100): positive Magic buff {spec.buff_spell}'
             f'{buff_note} is applied to {holder} (caster = caster) before each trial, and a stationary passive '
@@ -406,6 +506,27 @@ def scenario_contract(spec: OffensiveDispelResistSpec) -> str:
             f'{PAIR_RUNS} runs (exact binomial): conformant false-fail {residual_text(risk["false_fail_pair"])}, '
             f'cross-arm false-pass at most {residual_text(risk["max_false_pass_pair"])} (target <= '
             f'{residual_text(spec.residual)}).')
+
+
+def cast_buff_contract(spec: OffensiveDispelResistSpec, buff_note: str, rates: dict, trials: dict,
+                       risk: dict) -> str:
+    power = '' if spec.cast_power is None else f' (the caster\'s power is set to {spec.cast_power} first)'
+    return (f'Dispel survival of a buff a real cast puts on the caster: a stationary passive hostile striker (creature '
+            f'{STRIKER_ENTRY}, spell_hit_bonus 100) casts {spec.dispel_spell} at the caster once per trial. Control: '
+            f'{trials[CONTROL]} trials/part before {spec.spell} is learned, the Magic buff {spec.control_buff} alone '
+            f'(applied with caster = caster before each trial), expected survive rate {rates[CONTROL]:.4f} (the '
+            f'dispel lands). Then {spec.spell} is learned (a real learn). Treatment: {trials[TREATMENT]} trials/part, '
+            f'each removing {spec.spell} and {spec.buff_spell}, resetting the cooldown of {spec.spell} and casting it '
+            f'at the caster afresh{power}, so every trial draws a new dispel candidate list; after '
+            f'{spec.gate_settle_ms} ms '
+            f'aura {spec.buff_spell} is read on the caster (it must be there), the dispel is cast and aura '
+            f'{spec.buff_spell}{buff_note} is read on the caster (judged, raw '
+            f'{spec.treatment_resist_pct:g}%, expected survive rate {rates[TREATMENT]:.4f}), and aura {spec.spell} is '
+            f'read beside it (recorded in the verdict, not judged). Pooled over {spec.parts} part(s); interior rates '
+            f'judged by Wilson 99% interval inside the G-20 band, clamped 0/1 rates by exact survival. Residual per '
+            f'counted pair of {PAIR_RUNS} runs (exact binomial): conformant false-fail '
+            f'{residual_text(risk["false_fail_pair"])}, cross-arm false-pass at most '
+            f'{residual_text(risk["max_false_pass_pair"])} (target <= {residual_text(spec.residual)}).')
 
 
 def undispellable_contract(spec: OffensiveDispelResistSpec, holder: str, buff_note: str, trials: dict,
@@ -490,6 +611,9 @@ def validate_spells(records: Records, spec: OffensiveDispelResistSpec):
                              f'Magic-dispellable (Dispel != 1)')
     elif dispel_of(records, spec.buff_spell) != DISPEL_MAGIC:
         raise ValueError(f'{spec.spell} {KIND} buff_spell {spec.buff_spell} is not Magic-dispellable (Dispel != 1)')
+    if spec.control_buff is not None and dispel_of(records, spec.control_buff) != DISPEL_MAGIC:
+        raise ValueError(f'{spec.spell} {KIND} control_buff {spec.control_buff} is not Magic-dispellable '
+                         f'(Dispel != 1)')
     if int(records.field('Spell', spec.dispel_spell, 'Effect[0]') or 0) != SPELL_EFFECT_DISPEL or \
             int(records.field('Spell', spec.dispel_spell, 'EffectMiscValue[0]') or 0) != DISPEL_MAGIC or \
             float(records.field('Spell', spec.dispel_spell, 'Speed') or 0) != 0.0:
@@ -529,6 +653,11 @@ def offensive_dispel_resist_scenario(class_file: dict,
               'rates': rates, 'trials': trials, 'minimum': minimum, 'gate_cast': spec.gate_cast}
     if spec.control_buff_spell is not None:
         common['control_buff_spell'] = spec.control_buff_spell
+    if spec.gate_renew_every is not None:
+        common['gate_renew_every'] = spec.gate_renew_every
+    if spec.cast_buff:
+        common['cast_aura'] = spec.spell
+        common['cast_buff_spell'] = spec.buff_spell
     rule = prose_rule(entry.quote, spec.spell)
     expectations = [
         Expectation(check_label(spec), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.buff_spell, None,
@@ -552,6 +681,15 @@ def arm_reads(run: Run, model: dict, arm: str) -> tuple[list[bool], str | None]:
             if (value == 0) != (want == 0):
                 state = 'absent' if want == 0 else 'present'
                 return [], f'{arm} gate aura {model["gate_cast"]} read {value:g} ({edge}), expected {state}'
+    if model.get('gate_renew_every') is not None and arm != GATE_OFF:
+        every, count = int(model['gate_renew_every']), int(model['trials'][arm])
+        for trial in range(every + 1, count + 1, every):
+            label = gate_label(prefix, arm, f'renewed before trial {trial}')
+            value = run.values.get(label)
+            if value is None:
+                return [], missing_measurement(run, label)
+            if value == 0:
+                return [], f'{arm} gate aura {model["gate_cast"]} read {value:g} after its renewal before trial {trial}'
     found = []
     for trial in range(1, int(model['trials'][arm]) + 1):
         label = read_label(prefix, arm, trial)
@@ -560,6 +698,22 @@ def arm_reads(run: Run, model: dict, arm: str) -> tuple[list[bool], str | None]:
             return [], missing_measurement(run, label)
         found.append(value > 0)
     return found, None
+
+
+def cast_observation(runs: list[Run], model: dict) -> dict | str:
+    present = trials = before = 0
+    for run in runs:
+        for trial in range(1, int(model['trials'][TREATMENT]) + 1):
+            values = []
+            for label in (cast_label(model['prefix'], trial), before_label(model['prefix'], trial)):
+                value = run.values.get(label)
+                if value is None:
+                    return missing_measurement(run, label)
+                values.append(value > 0)
+            trials += 1
+            present += values[0]
+            before += values[1]
+    return {'trials': trials, 'present': present, 'before': before}
 
 
 def worst(statuses: list[str]) -> str:
@@ -589,6 +743,19 @@ def offensive_dispel_resist_verdict(base: Verdict, runs: list[Run], model: dict)
         parts.append(f'{arm} survived {survived} of {trials} against {expected:.4f}: {status}, {why}')
     judged = model['arms'][-1]
     trials, survived = counts[judged]
+    if model.get('cast_aura') is not None:
+        observed = cast_observation(runs, model)
+        if isinstance(observed, str):
+            return replace(base, status='unmeasured', explanation=observed)
+        if observed['before'] < observed['trials']:
+            return replace(base, status='unmeasured',
+                           explanation=f'aura {model["cast_buff_spell"]} was on the caster before the dispel in '
+                                       f'{observed["before"]} of {observed["trials"]} '
+                                       f'treatment trials, so the cast did not put it there every time; '
+                                       f'{"; ".join(parts)}')
+        detail[TREATMENT_CAST] = observed
+        parts.append(f'the cast aura {model["cast_aura"]} was present in {observed["present"]} of '
+                     f'{observed["trials"]} treatment trials (recorded, not judged)')
     return replace(base, status=worst(statuses), measured=survived / trials if trials else None,
                    expected=float(rates[judged]), low=detail[judged]['low'], high=detail[judged]['high'],
                    detail={**detail, 'parts': len(runs)}, explanation='; '.join(parts))

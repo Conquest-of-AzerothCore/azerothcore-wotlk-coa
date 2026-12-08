@@ -4,7 +4,9 @@
 adds creatures `area1`, `area2`, ... beside the entry's dummy: copies of the dummy fixture, each at its distance from
 the caster. Setup casts keep the dummy as their target, so an area spell can strike a marked dummy and unmarked ones
 in the same cast; the entry reads one of them through
-`fields.target` (`dummy`, `area1`, ...). An entry needs the dummy in its scenario.
+`fields.target` (`dummy`, `area1`, ...). An entry needs the dummy in its scenario. A setup cast can be made at an area
+dummy with [`setup_cast_targets`](setup_cast_targets.md) and the trigger cast with
+[`trigger_at_area`](trigger_at_area.md) (ADR 1676, provisional).
 
 Named point: `fixtures` (the extra creatures).
 

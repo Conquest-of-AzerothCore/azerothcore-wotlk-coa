@@ -35,6 +35,10 @@ SPELL_AURA_DUMMY = 4
 DUMMY_POINTS_KEYS = frozenset({'spell', 'points_spell', 'effect', 'while_held'})
 SPELLMOD_MAX_AURA_STACKS = 31
 PER_STACK_CHANCE = 'per_stack_chance'
+PER_STACK_MODE = 'mode'
+PERCENT_OF_BASE = 'percent_of_base'
+PER_STACK_POINTS_KEYS = frozenset({'token', 'aura', 'added', 'source'})
+PER_STACK_PERCENT_KEYS = frozenset({PER_STACK_MODE, 'aura', 'effect', 'added', 'source'})
 EVENT_MINION = 'event_minion'
 MINION_LIFETIME = 'minion_lifetime_ms'
 MINION_LIFETIME_SOURCE = 'minion_lifetime_source'
@@ -537,7 +541,10 @@ def proc_chance(class_file: dict, entry: dict) -> float:
     if reduces_chance(entry):
         return event_chance(chance)
     chance = min(100.0, chance + modifier_points(class_file, entry)) if chance_modifiers(entry) else chance
-    if per_stack_chance(entry):
+    if percent_of_base(entry):
+        chance = min(100.0, chance * (1 + per_stack_points(class_file, entry) * per_stack_count(class_file, entry)
+                                      / 100))
+    elif per_stack_chance(entry):
         chance = min(100.0, chance + per_stack_points(class_file, entry) * per_stack_count(class_file, entry))
     return chance
 
@@ -547,8 +554,14 @@ def per_stack_chance(entry: dict) -> dict | None:
     if added is None:
         return None
     where = f'Proc {entry["aura"]} {PER_STACK_CHANCE}'
-    if not isinstance(added, dict) or set(added) != {'token', 'aura', 'added', 'source'} \
-            or not isinstance(added['token'], str) or not added['token'].strip() \
+    percent = isinstance(added, dict) and added.get(PER_STACK_MODE) is not None
+    if percent and (set(added) != PER_STACK_PERCENT_KEYS or added[PER_STACK_MODE] != PERCENT_OF_BASE
+                    or type(added['effect']) is not int or added['effect'] not in EFFECTS):
+        raise ValueError(f'{where} in mode {PERCENT_OF_BASE!r} is {{"mode", "aura", "effect", "added", "source"}}: '
+                         f'the stack aura, its percent SPELLMOD_CHANCE_OF_SUCCESS effect index, the whole stacks the '
+                         f'trigger adds before the roll and where that count comes from')
+    if not isinstance(added, dict) or (not percent and set(added) != PER_STACK_POINTS_KEYS) \
+            or (not percent and (not isinstance(added['token'], str) or not added['token'].strip())) \
             or type(added['aura']) is not int or added['aura'] <= 0 \
             or type(added['added']) is not int or added['added'] < 0 \
             or not isinstance(added['source'], str) or not added['source'].strip():
@@ -585,7 +598,38 @@ def per_stack_count(class_file: dict, entry: dict) -> int:
     return min(per_stack_held(entry) + added['added'], cap) if cap > 0 else per_stack_held(entry) + added['added']
 
 
+def percent_of_base(entry: dict) -> bool:
+    added = per_stack_chance(entry)
+    return added is not None and added.get(PER_STACK_MODE) == PERCENT_OF_BASE
+
+
+def per_stack_percent(class_file: dict, entry: dict) -> float:
+    from hits import effect_points
+    added = per_stack_chance(entry)
+    records = records_of(class_file)
+    aura, effect = added['aura'], added['effect']
+    where = f'Proc {entry["aura"]} {PER_STACK_CHANCE}: {aura} Effect[{effect}]'
+    applied = records.field('Spell', aura, f'EffectApplyAuraName[{effect}]')
+    modifier = records.field('Spell', aura, f'EffectMiscValue[{effect}]')
+    if applied != ADD_PCT_MODIFIER or modifier != SPELLMOD_CHANCE_OF_SUCCESS:
+        raise ValueError(f'{where} is aura {applied} on modifier {modifier}, not a percent SPELLMOD_CHANCE_OF_SUCCESS '
+                         f'modifier')
+    if records.field('Spell', aura, f'EffectRealPointsPerLevel[{effect}]') \
+            or records.field('Spell', aura, f'EffectDieSides[{effect}]') > 1:
+        raise ValueError(f'{where} scales with level or rolls dice; its points are not one DBC value')
+    same_family = records.field('Spell', aura, 'SpellFamilyName') == records.field('Spell', entry['aura'],
+                                                                                    'SpellFamilyName')
+    if not same_family or not any(records.field('Spell', aura, f'EffectSpellClassMask[{effect * 3 + word}]')
+                                  & records.field('Spell', entry['aura'], f'SpellFamilyFlags[{word}]')
+                                  for word in range(3)):
+        raise ValueError(f'{where} does not modify {entry["aura"]}: its class mask meets none of the proc aura\'s '
+                         f'family flags')
+    return float(effect_points(records, aura, effect, reference_caster(class_file).level))
+
+
 def per_stack_points(class_file: dict, entry: dict) -> float:
+    if percent_of_base(entry):
+        return per_stack_percent(class_file, entry)
     token = per_stack_chance(entry)['token']
     shown, _ = chance_source(entry)
     points = chance_of(read_tooltip(records_of(class_file).dbc, shown, reference_caster(class_file)).values, token,
@@ -598,12 +642,22 @@ def per_stack_points(class_file: dict, entry: dict) -> float:
 def per_stack_model(class_file: dict, entry: dict) -> dict:
     if not per_stack_chance(entry):
         return {}
+    if percent_of_base(entry):
+        added = per_stack_chance(entry)
+        return {PER_STACK_CHANCE: {PER_STACK_MODE: PERCENT_OF_BASE, 'aura': added['aura'], 'effect': added['effect'],
+                                   'stacks': per_stack_count(class_file, entry)}}
     return {PER_STACK_CHANCE: {'tooltip': chance_source(entry)[0], 'token': per_stack_chance(entry)['token'],
                                'stacks': per_stack_count(class_file, entry)}}
 
 
 def per_stack_rule(class_file: dict, entry: dict) -> str:
     added = per_stack_chance(entry)
+    if percent_of_base(entry):
+        return (f'; the expected chance is {entry["chance_token"]} times (1 + {per_stack_points(class_file, entry):g}% '
+                f'for each {added["aura"]} stack at the roll), the percent SPELLMOD_CHANCE_OF_SUCCESS of '
+                f'{added["aura"]} Effect[{added["effect"]}] multiplied by its stacks: {per_stack_held(entry)} held by '
+                f'attempt_auras plus {added["added"]} the trigger adds before the roll ({added["source"]}), capped at '
+                f'the StackAmount of {added["aura"]}, {per_stack_count(class_file, entry)} stacks in all')
     return (f'; the expected chance is {entry["chance_token"]} plus {added["token"]} for each {added["aura"]} stack '
             f'at the roll: {per_stack_held(entry)} held by attempt_auras plus {added["added"]} the trigger adds '
             f'before the roll ({added["source"]}), capped at the StackAmount of {added["aura"]}, '
