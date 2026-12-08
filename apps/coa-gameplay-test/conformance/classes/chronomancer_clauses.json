@@ -209,17 +209,28 @@
     "spell": 504602,
     "clause": "Casting Waves of Time now grants you Warped Reality for $504603d.",
     "labels": [
+      "504602 behaviour_metric_delta wr_grant",
+      "504602 behaviour_metric_delta wr_duration",
       "504602 spell_duration 504603 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 504602,
     "clause": "Allows you to cast Unmake and Melt Reality while moving for $504603d.",
     "labels": [
+      "504603 behaviour_metric_delta wr_unmake_moving",
+      "504603 behaviour_metric_delta wr_melt_moving",
+      "504603 behaviour_metric_delta wr_shard_control",
       "504602 spell_duration 504603 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 504886,
@@ -268,18 +279,24 @@
     "spell": 520043,
     "clause": "Expose an enemy's past for $d,",
     "labels": [
-      "520043 aura_duration_ms #0"
+      "520043 behaviour_cast_applies_aura duration",
+      "520043 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fC"
   },
   {
     "spell": 520043,
     "clause": "causing them to take $s1% more magic damage from you.",
     "labels": [
-      "520043 effect_value e0 #1",
-      "520043 aura_amount e0 #1"
+      "520043 behaviour_metric_delta damage_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fC"
   },
   {
     "spell": 520045,
@@ -315,17 +332,24 @@
     "spell": 520164,
     "clause": "Increases your haste by $s1%",
     "labels": [
-      "520164 effect_value e0 #0"
+      "520164 behaviour_metric_delta spell_haste",
+      "520164 behaviour_metric_delta melee_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fA"
   },
   {
     "spell": 520164,
     "clause": "and reduces your spell pushback suffered from damaging attacks by $s3%.",
     "labels": [
-      "520164 effect_value e2 #1"
+      "520164 behaviour_metric_delta pushback"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fA"
   },
   {
     "spell": 520166,
@@ -444,9 +468,12 @@
     "spell": 520780,
     "clause": "Reduces the duration of disease effects by $s1%.",
     "labels": [
-      "520780 effect_value e0 #0"
+      "520780 behaviour_duration_ratio"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fA"
   },
   {
     "spell": 520800,
@@ -488,17 +515,24 @@
     "spell": 520874,
     "clause": "Increases your haste by $s1%",
     "labels": [
-      "520874 effect_value e0 #0"
+      "520874 behaviour_metric_delta spell_haste",
+      "520874 behaviour_metric_delta melee_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fA"
   },
   {
     "spell": 520874,
     "clause": "and reduces your spell pushback suffered from damaging attacks by $s3%.",
     "labels": [
-      "520874 effect_value e2 #1"
+      "520874 behaviour_metric_delta pushback"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fA"
   },
   {
     "spell": 520875,
@@ -531,9 +565,14 @@
     "spell": 520923,
     "clause": "Increases the effectiveness of your Wisdom spells by $s1%.",
     "labels": [
-      "520923 effect_value e0 #0"
+      "520923 behaviour_metric_delta int_boost",
+      "520923 behaviour_metric_delta spirit_boost",
+      "520923 behaviour_metric_delta spill_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fA"
   },
   {
     "spell": 524853,
@@ -582,9 +621,14 @@
     "spell": 524856,
     "clause": "Increases the effectiveness of your Accelerate and Decelerate spells by $s1%.",
     "labels": [
-      "524856 effect_value e0 #0"
+      "524856 behaviour_metric_delta hands_decel_damage",
+      "524856 behaviour_metric_delta hands_decel_heal",
+      "524856 behaviour_metric_delta hands_accel_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fC"
   },
   {
     "spell": 524945,
@@ -723,6 +767,7 @@
     "spell": 560528,
     "clause": "Increases all damage dealt by party and raid members by $s1%.",
     "labels": [
+      "560528 behaviour_hit_ratio party_damage",
       "560528 effect_value e0 #0"
     ],
     "kind": "claim",
@@ -735,12 +780,19 @@
       "ruling": null,
       "spell": 560528,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 560528,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
+    "labels": [
+      "560528 behaviour_group_stack_cap",
+      "560528 behaviour_hit_ratio partner_alone",
+      "560528 behaviour_hit_ratio stack_cap"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -751,7 +803,10 @@
       "ruling": null,
       "spell": 560528,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 560528,
@@ -814,10 +869,16 @@
     "spell": 560948,
     "clause": "Every 10th instance of your damage dealt or healing now gives you ${$592010m1+$592010ppl1} increased spell power for $592010d.",
     "labels": [
-      "560948 effect_value 592010e0 #0",
-      "560948 spell_duration 592010 #1"
+      "560948 behaviour_metric_delta nine_counter",
+      "560948 behaviour_metric_delta nine_none",
+      "560948 behaviour_metric_delta ten_buff",
+      "560948 behaviour_metric_delta ten_counter",
+      "560948 behaviour_metric_delta ten_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fE"
   },
   {
     "spell": 560949,
@@ -918,27 +979,38 @@
     "spell": 572395,
     "clause": "Share Nozdormu's Wisdom with an allied player, increasing their Intellect by $s1 for $d.",
     "labels": [
-      "572395 effect_value e0 #0",
-      "572395 aura_amount e0 #0",
-      "572395 aura_duration_ms #1"
+      "572395 behaviour_metric_delta int_ally",
+      "572395 behaviour_cast_applies_aura duration",
+      "572395 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fB"
   },
   {
     "spell": 572395,
     "clause": "Only one Wisdom per Chronomancer can be active.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572395 behaviour_exclusivity"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fB"
   },
   {
     "spell": 572396,
     "clause": "Share Nozdormu's Wisdom with all party and raid members, increasing their Intellect by $s1 for $d.",
     "labels": [
-      "572396 effect_value e0 #0",
-      "572396 aura_amount e0 #0",
-      "572396 aura_duration_ms #1"
+      "572396 behaviour_metric_delta int_group",
+      "572396 behaviour_cast_applies_aura duration",
+      "572396 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fB"
   },
   {
     "spell": 572527,
@@ -952,52 +1024,73 @@
     "spell": 572631,
     "clause": "Grant a party or raid member a moment of reprieve, reducing their total threat by $578274s1% every $t1 sec for $d.",
     "labels": [
-      "572631 effect_value 578274e0 #0",
-      "572631 aura_amplitude_ms #1",
-      "572631 aura_duration_ms #2"
+      "572631 behaviour_metric_ratio_delta before_tick",
+      "572631 behaviour_metric_ratio_delta one_tick",
+      "572631 behaviour_metric_ratio_delta period",
+      "572631 behaviour_metric_ratio_delta ally",
+      "572631 behaviour_metric_ratio_delta ally_caster_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fB"
   },
   {
     "spell": 572632,
     "clause": "Decelerates magic used against the targeted party member.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572632 behaviour_metric_delta damage",
+      "572632 behaviour_metric_delta healing"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fC"
   },
   {
     "spell": 572632,
     "clause": "Reduces all spell damage taken by $S1%",
     "labels": [
-      "572632 effect_value e0 #0",
-      "572632 aura_amount e0 #0"
+      "572632 behaviour_metric_delta damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fC"
   },
   {
     "spell": 572632,
     "clause": "and reduces all healing taken by $S2%.",
     "labels": [
-      "572632 effect_value e1 #1",
-      "572632 aura_amount e1 #1"
+      "572632 behaviour_metric_delta healing"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fC"
   },
   {
     "spell": 572632,
     "clause": "Lasts $d.",
     "labels": [
-      "572632 aura_duration_ms #2"
+      "572632 behaviour_cast_applies_aura duration",
+      "572632 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fC"
   },
   {
     "spell": 572635,
     "clause": "Accelerates magic used against the targeted party member, increasing damage taken from spells by up to $s1",
     "labels": [
-      "572635 effect_value e0 #0",
-      "572635 aura_amount e0 #0"
+      "572635 behaviour_metric_delta damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fC"
   },
   {
     "spell": 572635,
@@ -1012,9 +1105,13 @@
     "spell": 572635,
     "clause": "Lasts $d.",
     "labels": [
-      "572635 aura_duration_ms #2"
+      "572635 behaviour_cast_applies_aura duration",
+      "572635 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fC"
   },
   {
     "spell": 572722,
@@ -1035,18 +1132,26 @@
     "spell": 572771,
     "clause": "Damage dealt by Melt Reality now also reduces the target's primary attributes by $572851s2% for $/1000;s1 sec,",
     "labels": [
+      "572771 behaviour_metric_delta mm_first",
       "572771 effect_value 572851e1 #0",
       "572771 effect_value e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 572771,
     "clause": "stacking $572851u times.",
     "labels": [
+      "572771 behaviour_metric_delta mm_cap",
       "572771 max_stacks 572851 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 574308,
@@ -1075,17 +1180,23 @@
     "spell": 574309,
     "clause": "Reduces the cast time of $?s804478[Artificer's Wand][Unmake] by $s2%",
     "labels": [
-      "574309 effect_value e1 #0"
+      "574309 behaviour_metric_delta unmake_cast"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fD"
   },
   {
     "spell": 574309,
     "clause": "and reduces the mana cost of your instant spells by $s1%.",
     "labels": [
-      "574309 effect_value e0 #1"
+      "574309 behaviour_metric_delta instant_cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fD"
   },
   {
     "spell": 574310,
@@ -1106,17 +1217,27 @@
     "spell": 574312,
     "clause": "Increases the effectiveness of your Temporal Resilience, Temporal Swiftness, and Temporal Restoration spells by $s1%",
     "labels": [
-      "574312 effect_value e0 #0"
+      "574312 behaviour_metric_delta armor",
+      "574312 behaviour_metric_delta haste_rating",
+      "574312 behaviour_metric_delta regen_spirit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fD"
   },
   {
     "spell": 574312,
     "clause": "and reduces their mana costs by $s2%.",
     "labels": [
-      "574312 effect_value e1 #1"
+      "574312 behaviour_metric_delta cost_536263",
+      "574312 behaviour_metric_delta cost_680390",
+      "574312 behaviour_metric_delta cost_680456"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fD"
   },
   {
     "spell": 574362,
@@ -1198,18 +1319,24 @@
     "spell": 680307,
     "clause": "Empowers nearby party and raid members, increasing their Spirit by $s1.",
     "labels": [
-      "680307 effect_value e0 #0",
-      "680307 aura_amount e0 #0"
+      "680307 behaviour_metric_delta spirit_group"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fB"
   },
   {
     "spell": 680307,
     "clause": "Lasts $d.",
     "labels": [
-      "680307 aura_duration_ms #1"
+      "680307 behaviour_cast_applies_aura duration",
+      "680307 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fB"
   },
   {
     "spell": 680373,
@@ -1229,18 +1356,24 @@
     "spell": 536263,
     "clause": "Surround yourself with temporal magic for $d,",
     "labels": [
-      "536263 aura_duration_ms #0"
+      "536263 behaviour_cast_applies_aura duration",
+      "536263 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fE"
   },
   {
     "spell": 536263,
     "clause": "increasing your Armor by ${$m1+0}.",
     "labels": [
-      "536263 effect_value e0 #1",
-      "536263 aura_amount e0 #1"
+      "536263 behaviour_metric_delta armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fE"
   },
   {
     "spell": 536263,
@@ -1255,18 +1388,24 @@
     "spell": 680390,
     "clause": "Surround yourself with bronze magic for $d,",
     "labels": [
-      "680390 aura_duration_ms #0"
+      "680390 behaviour_cast_applies_aura duration",
+      "680390 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fE"
   },
   {
     "spell": 680390,
     "clause": "increasing your spell haste by $s1% of your Spirit",
     "labels": [
-      "680390 effect_value e0 #1",
-      "680390 aura_amount e0 #1"
+      "680390 behaviour_metric_delta haste_rating"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fE"
   },
   {
     "spell": 680390,
@@ -1281,9 +1420,13 @@
     "spell": 680456,
     "clause": "Surround yourself with restorative magic for $d,",
     "labels": [
-      "680456 aura_duration_ms #0"
+      "680456 behaviour_cast_applies_aura duration",
+      "680456 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fE"
   },
   {
     "spell": 680456,
@@ -1298,10 +1441,12 @@
     "spell": 680456,
     "clause": "and increases your mana regeneration by $s1% of your Spirit.",
     "labels": [
-      "680456 effect_value e0 #2",
-      "680456 aura_amount e0 #2"
+      "680456 behaviour_metric_delta regen_spirit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fE"
   },
   {
     "spell": 680808,
@@ -1329,17 +1474,27 @@
     "spell": 680946,
     "clause": "Casting Melt Reality now causes your next Unmake or Reverse Wound within $680947d to become instant",
     "labels": [
+      "680946 behaviour_metric_delta pd_grant",
+      "680946 behaviour_metric_delta pd_instant",
+      "680946 behaviour_metric_delta pd_consumed",
       "680946 spell_duration 680947 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 680946,
     "clause": "and cost $680947s1% less mana.",
     "labels": [
+      "680946 behaviour_metric_delta pd_cost",
       "680946 effect_value 680947e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 680971,
@@ -1361,16 +1516,29 @@
   {
     "spell": 680971,
     "clause": "Gaining stacks does not extend the duration of the spell.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680971 behaviour_metric_delta no_extend",
+      "680971 behaviour_metric_delta stack_gain"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 704487,
     "clause": "Casting Melt Reality now causes your Timerend and Unmake's periodic damage to benefit from haste for $503903d.",
     "labels": [
+      "704487 behaviour_metric_delta gift_grant",
+      "704487 behaviour_metric_delta gift_duration",
+      "704487 behaviour_metric_delta gift_timerend_interval",
+      "704487 behaviour_metric_delta gift_unmake_interval",
       "704487 spell_duration 503903 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 704488,
@@ -1446,18 +1614,27 @@
     "spell": 706046,
     "clause": "Your Decomposition now deals $s1% more damage",
     "labels": [
+      "706046 behaviour_metric_delta me_damage",
       "706046 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 706046,
     "clause": "and applies Magic Erosion to the target, increasing attackers chance to hit the target with spells by $570060s1% for $570060d.",
     "labels": [
+      "706046 behaviour_metric_delta me_applies",
+      "706046 behaviour_metric_delta me_duration",
       "706046 effect_value 570060e0 #1",
       "706046 spell_duration 570060 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 706053,
@@ -1564,9 +1741,12 @@
     "spell": 706085,
     "clause": "Allows $s1% of your mana regeneration to continue while in combat.",
     "labels": [
-      "706085 effect_value e0 #0"
+      "706085 behaviour_metric_delta regen_in_combat"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fC"
   },
   {
     "spell": 706096,
@@ -1763,17 +1943,26 @@
   {
     "spell": 707430,
     "clause": "Transforms your Wand of Time into Timerend.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707430 behaviour_metric_delta transform"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 707430,
     "clause": "Rend the fabric of time, dealing $o1 Chromatic Damage over $d.",
     "labels": [
-      "707430 effect_value #0",
+      "572578 behaviour_metric_delta timerend_total",
+      "572578 behaviour_metric_delta timerend_ticks",
       "707430 spell_duration 572578 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 707430,
@@ -1795,17 +1984,25 @@
     "spell": 707553,
     "clause": "Reduces the cooldown of Timerend by $/1000;s2 sec",
     "labels": [
+      "707553 behaviour_metric_delta dt_cooldown",
       "707553 effect_value e1 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 707553,
     "clause": "and increases the duration of Decomposition by $/1000;s1 sec.",
     "labels": [
+      "707553 behaviour_metric_delta dt_decomp",
       "707553 effect_value e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 707555,
@@ -1825,9 +2022,13 @@
     "spell": 707556,
     "clause": "Reduces the cost of your spells by $s2%",
     "labels": [
+      "707556 behaviour_metric_delta ws_cost_r1",
       "707556 effect_value e1 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 707556,
@@ -1849,9 +2050,12 @@
     "spell": 707656,
     "clause": "Casting Hasten now also always reduces the cast time of your healing spells by an additional $712454s1%.",
     "labels": [
-      "707656 effect_value 712454e0 #0"
+      "707656 behaviour_metric_delta heal_cast_time"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fD"
   },
   {
     "spell": 707657,
@@ -1865,9 +2069,12 @@
     "spell": 707828,
     "clause": "Allows $s1% of your mana regeneration to continue while in combat.",
     "labels": [
-      "707828 effect_value e0 #0"
+      "707828 behaviour_metric_delta regen_in_combat"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fC"
   },
   {
     "spell": 707829,
@@ -1881,9 +2088,13 @@
     "spell": 707830,
     "clause": "Reduces the cost of your spells by $s2%",
     "labels": [
+      "707830 behaviour_metric_delta ws_cost_r2",
       "707830 effect_value e1 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 707830,
@@ -2141,18 +2352,26 @@
     "spell": 801304,
     "clause": "Hasten time for an ally, increasing movement speed and haste by $s1%$?s706107[ and granting them a $803382h% chance when they deal damage to strike the target an additional time equal to $803382s1% of the damage dealt][].",
     "labels": [
-      "801304 effect_value e0 #0",
-      "801304 aura_amount e0 #0"
+      "801304 behaviour_metric_delta run_speed",
+      "801304 behaviour_metric_delta spell_haste",
+      "801304 behaviour_metric_delta melee_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fD"
   },
   {
     "spell": 801304,
     "clause": "Lasts $d.",
     "labels": [
-      "801304 aura_duration_ms #1"
+      "801304 behaviour_cast_applies_aura duration",
+      "801304 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fD"
   },
   {
     "spell": 801304,
@@ -2164,24 +2383,35 @@
     "spell": 802829,
     "clause": "Share Chromie's wisdom with an allied player, increasing their Spirit by $s1.",
     "labels": [
-      "802829 effect_value e0 #0",
-      "802829 aura_amount e0 #0"
+      "802829 behaviour_metric_delta spirit_ally"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fB"
   },
   {
     "spell": 802829,
     "clause": "Lasts $d.",
     "labels": [
-      "802829 aura_duration_ms #1"
+      "802829 behaviour_cast_applies_aura duration",
+      "802829 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fB"
   },
   {
     "spell": 802829,
     "clause": "Only one Wisdom per Chronomancer can be active.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802829 behaviour_exclusivity"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fB"
   },
   {
     "spell": 803897,
@@ -2236,10 +2466,14 @@
     "spell": 574345,
     "clause": "Unmake an enemy, dealing ${$m1+0+$SP*0.12+($d*1000/$t1)*($m1+0+$SP*0.12)} Chromatic Damage over $d.",
     "labels": [
-      "574345 effect_value #0",
-      "574345 aura_duration_ms #1"
+      "574345 behaviour_metric_delta unmake_total",
+      "574345 behaviour_metric_delta unmake_total_sp",
+      "574345 behaviour_metric_delta unmake_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 804435,
@@ -2615,9 +2849,13 @@
     "spell": 805854,
     "clause": "Increases the tick rate of Melt Reality by $s1%.",
     "labels": [
+      "805854 behaviour_metric_delta crown_period",
       "805854 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 806162,
@@ -2977,9 +3215,12 @@
     "spell": 806300,
     "clause": "Increases your Spirit by $s2%.",
     "labels": [
-      "806300 effect_value e1 #0"
+      "806300 behaviour_metric_delta spirit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fD"
   },
   {
     "spell": 806301,
@@ -3091,18 +3332,28 @@
     "spell": 572835,
     "clause": "Melt the target's reality, dealing $o1 Chromatic Damage over $d.",
     "labels": [
-      "572835 effect_value #0",
-      "572835 aura_duration_ms #1"
+      "572835 behaviour_metric_delta melt_duration",
+      "572835 behaviour_metric_delta melt_ticks",
+      "572835 effect_value #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 572835,
     "clause": "While active, periodic damage dealt to the target is replicated for $504727s1% of the value to all enemies near them.",
     "labels": [
+      "572835 behaviour_metric_delta repl_tick",
+      "572835 behaviour_metric_delta repl_timerend",
+      "572835 behaviour_metric_delta repl_direct",
       "572835 effect_value 504727e0 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 572835,
@@ -3292,9 +3543,12 @@
     "spell": 807893,
     "clause": "Increases your Spirit by $s2%.",
     "labels": [
-      "807893 effect_value e1 #0"
+      "807893 behaviour_metric_delta spirit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fD"
   },
   {
     "spell": 807894,
