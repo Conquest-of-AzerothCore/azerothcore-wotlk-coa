@@ -192,7 +192,8 @@ std::pair<uint8, uint64> BankMoneyOwner(Player* player, Tree const& step)
 {
     std::string const kind = step.get<std::string>("bank_kind");
     Require(kind == "personal" || kind == "realm", "bank_kind must be personal or realm");
-    uint8 const ownerKind = kind == "realm" ? uint8(AscensionPersonalBank::REALM) : uint8(AscensionPersonalBank::PERSONAL);
+    uint8 const ownerKind =
+        kind == "realm" ? uint8(AscensionPersonalBank::REALM) : uint8(AscensionPersonalBank::PERSONAL);
     uint64 const owner = ownerKind == AscensionPersonalBank::REALM ? uint64(player->GetSession()->GetAccountId())
                                                                   : uint64(player->GetGUID().GetCounter());
     return {ownerKind, step.get<uint64>("owner_id", owner)};
@@ -7678,6 +7679,23 @@ private:
             Require(wanted != 0, "mail_has_item needs the item to look for");
             return found ? 1.0 : 0.0;
         }
+        if (metric == "mail_money" || metric == "mail_min_expire_days")
+        {
+            uint64 money = 0;
+            std::optional<int64> minExpireDays;
+            int64 const now = int64(GameTime::GetGameTime().count());
+            for (Mail* mail : player->GetMails())
+            {
+                if (!mail->money)
+                    continue;
+                money += mail->money;
+                int64 const days = (int64(mail->expire_time) - now + DAY - 1) / DAY;
+                minExpireDays = minExpireDays ? std::min(*minExpireDays, days) : days;
+            }
+            if (metric == "mail_money")
+                return double(money);
+            return double(minExpireDays.value_or(0));
+        }
         if (metric == "cache_token_count" || metric == "cache_token_stage" ||
             metric == "cache_token_present")
         {
@@ -9721,6 +9739,15 @@ private:
                 CharacterDatabase.DirectExecute(
                     "DELETE FROM mod_ascension_bank_money WHERE owner_kind = {} AND owner_id = {}", ownerKind, owner);
             record.put("result", Acore::StringFormat("owner kind {} id {} holds {} copper", ownerKind, owner, copper));
+        }
+        else if (action == "personal_bank_refund")
+        {
+            for (auto const& fixtureActor : _actors)
+                if (Player* fixture = fixtureActor.second.session ? fixtureActor.second.session->GetPlayer() : nullptr)
+                    CharacterDatabase.DirectExecute("UPDATE characters SET level = {} WHERE guid = {}",
+                        fixture->GetLevel(), fixture->GetGUID().GetCounter());
+            uint32 const refunded = AscensionPersonalBank::RefundStoredMoney();
+            record.put("result", Acore::StringFormat("{} bank rows refunded", refunded));
         }
         else if (action == "personal_bank_open" || action == "personal_bank_swap" ||
                  action == "personal_bank_deposit_money")

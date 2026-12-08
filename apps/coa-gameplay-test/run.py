@@ -131,7 +131,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'pool_variant_count', 'pool_retired_item_count', 'pool_row_count', 'pool_item_present',
     'cache_token_count', 'cache_token_stage', 'cache_token_present',
     'free_inventory_slots', 'mail_count', 'mail_item_count', 'mail_has_item', 'chat_log_rows', 'chat_log_dropped',
-    'economy_log_rows', 'economy_log_queued',
+    'economy_log_rows', 'economy_log_queued', 'mail_money', 'mail_min_expire_days',
     'account_character_count', 'account_other_item_count', 'account_other_bank_item_count',
     'personal_bank_money', 'personal_bank_money_row',
     'account_other_mail_count', 'account_other_foreign_mail_count', 'account_other_at_login_flag',
@@ -405,6 +405,7 @@ ACTIONS = {
     'personal_bank_open': ({'actor', 'entry'}, {'actor', 'entry'}),
     'personal_bank_deposit_money': ({'actor', 'entry', 'copper'}, {'actor', 'entry', 'copper'}),
     'personal_bank_store_money': ({'actor', 'bank_kind', 'copper'}, {'actor', 'bank_kind', 'copper', 'owner_id'}),
+    'personal_bank_refund': ({'actor'}, {'actor'}),
     'personal_bank_swap': ({'actor', 'entry', 'direction'},
                            {'actor', 'entry', 'direction', 'item', 'slot', 'count', 'inventory_slot'}),
     'binder_activate': ({'actor'}, {'actor', 'target', 'owner', 'entry'}),
@@ -1251,6 +1252,8 @@ def validate(scenario, clock=REAL_CLOCK):
             require(step['actor'] in player_ids, f'{where}: {action} needs a player')
             number(step['entry'], f'{where}.entry', 1, 2**32 - 1, True)
             number(step['copper'], f'{where}.copper', 0, 2**32 - 1, True)
+        if action == 'personal_bank_refund':
+            require(step['actor'] in player_ids, f'{where}: {action} needs a player')
         if action == 'personal_bank_store_money':
             require(step['actor'] in player_ids, f'{where}: {action} needs a player')
             require(step['bank_kind'] in {'personal', 'realm'}, f'{where}: bank_kind must be personal or realm')

@@ -14,6 +14,8 @@
 #include "ItemScript.h"
 #include "LocalLevelScaling.h"
 #include "Log.h"
+#include "Mail.h"
+#include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Opcodes.h"
 #include "Player.h"
@@ -1283,10 +1285,73 @@ bool AddTab(Player* player, uint8 kind)
     CharacterDatabase.CommitTransaction(trans);
     return true;
 }
+
+uint32 RefundStoredMoney()
+{
+    QueryResult rows = CharacterDatabase.Query(
+        "SELECT b.owner_kind, b.owner_id, b.money, COALESCE(NULLIF(c.account, 0), c.deleteInfos_Account, 0) "
+        "FROM mod_ascension_bank_money b LEFT JOIN characters c ON b.owner_kind = {} AND c.guid = b.owner_id "
+        "WHERE b.money > 0", OWNER_CHARACTER);
+    if (!rows)
+        return 0;
+
+    uint32 refunded = 0;
+    do
+    {
+        Field* fields = rows->Fetch();
+        uint8 const ownerKind = fields[0].Get<uint8>();
+        uint64 const ownerId = fields[1].Get<uint64>();
+        uint64 const money = fields[2].Get<uint64>();
+        uint64 const account = ownerKind == OWNER_REALM ? ownerId : fields[3].Get<uint64>();
+        QueryResult recipient = account ? CharacterDatabase.Query(
+            "SELECT guid FROM characters WHERE account = {} ORDER BY level DESC, logout_time DESC, guid ASC LIMIT 1",
+            account) : nullptr;
+        if (!recipient)
+        {
+            LOG_WARN("coa", "Bank gold kept for owner kind {} id {} ({} copper): no living character to mail it to",
+                ownerKind, ownerId, money);
+            continue;
+        }
+
+        ObjectGuid::LowType const guid = recipient->Fetch()[0].Get<uint32>();
+        char const* body = ownerKind == OWNER_REALM
+            ? "The Realm Bank no longer stores gold. Here is the gold that was in it."
+            : "The Personal Bank no longer stores gold. Here is the gold that was in it.";
+        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
+        for (uint64 left = money; left > 0;)
+        {
+            uint32 const part = uint32(std::min<uint64>(left, MAX_MONEY_AMOUNT));
+            MailDraft("Bank gold returned", body)
+                .AddMoney(part)
+                .SendMailTo(trans, MailReceiver(ObjectAccessor::FindPlayerByLowGUID(guid), guid),
+                    MailSender(MAIL_NORMAL, 0, MAIL_STATIONERY_GM), MAIL_CHECK_MASK_NONE, 0, 365);
+            left -= part;
+        }
+        trans->Append("DELETE FROM mod_ascension_bank_money WHERE owner_kind = {} AND owner_id = {}",
+            ownerKind, ownerId);
+        CharacterDatabase.DirectCommitTransaction(trans);
+        LOG_INFO("coa", "Bank gold returned: owner kind {} id {}, {} copper mailed to character {}", ownerKind, ownerId,
+            money, guid);
+        ++refunded;
+    } while (rows->NextRow());
+    return refunded;
+}
 }
 
 namespace
 {
+class AscensionPersonalBankGoldRefund : public WorldScript
+{
+public:
+    AscensionPersonalBankGoldRefund() : WorldScript("AscensionPersonalBankGoldRefund", {WORLDHOOK_ON_STARTUP}) { }
+
+    void OnStartup() override
+    {
+        if (uint32 const refunded = AscensionPersonalBank::RefundStoredMoney())
+            LOG_INFO("coa", "Bank gold returned by mail for {} bank rows", refunded);
+    }
+};
+
 class AscensionPersonalBankPlayerScript : public PlayerScript
 {
 public:
@@ -1352,6 +1417,7 @@ public:
 
 void AddSC_AscensionPersonalBank()
 {
+    new AscensionPersonalBankGoldRefund();
     new AscensionPersonalBankPlayerScript();
     new item_ascension_bank_tab_voucher();
 }

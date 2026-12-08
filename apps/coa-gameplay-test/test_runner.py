@@ -756,11 +756,18 @@ class RunnerTests(unittest.TestCase):
             {'action': 'personal_bank_deposit_money', 'actor': 'caster', 'entry': 475001, 'copper': 5000},
             {'action': 'assert', 'actor': 'caster', 'metric': 'personal_bank_money', 'bank_kind': 'personal',
              'equals': 0},
+            {'action': 'personal_bank_refund', 'actor': 'caster'},
+            {'action': 'assert', 'actor': 'caster', 'metric': 'mail_money', 'equals': 0},
+            {'action': 'assert', 'actor': 'caster', 'metric': 'mail_min_expire_days', 'min': 364},
         ]
         self.assertIs(run.validate(scenario), scenario)
-        for index, key, value in ((-3, 'bank_kind', 'guild'), (-3, 'copper', -1), (-3, 'owner_id', 0),
-                                  (-2, 'copper', -1), (-2, 'copper', 2**32), (-2, 'entry', None),
-                                  (-1, 'bank_kind', 'guild'), (-1, 'bank_kind', None)):
+        refund = copy.deepcopy(scenario)
+        refund['steps'][-3]['actor'] = 'absent'
+        with self.assertRaises(ValueError):
+            run.validate(refund)
+        for index, key, value in ((-6, 'bank_kind', 'guild'), (-6, 'copper', -1), (-6, 'owner_id', 0),
+                                  (-5, 'copper', -1), (-5, 'copper', 2**32), (-5, 'entry', None),
+                                  (-4, 'bank_kind', 'guild'), (-4, 'bank_kind', None)):
             invalid = copy.deepcopy(scenario)
             if value is None:
                 del invalid['steps'][index][key]
