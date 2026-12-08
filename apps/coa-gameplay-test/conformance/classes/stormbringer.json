@@ -21499,6 +21499,218 @@
         "amount": 20000,
         "hit_arm": true
       }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (the next damage of the Air Elemental strikes the enemy once)",
+      "variant": "strike_once",
+      "label_suffix": "strike_once",
+      "quote": "Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy,",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807133,
+        "target": "dummy",
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "807133 Effect[0] SCHOOL_DAMAGE at the victim, cast by the pet when its next damage consumes 807134 (ADR 0013); over 6000 ms of pet attacks (several hits) exactly one strike: the marker is consumed once."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (allies gain 30% movement speed)",
+      "variant": "speed_ally",
+      "label_suffix": "speed_ally",
+      "quote": "and increasing the movement speed of all nearby allies by $807131s1% for $807131d.",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0.002,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "wait_ms": 1000,
+      "dummy_distance": 8,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "807133 Effect[1] TRIGGER_SPELL 807131: APPLY_AREA_AURA_RAID MOD_INCREASE_SPEED, BasePoints 29 + 1 = 30% on the pet's raid within EffectRadiusIndex 10; DurationIndex 8. The ally's run speed rate reads 1.30 after the strike."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (the Air Elemental holds the Skyfall marker 807134 before its next damage)",
+      "variant": "marker_armed",
+      "label_suffix": "marker_armed",
+      "quote": "Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy,",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 807134
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 300,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "804830 Effect[0] FORCE_CAST 807134 on the pet (TARGET_UNIT_PET); 807134 is aura 42 PROC_TRIGGER_SPELL -> 807133, DurationIndex 31 (8000 ms), ProcFlags 0: read 300 ms after the cast with a 100 ms attack window, before the pet's first hit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (the Air Elemental's next damage consumes the Skyfall marker 807134)",
+      "variant": "marker_consumed",
+      "label_suffix": "marker_consumed",
+      "quote": "Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy,",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 807134
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 300,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "The pet's next damage (Invigoration proc 806020 on the Air Elemental) removes 807134 and casts 807133 at the victim (ADR 0013): after 6000 ms of pet attacks the marker is gone. Pair with marker_armed (1 before the first hit)."
     }
   ],
   "player_observations": [],

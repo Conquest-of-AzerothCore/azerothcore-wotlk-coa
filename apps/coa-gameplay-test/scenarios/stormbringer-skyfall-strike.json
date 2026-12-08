@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "name": "Stormbringer: Skyfall's marker makes the Air Elemental's next damage strike once and speed allies",
+  "contract": "Skyfall 804830 reads \"Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy, dealing ${$807133m1+$807133ppl1+$spa*1} Nature damage and increasing the movement speed of all nearby allies by $807131s1% for $807131d.\" Spell.dbc: 804830 Effect[0] FORCE_CAST 807134 at TARGET_UNIT_PET; 807134 is aura 42 PROC_TRIGGER_SPELL -> 807133 with ProcFlags 0 and DurationIndex 31 (8000 ms); 807133 is SCHOOL_DAMAGE (SchoolMask Arcane) plus TRIGGER_SPELL 807131, an APPLY_AREA_AURA_RAID MOD_INCREASE_SPEED of BasePoints 29 + 1 = 30% on its caster's raid. With ProcFlags 0 and no spell_proc row the marker never procs (lot P fix note 01: the marker stayed on the pet after 6 s of pet hits, 0 strikes, ally speed 1.0). The fix (ADR 0013) gives 807134 the route of the Flurry marker 807465: the Air Elemental's Invigoration proc 806020, which fires on each of its damaging hits, removes 807134 and has the pet cast 807133 at the victim. The scenario reads the marker before and after, exactly one strike over a 6 s attack window, the grouped ally's run speed at 1.30, and no second strike over a further 6 s of pet hits without a marker. The strike's damage amount is recorded as an observation only (its spell-power term is a separate item).",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "sb",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 16,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "sb",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 8.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "sb",
+      "spell": 804019
+    },
+    {
+      "action": "cast",
+      "actor": "sb",
+      "spell": 804019,
+      "target": "sb"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Air Elemental 500941 is summoned",
+      "actor": "sb",
+      "metric": "pet_entry",
+      "equals": 500941,
+      "within_ms": 24000
+    },
+    {
+      "action": "wait",
+      "label": "Let the pet settle",
+      "ms": 1000
+    },
+    {
+      "action": "pet_stance",
+      "actor": "sb",
+      "stance": 0
+    },
+    {
+      "action": "group",
+      "actor": "sb",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "sb",
+      "spell": 804830
+    },
+    {
+      "action": "select",
+      "actor": "sb",
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 573249,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "BASELINE: the pet holds no Skyfall marker 807134",
+      "actor": "sb",
+      "metric": "pet_aura_stacks",
+      "spell": 807134,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "BASELINE: the ally runs at the normal rate",
+      "actor": "ally",
+      "metric": "run_speed_rate",
+      "min": 0.998,
+      "max": 1.002
+    },
+    {
+      "action": "cast",
+      "actor": "sb",
+      "spell": 804830,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "NATIVE: Skyfall 804830 forces the pet to cast its marker 807134 (Effect[0] FORCE_CAST, TARGET_UNIT_PET)",
+      "actor": "sb",
+      "metric": "pet_aura_stacks",
+      "spell": 807134,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Skyfall strike 807133 before the pet deals damage",
+      "actor": "sb",
+      "metric": "spell_damage_count",
+      "spell": 807133,
+      "target": "dummy",
+      "pet": true,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Pet damage before its attack window",
+      "actor": "sb",
+      "metric": "owned_creature_damage_total",
+      "entry": 500941,
+      "save_as": "pet_before"
+    },
+    {
+      "action": "pet_stance",
+      "actor": "sb",
+      "stance": 0
+    },
+    {
+      "action": "attack",
+      "actor": "sb",
+      "target": "dummy",
+      "pet": true
+    },
+    {
+      "action": "wait",
+      "label": "The pet attacks the dummy",
+      "ms": 6000
+    },
+    {
+      "action": "pet_stance",
+      "actor": "sb",
+      "stance": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pet dealt damage in the window",
+      "actor": "sb",
+      "metric": "owned_creature_damage_total",
+      "entry": 500941,
+      "relative_to": "pet_before",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pet's next damage strikes the enemy once with Skyfall 807133",
+      "actor": "sb",
+      "metric": "spell_damage_count",
+      "spell": 807133,
+      "target": "dummy",
+      "pet": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the strike consumed the marker 807134",
+      "actor": "sb",
+      "metric": "pet_aura_stacks",
+      "spell": 807134,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "OBSERVATION: Skyfall strike 807133 damage",
+      "actor": "sb",
+      "metric": "spell_damage_total",
+      "spell": 807133,
+      "target": "dummy",
+      "pet": true,
+      "save_as": "strike_damage"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the strike's 807131 raises the grouped ally's run speed by 30%",
+      "actor": "ally",
+      "metric": "run_speed_rate",
+      "min": 1.298,
+      "max": 1.302
+    },
+    {
+      "action": "snapshot",
+      "label": "Pet damage before the second window",
+      "actor": "sb",
+      "metric": "owned_creature_damage_total",
+      "entry": 500941,
+      "save_as": "pet_second"
+    },
+    {
+      "action": "attack",
+      "actor": "sb",
+      "target": "dummy",
+      "pet": true
+    },
+    {
+      "action": "wait",
+      "label": "The pet attacks again without a marker",
+      "ms": 6000
+    },
+    {
+      "action": "pet_stance",
+      "actor": "sb",
+      "stance": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pet dealt damage in the second window",
+      "actor": "sb",
+      "metric": "owned_creature_damage_total",
+      "entry": 500941,
+      "relative_to": "pet_second",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without a marker the pet's damage strikes no more Skyfalls",
+      "actor": "sb",
+      "metric": "spell_damage_count",
+      "spell": 807133,
+      "target": "dummy",
+      "pet": true,
+      "equals": 1
+    }
+  ]
+}
