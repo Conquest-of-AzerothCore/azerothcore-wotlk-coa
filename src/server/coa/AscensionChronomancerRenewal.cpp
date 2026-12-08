@@ -20,14 +20,13 @@ class aura_ascension_epoch_renewal : public AuraScript
         uint64 now = Now();
         _contributions.Add(now, effect->GetAmount(), uint32(std::max(0, GetDuration())),
             uint32(std::max(1, effect->GetAmplitude())));
-        int32 remaining = _contributions.Remaining(now);
-        GetAura()->SetMaxDuration(std::max(GetAura()->GetMaxDuration(), remaining));
-        GetAura()->SetDuration(remaining);
+        GetAura()->SetMaxDuration(std::max(GetAura()->GetMaxDuration(), _contributions.Remaining(now)));
         Schedule(now);
     }
 
     void Schedule(uint64 now)
     {
+        GetAura()->SetDuration(_contributions.Remaining(now));
         AuraEffect* effect = GetEffect(EFFECT_0);
         effect->SetAmount(_contributions.Amount());
         effect->ResetTicks();

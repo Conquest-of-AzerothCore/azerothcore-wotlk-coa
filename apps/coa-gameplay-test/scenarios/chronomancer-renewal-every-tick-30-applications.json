@@ -1,0 +1,2306 @@
+{
+  "schema": 1,
+  "name": "Every Renewal application runs all its ticks, 30 applications",
+  "contract": [
+    "Renewal 560355 (DurationIndex 27 = 3000 ms, 1000 ms amplitude) from Aeon of Renewal 806290 runs 3 ticks,",
+    "7 with Time Beacon Rank 1 574310 (+4000 ms) and 11 with Rank 2 574362 (+8000 ms); live: 29 of 29 clean",
+    "applications have all 11 ticks (mentor M-1b, M-2-14). Ten applications per duration, each on a damaged",
+    "ally with no Renewal left from the previous one: every application logs exactly its tick count",
+    "after the aura ends. A lost final tick reads 2, 6 or 10 in that application."
+  ],
+  "timeout_ms": 600000,
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 20,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 504575
+    },
+    {
+      "action": "set_aura",
+      "label": "Aeon of Renewal active",
+      "actor": "chrono",
+      "spell": 806290,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks3_01_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks3_01)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks3_01)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 3 times (ticks3_01)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks3_01_before",
+      "equals": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks3_02_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks3_02)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks3_02)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 3 times (ticks3_02)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks3_02_before",
+      "equals": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks3_03_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks3_03)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks3_03)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 3 times (ticks3_03)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks3_03_before",
+      "equals": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks3_04_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks3_04)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks3_04)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 3 times (ticks3_04)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks3_04_before",
+      "equals": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks3_05_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks3_05)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks3_05)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 3 times (ticks3_05)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks3_05_before",
+      "equals": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks3_06_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks3_06)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks3_06)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 3 times (ticks3_06)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks3_06_before",
+      "equals": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks3_07_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks3_07)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks3_07)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 3 times (ticks3_07)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks3_07_before",
+      "equals": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks3_08_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks3_08)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks3_08)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 3 times (ticks3_08)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks3_08_before",
+      "equals": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks3_09_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks3_09)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks3_09)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 3 times (ticks3_09)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks3_09_before",
+      "equals": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks3_10_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks3_10)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks3_10)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 3 times (ticks3_10)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks3_10_before",
+      "equals": 3
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 574310
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 574310,
+      "caster": "chrono",
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks7_01_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks7_01)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks7_01)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 7 times (ticks7_01)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks7_01_before",
+      "equals": 7
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks7_02_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks7_02)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks7_02)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 7 times (ticks7_02)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks7_02_before",
+      "equals": 7
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks7_03_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks7_03)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks7_03)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 7 times (ticks7_03)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks7_03_before",
+      "equals": 7
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks7_04_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks7_04)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks7_04)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 7 times (ticks7_04)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks7_04_before",
+      "equals": 7
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks7_05_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks7_05)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks7_05)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 7 times (ticks7_05)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks7_05_before",
+      "equals": 7
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks7_06_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks7_06)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks7_06)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 7 times (ticks7_06)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks7_06_before",
+      "equals": 7
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks7_07_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks7_07)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks7_07)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 7 times (ticks7_07)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks7_07_before",
+      "equals": 7
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks7_08_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks7_08)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks7_08)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 7 times (ticks7_08)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks7_08_before",
+      "equals": 7
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks7_09_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks7_09)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks7_09)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 7 times (ticks7_09)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks7_09_before",
+      "equals": 7
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks7_10_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks7_10)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks7_10)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 7 times (ticks7_10)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks7_10_before",
+      "equals": 7
+    },
+    {
+      "action": "unlearn",
+      "actor": "chrono",
+      "spell": 574310
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 574310,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 574362
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 574362,
+      "caster": "chrono",
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks11_01_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks11_01)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks11_01)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 11 times (ticks11_01)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks11_01_before",
+      "equals": 11
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks11_02_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks11_02)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks11_02)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 11 times (ticks11_02)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks11_02_before",
+      "equals": 11
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks11_03_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks11_03)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks11_03)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 11 times (ticks11_03)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks11_03_before",
+      "equals": 11
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks11_04_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks11_04)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks11_04)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 11 times (ticks11_04)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks11_04_before",
+      "equals": 11
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks11_05_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks11_05)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks11_05)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 11 times (ticks11_05)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks11_05_before",
+      "equals": 11
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks11_06_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks11_06)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks11_06)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 11 times (ticks11_06)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks11_06_before",
+      "equals": 11
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks11_07_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks11_07)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks11_07)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 11 times (ticks11_07)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks11_07_before",
+      "equals": 11
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks11_08_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks11_08)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks11_08)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 11 times (ticks11_08)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks11_08_before",
+      "equals": 11
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks11_09_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks11_09)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks11_09)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 11 times (ticks11_09)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks11_09_before",
+      "equals": 11
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks11_10_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (ticks11_10)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out (ticks11_10)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 11 times (ticks11_10)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks11_10_before",
+      "equals": 11
+    }
+  ]
+}

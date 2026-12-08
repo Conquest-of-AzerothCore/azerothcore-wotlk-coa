@@ -12,7 +12,7 @@
     "with the aura still running, their summed healing ratio_to the aura amount is 2 within 0.01: the class aura 887010",
     "(-20% healing done, aura 136) and any other caster healing done aura reach the tick once, through the Epoch heal,",
     "and are not applied again at the tick (the old 0.8 x would read 1.6). The tick count is read after the aura ends:",
-    "3, 7 or 11, or one less when the final tick is not logged before the aura ends (seen before this change too). The",
+    "exactly 3, 7 or 11 in every application (class ADR 0023: the aura duration follows the script's clock). The",
     "full-health arm reads the gross heal, as live does; Blessing of Eonar 520537 (+10% healing done, 15 s) on the",
     "caster raises the heal and leaves the tick equal to the aura amount."
   ],
@@ -188,13 +188,12 @@
     },
     {
       "action": "assert",
-      "label": "Renewal ticks 3 times (duration / 1000 ms amplitude); the final tick is sometimes not logged before the aura ends (pre-existing, recorded in ADR 0005)",
+      "label": "Renewal ticks exactly 3 times (duration / 1000 ms amplitude), the final tick included",
       "actor": "chrono",
       "metric": "spell_heal_count",
       "spell": 560355,
       "relative_to": "ticks_a_before",
-      "min": 2,
-      "max": 3
+      "equals": 3
     },
     {
       "action": "set_health",
@@ -333,13 +332,12 @@
     },
     {
       "action": "assert",
-      "label": "Renewal ticks 3 times (duration / 1000 ms amplitude); the final tick is sometimes not logged before the aura ends (pre-existing, recorded in ADR 0005)",
+      "label": "Renewal ticks exactly 3 times (duration / 1000 ms amplitude), the final tick included",
       "actor": "chrono",
       "metric": "spell_heal_count",
       "spell": 560355,
       "relative_to": "ticks_b_before",
-      "min": 2,
-      "max": 3
+      "equals": 3
     },
     {
       "action": "assert",
@@ -499,13 +497,12 @@
     },
     {
       "action": "assert",
-      "label": "Renewal ticks 7 times (duration / 1000 ms amplitude); the final tick is sometimes not logged before the aura ends (pre-existing, recorded in ADR 0005)",
+      "label": "Renewal ticks exactly 7 times (duration / 1000 ms amplitude), the final tick included",
       "actor": "chrono",
       "metric": "spell_heal_count",
       "spell": 560355,
       "relative_to": "ticks_c_before",
-      "min": 6,
-      "max": 7
+      "equals": 7
     },
     {
       "action": "unlearn",
@@ -665,13 +662,12 @@
     },
     {
       "action": "assert",
-      "label": "Renewal ticks 11 times (duration / 1000 ms amplitude); the final tick is sometimes not logged before the aura ends (pre-existing, recorded in ADR 0005)",
+      "label": "Renewal ticks exactly 11 times (duration / 1000 ms amplitude), the final tick included",
       "actor": "chrono",
       "metric": "spell_heal_count",
       "spell": 560355,
       "relative_to": "ticks_d_before",
-      "min": 10,
-      "max": 11
+      "equals": 11
     }
   ]
 }
