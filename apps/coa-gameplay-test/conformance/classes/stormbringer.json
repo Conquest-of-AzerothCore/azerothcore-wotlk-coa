@@ -23763,6 +23763,880 @@
       "after_at_least": 1,
       "after_at_most": 40,
       "observe_source": "Power Sphere 706433 Effect[0] EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc), MaxAffectedTargets 10. Thirty Shock casts at a dummy with 706434 learned: two placed dummies 5.6 yd and 6.9 yd from the dummy, either side of 5 yd plus the dummy's combat reach 1.275 = 6.275 (the area search adds the target's reach): the first is struck at least once and never the second."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92097,
+      "name": "Air Elemental (learning it teaches Summon: Air Elemental)",
+      "variant": "teaches",
+      "label_suffix": "teaches",
+      "quote": "Teaches you Summon: Air Elemental.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 804019
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 300,
+      "gate_spell": 92097,
+      "specialization": 13,
+      "unlearn_after_specialization": [
+        92097,
+        804019
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804019,
+      "name": "Summon: Air Elemental (gains a stack of Invigoration whenever it deals damage)",
+      "variant": "stack_per_hit",
+      "label_suffix": "stack_per_hit",
+      "quote": "gains a stack of Invigoration whenever it deals damage",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 680918
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 5000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535,
+      "same_arm_ratio": {
+        "metric": "pet_melee_hits",
+        "fields": {},
+        "ratio": 1,
+        "tolerance": 0,
+        "least": 2,
+        "source": "claim 4: one Invigoration stack per damaging hit of the pet (stack cap 10, 15 s)"
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680918,
+      "name": "Invigoration (stacks 10 times: 9 stacks plus the pet hits read 10)",
+      "variant": "cap_ten",
+      "label_suffix": "cap_ten",
+      "quote": "stacking $u times.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 680918
+      },
+      "before_expected": 9,
+      "expected": 10,
+      "wait_ms": 500,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false,
+        "pet_auras": [
+          [
+            680918,
+            9
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680918,
+      "name": "Invigoration (additional applications do not refresh duration: hit_held)",
+      "variant": "hit_held",
+      "label_suffix": "hit_held",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 680918
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7500,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535,
+      "after_at_least": 1
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680918,
+      "name": "Invigoration (additional applications do not refresh duration: hit_gone)",
+      "variant": "hit_gone",
+      "label_suffix": "hit_gone",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 680918
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 12000,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705700,
+      "name": "Invigoration (Aeroblast grants the Air Elemental a stack)",
+      "variant": "aeroblast_stack",
+      "label_suffix": "aeroblast_stack",
+      "quote": "Your Aeroblast now grants your Air Elemental a stack of Invigoration.",
+      "trigger_spell": 501455,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 3000,
+      "cast_in_before": true,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 680918
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "dummy_distance": 8,
+      "gate_spell": 705700,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500580,
+      "name": "Storm Bond (damage dealt by the Air Elemental generates 2 Static)",
+      "variant": "static_per_hit",
+      "label_suffix": "static_per_hit",
+      "quote": "Damage dealt by your Air Elemental now generates you 2 Static.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 500,
+      "gate_spell": 500580,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 5000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "same_arm_ratio": {
+        "metric": "pet_melee_hits",
+        "fields": {},
+        "ratio": 2,
+        "tolerance": 0,
+        "least": 2,
+        "source": "claim 56: 2 Static per damage event of the pet (807650 grants EffectMiscValue 2)"
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706625,
+      "name": "Unshackle (depletes 50 Static)",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 50 Static",
+      "trigger_spell": 706625,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 50,
+      "wait_ms": 500,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706625,
+      "name": "Unshackle (transforms the Air Elemental into a more powerful form)",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Transforms your Air Elemental into a more powerful form for $d, increasing damage dealt by $s2% and spell haste by $s3%.",
+      "trigger_spell": 706625,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "owned_creature_display",
+      "fields": {
+        "entry": 500941
+      },
+      "before_expected": 8714,
+      "expected": 26382,
+      "wait_ms": 700,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706625,
+      "name": "Unshackle (spell haste +30% on the Air Elemental)",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "Transforms your Air Elemental into a more powerful form for $d, increasing damage dealt by $s2% and spell haste by $s3%.",
+      "trigger_spell": 706625,
+      "target": "caster",
+      "tolerance": 0.002,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 500941
+      },
+      "before_expected": 1.0,
+      "expected": 0.769231,
+      "wait_ms": 700,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706625,
+      "name": "Unshackle (the form lasts 15 sec: still transformed at 14 s)",
+      "variant": "transform_held",
+      "label_suffix": "transform_held",
+      "quote": "Transforms your Air Elemental into a more powerful form for $d, increasing damage dealt by $s2% and spell haste by $s3%.",
+      "trigger_spell": 706625,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "owned_creature_display",
+      "fields": {
+        "entry": 500941
+      },
+      "before_expected": 8714,
+      "expected": 26382,
+      "wait_ms": 14000,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706625,
+      "name": "Unshackle (the form lasts 15 sec: reverted by 16.5 s)",
+      "variant": "transform_gone",
+      "label_suffix": "transform_gone",
+      "quote": "Transforms your Air Elemental into a more powerful form for $d, increasing damage dealt by $s2% and spell haste by $s3%.",
+      "trigger_spell": 706625,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "owned_creature_display",
+      "fields": {
+        "entry": 500941
+      },
+      "before_expected": 8714,
+      "expected": 8714,
+      "wait_ms": 16500,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707543,
+      "name": "Flurry (depletes 10 Static)",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 10 Static",
+      "trigger_spell": 707543,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 90,
+      "wait_ms": 500,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          706668,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707543,
+      "name": "Flurry (the next damage of the Air Elemental applies the flurry)",
+      "variant": "flurry_dot",
+      "label_suffix": "flurry_dot",
+      "quote": "Command your Air Elemental, causing its next instance of damage to unleash a flurry of air on your target,",
+      "trigger_spell": 707543,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 807555
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "dummy_distance": 8,
+      "measure_actor": "dummy",
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          706668,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (depletes 40 Static)",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 40 Static",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 60,
+      "wait_ms": 500,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680918,
+      "name": "Invigoration (a second Aeroblast stack does not refresh the duration: aeroblast_held)",
+      "variant": "aeroblast_held",
+      "label_suffix": "aeroblast_held",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 501455,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 680918
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7000,
+      "dummy_distance": 8,
+      "gate_spell": 705700,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501455,
+          "target": "dummy",
+          "delay_ms": 6000,
+          "reset_cooldown": false
+        }
+      ],
+      "after_at_least": 1
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680918,
+      "name": "Invigoration (a second Aeroblast stack does not refresh the duration: aeroblast_gone)",
+      "variant": "aeroblast_gone",
+      "label_suffix": "aeroblast_gone",
+      "quote": "Additional applications do not refresh duration.",
+      "trigger_spell": 501455,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 680918
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 14000,
+      "dummy_distance": 8,
+      "gate_spell": 705700,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501455,
+          "target": "dummy",
+          "delay_ms": 6000,
+          "reset_cooldown": false
+        }
+      ]
     }
   ],
   "player_observations": [],
