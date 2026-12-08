@@ -16053,6 +16053,36 @@
         ]
       ],
       "disable_regeneration": true
+    },
+    {
+      "spell": 705235,
+      "name": "crit_heal",
+      "kind": "metric_delta",
+      "variant": "crit_heal",
+      "label_suffix": "crit_heal",
+      "quote": "Increases the tick rate of Born in Blood by $s2%, allows its healing to scale with your Agility, and it can now critically heal you.",
+      "trigger_spell": 560521,
+      "gate_spell": 705235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "force_crit": "melee",
+      "caster_health": [
+        2000,
+        100000
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560521,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 4300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705235 Effect[0] aura 286 SPELL_AURA_ABILITY_PERIODIC_CRIT, EffectSpellClassMask word 2 65536, matches Born in Blood 560521 (family 18, SpellFamilyFlags[2] 65536, Effect[0] aura 8 PERIODIC_HEAL, DmgClass 1, SchoolMask 1; Spell.dbc). Fix F-bb-22 (ADR barbarian 0025): the tick takes the caster's melee critical strike chance (PLAYER_CRIT_PERCENTAGE, the BASE_ATTACK field the engine picks for aura 286; the tooltip names no stat, mentor reading M-12-1). Forced melee crit rating (force_crit melee): the chance is 0 before the learn and above 100% after, so 0 of 4 and 5 of 5 heals are critical with no sampled roll."
     }
   ],
   "player_observations": [],

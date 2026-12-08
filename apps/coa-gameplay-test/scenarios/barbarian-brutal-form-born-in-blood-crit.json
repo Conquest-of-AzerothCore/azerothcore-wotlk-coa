@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "name": "Barbarian: Brutal Form 705235 lets Born in Blood 560521 heal critically",
+  "contract": [
+    "Brutal Form 705235: \"Increases the tick rate of Born in Blood by $s2%, allows its healing to scale with your",
+    "Agility, and it can now critically heal you.\" Effect[0] aura 286 SPELL_AURA_ABILITY_PERIODIC_CRIT, class mask word",
+    "2 65536, which matches Born in Blood 560521 (family 18, SpellFamilyFlags[2] 65536, Effect[0] aura 8",
+    "SPELL_AURA_PERIODIC_HEAL). 560521 is DmgClass 1 (magic) of the physical school, for which",
+    "Unit::SpellDoneCritChance gives 0, so the engine's periodic crit chance stays 0. Class code gives the tick the",
+    "caster's melee critical strike chance (the BASE_ATTACK field the engine picks for aura 286 on a non-ranged spell;",
+    "the tooltip names no stat: mentor reading M-12-1) when the caster holds 705235 Effect[0], at apply and refresh.",
+    "The fixture's melee_crit_rating puts the melee critical chance at or above 100%, asserted first. No roll is",
+    "sampled: the chance is 0 or at least 100 at every read, so the residual probability of a wrong verdict is 0.",
+    "Without 705235: chance 0, 4 ticks (1000 ms amplitude over 4000 ms), 0 critical. With 705235: chance >= 100,",
+    "5 ticks (800 ms), 5 critical. A second cast 1100 ms into a third Born in Blood refreshes it (one stack, duration",
+    "renewed); the chance read after the refresh stays >= 100 and the non-critical count stays the 4 of the first arm."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "b",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "melee_crit_rating": 100000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the fixture melee critical strike chance is at least 100%",
+      "actor": "b",
+      "metric": "melee_crit_chance",
+      "min": 100
+    },
+    {
+      "action": "learn",
+      "actor": "b",
+      "spell": 560521
+    },
+    {
+      "action": "set_health",
+      "actor": "b",
+      "value": 2000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "b",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b",
+      "spell": 560521
+    },
+    {
+      "action": "cast",
+      "actor": "b",
+      "spell": 560521,
+      "target": "b"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Brutal Form, Born in Blood is accepted",
+      "actor": "b",
+      "metric": "cast_failure",
+      "spell": 560521,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Brutal Form, Born in Blood is on",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 560521,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Without Brutal Form the heal tick has no critical chance",
+      "actor": "b",
+      "metric": "aura_crit_chance",
+      "spell": 560521,
+      "effect": 0,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 4300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 4 heal ticks without Brutal Form (1000 ms amplitude, 4000 ms)",
+      "actor": "b",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "Without Brutal Form none of the 4 heal ticks is critical",
+      "actor": "b",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "let the first Born in Blood expire",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the first Born in Blood has ended",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 560521,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "b",
+      "spell": 705235
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Brutal Form is known",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 705235,
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "b",
+      "value": 2000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "b",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b",
+      "spell": 560521
+    },
+    {
+      "action": "cast",
+      "actor": "b",
+      "spell": 560521,
+      "target": "b"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Brutal Form, Born in Blood is accepted",
+      "actor": "b",
+      "metric": "cast_failure",
+      "spell": 560521,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Brutal Form, Born in Blood is on",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 560521,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with Brutal Form the heal tick takes the melee critical chance",
+      "actor": "b",
+      "metric": "aura_crit_chance",
+      "spell": 560521,
+      "effect": 0,
+      "min": 100
+    },
+    {
+      "action": "wait",
+      "ms": 4300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 5 more heal ticks with Brutal Form (800 ms amplitude, 4000 ms)",
+      "actor": "b",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "equals": 9
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: all 5 Brutal Form heal ticks are critical",
+      "actor": "b",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "critical": true,
+      "equals": 5
+    },
+    {
+      "action": "wait",
+      "label": "let the second Born in Blood expire",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second Born in Blood has ended",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 560521,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "b",
+      "value": 2000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "b",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b",
+      "spell": 560521
+    },
+    {
+      "action": "cast",
+      "actor": "b",
+      "spell": 560521,
+      "target": "b"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: refresh arm, first cast, Born in Blood is accepted",
+      "actor": "b",
+      "metric": "cast_failure",
+      "spell": 560521,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: refresh arm, first cast, Born in Blood is on",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 560521,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "set_health",
+      "actor": "b",
+      "value": 2000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "b",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b",
+      "spell": 560521
+    },
+    {
+      "action": "cast",
+      "actor": "b",
+      "spell": 560521,
+      "target": "b"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: refresh arm, second cast, Born in Blood is accepted",
+      "actor": "b",
+      "metric": "cast_failure",
+      "spell": 560521,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: refresh arm, second cast, Born in Blood is on",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 560521,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second cast refreshes the one Born in Blood",
+      "actor": "b",
+      "metric": "aura_stacks",
+      "spell": 560521,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second cast renews the 4000 ms duration",
+      "actor": "b",
+      "metric": "aura_duration_ms",
+      "spell": 560521,
+      "min": 3900,
+      "max": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the refreshed Born in Blood keeps the melee critical chance",
+      "actor": "b",
+      "metric": "aura_crit_chance",
+      "spell": 560521,
+      "effect": 0,
+      "min": 100
+    },
+    {
+      "action": "wait",
+      "ms": 4300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no heal tick of the refreshed Born in Blood is non-critical",
+      "actor": "b",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "critical": false,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "The refreshed Born in Blood ticked at least 5 more times, all critical",
+      "actor": "b",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "critical": true,
+      "min": 10
+    }
+  ]
+}
