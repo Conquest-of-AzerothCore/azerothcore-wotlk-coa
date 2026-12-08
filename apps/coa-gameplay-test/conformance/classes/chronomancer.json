@@ -2925,81 +2925,9 @@
       "wait_ms": 500,
       "expire_ms": 7000,
       "void_on_cast_failure": true,
-      "observe_source": "Diagnostic: the damage-taken calculation of a fixed 1000 Fire (Fireball 133) read on the caster 500 ms after Time Out! without and with Titan's Gaze; the tooltip value: damage reduction 90% (803897 Effect[0] BasePoints -91 + 1) lowered by 75% of itself (804462 Effect[2] BasePoints -76 + 1) = 22.5%, so 1000 x (1 - 0.225) = 775 (the additive reading, 90 - 75 = 15%, would give 850); measured 100 then 780 (the text says the talent lowers the reduction by s3, 804462 Effect[2] BasePoints -76 + 1 = -75).",
+      "observe_source": "The damage-taken calculation of a fixed 1000 Fire (Fireball 133) read on the caster 500 ms after Time Out! without and with Titan's Gaze; the tooltip value: damage reduction 90% (803897 Effect[0] BasePoints -91 + 1) lowered by 75% of itself (804462 Effect[2] BasePoints -76 + 1) = 22.5%, so 1000 x (1 - 0.225) = 775 (the additive reading, 90 - 75 = 15%, would give 850); measured 100 then 780 (the text says the talent lowers the reduction by s3, 804462 Effect[2] BasePoints -76 + 1 = -75).",
       "gate_spell": 804462,
       "cast_in_before": true
-    },
-    {
-      "spell": 803897,
-      "name": "Time Out! (diagnostic: mana at 5800 ms with regeneration allowed)",
-      "kind": "metric_delta",
-      "variant": "diag_free",
-      "label_suffix": "diag_free",
-      "quote": "and regenerating $s2% of your maximum mana every $/1000;T2 sec.",
-      "trigger_spell": 803897,
-      "target": "caster",
-      "metric": "power",
-      "fields": {
-        "power": 0
-      },
-      "before_expected": 0,
-      "expected": 2073,
-      "tolerance": 100,
-      "wait_ms": 5800,
-      "expire_ms": 7000,
-      "void_on_cast_failure": true,
-      "observe_source": "Diagnostic of ticks_4: the same read with regeneration allowed and the full 6000 ms duration nearly elapsed; the periodic energize of 5% every 500 ms should add 11 ticks of 148.",
-      "disable_regeneration": false,
-      "phase_power": [
-        0,
-        0,
-        0
-      ],
-      "phase_power_in_uncast_before": true,
-      "ally_arm": {
-        "allies": 0,
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "max_power",
-            "fields": {
-              "power": 0
-            },
-            "before_expected": 2971,
-            "expected": 2971,
-            "tolerance": 0,
-            "precondition": true,
-            "source": "maximum mana of the reference character (the percentages of Time Out! are of the maximum: 15% = 445, 30% = 890); read, not assumed"
-          }
-        ]
-      },
-      "cast_in_before": false
-    },
-    {
-      "spell": 803897,
-      "name": "Time Out! (diagnostic: the periodic effect on the aura)",
-      "kind": "metric_delta",
-      "variant": "diag_aura",
-      "label_suffix": "diag_aura",
-      "quote": "and regenerating $s2% of your maximum mana every $/1000;T2 sec.",
-      "trigger_spell": 803897,
-      "target": "caster",
-      "metric": "aura_amount",
-      "fields": {
-        "spell": 803897,
-        "effect": 1,
-        "caster": "caster"
-      },
-      "before_expected": 0,
-      "expected": 5,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 7000,
-      "void_on_cast_failure": true,
-      "observe_source": "Diagnostic: amount of Effect[1] (periodic energize turned OBS_MOD_POWER) of the Time Out! aura on the caster 500 ms after the cast; Spell.dbc BasePoints 4 + 1 = 5.",
-      "cast_in_before": false
     },
     {
       "spell": 520457,
@@ -3778,6 +3706,438 @@
         "hit": true
       },
       "select_dummy": true
+    },
+    {
+      "spell": 804490,
+      "name": "Roll Back (the last harmful effect goes first)",
+      "kind": "metric_delta",
+      "variant": "newest_first",
+      "label_suffix": "newest_first",
+      "quote": "Roll back time, dispelling the last harmful effect placed on an ally or a positive effect placed on an enemy.",
+      "trigger_spell": 804490,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 980,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "Roll Back 804490 (Effect[0] SPELL_EFFECT_DISPEL 77 turned by the engine into a dispel of Magic, Poison, Curse and Disease, newest harmful effect first: SpellEffects.cpp rollBack, sorted by apply sequence, 1 effect, 2 with Time Skip 804451 on a friendly target). The caster carries three harmful auras set in this order: Corruption 172 (Magic), Shadow Word: Pain 589 (Magic), Curse of Agony 980 (Curse); Roll Back is cast at the caster. One Roll Back: the newest aura (Curse of Agony 980) is removed, the two older ones stay.",
+      "phase_auras": [
+        [
+          172,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          589,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          980,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 589,
+              "caster": "caster"
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the harmful aura 589 on the caster"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 172,
+              "caster": "caster"
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the harmful aura 172 on the caster"
+          }
+        ]
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 804451,
+      "name": "Time Skip (Roll Back removes 2 harmful effects)",
+      "kind": "metric_delta",
+      "variant": "two_removed",
+      "label_suffix": "two_removed",
+      "quote": "Your Roll Back now removes 1 additional harmful effect.",
+      "trigger_spell": 804490,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 589,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "Roll Back 804490 (Effect[0] SPELL_EFFECT_DISPEL 77 turned by the engine into a dispel of Magic, Poison, Curse and Disease, newest harmful effect first: SpellEffects.cpp rollBack, sorted by apply sequence, 1 effect, 2 with Time Skip 804451 on a friendly target). The caster carries three harmful auras set in this order: Corruption 172 (Magic), Shadow Word: Pain 589 (Magic), Curse of Agony 980 (Curse); Roll Back is cast at the caster. Before Time Skip Roll Back removes 980 only (589 stays, 172 stays); with Time Skip it removes 980 and 589 and leaves 172. Read here: Shadow Word: Pain 589 present before the talent, gone after it.",
+      "phase_auras": [
+        [
+          172,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          589,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          980,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 980,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the harmful aura 980 on the caster"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 172,
+              "caster": "caster"
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the harmful aura 172 on the caster"
+          }
+        ]
+      },
+      "gate_spell": 804451
+    },
+    {
+      "spell": 806315,
+      "name": "Temporal Anomaly (50% of the damage taken is stored)",
+      "kind": "metric_delta",
+      "variant": "stored",
+      "label_suffix": "stored",
+      "quote": "causing 50% of the damage taken to be stored and converted into healing at the end of the duration.",
+      "trigger_spell": 806315,
+      "target": "caster",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 98900,
+      "expected": 99450,
+      "tolerance": 5,
+      "wait_ms": 1500,
+      "expire_ms": 11500,
+      "void_on_cast_failure": true,
+      "observe_source": "Temporal Anomaly 806315 (RecoveryTime 120000, DurationIndex 1 = 10000 ms): Effect[0] aura 69 absorb 50% (BasePoints 49 + 1, misc 127 school mask all); the class script heals the stored amount at the end with Temporal Anomaly heal 807799 (AscensionChronomancerSecondary.cpp). Cast at the caster, then one Light of the Naaru 41394 (1100 Holy) strikes the caster set to 100000 of 100000 health, regeneration off. 1500 ms after the cast: health 100000 - 1100 = 98900 without the shield (before phase, no cast), 100000 - 550 = 99450 with it.",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      },
+      "disable_regeneration": true
+    },
+    {
+      "spell": 806315,
+      "name": "Temporal Anomaly (the stored damage is healed at the end)",
+      "kind": "metric_delta",
+      "variant": "end_heal",
+      "label_suffix": "end_heal",
+      "quote": "causing 50% of the damage taken to be stored and converted into healing at the end of the duration.",
+      "trigger_spell": 806315,
+      "target": "caster",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 98900,
+      "expected": 100000,
+      "tolerance": 5,
+      "wait_ms": 11000,
+      "expire_ms": 11500,
+      "void_on_cast_failure": true,
+      "observe_source": "Temporal Anomaly 806315 (RecoveryTime 120000, DurationIndex 1 = 10000 ms): Effect[0] aura 69 absorb 50% (BasePoints 49 + 1, misc 127 school mask all); the class script heals the stored amount at the end with Temporal Anomaly heal 807799 (AscensionChronomancerSecondary.cpp). Cast at the caster, then one Light of the Naaru 41394 (1100 Holy) strikes the caster set to 100000 of 100000 health, regeneration off. 11000 ms after the cast (the 10000 ms duration is over): the 550 stored are healed back: 100000 by the tooltip (50% of 1100 stored and converted into healing).",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      },
+      "disable_regeneration": true
+    },
+    {
+      "spell": 706083,
+      "name": "The Vast Infinite (25% of the damage is shared equally among the three members)",
+      "kind": "metric_delta",
+      "variant": "share",
+      "label_suffix": "share",
+      "quote": "All party and raid members become one, equally sharing 25% of all damage dealt to them for $d,",
+      "trigger_spell": 706083,
+      "target": "caster",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 100000,
+      "expected": 99082,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 11500,
+      "void_on_cast_failure": true,
+      "observe_source": "The Vast Infinite 706083 (RecoveryTime 300000, DurationIndex 1 = 10000 ms): Effect[0] aura 69 absorb BasePoints 25 on party members within 100 yd. Cast at the caster with two grouped allies 3 and 4 yd away, one Light of the Naaru 41394 (1100 Holy) strikes the first ally at 100000 of 100000 health. 1500 ms after the strike: the shared 25% of 1100 = 275 split among 3 = 91 each: the caster 1000 - 91 = 909 and the second ally 1720 - 91 = 1629; the struck ally takes the other 825 plus its own 91 share (100000 - 918 = 99082).",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0
+      },
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500,
+        "actors": [
+          "ally"
+        ]
+      },
+      "disable_regeneration": true,
+      "caster_health": [
+        1000,
+        1720
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 1000,
+            "expected": 909,
+            "tolerance": 2,
+            "source": "health of the caster, set to 1000 of 1720 at each phase start"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 1720,
+            "expected": 1629,
+            "tolerance": 2,
+            "source": "health of the second ally (full, 1720)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 706083,
+      "name": "The Vast Infinite (at the end every member is healed the shared total split evenly)",
+      "kind": "metric_delta",
+      "variant": "end_heal",
+      "label_suffix": "end_heal",
+      "quote": "At the end of the duration, all affected allies are healed equal to the total damage shared split evenly amongst all allies.",
+      "trigger_spell": 706083,
+      "target": "caster",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 100000,
+      "expected": 99173,
+      "tolerance": 2,
+      "wait_ms": 11000,
+      "expire_ms": 11500,
+      "void_on_cast_failure": true,
+      "observe_source": "The Vast Infinite 706083 (RecoveryTime 300000, DurationIndex 1 = 10000 ms): Effect[0] aura 69 absorb BasePoints 25 on party members within 100 yd. Cast at the caster with two grouped allies 3 and 4 yd away, one Light of the Naaru 41394 (1100 Holy) strikes the first ally at 100000 of 100000 health. 11000 ms after the cast (the 10000 ms duration is over): each member is healed 275 / 3 = 91: the caster back to 1000, the second ally back to 1720, the struck ally 99082 + 91 = 99173.",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0
+      },
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500,
+        "actors": [
+          "ally"
+        ]
+      },
+      "disable_regeneration": true,
+      "caster_health": [
+        1000,
+        1720
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 1000,
+            "expected": 1000,
+            "tolerance": 2,
+            "source": "health of the caster, set to 1000 of 1720 at each phase start"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 1720,
+            "expected": 1720,
+            "tolerance": 2,
+            "source": "health of the second ally (full, 1720)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 560283,
+      "name": "Sands of Life (50% of Spirit as healing power)",
+      "kind": "metric_delta",
+      "variant": "spirit_share",
+      "label_suffix": "spirit_share",
+      "quote": "Increases your healing power by $s1% of your Spirit.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "healing_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 222,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560283 Effect[0] aura 175 (healing power from a stat), BasePoints 49 + 1 = 50%, misc B 4 = Spirit (Spell.dbc). The gate cast Greatness 60235 (+300 Spirit) so Spirit reads 144 + 300 = 444 in both phases (the arm reads it). Healing power of school 2 read before and after learning the talent: gain 50% of Spirit.",
+      "gate_spell": 560283,
+      "expected_gain": 222,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "stat",
+            "fields": {
+              "stat": 4
+            },
+            "before_expected": 444,
+            "expected": 444,
+            "tolerance": 0,
+            "source": "Spirit of the reference character with Greatness (144 base + 300)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 560383,
+      "name": "Sands of Life (25% of Spirit as healing power)",
+      "kind": "metric_delta",
+      "variant": "spirit_share",
+      "label_suffix": "spirit_share",
+      "quote": "Increases your healing power by $s1% of your Spirit.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "healing_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 111,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560383 Effect[0] aura 175 (healing power from a stat), BasePoints 24 + 1 = 25%, misc B 4 = Spirit (Spell.dbc). The gate cast Greatness 60235 (+300 Spirit) so Spirit reads 144 + 300 = 444 in both phases (the arm reads it). Healing power of school 2 read before and after learning the talent: gain 25% of Spirit.",
+      "gate_spell": 560383,
+      "expected_gain": 111,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "stat",
+            "fields": {
+              "stat": 4
+            },
+            "before_expected": 444,
+            "expected": 444,
+            "tolerance": 0,
+            "source": "Spirit of the reference character with Greatness (144 base + 300)"
+          }
+        ]
+      }
     }
   ],
   "player_observations": [],
