@@ -40,6 +40,14 @@ Magic dispel) at `target` (`"caster"` by default, or `"ally"` for a grouped ally
   backing state even when removing `gate_cast` drains the resource so `treatment` and `gate_off` differ strictly by
   `gate_cast`. Omitting `gate_auras` leaves the generated scenario byte-identical.
 
+- `gate_renew_every` (optional, requires `gate_cast`; a positive whole number; ADR 1645, provisional): before every
+  trial that follows `gate_renew_every` trials of a `control` or `treatment` arm, the gate is cast again (the same
+  steps as the first cast: `reset_cooldown`, `gate_auras`, required auras, the cast, `gate_settle_ms`) and read
+  present (`<prefix> <arm> gate renewed before trial <n>`; an absent or missing read voids the arm as `unmeasured`).
+  `gate_off` is never renewed. It serves a gate shorter than the arm: Stormcloak 804833 lasts 15 s while the sizing
+  asks thousands of trials. Omitting it leaves the generated scenario and model byte-identical. A gate that is also
+  the entry's own `spell` is not supported (the control arm would cast an unlearned spell).
+
 ## Sizing, judgement and refusals
 
 - Interior rates (`0 < p < 1`) are judged by their pooled Wilson 99% interval inside the G-20 band

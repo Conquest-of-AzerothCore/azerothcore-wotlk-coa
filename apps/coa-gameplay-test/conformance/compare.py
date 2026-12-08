@@ -6139,6 +6139,11 @@ def taken_counts_arm(run: Run, arm: dict, model: dict) -> tuple[list[dict] | str
                   if delta[a] != delta[b]]
         if wrong:
             faults.append(f'{arm["name"]} trial {trial}: {", ".join(wrong)}')
+    for name, (low, high) in arm.get('sum_bands', {}).items():
+        total = sum(delta[name] for delta in judged)
+        if judged and not low <= total <= high:
+            faults.append(f'{arm["name"]} {name} {total:g} over {len(judged)} judged trials (must be {low:g} to '
+                          f'{high:g})')
     return judged, faults
 
 

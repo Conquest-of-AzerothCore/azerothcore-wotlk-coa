@@ -312,5 +312,77 @@ class UndispellableBuffTests(unittest.TestCase):
         self.assertNotIn(TREATMENT_CONTROL, expectation.model['rates'])
 
 
+RENEWED_ENTRY = {**GATED_ENTRY, 'gate_renew_every': 10, 'parts': 15}
+
+
+def renewed_runs(model: dict, rates: dict, parts: int, skip: tuple | None = None, zero: tuple | None = None) -> list:
+    runs = seeded_runs(model, rates, parts)
+    every = model['gate_renew_every']
+    for run_ in runs:
+        for arm in (CONTROL, TREATMENT):
+            for trial in range(every + 1, model['trials'][arm] + 1, every):
+                label = gate_label(model['prefix'], arm, f'renewed before trial {trial}')
+                if (arm, trial) != skip:
+                    run_.values[label] = 0.0 if (arm, trial) == zero else 1.0
+    return runs
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class GateRenewalTests(unittest.TestCase):
+    def test_the_gate_is_cast_again_every_n_trials_of_the_control_and_treatment_arms_only(self):
+        scenario, [expectation, _] = scenario_of(RENEWED_ENTRY)
+        steps = run.validate(scenario)['steps']
+        trials = expectation.model['trials']
+        every = RENEWED_ENTRY['gate_renew_every']
+        renewals = {arm: len(range(every + 1, trials[arm] + 1, every)) for arm in (CONTROL, TREATMENT)}
+        self.assertGreater(renewals[TREATMENT], 0)
+        casts = [step for step in steps if step['action'] == 'cast' and step['actor'] == CASTER
+                 and step['spell'] == GATED_ENTRY['gate_cast']]
+        self.assertEqual(len(casts), 2 + sum(renewals.values()))
+        reads = [step['label'] for step in steps
+                 if step['action'] == 'assert' and 'renewed before trial' in step['label']]
+        self.assertEqual(len(reads), sum(renewals.values()))
+        self.assertFalse([label for label in reads if f' {GATE_OFF} ' in label])
+
+    def test_a_renewal_comes_right_before_the_dispel_trial_it_covers(self):
+        scenario, [expectation, _] = scenario_of(RENEWED_ENTRY)
+        steps = run.validate(scenario)['steps']
+        every = RENEWED_ENTRY['gate_renew_every']
+        read = next(index for index, step in enumerate(steps)
+                    if step['action'] == 'assert' and step['label'].endswith(f'{TREATMENT} gate renewed before trial '
+                                                                              f'{every + 1}'))
+        self.assertEqual(steps[read - 1]['action'], 'wait')
+        self.assertEqual(steps[read - 2]['action'], 'cast')
+        self.assertEqual(steps[read - 2]['spell'], GATED_ENTRY['gate_cast'])
+        self.assertEqual(steps[read + 1]['action'], 'set_aura')
+        self.assertEqual(steps[read + 1]['spell'], GATED_ENTRY['buff_spell'])
+
+    def test_a_renewed_gate_that_is_absent_or_unread_leaves_the_arm_unmeasured(self):
+        _, [expectation, _] = scenario_of(RENEWED_ENTRY)
+        model = expectation.model
+        rates = {CONTROL: 0.0, TREATMENT: 0.25}
+        every = RENEWED_ENTRY['gate_renew_every']
+        ok = offensive_dispel_resist_verdict(base_verdict(expectation), renewed_runs(model, rates, 15), model)
+        self.assertEqual(ok.status, 'ok')
+        for kind in ('zero', 'skip'):
+            with self.subTest(kind=kind):
+                runs = renewed_runs(model, rates, 15, **{kind: (TREATMENT, every + 1)})
+                verdict = offensive_dispel_resist_verdict(base_verdict(expectation), runs, model)
+                self.assertEqual(verdict.status, 'unmeasured')
+                self.assertIn(f'before trial {every + 1}', verdict.explanation)
+
+    def test_without_the_key_the_scenario_and_the_model_are_unchanged(self):
+        plain, [plain_expectation, _] = scenario_of(GATED_ENTRY)
+        self.assertNotIn('gate_renew_every', plain_expectation.model)
+        self.assertFalse([step for step in plain['steps'] if 'renewed' in step.get('label', '')])
+
+    def test_refuses_a_renewal_without_a_gate_or_with_a_bad_count(self):
+        for bad in ({**BASE_ENTRY, 'gate_renew_every': 10}, {**GATED_ENTRY, 'gate_renew_every': 0},
+                    {**GATED_ENTRY, 'gate_renew_every': -5}, {**GATED_ENTRY, 'gate_renew_every': True},
+                    {**GATED_ENTRY, 'gate_renew_every': 2.5}, {**GATED_ENTRY, 'gate_renew_every': '100'}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                scenario_of(bad)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1525,6 +1525,53 @@
       "read_after_ms": 400
     },
     {
+      "kind": "metric_delta",
+      "spell": 707365,
+      "trigger_spell": 707365,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801816,
+          100,
+          "enemy",
+          "enemy"
+        ]
+      ],
+      "metric": "aura",
+      "name": "Overload Mechanical (a Mechanical player is disoriented for 8 sec), end bracket",
+      "variant": "player_ends",
+      "label_suffix": "player_ends",
+      "quote": "Overload all Mechanical enemies in a target area, disorienting them for $d (8 sec vs players).",
+      "target": "enemy",
+      "enemy_player_race": 6,
+      "enemy_player_class": 28,
+      "measure_actor": "enemy",
+      "fields": {
+        "spell": 707365,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "enemy_casts_before": [
+        801384
+      ],
+      "observe_source": "Mechanical player fixture: an enemy Tauren Tinker (class 28) holds Scrap 801816 x100 (phase_auras on the enemy, so the Tinker script does not leave Mechsuit: AscensionTinker.cpp ExitMechsuit runs when Scrap is 0) and casts Build: Mechsuit 803451 (SHAPESHIFT form 49, creatureType 9 Mechanical) on itself before the trigger, so it is a valid target of 707365 (TargetCreatureType 256, Effect[0] MOD_CONFUSE, DurationIndex 64 = 40000 ms, '(8 sec vs players)'). The aura is read held at 7.5 s and gone at 8.5 s."
+    },
+    {
       "spell": 500041,
       "name": "Body of Lightning (the aura lasts 12 sec)",
       "kind": "metric_delta",
@@ -21338,6 +21385,69 @@
       "observe_source": "Stormcloak 804833 Effect[2] SPELL_AURA_DUMMY BasePoints 49+1 = 50% (the half), ProcChance 50 = $h, DurationIndex 8 = 15000 ms; aura_ascension_stormcloak (AscensionStormbringerTalents.cpp:744-770) absorbs 50% of each non-DoT hit on a roll of ProcChance. Light of the Naaru 41394 lands 1079 on this caster (p12 control mean per hit; p27: 27 half-damage hits absorbed 14553 = 27 x 539 exactly), a half-damage hit therefore absorbs 539. The aura lasts 15 s and set_aura does not renew it, strikes are 300 ms apart: 44 strikes (13.2 s) per trial, a fresh aura each trial (refresh). K = half-damage hits of a trial ~ Binomial(44, 0.5), mean 22, sd 3.32; 8 trials, each judged inside +-3.83 sd (0.0125% per trial, 0.1% over the 8) K 10 to 34: absorbed 5390 to 18326. striker_spell_hit removes the 4% creature miss (p27 read 767 of 800 logs), so every trial reads exactly 44 hits. The control arm (no aura, 10 strikes) absorbs exactly 0. A coarse band (excludes a chance of 30% or below and of 70% or above): a tighter test needs pooled trials (gaps.md 4, lane T). W4 chance."
     },
     {
+      "spell": 804833,
+      "name": "Stormcloak (50% chance to deal half damage: absorbed total pooled over 25 trials of 44 strikes)",
+      "kind": "taken_hit",
+      "variant": "half_sum",
+      "label_suffix": "half_sum_pooled",
+      "judge": "counts",
+      "quote": "causing all attacks against you to have a $h% chance to deal half damage",
+      "strike_spell": 41394,
+      "striker_spell_hit": true,
+      "caster_health_pct": 100,
+      "caster_max_health": 200000,
+      "trials": 25,
+      "settle_ms": 500,
+      "count_reads": {
+        "hits": {
+          "metric": "spell_log_count",
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "absorbed": {
+          "metric": "spell_absorb_total",
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        }
+      },
+      "count_total": [
+        "hits"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "strikes": 10,
+          "counts": {
+            "hits": 10,
+            "absorbed": 0
+          }
+        },
+        {
+          "name": "treatment",
+          "strikes": 44,
+          "auras": [
+            [
+              804833,
+              1
+            ]
+          ],
+          "refresh": true,
+          "counts": {
+            "hits": 44
+          },
+          "sum_bands": {
+            "absorbed": [
+              267344,
+              325556
+            ]
+          }
+        }
+      ],
+      "observe_source": "Stormcloak 804833 Effect[2] SPELL_AURA_DUMMY BasePoints 49+1 = 50% (the half), ProcChance 50 = $h, DurationIndex 8 = 15000 ms; aura_ascension_stormcloak absorbs 50% of each non-DoT hit on a roll of ProcChance; a half-damage hit of Light of the Naaru 41394 absorbs 539 (p27, p28). The aura lasts 15 s and set_aura does not renew it, so a trial holds 44 strikes (13.2 s) under a fresh aura (refresh). Pooled over 25 trials: 1100 strikes, K ~ Binomial(1100, 0.5), mean 550, sd 16.58; the sum band K 496 to 604 (+-3.29 sd, 0.1% residual per run, about +-5 points) is 267344 to 325556 absorbed. The control arm (no aura, 10 strikes) absorbs exactly 0. Tool item T-D 3 (sum_bands, ADR 1646); W4 chance."
+    },
+    {
       "kind": "metric_delta",
       "spell": 707053,
       "name": "Altered Course (stacks at most 2 times: three Discharges leave 2 stacks)",
@@ -21765,6 +21875,31 @@
         "allies": 1
       },
       "observe_source": "Storm Sorcery 705689 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) +20% on class mask word 1 16384 = Greater Call of the Wind 680291 (family 22, flags[1] 16384, Effect[0] aura 85 MOD_POWER_REGEN BasePoints 32 + 1 = 33 per 5 s = 6.6 per second: the regen_caster entry reads that gain without the talent). With 705689 known throughout, the caster's mana_regen gain after a real cast (33 x 1.2 = 39.6, 39 or 40 per 5 s: 7.8 to 8.0 per second, band 0.25)."
+    },
+    {
+      "kind": "effectiveness_delta",
+      "spell": 705689,
+      "name": "Storm Sorcery (Greater Call of the Wind effectiveness: mana regeneration without and with the talent)",
+      "variant": "storm_regen_effectiveness",
+      "label_suffix": "storm_regen_effectiveness",
+      "quote": "Increases the effectiveness of Call of the Winds and Call of the Storm by $s1%.",
+      "trigger_spell": 680291,
+      "gate_spell": 705689,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 15.64,
+      "expected": 16.84,
+      "tolerance": 0.25,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 1500,
+      "ally_arm": {
+        "allies": 1
+      },
+      "observe_source": "Storm Sorcery 705689 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) +20% on class mask word 1 16384 = Greater Call of the Wind 680291 (Effect[0] aura 85 MOD_POWER_REGEN BasePoints 32 + 1 = 33 per 5 s = 6.6 per second). The metric is the caster's absolute regeneration flat modifier: 9.03735 per second before any cast on this fixture (read in the storm_regen entry, p31), 15.64 after a real cast without the talent (+6.6), then the talent is learned and a second real cast past the 1500 ms global cooldown refreshes the aura with the caster's modifiers (as the Aegis effectiveness entries): 33 x 1.2 = 39.6 per 5 s, int32 39 or 40, +7.8 to 8.0 per second, 16.84 within 0.25. The two bands do not overlap, so an unmodified second cast alerts. T-D 4: the clause word 'effectiveness' promises this learned-contrast read (effectiveness_mana_regen, ADR 1647)."
     },
     {
       "kind": "metric_delta",
@@ -23660,6 +23795,110 @@
       "after_at_least": 1,
       "after_at_most": 40,
       "observe_source": "Power Sphere 706433 Effect[0] EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc), MaxAffectedTargets 10. Thirty Shock casts at a dummy with 706434 learned (one sphere at a time, 25% each): the sphere creature 503201 explodes on the dummy at least once, and two placed dummies, one 4.5 yd from the dummy (inside 5 yd) and one 7.5 yd from it (beyond the 5 yd plus the dummy's combat reach 1.275 = 6.275): the first is struck at least once and never the second."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706434,
+      "name": "Spheres of Power 706434 (one Power Sphere up at a time)",
+      "variant": "one_sphere",
+      "label_suffix": "one_sphere",
+      "quote": "Sphere up at a time.",
+      "gate_spell": 706434,
+      "gate_timing": "start",
+      "cast_in_before": false,
+      "trigger_only_after": true,
+      "trigger_spell": 504634,
+      "setup_casts": [
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634,
+        504634
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 28,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 503201
+      },
+      "setup_count_max": {
+        "entry": 503201,
+        "max": 1,
+        "at_cap": 10
+      },
+      "observe_source": "Spheres of Power 706434: a direct damage hit rolls ProcChance (25%) to summon a Power Sphere (creature 503201) that flies to the target, and FindSphere returns before the roll while an unspent sphere exists (AscensionStormbringerSphere.cpp:119-127, 133-142). 60 real Shocks 504634 at a dummy 28 yd away (the sphere flies for several cast intervals), the count of 503201 read after every cast: M-5-11 sized 45 bursts of three casts against a cap that is absent (0.844^45 < 0.1%); this layout reads after each of 60 casts, and its false-pass probability is not computed. ok needs 60 reads whose largest is 1 with at least 10 reads at 1; a read of 2 alerts. The mana pool is refilled to cast_power after every setup cast (refill_power_after_setup_casts: a first run without it read 0 spheres after the tenth Shock, the pool being spent).",
+      "refill_power_after_setup_casts": {
+        "power": 0
+      }
     },
     {
       "kind": "metric_delta",

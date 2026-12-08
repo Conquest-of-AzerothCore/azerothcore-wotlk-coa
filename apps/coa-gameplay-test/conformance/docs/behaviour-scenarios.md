@@ -1869,6 +1869,11 @@ needs a magic-class strike: a melee-class spell goes to `MeleeSpellHitResult`, w
   arm's `counts` exactly, `equal` pairs equal, and `rising` reads rise strictly from arm to arm in the listed order.
   Fewer than half the trials judged in an arm leaves the verdict `unmeasured`. Felbane 525001 (reflected strikes),
   Warlock Training 560641 (critical strikes under Crippling Pain), Tyrannical Resolve 804823 (closing leech).
+  An arm `bands` (`{name: [low, high]}`) holds the delta of a read, not counted exactly, inside the edges in every
+  judged trial. An arm `sum_bands` (same shape; ADR 1646, provisional) holds the sum over the arm's judged trials
+  instead, so a chance spread over many short trials is judged by its pooled total and not trial by trial; a state
+  read has no sum. Both refuse a read the arm counts exactly. Stormcloak 804833 `half_counts`: the absorbed total of
+  the half-damage hits.
 
 The control arm is the negative arm: without the talent nothing is absorbed or reduced.
 
@@ -2246,6 +2251,10 @@ Four kinds can set auras around their casts. Without the fields every scenario i
   Test 100% Parry 10019 on an aggressive striker that turns to the caster. `on` and `by` may also name an area dummy
   (`area1`, `area2`, ...) that the entry's `area_dummies` creates (ADR 1624; refused otherwise): Surging Slash 705579
   sets Stun 2880 on `area1` in the after phase, and 803736 no longer chains to it.
+  `on` and `by` may also be `enemy` when the entry has `enemy_player_race` (ADR 1644; refused otherwise): the aura is
+  set on the enemy player before `enemy_casts_before` runs, so a class state the enemy needs for its own casts exists
+  first. Overload Mechanical 707365 `player_ends` sets Scrap 801816 x100 on an enemy Tauren Tinker, which then casts
+  Build: Mechsuit 801384 (it needs Scrap) to be a Mechanical player.
   `on` may also be the `as` id of the
   entry's [`bind_owned`](metric_delta_options/bind_owned.md) creature (ADR 1579, provisional): Turret Upgrade Z-15
   524979 sets 573269 at 5 stacks on the bound Sentry Turret (`z15_crit`). `on` and `by` may also be `ally` when the

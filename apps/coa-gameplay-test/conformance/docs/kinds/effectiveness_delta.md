@@ -5,7 +5,8 @@ A `metric_delta` entry (same fields) for a modifier that "increases the effectiv
 (`gate_timing` `between`, `cast_in_before` true), and `expire_ms` lets the first effect end before the second cast.
 The read (`metric`: `spell_power`, `stat`, `dodge_chance` or `parry_chance`, ADR 0671, `run_speed_rate`, ADR
 1160, `resistance` with its `school` field, ADR 1275, `attack_power`, ADR 1300, `attack_time_ms`, ADR 1343
-provisional, or `armor`, `cast_speed_multiplier` and `spell_crit_chance`, ADR 1636 provisional) is judged by the `metric_delta`
+provisional, `armor`, `cast_speed_multiplier` and `spell_crit_chance`, ADR 1636 provisional, or `mana_regen`, ADR 1647
+provisional) is judged by the `metric_delta`
 judge. The verdict
 names the state metric `effectiveness_<metric>`, declared in the module with the promise word `effectiveness`,
 so a clause that names only the effectiveness counts the learned-contrast read as behaviour.
@@ -30,3 +31,8 @@ the debuffed dummy's `attack_power`, `measure_actor` `dummy`, buffed with Attack
 Stormbringer (ADR 1636, provisional): Spellstorm Mastery 705659 / 705660 on Whirlwind Aegis 680594
 (`aegis_effectiveness`: the caster's `armor`, two real casts past the 1500 ms global cooldown, the second refreshing
 the aura with the talent's modifier, `expected_gain` 84 / 168 = 560 x 15% / 30%), claims 179 and 180.
+
+Stormbringer (ADR 1647, provisional): Storm Sorcery 705689 on Greater Call of the Wind 680291
+(`storm_regen_effectiveness`: the caster's `mana_regen` per second, two real casts, the absolute regeneration
+modifier 15.64 -> 16.84, the aura's 33 per 5 s raised by 20% to 39.6, int32 39 or 40 per 5 s; each read within 0.25,
+bands that do not overlap), claim 198.

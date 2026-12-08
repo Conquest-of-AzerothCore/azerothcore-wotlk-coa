@@ -18,6 +18,7 @@ READ_METRICS_BEFORE_RESISTANCE = ('spell_power', 'stat', 'dodge_chance', 'parry_
 READ_METRICS_BEFORE_ATTACK_POWER = (*READ_METRICS_BEFORE_RESISTANCE, 'resistance')
 READ_METRICS_BEFORE_ATTACK_TIME = (*READ_METRICS_BEFORE_ATTACK_POWER, 'attack_power')
 READ_METRICS_BEFORE_ARMOR = (*READ_METRICS_BEFORE_ATTACK_TIME, 'attack_time_ms')
+READ_METRICS_BEFORE_REGENERATION = (*READ_METRICS_BEFORE_ARMOR, 'armor', 'cast_speed_multiplier', 'spell_crit_chance')
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
@@ -262,6 +263,43 @@ class EffectivenessDeltaTests(unittest.TestCase):
                 with mock.patch('kinds.effectiveness_delta.READ_METRICS', READ_METRICS_BEFORE_ARMOR), \
                         self.assertRaises(ValueError):
                     behaviour_scenario(load_fixture_class_file(23), entry)
+
+    def test_a_mana_regeneration_read_is_judged_as_its_effectiveness_state(self):
+        from coverage import STATE, metric_evidence, promised_state
+        entry = {'spell': 705689, 'name': 'Storm Sorcery (Greater Call of the Wind regeneration)',
+                 'kind': 'effectiveness_delta', 'label_suffix': 'storm_regen_effectiveness',
+                 'quote': 'Increases the effectiveness of Call of the Winds and Call of the Storm by $s1%.',
+                 'trigger_spell': 680291, 'gate_spell': 705689, 'target': 'caster', 'metric': 'mana_regen',
+                 'fields': {}, 'before_expected': 15.64, 'expected': 16.84, 'tolerance': 0.25,
+                 'ally_arm': {'allies': 1}, 'wait_ms': 500, 'expire_ms': 1500}
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        model = expectation.model
+        steps = scenario['steps']
+        reads = [step for step in steps if step.get('label') in (model['before_label'], model['after_label'])]
+        self.assertEqual([(step['metric'], step['actor']) for step in reads],
+                         [('mana_regen', 'caster'), ('mana_regen', 'caster')])
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == 680291]
+        learn = next(index for index, step in enumerate(steps) if step['action'] == 'learn' and step['spell'] == 705689)
+        self.assertEqual(len(casts), 2)
+        self.assertLess(casts[0], learn)
+        self.assertLess(learn, casts[1])
+        self.assertEqual(model['metric'], 'effectiveness_mana_regen')
+        self.assertEqual(metric_evidence()['effectiveness_mana_regen'], STATE)
+
+        def judged(before: float, after: float):
+            return judge_behaviour(base_verdict(expectation),
+                                   FakeRun({model['before_label']: before, model['after_label']: after}), expectation)
+
+        self.assertEqual(judged(15.6374, 16.8373).status, 'ok')
+        self.assertEqual(judged(15.6374, 15.6374).status, 'alert')
+        self.assertEqual(judged(15.6374, 18.0).status, 'alert')
+        self.assertTrue(promised_state(
+            judged(15.6374, 16.8373), 'Increases the effectiveness of Call of the Winds and Call of the Storm by 20%.'))
+        self.assertFalse(promised_state(judged(15.6374, 16.8373), 'restoring 33 mana every 5 seconds'))
+        with mock.patch('kinds.effectiveness_delta.READ_METRICS', READ_METRICS_BEFORE_REGENERATION), \
+                self.assertRaises(ValueError):
+            behaviour_scenario(load_fixture_class_file(23), entry)
 
     def test_an_entry_without_a_modifier_or_without_the_control_cast_is_refused(self):
         for changes in ({'gate_spell': None}, {'cast_in_before': False}, {'metric': 'aura'},
