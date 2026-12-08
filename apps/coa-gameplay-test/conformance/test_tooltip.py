@@ -266,6 +266,13 @@ class ClientDbcTooltipTest(unittest.TestCase):
                          + DIVINE_FORCE_PER_LEVEL_3 * (LEVEL_60_SKILL // 5 - DIVINE_FORCE_BASE_LEVEL) + 0.55 * 313)
         self.assertEqual((value.effect_index, value.spell_id), (2, DIVINE_FORCE))
 
+    def test_a_listed_spell_reads_its_own_points_at_the_character_level(self):
+        listed = replace(SKILLED_TEMPLAR, weapon_subclass=STAFF_SUBCLASS,
+                         character_level_points=frozenset({RECKONING}))
+        self.assertEqual(displayed(self.read(RECKONING, listed), '${$m1+0+$AP*0.175+$STA*0.5}').value,
+                         RECKONING_BASE_POINTS + 1 + RECKONING_PER_LEVEL * (60 - RECKONING_BASE_LEVEL)
+                         + 0.175 * 313 + 0.5 * SKILLED_TEMPLAR.stats[2])
+
     def test_unmeasured_skill_keeps_the_token_unreadable(self):
         readout = self.read(DIVINE_FORCE, replace(SKILLED_TEMPLAR, skills={}))
         self.assertEqual(readout.unreadable, ['${$m3+0+$SP*1+$AP*.55} [EffectRealPointsPerLevel[2] of spell 807805: '
