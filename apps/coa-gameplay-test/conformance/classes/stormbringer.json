@@ -20352,190 +20352,6 @@
     },
     {
       "kind": "metric_delta",
-      "spell": 705723,
-      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
-      "target": "dummy",
-      "measure_actor": "caster",
-      "dummy_distance": 8,
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "name": "Unstable 705723 (a critical Shock grants Unstable 707222)",
-      "variant": "crit_grants",
-      "label_suffix": "crit_grants",
-      "gate_spell": 705723,
-      "trigger_spell": 504634,
-      "cast_in_before": true,
-      "force_crit": "spell",
-      "wait_ms": 2400,
-      "metric": "aura",
-      "fields": {
-        "spell": 707222
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "Unstable 705723 (script AscensionStormbringerStormflow.cpp: a critical direct hit of a family 22 spell casts 707222 on the player while 705723 is held). A forced-critical Shock 504634 (force_crit spell): 707222 is not on the caster without the talent (before) and is held 2400 ms after the cast with it."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 705723,
-      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
-      "target": "dummy",
-      "measure_actor": "caster",
-      "dummy_distance": 8,
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "name": "Unstable 707222 (lasts 3 sec), end bracket",
-      "variant": "period_aura_3s",
-      "label_suffix": "period_aura_3s",
-      "trigger_spell": 504634,
-      "cast_in_before": false,
-      "after_auras": [
-        [
-          707222,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "wait_ms": 2700,
-      "expiry_wait_ms": 600,
-      "after_expiry_expected": 0,
-      "metric": "aura",
-      "fields": {
-        "spell": 707222
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "gate_timing": "start",
-      "trigger_only_after": true,
-      "game_time": {
-        "after": [
-          2500,
-          3000
-        ],
-        "expired": [
-          3000,
-          3600
-        ]
-      },
-      "observe_source": "707222 DurationIndex 27 = 3000 ms (SpellDuration.dbc). The aura set on the caster is held 300 ms before 3 s and gone 300 ms after."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 705723,
-      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
-      "target": "dummy",
-      "measure_actor": "caster",
-      "dummy_distance": 8,
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "name": "Unstable 707222 (Stormflow ticks 20 percent faster), ticks in the first 2600 ms with it",
-      "variant": "tick_faster",
-      "label_suffix": "tick_faster",
-      "trigger_spell": 572866,
-      "cast_in_before": false,
-      "wait_ms": 2600,
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 572866,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 3,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          707222,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "707222 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20, mask word 1 65536 = Stormflow 572866 (EffectAmplitude 1000 ms). Stormflow cast once at Static 100 (marker 681016), with 707222 held at the cast: ticks at about 800, 1600 and 2400 ms (probe run t71 stamped 798, 1596, 2394 ms with it, then about 1000 ms again once the 3 s aura ended)."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 705723,
-      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
-      "target": "dummy",
-      "measure_actor": "caster",
-      "dummy_distance": 8,
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "name": "Unstable 707222 (Stormflow ticks 20 percent faster), ticks in the first 2600 ms without it",
-      "variant": "tick_control",
-      "label_suffix": "tick_control",
-      "trigger_spell": 572866,
-      "cast_in_before": false,
-      "wait_ms": 2600,
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 572866,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 2,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "707222 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20, mask word 1 65536 = Stormflow 572866 (EffectAmplitude 1000 ms). Stormflow cast once at Static 100 (marker 681016), without it: ticks at 1000 and 2000 ms (probe run t71 stamped 798, 1596, 2394 ms with it, then about 1000 ms again once the 3 s aura ended)."
-    },
-    {
-      "kind": "metric_delta",
       "spell": 504846,
       "target": "enemy",
       "measure_actor": "enemy",
@@ -20721,6 +20537,203 @@
         ]
       },
       "observe_source": "505347 DurationIndex 27 = 3000 ms (SpellDuration.dbc). The silence on the enemy player is read before 3 s from the enemy's second cast (held) and after it (gone)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705723,
+      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Unstable 705723 (a critical Shock grants Unstable 707222)",
+      "variant": "crit_grants",
+      "label_suffix": "crit_grants",
+      "gate_spell": 705723,
+      "trigger_spell": 504634,
+      "cast_in_before": true,
+      "force_crit": "spell",
+      "wait_ms": 2400,
+      "metric": "aura",
+      "fields": {
+        "spell": 707222
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Unstable 705723 (script AscensionStormbringerStormflow.cpp: a critical direct hit of a family 22 spell casts 707222 on the player while 705723 is held). A forced-critical Shock 504634 (force_crit spell): 707222 is not on the caster without the talent (before) and is held 2400 ms after the cast with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705723,
+      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Unstable 707222 (lasts 3 sec), end bracket",
+      "variant": "period_aura_3s",
+      "label_suffix": "period_aura_3s",
+      "trigger_spell": 504634,
+      "cast_in_before": false,
+      "after_auras": [
+        [
+          707222,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2700,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "metric": "aura",
+      "fields": {
+        "spell": 707222
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          2500,
+          3000
+        ],
+        "expired": [
+          3000,
+          3600
+        ]
+      },
+      "observe_source": "707222 DurationIndex 27 = 3000 ms (SpellDuration.dbc). The aura set on the caster is held 300 ms before 3 s and gone 300 ms after; crits are off (16255 -100, the talent is learned in this arm and a natural Shock crit would grant 707222 again and extend it)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705723,
+      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Unstable 707222 (Stormflow ticks 20 percent faster), ticks in the first 2600 ms with it",
+      "variant": "tick_faster",
+      "label_suffix": "tick_faster",
+      "trigger_spell": 572866,
+      "cast_in_before": false,
+      "wait_ms": 2600,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707222,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707222 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20, mask word 1 65536 = Stormflow 572866 (EffectAmplitude 1000 ms). Stormflow cast once at Static 100 (marker 681016), with 707222 held at the cast: ticks at about 800, 1600 and 2400 ms (probe run t71 stamped 798, 1596, 2394 ms with it, then about 1000 ms again once the 3 s aura ended)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705723,
+      "quote": "Your direct damage critical strikes cause your Stormflow to tick $707222s1% faster for $707222d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Unstable 707222 (Stormflow ticks 20 percent faster), ticks in the first 2600 ms without it",
+      "variant": "tick_control",
+      "label_suffix": "tick_control",
+      "trigger_spell": 572866,
+      "cast_in_before": false,
+      "wait_ms": 2600,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707222 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20, mask word 1 65536 = Stormflow 572866 (EffectAmplitude 1000 ms). Stormflow cast once at Static 100 (marker 681016), without it: ticks at 1000 and 2000 ms (probe run t71 stamped 798, 1596, 2394 ms with it, then about 1000 ms again once the 3 s aura ended)."
     }
   ],
   "player_observations": [],
