@@ -3714,7 +3714,6 @@
     "spell": 503413,
     "clause": "Hurl two axes at an enemy, each dealing ${$m1+0+$RAP*.4} Physical damage",
     "labels": [
-      "503413 effect_value e0 #0",
       "503413 behaviour_metric_delta axes_base",
       "503413 behaviour_metric_delta axes_rap",
       "503413 behaviour_metric_delta stacks_at_launch",
@@ -3724,7 +3723,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c2-c2-e-fin1",
-    "reason": "Berserker Axe: both axes land on a dummy carrying two stacks of 561020 (stacks_at_launch 0 -> 2, dummy_armor 528 -> 485): axes_rap 15973-15975 against 15974.69 +-19.9 and axes_base 386-389 against 389.06 +-4.31, both runs (fin1; D-m13-2, model armor 485). Closes F-c2a-1 as an incorrect test (model)."
+    "reason": "Berserker Axe: both axes land on a dummy carrying two stacks of 561020 (stacks_at_launch 0 -> 2, dummy_armor 528 -> 485): axes_rap 15973-15975 against 15974.69 +-19.9 and axes_base 386-389 against 389.06 +-4.31, both runs (fin1; D-m13-2, model armor 485). Closes F-c2a-1 as an incorrect test (model). The readback label 503413 effect_value e0 #0 (CalcValue read of ${$m1+0+$RAP*.4}: the read lacks the RAP term, 126.5 against 199.7) cannot carry the claim and is dropped (C-114, precedent I-9a / I-9b / I-9c); axes_base and axes_rap carry both terms, ok in both runs."
   },
   {
     "spell": 503413,
@@ -4245,14 +4244,20 @@
   {
     "spell": 573064,
     "clause": "Empower your Honored Ancestor's melee attacks to deal additional Frost damage scaling with your attack power.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "573064 behaviour_metric_delta ale_hits",
+      "573064 behaviour_metric_delta ale_ap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-tl-e",
+    "reason": "Ale of The God-King 573064 on the Ancestor: the learned arm recasts the block (attack_power_arms recast, ADR 1644) with the Barbarian at 379 attack power and at 1379: ale_ap ok in both runs (after 92 / 101, learned high 302 / 302, +~200 per +1000 AP, the code 0.2), ale_hits ok in both runs (10, 9). Controller decision C-115: the claim is the direction of the attack power scaling (M-14); partial resists lower single hits and can only raise a false alert."
   },
   {
     "spell": 573064,
     "clause": "Lasts for $d or $n attacks.",
     "labels": [
-      "573064 aura_duration_ms #0",
       "573064 behaviour_metric_delta ale_charges",
       "573064 behaviour_metric_delta ale_ends",
       "573064 behaviour_metric_delta ale_lasts"
@@ -4261,7 +4266,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c2-c2-c-fin",
-    "reason": "Ale 573064 on the Ancestor held at 19.5 s, gone at 20.5 s, and the hits capped at 10 (10 casts of 805785 with the Ancestor hasted by fixtures), both runs. The unmodelled readback label 573064 effect_value #1 cannot be read by the tool and is dropped (precedent: rows 181 182 of C2-B1, 363 of TL-A); the behaviour labels carry the claim."
+    "reason": "Ale 573064 on the Ancestor held at 19.5 s, gone at 20.5 s, and the hits capped at 10 (10 casts of 805785 with the Ancestor hasted by fixtures), both runs. The unmodelled readback label 573064 effect_value #1 cannot be read by the tool and is dropped (precedent: rows 181 182 of C2-B1, 363 of TL-A); the behaviour labels carry the claim. The readback label 573064 aura_duration_ms #0 is unmeasured in the c0 base and is dropped (C-114, precedent I-9a / I-9b / I-9c); ale_charges, ale_ends and ale_lasts carry the claim."
   },
   {
     "spell": 573064,
