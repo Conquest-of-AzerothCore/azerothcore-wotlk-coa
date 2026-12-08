@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Moltengore Spaulders stand on the Grinding Quarry floor (#15141)",
+  "contract": "#15141 reported the Moltengore Spaulders pickup (entry 254661, guid 6940761) in Blackrock Mountain's Grinding Quarry could not be opened. The realm-map pass put it at (-7419.4, -889.9, 172.082), 0.27 yd under the Blackrock.wmo floor (172.486). Expected: the pickup stands at its first-pass realm-dump spot (-7420.24, -890.24, 172.714), about 0.1 yd above the floor, with headroom, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -7421.5,
+    "y": -891.5,
+    "z": 172.58,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the Moltengore Spaulders pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 254661,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup stands at its restored first-pass spot",
+      "metric": "spawn_distance",
+      "x": -7420.24,
+      "y": -890.24,
+      "z": 172.714,
+      "max": 0.3,
+      "guid": 6940761,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup sits above the quarry floor instead of 0.27 yd under it",
+      "metric": "spawn_ground_gap",
+      "min": 0.0,
+      "max": 0.45,
+      "guid": 6940761,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it has headroom",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6940761,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not submerged",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940761,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254661
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}
