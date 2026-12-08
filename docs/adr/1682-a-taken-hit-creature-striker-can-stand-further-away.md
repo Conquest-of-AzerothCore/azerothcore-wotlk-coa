@@ -1,4 +1,4 @@
-# ADR 1655 — A taken hit creature striker can stand further away
+# ADR 1682 — A taken hit creature striker can stand further away
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

@@ -21679,7 +21679,7 @@
           }
         }
       ],
-      "observe_source": "Stormcloak 804833 Effect[2] SPELL_AURA_DUMMY BasePoints 49+1 = 50% (the half), ProcChance 50 = $h, DurationIndex 8 = 15000 ms; aura_ascension_stormcloak absorbs 50% of each non-DoT hit on a roll of ProcChance; a half-damage hit of Light of the Naaru 41394 absorbs 539 (p27, p28). The aura lasts 15 s and set_aura does not renew it, so a trial holds 44 strikes (13.2 s) under a fresh aura (refresh). Pooled over 25 trials: 1100 strikes, K ~ Binomial(1100, 0.5), mean 550, sd 16.58; the sum band K 496 to 604 (+-3.29 sd, 0.1% residual per run, about +-5 points) is 267344 to 325556 absorbed. The control arm (no aura, 10 strikes) absorbs exactly 0. Tool item T-D 3 (sum_bands, ADR 1646); W4 chance."
+      "observe_source": "Stormcloak 804833 Effect[2] SPELL_AURA_DUMMY BasePoints 49+1 = 50% (the half), ProcChance 50 = $h, DurationIndex 8 = 15000 ms; aura_ascension_stormcloak absorbs 50% of each non-DoT hit on a roll of ProcChance; a half-damage hit of Light of the Naaru 41394 absorbs 539 (p27, p28). The aura lasts 15 s and set_aura does not renew it, so a trial holds 44 strikes (13.2 s) under a fresh aura (refresh). Pooled over 25 trials: 1100 strikes, K ~ Binomial(1100, 0.5), mean 550, sd 16.58; the sum band K 496 to 604 (+-3.29 sd, 0.1% residual per run, about +-5 points) is 267344 to 325556 absorbed. The control arm (no aura, 10 strikes) absorbs exactly 0. Tool item T-D 3 (sum_bands, ADR 1673); W4 chance."
     },
     {
       "kind": "metric_delta",
@@ -22105,7 +22105,7 @@
       "ally_arm": {
         "allies": 1
       },
-      "observe_source": "Storm Sorcery 705689 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) +20% on class mask word 1 16384 = Greater Call of the Wind 680291 (Effect[0] aura 85 MOD_POWER_REGEN BasePoints 32 + 1 = 33 per 5 s = 6.6 per second). The metric is the caster's absolute regeneration flat modifier: 9.03735 per second before any cast on this fixture (read in the storm_regen entry, p31), 15.64 after a real cast without the talent (+6.6), then the talent is learned and a second real cast past the 1500 ms global cooldown refreshes the aura with the caster's modifiers (as the Aegis effectiveness entries): 33 x 1.2 = 39.6 per 5 s, int32 39 or 40, +7.8 to 8.0 per second, 16.84 within 0.25. The two bands do not overlap, so an unmodified second cast alerts. T-D 4: the clause word 'effectiveness' promises this learned-contrast read (effectiveness_mana_regen, ADR 1647)."
+      "observe_source": "Storm Sorcery 705689 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) +20% on class mask word 1 16384 = Greater Call of the Wind 680291 (Effect[0] aura 85 MOD_POWER_REGEN BasePoints 32 + 1 = 33 per 5 s = 6.6 per second). The metric is the caster's absolute regeneration flat modifier: 9.03735 per second before any cast on this fixture (read in the storm_regen entry, p31), 15.64 after a real cast without the talent (+6.6), then the talent is learned and a second real cast past the 1500 ms global cooldown refreshes the aura with the caster's modifiers (as the Aegis effectiveness entries): 33 x 1.2 = 39.6 per 5 s, int32 39 or 40, +7.8 to 8.0 per second, 16.84 within 0.25. The two bands do not overlap, so an unmodified second cast alerts. T-D 4: the clause word 'effectiveness' promises this learned-contrast read (effectiveness_mana_regen, ADR 1674)."
     },
     {
       "kind": "metric_delta",

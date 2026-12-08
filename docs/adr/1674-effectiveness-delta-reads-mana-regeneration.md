@@ -1,9 +1,9 @@
-# ADR 1647 — effectiveness_delta reads mana regeneration
+# ADR 1674 — effectiveness_delta reads mana regeneration
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08
 - **Decided by:** Stormbringer lane T brief T-D item 4 (mentor M-13-1, claim 198); shared tool change under O-12
-- **Extends:** ADR 0601 (`effectiveness_delta`), ADR 1636 (armor, haste and spell crit reads)
+- **Extends:** ADR 0601 (`effectiveness_delta`), ADR 1663 (armor, haste and spell crit reads)
 
 ## Context
 

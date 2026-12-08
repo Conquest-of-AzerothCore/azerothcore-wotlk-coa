@@ -1,4 +1,4 @@
-# ADR 1650 — A minion swing arms entry can read the current pet
+# ADR 1677 — A minion swing arms entry can read the current pet
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

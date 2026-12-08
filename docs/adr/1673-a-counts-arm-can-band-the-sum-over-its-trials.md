@@ -1,4 +1,4 @@
-# ADR 1646 — A counts arm can band the sum over its trials
+# ADR 1673 — A counts arm can band the sum over its trials
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

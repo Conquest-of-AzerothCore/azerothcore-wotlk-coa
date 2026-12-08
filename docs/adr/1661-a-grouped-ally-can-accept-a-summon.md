@@ -1,4 +1,4 @@
-# ADR 1634 — A grouped ally can accept a summon
+# ADR 1661 — A grouped ally can accept a summon
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

@@ -1,4 +1,4 @@
-# ADR 1637 — A token can multiply points by another spell's tick count
+# ADR 1664 — A token can multiply points by another spell's tick count
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

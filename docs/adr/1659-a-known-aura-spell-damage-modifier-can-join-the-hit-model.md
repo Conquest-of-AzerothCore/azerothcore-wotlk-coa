@@ -1,4 +1,4 @@
-# ADR 1632 — A known aura's spell damage modifier can join the hit model
+# ADR 1659 — A known aura's spell damage modifier can join the hit model
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

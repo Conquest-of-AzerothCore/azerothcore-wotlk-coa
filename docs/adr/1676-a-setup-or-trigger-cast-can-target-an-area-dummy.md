@@ -1,4 +1,4 @@
-# ADR 1649 — A setup or trigger cast can target an area dummy
+# ADR 1676 — A setup or trigger cast can target an area dummy
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

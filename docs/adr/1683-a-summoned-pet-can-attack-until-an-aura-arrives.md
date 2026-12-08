@@ -1,4 +1,4 @@
-# ADR 1656 — A summoned pet can attack until an aura arrives
+# ADR 1683 — A summoned pet can attack until an aura arrives
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

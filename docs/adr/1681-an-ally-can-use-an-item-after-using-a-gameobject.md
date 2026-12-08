@@ -1,4 +1,4 @@
-# ADR 1654 — The user of a gameobject can use an item afterwards
+# ADR 1681 — The user of a gameobject can use an item afterwards
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

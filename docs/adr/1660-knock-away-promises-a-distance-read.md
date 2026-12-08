@@ -1,4 +1,4 @@
-# ADR 1633 — "Knock away" promises a distance read
+# ADR 1660 — "Knock away" promises a distance read
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-07

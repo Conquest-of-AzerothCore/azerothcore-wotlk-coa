@@ -1,9 +1,9 @@
-# ADR 1657 — A refused cast voids a `setup_count_max` entry
+# ADR 1684 — A refused cast voids a `setup_count_max` entry
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08
 - **Decided by:** Stormbringer lane T brief T-G item 1 (mentor M-18-3, claim 233); shared tool change under O-12
-- **Extends:** `metric_delta` `void_on_cast_failure` (ADR 1207), `setup_count_max` (ADR 1648, ADR 1652)
+- **Extends:** `metric_delta` `void_on_cast_failure` (ADR 1207), `setup_count_max` (ADR 1675, ADR 1679)
 
 ## Context
 

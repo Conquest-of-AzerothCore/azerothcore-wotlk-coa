@@ -1,4 +1,4 @@
-# ADR 1636 — Effectiveness reads armor, haste and spell crit
+# ADR 1663 — Effectiveness reads armor, haste and spell crit
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

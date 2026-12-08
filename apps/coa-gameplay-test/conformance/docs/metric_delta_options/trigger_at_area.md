@@ -1,4 +1,4 @@
-# Trigger at area (`metric_delta` `trigger_at_area`, ADR 1649, provisional)
+# Trigger at area (`metric_delta` `trigger_at_area`, ADR 1676, provisional)
 
 `trigger_at_area` is an area dummy id (`area1`, `area2`, ...). The trigger cast of the entry (and only that cast)
 is made

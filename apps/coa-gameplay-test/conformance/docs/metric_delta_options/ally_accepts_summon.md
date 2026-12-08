@@ -1,4 +1,4 @@
-# Ally accepts summon (`metric_delta` `ally_accepts_summon`, ADR 1634)
+# Ally accepts summon (`metric_delta` `ally_accepts_summon`, ADR 1661)
 
 `ally_accepts_summon` is `{"ally": <ally id>, "after_ms": <ms>}`, the ally a grouped `ally_arm` fixture and a delay
 of 1 to 30000 ms. The ally answers a summon with `CMSG_SUMMON_RESPONSE` (684, accept, the caster's guid), as the

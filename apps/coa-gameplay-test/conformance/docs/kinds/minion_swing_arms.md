@@ -21,7 +21,7 @@ The verdict stamps the metric `minion_swing_arm_damage`, an event read (this mod
 Necromancer: Rotting Flesh 574138 (573131 at 10 stacks on a Ghoul 50073, claim 147.1) and Fetid Mark 706948 (706949 at
 10 stacks on the dummy, a Skeletal Warrior 50065, claim 198.0).
 
-## The current pet (ADR 1650, provisional)
+## The current pet (ADR 1677, provisional)
 
 `summon` (a spell id) replaces `raise_spell` and `command_spell` for a Pet: the caster learns and casts it, `pet_entry`
 must read `minion_entry` within `summon_wait_ms` (default 24000), then after `settle_ms` the pet takes `pet_stance`

@@ -1,10 +1,10 @@
-# ADR 1651 — An offensive dispel entry can cast its own buff
+# ADR 1678 — An offensive dispel entry can cast its own buff
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08
 - **Decided by:** Stormbringer lane T brief T-E item 2 (mentor M-14-2, claim 373, design 3b); shared tool change under
   O-12
-- **Extends:** ADR 1294 (`offensive_dispel_resist_rate`), ADR 1645 (`gate_renew_every`)
+- **Extends:** ADR 1294 (`offensive_dispel_resist_rate`), ADR 1672 (`gate_renew_every`)
 
 ## Context
 

@@ -1,4 +1,4 @@
-# ADR 1644 — A phase aura can be set on the enemy player
+# ADR 1671 — A phase aura can be set on the enemy player
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

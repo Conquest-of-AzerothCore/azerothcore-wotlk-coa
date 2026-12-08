@@ -1,4 +1,4 @@
-# ADR 1639 — Charge and dispel-count scenarios can start elsewhere and set auras before each cast
+# ADR 1666 — Charge and dispel-count scenarios can start elsewhere and set auras before each cast
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

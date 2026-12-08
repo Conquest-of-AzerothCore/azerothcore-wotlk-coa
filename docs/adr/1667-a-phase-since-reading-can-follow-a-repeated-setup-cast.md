@@ -1,4 +1,4 @@
-# ADR 1640 — A phase-since reading can follow a setup cast that repeats the trigger
+# ADR 1667 — A phase-since reading can follow a setup cast that repeats the trigger
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

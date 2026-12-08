@@ -1,4 +1,4 @@
-# ADR 1645 — An offensive dispel gate can be renewed every N trials
+# ADR 1672 — An offensive dispel gate can be renewed every N trials
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

@@ -1,4 +1,4 @@
-# ADR 1641 — `setup_only_after` refuses an expiry read and keeps `cast_in_before` inert
+# ADR 1668 — `setup_only_after` refuses an expiry read and keeps `cast_in_before` inert
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

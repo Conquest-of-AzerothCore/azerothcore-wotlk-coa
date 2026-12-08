@@ -1,4 +1,4 @@
-# ADR 1653 — A hit ratio arm can hold an aura on the target
+# ADR 1680 — A hit ratio arm can hold an aura on the target
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

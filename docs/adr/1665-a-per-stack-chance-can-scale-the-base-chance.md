@@ -1,4 +1,4 @@
-# ADR 1638 — A per-stack chance can scale the base chance
+# ADR 1665 — A per-stack chance can scale the base chance
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

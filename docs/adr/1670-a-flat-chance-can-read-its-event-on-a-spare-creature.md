@@ -1,4 +1,4 @@
-# ADR 1643 — A flat chance can read its event on a spare creature
+# ADR 1670 — A flat chance can read its event on a spare creature
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

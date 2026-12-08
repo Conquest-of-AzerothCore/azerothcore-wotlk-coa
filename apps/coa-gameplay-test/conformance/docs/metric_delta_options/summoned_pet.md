@@ -13,7 +13,7 @@
 | `pet_attack_ms` | `null` | After a trigger cast (required there, refused under `attack_swings`): the attack time |
 | `pet_attack_in_before` | `true` | After a trigger cast: also send the pet in the control phase |
 | `pet_auras` | `[]` | `[spell, stacks]` pairs (stacks 1..255) set once on the pet after the summon (ADR 1609) |
-| `attack_until_aura` | `null` | `{spell, timeout_ms}` (timeout 1000..90000): in the treatment phase, before the trigger cast, the pet attacks until the caster holds `spell` (ADR 1656) |
+| `attack_until_aura` | `null` | `{spell, timeout_ms}` (timeout 1000..90000): in the treatment phase, before the trigger cast, the pet attacks until the caster holds `spell` (ADR 1683) |
 | `pet_health` | `null` | `[value]` or `[value, maximum]` set on the pet in each phase, before the trigger (ADR 1649) |
 
 The summon steps go after the learns that follow the base steps, so the passives an entry learns are known when the pet
@@ -32,7 +32,7 @@ positive ints, or a value above its maximum; with a setup cast or gate cast of t
 summon spell (a second summon is refused in game); without the dummy; with `pet_attack_ms` under `attack_swings` or
 without it after a trigger cast; `pet_attack_in_before` true when the control phase does not cast the trigger.
 
-`attack_until_aura` (ADR 1656, provisional): the pet takes `pet_stance` and is sent at the dummy in the treatment phase
+`attack_until_aura` (ADR 1683, provisional): the pet takes `pet_stance` and is sent at the dummy in the treatment phase
 only, before the trigger cast (the `phase_steps` point, after the phase auras); an `assert` of `aura` `spell` `min` 1
 on the caster with `within_ms` `timeout_ms` follows, then the pet is set passive and 500 ms pass, and the trigger is cast.
 The control phase never sends the pet. A run whose aura never arrives fails its assert (a failed scenario, not a verdict);

@@ -6,7 +6,7 @@ the caster. Setup casts keep the dummy as their target, so an area spell can str
 in the same cast; the entry reads one of them through
 `fields.target` (`dummy`, `area1`, ...). An entry needs the dummy in its scenario. A setup cast can be made at an area
 dummy with [`setup_cast_targets`](setup_cast_targets.md) and the trigger cast with
-[`trigger_at_area`](trigger_at_area.md) (ADR 1649, provisional).
+[`trigger_at_area`](trigger_at_area.md) (ADR 1676, provisional).
 
 Named point: `fixtures` (the extra creatures).
 

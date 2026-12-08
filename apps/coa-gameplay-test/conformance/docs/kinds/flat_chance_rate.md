@@ -163,7 +163,7 @@ March, the allies swing from 1000 to 14500 ms after the cast (803524 leaves with
 `AscensionGuardianCompletion.cpp`), 6144 trials per run.
 
 `spare` (`{"gap_yd": g, "radius_yd": r, "source": text}`, 0 < g < r, ADR
-[1643](../../../../../docs/adr/1643-a-flat-chance-can-read-its-event-on-a-spare-creature.md), provisional) is for a
+[1670](../../../../../docs/adr/1670-a-flat-chance-can-read-its-event-on-a-spare-creature.md), provisional) is for a
 chance whose event lands on another enemy than the trial's target, a copy of an aura on a unit near it: every stream
 adds a creature `spare` (`spare1`, ...), a copy of its dummy `g` yd from it along -x on the dummy line (harness `dx`),
 inside the radius `r` that `source` cites. The event must then be `{"metric": "aura", "spell", "target": "spare"}`:

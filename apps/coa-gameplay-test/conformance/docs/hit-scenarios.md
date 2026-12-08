@@ -135,7 +135,7 @@ Each server integer step is then applied to every possible hit, never as a toler
    schools, aura 136 for healing, with the amount `SpellEffectInfo::CalcValue` gives at the class level (887007:
    -1 + int(50 x -0.4) + 1 = -20). Only the known auras whose `known_aura` measurement is 1 count, and the model lists
    them (`Modifier`) by spell and effect. With `known_aura_spell_modifiers: true` in the class file (opt-in, ADR
-   1632), a known aura's aura 108 effect with `EffectMiscValue` 0 (SPELLMOD_DAMAGE) also multiplies a direct hit
+   1659), a known aura's aura 108 effect with `EffectMiscValue` 0 (SPELLMOD_DAMAGE) also multiplies a direct hit
    whose `SpellFamilyName` and `SpellFamilyFlags` its `EffectSpellClassMask` meets (`SpellInfo::IsAffected`;
    `Player::ApplySpellMod` multiplies damage percent modifiers). Periodic amounts take SPELLMOD_DOT instead, and a hit
    spell with `SPELL_ATTR3_IGNORE_CASTER_MODIFIERS` takes none. The manifest's `known_modifiers` carries such an

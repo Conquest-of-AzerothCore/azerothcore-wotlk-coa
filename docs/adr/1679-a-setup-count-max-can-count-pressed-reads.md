@@ -1,9 +1,9 @@
-# ADR 1652 — A setup count max can count pressed reads
+# ADR 1679 — A setup count max can count pressed reads
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08
 - **Decided by:** Stormbringer lane T brief T-E item 3 (mentor M-14-2, claim 233); shared tool change under O-12
-- **Extends:** ADR 1648 (`setup_count_max`)
+- **Extends:** ADR 1675 (`setup_count_max`)
 
 ## Context
 

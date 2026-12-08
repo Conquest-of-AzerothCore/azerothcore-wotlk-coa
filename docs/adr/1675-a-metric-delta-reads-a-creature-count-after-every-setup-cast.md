@@ -1,4 +1,4 @@
-# ADR 1648 — A metric_delta reads a creature count after every setup cast
+# ADR 1675 — A metric_delta reads a creature count after every setup cast
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

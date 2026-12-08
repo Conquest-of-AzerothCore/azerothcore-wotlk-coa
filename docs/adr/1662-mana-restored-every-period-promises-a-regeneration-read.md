@@ -1,4 +1,4 @@
-# ADR 1635 — Mana restored every period promises a regeneration read
+# ADR 1662 — Mana restored every period promises a regeneration read
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08

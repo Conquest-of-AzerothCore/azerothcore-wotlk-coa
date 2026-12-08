@@ -1,9 +1,9 @@
-# ADR 1642 — "Receive", "tranform" and a knock-up promise state reads
+# ADR 1669 — "Receive", "tranform" and a knock-up promise state reads
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-12-08
 - **Decided by:** Stormbringer lane T brief T-C item 2 (mentor M-10-2, M-10-3); shared tool change under O-12
-- **Extends:** ADR 1633 (promise words)
+- **Extends:** ADR 1660 (promise words)
 
 ## Context
 
