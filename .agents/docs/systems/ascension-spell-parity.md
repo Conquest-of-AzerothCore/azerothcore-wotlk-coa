@@ -357,7 +357,11 @@ Lessons from the Templar audit issues (2026-09-17), which grepped for spell IDs 
   (Tempest's per-Oath snapshot, Tenacity's mitigation, Scourgebane's roll) and fixed durations bypass them.
 - A passive's talent must exist in `CharacterAdvancement.dbc` (or another grant path) before it is a bug; several
   reported spells were dead catalog entries with SkillLineAbility acquire method 0.
-- This core ignores aura 290's misc value and class mask, has no handler for effect 192 (reduce remaining
-  cooldown by X%) or aura 214 (periodic damage taken), and generates proc charges from a buff's client proc fields.
+- This core ignores aura 290's misc value and class mask and generates proc charges from a buff's client proc
+  fields. Effect 192 (`Spell::EffectAscensionModifyCooldownPct`) cuts X % of the remaining cooldown of its
+  MiscValue spell; a text the owner rules as a share of the full cooldown is cut in class code from
+  `SpellInfo::GetRecoveryTime()` (Chronomancer Converge the Infinite and The Bieko Effect). Aura 214 (periodic
+  damage taken from the aura's caster, MiscValueB 1) is read by `Unit::SpellDamageBonusTaken` for periodic ticks: a
+  class script must not add it again (Chronomancer End of Time).
 - A passive `APPLY_AURA` effect with an enemy implicit target never applies (Focused). Flat cast time added to an
   instant spell needs the core's instant-spell skip to allow positive flat modifiers (Holy Light).
