@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "Case teardown leaves no corpse of an actor that ends the case dead: producer",
+  "contract": [
+    "A Knight of Xoroth dies at the lane's start position and the case ends with it dead, not released. Logging out",
+    "a dead player builds its corpse (WorldSession::LogoutPlayer, BuildPlayerRepop) in the lane phase, so teardown",
+    "must raise it first. The companion consumer reuses this lane phase with a fresh character right after this",
+    "case; both run exclusively on the accelerated clock and normal queue."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "victim", "race": 1, "class": 17, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle; this longer case runs before its consumer", "ms": 5000 },
+    { "action": "die", "actor": "victim" },
+    {
+      "action": "assert",
+      "label": "The actor ends the case dead and unreleased",
+      "actor": "victim",
+      "metric": "alive",
+      "equals": 0
+    }
+  ]
+}

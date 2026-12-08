@@ -3193,6 +3193,11 @@ public:
                 }
                 if (leaveGroups)
                     ungrouped = LeaveGroups(player) && ungrouped;
+                if (!player->IsAlive())
+                {
+                    player->ResurrectPlayer(1.0f);
+                    player->SpawnCorpseBones();
+                }
                 actor.session->LogoutPlayer(false);
             }
         for (auto& [id, actor] : _actors)
