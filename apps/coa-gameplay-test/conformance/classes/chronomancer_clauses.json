@@ -495,9 +495,13 @@
     "spell": 520854,
     "clause": "Reduces the cooldown of Timeguard by $/1000;s1 sec.",
     "labels": [
+      "520854 behaviour_metric_delta cd_cut",
       "520854 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fa"
   },
   {
     "spell": 520855,
@@ -753,9 +757,13 @@
     "spell": 560283,
     "clause": "Increases your healing power by $s1% of your Spirit.",
     "labels": [
+      "560283 behaviour_metric_delta spirit_share",
       "560283 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fc"
   },
   {
     "spell": 560310,
@@ -770,9 +778,13 @@
     "spell": 560383,
     "clause": "Increases your healing power by $s1% of your Spirit.",
     "labels": [
+      "560383 behaviour_metric_delta spirit_share",
       "560383 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fc"
   },
   {
     "spell": 560397,
@@ -1494,9 +1506,14 @@
     "spell": 680845,
     "clause": "Adds $s1 additional charges to Timeguard.",
     "labels": [
+      "680845 behaviour_metric_delta charges",
+      "680845 behaviour_metric_delta tk_charges",
       "680845 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fa"
   },
   {
     "spell": 680946,
@@ -1692,9 +1709,13 @@
     "spell": 706055,
     "clause": "Reduces the channel time of your Time Out! by $s1%.",
     "labels": [
+      "706055 behaviour_metric_delta duration",
       "706055 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fb"
   },
   {
     "spell": 706059,
@@ -1757,9 +1778,13 @@
     "spell": 706083,
     "clause": "All party and raid members become one, equally sharing 25% of all damage dealt to them for $d,",
     "labels": [
+      "706083 behaviour_metric_delta share",
       "706083 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fc"
   },
   {
     "spell": 706083,
@@ -1770,8 +1795,13 @@
   {
     "spell": 706083,
     "clause": "At the end of the duration, all affected allies are healed equal to the total damage shared split evenly amongst all allies.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706083 behaviour_metric_delta end_heal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fc"
   },
   {
     "spell": 706084,
@@ -1887,8 +1917,13 @@
   {
     "spell": 706128,
     "clause": "Removes the cooldown of Infinite Shield.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706128 behaviour_metric_delta cd_removed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fa"
   },
   {
     "spell": 706130,
@@ -2485,27 +2520,40 @@
     "spell": 803897,
     "clause": "instantly restoring $s3% of your maximum mana",
     "labels": [
+      "803897 behaviour_metric_delta instant",
       "803897 effect_value e2 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fb"
   },
   {
     "spell": 803897,
     "clause": "and regenerating $s2% of your maximum mana every $/1000;T2 sec.",
     "labels": [
+      "803897 behaviour_metric_delta ticks_2",
+      "803897 behaviour_metric_delta ticks_4",
       "803897 effect_value e1 #2",
-      "803897 aura_amount e1 #2",
-      "803897 effect_value #4"
+      "803897 aura_amount e1 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fb"
   },
   {
     "spell": 803897,
     "clause": "While active, your damage taken is reduced by $s1% but any direct damage taken may end the effect.",
     "labels": [
+      "803897 behaviour_metric_delta breaks_direct",
+      "803897 behaviour_metric_delta holds_no_damage",
       "803897 effect_value e0 #3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fb"
   },
   {
     "spell": 802790,
@@ -2660,10 +2708,16 @@
     "spell": 804441,
     "clause": "causing the next 3 instances of direct damage that deal more than 20% of their total health or reduce the target below 35% health to deal $s3% less damage.",
     "labels": [
+      "804441 behaviour_metric_delta big_hit",
+      "804441 behaviour_metric_delta below_35",
+      "804441 behaviour_metric_delta three_charges",
       "804441 effect_value e2 #1",
       "804441 aura_amount e2 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fc"
   },
   {
     "spell": 804444,
@@ -2693,8 +2747,13 @@
   {
     "spell": 804451,
     "clause": "Your Roll Back now removes 1 additional harmful effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804451 behaviour_metric_delta two_removed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fc"
   },
   {
     "spell": 804452,
@@ -2766,8 +2825,13 @@
   {
     "spell": 804490,
     "clause": "Roll back time, dispelling the last harmful effect placed on an ally or a positive effect placed on an enemy.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804490 behaviour_metric_delta newest_first"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fc"
   },
   {
     "spell": 804490,
@@ -3262,22 +3326,38 @@
   {
     "spell": 806296,
     "clause": "When the channel ends, if you channeled for at least 1.5 sec,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806296 behaviour_metric_delta heal_short",
+      "806296 behaviour_metric_delta heal_1400",
+      "806296 behaviour_metric_delta heal_1700"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fd"
   },
   {
     "spell": 806296,
     "clause": "allies within $806298a1 yds are healed based on the duration of the channel.",
     "labels": [
+      "806296 behaviour_metric_delta heal_full",
       "806296 effect_radius 806298e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fd"
   },
   {
     "spell": 806296,
     "clause": "While channeling, you are immune to stun effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806296 behaviour_metric_delta stun_immune"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fd"
   },
   {
     "spell": 572361,
@@ -3327,30 +3407,35 @@
     "spell": 806301,
     "clause": "Ripple periodically heals allies within $560385a yds for ${$560385m1+$560385ppl1+$SP*0.125} every $560384t sec.",
     "labels": [
-      "806301 effect_value 560385e0 #0",
-      "806301 effect_value #3",
-      "806301 effect_value #4"
+      "806301 behaviour_metric_delta renewal_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fd"
   },
   {
     "spell": 806301,
     "clause": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
     "labels": [
-      "806301 effect_value 560387e0 #1",
-      "806301 effect_value #5",
-      "806301 effect_value #6"
+      "806301 behaviour_metric_delta oblivion_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fd"
   },
   {
     "spell": 806301,
     "clause": "Ripple now places a damage absorb for ${$560394m1+$560394ppl1+$BH*0.75} on allies within $560394a yds for the duration of its channel.",
     "labels": [
-      "806301 effect_value #7",
-      "806301 effect_value #8"
+      "806301 behaviour_metric_delta protection_present",
+      "806301 behaviour_metric_delta protection_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fd"
   },
   {
     "spell": 806301,
@@ -3413,8 +3498,14 @@
   {
     "spell": 806315,
     "clause": "causing 50% of the damage taken to be stored and converted into healing at the end of the duration.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806315 behaviour_metric_delta stored",
+      "806315 behaviour_metric_delta end_heal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fc"
   },
   {
     "spell": 572835,
@@ -3607,17 +3698,25 @@
     "spell": 807691,
     "clause": "Your Time Out! now regenerates $s1% less mana per tick,",
     "labels": [
+      "807691 behaviour_metric_delta ticks_6",
       "807691 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fb"
   },
   {
     "spell": 807691,
     "clause": "but casting it now instantly restores an additional $504838s1% of your maximum mana.",
     "labels": [
+      "807691 behaviour_metric_delta instant",
       "807691 effect_value 504838e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fb"
   },
   {
     "spell": 807754,
