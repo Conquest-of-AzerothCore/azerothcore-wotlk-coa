@@ -253,7 +253,14 @@
   ],
   "disabled_foreign_effects": [],
   "foreign_aura_grants": [],
-  "effect_overrides": [],
+  "effect_overrides": [
+    {
+      "spell": 807464,
+      "effect": 1,
+      "base_points": 1,
+      "citation": "AscensionStormbringerPet.cpp:299-301 rewrites the Flurry curse's EffectBasePoints[1] -3 (-2%) to 1 (+2%): the owner ruled on 2026-12-08 (Q-sb-12 A, Stormbringer ADR 0018) that \"increasing their Magic damage taken by $807464s2%\" raises the damage taken, against the Spell.dbc sign"
+    }
+  ],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],
   "literal_tokens": [],
