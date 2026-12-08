@@ -29,7 +29,8 @@ field, a tooltip number or an official source; a later source that states the am
 `AscensionStormbringerLightning.cpp` (`stormbringer_arm_of_thorim_static`) reads the Static stacks when a Stormbringer
 player prepares a non-triggered Arm of Thorim cast, adds 20 ms of flat casting time per Static to that cast only (a
 spell modifier owned by the Static aura and removed once the cast time is computed, when the cast fails its checks,
-or when Static is removed), and multiplies the landed damage by 1 + 0.12 x Static / 100 for that cast.
+when Static is removed, or by an event 1 ms after the prepare if that prepare still owns it, which covers a prepare
+refused before the cast time is computed, such as a cast while moving), and multiplies the landed damage by 1 + 0.12 x Static / 100 for that cast.
 
 ## Consequences
 
@@ -39,4 +40,6 @@ or when Static is removed), and multiplies the landed damage by 1 + 0.12 x Stati
   1.05873).
 - Scenarios that cast Arm of Thorim with a large Static pool and then cast again after a short fixed wait must allow
   for the longer cast: `stormbringer-fix-on-cast-proc-cooldowns-evergale` now casts it with 1 Static.
+- A refused prepare leaves no modifier behind: `stormbringer-arm-of-thorim-static-scaling` casts while moving at
+  Static 100, is refused (51) and then reads a 1000 ms cast time.
 - Superconductor (705646) still multiplies the same hit by its own per-Static term; both apply.
