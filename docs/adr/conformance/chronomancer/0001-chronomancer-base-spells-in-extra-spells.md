@@ -1,8 +1,8 @@
 # 0001. Chronomancer base spells in extra_spells
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-08
-- Mentor rulings: one pending (Rewind 801294, see "Infinite Clone and Rewind")
+- Mentor rulings: M-1-7 (Rewind 801294 is an own `extra_spells` entry, see "Infinite Clone and Rewind")
 
 ## Context
 
@@ -90,16 +90,15 @@ Infinite Clone `804492` (Effect 140 FORCE_CAST) casts `801299`, which summons cr
 `CharacterAdvancement` spell `503836`) have no `creature_template_spell` rows; the helper spells around them (704154,
 45204, 572883, 506638, 503870) are cast by the server for the summon and are not grants. Rewind is a player spell:
 the kit Time spec lists it with its Description, and Chronomancer players cast it in the archive. `audit-extra` does
-not read `SpellsTaughtByKnownSpells`, so Rewind is not a candidate and is not in this list.
-Pending mentor ruling M-1 (Rewind as an `extra_spells` entry with a log citation, or Rewind left as a
-clause of Infinite Clone).
+not read `SpellsTaughtByKnownSpells`, so Rewind is not a candidate and is not in the 30 above.
+Rewind 801294: own entry (M-1-7).
 
-`conformance.py audit-extra --class 22 --strict` then reports `advancement=169 extra=30 excluded=1 stock=4
+`conformance.py audit-extra --class 22 --strict` then reports `advancement=169 extra=31 excluded=1 stock=4
 unchained=0 unaccounted=0 missing_dbc=0` and exits 0.
 
 ## Consequences
 
-- `classes/chronomancer.json` spans 169 + 30 spells in the generated set; excluded entries stay out of the ledger.
+- `classes/chronomancer.json` spans 169 + 31 spells in the generated set; excluded entries stay out of the ledger.
 - A kit citation matches by name only (the snapshot carries no spell ids); the id is the server grant's, and a log
   event would replace the citation with a stronger one.
 - Several listed spells are utilities whose tooltips state no measurable combat number (Temporal Return, Teleport:

@@ -2025,6 +2025,36 @@
     "kind": "claim"
   },
   {
+    "spell": 801294,
+    "clause": "You rewind back to your last Infinite Clone, setting your health, mana, and position to what it was when the clone was created.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801294,
+    "clause": "Enemies in your initial location are slowed by $572883s1%",
+    "labels": [
+      "801294 effect_value 572883e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801294,
+    "clause": "and your movement speed is increased by $s3% for $d.",
+    "labels": [
+      "801294 effect_value e2 #1",
+      "801294 aura_amount e2 #1",
+      "801294 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801294,
+    "clause": "Usable while stunned, feared, or disoriented.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
     "spell": 572628,
     "clause": "Reverse an ally's wound, healing them for ${($m1+0+$bh*0.9)*((100+$887010ppl3)/100)}.",
     "labels": [
