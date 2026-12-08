@@ -2675,10 +2675,14 @@
     "spell": 806203,
     "clause": "Generate 1 Echo Fragment every $t1 sec for $d,",
     "labels": [
-      "806203 aura_amplitude_ms #0",
-      "806203 aura_duration_ms #1"
+      "806203 behaviour_metric_delta paradox_gain_1",
+      "806203 behaviour_metric_delta paradox_gain_2",
+      "806203 behaviour_metric_delta paradox_gain_3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p315"
   },
   {
     "spell": 806203,
