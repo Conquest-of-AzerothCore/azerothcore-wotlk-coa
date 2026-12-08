@@ -10,15 +10,24 @@
     "spell": 92096,
     "clause": "Dealing spell damage now has a $92096h% chance to grant you Electrocutioner.",
     "labels": [
-      "92096 effect_value #0"
+      "92096 effect_value #0",
+      "92096 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 92096,
     "clause": "Resets the cooldown of Electrocute and makes your next usable regardless of the target's health percentage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804592 behaviour_metric_delta reset_any_health"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 92096,
@@ -657,7 +666,6 @@
     "spell": 501409,
     "clause": "Fuse lightning into an enemy, dealing ${($d*1000/$T1)*($m1+0+$spn*.19)} Nature damage over $d",
     "labels": [
-      "501409 effect_value #0",
       "501409 aura_duration_ms #1",
       "501409 behaviour_metric_delta damage_total",
       "501409 behaviour_metric_delta damage_sp_total"
@@ -665,7 +673,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "r5-a"
+    "source_prove": "r5-a",
+    "dropped_labels": [
+      "501409 effect_value #0"
+    ],
+    "reason": "effect_value #0 is unmodelled by the tool (a periodic amount is rolled once per aura, I-0 verdict 'its ticks are not independent hits'); the claim's behaviour is damage_total (six ticks over 18 s, 1392 / 1410 / 1434 / 1458 against 1430 +-75 from the DBC base points + die + per-level term x the 887004 tuning), proven p16 / p17."
   },
   {
     "spell": 501409,
@@ -1067,7 +1079,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "p15"
   },
   {
     "spell": 560030,
@@ -1080,18 +1092,20 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "p15"
   },
   {
     "spell": 560030,
     "clause": "While inside the cage, damaging spells generate 20 Static and their range is doubled.",
     "labels": [
-      "560030 behaviour_metric_delta cage_hit"
+      "560030 behaviour_metric_delta cage_hit",
+      "560030 behaviour_metric_delta cage_range",
+      "560030 behaviour_metric_delta cage_range_ctl"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "p15"
   },
   {
     "spell": 560567,
@@ -1631,9 +1645,9 @@
       "680291 behaviour_metric_delta regen_ally"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p22"
+    "source_prove": "tb02"
   },
   {
     "spell": 680316,
@@ -1782,12 +1796,13 @@
     "clause": "Standing still grants you Electrical Charge every second, increasing your haste by $800299s1%.",
     "labels": [
       "704149 effect_value 800299e0 #0",
-      "704149 behaviour_metric_delta ec_stacks"
+      "704149 behaviour_metric_delta ec_stacks",
+      "704149 behaviour_metric_delta ec_haste_nat"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p09"
+    "source_prove": "p14"
   },
   {
     "spell": 704149,
@@ -1799,7 +1814,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p09"
+    "source_prove": "p14"
   },
   {
     "spell": 704149,
@@ -1812,7 +1827,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p09"
+    "source_prove": "p14"
   },
   {
     "spell": 704209,
@@ -2009,9 +2024,13 @@
     "spell": 705655,
     "clause": "Increases the tick rate of Conjure Storm by $s1%.",
     "labels": [
-      "705655 effect_value e0 #0"
+      "705655 effect_value e0 #0",
+      "705655 behaviour_metric_delta storm_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 705657,
@@ -2026,24 +2045,26 @@
     "clause": "Increases the effectiveness of your Aegis spells by $s1%.",
     "labels": [
       "705659 effect_value e0 #0",
-      "705659 behaviour_metric_delta aegis_armor"
+      "705659 behaviour_metric_delta aegis_armor",
+      "705659 behaviour_metric_delta aegis_effectiveness"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p25"
+    "source_prove": "tb03"
   },
   {
     "spell": 705660,
     "clause": "Increases the effectiveness of your Aegis spells by $s1%.",
     "labels": [
       "705660 effect_value e0 #0",
-      "705660 behaviour_metric_delta aegis_armor"
+      "705660 behaviour_metric_delta aegis_armor",
+      "705660 behaviour_metric_delta aegis_effectiveness"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p25"
+    "source_prove": "tb03"
   },
   {
     "spell": 705661,
@@ -2134,23 +2155,25 @@
     "spell": 705669,
     "clause": "3 Charges,",
     "labels": [
-      "705669 behaviour_metric_delta charges_three"
+      "705669 behaviour_metric_delta charges_three",
+      "705669 behaviour_charge_recharge"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "tb05"
   },
   {
     "spell": 705669,
     "clause": "12 sec recharge",
     "labels": [
-      "705669 behaviour_metric_delta recharge_ends"
+      "705669 behaviour_metric_delta recharge_ends",
+      "705669 behaviour_charge_recharge"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "tb05"
   },
   {
     "spell": 705669,
@@ -2706,9 +2729,16 @@
     "spell": 707055,
     "clause": "Increases the critical strike chance of Call Lightning and Arm of Thorim by $s1% against targets affected by your Volt.",
     "labels": [
-      "707055 effect_value e0 #0"
+      "707055 effect_value e0 #0",
+      "707055 behaviour_metric_delta crit_call",
+      "707055 behaviour_metric_delta crit_arm",
+      "707055 behaviour_metric_delta ctl_no_volt",
+      "707055 behaviour_metric_delta ctl_shock"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 707204,
@@ -2729,7 +2759,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p14"
+    "source_prove": "tb04"
   },
   {
     "spell": 707542,
@@ -2984,9 +3014,14 @@
     "spell": 707792,
     "clause": "Increases the critical strike chance of Call Lightning and Arm of Thorim by $s1% against targets affected by your Volt.",
     "labels": [
-      "707792 effect_value e0 #0"
+      "707792 effect_value e0 #0",
+      "707792 behaviour_metric_delta crit_call",
+      "707792 behaviour_metric_delta crit_arm"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 707793,
@@ -3204,8 +3239,13 @@
   {
     "spell": 800099,
     "clause": "Scales with modifiers to Discharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "570722 behaviour_metric_delta ride_mana"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 501420,
@@ -3546,9 +3586,9 @@
       "503323 behaviour_metric_delta regen_ally"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p22"
+    "source_prove": "tb02"
   },
   {
     "spell": 503323,
@@ -3591,7 +3631,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p25"
+    "source_prove": "tb04"
   },
   {
     "spell": 804035,
@@ -3800,12 +3840,13 @@
     "spell": 804724,
     "clause": "You call upon the wind to bring a friendly party or raid member to your location.",
     "labels": [
-      "804724 behaviour_metric_delta summon_pending"
+      "804724 behaviour_metric_delta summon_pending",
+      "804724 behaviour_metric_delta summon_arrival"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p52"
+    "source_prove": "tb01"
   },
   {
     "spell": 808073,
@@ -3892,9 +3933,13 @@
     "spell": 804828,
     "clause": "Your Electrocute now has a $h% chance to strike again.",
     "labels": [
-      "804828 effect_value #0"
+      "804828 effect_value #0",
+      "804828 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 804830,
@@ -4369,12 +4414,13 @@
     "spell": 807233,
     "clause": "Every 30 sec, your next Storm Alert or Torrential Wrath is instant cast.",
     "labels": [
-      "807233 behaviour_metric_delta first_instant"
+      "807233 behaviour_metric_delta first_instant",
+      "807233 behaviour_metric_delta second_not_instant"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p10"
+    "source_prove": "tb06"
   },
   {
     "spell": 807314,
