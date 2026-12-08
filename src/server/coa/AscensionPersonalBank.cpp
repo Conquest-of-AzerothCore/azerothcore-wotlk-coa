@@ -1133,10 +1133,11 @@ void SendKindHint(Player* player, uint8 kind)
     player->GetSession()->SendPacket(&packet);
 }
 
-void SendGuildKindHint(Player* player)
+void ClearKindHint(Player* player)
 {
     WorldPacket packet(SMSG_BANK_PERMISSIONS, 2);
-    packet << uint8(0) << uint8(0);
+    packet << uint8(0);
+    packet << uint8(0);
     player->GetSession()->SendPacket(&packet);
 }
 

@@ -42,6 +42,8 @@ class CooldownResetRateSpec:
     control_chance_pct: float | None = None
     control_attempt_auras: tuple[tuple[int, int], ...] | None = None
     control_residual: dict | None = None
+    prime_casts: tuple[int, ...] = ()
+    prime_wait_ms: int = 0
 
 
 def kind_residual(spell: int, entry: dict, chance_pct: float) -> dict | None:
@@ -70,6 +72,23 @@ def base_learn_of(spell: int, raw, trigger_spell: int, reset_spell: int) -> tupl
     if trigger_spell in raw or reset_spell in raw:
         raise ValueError(f'{spell} {KIND} base_learn must not repeat trigger_spell or reset_spell')
     return tuple(raw)
+
+
+def prime_casts_of(spell: int, entry: dict, trigger_spell: int) -> tuple[tuple[int, ...], int]:
+    raw, wait = entry.get('prime_casts'), entry.get('prime_wait_ms')
+    if raw is None:
+        if wait is not None:
+            raise ValueError(f'{spell} {KIND} prime_wait_ms belongs to prime_casts')
+        return (), 0
+    if (not isinstance(raw, list) or not raw or any(type(item) is not int or item <= 0 for item in raw)
+            or len(set(raw)) != len(raw) or trigger_spell in raw):
+        raise ValueError(f'{spell} {KIND} prime_casts is a non-empty list of distinct positive spell ids other than '
+                         f'trigger_spell')
+    if type(wait) is not int or wait <= 0:
+        raise ValueError(f'{spell} {KIND} prime_casts needs a positive prime_wait_ms before the trigger')
+    if entry.get('trial_casts') is not True:
+        raise ValueError(f'{spell} {KIND} prime_casts needs trial_casts: the handler rolls on the trigger cast')
+    return tuple(raw), wait
 
 
 def minimum_trials(chance_pct: float, residual: dict | None) -> int:
@@ -106,6 +125,7 @@ def cooldown_reset_rate_spec(entry: dict) -> CooldownResetRateSpec:
         raise ValueError(f'{spell} {KIND} control_chance_pct must be a number in (0, 100)')
     control_chance = None if raw_control is None else float(raw_control)
     attempt_auras = attempt_auras_of(spell, entry.get('attempt_auras'))
+    primes, prime_wait_ms = prime_casts_of(spell, entry, trigger_spell)
     raw_control_auras = entry.get('control_attempt_auras')
     control_auras = None if raw_control_auras is None else attempt_auras_of(spell, raw_control_auras)
     if control_chance is None:
@@ -125,7 +145,8 @@ def cooldown_reset_rate_spec(entry: dict) -> CooldownResetRateSpec:
                                  *(flag_of(spell, entry, name)
                                    for name in ('reset_between_attempts', 'base_mana_per_attempt', 'trial_casts')),
                                  base_learn=base_learn, control_chance_pct=control_chance,
-                                 control_attempt_auras=control_auras, control_residual=control_residual)
+                                 control_attempt_auras=control_auras, control_residual=control_residual,
+                                 prime_casts=primes, prime_wait_ms=prime_wait_ms)
     if spec.dummy_distance is not None and not 0 < spec.dummy_distance <= MAX_DUMMY_DISTANCE_YD:
         raise ValueError(f'{spec.spell} {KIND} places the dummy {spec.dummy_distance:g} yd away, outside (0, '
                          f'{MAX_DUMMY_DISTANCE_YD}] yd')
@@ -164,7 +185,8 @@ def cooldown_reset_rate_spec(entry: dict) -> CooldownResetRateSpec:
 
 
 def fixture_resets(spec: CooldownResetRateSpec, casts: int) -> int:
-    return casts if spec.reset_between_attempts and spec.reset_spell == spec.trigger_spell else 0
+    trigger_reset = spec.reset_between_attempts and spec.reset_spell == spec.trigger_spell
+    return casts if trigger_reset or spec.reset_spell in spec.prime_casts else 0
 
 
 def reset_mark(spec: CooldownResetRateSpec, mark: str) -> str:
@@ -196,8 +218,14 @@ def cooldown_reset_rate_scenario(class_file: dict, spec: CooldownResetRateSpec) 
     treatment_refill = base_refill + [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks}
                                       for spell, stacks in spec.attempt_auras]
 
+    prime = [step for spell in spec.prime_casts for step in (
+        {'action': 'reset_cooldown', 'actor': CASTER, 'spell': spell},
+        {'action': 'cast', 'actor': CASTER, 'spell': spell, 'target': TARGET},
+        {'action': 'wait', 'label': 'prime', 'ms': spec.prime_wait_ms})]
+
     def casts(count: int, refill: list[dict]) -> list[dict]:
         return [step for _ in range(count) for step in (
+            *prime,
             *refill,
             {'action': 'cast', 'actor': CASTER, 'spell': spec.trigger_spell, 'target': TARGET},
             {'action': 'wait', 'label': 'cast', 'ms': spec.cast_wait_ms})]
@@ -213,7 +241,9 @@ def cooldown_reset_rate_scenario(class_file: dict, spec: CooldownResetRateSpec) 
 
     learn_before = ([{'action': 'learn', 'actor': CASTER, 'spell': spec.trigger_spell},
                      {'action': 'learn', 'actor': CASTER, 'spell': spec.reset_spell}]
-                    + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in spec.base_learn])
+                    + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in spec.base_learn]
+                    + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in spec.prime_casts
+                       if spell not in (spec.reset_spell, *spec.base_learn)])
     between = [] if spec.talent in spec.base_learn else [{'action': 'learn', 'actor': CASTER, 'spell': spec.talent}]
     steps = (base_steps(class_file) + learn_before
              + casts(spec.control_casts, control_refill) + reads('control')
@@ -268,6 +298,14 @@ def cooldown_reset_rate_scenario(class_file: dict, spec: CooldownResetRateSpec) 
                            f'resets are subtracted from the packets with the talent.'
                            if fixture_resets(spec, 1) else '.')
                         if spec.reset_between_attempts else '')
+                     + (f' Before each cast the harness resets the cooldown of {list(spec.prime_casts)} and the '
+                        f'caster casts them at the dummy, {spec.prime_wait_ms} ms apart, so they are on cooldown when '
+                        f'{spec.trigger_spell} rolls'
+                        + (f'; each fixture reset sends one SMSG_CLEAR_COOLDOWN of {spec.reset_spell}, so the control '
+                           f'must read exactly one packet per fixture reset (else alert) and the fixture resets are '
+                           f'subtracted from the packets with the talent.'
+                           if spec.reset_spell in spec.prime_casts else '.')
+                        if spec.prime_casts else '')
                      + (''.join(f' Aura {spell} is set on the caster at {stacks} stacks before each control cast.'
                                 for spell, stacks in spec.control_attempt_auras)
                         if spec.control_attempt_auras is not None else '')

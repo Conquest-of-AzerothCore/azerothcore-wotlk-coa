@@ -20,6 +20,7 @@ from compare import (ALERT_COLUMNS, CONFORMANT, DATA_ONLY, EFFECT_VALUE_SCOPE, E
                      observation_lines, owner_fallback, question_detail, read_verdicts, resolve_linked_statuses,
                      apply_value_links, resolve_base_roll_links, SUPERSEDED_BY, judge_expectation, resolve_superseded,
                      write_outputs)
+from compare import ROLLED_DONE_DAMAGE_FOLD_KEY, rolled_done_damage_fold
 from behaviours import BEHAVIOUR_HIT_RATIO, BEHAVIOUR_METRIC_DELTA
 from bonus_data import BonusRow, BonusTable
 from hits import HitModel, Modifier
@@ -370,6 +371,48 @@ class CompareTest(unittest.TestCase):
         self.assertIn('divided by 4 ticks', ok.explanation)
         self.fresh()
         bad = self.value_run([item], [text], [assert_step(labels[0], '380'), assert_step(labels[1], '384')], reader)[label]
+        self.assertEqual(bad.status, 'alert')
+
+    def own_per_tick_verdict(self, read, check='aura_amount'):
+        label = f'1001 {check} e0 #0'
+        text = '${$m1*7+$spfi*0.09*7}'
+        item = expectation(label, check, text, 'read flat per tick', 0, {'ticks': 7})
+        reader = constant_reader(Displayed(text, 63.0, 0, 'flat'))
+        return self.value_run([item], [text], [assert_step(label, read)], reader)[label]
+
+    def test_an_own_literal_total_is_judged_against_one_tick(self):
+        for check in ('aura_amount', 'effect_value'):
+            verdict = self.own_per_tick_verdict('9', check)
+            self.assertEqual((verdict.status, verdict.expected), ('ok', 9.0), check)
+            self.assertIn('divided by its 7 ticks', verdict.explanation)
+            self.fresh()
+
+    def test_seeded_mutant_reading_an_own_literal_total_as_one_tick_alerts(self):
+        verdict = self.own_per_tick_verdict('63')
+        self.assertEqual((verdict.status, verdict.expected), ('alert', 9.0))
+
+    def test_an_own_literal_total_one_point_or_one_tick_off_alerts(self):
+        for read in ('8', '10', str(63 / 6), str(63 / 8)):
+            verdict = self.own_per_tick_verdict(read)
+            self.assertEqual((verdict.status, verdict.expected), ('alert', 9.0), read)
+            self.fresh()
+
+    def test_a_rolled_own_literal_total_is_judged_in_the_roll_over_its_ticks(self):
+        text = '${$m1*7+$spfi*0.09*7}'
+
+        def tokens(caster, forced):
+            roll = forced[2] if forced else 95
+            return [Displayed(text, 7.0 * roll, 0, 'flat')]
+
+        reader = FakeTooltips(tokens, {(RANK, 0): (94, 2)})
+        label = '1001 aura_amount e0 #0'
+        item = expectation(label, 'aura_amount', text, 'read flat per tick', 0, {'ticks': 7})
+        within = self.value_run([item], [text], [assert_step(label, '95')], reader)[label]
+        self.assertEqual((within.status, within.expected), ('measured', 95.5))
+        self.assertIn('divided by 7 ticks', within.explanation)
+        self.assertIn('more than the scenario holds', within.explanation)
+        self.fresh()
+        bad = self.value_run([item], [text], [assert_step(label, '665')], reader)[label]
         self.assertEqual(bad.status, 'alert')
 
     def rolled_verdict(self, reads, value_of_roll=lambda roll: roll, samples=None):
@@ -927,6 +970,50 @@ class CompareTest(unittest.TestCase):
                 verdict = self.dot_amount('196', **changes)
                 self.assertEqual((verdict.status, verdict.expected), ('ok', 196.0))
                 self.assertNotIn('done_damage_fold', verdict.detail or {})
+
+    ROLLED_DOT_TEXT = '${$m1+0}'
+
+    def rolled_dot_amount(self, measured, opt_in=True, aura=3):
+        label = '1001 aura_amount e0 #0'
+
+        def tokens(caster, forced):
+            return [Displayed(self.ROLLED_DOT_TEXT, float(forced[2] if forced is not None else 10), 0, 'flat')]
+
+        reader = FakeTooltips(tokens, points={(RANK, 0): (9, 2)},
+                              fields={(RANK, 'EffectApplyAuraName[0]'): aura, (RANK, 'SchoolMask'): 1})
+        reader.class_file = {ROLLED_DONE_DAMAGE_FOLD_KEY: opt_in}
+        self.workspace.scenario(VALUE_KEY, 'value',
+                                [expectation(label, 'aura_amount', self.ROLLED_DOT_TEXT, 'read flat', 0)],
+                                [self.ROLLED_DOT_TEXT], [assert_step(label, measured)])
+        verdicts = {verdict.label: verdict for verdict in self.verdicts(reader, **{'known_aura 887007': '1'})}
+        return verdicts[label]
+
+    def test_an_opted_in_rolled_periodic_damage_amount_carries_the_known_damage_modifiers(self):
+        verdict = self.rolled_dot_amount('8')
+        self.assertEqual(verdict.status, 'measured', verdict.explanation)
+        self.assertAlmostEqual(verdict.expected, 10.5 * 0.8)
+        self.assertEqual(verdict.detail['done_damage_fold'],
+                         {'factor': 0.8, 'modifiers': ['known aura 887007 effect 0 aura 341']})
+        self.assertIn('8 to 8.8; times 0.8', verdict.explanation)
+        self.fresh()
+        self.assertEqual(self.rolled_dot_amount('7').status, 'measured')
+        self.fresh()
+        self.assertEqual(self.rolled_dot_amount('6').status, 'alert')
+
+    def test_a_rolled_periodic_damage_amount_without_the_opt_in_or_of_another_aura_keeps_the_plain_roll(self):
+        for changes in ({'opt_in': False}, {'aura': 4}):
+            with self.subTest(changes=changes):
+                self.fresh()
+                verdict = self.rolled_dot_amount('8', **changes)
+                self.assertEqual((verdict.status, verdict.expected), ('alert', 10.5))
+                self.assertNotIn('done_damage_fold', verdict.detail or {})
+
+    def test_the_rolled_fold_opt_in_must_be_a_boolean(self):
+        self.assertFalse(rolled_done_damage_fold(None))
+        self.assertFalse(rolled_done_damage_fold({}))
+        self.assertTrue(rolled_done_damage_fold({ROLLED_DONE_DAMAGE_FOLD_KEY: True}))
+        with self.assertRaises(ValueError):
+            rolled_done_damage_fold({ROLLED_DONE_DAMAGE_FOLD_KEY: 1})
 
     def test_an_aura_227_carrier_without_a_power_term_keeps_its_plain_judgement(self):
         for verdict in self.carrier_verdicts(term=0.0):

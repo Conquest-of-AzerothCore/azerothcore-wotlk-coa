@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "name": "Disenchant: Pale Reach quest reward Highwind Terror can be disenchanted (#15255)",
+  "contract": "Highwind Terror 560169 is an uncommon item level 30 leather helm rewarded by the Pale Reach quest Windswept Alpha Wolf 175077 and carries RequiredDisenchantSkill 50, so it needs a disenchant bracket. A character with Enchanting 300 casting Disenchant 13262 on it gets a disenchant loot window with at least one item, and closing it consumes the helm.",
+  "players": [
+    { "id": "enchanter", "race": 1, "class": 1, "level": 60 }
+  ],
+  "location": { "map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0 },
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "set_skill", "actor": "enchanter", "skill": 333, "value": 300, "maximum": 300 },
+    { "action": "learn", "actor": "enchanter", "spell": 13262 },
+    { "action": "add_item", "actor": "enchanter", "item": 560169 },
+    { "action": "cast", "label": "Disenchant Highwind Terror", "actor": "enchanter", "spell": 13262, "target_item": 560169 },
+    { "action": "assert", "label": "the disenchant loot window holds materials",
+      "actor": "enchanter", "metric": "loot_count", "min": 1, "within_ms": 6000 },
+    { "action": "collect_loot", "actor": "enchanter" },
+    { "action": "close_loot", "actor": "enchanter" },
+    { "action": "assert", "label": "closing the loot window consumes the helm",
+      "actor": "enchanter", "metric": "item_count", "item": 560169, "equals": 0, "within_ms": 2000 }
+  ]
+}

@@ -63,6 +63,7 @@ constexpr uint32 SPELL_PERMAFROST_MARKER = 807114;
 constexpr uint32 SPELL_CRYOBRAND = 807822;
 constexpr uint32 SPELL_GLACIAL_RUNE_FREEZE = 805730;
 constexpr uint32 SPELL_RUNESHROUD = 500288;
+constexpr uint32 SPELL_FRACTURE = 803018;
 constexpr int32 FREEZE_PLAYER_DURATION = 8000;
 
 bool IsPlayerCappedFreeze(uint32 id)
@@ -301,6 +302,18 @@ void ExposeRuneshroudOrWaveforgedMarker(SpellInfo* info)
 
     info->Attributes &= ~SPELL_ATTR0_PASSIVE;
 }
+
+void BreakStealthOnFracture(SpellInfo* info)
+{
+    if (info->Effects[EFFECT_0].Effect != SPELL_EFFECT_SCHOOL_DAMAGE ||
+        info->Effects[EFFECT_2].Effect != SPELL_EFFECT_POWER_BURN)
+    {
+        LOG_ERROR("coa", "Skipped unexpected Fracture record {}", info->Id);
+        return;
+    }
+
+    info->AttributesEx &= ~SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
+}
 }
 
 void ApplyAscensionRunemasterTalentContracts(SpellInfo* info)
@@ -326,6 +339,11 @@ void ApplyAscensionRunemasterTalentContracts(SpellInfo* info)
         return;
     }
     ExposeRuneshroudOrWaveforgedMarker(info);
+    if (info->Id == SPELL_FRACTURE && info->SpellFamilyName == 38)
+    {
+        BreakStealthOnFracture(info);
+        return;
+    }
     if (info->Id != 712310 || info->SpellFamilyName != 38)
         return;
     auto& effect = info->Effects[EFFECT_1];

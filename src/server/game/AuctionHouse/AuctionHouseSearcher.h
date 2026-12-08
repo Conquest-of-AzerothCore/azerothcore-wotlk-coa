@@ -123,7 +123,7 @@ struct AuctionHouseUsablePlayerInfo
     AuctionPlayerSkills skills; // active skills only
     AuctionPlayerSpells spells; // active spells only
 
-    bool PlayerCanUseItem(ItemTemplate const* proto) const;
+    bool PlayerCanUseItem(ItemTemplate const* proto, uint32 requiredLevel) const;
     uint16 GetSkillValue(uint32 skill) const;
     bool HasSpell(uint32 spell) const;
 };

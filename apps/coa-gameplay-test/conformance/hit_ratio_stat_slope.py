@@ -2,7 +2,7 @@ from mitigation import armor_reduction
 
 NAME = 'stat_slope'
 ARMS = ('control', 'treatment')
-STATS = ('attack_power', 'block_value', 'spell_power', 'stamina')
+STATS = ('attack_power', 'block_value', 'spell_power', 'stamina', 'ranged_attack_power')
 SPELL_POWER = 'spell_power'
 STAT_READS = {'stamina': ('stat', {'stat': 2})}
 KEYS = {'stat', 'coefficient', 'source', 'held', 'done_factor', 'done_effect', 'school', 'armor'}

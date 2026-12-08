@@ -1,0 +1,1600 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Supernova channels and explodes on a lone immune or resistant enemy",
+  "contract": "Lane F35 (mentor M-2h-1, claim 325): Supernova 803546 reads \"After $t3 sec, you deal ${$803547m1+$803547ppl1+$spfi*3} Fire damage to nearby enemies, ignoring absorption effects, resistances, and immunities.\" A lone immune or resistant enemy must take the explosion. Spell.dbc (sha 4e4ed9ba): 803546 effects 0 and 1 are persistent area auras whose target B is TARGET_UNIT_SRC_AREA_ENEMY, so every enemy of the 15 yd radius enters the cast's own target list with a hit result; 803546 has only aura effects (a binary spell), so Divine Shield gives IMMUNE and 20000 Fire resistance gives RESIST. The engine's channel update (Spell::UpdateChanneledTargetList) counts only hit targets, found effects 0 and 1 without one, removed the caster's 803546 (the holder of the 803547 trigger) and ended the channel at its first update: lot G1 measured 0 damage and the channel gone at 0.2 s on a lone Divine Shield dummy (4 of 4) and on a lone resistant dummy (12 of 12 refused channels). The class spell hook now records the enemy entries of the cast's target list as hit after the cast's effects, so the channel keeps its targets while they live; the mark still refuses an immune enemy. One level 60 Pyromancer without spell penetration 823764 (crits off through Cruelty 705109 at -100, Heat, Ember and Flamecasting cleared, mana set to base mana 1213 before each cast for the 65% cost) and three dummies 36, each alone within the radius when it is read: 'plain' 4 yd ahead of the start, 'immune' 45 yd to the side, 'resist' 45 yd to the other side; the caster relocates 4 yd in front of each. CONTROL plain and immune (Divine Shield 642 before the cast): the caster holds 803546 and the wards 803549, 803725 and 807636 at 0.2 s and at 4 s, the immune dummy holds no 803546 mark, then one 803547 hit of (2213 + 1) x 0.8 (class aura) = 1771 at 0 spell power (band 1770..1772). Resist (Dragon Skin 681314 effect 1 at 20000, resist chance read at the 75% cap): 8 casts with the cooldown reset; each holds the channel at 0.2 s and at 4 s and lands one hit of 1771. The fixture refused 13 casts of 16 in lot G1's runs; an unfixed server passes all 8 casts with probability (3/16)^8 = 1.5e-6 at that rate, or 0.25^8 = 1.5e-5 at the 75% resist chance. The fixed server has no roll left: 803547 ignores resistance (lane F28) and its points do not roll.",
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "plain",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 4,
+      "dy": 0
+    },
+    {
+      "id": "immune",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 4,
+      "dy": 45
+    },
+    {
+      "id": "resist",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 4,
+      "dy": -45
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "caster: no spell penetration 823764",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "caster: Cruelty 705109 at -100 removes critical hits",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP control: the plain dummy stands 4 yd from the caster",
+      "metric": "distance_2d",
+      "target": "plain",
+      "min": 3.5,
+      "max": 4.5
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "CONTROL plain: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "CONTROL plain: the cast of 803546 succeeded",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "0.2 s after the cast",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING CONTROL plain: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "CONTROL plain: the caster holds 803549 at 0.2 s",
+      "metric": "aura",
+      "spell": 803549,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "CONTROL plain: the caster holds 803725 at 0.2 s",
+      "metric": "aura",
+      "spell": 803725,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "CONTROL plain: the caster holds 807636 at 0.2 s",
+      "metric": "aura",
+      "spell": 807636,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING CONTROL plain: the caster channels Supernova at 4 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "CONTROL plain: the caster holds 803549 at 4 s",
+      "metric": "aura",
+      "spell": 803549,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "CONTROL plain: the caster holds 803725 at 4 s",
+      "metric": "aura",
+      "spell": 803725,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "CONTROL plain: the caster holds 807636 at 4 s",
+      "metric": "aura",
+      "spell": 807636,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING CONTROL plain: one Supernova explosion",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "plain",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING CONTROL plain: the explosion lands for 1771",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "plain",
+      "min": 1770,
+      "max": 1772
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "CONTROL plain: the channel ends after the explosion",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel end resolve",
+      "ms": 300
+    },
+    {
+      "action": "relocate",
+      "label": "Move to the next lone dummy",
+      "actor": "caster",
+      "dy": 15
+    },
+    {
+      "action": "relocate",
+      "label": "Move to the next lone dummy",
+      "actor": "caster",
+      "dy": 15
+    },
+    {
+      "action": "relocate",
+      "label": "Move to the next lone dummy",
+      "actor": "caster",
+      "dy": 15
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP immune: the immune dummy stands 4 yd from the caster",
+      "metric": "distance_2d",
+      "target": "immune",
+      "min": 3.5,
+      "max": 4.5
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP immune: the plain dummy is beyond the 15 yd radius",
+      "metric": "distance_2d",
+      "target": "plain",
+      "min": 40,
+      "max": 100
+    },
+    {
+      "action": "set_aura",
+      "label": "immune: Divine Shield 642 on the lone dummy before the cast",
+      "actor": "caster",
+      "spell": 642,
+      "stacks": 1,
+      "target": "immune"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "immune: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "immune: the cast of 803546 succeeded",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "0.2 s after the cast",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING immune: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "immune: the caster holds 803549 at 0.2 s",
+      "metric": "aura",
+      "spell": 803549,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "immune: the caster holds 803725 at 0.2 s",
+      "metric": "aura",
+      "spell": 803725,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "immune: the caster holds 807636 at 0.2 s",
+      "metric": "aura",
+      "spell": 807636,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "immune: the dummy does not receive the mark 803546",
+      "actor": "immune",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING immune: the caster channels Supernova at 4 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "immune: the caster holds 803549 at 4 s",
+      "metric": "aura",
+      "spell": 803549,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "immune: the caster holds 803725 at 4 s",
+      "metric": "aura",
+      "spell": 803725,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "immune: the caster holds 807636 at 4 s",
+      "metric": "aura",
+      "spell": 807636,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP immune: Divine Shield is still up for the explosion",
+      "actor": "immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "immune: still no mark 803546 on the dummy",
+      "actor": "immune",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING immune: one Supernova explosion",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "immune",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING immune: the explosion lands for 1771",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "immune",
+      "min": 1770,
+      "max": 1772
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "immune: the channel ends after the explosion",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel end resolve",
+      "ms": 300
+    },
+    {
+      "action": "relocate",
+      "label": "Move to the next lone dummy",
+      "actor": "caster",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Move to the next lone dummy",
+      "actor": "caster",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Move to the next lone dummy",
+      "actor": "caster",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Move to the next lone dummy",
+      "actor": "caster",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Move to the next lone dummy",
+      "actor": "caster",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Move to the next lone dummy",
+      "actor": "caster",
+      "dy": -15
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP resist: the resistant dummy stands 4 yd from the caster",
+      "metric": "distance_2d",
+      "target": "resist",
+      "min": 3.5,
+      "max": 4.5
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP resist: the immune dummy is beyond the 15 yd radius",
+      "metric": "distance_2d",
+      "target": "immune",
+      "min": 40,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP resist: the plain dummy is beyond the 15 yd radius",
+      "metric": "distance_2d",
+      "target": "plain",
+      "min": 40,
+      "max": 100
+    },
+    {
+      "action": "set_aura",
+      "label": "resist: Dragon Skin on the dummy",
+      "actor": "caster",
+      "spell": 681314,
+      "stacks": 1,
+      "target": "resist"
+    },
+    {
+      "action": "set_aura",
+      "label": "resist: 20000 Fire resistance on the dummy (681314 effect 1)",
+      "actor": "caster",
+      "spell": 681314,
+      "stacks": 1,
+      "target": "resist",
+      "effect": 1,
+      "amount": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "SETUP resist: the dummy resists Fire at the 75% cap",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "resist",
+      "min": 74.5,
+      "max": 75.5
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "count1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "total1"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 1 of 8: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 1 of 8: the cast of 803546 succeeded",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "0.2 s after the cast",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 1 of 8: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 1 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 1 of 8: one Supernova explosion",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "equals": 1,
+      "within_ms": 2500,
+      "relative_to": "count1"
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 1 of 8: the explosion lands for 1771",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "min": 1770,
+      "max": 1772,
+      "relative_to": "total1"
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 1 of 8: the channel ends after the explosion",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel end resolve",
+      "ms": 300
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "count2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "total2"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 2 of 8: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 2 of 8: the cast of 803546 succeeded",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "0.2 s after the cast",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 2 of 8: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 2 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 2 of 8: one Supernova explosion",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "equals": 1,
+      "within_ms": 2500,
+      "relative_to": "count2"
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 2 of 8: the explosion lands for 1771",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "min": 1770,
+      "max": 1772,
+      "relative_to": "total2"
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 2 of 8: the channel ends after the explosion",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel end resolve",
+      "ms": 300
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "count3"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "total3"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 3 of 8: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 3 of 8: the cast of 803546 succeeded",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "0.2 s after the cast",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 3 of 8: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 3 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 3 of 8: one Supernova explosion",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "equals": 1,
+      "within_ms": 2500,
+      "relative_to": "count3"
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 3 of 8: the explosion lands for 1771",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "min": 1770,
+      "max": 1772,
+      "relative_to": "total3"
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 3 of 8: the channel ends after the explosion",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel end resolve",
+      "ms": 300
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "count4"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "total4"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 4 of 8: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 4 of 8: the cast of 803546 succeeded",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "0.2 s after the cast",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 4 of 8: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 4 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 4 of 8: one Supernova explosion",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "equals": 1,
+      "within_ms": 2500,
+      "relative_to": "count4"
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 4 of 8: the explosion lands for 1771",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "min": 1770,
+      "max": 1772,
+      "relative_to": "total4"
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 4 of 8: the channel ends after the explosion",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel end resolve",
+      "ms": 300
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "count5"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "total5"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 5 of 8: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 5 of 8: the cast of 803546 succeeded",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "0.2 s after the cast",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 5 of 8: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 5 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 5 of 8: one Supernova explosion",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "equals": 1,
+      "within_ms": 2500,
+      "relative_to": "count5"
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 5 of 8: the explosion lands for 1771",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "min": 1770,
+      "max": 1772,
+      "relative_to": "total5"
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 5 of 8: the channel ends after the explosion",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel end resolve",
+      "ms": 300
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "count6"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "total6"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 6 of 8: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 6 of 8: the cast of 803546 succeeded",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "0.2 s after the cast",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 6 of 8: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 6 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 6 of 8: one Supernova explosion",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "equals": 1,
+      "within_ms": 2500,
+      "relative_to": "count6"
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 6 of 8: the explosion lands for 1771",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "min": 1770,
+      "max": 1772,
+      "relative_to": "total6"
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 6 of 8: the channel ends after the explosion",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel end resolve",
+      "ms": 300
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "count7"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "total7"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 7 of 8: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 7 of 8: the cast of 803546 succeeded",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "0.2 s after the cast",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 7 of 8: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 7 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 7 of 8: one Supernova explosion",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "equals": 1,
+      "within_ms": 2500,
+      "relative_to": "count7"
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 7 of 8: the explosion lands for 1771",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "min": 1770,
+      "max": 1772,
+      "relative_to": "total7"
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 7 of 8: the channel ends after the explosion",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel end resolve",
+      "ms": 300
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "count8"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "save_as": "total8"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 8 of 8: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 8 of 8: the cast of 803546 succeeded",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "0.2 s after the cast",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 8 of 8: the caster channels Supernova at 0.2 s",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4 s after the cast",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 8 of 8: the caster channels Supernova at 4 s",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 8 of 8: one Supernova explosion",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "equals": 1,
+      "within_ms": 2500,
+      "relative_to": "count8"
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "DISCRIMINATING resist cast 8 of 8: the explosion lands for 1771",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "min": 1770,
+      "max": 1772,
+      "relative_to": "total8"
+    },
+    {
+      "action": "assert",
+      "actor": "caster",
+      "label": "resist cast 8 of 8: the channel ends after the explosion",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel end resolve",
+      "ms": 300
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Arlithrien Moon Orb rests on the moonwell rim (#15093)",
+  "contract": "#15093 reported a floating Worldforged pickup at the Pools of Arlithrien, Teldrassil (server position 4 yd from guid 6941414). The realm-map pass moved the Arlithrien Moon Orb (entry 515430) 3.4 yd off the moonwell rim to (9547.5, 1648.3) and kept the rim height 1301.02, so it floated 1.45 yd over the ground. Expected: the orb stands at the realm's spot (9550.5, 1649.86, 1301.02), which the first pass and the AscensionDB catalogue give, resting on the rim, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 9548.5,
+    "y": 1649.5,
+    "z": 1300.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 4,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the Arlithrien Moon Orb pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 515430,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the orb stands at its restored spot on the moonwell rim",
+      "metric": "spawn_distance",
+      "x": 9550.5,
+      "y": 1649.86,
+      "z": 1301.02,
+      "max": 0.3,
+      "guid": 6941414,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the orb rests on the rim instead of floating 1.45 yd",
+      "metric": "spawn_ground_gap",
+      "min": -0.1,
+      "max": 0.3,
+      "guid": 6941414,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not submerged",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941414,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 515430
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

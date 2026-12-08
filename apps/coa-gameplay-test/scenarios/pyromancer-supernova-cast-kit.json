@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Supernova's cast kit: pull, crowd control immunity, root (lane F27)",
+  "contract": "Lane F27 (mentor M-2g-6, claims 321 and 326): Supernova 803546 reads \"Scorch the ground around you, marking the area for $d, and pulling all enemies near you. ... While channeling, you are immune to crowd control but cannot move or cancel the effect once begun.\" Live (mentor's parse, 13 of 13 casts): the caster gains 803549, 803725 and 807636 0.03-0.09 s after the cast and loses the three together when the channel ends; 803726 is cast at the same instant. Spell.dbc (sha 4e4ed9ba): 803726 triggers 803550 (effect 145, pull towards the caster) on every enemy within 15 yd; 803549 = root on the caster + grip and fear immunity; 803725 = disorient, stun and polymorph immunity; 807636 = charm, knockout and sap immunity; all four helpers and 803550 carry SPELL_ATTR1_IS_SELF_CHANNELED, which the class contract clears so that a triggered helper never replaces the Supernova channel. The class spell script now casts 803726 and the three auras when a Pyromancer casts 803546, and the class unit script removes the three auras when the caster's 803546 aura goes, whatever ends the channel. One level 60 Pyromancer (spell penetration 823764, crits off, Heat, Ember and Flamecasting cleared), a dummy 36 12 yd ahead ('far', free to move) and a creature 36 3 yd ahead that casts Hammer of Justice 853 (stun, mechanic 12) at the caster ('striker', spell hit bonus 100). During the channel: 'far' is within 8 yd of the caster 1 s after the cast, the three auras are on the caster, the caster is rooted, Hammer of Justice does not stun the caster and the channel goes on. The explosion 803547 still comes at 5 s. After the channel: the three auras are gone, the caster is no longer rooted and a second Hammer of Justice stuns the caster.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "far",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": false,
+      "min_level_armor": true,
+      "dx": 12,
+      "dy": 0
+    },
+    {
+      "id": "striker",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": false,
+      "min_level_armor": true,
+      "dx": 3,
+      "dy": 0,
+      "face_caster": true,
+      "spell_hit_bonus": 100
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "caster: Cruelty 705109 at -100 removes critical hits",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: far stands 12 yd from the caster",
+      "actor": "caster",
+      "metric": "distance_2d",
+      "target": "far",
+      "min": 11.5,
+      "max": 12.5
+    },
+    {
+      "action": "cast_no_target",
+      "label": "caster: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "caster: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster channels Supernova",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the caster holds 803549 during the channel",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803549,
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the caster holds 803725 during the channel",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803725,
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the caster holds 807636 during the channel",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 807636,
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "wait",
+      "label": "Let the pull land",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING claim 321: far is pulled within 8 yd of the caster",
+      "actor": "caster",
+      "metric": "distance_2d",
+      "target": "far",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING claim 326: the channelling caster is rooted",
+      "actor": "caster",
+      "metric": "rooted",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "striker: Hammer of Justice during the channel",
+      "actor": "striker",
+      "spell": 853,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "Let the stun resolve",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING claim 326: Hammer of Justice does not stun the channelling caster",
+      "actor": "caster",
+      "metric": "stunned",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "claim 326: the channel is not broken",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "claim 326: the caster is still casting",
+      "actor": "caster",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the explosion still comes at 5 s",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "far",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "the channel ends",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the removal resolve",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "803549 is gone after the channel",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803549,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "803725 is gone after the channel",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803725,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "807636 is gone after the channel",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 807636,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the caster is no longer rooted after the channel",
+      "actor": "caster",
+      "metric": "rooted",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "striker: Hammer of Justice after the channel",
+      "actor": "striker",
+      "spell": 853,
+      "target": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Hammer of Justice stuns the caster after the channel",
+      "actor": "caster",
+      "metric": "stunned",
+      "equals": 1,
+      "within_ms": 1000
+    }
+  ]
+}

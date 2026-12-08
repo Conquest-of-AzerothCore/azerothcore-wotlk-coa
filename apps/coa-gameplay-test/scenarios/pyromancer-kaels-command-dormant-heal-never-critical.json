@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: the dormant Phoenix heal of Kael's Command is never critical",
+  "contract": "Kael's Command 800816 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): 'While dormant, it radiates healing to nearby allies for ${$706856m1*$<scalingbp>+($BH*0.728)} every $707060t2 sec.' The text is silent on critical heals. Live (mentor record M-2h-2): 3,362 heals of 706856 in 25 logs, 0 critical, while minion heals as a whole do crit (5,726 of 650,525). The Phoenix Egg heal 707110 and its siblings 806743 and 712482 carry SPELL_ATTR2_CANT_CRIT in the DBC; 706856 does not, and the class casts it from the player, so it took the player's critical chance. Fixture: Cruelty 705109 at +100 critical chance on the caster, a grouped ally at 1000 of 100000 health (still damaged after five heals). 706856 effect 0 rolls BasePoints 1000 + 1..22 (1001..1022) x 0.98743 (scaling) + 0.728 x healing power 0: the non-critical range is [988, 1010] (lot G1 measured 1003 and 998); a critical heal is 1.5 times that, at least 1482, above the range. The five heals of one dormant window (10 s / 2 s) land by 11 s after the command, none critical, each within [988, 1010]. Control: Ember Touch 572894 on the ally with one Ember is critical under the same fixture, so the forced roll is live.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800816
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 572894
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Cruelty at +100 critical chance",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 100
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 681128,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster owns one Phoenix",
+      "actor": "caster",
+      "metric": "owned_creature_count",
+      "entry": 50258,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "target": "ally",
+      "save_as": "heal0"
+    },
+    {
+      "action": "cast",
+      "label": "Kael's Command: the Phoenix goes dormant",
+      "actor": "caster",
+      "spell": 800816,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: five dormant heals landed on the ally",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "target": "ally",
+      "equals": 5,
+      "relative_to": "heal0"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no dormant heal is critical under a forced critical roll",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "target": "ally",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Every dormant heal is at least the non-critical low end 988",
+      "actor": "caster",
+      "metric": "spell_heal_min",
+      "spell": 706856,
+      "target": "ally",
+      "min": 988
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: every dormant heal is at most the non-critical high end 1010",
+      "actor": "caster",
+      "metric": "spell_heal_max",
+      "spell": 706856,
+      "target": "ally",
+      "max": 1010
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572894
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Control: Ember Touch on the ally under the same fixture",
+      "actor": "caster",
+      "spell": 572894,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the forced roll makes Ember Touch critical",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "target": "ally",
+      "critical": true,
+      "equals": 1
+    }
+  ]
+}

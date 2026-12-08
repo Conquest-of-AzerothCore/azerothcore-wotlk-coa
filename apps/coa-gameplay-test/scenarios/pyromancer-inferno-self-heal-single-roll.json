@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: a critical heal on yourself reaches the class events once",
+  "contract": "Burning Passion 504733: 'Effective healing critical strikes now generate 10 Heat.' Inferno 806736: 'Direct healing critical strikes have a $h% chance to create an Inferno around the target' (ProcChance 50). The class event rows carry done and taken proc flags (spell_proc ProcFlags 1048575). When the Pyromancer heals themselves, Unit::TriggerAurasProcOnEvent evaluates the actor's auras with the done flags and the target's auras with the taken flags; actor and target are the same unit, so aura_ascension_pyromancer_event::Check ran twice for the same heal (mentor record M-2f-3; lot W3 measured 49 Infernos from 64 critical self-heals, 77%, twice). The taken side of a self-targeted action is now ignored, so each event runs once. The caster has 100000 spell critical strike rating (forced crits, confirmed by the control), Heat, Ember and Flamecasting are set before each cast, the caster is at 1000 of 100000 health so the heal is effective. Ember Touch 572894 alone gives 0 Heat; with Burning Passion the same critical self-heal gives exactly 10 Heat, where the double evaluation gave 20. The Inferno rate arm (200 forced-crit self-heals, 5.3 s apart to pass the 5 s gate) needs about 1060 s of game time, beyond the 600 s limit of a schema 1 catalog scenario: the 50% rate is carried by the conformance rate entry of claim 367.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_crit_rating": 100000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 572894
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572894
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "save_as": "without_burning_passion_crits",
+      "spell": 572894,
+      "critical": true
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572894,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "let the heal and its procs resolve",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL without Burning Passion: one critical Ember Touch heal on the damaged caster",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "critical": true,
+      "relative_to": "without_burning_passion_crits",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "without Burning Passion: Ember Touch gives no Heat of its own",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807389,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 504733
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572894
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "save_as": "with_burning_passion_crits",
+      "spell": 572894,
+      "critical": true
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572894,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "let the heal and its procs resolve",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL with Burning Passion: one critical Ember Touch heal on the damaged caster",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "critical": true,
+      "relative_to": "with_burning_passion_crits",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "with Burning Passion: Burning Passion gives 10 Heat once (the taken side of the self-heal is not evaluated again)",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807389,
+      "equals": 10
+    }
+  ]
+}

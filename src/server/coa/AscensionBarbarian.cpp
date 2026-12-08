@@ -62,9 +62,6 @@ void ClearContradictingWeaponSlotRequirement(SpellInfo* info)
 void ApplyAscensionBarbarianSpellChanges(SpellInfo* info)
 {
     AscensionBarbarian::ApplyContracts(info);
-    if (info && info->Id == BODY_BUILDER_SIZE && info->Effects[EFFECT_1].ApplyAuraName == SPELL_AURA_MOD_SCALE &&
-        info->Effects[EFFECT_1].BasePoints == 6 && info->Effects[EFFECT_1].DieSides == 1)
-        info->Effects[EFFECT_1].BasePoints = 4;
     ClearContradictingWeaponSlotRequirement(info);
 }
 

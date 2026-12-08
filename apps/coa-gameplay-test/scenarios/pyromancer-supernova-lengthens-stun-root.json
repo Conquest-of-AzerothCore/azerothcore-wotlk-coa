@@ -1,0 +1,664 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Supernova's mark lengthens stuns and roots (lane F29)",
+  "contract": "Lane F29 (mentor M-2g-6, claim 323): Supernova 803546 reads \"Enemies inside have ... the duration of stun and root effects on them increased by $803553s1%.\" Spell.dbc (sha 4e4ed9ba): 803546 effect 0 is a persistent area aura 232 (mechanic duration) with MiscValue 12 (stun) and +50; the mark has no slot for roots, the text names them (M-2g-6 gives the text). Unit::ModSpellDuration keeps raising mechanic-duration auras only for spell family 19, so the engine dropped the mark. The class unit script now lengthens, on application, a harmful aura with the stun (12) or root (7) mechanic on a unit that holds a Pyromancer's 803546 effect 0, by that effect's amount (50%). A refresh recomputes the base duration first, so it never compounds. Three level 60 Pyromancers: 'nova' casts Supernova (15 yd); 'cc_m' stands next to it and 'cc_p' is moved 40 yd away; 'marked' (dummy 36, 4 yd ahead of the spawn) is inside the mark, 'plain' (43 yd ahead, 3 yd in front of cc_p) is not; entry 36 is immune to fear (creature_immunities -93: FEAR|HORROR), so the fear arm uses two Young Wolves 299 (no immunity) placed the same way, 'marked_wolf' and 'plain_wolf'. During the 5 s mark, at the same steps on both dummies: Hammer of Justice 853 (stun, 3000 ms) cast by cc_m and cc_p, then Entangling Roots 339 (root, 12000 ms), then a second Hammer of Justice: each remaining duration on 'marked' is 1.5 times the one on 'plain' (band 0.03), the second stun again 1.5 (not 2.25). Slow 31589 (snare, mechanic on its effect) and Fear 5782 (mechanic 5) set by fixture from the same casters are not lengthened (ratio 1.0, band 0.03).",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "nova",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "cc_m",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "cc_p",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "marked",
+      "owner": "cc_m",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 4,
+      "dy": 0
+    },
+    {
+      "id": "plain",
+      "owner": "cc_p",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 43,
+      "dy": 0
+    },
+    {
+      "id": "marked_wolf",
+      "owner": "cc_m",
+      "entry": 299,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 5,
+      "dy": 1
+    },
+    {
+      "id": "plain_wolf",
+      "owner": "cc_p",
+      "entry": 299,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 44,
+      "dy": 1
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "nova",
+      "spell": 803546
+    },
+    {
+      "action": "set_aura",
+      "actor": "nova",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "nova",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "nova",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "nova",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "nova: Cruelty 705109 at -100 removes critical hits",
+      "actor": "nova",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "nova",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "cc_m",
+      "spell": 853
+    },
+    {
+      "action": "learn",
+      "actor": "cc_m",
+      "spell": 339
+    },
+    {
+      "action": "set_aura",
+      "actor": "cc_m",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "cc_m",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "cc_m",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "cc_m",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "cc_m: Cruelty 705109 at -100 removes critical hits",
+      "actor": "cc_m",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "cc_m",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "cc_p",
+      "spell": 853
+    },
+    {
+      "action": "learn",
+      "actor": "cc_p",
+      "spell": 339
+    },
+    {
+      "action": "set_aura",
+      "actor": "cc_p",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "cc_p",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "cc_p",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "cc_p",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "cc_p: Cruelty 705109 at -100 removes critical hits",
+      "actor": "cc_p",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "cc_p",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "relocate",
+      "label": "cc_p: move 20 yd ahead (1 of 2), to 3 yd behind plain",
+      "actor": "cc_p",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "label": "cc_p: move 20 yd ahead (2 of 2), to 3 yd behind plain",
+      "actor": "cc_p",
+      "dx": 20
+    },
+    {
+      "action": "wait",
+      "label": "Let the position settle",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain is 3 yd from cc_p",
+      "actor": "cc_p",
+      "metric": "distance_2d",
+      "target": "plain",
+      "min": 2,
+      "max": 4
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain is outside the 15 yd mark",
+      "actor": "nova",
+      "metric": "distance_2d",
+      "target": "plain",
+      "min": 30
+    },
+    {
+      "action": "cast_no_target",
+      "label": "nova: Supernova",
+      "actor": "nova",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "nova: the cast of 803546 succeeded",
+      "actor": "nova",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: marked carries the Supernova mark",
+      "actor": "marked",
+      "metric": "aura",
+      "spell": 803546,
+      "caster": "nova",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain carries no mark",
+      "actor": "plain",
+      "metric": "aura",
+      "spell": 803546,
+      "caster": "nova",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: marked_wolf carries the Supernova mark",
+      "actor": "marked_wolf",
+      "metric": "aura",
+      "spell": 803546,
+      "caster": "nova",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain_wolf carries no mark",
+      "actor": "plain_wolf",
+      "metric": "aura",
+      "spell": 803546,
+      "caster": "nova",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "cc_m: Slow on marked",
+      "actor": "cc_m",
+      "spell": 31589,
+      "stacks": 1,
+      "target": "marked",
+      "caster": "cc_m"
+    },
+    {
+      "action": "set_aura",
+      "label": "cc_m: Fear on marked_wolf",
+      "actor": "cc_m",
+      "spell": 5782,
+      "stacks": 1,
+      "target": "marked_wolf",
+      "caster": "cc_m"
+    },
+    {
+      "action": "set_aura",
+      "label": "cc_p: Slow on plain",
+      "actor": "cc_p",
+      "spell": 31589,
+      "stacks": 1,
+      "target": "plain",
+      "caster": "cc_p"
+    },
+    {
+      "action": "set_aura",
+      "label": "cc_p: Fear on plain_wolf",
+      "actor": "cc_p",
+      "spell": 5782,
+      "stacks": 1,
+      "target": "plain_wolf",
+      "caster": "cc_p"
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "aura_duration_ms",
+      "save_as": "plain_slow",
+      "spell": 31589,
+      "caster": "cc_p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL Slow (snare) is not lengthened: x1.0 of the unmarked duration",
+      "actor": "marked",
+      "metric": "aura_duration_ms",
+      "spell": 31589,
+      "caster": "cc_m",
+      "ratio_to": "plain_slow",
+      "min": 0.97,
+      "max": 1.03
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain_wolf",
+      "metric": "aura_duration_ms",
+      "save_as": "plain_fear",
+      "spell": 5782,
+      "caster": "cc_p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL Fear is not lengthened: x1.0 of the unmarked duration",
+      "actor": "marked_wolf",
+      "metric": "aura_duration_ms",
+      "spell": 5782,
+      "caster": "cc_m",
+      "ratio_to": "plain_fear",
+      "min": 0.97,
+      "max": 1.03
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cc_m",
+      "spell": 853
+    },
+    {
+      "action": "cast",
+      "label": "cc_m: Hammer of Justice on marked",
+      "actor": "cc_m",
+      "spell": 853,
+      "target": "marked"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cc_p",
+      "spell": 853
+    },
+    {
+      "action": "cast",
+      "label": "cc_p: Hammer of Justice on plain",
+      "actor": "cc_p",
+      "spell": 853,
+      "target": "plain"
+    },
+    {
+      "action": "assert",
+      "label": "cc_m: the cast of 853 succeeded",
+      "actor": "cc_m",
+      "metric": "cast_failure",
+      "spell": 853,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP marked: Hammer of Justice applied",
+      "actor": "marked",
+      "metric": "aura",
+      "spell": 853,
+      "caster": "cc_m",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "cc_p: the cast of 853 succeeded",
+      "actor": "cc_p",
+      "metric": "cast_failure",
+      "spell": 853,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP plain: Hammer of Justice applied",
+      "actor": "plain",
+      "metric": "aura",
+      "spell": 853,
+      "caster": "cc_p",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the mark is still on marked (Hammer of Justice)",
+      "actor": "marked",
+      "metric": "aura",
+      "spell": 803546,
+      "caster": "nova",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "aura_duration_ms",
+      "save_as": "plain_cc1",
+      "spell": 853,
+      "caster": "cc_p"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING Hammer of Justice (stun) on the marked enemy: x1.5 of the unmarked duration",
+      "actor": "marked",
+      "metric": "aura_duration_ms",
+      "spell": 853,
+      "caster": "cc_m",
+      "ratio_to": "plain_cc1",
+      "min": 1.47,
+      "max": 1.53
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cc_m",
+      "spell": 339
+    },
+    {
+      "action": "cast",
+      "label": "cc_m: Entangling Roots on marked",
+      "actor": "cc_m",
+      "spell": 339,
+      "target": "marked"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cc_p",
+      "spell": 339
+    },
+    {
+      "action": "cast",
+      "label": "cc_p: Entangling Roots on plain",
+      "actor": "cc_p",
+      "spell": 339,
+      "target": "plain"
+    },
+    {
+      "action": "assert",
+      "label": "cc_m: the cast of 339 succeeded",
+      "actor": "cc_m",
+      "metric": "cast_failure",
+      "spell": 339,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP marked: Entangling Roots applied",
+      "actor": "marked",
+      "metric": "aura",
+      "spell": 339,
+      "caster": "cc_m",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "cc_p: the cast of 339 succeeded",
+      "actor": "cc_p",
+      "metric": "cast_failure",
+      "spell": 339,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP plain: Entangling Roots applied",
+      "actor": "plain",
+      "metric": "aura",
+      "spell": 339,
+      "caster": "cc_p",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the mark is still on marked (Entangling Roots)",
+      "actor": "marked",
+      "metric": "aura",
+      "spell": 803546,
+      "caster": "nova",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "aura_duration_ms",
+      "save_as": "plain_cc2",
+      "spell": 339,
+      "caster": "cc_p"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING Entangling Roots (root) on the marked enemy: x1.5 of the unmarked duration",
+      "actor": "marked",
+      "metric": "aura_duration_ms",
+      "spell": 339,
+      "caster": "cc_m",
+      "ratio_to": "plain_cc2",
+      "min": 1.47,
+      "max": 1.53
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 300
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cc_m",
+      "spell": 853
+    },
+    {
+      "action": "cast",
+      "label": "cc_m: second Hammer of Justice on marked",
+      "actor": "cc_m",
+      "spell": 853,
+      "target": "marked"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cc_p",
+      "spell": 853
+    },
+    {
+      "action": "cast",
+      "label": "cc_p: second Hammer of Justice on plain",
+      "actor": "cc_p",
+      "spell": 853,
+      "target": "plain"
+    },
+    {
+      "action": "assert",
+      "label": "cc_m: the cast of 853 succeeded",
+      "actor": "cc_m",
+      "metric": "cast_failure",
+      "spell": 853,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP marked: second Hammer of Justice applied",
+      "actor": "marked",
+      "metric": "aura",
+      "spell": 853,
+      "caster": "cc_m",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "cc_p: the cast of 853 succeeded",
+      "actor": "cc_p",
+      "metric": "cast_failure",
+      "spell": 853,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP plain: second Hammer of Justice applied",
+      "actor": "plain",
+      "metric": "aura",
+      "spell": 853,
+      "caster": "cc_p",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the mark is still on marked (second Hammer of Justice)",
+      "actor": "marked",
+      "metric": "aura",
+      "spell": 803546,
+      "caster": "nova",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "aura_duration_ms",
+      "save_as": "plain_cc3",
+      "spell": 853,
+      "caster": "cc_p"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING second Hammer of Justice (stun) on the marked enemy: x1.5 of the unmarked duration",
+      "actor": "marked",
+      "metric": "aura_duration_ms",
+      "spell": 853,
+      "caster": "cc_m",
+      "ratio_to": "plain_cc3",
+      "min": 1.47,
+      "max": 1.53
+    }
+  ]
+}

@@ -22,6 +22,7 @@ DEFAULT_DISPEL_SPELL = 527
 SPELL_EFFECT_DISPEL = 38
 DISPEL_NONE = 0
 DISPEL_MAGIC = 1
+SPELL_AURA_MOD_DISPEL_RESIST = 235
 GATE_SETTLE_MS = 500
 CONTROL_MIN_TRIALS = 50
 DEFAULT_RESIDUAL = 1e-3
@@ -223,14 +224,19 @@ def treatment_resist_pct(entry: dict) -> float:
     return float(entry['treatment_resist_pct'])
 
 
+def resisted_buff(spec: OffensiveDispelResistSpec) -> bool:
+    return spec.control_buff_spell is not None and 0.0 < clamped_survive_rate(spec.treatment_resist_pct) < 1.0
+
+
 def check_undispellable(spec: OffensiveDispelResistSpec):
     if spec.control_buff_spell is None:
         return
     if spec.control_buff_spell == spec.buff_spell or spec.gate_cast is not None:
         raise ValueError(f'{spec.spell} {KIND} control_buff_spell is another buff than buff_spell, without gate_cast')
-    if clamped_survive_rate(spec.control_resist_pct) != 0.0 or clamped_survive_rate(spec.treatment_resist_pct) != 1.0:
+    if clamped_survive_rate(spec.control_resist_pct) != 0.0 or clamped_survive_rate(spec.treatment_resist_pct) == 0.0:
         raise ValueError(f'{spec.spell} {KIND} control_buff_spell judges a dispelled control buff (survive rate 0) '
-                         f'against an undispellable buff (survive rate 1)')
+                         f'against an undispellable buff (survive rate 1) or a buff that carries its own dispel '
+                         f'resistance (interior survive rate)')
 
 
 def offensive_dispel_resist_spec(entry: dict) -> OffensiveDispelResistSpec:
@@ -314,7 +320,7 @@ def applied_buff(spec: OffensiveDispelResistSpec, arm: str) -> int:
 
 
 def co_applied(spec: OffensiveDispelResistSpec, arm: str) -> bool:
-    return arm == TREATMENT and spec.control_buff_spell is not None
+    return arm == TREATMENT and spec.control_buff_spell is not None and not resisted_buff(spec)
 
 
 def arm_steps(records: Records, spec: OffensiveDispelResistSpec, arm: str, count: int) -> list[dict]:
@@ -383,6 +389,8 @@ def scenario_contract(spec: OffensiveDispelResistSpec) -> str:
     gate_note = (f' Gate {spec.gate_cast} is cast before control and treatment (read present before and after each '
                  f'arm) and removed before gate_off (read absent before and after: {trials[GATE_OFF]} trials/part, '
                  f'expected survive rate {rates[GATE_OFF]:.4f}).' if spec.gate_cast is not None else '')
+    if resisted_buff(spec):
+        return resisted_contract(spec, holder, buff_note, trials, risk)
     if spec.control_buff_spell is not None:
         return undispellable_contract(spec, holder, buff_note, trials, risk)
     return (f'Offensive dispel survival through Aura::CalcDispelChance (SpellAuras.cpp:1153-1178, resistChance clamped '
@@ -419,12 +427,61 @@ def undispellable_contract(spec: OffensiveDispelResistSpec, holder: str, buff_no
             f'{residual_text(spec.residual)}).')
 
 
+def resisted_contract(spec: OffensiveDispelResistSpec, holder: str, buff_note: str, trials: dict, risk: dict) -> str:
+    rate = clamped_survive_rate(spec.treatment_resist_pct)
+    return (f'Buff carrying its own dispel resistance against a dispelled control: Spell::EffectDispel '
+            f'(SpellEffects.cpp:3630) draws one aura at random from Unit::GetDispellableAuraList (Unit.cpp:6835-6898) '
+            f'per removal the dispel spell grants and rolls Aura::CalcDispelChance (SpellAuras.cpp:1164-1189), '
+            f'survive chance = clamp(resist, 0, 100) / 100 where an offensive dispel adds the target\'s total '
+            f'SPELL_AURA_MOD_DISPEL_RESIST ({SPELL_AURA_MOD_DISPEL_RESIST}). Magic buff {spec.buff_spell}{buff_note} '
+            f'carries that aura and Magic buff {spec.control_buff_spell} does not; {spec.dispel_spell} removes one '
+            f'aura. A stationary passive hostile striker (creature {STRIKER_ENTRY}, spell_hit_bonus 100) casts '
+            f'{spec.dispel_spell} at {spec.target} ({holder}); the buff of the arm is applied with caster = caster '
+            f'before each trial and read right after, the other buff cleared. Control: {trials[CONTROL]} trials/part '
+            f'before {spec.spell} is learned, {spec.control_buff_spell} alone, expected survive rate 0.0000 (the '
+            f'dispel lands, and no other dispellable aura shares the draw: one would keep the control buff in about '
+            f'half the trials). Then {spec.spell} is learned (a real learn). Treatment: {trials[TREATMENT]} '
+            f'trials/part with {spec.buff_spell} as the only dispellable aura, so its one draw is certain and its '
+            f'survive rate is the resist alone: raw {spec.treatment_resist_pct:g}%, expected {rate:.4f}. Pooled over '
+            f'{spec.parts} part(s); the interior rate judged by Wilson 99% interval inside the G-20 band, the control '
+            f'by exact survival. Residual per counted pair of {PAIR_RUNS} runs (exact binomial): conformant '
+            f'false-fail {residual_text(risk["false_fail_pair"])}, cross-arm false-pass at most '
+            f'{residual_text(risk["max_false_pass_pair"])} (target <= {residual_text(spec.residual)}).')
+
+
 def dispel_of(records: Records, spell: int) -> int:
     return int(records.field('Spell', spell, 'Dispel') or 0)
 
 
+def carries_dispel_resist(records: Records, spell: int) -> bool:
+    return any(int(records.field('Spell', spell, f'EffectApplyAuraName[{index}]') or 0) == SPELL_AURA_MOD_DISPEL_RESIST
+               for index in range(3))
+
+
+def dispel_removals(records: Records, spell: int) -> int:
+    return (int(records.field('Spell', spell, 'EffectBasePoints[0]') or 0)
+            + int(records.field('Spell', spell, 'EffectDieSides[0]') or 0))
+
+
+def validate_resisted(records: Records, spec: OffensiveDispelResistSpec):
+    if dispel_of(records, spec.buff_spell) != DISPEL_MAGIC or not carries_dispel_resist(records, spec.buff_spell):
+        raise ValueError(f'{spec.spell} {KIND} buff_spell {spec.buff_spell} with an interior treatment rate beside '
+                         f'control_buff_spell must be a Magic buff (Dispel 1) carrying aura '
+                         f'{SPELL_AURA_MOD_DISPEL_RESIST}')
+    if carries_dispel_resist(records, spec.control_buff_spell):
+        raise ValueError(f'{spec.spell} {KIND} control_buff_spell {spec.control_buff_spell} carries aura '
+                         f'{SPELL_AURA_MOD_DISPEL_RESIST}: the control must be dispelled every time')
+    if dispel_removals(records, spec.dispel_spell) != 1:
+        raise ValueError(f'{spec.spell} {KIND} dispel_spell {spec.dispel_spell} must remove one aura per cast')
+
+
 def validate_spells(records: Records, spec: OffensiveDispelResistSpec):
-    if spec.control_buff_spell is not None:
+    if resisted_buff(spec):
+        validate_resisted(records, spec)
+        if dispel_of(records, spec.control_buff_spell) != DISPEL_MAGIC:
+            raise ValueError(f'{spec.spell} {KIND} control_buff_spell {spec.control_buff_spell} is not '
+                             f'Magic-dispellable (Dispel != 1)')
+    elif spec.control_buff_spell is not None:
         if dispel_of(records, spec.buff_spell) != DISPEL_NONE:
             raise ValueError(f'{spec.spell} {KIND} buff_spell {spec.buff_spell} is dispellable (Dispel != 0): judge '
                              f'it without control_buff_spell')
@@ -463,7 +520,7 @@ def offensive_dispel_resist_scenario(class_file: dict,
     rates = arm_rates(spec)
     trials = arm_trials(spec)
     arms = [CONTROL, TREATMENT]
-    if spec.control_buff_spell is not None:
+    if co_applied(spec, TREATMENT):
         rates[TREATMENT_CONTROL] = rates[CONTROL]
         trials[TREATMENT_CONTROL] = trials[TREATMENT]
         arms = [CONTROL, TREATMENT_CONTROL, TREATMENT]

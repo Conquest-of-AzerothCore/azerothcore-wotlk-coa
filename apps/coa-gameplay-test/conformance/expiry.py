@@ -13,6 +13,7 @@ from hits import MAIN_HAND, MAX_ACCELERATED_SCENARIO_MS, UNMODELLED, creature_fi
 from procs import swing_interval
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
 from tooltip import Records
+from triggers import trigger_dummy_fixture, with_dummy_distance
 from values import (FORCED_CRIT_RATING, TARGET, Expectation, armed_for, dataset, facts_of, pay_power_steps,
                     required_aura_steps)
 
@@ -540,7 +541,8 @@ def trigger_duration_expiry(class_file: dict, entry: dict) -> tuple[dict, list[E
         f'{observe} is cast, {trigger["spell"]} follows {entry["decay_wait_ms"]} ms later; {observe} ends '
         f'{full_ms:g} ms after its cast before {aura} is learned and {with_arm.expected_ms:g} ms after it once '
         f'learned.', steps)
-    scenario['creatures'] = [creature_fixture(class_file)]
+    scenario['creatures'] = [trigger_dummy_fixture(class_file, entry)]
+    with_dummy_distance(scenario, entry)
     return finished(scenario), [expiry_expectation(expiry_label(aura), aura, observe, entry['trigger_text'],
                                                    f'{entry["trigger_text"]} ({aura})', [without, with_arm])]
 
@@ -623,11 +625,11 @@ def school_lockout_spec(entry: dict) -> SchoolLockoutSpec:
     if not isinstance(from_cast_end, bool):
         raise ValueError(f'{entry["spell"]} {SCHOOL_LOCKOUT} lockout_from_cast_end {from_cast_end!r} is not true or '
                          f'false')
+    talent_arm = lockout_talent_arm(entry)
     return SchoolLockoutSpec(entry['spell'], entry['name'], entry['quote'], entry['interrupt_spell'],
                              entry['cast_spell'], entry['channel_spell'], entry.get('label_suffix', ''),
                              tuple((int(spell), int(stacks)) for spell, stacks in entry.get('target_auras', ())),
-                             ten_percent_shift_of(entry), pet, cast_power, from_cast_end,
-                             lockout_talent_arm(entry))
+                             ten_percent_shift_of(entry), pet, cast_power, from_cast_end, talent_arm)
 
 
 def lockout_cast_end_arm(prefix: str, expected_ms: float, requires: tuple[tuple[str, float], ...],

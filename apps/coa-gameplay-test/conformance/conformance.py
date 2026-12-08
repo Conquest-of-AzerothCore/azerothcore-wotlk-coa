@@ -12,7 +12,7 @@ from typing import Sequence
 
 from behaviours import (behaviour_entries, behaviour_scenario, generated_trial_ceiling, hit_ratio_entry_label,
                         pooled_pilot_size, sized_behaviour)
-from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, ClassSpell, class_spells, ranks_above_level
+from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, ClassSpell, class_spells, code_rank_chains, ranks_above_level
 from compare import (ALERTS_FILE, LEVERS_FILE, REPORT_FILE, STATUSES, SUPERSEDED_BY, VERDICTS_FILE, BuildMismatch,
                      ScenarioDrift, evaluate, literal_values, write_levers, write_outputs)
 from coverage import (COVERAGE_FILE, EvidenceError, clause_coverage, clause_coverage_lines, fragment_entries,
@@ -502,7 +502,8 @@ def known_modifiers(class_file: dict) -> list[dict]:
 
 def selected_spells(class_file: dict, dbc_dir: Path, spell_ids: list[int] | None) -> list[ClassSpell]:
     spells = class_spells(dbc_dir, class_file['class_id'], PROGRESSION_HEADER, class_file['level'],
-                          [entry['spell'] for entry in class_file.get('extra_spells', [])])
+                          [entry['spell'] for entry in class_file.get('extra_spells', [])],
+                          code_rank_chains(dbc_dir, class_file))
     if spell_ids is None:
         return spells
     chosen = [spell for spell in spells if spell.spell_id in spell_ids or set(spell.ranks) & set(spell_ids)]
@@ -546,7 +547,8 @@ def generate(class_id: int, out: Path, spells: list[int] | None = None, procs: l
     chosen_learned_hits = learned_hit_entries(class_file, learned_hits) \
         if everything or learned_hits is not None else []
     generated_passives: set[int] = set()
-    skipped_ranks = (ranks_above_level(dbc_dir, class_file['class_id'], PROGRESSION_HEADER, class_file['level'])
+    skipped_ranks = (ranks_above_level(dbc_dir, class_file['class_id'], PROGRESSION_HEADER, class_file['level'],
+                                       code_rank_chains(dbc_dir, class_file))
                      if skip_ranks_above_level(class_file) else frozenset())
     if everything or spells is not None:
         for spell in selected_spells(class_file, dbc_dir, spells):

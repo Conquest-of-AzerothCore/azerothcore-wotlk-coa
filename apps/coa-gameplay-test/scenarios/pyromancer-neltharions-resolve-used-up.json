@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "name": "Neltharion's Resolve is used up by the first fear it stops, on every holder of the cast",
+  "contract": "Text of 520488: \"The next fear effect used against the target will fail, using up the ward. Lasts $d.\" Live logs (four logs, 2026-08-02 to 2026-08-30): 169 of 169 fears refused as IMMUNE on a ward holder remove that holder's ward within 100 ms and, at the same instant, every ward of the same cast, the caster's included; the ward does not come back before the next cast. The DBC aura (effect 35, aura 77, MiscValue 5) has no proc fields. Setup: level 60 Pyromancer caster and grouped ally, creature 36 at 3 yd, its spell hit forced, rooted with 339; the ally is rooted with 339 so a landed fear keeps it in range. The caster casts 520488; a hostile Frostbolt 116 (no fear mechanic, cast as a triggered spell to skip its facing and cast time) on the ally lands and leaves both wards; a hostile Fear 5782 (Mechanic 5) on the ally is refused, and both wards are gone; a second Fear 2 s later lands, and neither ward is back. ADR 0042.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "spell_hit_bonus": 100
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 520488
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "target": "dummy",
+      "spell": 339,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 339,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "assert",
+      "label": "Control: the ally holds no ward before the cast",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 520488,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 520488,
+      "target": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "The caster holds the ward",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 520488,
+      "within_ms": 5000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The grouped ally holds the ward",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 520488,
+      "within_ms": 5000,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dummy",
+      "spell": 116,
+      "target": "ally",
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "label": "Hostile Frostbolt 116 flight",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "Control: the hostile Frostbolt lands on the ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 116,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "A hostile spell that is not a fear leaves the ally's ward",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 520488,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "A hostile spell that is not a fear leaves the caster's ward",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 520488,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dummy",
+      "spell": 5782,
+      "target": "ally",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "label": "First hostile Fear 5782 at the ally",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The first fear fails on the ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 5782,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The refused fear uses up the ally's ward",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 520488,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The refused fear uses up the caster's ward of the same cast",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 520488,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "dummy",
+      "spell": 5782,
+      "target": "ally",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "label": "Second hostile Fear 5782 at the ally, 2 s after the first",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The second fear lands on the ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 5782,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The ward is not given back to the ally before a new cast",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 520488,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The ward is not given back to the caster before a new cast",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 520488,
+      "equals": 0
+    }
+  ]
+}

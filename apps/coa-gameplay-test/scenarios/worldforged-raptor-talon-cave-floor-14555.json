@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Raptor Talon lies on the Bloodfen Burrow floor, not under it (#14555)",
+  "contract": "#14555 reported the Bloodfen Talon pickup (gameobject entry 515920 Raptor Talon, guid 6942056) in the Bloodfen Burrow, Dustwallow Marsh, under the ground and impossible to loot. rev_20261026_00 put it at the 2026_09_23_05 marker XY (-4336.0, -2601.8) with the height 39.623 of the realm object 1.45 yd away, 0.32 yd under the sloping cave floor. rev_20261207_14555 restores the first-pass realm-dump spot (-4335.93, -2603.25, 39.623). Expected: the knife lies there on the cave floor and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -4336.6,
+    "y": -2604.7,
+    "z": 38.97,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 40
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 515920,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the knife lies at its realm-dump spot instead of 1.45 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -4335.93,
+      "y": -2603.25,
+      "z": 39.623,
+      "max": 0.3,
+      "guid": 6942056,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it rests on the cave floor instead of under it",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.1,
+      "max": 0.3,
+      "guid": 6942056,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "the cave roof is well above it",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6942056,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6942056,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 515920
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

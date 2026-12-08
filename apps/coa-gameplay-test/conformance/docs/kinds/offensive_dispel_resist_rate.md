@@ -64,3 +64,19 @@ spell twice are refused.
 Tinker: Nanobot Cleanser 502537 and Nanobot Swarm 803449 `undispellable` (claims 55 and 333; control buff Power Word:
 Fortitude 48161 on a grouped ally): 0 of 50 control survivals, 50 of 50 treatment survivals with 0 of 50 for the
 control buff beside it, in both runs.
+
+## Buff carrying its own dispel resistance (ADR 1655)
+
+With `control_buff_spell` and an interior treatment rate (`0 < treatment_resist_pct < 100`), `buff_spell` is a Magic
+buff (`Dispel = 1`) with an `SPELL_AURA_MOD_DISPEL_RESIST` (235) effect, such as Volcanic Shell 807622 (+70%). The
+learned-modifier form cannot judge it: the buff holds its resistance in both arms.
+
+- `control`: `control_buff_spell` alone before the real learn of `spell`, dispelled in every trial (rate `0.0`). A
+  second dispellable aura on the target would share the random draw of `Spell::EffectDispel` and keep the control buff
+  in about half the trials, so this arm also proves that the buff of each arm is the only dispellable aura there.
+- `treatment`: `buff_spell` alone (the control buff is cleared), read after each dispel. One removal per cast and one
+  dispellable aura make the draw certain, so `Aura::CalcDispelChance` alone decides: survive rate =
+  `clamp(treatment_resist_pct, 0, 100) / 100` (`0.7000` for the Shell), judged by the Wilson interval inside the G-20
+  band as in the learned form.
+- Refused: a `buff_spell` that is not Magic or carries no aura 235, a `control_buff_spell` that carries aura 235, a
+  `dispel_spell` whose `EffectBasePoints[0] + EffectDieSides[0]` is not 1, `gate_cast`, a nonzero control rate.

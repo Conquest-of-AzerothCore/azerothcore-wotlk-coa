@@ -355,6 +355,13 @@ class RunnerTests(unittest.TestCase):
         self.assert_step_rejected({'action': 'set_combat_avoidance', 'actor': 'caster', 'dodge': 10,
                                    'rejected': True})
 
+    def test_clear_diminishing_takes_its_actor_and_an_optional_scenario_unit_target(self):
+        self.assert_step_validates({'action': 'clear_diminishing', 'actor': 'caster'})
+        self.assert_step_validates({'action': 'clear_diminishing', 'actor': 'caster', 'target': 'target'})
+        self.assert_step_rejected({'action': 'clear_diminishing'})
+        self.assert_step_rejected({'action': 'clear_diminishing', 'actor': 'caster', 'group': 5})
+        self.assert_step_rejected({'action': 'clear_diminishing', 'actor': 'caster', 'target': 'nobody'})
+
     def test_ignore_gcd_is_a_boolean_on_a_player_cast(self):
         step = {'action': 'cast', 'actor': 'caster', 'spell': 116, 'target': 'target', 'ignore_gcd': True}
         self.assert_step_validates(step)
@@ -1839,6 +1846,21 @@ class RunnerTests(unittest.TestCase):
             scenario['steps'][-1].update(change)
             with self.subTest(change=change), self.assertRaises(ValueError):
                 run.validate(scenario)
+
+    def test_player_cast_at_another_players_owned_creature(self):
+        self.scenario['players'].append({**self.scenario['players'][0], 'id': 'ally'})
+        self.scenario['steps'].append({'action': 'cast', 'actor': 'ally', 'spell': 572894,
+                                       'target_owner': 'caster', 'target_owned_entry': 50258})
+        self.assertIs(run.validate(self.scenario), self.scenario)
+        for change in ({'target_owner': 'target'}, {'target_owner': 'nobody'}, {'target': 'caster'},
+                       {'target_pet': True}, {'target_owned_entry': 0}):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['steps'][-1].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                run.validate(scenario)
+        del self.scenario['steps'][-1]['target_owned_entry']
+        with self.assertRaises(ValueError):
+            run.validate(self.scenario)
 
     def test_spell_duration_metric_requires_a_spell(self):
         self.scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': 'spell_duration_ms',
