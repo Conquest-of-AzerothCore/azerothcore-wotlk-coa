@@ -1483,6 +1483,11 @@ formula's `$RAP` term takes two values from an arm aura that raises melee and ra
 `attack_power` held. Barbarian Maiming Spear 806892 `rap_slope` (0.365, QA Test +1000 Melee and Ranged AP 10031) and
 Puncture Wound 805997 `bleed_rap_slope` (0.055 on the bleed 804143, with `done_factor`).
 
+`spirit` (ADR 1666, provisional) is a sixth stat, read as the caster's `stat` 4 (Spirit): a formula's `$spi` term, or a
+Spirit-to-ranged-attack-power conversion, takes two Spirit values from an arm aura and its `aura_amounts` (QA Test
++1000 Spirit 486). Chronomancer Wand Expert 574308 and Wand Mastery 806216 `spirit_slope` (0.2 per point of Spirit
+through the wand's ranged attack power) and Discovery 704197 `spirit_slope` (0.25).
+
 `armor: true` (ADR 1539, provisional; a Physical observed spell, SchoolMask 1, only) reads the target's `armor` and the
 caster's `view_level` of it before every observed cast (`... stat_slope target_armor <trial>`, `target_level`); both
 must read the same in both arms, and the stated difference is scaled by one minus `mitigation.armor_reduction` of that
@@ -3088,6 +3093,11 @@ Options with a module:
   read back before each `attack_swings` phase, a read above it unmeasured (ADR 1637, provisional)
 - [`control_wait`](metric_delta_options/control_wait.md): the uncast before phase waits the treatment's interval
   before its reading, a timed no-cast control on the caster without an ally arm (ADR 1611, provisional)
+- [`own_cast_position`](metric_delta_options/own_cast_position.md): a position or map read after the caster's own
+  cast, the uncast before phase its contrast, judged as the state `own_cast_position` (ADR 1664, provisional)
+- [`recorded_shift`](metric_delta_options/recorded_shift.md): the caster moved, and optionally its health and mana
+  set, around a setup cast that records them, so the trigger's restore reads apart from the phase start (ADR 1665,
+  provisional)
 - `single_target` (`target_entry`, `cast_power`, ADR 1328): optional hostile-target mode for `SPELL_ATTR5_LIMIT_N`
   crowd control; when `target_entry` is set, spawns two hostile creatures (`dummy`, `dummy2`) of that entry at 5 yd
   instead of two grouped allies, with optional explicit `cast_power` before each cast. Omitting both reproduces the
