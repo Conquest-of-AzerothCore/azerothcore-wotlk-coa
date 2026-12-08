@@ -111,8 +111,8 @@ std::string Ctf::ValidateMapData(MapData const& data)
         hasBuff = true;
     }
 
-    if (gates[TEAM_ALLIANCE] != 1 || gates[TEAM_HORDE] != 1)
-        return "exactly one gate per team is required";
+    if (!gates[TEAM_ALLIANCE] || !gates[TEAM_HORDE])
+        return "at least one gate per team is required";
 
     if (!hasBuff)
         return "at least one buff is required";
@@ -139,7 +139,7 @@ void Ctf::Load()
 
     std::map<uint32, std::vector<ObjectSpawn>> objects;
     if (QueryResult result = WorldDatabase.Query("SELECT BattlemasterListId, Slot, Kind, Entry, Team, X, Y, Z, O, "
-        "Rotation0, Rotation1, Rotation2, Rotation3 FROM coa_ctf_battleground_object "
+        "Rotation0, Rotation1, Rotation2, Rotation3, DespawnAfterSeconds FROM coa_ctf_battleground_object "
         "ORDER BY BattlemasterListId, Slot"))
     {
         do
@@ -157,7 +157,8 @@ void Ctf::Load()
             objects[id].push_back({ObjectKind(kind), fields[3].Get<uint32>(), TeamFromColumn(fields[4].Get<uint8>()),
                 Position(fields[5].Get<float>(), fields[6].Get<float>(), fields[7].Get<float>(),
                     fields[8].Get<float>()),
-                {fields[9].Get<float>(), fields[10].Get<float>(), fields[11].Get<float>(), fields[12].Get<float>()}});
+                {fields[9].Get<float>(), fields[10].Get<float>(), fields[11].Get<float>(), fields[12].Get<float>()},
+                fields[13].Get<uint16>()});
         } while (result->NextRow());
     }
 
