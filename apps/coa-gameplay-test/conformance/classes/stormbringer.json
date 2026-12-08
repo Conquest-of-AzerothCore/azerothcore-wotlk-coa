@@ -16678,6 +16678,137 @@
       "expected": 5,
       "wait_ms": 3500,
       "observe_source": "Thunderkeg 195002 is a SPELLCASTER gameobject (Data0 807850, party only): Conjure Thunderale 807850 Effect[0] CREATE_ITEM, BasePoints 4 + 1 = 5 ($s1); spell_ascension_thunderkeg_ale (AscensionThunderkeg.cpp:30-55) replaces the item by the rank for the player's level, the item of Conjure Thunder Ale 808073 for a level-60 player: 2000405 (the same item as the 808073 tankards entry). A grouped ally uses the caster's keg and holds 5 of 2000405 afterwards (0 before)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 570166,
+      "name": "Tempest Calling (an Updraft tick at +20000 spell power)",
+      "variant": "updraft_tick_sp",
+      "label_suffix": "updraft_tick_sp",
+      "quote": "Deals ${($d*1000/$t1)*($m1+0+$spn*0.0683)} Nature damage over the duration to enemies within the radius.",
+      "trigger_spell": 570166,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570166,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 2146,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "learn": [
+        570166
+      ],
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 2060,
+      "after_at_most": 2230,
+      "observe_source": "First tick at +20000 spell power: m1 190 (BasePoints 189 + DieSides 1, 0.349 per level) + 0.0683 x 20000 = 1366 per tick from the spell_bonus_data dot_bonus row (rev_20261207_05, lane F F-19, mentor M-10-1 FN-W-1; the client 0.07 is cleared at load, StockCoefficientSpells). The spell-power-0 tick reads 262 (updraft_tick): 262 x (190 + 1366) / 190 = 2146; with 887004 x1.36 alone (190 + 1366) x 1.36 = 2116. Band 2060..2230 covers both; before the row the tick read 262 at +20000 (lot W p01)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572866,
+      "name": "Stormflow (eight ticks at +20000 spell power)",
+      "variant": "damage_sp_total",
+      "label_suffix": "damage_sp_total",
+      "quote": "Channel a storm beam upon an enemy, dealing ${($d*1000/$T1)*($m1+0+$SP*.2)} Frost Damage over $d,",
+      "trigger_spell": 572866,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 44100,
+      "after_at_least": 43300,
+      "after_at_most": 45600,
+      "wait_ms": 9600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Stormflow 572866 tooltip ($d x 1000 / $T1) x ($m1 + $SP x .2): DurationIndex 31 (8000 ms), Amplitude 1000 ms = 8 ticks; per tick m1 (BasePoints 88, DieSides 7, rolled once per aura) plus 0.2 x 20000 = 4000 from the spell_bonus_data dot_bonus row (rev_20261207_05, lane F F-19, mentor M-10-2); 20000 spell power raises every school (player_spell_power); class tuning 887004 x1.36 (band top raw x 1.40); 823764 removes partial resist, 16255 -100% removes crits. Before the row the channel read 992 at +20000 (lot X fix note 03)."
     }
   ],
   "player_observations": [],
