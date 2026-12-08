@@ -110,8 +110,13 @@
   {
     "spell": 300873,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300873 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)"
   },
   {
     "spell": 300873,
@@ -148,8 +153,16 @@
   {
     "spell": 500116,
     "clause": "At 3 stacks,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704197 behaviour_metric_delta disc_two_hit",
+      "704197 behaviour_metric_delta disc_two_stacks",
+      "704197 behaviour_metric_delta disc_three_hit",
+      "704197 behaviour_metric_delta disc_three_consumed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)"
   },
   {
     "spell": 500116,
@@ -485,10 +498,19 @@
     "spell": 520386,
     "clause": "Your Wand attacks now reduce enemy attack power by ${-($300157m1+$300157ppl1)} for $300157d.",
     "labels": [
-      "520386 effect_value 300157e0 #0",
+      "520386 behaviour_metric_delta erode_wot",
+      "520386 behaviour_metric_delta erode_aw",
+      "520386 behaviour_metric_delta erode_amount",
+      "520386 behaviour_metric_delta erode_duration",
       "520386 spell_duration 300157 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)",
+    "dropped_labels": [
+      "520386 effect_value 300157e0 #0"
+    ]
   },
   {
     "spell": 520457,
@@ -592,7 +614,7 @@
       "520855 behaviour_metric_delta mass_cast"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c1z + i5a-pair"
   },
@@ -623,11 +645,18 @@
     "spell": 520875,
     "clause": "Periodic damage and healing now has a $h% chance to increase your haste by $520936s1% for $520936d and grant allies Replenishment.",
     "labels": [
-      "520875 effect_value #0",
+      "520875 behaviour_metric_delta re_rate",
+      "520875 behaviour_metric_delta re_duration",
       "520875 effect_value 520936e0 #1",
       "520875 spell_duration 520936 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)",
+    "dropped_labels": [
+      "520875 effect_value #0"
+    ]
   },
   {
     "spell": 520875,
@@ -747,7 +776,7 @@
       "555729 spell_duration 680843 #2"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "b7"
   },
@@ -805,11 +834,23 @@
     "spell": 560129,
     "clause": "Your Wand attacks now have a $h% chance to increase the damage of Artificer's Wand against the target by $560128s1% for $560128d,",
     "labels": [
-      "560129 effect_value #0",
+      "560129 behaviour_metric_delta elder_rate",
+      "560129 behaviour_metric_delta elder_wot",
+      "560129 behaviour_metric_delta elder_aw",
+      "560129 behaviour_metric_delta elder_se",
+      "560129 behaviour_metric_delta elder_cc",
+      "560129 behaviour_metric_delta elder_sc",
+      "560129 behaviour_metric_delta elder_duration",
       "560129 effect_value 560128e0 #1",
       "560129 spell_duration 560128 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)",
+    "dropped_labels": [
+      "560129 effect_value #0"
+    ]
   },
   {
     "spell": 560129,
@@ -823,9 +864,16 @@
     "spell": 560130,
     "clause": "Your Discovery now also generates $s1% of your base mana and health.",
     "labels": [
+      "560130 behaviour_metric_delta arch_mana",
+      "560130 behaviour_metric_delta arch_health",
+      "560130 behaviour_metric_delta arch_mana_three",
+      "560130 behaviour_metric_delta arch_health_three",
       "560130 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)"
   },
   {
     "spell": 560283,
@@ -1456,7 +1504,7 @@
       "583403 behaviour_metric_delta return_x"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c1z + i5a-pair",
     "dropped_labels": [
@@ -1530,8 +1578,14 @@
   {
     "spell": 680373,
     "clause": "Can only occur once per sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680373 behaviour_metric_delta bt_inside_second",
+      "680373 behaviour_metric_delta bt_after_second"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)"
   },
   {
     "spell": 536263,
@@ -1648,7 +1702,7 @@
       "680808 behaviour_metric_delta babify_cast"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c1z + i5a-pair"
   },
@@ -2167,7 +2221,7 @@
       "706134 effect_value e0 #0"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "b2"
   },
@@ -2180,7 +2234,7 @@
       "706134 effect_value e1 #1"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "b2"
   },
@@ -2636,7 +2690,7 @@
       "801277 behaviour_metric_delta count_after"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c1z + i5a-pair"
   },
@@ -2886,7 +2940,7 @@
       "802790 behaviour_metric_delta swap_caster"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c1z + i5a-pair"
   },
@@ -2929,9 +2983,13 @@
     "labels": [
       "804435 effect_value e0 #0",
       "804435 aura_amount e0 #0",
-      "804435 effect_value 804455e1 #1"
+      "804435 effect_value 804455e1 #1",
+      "804435 behaviour_metric_delta flux_duration_1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)"
   },
   {
     "spell": 804435,
@@ -3010,9 +3068,13 @@
     "labels": [
       "804438 effect_value 804437e1 #0",
       "804438 effect_value 804437e0 #1",
-      "804438 effect_value 804455e1 #2"
+      "804438 effect_value 804455e1 #2",
+      "804438 behaviour_metric_delta singularity_duration_1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)"
   },
   {
     "spell": 804438,
@@ -3226,7 +3288,7 @@
       "807458 behaviour_metric_delta ext_4"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "b3"
   },
@@ -3241,7 +3303,7 @@
       "807458 behaviour_metric_delta ext_fresh"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "b3"
   },
@@ -3324,7 +3386,7 @@
       "804505 effect_value 804506e0 #0"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "b5"
   },
@@ -3336,7 +3398,7 @@
       "804753 behaviour_metric_delta caverns_x"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c1z + i5a-pair"
   },
@@ -3367,7 +3429,7 @@
       "805844 behaviour_metric_delta clasp_damage"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c1z + i5a-pair"
   },
@@ -3526,8 +3588,13 @@
   {
     "spell": 806209,
     "clause": "Damage dealt by Discordance now applies Thread of Eternity to enemies.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806209 behaviour_metric_delta th_apply"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)"
   },
   {
     "spell": 806209,
@@ -3548,8 +3615,15 @@
   {
     "spell": 806209,
     "clause": "You may consume this debuff with Wand of Time to gain an additional effect based on your active Continuum Spell.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572127 behaviour_metric_delta th_consume_core",
+      "572127 behaviour_metric_delta th_consume_flux",
+      "572127 behaviour_metric_delta th_consume_paradox"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)"
   },
   {
     "spell": 806209,
@@ -3573,9 +3647,18 @@
     "spell": 806216,
     "clause": "Wand of Time and Shatter Echo now have a $h% chance to unleash Crystal Cannon,",
     "labels": [
-      "806216 effect_value #0"
+      "806216 behaviour_metric_delta wm_rate",
+      "806216 behaviour_metric_delta wm_rate_paradox",
+      "806216 behaviour_metric_delta wm_wot",
+      "806216 behaviour_metric_delta wm_se"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)",
+    "dropped_labels": [
+      "806216 effect_value #0"
+    ]
   },
   {
     "spell": 806216,
@@ -3777,7 +3860,7 @@
       "572361 spell_duration 706774 #0"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "b4"
   },
@@ -4125,9 +4208,16 @@
     "spell": 807588,
     "clause": "Your Wand of Time now has a $h% chance to reset its own cooldown.",
     "labels": [
-      "807588 effect_value #0"
+      "807588 behaviour_metric_delta tc_rate",
+      "807588 behaviour_metric_delta tc_reset"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)",
+    "dropped_labels": [
+      "807588 effect_value #0"
+    ]
   },
   {
     "spell": 807589,
