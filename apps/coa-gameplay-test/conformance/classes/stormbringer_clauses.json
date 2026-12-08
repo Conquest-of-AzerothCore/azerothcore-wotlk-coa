@@ -249,20 +249,32 @@
     "spell": 300612,
     "clause": "Dealing direct spell damage now has a $h% chance to reduce the cast time of your next $?s707615|s560020[][Call Lightning]$?s707615[Aeroblast][]$?s560020[Torrential Wrath][] by $300915s1% for $300915d,",
     "labels": [
-      "300612 effect_value #0",
       "300612 effect_value 300915e0 #1",
       "300612 spell_duration 300915 #2",
+      "300612 proc_rate",
+      "300612 behaviour_metric_delta cast_two_stacks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08",
+    "dropped_labels": [
+      "300612 effect_value #0",
       "300612 effect_value #4"
     ],
-    "kind": "claim"
+    "reason": "`$h` chance token (unmodelled) and `$?s...` conditional spell name (unreadable) probes: the 33% chance is proved by proc entry 300612 (proc_rate 0.335 / 0.328, band) and the reduction by cast_two_stacks; no probe can read these tokens."
   },
   {
     "spell": 300612,
     "clause": "stacking $300915u times.",
     "labels": [
-      "300612 max_stacks 300915 #3"
+      "300612 max_stacks 300915 #3",
+      "300612 behaviour_metric_delta cast_two_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 300615,
@@ -284,9 +296,14 @@
     "spell": 300618,
     "clause": "Increases your Intellect and Spirit by $s1%.",
     "labels": [
-      "300618 effect_value e0 #0"
+      "300618 effect_value e0 #0",
+      "300618 behaviour_metric_delta intellect",
+      "300618 behaviour_metric_delta spirit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 300619,
@@ -642,12 +659,13 @@
     "labels": [
       "501409 effect_value #0",
       "501409 aura_duration_ms #1",
-      "501409 behaviour_metric_delta damage_total"
+      "501409 behaviour_metric_delta damage_total",
+      "501409 behaviour_metric_delta damage_sp_total"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p17"
+    "source_prove": "r5-a"
   },
   {
     "spell": 501409,
@@ -1146,9 +1164,13 @@
     "spell": 567533,
     "clause": "Reduces the cast time of Storm Alert by $/1000;S1 sec.",
     "labels": [
-      "567533 effect_value e0 #0"
+      "567533 effect_value e0 #0",
+      "567533 behaviour_metric_delta cast_sooner"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 567542,
@@ -1165,25 +1187,8 @@
   {
     "spell": 572866,
     "clause": "Depletes 20 Static",
-    "labels": [],
-    "kind": "claim",
-    "text_source": {
-      "table": "coa_client_spell_description",
-      "file": "rev_20261030_70_stormbringer_stormflow_tooltip.sql",
-      "commit": "a1498c7278",
-      "pr": "#10308",
-      "basis": "align_to_server",
-      "ruling": null,
-      "spell": 572866,
-      "dbc_differs": "no field differs from Spell.dbc"
-    }
-  },
-  {
-    "spell": 572866,
-    "clause": "Channel a storm beam upon an enemy, dealing ${($d*1000/$T1)*($m1+0+$SP*.2)} Frost Damage over $d, scaling with your spell haste.",
     "labels": [
-      "572866 effect_value #0",
-      "572866 aura_duration_ms #1"
+      "572866 behaviour_metric_delta static_loss"
     ],
     "kind": "claim",
     "text_source": {
@@ -1195,12 +1200,21 @@
       "ruling": null,
       "spell": 572866,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 572866,
-    "clause": "$?s560020[Brine][Shock] can be instantly cast while channeling$?s578299[ and deals $578299s1% increased damage][].",
-    "labels": [],
+    "clause": "Channel a storm beam upon an enemy, dealing ${($d*1000/$T1)*($m1+0+$SP*.2)} Frost Damage over $d, scaling with your spell haste.",
+    "labels": [
+      "572866 effect_value #0",
+      "572866 aura_duration_ms #1",
+      "572866 behaviour_metric_delta channel_ticks",
+      "572866 behaviour_metric_delta duration_ends",
+      "572866 behaviour_metric_delta haste_duration"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1211,7 +1225,31 @@
       "ruling": null,
       "spell": 572866,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
+  },
+  {
+    "spell": 572866,
+    "clause": "$?s560020[Brine][Shock] can be instantly cast while channeling$?s578299[ and deals $578299s1% increased damage][].",
+    "labels": [
+      "572866 behaviour_metric_delta shock_instant"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261030_70_stormbringer_stormflow_tooltip.sql",
+      "commit": "a1498c7278",
+      "pr": "#10308",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572866,
+      "dbc_differs": "no field differs from Spell.dbc"
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 570057,
@@ -1224,9 +1262,13 @@
     "spell": 570057,
     "clause": "While Electrocutioner is active, your Electrocute now gains $s1% increased damage.",
     "labels": [
-      "570057 effect_value e0 #0"
+      "570057 effect_value e0 #0",
+      "570057 behaviour_hit_ratio electrocute_dmg"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "r5-a"
   },
   {
     "spell": 570128,
@@ -1286,9 +1328,13 @@
     "spell": 572303,
     "clause": "Calm an enemy, removing $s1 enrage effect from them.",
     "labels": [
-      "572303 effect_value e0 #0"
+      "572303 effect_value e0 #0",
+      "572303 behaviour_metric_delta enrage_removed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 572310,
@@ -1465,9 +1511,13 @@
     "labels": [
       "578315 effect_value e0 #0",
       "578315 aura_amount e0 #0",
-      "578315 aura_duration_ms #1"
+      "578315 aura_duration_ms #1",
+      "578315 behaviour_metric_delta int_ally"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 578315,
@@ -1483,9 +1533,13 @@
     "labels": [
       "578316 effect_value e0 #0",
       "578316 aura_amount e0 #0",
-      "578316 aura_duration_ms #1"
+      "578316 aura_duration_ms #1",
+      "578316 behaviour_metric_delta int_caster"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 632621,
@@ -1503,9 +1557,13 @@
     "spell": 654545,
     "clause": "Banish the target hostile elemental for up to $d (8 sec vs players), making it immune to all Physical Damage.",
     "labels": [
-      "654545 aura_duration_ms #0"
+      "654545 aura_duration_ms #0",
+      "654545 behaviour_metric_delta elemental_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 654545,
@@ -1623,18 +1681,27 @@
     "clause": "Increases your spell power by $s1% of your Intellect",
     "labels": [
       "680334 effect_value e0 #0",
-      "680334 aura_amount e0 #0"
+      "680334 aura_amount e0 #0",
+      "680334 behaviour_metric_delta sp_gain"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 680334,
     "clause": "and increases your Nature and Frost Resistance by ${$m2+0}.",
     "labels": [
       "680334 effect_value e1 #1",
-      "680334 aura_amount e1 #1"
+      "680334 aura_amount e1 #1",
+      "680334 behaviour_metric_delta nature_resist",
+      "680334 behaviour_metric_delta frost_resist"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 680334,
@@ -1648,9 +1715,16 @@
     "spell": 680334,
     "clause": "@ext: Can only have 1 Aegis up at a time.:ext@",
     "labels": [
+      "680334 behaviour_metric_delta only_one"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06",
+    "dropped_labels": [
       "680334 effect_value #3"
     ],
-    "kind": "claim"
+    "reason": "`@ext` exclusivity text probe is unmodelled; only_one proves the replacement of Whirlwind Aegis."
   },
   {
     "spell": 681110,
@@ -1910,9 +1984,13 @@
     "spell": 705652,
     "clause": "Increases the duration of your Stormcloak, Conjure Storm and Body of Lightning by $s1%.",
     "labels": [
-      "705652 effect_value e0 #0"
+      "705652 effect_value e0 #0",
+      "705652 behaviour_metric_delta duration_extended"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 705653,
@@ -2055,23 +2133,40 @@
   {
     "spell": 705669,
     "clause": "3 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705669 behaviour_metric_delta charges_three"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 705669,
     "clause": "12 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705669 behaviour_metric_delta recharge_ends"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 705669,
     "clause": "Call down a violent surge of thunder that shatters magic, removing $m1 beneficial magic $leffect:effects;.",
     "labels": [
       "705669 effect_value e0 #0",
+      "705669 behaviour_metric_delta removes_one"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [
       "705669 effect_value #1"
     ],
-    "kind": "claim"
+    "reason": "unreadable `$leffect:effects;` plural token; removes_one proves exactly one of two beneficial magic effects removed."
   },
   {
     "spell": 705672,
@@ -2540,21 +2635,38 @@
     "spell": 707905,
     "clause": "Disturb an enemy with a vision of the coming storm, fearing them for $d.",
     "labels": [
+      "707905 behaviour_metric_delta duration_ends"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02",
+    "dropped_labels": [
       "707905 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "reason": "unmodelled `$d`; duration_ends brackets the 15 s fear after the 1800 ms cast."
   },
   {
     "spell": 707905,
     "clause": "Can only affect 1 enemy at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707905 behaviour_metric_delta single_target_enemy"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 707905,
     "clause": "Damage caused may interrupt the effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707905 behaviour_metric_delta damage_breaks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 707053,
@@ -2838,9 +2950,13 @@
     "spell": 707619,
     "clause": "Dispelling a magic effect with Stormbreaker now heals you for $504830s1% of your maximum health.",
     "labels": [
-      "707619 effect_value 504830e0 #0"
+      "707619 effect_value 504830e0 #0",
+      "707619 behaviour_metric_delta heals"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 707652,
@@ -3586,9 +3702,13 @@
     "spell": 804591,
     "clause": "For $d,",
     "labels": [
-      "804591 aura_duration_ms #0"
+      "804591 aura_duration_ms #0",
+      "804591 behaviour_metric_delta duration_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 804591,
@@ -3596,47 +3716,77 @@
     "labels": [
       "804591 effect_value e2 #1",
       "804591 aura_amount e2 #1",
+      "804591 behaviour_metric_delta extra_targets"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
       "804591 effect_value #6"
     ],
-    "kind": "claim"
+    "reason": "unreadable conditional spell-name token in the clause; extra_targets proves Call Lightning strikes 3 additional enemies."
   },
   {
     "spell": 804591,
     "clause": "your movement speed is increased by $800046s1%,",
     "labels": [
-      "804591 effect_value 800046e0 #2"
+      "804591 effect_value 800046e0 #2",
+      "804591 behaviour_metric_delta speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 804591,
     "clause": "and you generate 5 Static every $t2 sec.",
     "labels": [
-      "804591 aura_amplitude_ms #3"
+      "804591 aura_amplitude_ms #3",
+      "804591 behaviour_metric_delta static_1_tick",
+      "804591 behaviour_metric_delta static_3_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 804591,
     "clause": "While active, damaging critical strikes deal bonus Spellstorm Damage scaling with your spell power, and grant Raging Storm.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804591 behaviour_metric_delta thunder_fist",
+      "804591 behaviour_metric_delta raging_storm"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 804591,
     "clause": "Increases spell haste by $s1%,",
     "labels": [
-      "804591 effect_value 800014e0 #4"
+      "804591 effect_value 800014e0 #4",
+      "800014 behaviour_metric_delta spell_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 804591,
     "clause": "stacking $u times.",
     "labels": [
-      "804591 max_stacks 800014 #5"
+      "804591 max_stacks 800014 #5",
+      "800014 behaviour_metric_delta storm_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 804605,
@@ -3661,9 +3811,13 @@
     "spell": 808073,
     "clause": "Conjures $s1 tankards of Cask-Strength Thunder Ale,",
     "labels": [
-      "808073 effect_value e0 #0"
+      "808073 effect_value e0 #0",
+      "808073 behaviour_metric_delta tankards"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 808073,
@@ -3945,43 +4099,65 @@
     "spell": 807585,
     "clause": "Mark an enemy for $d.",
     "labels": [
-      "807585 aura_duration_ms #0"
+      "807585 aura_duration_ms #0",
+      "807585 behaviour_metric_delta duration_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 807585,
     "clause": "Every $t2 sec,",
     "labels": [
-      "807585 aura_amplitude_ms #1"
+      "807585 aura_amplitude_ms #1",
+      "807585 behaviour_metric_delta tick_one",
+      "807585 behaviour_metric_delta tick_three"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 807585,
     "clause": "enemies near them take ${$cond($gt($spfr, $spn), $m2+0+$spfr*0.42, $m2+0+$spn*0.42)} Nature damage.",
     "labels": [
       "807585 effect_value e1 #2",
-      "807585 aura_amount e1 #2"
+      "807585 aura_amount e1 #2",
+      "807585 behaviour_metric_delta tick_three"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 807585,
     "clause": "At the end of the duration, enemies near them also take ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.64, $m1+0+$spn*0.64)} Nature damage",
     "labels": [
       "807585 effect_value e0 #3",
-      "807585 aura_amount e0 #3"
+      "807585 aura_amount e0 #3",
+      "807585 behaviour_metric_delta end_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 807585,
     "clause": "and are rooted for $d.",
     "labels": [
-      "807585 aura_duration_ms #4"
+      "807585 aura_duration_ms #4",
+      "807585 behaviour_metric_delta root_landed",
+      "807585 behaviour_metric_delta root_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 806374,
@@ -4019,8 +4195,13 @@
   {
     "spell": 807716,
     "clause": "Depletes 50 Static",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807716 behaviour_metric_delta static_loss"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 807716,
@@ -4029,29 +4210,40 @@
       "807716 effect_value e0 #0",
       "807716 behaviour_hit_ratio sp_slope_all",
       "807716 behaviour_hit_ratio sp_slope_frost",
-      "807716 behaviour_hit_ratio sp_slope_nature_only"
+      "807716 behaviour_hit_ratio sp_slope_nature_only",
+      "807716 behaviour_metric_delta area_hits"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8"
+    "source_prove": "p05"
   },
   {
     "spell": 807716,
     "clause": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
     "labels": [
       "807716 effect_value e1 #1",
-      "807716 spell_duration 806399 #2"
+      "807716 spell_duration 806399 #2",
+      "807716 behaviour_metric_delta conduction_hit",
+      "807716 behaviour_metric_delta ap_debuff",
+      "807716 behaviour_metric_delta ap_debuff_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 807716,
     "clause": "Deals ${$cond($gt($spfr, $spn), $567560m1*$<scalingbp>+$spfr*.585, $567560m1*$<scalingbp>+$spn*.35)} Frost Damage, increased for each stack of Conductive.",
     "labels": [
-      "807716 effect_value 567560e0 #3"
+      "807716 effect_value 567560e0 #3",
+      "807716 behaviour_metric_delta conduction_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 572764,
@@ -4176,8 +4368,13 @@
   {
     "spell": 807233,
     "clause": "Every 30 sec, your next Storm Alert or Torrential Wrath is instant cast.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807233 behaviour_metric_delta first_instant"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 807314,
