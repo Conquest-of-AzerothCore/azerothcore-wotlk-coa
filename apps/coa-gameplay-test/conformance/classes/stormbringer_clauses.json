@@ -567,7 +567,6 @@
     "spell": 501475,
     "clause": "Shock an ally's body, revitalizing it and instantly healing them for ${$m1+0+$SP*.245}.",
     "labels": [
-      "501475 effect_value e0 #0",
       "501475 behaviour_metric_delta heal",
       "501475 behaviour_metric_delta heal_sp"
     ],
@@ -576,9 +575,10 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8",
     "dropped_labels": [
-      "501475 aura_amount e0 #0"
+      "501475 aura_amount e0 #0",
+      "501475 effect_value e0 #0"
     ],
-    "reason": "C0/I-0 data label not conformant (alert/unmodelled/unmeasured); the claim is judged by its behaviour labels 501475 behaviour_metric_delta heal, 501475 behaviour_metric_delta heal_sp"
+    "reason": "C0/I-0 data label not conformant (alert/unmodelled/unmeasured); the claim is judged by its behaviour labels 501475 behaviour_metric_delta heal, 501475 behaviour_metric_delta heal_sp | M-18-5: not_measured since rev_20261207_05; the claim is judged by heal and heal_sp"
   },
   {
     "spell": 501446,
@@ -1220,8 +1220,6 @@
     "labels": [
       "807111 behaviour_hit_ratio brine_shock_mod",
       "504634 behaviour_hit_ratio electric_energy_control",
-      "807111 behaviour_hit_ratio brine_shocking",
-      "807111 behaviour_hit_ratio brine_high_voltage",
       "807111 behaviour_hit_ratio sp_slope_invoking_storms",
       "807111 behaviour_hit_ratio sp_slope_master_elementalist",
       "807111 behaviour_metric_delta brine_titanic_thunderbolt",
@@ -1230,7 +1228,12 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8"
+    "source_prove": "lane-f/r4-f2,r4-f2b,r4-f4,r4-f7,r4-f8",
+    "dropped_labels": [
+      "807111 behaviour_hit_ratio brine_shocking",
+      "807111 behaviour_hit_ratio brine_high_voltage"
+    ],
+    "reason": "M-18-6: fixture aura that no Stormbringer can hold (no cast, proc, trainer or Character Advancement path); the two 807111 arms stay in the class file as regressions of the mask"
   },
   {
     "spell": 560020,
@@ -4871,7 +4874,8 @@
     "spell": 804833,
     "clause": "and generate 10 Static.",
     "labels": [
-      "804833 proc_rate"
+      "804833 proc_rate",
+      "804833 behaviour_metric_delta static_per_proc"
     ],
     "kind": "claim",
     "evidence": "behaviour",
