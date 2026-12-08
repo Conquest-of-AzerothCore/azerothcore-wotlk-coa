@@ -291,6 +291,13 @@ next to the dummy does not make the next cast `SPELL_FAILED_TOO_CLOSE`. It requi
 casting unit other than the player or a target other than the dummy. Without it the scenario is unchanged. Battle Rush
 501548 `ap_slope` (SpellRange 95, 8 to 25 yd): dummy 12 yd away, `dx` -10, so the first cast is from 22 yd and every
 later one from about 10 yd plus the charge's contact distance.
+A `hit_ratio` entry's `clear_target_diminishing: true` (ADR 1643, provisional) clears the diminishing returns of the
+cast target (the harness `clear_diminishing` step with `target`) at the start of every trial of both arms, after the
+arm's auras and before its casts, so a stun or other control effect cast at the dummy in each trial lands at its full
+duration instead of a diminished one or immunity. It is refused unless `true` or `false`, with swings, with a cast
+target that is the casting unit, and on `crit_rate`. Without it the scenario is unchanged. Frozen Tankard 807809
+(`stun_frozen`, `stun_no_talent`): at the 3.2 s trial cadence the diminished stun left the dummy Frozen at only 2
+observed Smashes in 7.
 A `metric_delta` entry's `player_ratings` (ADR 0363) sets class file ratings to other values for its scenario
 (Necromancy 804360: melee hit rating 0, so the Ghouls' swings are dodged and parried).
 `after_at_most` (with `after_at_least`) and [`player_spell_power`](metric_delta_options/player_spell_power.md)

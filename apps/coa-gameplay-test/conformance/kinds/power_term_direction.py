@@ -4,8 +4,8 @@ from pathlib import Path
 import re
 from statistics import NormalDist, fmean, variance
 
-from behaviours import (BEHAVIOUR_METRIC_DELTA, STRIKER, STRIKER_DISTANCE, STRIKER_HEALTH, TAKEN_HIT_STRIKER_ENTRY,
-                        behaviour_entry, prose_rule, waited_ms)
+from behaviours import (BEHAVIOUR_METRIC_DELTA, METRIC_DELTA_MAX_DUMMY_DISTANCE, STRIKER, STRIKER_DISTANCE,
+                        STRIKER_HEALTH, TAKEN_HIT_STRIKER_ENTRY, behaviour_entry, prose_rule, waited_ms)
 from compare import Run, Verdict, missing_measurement
 from hits import MAX_ACCELERATED_SCENARIO_MS, base_mana_steps, creature_fixture, timed
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
@@ -68,6 +68,7 @@ class PowerTermDirectionSpec:
     power_settle_ms: int = 0
     restore_charges: bool = False
     control_spell: int | None = None
+    dummy_distance: float | None = None
 
 
 def power_term_direction_spec(entry: dict) -> PowerTermDirectionSpec:
@@ -101,6 +102,12 @@ def power_term_direction_spec(entry: dict) -> PowerTermDirectionSpec:
     if (entry.get('talent') is not None) == (entry.get('control_spell') is not None):
         raise ValueError(f'{spell} {KIND} contrasts a learned talent or a control spell: it takes exactly one of '
                          f'talent and control_spell')
+    dummy_distance = entry.get('dummy_distance')
+    if dummy_distance is not None and (isinstance(dummy_distance, bool) or not isinstance(dummy_distance, (int, float))
+                                       or not 0 < dummy_distance <= METRIC_DELTA_MAX_DUMMY_DISTANCE
+                                       or entry.get('sample') == ABSORB):
+        raise ValueError(f'{spell} {KIND} dummy_distance places the dummy a number of yards above 0 and at most '
+                         f'{METRIC_DELTA_MAX_DUMMY_DISTANCE}, for casts at the dummy (not an absorb sample)')
     control_spell = entry.get('control_spell')
     if control_spell is not None and (isinstance(control_spell, bool) or not isinstance(control_spell, int)
                                       or entry.get('hit_spell') is not None or entry.get('sample') is not None):
@@ -116,7 +123,8 @@ def power_term_direction_spec(entry: dict) -> PowerTermDirectionSpec:
                                   entry.get('cast_power'), entry.get('sample'), entry.get('strike_spell'),
                                   entry.get('refill_spell'), power_stacks,
                                   tuple((aura['spell'], aura['stacks'], aura['source']) for aura in companions),
-                                  power_settle_ms, restore_charges, control_spell)
+                                  power_settle_ms, restore_charges, control_spell,
+                                  None if dummy_distance is None else float(dummy_distance))
     if spec.power_metric not in POWER_METRICS:
         raise ValueError(f'{spell} {KIND} power_metric is one of {sorted(POWER_METRICS)}')
     if spec.hit_spell is not None and (not isinstance(spec.hit_spell, int) or spec.sample == ABSORB):
@@ -267,7 +275,8 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
                  f', {records.field("Spell", spell, "SpellName[enUS]")} {spell} ({stacks} stacks) before each cast'
                  for spell, stacks in spec.attempt_auras))
     reads = {arm: arm_reads(spec, arm) for arm in ARMS}
-    where = 'on the caster' if spec.sample in (ABSORB, HEAL) else 'at the dummy'
+    where = ('on the caster' if spec.sample in (ABSORB, HEAL) else 'at the dummy' if spec.dummy_distance is None
+             else f'at the dummy {spec.dummy_distance:g} yd away')
     if spec.power_metric == ATTACK_POWER:
         read_text = 'The attack power is read before each arm'
     else:
@@ -374,7 +383,8 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
                          f'auras refresh.') if spec.power_settle_ms else '')
                      + (f' Restores charges of {spec.cast_spell} before each cast.' if spec.restore_charges else '')),
         'players': [player_fixture(class_file)],
-        'creatures': [creature_fixture(class_file)] + ([
+        'creatures': [creature_fixture(class_file) if spec.dummy_distance is None
+                      else creature_fixture(class_file, spec.dummy_distance)] + ([
             {'id': STRIKER, 'owner': CASTER, 'entry': TAKEN_HIT_STRIKER_ENTRY, 'level': class_file['level'],
              'health': STRIKER_HEALTH, 'distance': STRIKER_DISTANCE, 'stationary': True, 'spell_hit_bonus': 100}]
             if spec.sample == ABSORB else []),

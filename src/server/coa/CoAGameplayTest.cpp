@@ -10308,7 +10308,12 @@ private:
             player->RemoveSpellCooldown(spell, true);
         }
         else if (action == "clear_diminishing")
-            player->ClearDiminishings();
+        {
+            Unit* target = player;
+            if (auto id = step.get_optional<std::string>("target"))
+                target = GetUnit(*id);
+            target->ClearDiminishings();
+        }
         else if (action == "restore_charges")
         {
             uint32 spell = step.get<uint32>("spell");

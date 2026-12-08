@@ -384,6 +384,40 @@ class PowerTermDirectionHealTests(unittest.TestCase):
                 heal_built({**HEAL_ENTRY, **change})
 
 
+
+THROW_ENTRY = {'spell': 570242, 'name': 'Power Tosser (Throw Weapon Agility term direction)',
+               'kind': 'power_term_direction', 'quote': 'Damage dealt by Throw Weapon now scales with your Agility.',
+               'talent': 570242, 'cast_spell': 572614, 'power_metric': 'agility', 'power_aura': 300111,
+               'power_aura_source': 'QA Test +100 Agility 300111, aura 29 Agility, seeded', 'power_stacks': 3,
+               'casts': 12, 'cast_wait_ms': 3100, 'cast_power': 100,
+               'power_companions': [{'spell': 530003, 'stacks': 1, 'source': 'seeded -312 attack power'},
+                                    {'spell': 9141, 'stacks': 1, 'source': 'seeded +12 attack power'}]}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PowerTermDirectionDummyDistanceTests(unittest.TestCase):
+    def test_without_a_dummy_distance_the_dummy_stands_at_the_default_distance(self):
+        scenario, _ = heal_built(THROW_ENTRY)
+        self.assertEqual([creature['distance'] for creature in scenario['creatures']], [3])
+        self.assertIn('572614 is cast at the dummy 12 times', scenario['contract'])
+        self.assertNotIn(' yd away', scenario['contract'])
+
+    def test_a_dummy_distance_places_the_dummy_and_names_it_in_the_contract(self):
+        scenario, [expectation] = heal_built({**THROW_ENTRY, 'dummy_distance': 15})
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        self.assertEqual([creature['distance'] for creature in scenario['creatures']], [15.0])
+        self.assertIn('572614 is cast at the dummy 15 yd away 12 times', scenario['contract'])
+        plain, [plain_expectation] = heal_built(THROW_ENTRY)
+        self.assertEqual(scenario['steps'], plain['steps'])
+        self.assertEqual(expectation.model, plain_expectation.model)
+
+    def test_a_dummy_distance_is_a_positive_number_within_the_limit_and_not_for_an_absorb_sample(self):
+        for distance in (0, -5, 101, True, '15'):
+            with self.subTest(distance=distance), self.assertRaises(ValueError):
+                heal_built({**THROW_ENTRY, 'dummy_distance': distance})
+        with self.assertRaises(ValueError):
+            built({**ABSORB_ENTRY, 'dummy_distance': 15})
+
 DEFENSE_ENTRY = {**ENTRY, 'name': 'Void Strikes (Blade of the Empire defense rating term direction)',
                  'spell': 680609, 'talent': 680609,
                  'quote': ('Damage dealt by Blade of the Empire and Entropic Slam is now increased based on your '

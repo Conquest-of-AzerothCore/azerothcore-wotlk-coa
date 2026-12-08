@@ -20642,6 +20642,179 @@
       "wait_ms": 1600,
       "expire_ms": 1600,
       "observe_source": "520539 Effect[0] aura 354 BasePoints 9 + 1 = 10% ($s1; Spell.dbc): the heal 524675 carries damage / 10 of the proccing hit (AscensionBarbarianEvents.cpp:265-267); the share is read as the 524675 heal over the 802450 damage of the same window, so it does not depend on the stats; roll forced as heal_proc; designs-m11.md D-m11-4b"
+    },
+    {
+      "spell": 570242,
+      "name": "570242 agility_direction",
+      "kind": "power_term_direction",
+      "label_suffix": "agility_direction",
+      "variant": "agility_direction",
+      "quote": "Damage dealt by Throw Weapon now scales with your Agility.",
+      "talent": 570242,
+      "cast_spell": 572614,
+      "power_metric": "agility",
+      "power_aura": 300111,
+      "power_stacks": 3,
+      "power_aura_source": "QA Test +100 Agility 300111 (felsworn.json 574145 precedent)",
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "fixture"
+        }
+      ],
+      "casts": 20,
+      "cast_wait_ms": 3100,
+      "power_settle_ms": 3000,
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "observe_source": "Row 106: 570242 tooltip; Completion.cpp:309-310 (+0.2 x Agility on effect 0); precedent felsworn 574145. Expected: Throw Weapon damage rises with Agility only when 570242 is learned. Companions: +300 Agility gives a Barbarian +300 attack power (class formula 3 x level + Strength + Agility - 20, StatSystem.cpp:523-526, reference 379 -> 679 measured) and +300 ranged attack power (Agility - 10, StatSystem.cpp:495-496 default branch; Throw Weapon 572614 scales with ranged attack power), so the companions net -300 on both (-5000 + 4000 + 4 + 696 = -300, melee and ranged alike) and the attack power read stays equal in every arm.",
+      "power_companions": [
+        {
+          "spell": 36935,
+          "stacks": 1,
+          "source": "QA -5000 Attack Power 36935: Effect[0] aura 99 and Effect[1] aura 124 (SPELL_AURA_MOD_RANGED_ATTACK_POWER), EffectBasePoints -5001 (-5000 each), DurationIndex 21 (permanent)"
+        },
+        {
+          "spell": 10031,
+          "stacks": 4,
+          "source": "QA Test +1000 Melee and Ranged AP 10031: Effect[0] aura 99 and Effect[1] aura 124, EffectBasePoints 999 (+1000 each per stack), StackAmount 50; 4 stacks = +4000"
+        },
+        {
+          "spell": 9137,
+          "stacks": 1,
+          "source": "Attack Power 04 9137: Effect[0] aura 99 and Effect[1] aura 124, EffectBasePoints 3 (+4 each)"
+        },
+        {
+          "spell": 909467,
+          "stacks": 8,
+          "source": "Jom Gabbar 909467: Effect[0] aura 99 and Effect[1] aura 124, EffectBasePoints 86 (+87 each per stack), StackAmount 10; 8 stacks = +696"
+        }
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807809,
+      "quote": "Stunned enemies are considered Frozen.",
+      "observe_spell": 501034,
+      "critical": false,
+      "trials": 111,
+      "parts": 5,
+      "name": "Frozen Tankard (its stun makes the target Frozen: Icebound Ancestry 705216 ignores all its armor)",
+      "variant": "stun_frozen",
+      "label_suffix": "stun_frozen",
+      "expected": 2.00509,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          705216
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          705216
+        ],
+        "casts": [
+          {
+            "spell": 807809,
+            "target": "dummy"
+          }
+        ]
+      },
+      "expected_source": "barbarian 705216 ignores_armor_frozen (Lesser Armor 673 set 5000 -> 5528)",
+      "clear_target_diminishing": true
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807809,
+      "quote": "Stunned enemies are considered Frozen.",
+      "observe_spell": 501034,
+      "critical": false,
+      "trials": 111,
+      "parts": 5,
+      "name": "Frozen Tankard (control: the stun alone without Icebound Ancestry leaves the armor)",
+      "variant": "stun_no_talent",
+      "label_suffix": "stun_no_talent",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 807809,
+            "target": "dummy"
+          }
+        ]
+      },
+      "expected_source": "barbarian 705216 ignores_armor_frozen (Lesser Armor 673 set 5000 -> 5528)",
+      "clear_target_diminishing": true
     }
   ],
   "player_observations": [],

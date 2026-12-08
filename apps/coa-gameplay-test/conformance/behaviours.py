@@ -7857,6 +7857,7 @@ class HitRatioSpec:
     relocate_before_cast: float | None = None
     stated_additive: bool = False
     swing_cast: int | None = None
+    clear_target_diminishing: bool = False
 
 
 ENGINE_AMOUNT_EPSILON = 1e-6
@@ -8127,6 +8128,8 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
             steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 1, 'target': spec.target,
                        'caster': CASTER, 'effect': effect, 'amount': amount}
                       for spell, effect, amount in arm.target_aura_amounts]
+            if spec.clear_target_diminishing:
+                steps.append({'action': 'clear_diminishing', 'actor': CASTER, 'target': spec.target})
             steps += hit_arm_cast_steps(records, arm)
             if arm.casts_wait_ms:
                 steps.append({'action': 'wait', 'label': f'{name} trial {trial} lead', 'ms': arm.casts_wait_ms})
@@ -8238,6 +8241,10 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                                                   or spec.target != TARGET or spec.second_hit_expected is not None):
         raise ValueError(f'{spec.spell} hit_ratio relocate_before_cast moves the player before each observed cast at '
                          f'the dummy, with no swings and no second cast')
+    if spec.clear_target_diminishing and (spec.swing_hand is not None or spec.target == spec.caster):
+        raise ValueError(f'{spec.spell} hit_ratio clear_target_diminishing clears the diminishing returns of the '
+                         f'cast target before each trial\'s casts, which needs a cast target other than the casting '
+                         f'unit and no swings')
     if (spec.expected_token or spec.scale_auras) and spec.swing_hand is None:
         raise ValueError(f'{spec.spell} hit_ratio judges a flat expected_token on swings only')
     if spec.scale_auras and not spec.expected_token:
@@ -8452,6 +8459,11 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         scenario['contract'] += arm_lead_contract(records, spec, (spec.cast_spell or spec.observe_spell,))
     if spec.restore_charges:
         scenario['contract'] += restore_charges_contract(spec.cast_spell or spec.observe_spell)
+    if spec.clear_target_diminishing:
+        scenario['contract'] += (f'; at the start of every trial of both arms, after the arm\'s auras and before its '
+                                 f'casts, the diminishing returns of {spec.target} are cleared (the harness '
+                                 f'clear_diminishing step), so each control effect cast at it lands at its full '
+                                 f'duration instead of a diminished one or immunity')
     if spec.relocate_before_cast is not None:
         scenario['contract'] += (f'; right before every observed cast of {spec.cast_spell or spec.observe_spell} the '
                                  f'caster is moved {spec.relocate_before_cast:g} yd along x from where it stands, '
@@ -8704,7 +8716,16 @@ def hit_ratio_spec(entry: dict) -> HitRatioSpec:
                         entry.get('read_target'), hit_ratio_stat_slope.parse(entry.get(hit_ratio_stat_slope.NAME)),
                         hit_ratio_restore_charges(entry), hit_ratio_relocate_before_cast(entry),
                         bool((entry.get('stated') or {}).get('additive', False)),
-                        swing_cast=hit_ratio_swing_cast.parse(entry))
+                        swing_cast=hit_ratio_swing_cast.parse(entry),
+                        clear_target_diminishing=hit_ratio_clear_target_diminishing(entry))
+
+
+def hit_ratio_clear_target_diminishing(entry: dict) -> bool:
+    clear = entry.get('clear_target_diminishing', False)
+    if type(clear) is not bool:
+        raise ValueError(f'{entry["spell"]} {entry.get("kind", "hit_ratio")} clear_target_diminishing is true or '
+                         f'false, not {clear!r}')
+    return clear
 
 
 def hit_ratio_relocate_before_cast(entry: dict) -> float | None:
@@ -8784,6 +8805,8 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                        overrides: dict[str, CritRateArm] | None = None,
                        treatment_share: float | None = None) -> tuple[dict, list[Expectation]]:
     overrides = overrides or {}
+    if spec.clear_target_diminishing:
+        raise ValueError(f'{spec.spell} crit_rate does not take clear_target_diminishing, a hit_ratio option')
     if treatment_share is not None and (isinstance(treatment_share, bool) or
                                         not 0 < treatment_share <= 100 or treatment_share != spec.expected):
         raise ValueError(f'{spec.spell} crit_rate treatment_share {treatment_share!r} must lie in (0, 100] and equal '
