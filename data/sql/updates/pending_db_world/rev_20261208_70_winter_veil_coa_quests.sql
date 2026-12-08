@@ -34,6 +34,9 @@
 --                           10101 Knock Away (Ursangous 12678 and 28 others)
 --                           11831 Frost Nova (Murloc Tidehunter 127 and 45 others)
 --                         Every first timer ends within nine seconds of combat.
+--   499185 / 1497885 loot  the reward presents' contents are not captured: both copy the four rows of stock
+--                         Gaily Wrapped Present 21310, and the Stolen Present adds Minion of Grumpus 499679
+--                         at 5%.
 
 DELETE FROM `creature_template` WHERE `entry` = 500226;
 INSERT INTO `creature_template` (`entry`, `name`, `subname`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
@@ -158,3 +161,16 @@ INSERT INTO `creature_questender` (`id`, `quest`) VALUES
 DELETE FROM `game_event_seasonal_questrelation` WHERE `questId` = 500000;
 INSERT INTO `game_event_seasonal_questrelation` (`questId`, `eventEntry`) VALUES
 (500000, 2);
+
+DELETE FROM `item_loot_template` WHERE `Entry` IN (499185, 1497885);
+INSERT INTO `item_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`,
+    `MinCount`, `MaxCount`, `Comment`) VALUES
+(499185, 21301, 0, 25, 0, 1, 1, 1, 1, 'Stolen Present - Green Helper Box'),
+(499185, 21305, 0, 25, 0, 1, 1, 1, 1, 'Stolen Present - Red Helper Box'),
+(499185, 21308, 0, 25, 0, 1, 1, 1, 1, 'Stolen Present - Jingling Bell'),
+(499185, 21309, 0, 25, 0, 1, 1, 1, 1, 'Stolen Present - Snowman Kit'),
+(499185, 499679, 0, 5, 0, 1, 0, 1, 1, 'Stolen Present - Minion of Grumpus'),
+(1497885, 21301, 0, 25, 0, 1, 1, 1, 1, 'Winter''s Veil Gift - Green Helper Box'),
+(1497885, 21305, 0, 25, 0, 1, 1, 1, 1, 'Winter''s Veil Gift - Red Helper Box'),
+(1497885, 21308, 0, 25, 0, 1, 1, 1, 1, 'Winter''s Veil Gift - Jingling Bell'),
+(1497885, 21309, 0, 25, 0, 1, 1, 1, 1, 'Winter''s Veil Gift - Snowman Kit');
