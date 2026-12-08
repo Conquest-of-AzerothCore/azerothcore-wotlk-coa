@@ -22124,6 +22124,272 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705721,
+      "quote": "and your Nature damage dealt by $s2%.",
+      "name": "Power the Elements 705721 (Nature damage dealt +2%: the Shock hit with and without it)",
+      "observe_spell": 504634,
+      "variant": "nature_hit",
+      "label_suffix": "nature_hit",
+      "expected": 1.02,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 8,
+      "learn": [
+        504634
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705721
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Power the Elements 705721 Effect[1] SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 8 (Nature), $s2 = 2 (tooltip); Shock 504634 is a Nature hit."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707799,
+      "quote": "and your Nature damage dealt by $s2%.",
+      "name": "Power the Elements 707799 (Nature damage dealt +4%: the Shock hit with and without it)",
+      "observe_spell": 504634,
+      "variant": "nature_hit",
+      "label_suffix": "nature_hit",
+      "expected": 1.04,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 8,
+      "learn": [
+        504634
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707799
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Power the Elements 707799 Effect[1] SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 8 (Nature), $s2 = 4 (tooltip); Shock 504634 is a Nature hit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520087,
+      "name": "Lexicon of Servitude (lasts 15 sec: Summon is still instant 13.5 s after it)",
+      "variant": "instant_late",
+      "label_suffix": "instant_late",
+      "quote": "Lasts $d.",
+      "trigger_spell": 804019,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 500941,
+      "wait_ms": 300,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        520087
+      ],
+      "setup_wait_ms": 13500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520087,
+      "name": "Lexicon of Servitude (lasts 15 sec: Summon is not instant after 16 s)",
+      "variant": "slow_after_expiry",
+      "label_suffix": "slow_after_expiry",
+      "quote": "Lasts $d.",
+      "trigger_spell": 804019,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 300,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        520087
+      ],
+      "setup_wait_ms": 16000
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707543,
+      "name": "Flurry (the flurry applies its debuff to the target)",
+      "variant": "debuff_aura",
+      "label_suffix": "debuff_aura",
+      "quote": "and reducing their resistances by ${-($807464m1+$807464ppl1)},",
+      "trigger_spell": 707543,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 807464
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "dummy_distance": 8,
+      "measure_actor": "dummy",
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          706668,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707546,
+      "name": "Enveloping Winds (the Air Elemental casts Gale)",
+      "variant": "pet_gale",
+      "label_suffix": "pet_gale",
+      "quote": "Casting Gale now causes your Air Elemental to cast Gale.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 3000,
+      "cast_in_before": true,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 570141,
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707546,
+      "name": "Enveloping Winds (you emanate an armor aura: on yourself)",
+      "variant": "armor_aura_self",
+      "label_suffix": "armor_aura_self",
+      "quote": "Additionally, you now emanate an aura around you, increasing the Armor of party and raid members by ${$707547m1}.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 707547
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707546,
+      "name": "Enveloping Winds (you emanate an armor aura: on a grouped ally)",
+      "variant": "armor_aura_ally",
+      "label_suffix": "armor_aura_ally",
+      "quote": "Additionally, you now emanate an aura around you, increasing the Armor of party and raid members by ${$707547m1}.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 707547
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5600,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      }
     }
   ],
   "player_observations": [],
