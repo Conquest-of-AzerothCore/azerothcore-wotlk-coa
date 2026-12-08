@@ -14147,1179 +14147,6 @@
     },
     {
       "kind": "metric_delta",
-      "spell": 570166,
-      "name": "Tempest Calling (Updraft raises ally movement speed by 25%)",
-      "variant": "updraft_speed",
-      "label_suffix": "updraft_speed",
-      "quote": "Increases movement speed by $704202s1% for allies within the radius.",
-      "trigger_spell": 570166,
-      "target": "caster",
-      "tolerance": 0.002,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "cast_in_before": false,
-      "metric": "run_speed_rate",
-      "fields": {},
-      "before_expected": 1.0,
-      "expected": 1.25,
-      "wait_ms": 1500,
-      "measure_actor": "ally",
-      "ally_arm": {
-        "allies": 1
-      },
-      "learn": [
-        570166
-      ],
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "704202 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 24 + 1 = 25%: a grouped ally standing in the Updraft at the caster reads run_speed_rate 1.25 after the first tick."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 707719,
-      "name": "Windrunner (movement speed +15%)",
-      "variant": "speed",
-      "label_suffix": "speed",
-      "quote": "The wind is always at your back, pushing you to move faster, increasing your movement speed and mounted movement speed by $s1%.",
-      "trigger_spell": 60235,
-      "target": "caster",
-      "tolerance": 0.002,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "cast_in_before": true,
-      "metric": "run_speed_rate",
-      "fields": {},
-      "before_expected": 1.0,
-      "expected": 1.15,
-      "wait_ms": 500,
-      "gate_spell": 707719,
-      "observe_source": "Windrunner 707719 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 14 + 1 = 15%."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 300827,
-      "name": "Cyclone's Recharge (cut_shock: the cast cuts the Kiss of the Clouds cooldown)",
-      "variant": "cut_shock",
-      "label_suffix": "cut_shock",
-      "quote": "Casting Shock, Gale or Electrocute now reduces the remaining cooldown of your Kiss of the Clouds by $/1000;300828s1 sec.",
-      "trigger_spell": 504634,
-      "target": "dummy",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 1600,
-      "cast_in_before": false,
-      "metric": "spell_cooldown_modify_count",
-      "fields": {
-        "spell": 501446
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "wait_ms": 2600,
-      "dummy_distance": 8,
-      "gate_spell": 300827,
-      "expected_gain": 1,
-      "setup_casts": [
-        501446
-      ],
-      "setup_target": "caster",
-      "setup_wait_ms": 1600,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          573249,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "cast_power": 1535,
-      "observe_source": "Cyclone's Recharge 300827 proc 300828 Effect[0] ASCENSION_MODIFY_COOLDOWN on 500039 BasePoints -1001: one cooldown-modify event for Kiss of the Clouds 501446 (category cooldown 30 s) per Shock or Gale cast, none without the talent."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 300827,
-      "name": "Cyclone's Recharge (cut_gale: the cast cuts the Kiss of the Clouds cooldown)",
-      "variant": "cut_gale",
-      "label_suffix": "cut_gale",
-      "quote": "Casting Shock, Gale or Electrocute now reduces the remaining cooldown of your Kiss of the Clouds by $/1000;300828s1 sec.",
-      "trigger_spell": 570141,
-      "target": "dummy",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 1600,
-      "cast_in_before": false,
-      "metric": "spell_cooldown_modify_count",
-      "fields": {
-        "spell": 501446
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "wait_ms": 500,
-      "dummy_distance": 8,
-      "gate_spell": 300827,
-      "expected_gain": 1,
-      "setup_casts": [
-        501446
-      ],
-      "setup_target": "caster",
-      "setup_wait_ms": 1600,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          573249,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "Cyclone's Recharge 300827 proc 300828 Effect[0] ASCENSION_MODIFY_COOLDOWN on 500039 BasePoints -1001: one cooldown-modify event for Kiss of the Clouds 501446 (category cooldown 30 s) per Shock or Gale cast, none without the talent."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 705719,
-      "name": "Master Airbender (gale_kiss)",
-      "variant": "gale_kiss",
-      "label_suffix": "gale_kiss",
-      "quote": "Casting Gale now reduces the cooldown of abilities that deplete Static by $/1000;680878s1 sec.",
-      "trigger_spell": 570141,
-      "target": "dummy",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 1600,
-      "cast_in_before": false,
-      "metric": "spell_cooldown_modify_count",
-      "fields": {
-        "spell": 501446
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "wait_ms": 500,
-      "dummy_distance": 8,
-      "gate_spell": 705719,
-      "expected_gain": 1,
-      "setup_casts": [
-        501446
-      ],
-      "setup_target": "caster",
-      "setup_wait_ms": 1600,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          573249,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          681126,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          707050,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "Master Airbender 705719 proc 680878: Effect[0..2] MODIFY_COOLDOWN of 806124 Aerodynamics, 500039 Kiss of the Clouds, 804035 Tailwind by -1 s (BasePoints -1001); the tooltip extension says it does not affect Updraft or Invigorating Surge: zero modify events for 570166 and 501475."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 705719,
-      "name": "Master Airbender (gale_updraft)",
-      "variant": "gale_updraft",
-      "label_suffix": "gale_updraft",
-      "quote": "Casting Gale now reduces the cooldown of abilities that deplete Static by $/1000;680878s1 sec.",
-      "trigger_spell": 570141,
-      "target": "dummy",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 1600,
-      "cast_in_before": false,
-      "metric": "spell_cooldown_modify_count",
-      "fields": {
-        "spell": 570166
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "wait_ms": 500,
-      "dummy_distance": 8,
-      "gate_spell": 705719,
-      "expected_gain": 0,
-      "setup_casts": [
-        570166
-      ],
-      "setup_target": "caster",
-      "setup_wait_ms": 1600,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          573249,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          681126,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          707050,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "Master Airbender 705719 proc 680878: Effect[0..2] MODIFY_COOLDOWN of 806124 Aerodynamics, 500039 Kiss of the Clouds, 804035 Tailwind by -1 s (BasePoints -1001); the tooltip extension says it does not affect Updraft or Invigorating Surge: zero modify events for 570166 and 501475."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 705719,
-      "name": "Master Airbender (gale_surge)",
-      "variant": "gale_surge",
-      "label_suffix": "gale_surge",
-      "quote": "Casting Gale now reduces the cooldown of abilities that deplete Static by $/1000;680878s1 sec.",
-      "trigger_spell": 570141,
-      "target": "dummy",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 1600,
-      "cast_in_before": false,
-      "metric": "spell_cooldown_modify_count",
-      "fields": {
-        "spell": 501475
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "wait_ms": 500,
-      "dummy_distance": 8,
-      "gate_spell": 705719,
-      "expected_gain": 0,
-      "setup_casts": [
-        501475
-      ],
-      "setup_target": "caster",
-      "setup_wait_ms": 1600,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          573249,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          681126,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          707050,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "Master Airbender 705719 proc 680878: Effect[0..2] MODIFY_COOLDOWN of 806124 Aerodynamics, 500039 Kiss of the Clouds, 804035 Tailwind by -1 s (BasePoints -1001); the tooltip extension says it does not affect Updraft or Invigorating Surge: zero modify events for 570166 and 501475."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 705717,
-      "name": "Evergale (Call Lightning and Gale: without the talent the fourth Gale is refused)",
-      "variant": "call_no_refresh",
-      "label_suffix": "call_no_refresh",
-      "quote": "Casting $?s707615[Aeroblast][Call Lightning] now refreshes a charge of Gale.",
-      "trigger_spell": 570141,
-      "target": "dummy",
-      "tolerance": 0,
-      "expire_ms": 500,
-      "cast_in_before": false,
-      "metric": "spell_cast_count",
-      "fields": {
-        "spell": 570141
-      },
-      "before_expected": 0,
-      "expected": 3,
-      "wait_ms": 900,
-      "dummy_distance": 8,
-      "gate_spell": 570141,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          707050,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "after_trigger_casts": [
-        {
-          "spell": 570141,
-          "target": "dummy",
-          "delay_ms": 1600,
-          "reset_cooldown": false,
-          "in_before": false
-        },
-        {
-          "spell": 570141,
-          "target": "dummy",
-          "delay_ms": 1600,
-          "reset_cooldown": false,
-          "in_before": false
-        },
-        {
-          "spell": 501395,
-          "target": "dummy",
-          "delay_ms": 1600,
-          "reset_cooldown": false
-        },
-        {
-          "spell": 570141,
-          "target": "dummy",
-          "delay_ms": 3600,
-          "reset_cooldown": false,
-          "in_before": false
-        }
-      ],
-      "observe_source": "Evergale 705717 proc 705716 RESTORE_SPELL_CHARGES category 189 (Gale 3 charges, 10 s): Gale x3 spends the charges, Call Lightning restores one, a fourth Gale goes only with the talent (4 casts counted with it, 3 without)."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 804035,
-      "name": "Tailwind (depletes 20 Static)",
-      "variant": "static_loss",
-      "label_suffix": "static_loss",
-      "quote": "Depletes 20 Static",
-      "trigger_spell": 804035,
-      "target": "caster",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "cast_in_before": false,
-      "metric": "aura_stacks",
-      "fields": {
-        "spell": 803102
-      },
-      "before_expected": 100,
-      "expected": 80,
-      "wait_ms": 500,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ]
-      ]
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 804035,
-      "name": "Tailwind (granted haste on the ally)",
-      "variant": "haste_ally",
-      "label_suffix": "haste_ally",
-      "quote": "Tap into the swift winds, increasing your damage by $s3% and granting all allied players $s1% increased haste for $d.",
-      "trigger_spell": 804035,
-      "target": "caster",
-      "tolerance": 0.002,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "cast_in_before": false,
-      "metric": "cast_speed_multiplier",
-      "fields": {},
-      "before_expected": 1.0,
-      "expected": 0.952381,
-      "wait_ms": 800,
-      "measure_actor": "ally",
-      "ally_arm": {
-        "allies": 1
-      },
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "Tailwind 804035 Effect[1] aura 216 HASTE_SPELLS BasePoints 4 + 1 = 5% on raid area: ally cast_speed_multiplier 1 / 1.05 = 0.952381."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 804035,
-      "name": "Tailwind (the haste lasts 15 sec on the ally)",
-      "variant": "haste_ends",
-      "label_suffix": "haste_ends",
-      "quote": "Tap into the swift winds, increasing your damage by $s3% and granting all allied players $s1% increased haste for $d.",
-      "trigger_spell": 804035,
-      "target": "caster",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "cast_in_before": false,
-      "metric": "aura",
-      "fields": {
-        "spell": 804035
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "wait_ms": 14500,
-      "measure_actor": "ally",
-      "ally_arm": {
-        "allies": 1
-      },
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "after_expiry_expected": 0,
-      "expiry_wait_ms": 1500,
-      "gate_timing": "start",
-      "trigger_only_after": true,
-      "game_time": {
-        "after": [
-          14000,
-          15000
-        ],
-        "expired": [
-          15000,
-          16500
-        ]
-      },
-      "observe_source": "DurationIndex 8 = 15000 ms: aura 804035 on the ally held at 14.5 s and gone by 16 s."
-    },
-    {
-      "kind": "hit_ratio",
-      "spell": 804035,
-      "quote": "Tap into the swift winds, increasing your damage by $s3% and granting all allied players $s1% increased haste for $d.",
-      "observe_spell": 504634,
-      "name": "Tailwind (raises the Shock hit by 10 percent)",
-      "variant": "damage_shock",
-      "label_suffix": "damage_shock",
-      "expected": 1.1,
-      "critical": false,
-      "void_on_cast_failure": true,
-      "trials": 40,
-      "parts": 6,
-      "cast_power": 1535,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            803102,
-            100
-          ],
-          [
-            681016,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            803102,
-            100
-          ],
-          [
-            681016,
-            1
-          ]
-        ],
-        "casts": [
-          804035
-        ],
-        "casts_wait_ms": 800
-      },
-      "expected_source": "Tailwind 804035 Effect[2] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 9 + 1 = +10% all schools: landed non-critical Shock hits with and without a real Tailwind cast, 823764."
-    },
-    {
-      "kind": "hit_ratio",
-      "spell": 705662,
-      "quote": "Increases the spell damage scaling of Shock by $s1%",
-      "observe_spell": 504634,
-      "name": "Master Elementalist (Shock Nature spell power term 0.55 + 0.10)",
-      "variant": "sp_slope_shock",
-      "label_suffix": "sp_slope_shock",
-      "expected": 0.65,
-      "critical": false,
-      "void_on_cast_failure": true,
-      "trials": 40,
-      "learn": [
-        504634,
-        705662
-      ],
-      "cast_power": 1535,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            10030,
-            1
-          ]
-        ],
-        "aura_amounts": [
-          [
-            10030,
-            0,
-            1000
-          ]
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            10030,
-            1
-          ]
-        ],
-        "aura_amounts": [
-          [
-            10030,
-            0,
-            3000
-          ]
-        ]
-      },
-      "stat_slope": {
-        "stat": "spell_power",
-        "school": 3,
-        "coefficient": 0.65,
-        "source": "$spn*0.55 of Shock 504634 plus Master Elementalist 705662 Effect[0] +10 on SPELLMOD_BONUS_MULTIPLIER",
-        "done_factor": true,
-        "done_effect": 0
-      },
-      "expected_source": "Master Elementalist 705662 Effect[0] aura 107 op 24 BasePoints 9 + 1 = +10 on Shock word 0 2048 (same reading as the Brine arm of lot M, M-3-4): Shock Nature coefficient 0.55 + 0.10 = 0.65; spell power +1000 then +3000 of aura 10030, hit difference = coefficient x read difference x damage-done factor."
-    },
-    {
-      "kind": "hit_ratio",
-      "spell": 705662,
-      "quote": "and Aeroblast by $s2%.",
-      "observe_spell": 501455,
-      "name": "Master Elementalist (Aeroblast Nature spell power term 0.635 + 0.20)",
-      "variant": "sp_slope_aeroblast",
-      "label_suffix": "sp_slope_aeroblast",
-      "expected": 0.835,
-      "critical": false,
-      "void_on_cast_failure": true,
-      "trials": 40,
-      "learn": [
-        501455,
-        705662
-      ],
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            803102,
-            100
-          ],
-          [
-            707050,
-            1
-          ],
-          [
-            10030,
-            1
-          ]
-        ],
-        "aura_amounts": [
-          [
-            10030,
-            0,
-            1000
-          ]
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            803102,
-            100
-          ],
-          [
-            707050,
-            1
-          ],
-          [
-            10030,
-            1
-          ]
-        ],
-        "aura_amounts": [
-          [
-            10030,
-            0,
-            3000
-          ]
-        ]
-      },
-      "stat_slope": {
-        "stat": "spell_power",
-        "school": 3,
-        "coefficient": 0.835,
-        "source": "$spn*0.635 of Aeroblast 501455 plus Master Elementalist 705662 Effect[1] +20",
-        "done_factor": true,
-        "done_effect": 0
-      },
-      "expected_source": "Master Elementalist 705662 Effect[1] aura 107 op 24 BasePoints 19 + 1 = +20 on Aeroblast: coefficient 0.635 (spell_bonus_data 801839 direct 0.635) + 0.20 = 0.835."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 704211,
-      "name": "Unrelenting Winds (Gale critical strike chance +15)",
-      "variant": "gale_crit",
-      "label_suffix": "gale_crit",
-      "quote": "Increases the critical strike chance of Gale by $s1%.",
-      "trigger_spell": 570141,
-      "target": "dummy",
-      "tolerance": 0.05,
-      "void_on_cast_failure": true,
-      "expire_ms": 1600,
-      "cast_in_before": true,
-      "metric": "spell_done_crit_chance",
-      "fields": {
-        "spell": 570141,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 15,
-      "wait_ms": 500,
-      "dummy_distance": 8,
-      "gate_spell": 704211,
-      "expected_gain": 15,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ]
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 500069,
-      "name": "Clear Skies (self spell hit chance +1%)",
-      "variant": "self_spell_hit",
-      "label_suffix": "self_spell_hit",
-      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
-      "trigger_spell": 60235,
-      "target": "caster",
-      "tolerance": 0.01,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "cast_in_before": true,
-      "metric": "spell_hit_chance",
-      "fields": {},
-      "before_expected": 0,
-      "expected": 1,
-      "wait_ms": 1500,
-      "gate_spell": 500069,
-      "expected_gain": 1
-    },
-    {
-      "spell": 500069,
-      "name": "Clear Skies (group stack cap with Invigorated Flesh 704632)",
-      "kind": "group_stack_cap",
-      "quote": "Does not stack with similar effects.",
-      "effect": 0,
-      "partner": 704632,
-      "partner_effect": 0,
-      "relation": "additive",
-      "tolerance": 0.01,
-      "metric": "spell_hit_chance",
-      "fields": {}
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 560567,
-      "name": "Tempest's Call (casting speed +30% on the ally)",
-      "variant": "haste_ally",
-      "label_suffix": "haste_ally",
-      "quote": "Bring the power of wind and storm to all nearby allies, increasing haste by $s1% for $d.",
-      "trigger_spell": 560567,
-      "target": "caster",
-      "tolerance": 0.002,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "cast_in_before": false,
-      "metric": "cast_speed_multiplier",
-      "fields": {},
-      "before_expected": 1.0,
-      "expected": 0.769231,
-      "wait_ms": 800,
-      "measure_actor": "ally",
-      "ally_arm": {
-        "allies": 1
-      },
-      "observe_source": "Tempest's Call 560567 Effect[0] aura 65 MOD_CASTING_SPEED_NOT_STACK BasePoints 29 + 1 = 30%: 1 / 1.3 = 0.769231."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 560567,
-      "name": "Tempest's Call (Worn Out 804457 on the ally)",
-      "variant": "worn_out",
-      "label_suffix": "worn_out",
-      "quote": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
-      "trigger_spell": 560567,
-      "target": "caster",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "cast_in_before": false,
-      "metric": "aura",
-      "fields": {
-        "spell": 804457
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "wait_ms": 800,
-      "measure_actor": "ally",
-      "ally_arm": {
-        "allies": 1
-      }
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 560567,
-      "name": "Tempest's Call (an ally with Worn Out gets no haste)",
-      "variant": "worn_out_blocks",
-      "label_suffix": "worn_out_blocks",
-      "quote": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
-      "trigger_spell": 560567,
-      "target": "caster",
-      "tolerance": 0.002,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "cast_in_before": false,
-      "metric": "cast_speed_multiplier",
-      "fields": {},
-      "before_expected": 1.0,
-      "expected": 1.0,
-      "wait_ms": 800,
-      "measure_actor": "ally",
-      "ally_arm": {
-        "allies": 1,
-        "ally_auras": [
-          [
-            804457,
-            1,
-            "ally",
-            "caster"
-          ]
-        ]
-      }
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 705704,
-      "name": "Quickdraft rank 1 (Updraft ticks every 2550 ms)",
-      "variant": "tick_rate",
-      "label_suffix": "tick_rate",
-      "quote": "and increases its tick rate by $s2%.",
-      "trigger_spell": 570166,
-      "target": "dummy",
-      "tolerance": 150,
-      "void_on_cast_failure": true,
-      "expire_ms": 1600,
-      "cast_in_before": true,
-      "metric": "event_interval_median_ms",
-      "fields": {
-        "stream": "spell_damage",
-        "spell": 570166,
-        "target": "dummy",
-        "since_spell": 570166
-      },
-      "before_expected": 3000,
-      "expected": 2550,
-      "wait_ms": 14000,
-      "dummy_distance": 8,
-      "gate_spell": 705704,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          16255,
-          0,
-          -100
-        ]
-      ]
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 705704,
-      "name": "Quickdraft rank 1 (Updraft still holds 22 s after the cast)",
-      "variant": "duration",
-      "label_suffix": "duration",
-      "quote": "Increases the duration of your Updraft by $/1000;s1 sec",
-      "trigger_spell": 570166,
-      "target": "dummy",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 1600,
-      "cast_in_before": true,
-      "metric": "aura",
-      "fields": {
-        "spell": 570166
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "wait_ms": 22000,
-      "dummy_distance": 8,
-      "measure_actor": "dummy",
-      "gate_spell": 705704,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "Updraft base duration 20000 ms (DurationIndex 18); +3 s: the Updraft aura on the dummy is gone at 22 s without the talent and held with it."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 707801,
-      "name": "Quickdraft rank 2 (Updraft ticks every 2100 ms)",
-      "variant": "tick_rate",
-      "label_suffix": "tick_rate",
-      "quote": "and increases its tick rate by $s2%.",
-      "trigger_spell": 570166,
-      "target": "dummy",
-      "tolerance": 150,
-      "void_on_cast_failure": true,
-      "expire_ms": 1600,
-      "cast_in_before": true,
-      "metric": "event_interval_median_ms",
-      "fields": {
-        "stream": "spell_damage",
-        "spell": 570166,
-        "target": "dummy",
-        "since_spell": 570166
-      },
-      "before_expected": 3000,
-      "expected": 2100,
-      "wait_ms": 14000,
-      "dummy_distance": 8,
-      "gate_spell": 707801,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          16255,
-          0,
-          -100
-        ]
-      ]
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 707801,
-      "name": "Quickdraft rank 2 (Updraft still holds 25 s after the cast)",
-      "variant": "duration",
-      "label_suffix": "duration",
-      "quote": "Increases the duration of your Updraft by $/1000;s1 sec",
-      "trigger_spell": 570166,
-      "target": "dummy",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 1600,
-      "cast_in_before": true,
-      "metric": "aura",
-      "fields": {
-        "spell": 570166
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "wait_ms": 25000,
-      "dummy_distance": 8,
-      "measure_actor": "dummy",
-      "gate_spell": 707801,
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          681016,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "Updraft base duration 20000 ms (DurationIndex 18); +6 s: the Updraft aura on the dummy is gone at 25 s without the talent and held with it."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 707548,
-      "name": "Air Flow (Aeroblast lands before its 2500 ms cast time)",
-      "variant": "cast_sooner",
-      "label_suffix": "cast_sooner",
-      "quote": "Reduces the cast time of Aeroblast by $/1000;S2 sec.",
-      "trigger_spell": 501455,
-      "target": "dummy",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 1600,
-      "cast_in_before": true,
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 501455,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "wait_ms": 2380,
-      "dummy_distance": 8,
-      "gate_spell": 707548,
-      "learn": [
-        501455
-      ],
-      "phase_auras": [
-        [
-          803102,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          707050,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "after_at_least": 1,
-      "observe_source": "Aeroblast CastingTimeIndex 19 = 2500 ms; Air Flow 707548 Effect[1] SPELLMOD cast time -301 + 1 = -300 ms: read 2380 ms after the cast start, the hit has landed only with the talent."
-    },
-    {
-      "kind": "metric_delta",
       "spell": 704222,
       "name": "Raging Zephyr (Whirlpool becomes Raging Zephyr)",
       "variant": "whirlpool_to_zephyr",
@@ -16678,6 +15505,1577 @@
       "expected": 5,
       "wait_ms": 3500,
       "observe_source": "Thunderkeg 195002 is a SPELLCASTER gameobject (Data0 807850, party only): Conjure Thunderale 807850 Effect[0] CREATE_ITEM, BasePoints 4 + 1 = 5 ($s1); spell_ascension_thunderkeg_ale (AscensionThunderkeg.cpp:30-55) replaces the item by the rank for the player's level, the item of Conjure Thunder Ale 808073 for a level-60 player: 2000405 (the same item as the 808073 tankards entry). A grouped ally uses the caster's keg and holds 5 of 2000405 afterwards (0 before)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 570166,
+      "name": "Tempest Calling (Updraft raises ally movement speed by 25%)",
+      "variant": "updraft_speed",
+      "label_suffix": "updraft_speed",
+      "quote": "Increases movement speed by $704202s1% for allies within the radius.",
+      "trigger_spell": 570166,
+      "target": "caster",
+      "tolerance": 0.002,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.25,
+      "wait_ms": 1500,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "learn": [
+        570166
+      ],
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "704202 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 24 + 1 = 25%: a grouped ally standing in the Updraft at the caster reads run_speed_rate 1.25 after the first tick."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707719,
+      "name": "Windrunner (movement speed +15%)",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "The wind is always at your back, pushing you to move faster, increasing your movement speed and mounted movement speed by $s1%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 0.002,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.15,
+      "wait_ms": 500,
+      "gate_spell": 707719,
+      "observe_source": "Windrunner 707719 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 14 + 1 = 15%."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300827,
+      "name": "Cyclone's Recharge (cut_shock: the cast cuts the Kiss of the Clouds cooldown)",
+      "variant": "cut_shock",
+      "label_suffix": "cut_shock",
+      "quote": "Casting Shock, Gale or Electrocute now reduces the remaining cooldown of your Kiss of the Clouds by $/1000;300828s1 sec.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "cast_in_before": false,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 501446
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2600,
+      "dummy_distance": 8,
+      "gate_spell": 300827,
+      "expected_gain": 1,
+      "setup_casts": [
+        501446
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535,
+      "observe_source": "Cyclone's Recharge 300827 proc 300828 Effect[0] ASCENSION_MODIFY_COOLDOWN on 500039 BasePoints -1001: one cooldown-modify event for Kiss of the Clouds 501446 (category cooldown 30 s) per Shock or Gale cast, none without the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300827,
+      "name": "Cyclone's Recharge (cut_gale: the cast cuts the Kiss of the Clouds cooldown)",
+      "variant": "cut_gale",
+      "label_suffix": "cut_gale",
+      "quote": "Casting Shock, Gale or Electrocute now reduces the remaining cooldown of your Kiss of the Clouds by $/1000;300828s1 sec.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "cast_in_before": false,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 501446
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "dummy_distance": 8,
+      "gate_spell": 300827,
+      "expected_gain": 1,
+      "setup_casts": [
+        501446
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Cyclone's Recharge 300827 proc 300828 Effect[0] ASCENSION_MODIFY_COOLDOWN on 500039 BasePoints -1001: one cooldown-modify event for Kiss of the Clouds 501446 (category cooldown 30 s) per Shock or Gale cast, none without the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705719,
+      "name": "Master Airbender (gale_kiss)",
+      "variant": "gale_kiss",
+      "label_suffix": "gale_kiss",
+      "quote": "Casting Gale now reduces the cooldown of abilities that deplete Static by $/1000;680878s1 sec.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "cast_in_before": false,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 501446
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "dummy_distance": 8,
+      "gate_spell": 705719,
+      "expected_gain": 1,
+      "setup_casts": [
+        501446
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Master Airbender 705719 proc 680878: Effect[0..2] MODIFY_COOLDOWN of 806124 Aerodynamics, 500039 Kiss of the Clouds, 804035 Tailwind by -1 s (BasePoints -1001); the tooltip extension says it does not affect Updraft or Invigorating Surge: zero modify events for 570166 and 501475."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705719,
+      "name": "Master Airbender (gale_updraft)",
+      "variant": "gale_updraft",
+      "label_suffix": "gale_updraft",
+      "quote": "Casting Gale now reduces the cooldown of abilities that deplete Static by $/1000;680878s1 sec.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "cast_in_before": false,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 570166
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "dummy_distance": 8,
+      "gate_spell": 705719,
+      "expected_gain": 0,
+      "setup_casts": [
+        570166
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Master Airbender 705719 proc 680878: Effect[0..2] MODIFY_COOLDOWN of 806124 Aerodynamics, 500039 Kiss of the Clouds, 804035 Tailwind by -1 s (BasePoints -1001); the tooltip extension says it does not affect Updraft or Invigorating Surge: zero modify events for 570166 and 501475."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705719,
+      "name": "Master Airbender (gale_surge)",
+      "variant": "gale_surge",
+      "label_suffix": "gale_surge",
+      "quote": "Casting Gale now reduces the cooldown of abilities that deplete Static by $/1000;680878s1 sec.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "cast_in_before": false,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 501475
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "dummy_distance": 8,
+      "gate_spell": 705719,
+      "expected_gain": 0,
+      "setup_casts": [
+        501475
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Master Airbender 705719 proc 680878: Effect[0..2] MODIFY_COOLDOWN of 806124 Aerodynamics, 500039 Kiss of the Clouds, 804035 Tailwind by -1 s (BasePoints -1001); the tooltip extension says it does not affect Updraft or Invigorating Surge: zero modify events for 570166 and 501475."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705717,
+      "name": "Evergale (Call Lightning and Gale: with the talent a fourth Gale goes)",
+      "variant": "call_refresh",
+      "label_suffix": "call_refresh",
+      "quote": "Casting $?s707615[Aeroblast][Call Lightning] now refreshes a charge of Gale.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 570141
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "gate_spell": 705717,
+      "learn": [
+        570141,
+        501395
+      ],
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 570141,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false,
+          "in_before": false
+        },
+        {
+          "spell": 570141,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false,
+          "in_before": false
+        },
+        {
+          "spell": 501395,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 570141,
+          "target": "dummy",
+          "delay_ms": 3600,
+          "reset_cooldown": false,
+          "in_before": false
+        }
+      ],
+      "observe_source": "Evergale 705717 proc 705716 RESTORE_SPELL_CHARGES category 189 (Gale 3 charges, 10 s): Gale x3 spends the charges, Call Lightning restores one, a fourth Gale goes only with the talent (4 casts counted with it, 3 without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705717,
+      "name": "Evergale (Call Lightning and Gale: without the talent the fourth Gale is refused)",
+      "variant": "call_no_refresh",
+      "label_suffix": "call_no_refresh",
+      "quote": "Casting $?s707615[Aeroblast][Call Lightning] now refreshes a charge of Gale.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 570141
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "gate_spell": 570141,
+      "learn": [
+        570141,
+        501395
+      ],
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 570141,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false,
+          "in_before": false
+        },
+        {
+          "spell": 570141,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false,
+          "in_before": false
+        },
+        {
+          "spell": 501395,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 570141,
+          "target": "dummy",
+          "delay_ms": 3600,
+          "reset_cooldown": false,
+          "in_before": false
+        }
+      ],
+      "observe_source": "Evergale 705717 proc 705716 RESTORE_SPELL_CHARGES category 189 (Gale 3 charges, 10 s): Gale x3 spends the charges, Call Lightning restores one, a fourth Gale goes only with the talent (4 casts counted with it, 3 without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804035,
+      "name": "Tailwind (depletes 20 Static)",
+      "variant": "static_loss",
+      "label_suffix": "static_loss",
+      "quote": "Depletes 20 Static",
+      "trigger_spell": 804035,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 100,
+      "expected": 80,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804035,
+      "name": "Tailwind (granted haste on the ally)",
+      "variant": "haste_ally",
+      "label_suffix": "haste_ally",
+      "quote": "Tap into the swift winds, increasing your damage by $s3% and granting all allied players $s1% increased haste for $d.",
+      "trigger_spell": 804035,
+      "target": "caster",
+      "tolerance": 0.002,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.952381,
+      "wait_ms": 800,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Tailwind 804035 Effect[1] aura 216 HASTE_SPELLS BasePoints 4 + 1 = 5% on raid area: ally cast_speed_multiplier 1 / 1.05 = 0.952381."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804035,
+      "name": "Tailwind (the haste lasts 15 sec on the ally)",
+      "variant": "haste_ends",
+      "label_suffix": "haste_ends",
+      "quote": "Tap into the swift winds, increasing your damage by $s3% and granting all allied players $s1% increased haste for $d.",
+      "trigger_spell": 804035,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804035
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14500,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          14000,
+          15000
+        ],
+        "expired": [
+          15000,
+          16500
+        ]
+      },
+      "observe_source": "DurationIndex 8 = 15000 ms: aura 804035 on the ally held at 14.5 s and gone by 16 s."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 804035,
+      "quote": "Tap into the swift winds, increasing your damage by $s3% and granting all allied players $s1% increased haste for $d.",
+      "observe_spell": 504634,
+      "name": "Tailwind (raises the Shock hit by 10 percent)",
+      "variant": "damage_shock",
+      "label_suffix": "damage_shock",
+      "expected": 1.1,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 6,
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            681016,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            681016,
+            1
+          ]
+        ],
+        "casts": [
+          804035
+        ],
+        "casts_wait_ms": 800
+      },
+      "expected_source": "Tailwind 804035 Effect[2] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 9 + 1 = +10% all schools: landed non-critical Shock hits with and without a real Tailwind cast, 823764."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705662,
+      "quote": "Increases the spell damage scaling of Shock by $s1%",
+      "observe_spell": 504634,
+      "name": "Master Elementalist (Shock Nature spell power term 0.55 + 0.10)",
+      "variant": "sp_slope_shock",
+      "label_suffix": "sp_slope_shock",
+      "expected": 0.65,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        504634,
+        705662
+      ],
+      "cast_power": 1535,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.65,
+        "source": "$spn*0.55 of Shock 504634 plus Master Elementalist 705662 Effect[0] +10 on SPELLMOD_BONUS_MULTIPLIER",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Master Elementalist 705662 Effect[0] aura 107 op 24 BasePoints 9 + 1 = +10 on Shock word 0 2048 (same reading as the Brine arm of lot M, M-3-4): Shock Nature coefficient 0.55 + 0.10 = 0.65; spell power +1000 then +3000 of aura 10030, hit difference = coefficient x read difference x damage-done factor."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705662,
+      "quote": "and Aeroblast by $s2%.",
+      "observe_spell": 501455,
+      "name": "Master Elementalist (Aeroblast Nature spell power term 0.635 + 0.20)",
+      "variant": "sp_slope_aeroblast",
+      "label_suffix": "sp_slope_aeroblast",
+      "expected": 0.835,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "learn": [
+        501455,
+        705662
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803102,
+            100
+          ],
+          [
+            707050,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 3,
+        "coefficient": 0.835,
+        "source": "$spn*0.635 of Aeroblast 501455 plus Master Elementalist 705662 Effect[1] +20",
+        "done_factor": true,
+        "done_effect": 0
+      },
+      "expected_source": "Master Elementalist 705662 Effect[1] aura 107 op 24 BasePoints 19 + 1 = +20 on Aeroblast: coefficient 0.635 (spell_bonus_data 801839 direct 0.635) + 0.20 = 0.835."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704211,
+      "name": "Unrelenting Winds (Gale critical strike chance +15)",
+      "variant": "gale_crit",
+      "label_suffix": "gale_crit",
+      "quote": "Increases the critical strike chance of Gale by $s1%.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0.05,
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "cast_in_before": true,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 570141,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "wait_ms": 500,
+      "dummy_distance": 8,
+      "gate_spell": 704211,
+      "expected_gain": 15,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500069,
+      "name": "Clear Skies (self spell hit chance +1%)",
+      "variant": "self_spell_hit",
+      "label_suffix": "self_spell_hit",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "tolerance": 0.01,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "gate_spell": 500069,
+      "expected_gain": 1
+    },
+    {
+      "spell": 500069,
+      "name": "Clear Skies (group stack cap with Invigorated Flesh 704632)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 704632,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.01,
+      "metric": "spell_hit_chance",
+      "fields": {}
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704212,
+      "name": "Nimbus (the Unshackle cooldown is cleared)",
+      "variant": "reset_unshackle",
+      "label_suffix": "reset_unshackle",
+      "quote": "Instantly resets the cooldown of your Wind Gate: Evacuate, Windsurf, and Unshackle spells.",
+      "trigger_spell": 704212,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "client_cooldown_clears",
+      "fields": {
+        "spell": 706625
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "setup_in_before": true,
+      "setup_casts": [
+        706625
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "after_at_least": 1,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560567,
+      "name": "Tempest's Call (casting speed +30% on the ally)",
+      "variant": "haste_ally",
+      "label_suffix": "haste_ally",
+      "quote": "Bring the power of wind and storm to all nearby allies, increasing haste by $s1% for $d.",
+      "trigger_spell": 560567,
+      "target": "caster",
+      "tolerance": 0.002,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.769231,
+      "wait_ms": 800,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "observe_source": "Tempest's Call 560567 Effect[0] aura 65 MOD_CASTING_SPEED_NOT_STACK BasePoints 29 + 1 = 30%: 1 / 1.3 = 0.769231."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560567,
+      "name": "Tempest's Call (Worn Out 804457 on the ally)",
+      "variant": "worn_out",
+      "label_suffix": "worn_out",
+      "quote": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
+      "trigger_spell": 560567,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804457
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560567,
+      "name": "Tempest's Call (an ally with Worn Out gets no haste)",
+      "variant": "worn_out_blocks",
+      "label_suffix": "worn_out_blocks",
+      "quote": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
+      "trigger_spell": 560567,
+      "target": "caster",
+      "tolerance": 0.002,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.0,
+      "wait_ms": 800,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            804457,
+            1,
+            "ally",
+            "caster"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705704,
+      "name": "Quickdraft rank 1 (Updraft ticks every 2550 ms)",
+      "variant": "tick_rate",
+      "label_suffix": "tick_rate",
+      "quote": "and increases its tick rate by $s2%.",
+      "trigger_spell": 570166,
+      "target": "dummy",
+      "tolerance": 150,
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "cast_in_before": true,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 570166,
+        "target": "dummy",
+        "since_spell": 570166
+      },
+      "before_expected": 3000,
+      "expected": 2550,
+      "wait_ms": 14000,
+      "dummy_distance": 8,
+      "gate_spell": 705704,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705704,
+      "name": "Quickdraft rank 1 (Updraft still holds 22 s after the cast)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Increases the duration of your Updraft by $/1000;s1 sec",
+      "trigger_spell": 570166,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 570166
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 22000,
+      "dummy_distance": 8,
+      "measure_actor": "dummy",
+      "gate_spell": 705704,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Updraft base duration 20000 ms (DurationIndex 18); +3 s: the Updraft aura on the dummy is gone at 22 s without the talent and held with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707801,
+      "name": "Quickdraft rank 2 (Updraft ticks every 2100 ms)",
+      "variant": "tick_rate",
+      "label_suffix": "tick_rate",
+      "quote": "and increases its tick rate by $s2%.",
+      "trigger_spell": 570166,
+      "target": "dummy",
+      "tolerance": 150,
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "cast_in_before": true,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 570166,
+        "target": "dummy",
+        "since_spell": 570166
+      },
+      "before_expected": 3000,
+      "expected": 2100,
+      "wait_ms": 14000,
+      "dummy_distance": 8,
+      "gate_spell": 707801,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707801,
+      "name": "Quickdraft rank 2 (Updraft still holds 25 s after the cast)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Increases the duration of your Updraft by $/1000;s1 sec",
+      "trigger_spell": 570166,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 570166
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 25000,
+      "dummy_distance": 8,
+      "measure_actor": "dummy",
+      "gate_spell": 707801,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Updraft base duration 20000 ms (DurationIndex 18); +6 s: the Updraft aura on the dummy is gone at 25 s without the talent and held with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707548,
+      "name": "Air Flow (Aeroblast lands before its 2500 ms cast time)",
+      "variant": "cast_sooner",
+      "label_suffix": "cast_sooner",
+      "quote": "Reduces the cast time of Aeroblast by $/1000;S2 sec.",
+      "trigger_spell": 501455,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "cast_in_before": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501455,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2380,
+      "dummy_distance": 8,
+      "gate_spell": 707548,
+      "learn": [
+        501455
+      ],
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 1,
+      "observe_source": "Aeroblast CastingTimeIndex 19 = 2500 ms; Air Flow 707548 Effect[1] SPELLMOD cast time -301 + 1 = -300 ms: read 2380 ms after the cast start, the hit has landed only with the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560567,
+      "name": "Tempest's Call (melee attack time -30% on the ally)",
+      "variant": "haste_melee_ally",
+      "label_suffix": "haste_melee_ally",
+      "quote": "Bring the power of wind and storm to all nearby allies, increasing haste by $s1% for $d.",
+      "trigger_spell": 560567,
+      "target": "caster",
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3000,
+      "expected": 2307.6923,
+      "wait_ms": 800,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "observe_source": "Tempest's Call 560567 Effect[1] aura 192 MOD_MELEE_RANGED_HASTE BasePoints 29 + 1 = +30%: the grouped ally main-hand attack time (3000 ms on the harness ally, read before the cast) reads 3000 / 1.3 = 2307.69 ms after a real cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804035,
+      "name": "Tailwind (does not stack with Vitality Surge 504215)",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 804035,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804035
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 800,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            504215,
+            1,
+            "ally",
+            "caster"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 804035
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The real Tailwind cast went off: its own aura 804035 (Effect[2] aura 79) is on the caster after the cast, so a flat ally reading cannot come from a cast that never happened."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 504215
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The partner Vitality Surge 504215 set on the ally as setup is still present after the Tailwind cast."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "cast_speed_multiplier",
+            "fields": {},
+            "before_expected": 0.952381,
+            "expected": 0.952381,
+            "tolerance": 0.002,
+            "source": "Tailwind 804035 Effect[1] aura 216 +5% and Vitality Surge 504215 Effect[0] aura 216 +5% are in spell_group 2113008: the ally spell haste stays 1 / 1.05 = 0.952381 after the Tailwind cast (stacking would read 1 / 1.1 = 0.909)."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "attack_time_ms",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 2857.1429,
+            "expected": 2857.1429,
+            "tolerance": 2,
+            "source": "Tailwind 804035 Effect[0] aura 192 +5% and Vitality Surge 504215 Effect[1] aura 192 +5%, same group: the ally main-hand attack time stays 3000 / 1.05 = 2857.14 ms (stacking would read 3000 / 1.1 = 2727 ms)."
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Tailwind 804035 and Vitality Surge 504215 are in the exclusive spell_group 2113008 (rev_20261122_01_coa_class_buff_cross_class_categories.sql:131-134). Vitality Surge is set on the ally as setup (the partner), then a real Tailwind cast: the Tailwind aura stays absent from the ally (read 0, the read of probe run .cache/try/tw2) while the partner stays, and the ally spell haste and attack time do not move (arms); the caster holds its own Tailwind aura (the cast went off). Tailwind alone reaches the ally (entries haste_ally, haste_ends)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804038,
+      "name": "Child of the Storm (a second Cloudburst 26.5 s after the first is still refused)",
+      "variant": "cloudburst_early",
+      "label_suffix": "cloudburst_early",
+      "quote": "Reduces the cooldown of your Cloudburst and Windsurf by $s1%.",
+      "trigger_spell": 801838,
+      "target": "caster",
+      "tolerance": 0,
+      "expire_ms": 900,
+      "cast_in_before": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801838
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "wait_ms": 900,
+      "gate_spell": 804038,
+      "learn": [
+        801838
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 801838,
+          "target": "caster",
+          "delay_ms": 26500,
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "observe_source": "Cloudburst 801838 RecoveryTime 35000. Child of the Storm 804038 Effect[0] aura 108 SPELLMOD_COOLDOWN (misc 11) BasePoints -21 + 1 = -20%: the cooldown is 28000 ms, so a second cast 26500 ms after the first is refused (NOT_READY) with and without the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804038,
+      "name": "Child of the Storm (a second Cloudburst 29.5 s after the first goes)",
+      "variant": "cloudburst_late",
+      "label_suffix": "cloudburst_late",
+      "quote": "Reduces the cooldown of your Cloudburst and Windsurf by $s1%.",
+      "trigger_spell": 801838,
+      "target": "caster",
+      "tolerance": 0,
+      "expire_ms": 900,
+      "cast_in_before": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801838
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 900,
+      "gate_spell": 804038,
+      "learn": [
+        801838
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 801838,
+          "target": "caster",
+          "delay_ms": 29500,
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "observe_source": "Cloudburst 801838 RecoveryTime 35000. Child of the Storm 804038 Effect[0] aura 108 SPELLMOD_COOLDOWN (misc 11) BasePoints -21 + 1 = -20%: the cooldown is 28000 ms, so a second cast 29500 ms after the first is refused without the talent (35000 ms) and goes with it (28000 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804038,
+      "name": "Child of the Storm (a second Windsurf 70 s after the first is still refused)",
+      "variant": "windsurf_early",
+      "label_suffix": "windsurf_early",
+      "quote": "Reduces the cooldown of your Cloudburst and Windsurf by $s1%.",
+      "trigger_spell": 500042,
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 900,
+      "cast_in_before": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 500042
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "gate_spell": 804038,
+      "learn": [
+        500042
+      ],
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "pet_attack_ms": 500
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 500042,
+          "target": "dummy",
+          "delay_ms": 70000,
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "observe_source": "Windsurf 500042 RecoveryTime 90000 (needs the Air Elemental 500941 summoned by 804019). Child of the Storm 804038 Effect[0] aura 108 SPELLMOD_COOLDOWN BasePoints -21 + 1 = -20%: the cooldown is 72000 ms, so a second cast 70000 ms after the first is refused (NOT_READY) with and without the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804038,
+      "name": "Child of the Storm (a second Windsurf 73.5 s after the first goes)",
+      "variant": "windsurf_late",
+      "label_suffix": "windsurf_late",
+      "quote": "Reduces the cooldown of your Cloudburst and Windsurf by $s1%.",
+      "trigger_spell": 500042,
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 900,
+      "cast_in_before": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 500042
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "gate_spell": 804038,
+      "learn": [
+        500042
+      ],
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "pet_attack_ms": 500
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 500042,
+          "target": "dummy",
+          "delay_ms": 73500,
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "observe_source": "Windsurf 500042 RecoveryTime 90000 (needs the Air Elemental 500941 summoned by 804019). Child of the Storm 804038 Effect[0] aura 108 SPELLMOD_COOLDOWN BasePoints -21 + 1 = -20%: the cooldown is 72000 ms, so a second cast 73500 ms after the first is refused without the talent (90000 ms) and goes with it (72000 ms)."
     }
   ],
   "player_observations": [],
