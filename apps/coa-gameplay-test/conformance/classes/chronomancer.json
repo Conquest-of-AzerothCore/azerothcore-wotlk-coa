@@ -5959,6 +5959,1375 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "Melt Reality 572835 EffectAmplitude 4000 ms; with QA Test +100 Haste Rating 10033 at 5 stacks (second phase) the applied aura's effect amplitude must fall at least 5 % (3800 ms or less) if haste raises the number of instances; 4000 ms means no haste effect on the period."
+    },
+    {
+      "spell": 807458,
+      "name": "Fortify Timeline (Accelerated Recovery remaining after 1 Fortify casts)",
+      "kind": "metric_delta",
+      "variant": "ext_1",
+      "label_suffix": "ext_1",
+      "quote": "and extending the duration of Accelerated Recovery on them by $/1000;s2 sec.",
+      "trigger_spell": 807458,
+      "gate_spell": 807458,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        501777
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expected": 17900,
+      "tolerance": 1000,
+      "expire_ms": 500,
+      "observe_source": "807458 Effect[1] 177 BasePoints 4999 + 1 = 5000 ms is removed by the contract (AscensionChronomancerTime.cpp ApplyTimeContracts) and ExtendRecovery adds Effect[1] and caps the used total at Effect[2] 14999 + 1 = 15000 ms. Accelerated Recovery 501777 lasts 15000 ms (SpellDuration 8). One cast of 501777 at the caster, then 1 Fortify cast(s), each 1600 ms after the previous one, the remaining duration read 500 ms after the last: 15000 + 5000 x min(1,3) - 2100 ms elapsed = 17900 (Fortify's 60 s cooldown is cleared before each setup cast and the trigger cast). The remaining duration is the read; the maximum duration is not readable by a harness metric (gap G-H2-1)."
+    },
+    {
+      "spell": 807458,
+      "name": "Fortify Timeline (Accelerated Recovery remaining after 2 Fortify casts)",
+      "kind": "metric_delta",
+      "variant": "ext_2",
+      "label_suffix": "ext_2",
+      "quote": "and extending the duration of Accelerated Recovery on them by $/1000;s2 sec.",
+      "trigger_spell": 807458,
+      "gate_spell": 807458,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        501777,
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expected": 21300,
+      "tolerance": 1000,
+      "expire_ms": 500,
+      "observe_source": "807458 Effect[1] 177 BasePoints 4999 + 1 = 5000 ms is removed by the contract (AscensionChronomancerTime.cpp ApplyTimeContracts) and ExtendRecovery adds Effect[1] and caps the used total at Effect[2] 14999 + 1 = 15000 ms. Accelerated Recovery 501777 lasts 15000 ms (SpellDuration 8). One cast of 501777 at the caster, then 2 Fortify cast(s), each 1600 ms after the previous one, the remaining duration read 500 ms after the last: 15000 + 5000 x min(2,3) - 3700 ms elapsed = 21300 (Fortify's 60 s cooldown is cleared before each setup cast and the trigger cast). The remaining duration is the read; the maximum duration is not readable by a harness metric (gap G-H2-1)."
+    },
+    {
+      "spell": 807458,
+      "name": "Fortify Timeline (Accelerated Recovery remaining after 3 Fortify casts)",
+      "kind": "metric_delta",
+      "variant": "ext_3",
+      "label_suffix": "ext_3",
+      "quote": "and extending the duration of Accelerated Recovery on them by $/1000;s2 sec.",
+      "trigger_spell": 807458,
+      "gate_spell": 807458,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        501777,
+        807458,
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expected": 24700,
+      "tolerance": 1000,
+      "expire_ms": 500,
+      "observe_source": "807458 Effect[1] 177 BasePoints 4999 + 1 = 5000 ms is removed by the contract (AscensionChronomancerTime.cpp ApplyTimeContracts) and ExtendRecovery adds Effect[1] and caps the used total at Effect[2] 14999 + 1 = 15000 ms. Accelerated Recovery 501777 lasts 15000 ms (SpellDuration 8). One cast of 501777 at the caster, then 3 Fortify cast(s), each 1600 ms after the previous one, the remaining duration read 500 ms after the last: 15000 + 5000 x min(3,3) - 5300 ms elapsed = 24700 (Fortify's 60 s cooldown is cleared before each setup cast and the trigger cast). The remaining duration is the read; the maximum duration is not readable by a harness metric (gap G-H2-1)."
+    },
+    {
+      "spell": 807458,
+      "name": "Fortify Timeline (Accelerated Recovery remaining after 4 Fortify casts)",
+      "kind": "metric_delta",
+      "variant": "ext_4",
+      "label_suffix": "ext_4",
+      "quote": "and extending the duration of Accelerated Recovery on them by $/1000;s2 sec.",
+      "trigger_spell": 807458,
+      "gate_spell": 807458,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        501777,
+        807458,
+        807458,
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expected": 23100,
+      "tolerance": 1000,
+      "expire_ms": 500,
+      "observe_source": "807458 Effect[1] 177 BasePoints 4999 + 1 = 5000 ms is removed by the contract (AscensionChronomancerTime.cpp ApplyTimeContracts) and ExtendRecovery adds Effect[1] and caps the used total at Effect[2] 14999 + 1 = 15000 ms. Accelerated Recovery 501777 lasts 15000 ms (SpellDuration 8). One cast of 501777 at the caster, then 4 Fortify cast(s), each 1600 ms after the previous one, the remaining duration read 500 ms after the last: 15000 + 5000 x min(4,3) - 6900 ms elapsed = 23100 (Fortify's 60 s cooldown is cleared before each setup cast and the trigger cast). The remaining duration is the read; the maximum duration is not readable by a harness metric (gap G-H2-1)."
+    },
+    {
+      "spell": 807458,
+      "name": "Fortify Timeline (a fresh Accelerated Recovery starts from 0 used)",
+      "kind": "metric_delta",
+      "variant": "ext_fresh",
+      "label_suffix": "ext_fresh",
+      "quote": "Each cast of Accelerated Recovery can be extended by up to $/1000;s3 sec.",
+      "trigger_spell": 807458,
+      "gate_spell": 807458,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        501777,
+        807458,
+        807458,
+        807458,
+        807458,
+        501777
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expected": 17900,
+      "tolerance": 1000,
+      "expire_ms": 500,
+      "observe_source": "Four Fortify casts spend the 15000 ms of one application of Accelerated Recovery; a new cast of 501777 at the caster resets the used total (OnSpellHitResult SetScriptValue(Fortify, 0)); the next Fortify then adds 5000 ms again: 15000 + 5000 - 2100 ms elapsed since that second cast = 17900."
+    },
+    {
+      "spell": 706134,
+      "name": "Chronicler (Fortify Timeline extension with the talent, 1 casts)",
+      "kind": "metric_delta",
+      "variant": "chron_1",
+      "label_suffix": "chron_1",
+      "quote": "Each cast of Fortify Timeline will now extend Accelerated Recovery by an additional $/1000;s1 seconds,",
+      "trigger_spell": 807458,
+      "gate_spell": 706134,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        501777
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "between",
+      "before_expected": 17900,
+      "expected": 22900,
+      "tolerance": 1000,
+      "expire_ms": 32000,
+      "cast_in_before": true,
+      "observe_source": "706134 Effect[0] BasePoints 4999 + 1 = +5000 ms per cast and Effect[1] 14999 + 1 = +15000 ms to the cap (Spell.dbc); ExtendRecovery adds both to Fortify's 5000 and 15000. 1 Fortify cast(s) after one 501777, remaining duration read 500 ms after the last: without the talent 17900, with it 15000 + 10000 x min(1,3) - 2100 = 22900 ms (casts 1 to 3 add 10 s, the fourth adds 0)."
+    },
+    {
+      "spell": 706134,
+      "name": "Chronicler (Fortify Timeline extension with the talent, 4 casts)",
+      "kind": "metric_delta",
+      "variant": "chron_4",
+      "label_suffix": "chron_4",
+      "quote": "Each cast of Fortify Timeline will now extend Accelerated Recovery by an additional $/1000;s1 seconds,",
+      "trigger_spell": 807458,
+      "gate_spell": 706134,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        501777,
+        807458,
+        807458,
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "between",
+      "before_expected": 23100,
+      "expected": 38100,
+      "tolerance": 1000,
+      "expire_ms": 32000,
+      "cast_in_before": true,
+      "observe_source": "706134 Effect[0] BasePoints 4999 + 1 = +5000 ms per cast and Effect[1] 14999 + 1 = +15000 ms to the cap (Spell.dbc); ExtendRecovery adds both to Fortify's 5000 and 15000. 4 Fortify cast(s) after one 501777, remaining duration read 500 ms after the last: without the talent 23100, with it 15000 + 10000 x min(4,3) - 6900 = 38100 ms (casts 1 to 3 add 10 s, the fourth adds 0)."
+    },
+    {
+      "spell": 520045,
+      "name": "Converge the Infinite (Fortify Timeline grants the buff)",
+      "kind": "metric_delta",
+      "variant": "grant",
+      "label_suffix": "grant",
+      "quote": "Casting Fortify Timeline now grants you Converge the Infinite.",
+      "trigger_spell": 807458,
+      "gate_spell": 520045,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 520840,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 10500,
+      "void_on_cast_failure": true,
+      "observe_source": "520045 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 520840 (Spell.dbc), spell_proc row rev_20260919_70 on Fortify Timeline's heal hit. One Fortify cast before and after learning the passive: 520840 (DurationIndex 1 = 10000 ms) on the caster is absent without the passive and present after it."
+    },
+    {
+      "spell": 807309,
+      "name": "Bronze Timeways (Correct the Mistake grants Endless Sands, 0 allies)",
+      "kind": "metric_delta",
+      "variant": "stacks_0_allies",
+      "label_suffix": "stacks_0_allies",
+      "quote": "Casting Correct the Mistake now grants 2 stacks of Endless Sands.",
+      "trigger_spell": 572360,
+      "gate_spell": 807309,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806728,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "807309 has two identical Effect aura 42 PROC_TRIGGER_SPELL effects with TriggerSpell 806728 (Endless Sands, StackAmount 5, 15000 ms) and the spell_proc row rev_20260919_74 on Correct the Mistake's heal hit. One Correct the Mistake 572360 cast at the caster with 0 grouped allies in its 30 yd radius: aura_stacks of 806728 on the caster is 0 without the passive and 2 with it, whatever the number of allies healed."
+    },
+    {
+      "spell": 807309,
+      "name": "Bronze Timeways (Correct the Mistake grants Endless Sands, 3 allies)",
+      "kind": "metric_delta",
+      "variant": "stacks_3_allies",
+      "label_suffix": "stacks_3_allies",
+      "quote": "Casting Correct the Mistake now grants 2 stacks of Endless Sands.",
+      "trigger_spell": 572360,
+      "gate_spell": 807309,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806728,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "807309 has two identical Effect aura 42 PROC_TRIGGER_SPELL effects with TriggerSpell 806728 (Endless Sands, StackAmount 5, 15000 ms) and the spell_proc row rev_20260919_74 on Correct the Mistake's heal hit. One Correct the Mistake 572360 cast at the caster with 3 grouped allies in its 30 yd radius: aura_stacks of 806728 on the caster is 0 without the passive and 2 with it, whatever the number of allies healed.",
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0,
+        "ally3": 4.5
+      },
+      "ally_arm": {
+        "allies": 3,
+        "ally_health": [
+          10000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572360,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Correct the Mistake heals the first allied player in range once per cast: a running total of 1 after the before cast and 2 after the after cast (precondition of the three-ally arm)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 704488,
+      "name": "Mark of Order (Fortify Timeline applies the Mark to every healed ally)",
+      "kind": "metric_delta",
+      "variant": "applies",
+      "label_suffix": "applies",
+      "quote": "Healing done by Fortify Timeline now applies Mark of Order.",
+      "trigger_spell": 807458,
+      "gate_spell": 704488,
+      "target": "caster",
+      "cast_power": 1376,
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0,
+        "ally3": 4.5
+      },
+      "ally_arm": {
+        "allies": 3,
+        "arms": [
+          {
+            "actors": [
+              "ally",
+              "ally2",
+              "ally3"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806269,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Fortify Timeline heals every party member within 40 yd (MaxAffectedTargets 20): each of the three allies holds the caster's Mark of Order after the talent and none before it"
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806269,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "704488 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 806269 (DurationIndex 18 = 20000 ms); spell_proc row rev_20260919_76 on Fortify Timeline's heal hit, delivered per healed target. One Fortify cast at the caster with three grouped allies: the caster and each ally hold the Mark of the caster after the talent, none before it."
+    },
+    {
+      "spell": 806269,
+      "name": "Mark of Order (stacks 1500 ms after the Mark is applied)",
+      "kind": "metric_delta",
+      "variant": "stacks_1500",
+      "label_suffix": "stacks_1500",
+      "quote": "Every $t1 sec for the duration, they gain an additional stack of this effect, up to $u.",
+      "trigger_spell": 807458,
+      "gate_spell": 704488,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806269,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "806269 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL, EffectAmplitude 1000 ms, TriggerSpell 806270 (adds a stack), StackAmount 5, duration 20000 ms (Spell.dbc). One stack on application and one more per second: 2 stacks 1500 ms after the Fortify cast (the cap of 5 is reached at 4000 ms)."
+    },
+    {
+      "spell": 806269,
+      "name": "Mark of Order (stacks 3500 ms after the Mark is applied)",
+      "kind": "metric_delta",
+      "variant": "stacks_3500",
+      "label_suffix": "stacks_3500",
+      "quote": "Every $t1 sec for the duration, they gain an additional stack of this effect, up to $u.",
+      "trigger_spell": 807458,
+      "gate_spell": 704488,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806269,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "806269 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL, EffectAmplitude 1000 ms, TriggerSpell 806270 (adds a stack), StackAmount 5, duration 20000 ms (Spell.dbc). One stack on application and one more per second: 4 stacks 3500 ms after the Fortify cast (the cap of 5 is reached at 4000 ms)."
+    },
+    {
+      "spell": 806269,
+      "name": "Mark of Order (stacks 6500 ms after the Mark is applied)",
+      "kind": "metric_delta",
+      "variant": "stacks_6500",
+      "label_suffix": "stacks_6500",
+      "quote": "Every $t1 sec for the duration, they gain an additional stack of this effect, up to $u.",
+      "trigger_spell": 807458,
+      "gate_spell": 704488,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806269,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "806269 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL, EffectAmplitude 1000 ms, TriggerSpell 806270 (adds a stack), StackAmount 5, duration 20000 ms (Spell.dbc). One stack on application and one more per second: 5 stacks 6500 ms after the Fortify cast (the cap of 5 is reached at 4000 ms)."
+    },
+    {
+      "spell": 807309,
+      "name": "Bronze Timeways (Correct the Mistake grants Endless Sands, 1 ally)",
+      "kind": "metric_delta",
+      "variant": "stacks_1_allies",
+      "label_suffix": "stacks_1_allies",
+      "quote": "Casting Correct the Mistake now grants 2 stacks of Endless Sands.",
+      "trigger_spell": 572360,
+      "gate_spell": 807309,
+      "target": "caster",
+      "cast_power": 1376,
+      "ally_offsets": {
+        "ally": 3.0
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          10000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572360,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Correct the Mistake heals the allied player once per cast: a running total of 1 after the before cast and 2 after the after cast (precondition of the ally arm)"
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806728,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "Same read as stacks_0_allies with 1 grouped ally within 30 yd: the tooltip and the plan (M-1-6) say exactly 2 stacks per Correct the Mistake cast whatever the number of allies healed."
+    },
+    {
+      "spell": 807309,
+      "name": "Bronze Timeways (Correct the Mistake grants Endless Sands, 2 ally)",
+      "kind": "metric_delta",
+      "variant": "stacks_2_allies",
+      "label_suffix": "stacks_2_allies",
+      "quote": "Casting Correct the Mistake now grants 2 stacks of Endless Sands.",
+      "trigger_spell": 572360,
+      "gate_spell": 807309,
+      "target": "caster",
+      "cast_power": 1376,
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0
+      },
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          10000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572360,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Correct the Mistake heals the allied player once per cast: a running total of 1 after the before cast and 2 after the after cast (precondition of the ally arm)"
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806728,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "Same read as stacks_0_allies with 2 grouped ally within 30 yd: the tooltip and the plan (M-1-6) say exactly 2 stacks per Correct the Mistake cast whatever the number of allies healed."
+    },
+    {
+      "spell": 555737,
+      "name": "Timeblender (Fabric of Time heals always critically strike)",
+      "kind": "metric_delta",
+      "variant": "crit_all",
+      "label_suffix": "crit_all",
+      "quote": "Guarantees healing done by Fabric of Time to critically strike and gives it an additional charge.",
+      "trigger_spell": 572361,
+      "gate_spell": 555737,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        572361,
+        572361,
+        572361,
+        572361,
+        572361,
+        572361,
+        572361
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 572361,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "555737 Effect[0] aura 107 ADD_FLAT_MODIFIER op 7 (critical chance) BasePoints 99 + 1 = +100% on class mask word2 256, the SpellFamilyFlags[2] of Fabric of Time 572361 and 572378 (Spell.dbc). Eight Fabric of Time casts at the caster with the passive known, 1600 ms apart (cooldown cleared before each): every heal event of 572361 is critical (8 of 8); with a natural crit chance below 100% the probability of 8 of 8 by chance is negligible, and the control reads no heal before the casts."
+    },
+    {
+      "spell": 572378,
+      "name": "Timeblender (Fabric of Time 2 charges, 15 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 15 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 15000,
+      "target": "caster",
+      "observe_source": "SpellCharges.dbc row 572378 -> SpellChargesCategory.dbc row 328 (MaxCharges 2, RecoveryTime 15000 ms), read with coa-dbc-viewer record --table SpellCharges and SpellChargesCategory. Spends both charges casting 572378 at the caster, confirms the third cast refused at 0 charges, and brackets the 15000 ms recharge at 5% (14250 ms still 0, 15750 ms back to 1)."
+    },
+    {
+      "spell": 572361,
+      "name": "Fabric of Time (the next Aeon has no cooldown and no cost)",
+      "kind": "metric_delta",
+      "variant": "aeon_free",
+      "label_suffix": "aeon_free",
+      "quote": "Your next Aeon used within $706774d will trigger with no cooldown or cost.",
+      "trigger_spell": 806290,
+      "setup_casts": [
+        572361
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806290
+      },
+      "before_expected": 4500,
+      "expected": 0,
+      "tolerance": 1000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 1211,
+            "expected": 1129,
+            "tolerance": 20,
+            "source": "Aeon of Renewal costs 12% of the base mana 1376 (ManaCostPercentage 12, base_mana 1376) = 165: 1376 - 165 = 1211 without Fabric of Time; with it the caster pays Fabric of Time's 18% = 247 (1376 - 247 = 1129) and the Aeon is free, so the pool stays at 1129"
+          }
+        ]
+      },
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Fabric of Time 572361 Effect[0] SPELL_EFFECT_TRIGGER_SPELL 706774 (SPELL_AURA_ADD_FLAT_MODIFIER op 11 cooldown and op 14 cost, BasePoints -101, class mask word1 64 = the Aeons, DurationIndex 31 = 8000 ms). Aeon of Renewal 806290 cast at the caster without Fabric of Time (cooldown about 4500 of 5000 read 500 ms later, mana 1211) and after a real Fabric of Time cast 1600 ms before (cooldown 0, mana 1129)."
+    },
+    {
+      "spell": 572378,
+      "name": "Timeblender Fabric of Time (the next Aeon has no cooldown, one Aeon only)",
+      "kind": "metric_delta",
+      "variant": "one_aeon",
+      "label_suffix": "one_aeon",
+      "quote": "Your next Aeon used within $706774d will trigger with no cooldown.",
+      "trigger_spell": 806291,
+      "setup_casts": [
+        572378,
+        806290
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "cast_power": 1376,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806291
+      },
+      "before_expected": 4500,
+      "expected": 4500,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Fabric of Time 572378 triggers 706774 (op 11 cooldown -101% on the Aeons, 8000 ms). After a Fabric of Time cast and a first Aeon (Renewal 806290, free, cooldown 0), a second Aeon (Resilience 806291) cast 1600 ms later has the normal 5000 ms cooldown (about 4500 read 500 ms after), the same as without any setup."
+    },
+    {
+      "spell": 706109,
+      "name": "Saviour (Reverse Wound extends Accelerated Recovery by 2 sec)",
+      "kind": "metric_delta",
+      "variant": "rw_extend",
+      "label_suffix": "rw_extend",
+      "quote": "Reverse Wound now extends the duration of Accelerated Recovery by $/1000;804679s1 sec.",
+      "trigger_spell": 572628,
+      "gate_spell": 706109,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        501777
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 10400,
+      "expected": 12400,
+      "tolerance": 1000,
+      "wait_ms": 3000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "706109 is a dummy passive (aura 4); Reverse Wound 572628 casts 804679 (Effect[0] 177 ASCENSION_MODIFY_AURA_DURATION BasePoints 1999 + 1 = 2000 ms on the Accelerated Recovery chain 800857) when the talent is known (Spell.dbc, claim 250 text). One Accelerated Recovery at the caster, 1600 ms later one Reverse Wound (2500 ms cast), read 3000 ms after the cast start: 15000 - 4600 = 10400 ms without the talent and 12400 ms with it."
+    },
+    {
+      "spell": 706109,
+      "name": "Saviour (diagnostic: is the passive known before it is learned)",
+      "kind": "metric_delta",
+      "variant": "known",
+      "label_suffix": "known",
+      "quote": "Reverse Wound now extends the duration of Accelerated Recovery by $/1000;804679s1 sec.",
+      "trigger_spell": 572628,
+      "gate_spell": 706109,
+      "target": "caster",
+      "cast_power": 1376,
+      "cast_in_before": false,
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 706109
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Diagnostic read of the premise of rw_extend: whether the character already knows 706109 before the gate learn."
+    },
+    {
+      "spell": 806293,
+      "name": "Aeon of Oblivion (100% of the Epoch heal as damage, full-health caster)",
+      "kind": "metric_delta",
+      "variant": "copy_full",
+      "label_suffix": "copy_full",
+      "quote": "and Epoch now deals 100% of its healing done as damage to a nearby enemy.",
+      "trigger_spell": 504575,
+      "gate_spell": 806293,
+      "gate_timing": "start",
+      "target": "caster",
+      "dummy_distance": 8,
+      "cast_power": 1376,
+      "caster_health": [
+        500000,
+        500000
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          806293,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 583921,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 583921,
+              "target": "dummy"
+            },
+            "source": "Oblivion damage 583921 dealt to the dummy"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 504575
+            },
+            "source": "Epoch heal 504575 on the caster, including overhealing"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "expected": 1.0,
+            "tolerance": 0.01,
+            "source": "806293 Effect[2] aura 354 BasePoints 99 + 1 = 100% with TriggerSpell 583921 (Spell.dbc); AscensionChronomancerTime.cpp ApplyEpochAeon casts 583921 with healingIncludingOverheal (the gross heal) at the nearest enemy within 15 yd of the healed unit. Caster at full health (500000 of 500000), aura 806293 set in the after phase only, one Epoch cast at the caster, dummy 8 yd away: the damage of 583921 equals the whole Epoch heal, all of it overhealing. Live: 130 events equal the gross amount, none the effective one (M-1c-7)."
+          }
+        ]
+      },
+      "observe_source": "806293 Effect[2] aura 354 BasePoints 99 + 1 = 100% with TriggerSpell 583921 (Spell.dbc); AscensionChronomancerTime.cpp ApplyEpochAeon casts 583921 with healingIncludingOverheal (the gross heal) at the nearest enemy within 15 yd of the healed unit. Caster at full health (500000 of 500000), aura 806293 set in the after phase only, one Epoch cast at the caster, dummy 8 yd away: the damage of 583921 equals the whole Epoch heal, all of it overhealing. Live: 130 events equal the gross amount, none the effective one (M-1c-7)."
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector (Epoch on a damaged caster)",
+      "kind": "metric_delta",
+      "variant": "stack_damaged",
+      "label_suffix": "stack_damaged",
+      "quote": "Healing done by your Epoch now increases the healing of Fabric of Time by $704482s1% for $704482d,",
+      "trigger_spell": 504575,
+      "gate_spell": 806162,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704482,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806162 Effect[0] dummy (contract) and AscensionChronomancerTime.cpp OnSpellHitResult: casts Orderly Protector 704482 when the Epoch hit healed (`healing` is the effective heal). Caster at 20000 of 500000 health, one Epoch cast at the caster: the tooltip says 'healing done'; the entry expects a stack only when something was healed (observation, not a fix request if it differs)."
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector (Epoch on a full caster)",
+      "kind": "metric_delta",
+      "variant": "stack_full",
+      "label_suffix": "stack_full",
+      "quote": "Healing done by your Epoch now increases the healing of Fabric of Time by $704482s1% for $704482d,",
+      "trigger_spell": 504575,
+      "gate_spell": 806162,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1376,
+      "caster_health": [
+        500000,
+        500000
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704482,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806162 Effect[0] dummy (contract) and AscensionChronomancerTime.cpp OnSpellHitResult: casts Orderly Protector 704482 when the Epoch hit healed (`healing` is the effective heal). Caster at 500000 of 500000 health, one Epoch cast at the caster: the tooltip says 'healing done'; the entry expects a stack only when something was healed (observation, not a fix request if it differs)."
+    },
+    {
+      "spell": 707657,
+      "name": "Overcorrection (Correct the Mistake on a overheal caster)",
+      "kind": "metric_delta",
+      "variant": "hot_overheal",
+      "label_suffix": "hot_overheal",
+      "quote": "Overhealing done by Correct the Mistake now applies a heal over time effect to the ally equal to 30% of the healing done over $561231d.",
+      "trigger_spell": 572360,
+      "gate_spell": 707657,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1376,
+      "caster_health": [
+        500000,
+        500000
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561231,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 1,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707657 Effect[0] aura 354 (scripted, contract dummy) TriggerSpell 561231 (Effect[0] aura 8 periodic heal, DurationIndex 28 = 5000 ms, EffectAmplitude 1000 ms); AscensionChronomancerTime.cpp ApplyOvercorrection casts 561231 with overhealing x 30 / 100 / ticks per tick when the Correct the Mistake hit overhealed. Caster at full health: the whole Correct the Mistake heal is overhealing, the heal over time ticks every 1000 ms for 5000 ms (5 ticks, one more or fewer at the window edge).",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 572360,
+              "target": "caster"
+            },
+            "source": "Correct the Mistake 572360 heal on the caster, including overhealing"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 561231,
+              "target": "caster"
+            },
+            "source": "Overcorrection 561231 ticks on the caster"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 1,
+            "denominator": 0,
+            "expected": 0.3,
+            "tolerance": 0.03,
+            "source": "Overcorrection 707657 tooltip: a heal over time equal to 30% of the overhealing; the caster is at full health so all of the Correct the Mistake heal is overhealing; the five ticks are floored one by one"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 707657,
+      "name": "Overcorrection (Correct the Mistake on a damaged caster)",
+      "kind": "metric_delta",
+      "variant": "hot_damaged",
+      "label_suffix": "hot_damaged",
+      "quote": "Overhealing done by Correct the Mistake now applies a heal over time effect to the ally equal to 30% of the healing done over $561231d.",
+      "trigger_spell": 572360,
+      "gate_spell": 707657,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561231,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707657 Effect[0] aura 354 (scripted, contract dummy) TriggerSpell 561231 (Effect[0] aura 8 periodic heal, DurationIndex 28 = 5000 ms, EffectAmplitude 1000 ms); AscensionChronomancerTime.cpp ApplyOvercorrection casts 561231 with overhealing x 30 / 100 / ticks per tick when the Correct the Mistake hit overhealed. Caster at 20000 of 500000: the heal is far below the missing health, no overhealing and no heal over time."
+    },
+    {
+      "spell": 804505,
+      "name": "Timeline Tether (periodic heal source)",
+      "kind": "metric_delta",
+      "variant": "src_periodic",
+      "label_suffix": "src_periodic",
+      "quote": "Your periodic damage and healing reduces the cooldown of your Fortify Timeline by $/1000;804506s1 sec.",
+      "trigger_spell": 501777,
+      "gate_spell": 804505,
+      "target": "caster",
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "setup_casts": [
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807458
+      },
+      "before_expected": 52900,
+      "expected": 47900,
+      "tolerance": 700,
+      "wait_ms": 5500,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "804505 Effect[0] aura 42 (dummy by contract) TriggerSpell 804506 (Effect[0] 165 BasePoints -1001 = -1000 ms on the Fortify Timeline chain); AscensionChronomancerTime.cpp aura_ascension_timeline_tether acts on the caster's own periodic events with an amount. Fortify Timeline 807458 (60000 ms cooldown) cast at t=0, then A periodic heal of the caster (Accelerated Recovery ticks, 1000 ms) cuts Fortify Timeline's cooldown by 1000 ms per tick: read 7100 ms after the Fortify cast: 52900 ms without the talent and 47900 ms with it."
+    },
+    {
+      "spell": 804505,
+      "name": "Timeline Tether (direct heal source)",
+      "kind": "metric_delta",
+      "variant": "src_direct",
+      "label_suffix": "src_direct",
+      "quote": "Your periodic damage and healing reduces the cooldown of your Fortify Timeline by $/1000;804506s1 sec.",
+      "trigger_spell": 504575,
+      "gate_spell": 804505,
+      "target": "caster",
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "setup_casts": [
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807458
+      },
+      "before_expected": 55400,
+      "expected": 55400,
+      "tolerance": 700,
+      "wait_ms": 3000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "804505 Effect[0] aura 42 (dummy by contract) TriggerSpell 804506 (Effect[0] 165 BasePoints -1001 = -1000 ms on the Fortify Timeline chain); AscensionChronomancerTime.cpp aura_ascension_timeline_tether acts on the caster's own periodic events with an amount. Fortify Timeline 807458 (60000 ms cooldown) cast at t=0, then A direct heal (Epoch) does not cut the cooldown: read 4600 ms after the Fortify cast: 55400 ms without the talent and 55400 ms with it."
+    },
+    {
+      "spell": 555729,
+      "name": "Constant Recovery (healing taken +6% after a Reverse Wound heal)",
+      "kind": "metric_delta",
+      "variant": "taken",
+      "label_suffix": "taken",
+      "quote": "and healing done by Reverse Wound now increases all healing taken the target receives by $680843s1% for $680843d.",
+      "trigger_spell": 572628,
+      "gate_spell": 555729,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 504575,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1060,
+      "tolerance": 1,
+      "wait_ms": 3000,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "555729 Effect[1] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 680843 (Effect[0] aura 118 MOD_HEALING_PCT BasePoints 5 + 1 = +6%, DurationIndex 1 = 10000 ms, target ally); spell_proc row rev_20260919_43 on Reverse Wound's heal hit. spell_healing_taken reads the incoming bonus on a heal of 1000: 1000 without the passive and 1060 on the healed caster 3000 ms after one Reverse Wound (2500 ms cast) with it."
+    },
+    {
+      "spell": 520840,
+      "name": "Converge the Infinite (Fortify cooldown after Correct the Mistake, 1 allies, start of the cooldown)",
+      "kind": "metric_delta",
+      "variant": "cut_start_1",
+      "label_suffix": "cut_start_1",
+      "quote": "Successfully healing an ally in this way reduces the cooldown of Fortify Timeline by $520931s1%.",
+      "trigger_spell": 572360,
+      "gate_spell": 520045,
+      "target": "caster",
+      "cast_power": 1376,
+      "ally_offsets": {
+        "ally": 3.0
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          10000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572360,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Correct the Mistake heals the first ally once per cast (running total 1 after the before cast, 2 after the after cast)"
+          }
+        ]
+      },
+      "setup_casts": [
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807458
+      },
+      "before_expected": 54400,
+      "expected": 45967,
+      "tolerance": 1500,
+      "wait_ms": 4000,
+      "expire_ms": 12000,
+      "void_on_cast_failure": true,
+      "observe_source": "520931 Effect[0] 192 (percent cooldown cut) BasePoints 7 + 1 = 8% on the Fortify Timeline chain 804491 (misc), claim 33 is judged against the owner card Q-ch-2: MEASURED ONLY, the verdict of this entry is never a claim row. Fortify Timeline cast at t=0 (60000 ms cooldown), Correct the Mistake (2500 ms cast, +1000 ms with the Converge buff) cast 1600 ms later with 1 grouped ally(ies) in range, the cooldown read 500 ms after the cast: hypothesis 'remaining x 0.92 once per unit healed' = 54900 x 0.92^2 - 500 ms (the control reads the uncut cooldown)."
+    },
+    {
+      "spell": 520840,
+      "name": "Converge the Infinite (Fortify cooldown after Correct the Mistake, 1 allies, half of the cooldown)",
+      "kind": "metric_delta",
+      "variant": "cut_half_1",
+      "label_suffix": "cut_half_1",
+      "quote": "Successfully healing an ally in this way reduces the cooldown of Fortify Timeline by $520931s1%.",
+      "trigger_spell": 572360,
+      "gate_spell": 520045,
+      "target": "caster",
+      "cast_power": 1376,
+      "ally_offsets": {
+        "ally": 3.0
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          10000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572360,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Correct the Mistake heals the first ally once per cast (running total 1 after the before cast, 2 after the after cast)"
+          }
+        ]
+      },
+      "setup_casts": [
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 29600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807458
+      },
+      "before_expected": 26400,
+      "expected": 22268,
+      "tolerance": 1500,
+      "wait_ms": 4000,
+      "expire_ms": 12000,
+      "void_on_cast_failure": true,
+      "observe_source": "520931 Effect[0] 192 (percent cooldown cut) BasePoints 7 + 1 = 8% on the Fortify Timeline chain 804491 (misc), claim 33 is judged against the owner card Q-ch-2: MEASURED ONLY, the verdict of this entry is never a claim row. Fortify Timeline cast at t=0 (60000 ms cooldown), Correct the Mistake (2500 ms cast, +1000 ms with the Converge buff) cast 29600 ms later with 1 grouped ally(ies) in range, the cooldown read 500 ms after the cast: hypothesis 'remaining x 0.92 once per unit healed' = 26900 x 0.92^2 - 500 ms (the control reads the uncut cooldown)."
+    },
+    {
+      "spell": 520840,
+      "name": "Converge the Infinite (Fortify cooldown after Correct the Mistake, 3 allies, start of the cooldown)",
+      "kind": "metric_delta",
+      "variant": "cut_start_3",
+      "label_suffix": "cut_start_3",
+      "quote": "Successfully healing an ally in this way reduces the cooldown of Fortify Timeline by $520931s1%.",
+      "trigger_spell": 572360,
+      "gate_spell": 520045,
+      "target": "caster",
+      "cast_power": 1376,
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0,
+        "ally3": 4.5
+      },
+      "ally_arm": {
+        "allies": 3,
+        "ally_health": [
+          10000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572360,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Correct the Mistake heals the first ally once per cast (running total 1 after the before cast, 2 after the after cast)"
+          }
+        ]
+      },
+      "setup_casts": [
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807458
+      },
+      "before_expected": 54400,
+      "expected": 38830,
+      "tolerance": 1500,
+      "wait_ms": 4000,
+      "expire_ms": 12000,
+      "void_on_cast_failure": true,
+      "observe_source": "520931 Effect[0] 192 (percent cooldown cut) BasePoints 7 + 1 = 8% on the Fortify Timeline chain 804491 (misc), claim 33 is judged against the owner card Q-ch-2: MEASURED ONLY, the verdict of this entry is never a claim row. Fortify Timeline cast at t=0 (60000 ms cooldown), Correct the Mistake (2500 ms cast, +1000 ms with the Converge buff) cast 1600 ms later with 3 grouped ally(ies) in range, the cooldown read 500 ms after the cast: hypothesis 'remaining x 0.92 once per unit healed' = 54900 x 0.92^4 - 500 ms (the control reads the uncut cooldown)."
+    },
+    {
+      "spell": 520840,
+      "name": "Converge the Infinite (Fortify cooldown after Correct the Mistake, 3 allies, half of the cooldown)",
+      "kind": "metric_delta",
+      "variant": "cut_half_3",
+      "label_suffix": "cut_half_3",
+      "quote": "Successfully healing an ally in this way reduces the cooldown of Fortify Timeline by $520931s1%.",
+      "trigger_spell": 572360,
+      "gate_spell": 520045,
+      "target": "caster",
+      "cast_power": 1376,
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0,
+        "ally3": 4.5
+      },
+      "ally_arm": {
+        "allies": 3,
+        "ally_health": [
+          10000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572360,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Correct the Mistake heals the first ally once per cast (running total 1 after the before cast, 2 after the after cast)"
+          }
+        ]
+      },
+      "setup_casts": [
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 29600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807458
+      },
+      "before_expected": 26400,
+      "expected": 18771,
+      "tolerance": 1500,
+      "wait_ms": 4000,
+      "expire_ms": 12000,
+      "void_on_cast_failure": true,
+      "observe_source": "520931 Effect[0] 192 (percent cooldown cut) BasePoints 7 + 1 = 8% on the Fortify Timeline chain 804491 (misc), claim 33 is judged against the owner card Q-ch-2: MEASURED ONLY, the verdict of this entry is never a claim row. Fortify Timeline cast at t=0 (60000 ms cooldown), Correct the Mistake (2500 ms cast, +1000 ms with the Converge buff) cast 29600 ms later with 3 grouped ally(ies) in range, the cooldown read 500 ms after the cast: hypothesis 'remaining x 0.92 once per unit healed' = 26900 x 0.92^4 - 500 ms (the control reads the uncut cooldown)."
+    },
+    {
+      "spell": 520840,
+      "name": "Converge the Infinite (the buff is spent by the next Correct the Mistake)",
+      "kind": "metric_delta",
+      "variant": "buff_spent",
+      "label_suffix": "buff_spent",
+      "quote": "Your next Correct the Mistake has a $/1000;520840s3 sec increased cast time, but heals for $520840s1% more and is guaranteed to critically strike.",
+      "trigger_spell": 572360,
+      "gate_spell": 520045,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 520840,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 12000,
+      "void_on_cast_failure": true,
+      "observe_source": "Diagnostic read for claim 33: after Fortify Timeline (grants 520840 with the passive) and one completed Correct the Mistake, the buff 520840 (DurationIndex 1 = 10000 ms) is gone (0), as 'next Correct the Mistake' says; no passive, no buff."
     }
   ],
   "player_observations": [],
