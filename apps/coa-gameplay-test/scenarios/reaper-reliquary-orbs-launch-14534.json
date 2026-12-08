@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Reaper Reliquary of the Lost: each orb leaves when its Soul Bolt launches",
+  "contract": [
+    "#14534 and #11637: Reliquary of the Lost 500631 'transforms' stored Reaped Souls into Soul Bolts that",
+    "'launch forward over 5 seconds'. With 3 souls the cast puts three orb auras on the caster (Visual Reaper",
+    "Skull Bolt 500621, 500622, 500623, DurationIndex 8 = 15000 ms) and fires Attack Reaper Skull Bolt",
+    "500618/500619/500620 at 0, 2.5 and 5 sec, each launching Soul Bolt 500627. Before the fix the orbs stayed",
+    "for their full 15 sec after the last bolt left, so the reports saw balls that stay still and do nothing.",
+    "Expected: the orb matching each bolt is gone once that bolt fires, the later orbs are still there until",
+    "their own bolt, and all three Soul Bolts still damage the enemy in front of the caster."
+  ],
+  "players": [
+    {
+      "id": "reaper",
+      "race": 2,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "distance": 6,
+      "health": 1000000,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 5000 },
+    { "action": "learn", "actor": "reaper", "spell": 500631 },
+    { "action": "set_aura", "actor": "reaper", "spell": 500363, "stacks": 3 },
+    { "action": "set_aura", "actor": "reaper", "spell": 803031, "stacks": 1 },
+    { "action": "cast", "actor": "reaper", "spell": 500631, "target": "enemy" },
+    {
+      "action": "assert",
+      "label": "The third orb is created by the cast",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500623,
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the first orb is gone once the first Soul Bolt fires at once",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500621,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The second orb waits for its own bolt",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500622,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the second orb is gone once the second Soul Bolt fires at 2.5 sec",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500622,
+      "equals": 0,
+      "within_ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "The third orb waits for its own bolt",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500623,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the third orb is gone once the third Soul Bolt fires at 5 sec, not at 15 sec",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500623,
+      "equals": 0,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "All three Soul Bolts still damage the enemy",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500627,
+      "target": "enemy",
+      "min": 3,
+      "within_ms": 3000
+    }
+  ]
+}

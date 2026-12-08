@@ -29,6 +29,7 @@ public:
             return true;
 
         _caster->CastSpell(_caster, SPELL_ATTACK_BOLTS[_index], true);
+        _caster->RemoveAurasDueToSpell(SPELL_VISUAL_BOLTS[_index], _caster->GetGUID());
 
         if (++_index < _count)
             _caster->m_Events.AddEventAtOffset(new ReliquaryBolts(_caster, _index, _count),
