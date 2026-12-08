@@ -32,8 +32,29 @@ std::string BattlegroundSeason::ValidateSeason(Season const& season)
     return "";
 }
 
+std::string BattlegroundSeason::CheckSeason(Season const& season,
+    std::function<bool(BattlegroundTypeId)> const& hasTemplate, std::function<bool(uint16)> const& eventExists,
+    std::function<bool(Season const&)> const& classFits)
+{
+    std::string error = ValidateSeason(season);
+    if (!error.empty())
+        return error;
+
+    if (!hasTemplate(season.TypeId) || !hasTemplate(season.ReplacesTypeId))
+        return "both types need a `battleground_template` row";
+
+    if (!eventExists(season.GameEventId))
+        return Acore::StringFormat("game event {} does not exist", season.GameEventId);
+
+    if (!classFits(season))
+        return Acore::StringFormat("type {} is not played by a class of type {}", uint32(season.TypeId),
+            uint32(season.ReplacesTypeId));
+
+    return "";
+}
+
 void BattlegroundSeason::Load(std::function<bool(BattlegroundTypeId)> const& hasTemplate,
-    std::function<bool(uint16)> const& eventExists)
+    std::function<bool(uint16)> const& eventExists, std::function<bool(Season const&)> const& classFits)
 {
     uint32 oldMSTime = getMSTime();
     Seasons.clear();
@@ -51,13 +72,7 @@ void BattlegroundSeason::Load(std::function<bool(BattlegroundTypeId)> const& has
         Season const season{BattlegroundTypeId(fields[0].Get<uint32>()), BattlegroundTypeId(fields[1].Get<uint32>()),
             fields[2].Get<uint16>()};
 
-        std::string error = ValidateSeason(season);
-        if (error.empty() && (!hasTemplate(season.TypeId) || !hasTemplate(season.ReplacesTypeId)))
-            error = "both types need a `battleground_template` row";
-
-        if (error.empty() && !eventExists(season.GameEventId))
-            error = Acore::StringFormat("game event {} does not exist", season.GameEventId);
-
+        std::string const error = CheckSeason(season, hasTemplate, eventExists, classFits);
         if (!error.empty())
         {
             LOG_ERROR("sql.sql", "Table `coa_battleground_season` row {} skipped: {}.", uint32(season.TypeId), error);

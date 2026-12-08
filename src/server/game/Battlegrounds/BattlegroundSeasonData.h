@@ -21,8 +21,10 @@ namespace BattlegroundSeason
     using CanHost = std::function<bool(BattlegroundTypeId)>;
 
     AC_GAME_API std::string ValidateSeason(Season const& season);
+    AC_GAME_API std::string CheckSeason(Season const& season, std::function<bool(BattlegroundTypeId)> const& hasTemplate,
+        std::function<bool(uint16)> const& eventExists, std::function<bool(Season const&)> const& classFits);
     AC_GAME_API void Load(std::function<bool(BattlegroundTypeId)> const& hasTemplate,
-        std::function<bool(uint16)> const& eventExists);
+        std::function<bool(uint16)> const& eventExists, std::function<bool(Season const&)> const& classFits);
     AC_GAME_API Season const* Find(BattlegroundTypeId seasonalTypeId);
     AC_GAME_API bool IsSeasonal(BattlegroundTypeId typeId);
     AC_GAME_API BattlegroundTypeId CreditType(BattlegroundTypeId typeId);

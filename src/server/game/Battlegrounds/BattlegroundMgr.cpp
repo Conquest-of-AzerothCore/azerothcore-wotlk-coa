@@ -432,6 +432,10 @@ Battleground* BattlegroundMgr::CreateBattlegroundInstance(BattlegroundTypeId ori
         : pickedType != BATTLEGROUND_TYPE_NONE ? pickedType
         : GetRandomBG(originalBgTypeId, bracketEntry->minLevel);
 
+    if (!isWargame && pickedType == BATTLEGROUND_TYPE_NONE)
+        if (BattlegroundTypeId const seasonal = SeasonalReplacement(originalBgTypeId); seasonal != BATTLEGROUND_TYPE_NONE)
+            bgTypeId = seasonal;
+
     if (originalBgTypeId == BATTLEGROUND_AA)
         originalBgTypeId = bgTypeId;
 
@@ -812,6 +816,19 @@ void BattlegroundMgr::LoadBattlegroundTemplates()
         {
             auto const& events = sGameEventMgr->GetEventMap();
             return eventId < events.size() && events[eventId].isValid();
+        },
+        [this](BattlegroundSeason::Season const& season)
+        {
+            Battleground* seasonal = GetBattlegroundTemplate(season.TypeId);
+            switch (season.ReplacesTypeId)
+            {
+                case BATTLEGROUND_WS:
+                    return dynamic_cast<BattlegroundWS*>(seasonal) != nullptr;
+                case BATTLEGROUND_AB:
+                    return dynamic_cast<BattlegroundAB*>(seasonal) != nullptr;
+                default:
+                    return seasonal != nullptr;
+            }
         });
 }
 

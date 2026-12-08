@@ -116,6 +116,18 @@ TEST(BattlegroundSeasonData, SeasonalPoolKeepsTypeWithoutReplacement)
     ExpectPool(BattlegroundSeason::SeasonalPool(pool, &NoReplacement), {{BATTLEGROUND_WS, 13}, {BATTLEGROUND_AB, 8}});
 }
 
+TEST(BattlegroundSeasonData, CheckSeasonRejectsAClassThatDoesNotPlayTheReplacedType)
+{
+    BattlegroundSeason::ResetForTest();
+    auto const yes = [](auto const&) { return true; };
+    auto const no = [](auto const&) { return false; };
+    BattlegroundSeason::Season const row{WarsongWinter, BATTLEGROUND_WS, WinterVeil};
+    EXPECT_EQ(BattlegroundSeason::CheckSeason(row, yes, yes, yes), "");
+    EXPECT_NE(BattlegroundSeason::CheckSeason(row, yes, yes, no), "");
+    EXPECT_NE(BattlegroundSeason::CheckSeason(row, no, yes, yes), "");
+    EXPECT_NE(BattlegroundSeason::CheckSeason(row, yes, no, yes), "");
+}
+
 TEST(BattlegroundSeasonData, ValidateSeasonRejectsBadRows)
 {
     RegisterWinterSeasons();

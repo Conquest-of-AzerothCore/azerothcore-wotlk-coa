@@ -69,9 +69,7 @@ GraveyardStruct const* BattlegroundABWinter::GetClosestGraveyard(Player* player)
 
 void BattlegroundABWinter::UpdateEveryTick()
 {
-    if (GetStatus() != STATUS_IN_PROGRESS)
-        return;
-
+    bool const inProgress = GetStatus() == STATUS_IN_PROGRESS;
     std::vector<std::pair<Player*, uint32>> entered;
     std::unordered_map<ObjectGuid, uint32> inside;
     for (uint32 triggerId : ExitTriggers)
@@ -90,7 +88,7 @@ void BattlegroundABWinter::UpdateEveryTick()
 
             inside[guid] = triggerId;
             auto const previous = _inExit.find(guid);
-            if (previous == _inExit.end() || previous->second != triggerId)
+            if (inProgress && (previous == _inExit.end() || previous->second != triggerId))
                 entered.emplace_back(player, triggerId);
         }
     }
