@@ -9894,6 +9894,231 @@
       }
     },
     {
+      "spell": 705643,
+      "name": "Flux Arc 705643 (Call Lightning on a marked enemy also deals the additional 15% to a marked enemy 3 yd from it)",
+      "kind": "metric_delta",
+      "variant": "splash_nearby",
+      "label_suffix": "splash_nearby",
+      "quote": "and nearby enemies",
+      "trigger_spell": 501395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 705644,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.015,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Flux Arc 705643 Effect[0] aura 354 BasePoints 14 + 1 = 15% ($s1): SplashFluxArc casts 705644 with that damage at the marked target; 705644 is TARGET_UNIT_TARGET_ENEMY with TargetB TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 8 (SpellRadius 8 = 5 yd), MaxAffectedTargets 5, and TargetAuraSpell 804832: SpellInfo::CheckTarget refuses a unit without the Flux Arc mark, so only marked enemies can be neighbours. Call Lightning 501395 is single target (TargetA 6 only), so a hit of 705644 on a neighbour can only be the splash. area1 is a copy of the dummy 3 yd from the marked dummy (inside 5 yd), marked by the caster like the dummy: the damage of 705644 on area1 over the Call Lightning hit on the dummy is 0.15 with the passive learned, 0 without it.",
+      "gate_spell": 705643,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804832,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          804832,
+          1,
+          "area1",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 501395,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "area_dummies": [
+        6,
+        12
+      ]
+    },
+    {
+      "spell": 705643,
+      "name": "Flux Arc 705643 (control: a marked enemy 9 yd from the marked target, outside the 5 yd area, takes none)",
+      "kind": "metric_delta",
+      "variant": "splash_far",
+      "label_suffix": "splash_far",
+      "quote": "and nearby enemies",
+      "trigger_spell": 501395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 705644,
+        "target": "area2"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Flux Arc 705643 Effect[0] aura 354 BasePoints 14 + 1 = 15% ($s1): SplashFluxArc casts 705644 with that damage at the marked target; 705644 is TARGET_UNIT_TARGET_ENEMY with TargetB TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 8 (SpellRadius 8 = 5 yd), MaxAffectedTargets 5, and TargetAuraSpell 804832: SpellInfo::CheckTarget refuses a unit without the Flux Arc mark, so only marked enemies can be neighbours. Call Lightning 501395 is single target (TargetA 6 only), so a hit of 705644 on a neighbour can only be the splash. area2 is a copy of the dummy 9 yd from the marked dummy (outside the 5 yd radius plus the dummy combat reach), marked by the caster: the damage of 705644 on area2 is 0 with the passive learned and without it, so the 0 is the radius and not the missing mark.",
+      "gate_spell": 705643,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804832,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          804832,
+          1,
+          "area2",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "area_dummies": [
+        6,
+        12
+      ]
+    },
+    {
+      "spell": 705643,
+      "name": "Flux Arc 705643 (control: an unmarked enemy 3 yd from the marked target takes none)",
+      "kind": "metric_delta",
+      "variant": "splash_unmarked",
+      "label_suffix": "splash_unmarked",
+      "quote": "and nearby enemies",
+      "trigger_spell": 501395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 705644,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Flux Arc 705643 Effect[0] aura 354 BasePoints 14 + 1 = 15% ($s1): SplashFluxArc casts 705644 with that damage at the marked target; 705644 is TARGET_UNIT_TARGET_ENEMY with TargetB TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 8 (SpellRadius 8 = 5 yd), MaxAffectedTargets 5, and TargetAuraSpell 804832: SpellInfo::CheckTarget refuses a unit without the Flux Arc mark, so only marked enemies can be neighbours. Call Lightning 501395 is single target (TargetA 6 only), so a hit of 705644 on a neighbour can only be the splash. area1 is a copy of the dummy 3 yd from the marked dummy (inside 5 yd) that does NOT hold the mark: the damage of 705644 on area1 is 0 with the passive learned and without it, the TargetAuraSpell gate of 705644 (marked: splash_nearby reads 0.15).",
+      "gate_spell": 705643,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804832,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "area_dummies": [
+        6,
+        12
+      ]
+    },
+    {
       "spell": 800099,
       "name": "Ride the Lightning (depletes 40 Static)",
       "kind": "metric_delta",
