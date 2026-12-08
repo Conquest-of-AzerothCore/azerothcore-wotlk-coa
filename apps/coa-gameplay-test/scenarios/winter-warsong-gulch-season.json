@@ -39,6 +39,7 @@
     {"action": "teleport", "label": "Capture 1: the carrier reaches the Alliance stand", "actor": "alliance", "map": 1682, "x": 1540.423, "y": 1481.325, "z": 351.8284, "o": 0},
     {"action": "assert", "label": "The teleport landed", "actor": "alliance", "metric": "position_x", "min": 1539.4, "max": 1541.4, "within_ms": 5000},
     {"action": "assert", "label": "Capture 1: the flag is captured at the stand", "actor": "alliance", "metric": "aura", "spell": 23333, "equals": 0, "within_ms": 3000},
+    {"action": "assert", "label": "Capture 1 counts for Capture the Flag (achievement 199, Warsong Gulch)", "actor": "alliance", "metric": "has_achievement", "achievement": 199, "equals": 1, "within_ms": 3000},
     {"action": "teleport", "label": "Capture 2: the Alliance player reaches the Horde flag", "actor": "alliance", "map": 1682, "x": 916.0226, "y": 1434.405, "z": 345.413, "o": 0},
     {"action": "assert", "label": "The teleport landed", "actor": "alliance", "metric": "position_x", "min": 915, "max": 917, "within_ms": 5000},
     {"action": "assert", "label": "Capture 2: the Horde flag is back on its stand about 23 seconds after capture 1", "actor": "alliance", "metric": "nearby_gameobject_count", "entry": 179831, "equals": 1, "within_ms": 30000},
@@ -54,6 +55,7 @@
     {"action": "assert", "label": "Capture 3: the Alliance player carries the Horde flag", "actor": "alliance", "metric": "aura", "spell": 23333, "equals": 1, "within_ms": 3000},
     {"action": "teleport", "label": "Capture 3: the carrier reaches the Alliance stand", "actor": "alliance", "map": 1682, "x": 1540.423, "y": 1481.325, "z": 351.8284, "o": 0},
     {"action": "assert", "label": "The teleport landed", "actor": "alliance", "metric": "position_x", "min": 1539.4, "max": 1541.4, "within_ms": 5000},
-    {"action": "assert", "label": "Three captures end the match", "actor": "alliance", "metric": "battleground_status", "equals": 4, "within_ms": 5000}
+    {"action": "assert", "label": "Three captures end the match", "actor": "alliance", "metric": "battleground_status", "equals": 4, "within_ms": 5000},
+    {"action": "assert", "label": "The win counts for Warsong Gulch Victory (achievement 166)", "actor": "alliance", "metric": "has_achievement", "achievement": 166, "equals": 1, "within_ms": 5000}
   ]
 }

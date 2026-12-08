@@ -9164,7 +9164,7 @@ void Player::SendInitWorldStates(uint32 zoneId, uint32 areaId)
                 }
                 break;
             case AREA_WARSONG_GULCH:
-                if (battleground && battleground->GetBgTypeID(true) == BATTLEGROUND_WS)
+                if (battleground && battleground->GetCreditTypeID() == BATTLEGROUND_WS)
                     battleground->FillInitialWorldStates(packet);
                 else
                 {
@@ -9180,7 +9180,7 @@ void Player::SendInitWorldStates(uint32 zoneId, uint32 areaId)
                 }
                 break;
             case AREA_ARATHI_BASIN:
-                if (battleground && battleground->GetBgTypeID(true) == BATTLEGROUND_AB)
+                if (battleground && battleground->GetCreditTypeID() == BATTLEGROUND_AB)
                     battleground->FillInitialWorldStates(packet);
                 else
                 {
@@ -13258,6 +13258,15 @@ Battleground* Player::GetBattleground(bool create) const
 
     Battleground* bg = sBattlegroundMgr->GetBattleground(GetBattlegroundId(), GetBattlegroundTypeId());
     return (create || (bg && bg->FindBgMap()) ? bg : nullptr);
+}
+
+uint32 Player::GetBattlegroundCreditMapId() const
+{
+    if (Battleground* bg = GetBattleground())
+        if (bg->GetMapId() == GetMapId())
+            return bg->GetCreditMapId();
+
+    return GetMapId();
 }
 
 bool Player::InBattlefield() const

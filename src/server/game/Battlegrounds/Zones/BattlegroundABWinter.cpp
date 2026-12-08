@@ -19,7 +19,7 @@ namespace
 
     void FillWorldStates(Battleground* bg, WorldPackets::WorldState::InitWorldStates& packet)
     {
-        if (bg && bg->GetBgTypeID(true) == BATTLEGROUND_AB_WINTER)
+        if (bg && bg->GetCreditTypeID() == BATTLEGROUND_AB)
             bg->FillInitialWorldStates(packet);
     }
 }
@@ -73,7 +73,7 @@ void BattlegroundABWinter::UpdateEveryTick()
         return;
 
     std::vector<std::pair<Player*, uint32>> entered;
-    GuidUnorderedSet inside;
+    std::unordered_map<ObjectGuid, uint32> inside;
     for (uint32 triggerId : ExitTriggers)
     {
         AreaTrigger const* stock = sObjectMgr->GetAreaTrigger(triggerId);
@@ -88,8 +88,9 @@ void BattlegroundABWinter::UpdateEveryTick()
             if (!player || !player->IsInAreaTriggerRadius(&exit))
                 continue;
 
-            inside.insert(guid);
-            if (!_inExit.contains(guid))
+            inside[guid] = triggerId;
+            auto const previous = _inExit.find(guid);
+            if (previous == _inExit.end() || previous->second != triggerId)
                 entered.emplace_back(player, triggerId);
         }
     }

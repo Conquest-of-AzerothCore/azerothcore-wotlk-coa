@@ -4,6 +4,7 @@
 #include "BattlegroundAB.h"
 #include "ObjectGuid.h"
 #include <array>
+#include <unordered_map>
 
 constexpr BattlegroundTypeId BATTLEGROUND_AB_WINTER = BattlegroundTypeId(34);
 constexpr uint32 AREA_AB_WINTER_UNLISTED = 8508;
@@ -21,7 +22,7 @@ protected:
     void UpdateEveryTick() override;
 
 private:
-    GuidUnorderedSet _inExit;
+    std::unordered_map<ObjectGuid, uint32> _inExit;
 };
 
 #endif

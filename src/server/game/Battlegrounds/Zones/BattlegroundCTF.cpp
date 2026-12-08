@@ -64,7 +64,7 @@ void BattlegroundCTF::RegisterLoadedMaps()
 
 bool BattlegroundCTF::SetupBattleground()
 {
-    bool const weekend = sBattlegroundMgr->IsBGWeekend(GetBgTypeID(true));
+    bool const weekend = sBattlegroundMgr->IsBGWeekend(GetCreditTypeID());
     _honorWinKills = weekend ? 3 : 1;
     _honorEndKills = weekend ? 4 : 2;
     _reputationCapture = CountsAsWarsong()
