@@ -904,11 +904,11 @@
       "expected": 2,
       "radius": 8,
       "far_dummy": true,
-      "metric": "aura",
+      "metric": "spell_damage_count",
       "cast_spell": 524853,
       "target_rank": 524853,
-      "repeats": 1,
-      "settle_ms": 1100,
+      "repeats": 3,
+      "settle_ms": 7000,
       "auras": [
         [
           804455,
@@ -921,7 +921,7 @@
       ],
       "count_primary": false,
       "radius_reason": "Arc Collision 524853 MaxAffectedTargets 2 ($i = 2), EffectRadiusIndex 13 = 10 yd (SpellRadius 13); the extra dummies stand inside 8 yd of the primary and one beyond it; one Echo Fragment satisfies CasterAuraSpell 804455.",
-      "observe_source": "Spell.dbc 524853 MaxAffectedTargets = 2 ($i): the aura 524853 of the caster is read on every dummy; the primary plus exactly 2 nearby enemies carry it (extras counted without the primary), offered one extra beyond the cap and one dummy outside the radius."
+      "observe_source": "Spell.dbc 524853 MaxAffectedTargets = 2 ($i): the periodic damage events of 524853 (first tick 2000 ms after the cast, read 3000 ms after it) are counted on every dummy for each cast; the primary plus exactly 2 nearby enemies are struck (extras counted without the primary), offered one extra beyond the cap and one dummy outside the radius. Three casts, each read after its 6000 ms aura ended (settle 7000 ms) so no earlier cast overlaps it, are judged on the widest one: a single cast can miss on a dummy (spell hit roll, p18 run 2 read 1 of 3)."
     },
     {
       "spell": 524853,
@@ -1018,6 +1018,372 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 524853 DurationIndex 35 = 4000 ms ($d) and 807711 effect 0 = +2000 ms per consumed fragment (`$/1000;807711s1`); 5 fragments set before the cast give 14000 ms on the dummy (Arc Collision needs at least one fragment, so the base $d is the intercept of the 1, 3 and 5 fragment reads)."
+    },
+    {
+      "spell": 802597,
+      "name": "Decomposition tick grows by 25 % with 1 Echo Fragments consumed",
+      "kind": "metric_delta",
+      "variant": "decomp_fragments_1",
+      "label_suffix": "decomp_fragments_1",
+      "quote": "Damage increased by $804455s1% for each Echo Fragment consumed.",
+      "trigger_spell": 802597,
+      "learn": [
+        92120
+      ],
+      "target": "dummy",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 802597,
+        "target": "dummy"
+      },
+      "before_expected": 100,
+      "expected": 125.0,
+      "expected_ratio": 1.25,
+      "tolerance": 0.02,
+      "wait_ms": 4600,
+      "expire_ms": 1000,
+      "after_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: damage increased by `$804455s1`% (25) for each Echo Fragment consumed (804455 effect 0 base points 24 + 1). Decomposition 802597 is cast at the dummy with 0 fragments (before) and with 1 fragments set before the cast (after, consumed by the cast); the largest tick of the first 4600 ms (one tick, amplitude 4000 ms) after the cast must be 1.25 times the one without fragments. Spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 802597,
+      "name": "Decomposition tick grows by 75 % with 3 Echo Fragments consumed",
+      "kind": "metric_delta",
+      "variant": "decomp_fragments_3",
+      "label_suffix": "decomp_fragments_3",
+      "quote": "Damage increased by $804455s1% for each Echo Fragment consumed.",
+      "trigger_spell": 802597,
+      "learn": [
+        92120
+      ],
+      "target": "dummy",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 802597,
+        "target": "dummy"
+      },
+      "before_expected": 100,
+      "expected": 175.0,
+      "expected_ratio": 1.75,
+      "tolerance": 0.02,
+      "wait_ms": 4600,
+      "expire_ms": 1000,
+      "after_auras": [
+        [
+          804455,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: damage increased by `$804455s1`% (25) for each Echo Fragment consumed (804455 effect 0 base points 24 + 1). Decomposition 802597 is cast at the dummy with 0 fragments (before) and with 3 fragments set before the cast (after, consumed by the cast); the largest tick of the first 4600 ms (one tick, amplitude 4000 ms) after the cast must be 1.75 times the one without fragments. Spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 802597,
+      "name": "Decomposition tick grows by 125 % with 5 Echo Fragments consumed",
+      "kind": "metric_delta",
+      "variant": "decomp_fragments_5",
+      "label_suffix": "decomp_fragments_5",
+      "quote": "Damage increased by $804455s1% for each Echo Fragment consumed.",
+      "trigger_spell": 802597,
+      "learn": [
+        92120
+      ],
+      "target": "dummy",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 802597,
+        "target": "dummy"
+      },
+      "before_expected": 100,
+      "expected": 225.0,
+      "expected_ratio": 2.25,
+      "tolerance": 0.02,
+      "wait_ms": 4600,
+      "expire_ms": 1000,
+      "after_auras": [
+        [
+          804455,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: damage increased by `$804455s1`% (25) for each Echo Fragment consumed (804455 effect 0 base points 24 + 1). Decomposition 802597 is cast at the dummy with 0 fragments (before) and with 5 fragments set before the cast (after, consumed by the cast); the largest tick of the first 4600 ms (one tick, amplitude 4000 ms) after the cast must be 2.25 times the one without fragments. Spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 802597,
+      "name": "Decomposition accelerates: the shortest gap between ticks is under the 4000 ms base period",
+      "kind": "metric_delta",
+      "variant": "decomp_accelerates",
+      "label_suffix": "decomp_accelerates",
+      "quote": "This damage is dealt slowly, and accelerates as it reaches the full duration.",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "metric": "event_interval_min_ms",
+      "fields": {
+        "spell": 802597,
+        "stream": "spell_damage",
+        "target": "dummy"
+      },
+      "before_expected": 4000,
+      "expected": 3000,
+      "after_at_least": 1,
+      "after_at_most": 3800,
+      "tolerance": 100,
+      "wait_ms": 22000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 802597 EffectAmplitude[0] = 4000 ms, DurationIndex 86 = 21000 ms; tooltip: accelerates as it reaches the full duration (issue #12294 is an observation). One cast, read after the 21000 ms duration: the shortest interval between two damage events of 802597 on the dummy must be at least 5 % under the base period of 4000 ms (3800 ms or less), the G-19 band, so tick jitter cannot count as acceleration. Spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 802597,
+      "name": "Decomposition ticks more often under haste (count)",
+      "kind": "metric_delta",
+      "variant": "decomp_haste_count",
+      "label_suffix": "decomp_haste_count",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802597,
+        "target": "dummy"
+      },
+      "before_expected": 5,
+      "expected": 11,
+      "after_at_least": 11,
+      "tolerance": 0,
+      "wait_ms": 21500,
+      "expire_ms": 500,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Decomposition 802597 lasts 21000 ms with a 4000 ms period: floor(21000 / 4000) = 5 ticks without haste. QA Test +100 Haste Rating 10033 (aura 189, misc 917504, haste ratings) at 5 stacks is set in the second phase only; the counter is cumulative over both casts, so at least 5 + 6 = 11 events must have been logged."
+    },
+    {
+      "spell": 802597,
+      "name": "Decomposition keeps its duration under haste",
+      "kind": "metric_delta",
+      "variant": "decomp_haste_duration",
+      "label_suffix": "decomp_haste_duration",
+      "quote": "@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 802597,
+        "caster": "caster"
+      },
+      "measure_actor": "dummy",
+      "before_expected": 20500,
+      "expected": 20500,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "after_auras": [
+        [
+          10033,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Decomposition 802597 DurationIndex 86 = 21000 ms: read 500 ms after the cast, 20500 ms remain without haste and with QA Test +100 Haste Rating 10033 at 5 stacks (second phase only)."
+    },
+    {
+      "spell": 92120,
+      "name": "Two real Wand of Time gains give Aether Compression the duration of two fixture fragments",
+      "kind": "metric_delta",
+      "variant": "real_gain_two",
+      "label_suffix": "real_gain_two",
+      "quote": "Wand of Time now generates an Echo Fragment, which can be used to unleash Distortion and Continuum spells.",
+      "trigger_spell": 804436,
+      "learn": [
+        92120
+      ],
+      "setup_casts": [
+        520707,
+        520707
+      ],
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804436,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 15000,
+      "tolerance": 600,
+      "wait_ms": 200,
+      "expire_ms": 1500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          804455,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Two real Wand of Time casts (92120 learned, 1600 ms apart, cooldowns reset by the harness) give 2 Echo Fragments; Aether Compression 804436 then lasts 5000 + 2 x 5000 = 15000 ms, as with 2 fixture fragments (Aether 3 and 5 fragment reads of aether_duration_3 / aether_duration_5)."
+    },
+    {
+      "spell": 806203,
+      "name": "Paradox Cannon generates 1 Echo Fragment(s) after 2800 ms (one every 2500 ms)",
+      "kind": "metric_delta",
+      "variant": "paradox_gain_1",
+      "label_suffix": "paradox_gain_1",
+      "quote": "Generate 1 Echo Fragment every $t1 sec for $d,",
+      "trigger_spell": 806203,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804455
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806203 EffectAmplitude[0] = 2500 ms ($t1) and DurationIndex 28 = 5000 ms plus 5000 ms for the consumed fragment (10000 ms, tick times 2500, 5000, 7500): one fragment is set, consumed by the cast (0 stacks), and 2800 ms later floor(2800 / 2500) = 1 fragment(s) gained. A period of 3000 ms would read 0 (F1, decisions C-9: the server period is corrected by lane F1; until it is merged this entry alerts)."
+    },
+    {
+      "spell": 806203,
+      "name": "Paradox Cannon generates 2 Echo Fragment(s) after 5300 ms (one every 2500 ms)",
+      "kind": "metric_delta",
+      "variant": "paradox_gain_2",
+      "label_suffix": "paradox_gain_2",
+      "quote": "Generate 1 Echo Fragment every $t1 sec for $d,",
+      "trigger_spell": 806203,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804455
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 5300,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806203 EffectAmplitude[0] = 2500 ms ($t1) and DurationIndex 28 = 5000 ms plus 5000 ms for the consumed fragment (10000 ms, tick times 2500, 5000, 7500): one fragment is set, consumed by the cast (0 stacks), and 5300 ms later floor(5300 / 2500) = 2 fragment(s) gained. A period of 3000 ms would read 1 (F1, decisions C-9: the server period is corrected by lane F1; until it is merged this entry alerts)."
+    },
+    {
+      "spell": 806203,
+      "name": "Paradox Cannon generates 3 Echo Fragment(s) after 7800 ms (one every 2500 ms)",
+      "kind": "metric_delta",
+      "variant": "paradox_gain_3",
+      "label_suffix": "paradox_gain_3",
+      "quote": "Generate 1 Echo Fragment every $t1 sec for $d,",
+      "trigger_spell": 806203,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804455
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 7800,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806203 EffectAmplitude[0] = 2500 ms ($t1) and DurationIndex 28 = 5000 ms plus 5000 ms for the consumed fragment (10000 ms, tick times 2500, 5000, 7500): one fragment is set, consumed by the cast (0 stacks), and 7800 ms later floor(7800 / 2500) = 3 fragment(s) gained. A period of 3000 ms would read 2 (F1, decisions C-9: the server period is corrected by lane F1; until it is merged this entry alerts)."
     }
   ],
   "player_observations": [],
