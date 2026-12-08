@@ -18359,7 +18359,7 @@
       "expected": 0.95,
       "cast_power": 1376,
       "critical": false,
-      "trials": 20,
+      "trials": 60,
       "void_on_cast_failure": true,
       "expected_source": "Spell.dbc 572632 Effect[1] aura 118 MOD_HEALING_PCT BasePoints -6 + 1 = -5. Treatment casts Decelerate at the ally before every Epoch 504575; non-critical heals on the ally at 50%: 0.95.",
       "observe_spell": 504575,
@@ -18380,7 +18380,8 @@
       "caster": "caster",
       "target": "ally",
       "target_health_pct": 50,
-      "ally_distance": 5
+      "ally_distance": 5,
+      "min_trials": 60
     },
     {
       "spell": 572635,
@@ -18416,6 +18417,42 @@
       "caster_max_health": 20000
     },
     {
+      "spell": 572635,
+      "name": "Accelerate: Correct the Mistake heals the accelerated ally for 33 more",
+      "kind": "hit_ratio",
+      "variant": "accel_heal",
+      "label_suffix": "accel_heal",
+      "quote": "and healing spells by up to $s2.",
+      "expected": 1.1028,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 33,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 572635 Effect[1] aura 115 MOD_HEALING BasePoints 79 + 1 = 80 'up to': scaled by the heal's coefficient, spell_bonus_data 572352 direct_bonus 0.42 (Correct the Mistake chain, as the existing 572635 heal entry scales by 1.611): +int(80 x 0.42) = +33 after the done factor. Control mean (Effect[0] 349 + E[1..89] 45 + 3.6969 x 2 levels) x 0.8 = 321.1: 354.1 / 321.1 = 1.1028. Treatment casts Accelerate at the ally before every cast; non-critical heals on the ally at 50%; cast_wait_ms 3000. The die of Correct the Mistake is wide: the 20-trial pilot sized 667-1280 trials per arm against the 33 one scenario holds, so 40 pooled parts of 33 (author parts).",
+      "observe_spell": 572360,
+      "learn": [
+        572360,
+        572635
+      ],
+      "cast_wait_ms": 3000,
+      "control": {},
+      "treatment": {
+        "casts": [
+          {
+            "spell": 572635,
+            "target": "ally"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "min_trials": 33,
+      "parts": 40
+    },
+    {
       "spell": 806269,
       "name": "Mark of Order: Reverse Wound heals 50% more at five Mark stacks",
       "kind": "hit_ratio",
@@ -18425,9 +18462,9 @@
       "expected": 1.5,
       "cast_power": 1376,
       "critical": false,
-      "trials": 20,
+      "trials": 26,
       "void_on_cast_failure": true,
-      "expected_source": "Spell.dbc 806269 Effect[1] aura 283 BasePoints 9 + 1 = 10 per stack on Reverse Wound (mask word 1 131072), Effect[0] a stack every 1000 ms up to StackAmount 5. Both arms cast Fortify Timeline 807458 at the ally (heals and, with 704488, marks it), wait 4500 ms (cap reached), then Reverse Wound (2500 ms) at the ally; treatment knows 704488: 1.50 at five stacks. Non-critical heals on the ally at 50%.",
+      "expected_source": "Spell.dbc 806269 Effect[1] aura 283 BasePoints 9 + 1 = 10 per stack on Reverse Wound (mask word 1 131072), Effect[0] a stack every 1000 ms up to StackAmount 5. Both arms cast Fortify Timeline 807458 at the ally (heals and, with 704488, marks it), wait 4500 ms (cap reached), then Reverse Wound (2500 ms) at the ally; treatment knows 704488: 1.50 at five stacks. Non-critical heals on the ally at 50%. Reverse Wound carries no spell power term (the +10000 spell power read left the mean at 734), so the die variance stays: 266 trials per arm needed at the 26 one scenario holds, 12 pooled parts of 26 (author parts).",
       "observe_spell": 572628,
       "learn": [
         572628,
@@ -18458,7 +18495,9 @@
       "caster": "caster",
       "target": "ally",
       "target_health_pct": 50,
-      "ally_distance": 5
+      "ally_distance": 5,
+      "min_trials": 26,
+      "parts": 12
     },
     {
       "spell": 806269,
@@ -18562,7 +18601,7 @@
       "expected": 1.1818,
       "cast_power": 1376,
       "critical": false,
-      "trials": 20,
+      "trials": 74,
       "void_on_cast_failure": true,
       "expected_source": "Spell.dbc 706102 Effect[0] aura 107 SPELLMOD_EFFECT3 BasePoints 9 + 1 = 10 on Sands of Time 804488 (mask word 0 16384), whose Effect[2] is aura 108 SPELLMOD_DAMAGE 0 on Epoch (mask word 0 4): +10% per stack. Both arms know 706102; control 0 stacks, treatment 2 set before every Epoch. The cast grants one stack before its heal (OnSpellCast, Spell.cpp:4219): 1.3 / 1.1 = 1.1818; heal before the grant would read 1.2 / 1.0 = 1.20, inside the same band.",
       "observe_spell": 504575,
@@ -18590,7 +18629,8 @@
       "caster": "caster",
       "target": "ally",
       "target_health_pct": 50,
-      "ally_distance": 5
+      "ally_distance": 5,
+      "min_trials": 74
     },
     {
       "spell": 706102,
@@ -18602,7 +18642,7 @@
       "expected": 1.0,
       "cast_power": 1376,
       "critical": false,
-      "trials": 20,
+      "trials": 74,
       "void_on_cast_failure": true,
       "expected_source": "Control of cd_epoch without 706102: 804488 Effect[2] is 0, so two stacks read 1.00.",
       "observe_spell": 504575,
@@ -18629,7 +18669,8 @@
       "caster": "caster",
       "target": "ally",
       "target_health_pct": 50,
-      "ally_distance": 5
+      "ally_distance": 5,
+      "min_trials": 74
     },
     {
       "spell": 806162,
@@ -18641,7 +18682,7 @@
       "expected": 1.1,
       "cast_power": 1376,
       "critical": false,
-      "trials": 20,
+      "trials": 60,
       "void_on_cast_failure": true,
       "expected_source": "Spell.dbc 704482 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 9 + 1 = 10 on Fabric of Time (mask word 2 256). One stack set before every treatment Fabric of Time 572361 (cooldown reset); non-critical heals on the ally at 50%: 1.10.",
       "observe_spell": 572361,
@@ -18661,7 +18702,8 @@
       "caster": "caster",
       "target": "ally",
       "target_health_pct": 50,
-      "ally_distance": 5
+      "ally_distance": 5,
+      "min_trials": 60
     },
     {
       "spell": 806162,
@@ -18729,7 +18771,7 @@
       "expected": 0.75,
       "cast_power": 1376,
       "critical": false,
-      "trials": 20,
+      "trials": 60,
       "void_on_cast_failure": true,
       "expected_source": "Spell.dbc 806290 Effect[1] aura 108 SPELLMOD_DAMAGE BasePoints -26 + 1 = -25 on Epoch (mask word 0 4). Treatment casts the Aeon (learned, 5000 ms category cooldown reset) before every Epoch; non-critical heals of 504575 on the ally (the Renewal ticks are 560355): 0.75.",
       "observe_spell": 504575,
@@ -18750,7 +18792,8 @@
       "caster": "caster",
       "target": "ally",
       "target_health_pct": 50,
-      "ally_distance": 5
+      "ally_distance": 5,
+      "min_trials": 60
     },
     {
       "spell": 806292,
@@ -18764,20 +18807,47 @@
       "critical": false,
       "trials": 20,
       "void_on_cast_failure": true,
-      "expected_source": "Spell.dbc 806292 Effect[2] aura 108 SPELLMOD_DAMAGE BasePoints 24 + 1 = 25 on Epoch; Effect[1] +25% cast time (2500 ms), cast_wait_ms 3200. Treatment casts the Aeon before every Epoch: 1.25.",
+      "expected_source": "Spell.dbc 806292 Effect[2] aura 108 SPELLMOD_DAMAGE BasePoints 24 + 1 = 25 on Epoch; Effect[1] +25% cast time (2500 ms), cast_wait_ms 3200. Treatment casts the Aeon before every Epoch: 1.25. Both arms carry +10000 spell power (aura 10030 amount 10000) so the heal die is a small share of the per-hit variance (the 0-spell-power pilot found the trials needed above the 25 one scenario holds); the percent modifier multiplies the whole heal.",
       "observe_spell": 504575,
       "learn": [
         504575,
         806292
       ],
       "cast_wait_ms": 3200,
-      "control": {},
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            10000
+          ]
+        ]
+      },
       "treatment": {
         "casts": [
           {
             "spell": 806292,
             "target": "caster"
           }
+        ],
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            10000
+          ]
         ]
       },
       "metric": "spell_heal_total",
@@ -18839,7 +18909,8 @@
           "spell": 504575,
           "target": "caster"
         },
-        "increments": true
+        "increments": true,
+        "zero_base_before": true
       },
       "strike": {
         "spell": 41394,
