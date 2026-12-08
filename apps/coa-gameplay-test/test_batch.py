@@ -340,7 +340,8 @@ POLICY = {'schema': 1, 'exclusive': {'alpha': 'The fake worldserver treats alpha
 DEFAULT_DATABASES = {'LoginDatabase.WorkerThreads': '1', 'CharacterDatabase.WorkerThreads': '1',
                      'LoginDatabase.TransactionIsolation': '', 'CharacterDatabase.TransactionIsolation': '',
                      'WorldDatabase.TransactionIsolation': ''}
-SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'mythic-plus-release-stage-0-and-caps',
+SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail',
+                     'bloodforged-high-risk-drop', 'mythic-plus-release-stage-0-and-caps',
                      'mythic-plus-release-stage-keystone-stays-at-cap',
                      'mythic-plus-pack-tactics-ends-with-run',
                      'deadmines-sneed-gives-the-credit-12662',
