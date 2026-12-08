@@ -17775,6 +17775,1832 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "520936 DurationIndex 32 = 6000 ms (SpellDuration.dbc); the roll is forced to 100 % (forced_roll); the remaining duration is read 1900 ms after the Unmake cast (its last periodic tick refreshes the buff)."
+    },
+    {
+      "spell": 806291,
+      "name": "Aeon of Resilience: Epoch still casting at 1410 ms",
+      "kind": "metric_delta",
+      "variant": "res_cast_held",
+      "label_suffix": "res_cast_held",
+      "quote": "Reduces Epoch's cast time by $s2%",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1410,
+      "game_time": {
+        "after": [
+          1405,
+          1490
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "gate_spell": 806291,
+      "after_gate_cast": true,
+      "after_start_reads": [
+        {
+          "spell": 806291,
+          "expected": 1
+        }
+      ],
+      "learn": [
+        504575
+      ],
+      "phase_auras": [
+        [
+          804488,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806291 (Aeon of Resilience, the castable Aeon that 92119 teaches, existing teaches entry) Effect[1] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -26 + 1 = -25% ($s2) on class mask word 0 4 = Epoch 504575 (CastingTimeIndex 5 = 2000 ms, DmgClass magic, no haste on the reference character): 1500 ms while the Aeon is active. The Aeon is learned and cast for real at the start of the after phase (after_gate_cast); Sands of Time 804488 (-20% Epoch cast time per stack, granted by each Epoch) is cleared before each phase. read 1410 ms after the cast start: still casting without (2000 ms), still casting with it (1500 ms)."
+    },
+    {
+      "spell": 806291,
+      "name": "Aeon of Resilience: Epoch done by 1590 ms",
+      "kind": "metric_delta",
+      "variant": "res_cast_ended",
+      "label_suffix": "res_cast_ended",
+      "quote": "Reduces Epoch's cast time by $s2%",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1590,
+      "game_time": {
+        "after": [
+          1585,
+          1670
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "gate_spell": 806291,
+      "after_gate_cast": true,
+      "after_start_reads": [
+        {
+          "spell": 806291,
+          "expected": 1
+        }
+      ],
+      "learn": [
+        504575
+      ],
+      "phase_auras": [
+        [
+          804488,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806291 (Aeon of Resilience, the castable Aeon that 92119 teaches, existing teaches entry) Effect[1] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -26 + 1 = -25% ($s2) on class mask word 0 4 = Epoch 504575 (CastingTimeIndex 5 = 2000 ms, DmgClass magic, no haste on the reference character): 1500 ms while the Aeon is active. The Aeon is learned and cast for real at the start of the after phase (after_gate_cast); Sands of Time 804488 (-20% Epoch cast time per stack, granted by each Epoch) is cleared before each phase. read 1590 ms after the cast start: still casting without (2000 ms), done with it (1500 ms)."
+    },
+    {
+      "spell": 520840,
+      "name": "Converge the Infinite: Correct the Mistake still casting at 3410 ms",
+      "kind": "metric_delta",
+      "variant": "conv_cast_held",
+      "label_suffix": "conv_cast_held",
+      "quote": "Your next Correct the Mistake has a $/1000;520840s3 sec increased cast time,",
+      "trigger_spell": 572360,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3410,
+      "game_time": {
+        "after": [
+          3405,
+          3490
+        ]
+      },
+      "expire_ms": 4000,
+      "void_on_cast_failure": true,
+      "gate_spell": 520045,
+      "setup_casts": [
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "observe_source": "520840 Effect[2] aura 107 SPELLMOD_CASTING_TIME BasePoints 999 + 1 = +1000 ms ($/1000;520840s3) on class mask word 1 2048 = Correct the Mistake 572360 (CastingTimeIndex 20 = 2500 ms). 520045 grants 520840 when Fortify Timeline 807458 is cast (existing grant entry): Fortify is a setup cast in both phases, the passive 520045 is learned between them. read 3410 ms after the cast start: done without (2500 ms), still casting with it (3500 ms)."
+    },
+    {
+      "spell": 520840,
+      "name": "Converge the Infinite: Correct the Mistake done by 3590 ms",
+      "kind": "metric_delta",
+      "variant": "conv_cast_ended",
+      "label_suffix": "conv_cast_ended",
+      "quote": "Your next Correct the Mistake has a $/1000;520840s3 sec increased cast time,",
+      "trigger_spell": 572360,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3590,
+      "game_time": {
+        "after": [
+          3585,
+          3670
+        ]
+      },
+      "expire_ms": 4000,
+      "void_on_cast_failure": true,
+      "gate_spell": 520045,
+      "setup_casts": [
+        807458
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "observe_source": "520840 Effect[2] aura 107 SPELLMOD_CASTING_TIME BasePoints 999 + 1 = +1000 ms ($/1000;520840s3) on class mask word 1 2048 = Correct the Mistake 572360 (CastingTimeIndex 20 = 2500 ms). 520045 grants 520840 when Fortify Timeline 807458 is cast (existing grant entry): Fortify is a setup cast in both phases, the passive 520045 is learned between them. read 3590 ms after the cast start: done without (2500 ms), done with it (3500 ms)."
+    },
+    {
+      "spell": 520840,
+      "name": "Converge the Infinite: only the next Correct the Mistake is slowed",
+      "kind": "metric_delta",
+      "variant": "conv_next_normal",
+      "label_suffix": "conv_next_normal",
+      "quote": "Your next Correct the Mistake has a $/1000;520840s3 sec increased cast time,",
+      "trigger_spell": 572360,
+      "gate_spell": 520045,
+      "setup_casts": [
+        807458,
+        572360
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3700,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2590,
+      "game_time": {
+        "after": [
+          2585,
+          2670
+        ]
+      },
+      "expire_ms": 4000,
+      "void_on_cast_failure": true,
+      "observe_source": "As conv_cast_held: Fortify Timeline at 0, a first Correct the Mistake at 3700 ms (3500 ms with the buff, ends at 7200 ms), then the trigger Correct the Mistake at 7400 ms: the buff was spent by the first one, so the trigger is done 2590 ms after its start (2500 ms) in both phases; a buff that survived would keep it casting (1).",
+      "refill_power_after_setup_casts": {
+        "power": 0
+      }
+    },
+    {
+      "spell": 520800,
+      "name": "Bronze Echoes: Artificer's Wand still casting at 1710 ms",
+      "kind": "metric_delta",
+      "variant": "wand_cast_held",
+      "label_suffix": "wand_cast_held",
+      "quote": "Reduces the cast time of Artificer's Wand by $/1000;S1 sec.",
+      "trigger_spell": 561357,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1710,
+      "game_time": {
+        "after": [
+          1705,
+          1790
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "gate_spell": 520800,
+      "learn": [
+        804478
+      ],
+      "observe_source": "520800 Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -201 + 1 = -200 ms on class mask word 0 32 = Artificer's Wand 561357 (level 60 rank of 804478, CastingTimeIndex 5 = 2000 ms, DmgClass magic: spell haste, none on the reference character; SpellInfo::CalcCastTime adds no ranged preparation, SpellInfo.cpp:3135-3136). Lot E fixture: learn 804478. read 1710 ms after the cast start: still casting without (2000 ms), still casting with it (1800 ms)."
+    },
+    {
+      "spell": 520800,
+      "name": "Bronze Echoes: Artificer's Wand done by 1890 ms",
+      "kind": "metric_delta",
+      "variant": "wand_cast_ended",
+      "label_suffix": "wand_cast_ended",
+      "quote": "Reduces the cast time of Artificer's Wand by $/1000;S1 sec.",
+      "trigger_spell": 561357,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1890,
+      "game_time": {
+        "after": [
+          1885,
+          1970
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "gate_spell": 520800,
+      "learn": [
+        804478
+      ],
+      "observe_source": "520800 Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -201 + 1 = -200 ms on class mask word 0 32 = Artificer's Wand 561357 (level 60 rank of 804478, CastingTimeIndex 5 = 2000 ms, DmgClass magic: spell haste, none on the reference character; SpellInfo::CalcCastTime adds no ranged preparation, SpellInfo.cpp:3135-3136). Lot E fixture: learn 804478. read 1890 ms after the cast start: still casting without (2000 ms), done with it (1800 ms)."
+    },
+    {
+      "spell": 520855,
+      "name": "Mass Babify: still casting at 660 ms with Life Cycles",
+      "kind": "metric_delta",
+      "variant": "mass_cast_held",
+      "label_suffix": "mass_cast_held",
+      "quote": "Scales with modifiers to Babify.",
+      "trigger_spell": 520855,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 660,
+      "game_time": {
+        "after": [
+          655,
+          740
+        ]
+      },
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "gate_spell": 680808,
+      "observe_source": "680808 Life Cycles Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -251 + 1 = -250 ms on class mask word 0 2097152, which Babify 804461 and Mass Babify 520855 both carry: the Babify modifier applies to Mass Babify (CastingTimeIndex 4 = 1000 ms, all effects TargetA 22 source caster, range self, so it is cast at the caster) as the text says. Its tooltip says 'Instantly', the DBC row holds 1000 ms (observation, not a change). read 660 ms after the cast start: still casting without (1000 ms), still casting with it (750 ms)."
+    },
+    {
+      "spell": 520855,
+      "name": "Mass Babify: done by 840 ms with Life Cycles",
+      "kind": "metric_delta",
+      "variant": "mass_cast_ended",
+      "label_suffix": "mass_cast_ended",
+      "quote": "Scales with modifiers to Babify.",
+      "trigger_spell": 520855,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 840,
+      "game_time": {
+        "after": [
+          835,
+          920
+        ]
+      },
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "gate_spell": 680808,
+      "observe_source": "680808 Life Cycles Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -251 + 1 = -250 ms on class mask word 0 2097152, which Babify 804461 and Mass Babify 520855 both carry: the Babify modifier applies to Mass Babify (CastingTimeIndex 4 = 1000 ms, all effects TargetA 22 source caster, range self, so it is cast at the caster) as the text says. Its tooltip says 'Instantly', the DBC row holds 1000 ms (observation, not a change). read 840 ms after the cast start: still casting without (1000 ms), done with it (750 ms)."
+    },
+    {
+      "spell": 806728,
+      "name": "Wonders of Time: Reverse Wound still casting at 1852 ms",
+      "kind": "metric_delta",
+      "variant": "es_wonders_cast_held",
+      "label_suffix": "es_wonders_cast_held",
+      "quote": "Cast time of your next Reverse Wounds within $806728d is reduced by $806728s1%,",
+      "trigger_spell": 572628,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1852,
+      "game_time": {
+        "after": [
+          1847,
+          1932
+        ]
+      },
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "gate_spell": 560541,
+      "forced_roll": 560541,
+      "setup_casts": [
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "phase_auras": [
+        [
+          806728,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806728 Endless Sands Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -21 + 1 = -20% per stack ($806728s1) on class mask word 1 131072 = Reverse Wound 572628 (CastingTimeIndex 19 = 2500 ms), DurationIndex 8 = 15000 ms, 5 stacks. 560541 Wonders of Time Effect[2] aura 42 -> 806728 on healing done (ProcChance 10, forced here by forced_roll 560541 as lot A2's AF3 recipe), and Effect[0] aura 216 +3% spell haste (BasePoints 2 + 1): Epoch 504575 is a setup cast in both phases; with the talent Reverse Wound casts 2500 x 0.8 / 1.03 = 1942 ms. read 1852 ms after the cast start: still casting without (2500 ms), still casting with it (1942 ms)."
+    },
+    {
+      "spell": 806728,
+      "name": "Wonders of Time: Reverse Wound done by 2032 ms",
+      "kind": "metric_delta",
+      "variant": "es_wonders_cast_ended",
+      "label_suffix": "es_wonders_cast_ended",
+      "quote": "Cast time of your next Reverse Wounds within $806728d is reduced by $806728s1%,",
+      "trigger_spell": 572628,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2032,
+      "game_time": {
+        "after": [
+          2027,
+          2112
+        ]
+      },
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "gate_spell": 560541,
+      "forced_roll": 560541,
+      "setup_casts": [
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "phase_auras": [
+        [
+          806728,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806728 Endless Sands Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -21 + 1 = -20% per stack ($806728s1) on class mask word 1 131072 = Reverse Wound 572628 (CastingTimeIndex 19 = 2500 ms), DurationIndex 8 = 15000 ms, 5 stacks. 560541 Wonders of Time Effect[2] aura 42 -> 806728 on healing done (ProcChance 10, forced here by forced_roll 560541 as lot A2's AF3 recipe), and Effect[0] aura 216 +3% spell haste (BasePoints 2 + 1): Epoch 504575 is a setup cast in both phases; with the talent Reverse Wound casts 2500 x 0.8 / 1.03 = 1942 ms. read 2032 ms after the cast start: still casting without (2500 ms), done with it (1942 ms)."
+    },
+    {
+      "spell": 574309,
+      "name": "Unearthed Pools: Unmake still casting at 1610 ms",
+      "kind": "metric_delta",
+      "variant": "pools_cast_held",
+      "label_suffix": "pools_cast_held",
+      "quote": "Reduces the cast time of $?s804478[Artificer's Wand][Unmake] by $s2%",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1610,
+      "game_time": {
+        "after": [
+          1605,
+          1690
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "gate_spell": 574309,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "574309 Effect[1] aura 108 SPELLMOD_CASTING_TIME BasePoints -16 + 1 = -15% ($s2) on class mask word 0 32 / word 1 33554432 (Artificer's Wand, Unmake); the reference character does not know 804478, so the text names Unmake 574345 (CastingTimeIndex 5 = 2000 ms): 1700 ms. read 1610 ms after the cast start: still casting without (2000 ms), still casting with it (1700 ms)."
+    },
+    {
+      "spell": 574309,
+      "name": "Unearthed Pools: Unmake done by 1790 ms",
+      "kind": "metric_delta",
+      "variant": "pools_cast_ended",
+      "label_suffix": "pools_cast_ended",
+      "quote": "Reduces the cast time of $?s804478[Artificer's Wand][Unmake] by $s2%",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1790,
+      "game_time": {
+        "after": [
+          1785,
+          1870
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "gate_spell": 574309,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "574309 Effect[1] aura 108 SPELLMOD_CASTING_TIME BasePoints -16 + 1 = -15% ($s2) on class mask word 0 32 / word 1 33554432 (Artificer's Wand, Unmake); the reference character does not know 804478, so the text names Unmake 574345 (CastingTimeIndex 5 = 2000 ms): 1700 ms. read 1790 ms after the cast start: still casting without (2000 ms), done with it (1700 ms)."
+    },
+    {
+      "spell": 680808,
+      "name": "Life Cycles: Babify still casting at 1160 ms",
+      "kind": "metric_delta",
+      "variant": "babify_cast_held",
+      "label_suffix": "babify_cast_held",
+      "quote": "Reduces the cast time of your Babify by 0.25 sec",
+      "trigger_spell": 804461,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1160,
+      "game_time": {
+        "after": [
+          1155,
+          1240
+        ]
+      },
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "gate_spell": 680808,
+      "target_entry": 299,
+      "observe_source": "680808 Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -251 + 1 = -250 ms on Babify 804461 (CastingTimeIndex 16 = 1500 ms; only Humanoids and Beasts, so the target is creature 299, Young Wolf, a Beast, as the class file's Wand of Time crit_rate control). read 1160 ms after the cast start: still casting without (1500 ms), still casting with it (1250 ms)."
+    },
+    {
+      "spell": 680808,
+      "name": "Life Cycles: Babify done by 1340 ms",
+      "kind": "metric_delta",
+      "variant": "babify_cast_ended",
+      "label_suffix": "babify_cast_ended",
+      "quote": "Reduces the cast time of your Babify by 0.25 sec",
+      "trigger_spell": 804461,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1340,
+      "game_time": {
+        "after": [
+          1335,
+          1420
+        ]
+      },
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "gate_spell": 680808,
+      "target_entry": 299,
+      "observe_source": "680808 Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -251 + 1 = -250 ms on Babify 804461 (CastingTimeIndex 16 = 1500 ms; only Humanoids and Beasts, so the target is creature 299, Young Wolf, a Beast, as the class file's Wand of Time crit_rate control). read 1340 ms after the cast start: still casting without (1500 ms), done with it (1250 ms)."
+    },
+    {
+      "spell": 706053,
+      "name": "Improved Reverse Wound: Reverse Wound still casting at 2110 ms",
+      "kind": "metric_delta",
+      "variant": "rw_cast_held",
+      "label_suffix": "rw_cast_held",
+      "quote": "Reduces the cast time of Reverse Wound by $/1000;S1 sec.",
+      "trigger_spell": 572628,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2110,
+      "game_time": {
+        "after": [
+          2105,
+          2190
+        ]
+      },
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "gate_spell": 706053,
+      "observe_source": "706053 Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -301 + 1 = -300 ms on class mask word 1 131072 = Reverse Wound 572628 (rank 9, CastingTimeIndex 19 = 2500 ms, a heal at the caster). read 2110 ms after the cast start: still casting without (2500 ms), still casting with it (2200 ms)."
+    },
+    {
+      "spell": 706053,
+      "name": "Improved Reverse Wound: Reverse Wound done by 2290 ms",
+      "kind": "metric_delta",
+      "variant": "rw_cast_ended",
+      "label_suffix": "rw_cast_ended",
+      "quote": "Reduces the cast time of Reverse Wound by $/1000;S1 sec.",
+      "trigger_spell": 572628,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2290,
+      "game_time": {
+        "after": [
+          2285,
+          2370
+        ]
+      },
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "gate_spell": 706053,
+      "observe_source": "706053 Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -301 + 1 = -300 ms on class mask word 1 131072 = Reverse Wound 572628 (rank 9, CastingTimeIndex 19 = 2500 ms, a heal at the caster). read 2290 ms after the cast start: still casting without (2500 ms), done with it (2200 ms)."
+    },
+    {
+      "spell": 707656,
+      "name": "Maker of Realities: Epoch still casting at 1243 ms under Hasten",
+      "kind": "metric_delta",
+      "variant": "maker_cast_held",
+      "label_suffix": "maker_cast_held",
+      "quote": "Casting Hasten now also always reduces the cast time of your healing spells by an additional $712454s1%.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1243,
+      "game_time": {
+        "after": [
+          1238,
+          1323
+        ]
+      },
+      "expire_ms": 2167,
+      "void_on_cast_failure": true,
+      "gate_spell": 707656,
+      "setup_casts": [
+        801304
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 500,
+      "phase_auras": [
+        [
+          804488,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707656 Effect[0] aura 42 -> 712454 when Hasten 801304 is cast: aura 108 SPELLMOD_CASTING_TIME BasePoints -21 + 1 = -20% on class mask word 0 4 (Epoch), 12000 ms. Hasten (setup cast at the caster in both phases) gives +20% spell haste (Effect[2] aura 216 BasePoints 19 + 1): Epoch 2000 / 1.2 = 1667 ms without the talent, 2000 x 0.8 / 1.2 = 1333 ms with it (existing heal_cast_time readback 1666.67 / 1333.33). Sands of Time cleared before each phase. read 1243 ms after the cast start: still casting without (1667 ms), still casting with it (1333 ms)."
+    },
+    {
+      "spell": 707656,
+      "name": "Maker of Realities: Epoch done by 1423 ms under Hasten",
+      "kind": "metric_delta",
+      "variant": "maker_cast_ended",
+      "label_suffix": "maker_cast_ended",
+      "quote": "Casting Hasten now also always reduces the cast time of your healing spells by an additional $712454s1%.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1423,
+      "game_time": {
+        "after": [
+          1418,
+          1503
+        ]
+      },
+      "expire_ms": 2167,
+      "void_on_cast_failure": true,
+      "gate_spell": 707656,
+      "setup_casts": [
+        801304
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 500,
+      "phase_auras": [
+        [
+          804488,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707656 Effect[0] aura 42 -> 712454 when Hasten 801304 is cast: aura 108 SPELLMOD_CASTING_TIME BasePoints -21 + 1 = -20% on class mask word 0 4 (Epoch), 12000 ms. Hasten (setup cast at the caster in both phases) gives +20% spell haste (Effect[2] aura 216 BasePoints 19 + 1): Epoch 2000 / 1.2 = 1667 ms without the talent, 2000 x 0.8 / 1.2 = 1333 ms with it (existing heal_cast_time readback 1666.67 / 1333.33). Sands of Time cleared before each phase. read 1423 ms after the cast start: still casting without (1667 ms), done with it (1333 ms)."
+    },
+    {
+      "spell": 804488,
+      "name": "Sands of Time: Epoch still casting at 1510 ms with 1 stack",
+      "kind": "metric_delta",
+      "variant": "sands_cast_held",
+      "label_suffix": "sands_cast_held",
+      "quote": "Reduces the cast time of Epoch by $s1% for $d,",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1510,
+      "game_time": {
+        "after": [
+          1505,
+          1590
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        804488
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 100,
+      "phase_auras": [
+        [
+          804488,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        504575
+      ],
+      "after_setup_reads": [
+        {
+          "spell": 804488,
+          "expected": 1
+        }
+      ],
+      "observe_source": "Sands of Time 804488 (granted by each Epoch, 504575 Effect[1] -> 804488): Effect[0] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -21 + 1 = -20% ($s1) on class mask word 0 4 = Epoch 504575 (CastingTimeIndex 5 = 2000 ms), DurationIndex 1 = 10000 ms ($d). Own-cast contrast: Sands of Time is cleared before each phase; the after phase casts 804488 itself at the caster first (setup_only_after; instant, no global cooldown), and after_setup_reads checks the stack landed. The quote lives in 804488's tooltip, not in Epoch's, so the entry spell is 804488. The trigger Epoch starts 100 ms after the stack: 1600 ms. read 1510 ms after the cast start: still casting without (2000 ms), still casting with it (1600 ms)."
+    },
+    {
+      "spell": 804488,
+      "name": "Sands of Time: Epoch done by 1690 ms with 1 stack",
+      "kind": "metric_delta",
+      "variant": "sands_cast_ended",
+      "label_suffix": "sands_cast_ended",
+      "quote": "Reduces the cast time of Epoch by $s1% for $d,",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1690,
+      "game_time": {
+        "after": [
+          1685,
+          1770
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        804488
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 100,
+      "phase_auras": [
+        [
+          804488,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        504575
+      ],
+      "after_setup_reads": [
+        {
+          "spell": 804488,
+          "expected": 1
+        }
+      ],
+      "observe_source": "Sands of Time 804488 (granted by each Epoch, 504575 Effect[1] -> 804488): Effect[0] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -21 + 1 = -20% ($s1) on class mask word 0 4 = Epoch 504575 (CastingTimeIndex 5 = 2000 ms), DurationIndex 1 = 10000 ms ($d). Own-cast contrast: Sands of Time is cleared before each phase; the after phase casts 804488 itself at the caster first (setup_only_after; instant, no global cooldown), and after_setup_reads checks the stack landed. The quote lives in 804488's tooltip, not in Epoch's, so the entry spell is 804488. The trigger Epoch starts 100 ms after the stack: 1600 ms. read 1690 ms after the cast start: still casting without (2000 ms), done with it (1600 ms)."
+    },
+    {
+      "spell": 804488,
+      "name": "Sands of Time: the stack still shortens an Epoch 9.4 s after it was applied",
+      "kind": "metric_delta",
+      "variant": "sands_before_expiry",
+      "label_suffix": "sands_before_expiry",
+      "quote": "Reduces the cast time of Epoch by $s1% for $d,",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1690,
+      "game_time": {
+        "after": [
+          1685,
+          1770
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        804488
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 9400,
+      "phase_auras": [
+        [
+          804488,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        504575
+      ],
+      "after_setup_reads": [
+        {
+          "spell": 804488,
+          "expected": 1
+        }
+      ],
+      "observe_source": "Sands of Time 804488 (granted by each Epoch, 504575 Effect[1] -> 804488): Effect[0] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -21 + 1 = -20% ($s1) on class mask word 0 4 = Epoch 504575 (CastingTimeIndex 5 = 2000 ms), DurationIndex 1 = 10000 ms ($d). Own-cast contrast: Sands of Time is cleared before each phase; the after phase casts 804488 itself at the caster first (setup_only_after; instant, no global cooldown), and after_setup_reads checks the stack landed. The quote lives in 804488's tooltip, not in Epoch's, so the entry spell is 804488. The trigger starts 9400 ms after the stack: still reduced (done by 1690 ms); without the stack it casts 2000 ms (still casting)."
+    },
+    {
+      "spell": 804488,
+      "name": "Sands of Time: the stack is gone 10.6 s after it was applied",
+      "kind": "metric_delta",
+      "variant": "sands_expired",
+      "label_suffix": "sands_expired",
+      "quote": "Reduces the cast time of Epoch by $s1% for $d,",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1690,
+      "game_time": {
+        "after": [
+          1685,
+          1770
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        804488
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 10600,
+      "phase_auras": [
+        [
+          804488,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        504575
+      ],
+      "after_setup_reads": [
+        {
+          "spell": 804488,
+          "expected": 0
+        }
+      ],
+      "observe_source": "Sands of Time 804488 (granted by each Epoch, 504575 Effect[1] -> 804488): Effect[0] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -21 + 1 = -20% ($s1) on class mask word 0 4 = Epoch 504575 (CastingTimeIndex 5 = 2000 ms), DurationIndex 1 = 10000 ms ($d). Own-cast contrast: Sands of Time is cleared before each phase; the after phase casts 804488 itself at the caster first (setup_only_after; instant, no global cooldown), and after_setup_reads checks the stack landed. The quote lives in 804488's tooltip, not in Epoch's, so the entry spell is 804488. The trigger starts 10600 ms after the stack: the 10000 ms stack has expired, the trigger casts the full 2000 ms (still casting at 1690 ms) in both phases. after_setup_reads runs after the wait: the stack reads 0 at 10600 ms here and 1 at 9400 ms in sands_before_expiry."
+    },
+    {
+      "spell": 806292,
+      "name": "Aeon of Protection: Epoch still casting at 2410 ms",
+      "kind": "metric_delta",
+      "variant": "prot_cast_held",
+      "label_suffix": "prot_cast_held",
+      "quote": "Increases Epoch's cast time by $s2%,",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2410,
+      "game_time": {
+        "after": [
+          2405,
+          2490
+        ]
+      },
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "gate_spell": 806292,
+      "after_gate_cast": true,
+      "after_start_reads": [
+        {
+          "spell": 806292,
+          "expected": 1
+        }
+      ],
+      "learn": [
+        504575
+      ],
+      "phase_auras": [
+        [
+          804488,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806292 Effect[1] aura 108 SPELLMOD_CASTING_TIME BasePoints 24 + 1 = +25% ($s2) on Epoch 504575 (2000 ms): 2500 ms while Aeon of Protection is active (learned and cast at the start of the after phase); Sands of Time cleared before each phase. read 2410 ms after the cast start: done without (2000 ms), still casting with it (2500 ms)."
+    },
+    {
+      "spell": 806292,
+      "name": "Aeon of Protection: Epoch done by 2590 ms",
+      "kind": "metric_delta",
+      "variant": "prot_cast_ended",
+      "label_suffix": "prot_cast_ended",
+      "quote": "Increases Epoch's cast time by $s2%,",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2590,
+      "game_time": {
+        "after": [
+          2585,
+          2670
+        ]
+      },
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "gate_spell": 806292,
+      "after_gate_cast": true,
+      "after_start_reads": [
+        {
+          "spell": 806292,
+          "expected": 1
+        }
+      ],
+      "learn": [
+        504575
+      ],
+      "phase_auras": [
+        [
+          804488,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806292 Effect[1] aura 108 SPELLMOD_CASTING_TIME BasePoints 24 + 1 = +25% ($s2) on Epoch 504575 (2000 ms): 2500 ms while Aeon of Protection is active (learned and cast at the start of the after phase); Sands of Time cleared before each phase. read 2590 ms after the cast start: done without (2000 ms), done with it (2500 ms)."
+    },
+    {
+      "spell": 806728,
+      "name": "Endless Sands (Epoch): Reverse Wound still casting at 1910 ms",
+      "kind": "metric_delta",
+      "variant": "es_epoch_cast_held",
+      "label_suffix": "es_epoch_cast_held",
+      "quote": "Cast time of your next Reverse Wounds within $806728d is reduced by $806728s1%,",
+      "trigger_spell": 572628,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1910,
+      "game_time": {
+        "after": [
+          1905,
+          1990
+        ]
+      },
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "gate_spell": 806338,
+      "setup_casts": [
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "phase_auras": [
+        [
+          806728,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806728 Endless Sands Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -21 + 1 = -20% per stack ($806728s1) on class mask word 1 131072 = Reverse Wound 572628 (CastingTimeIndex 19 = 2500 ms), DurationIndex 8 = 15000 ms, 5 stacks. 806338 grants one stack per real Epoch cast (existing epoch_grant_1): Epoch 504575 is a setup cast in both phases, the passive learned between them: 2000 ms with 1 stack. read 1910 ms after the cast start: still casting without (2500 ms), still casting with it (2000 ms)."
+    },
+    {
+      "spell": 806728,
+      "name": "Endless Sands (Epoch): Reverse Wound done by 2090 ms",
+      "kind": "metric_delta",
+      "variant": "es_epoch_cast_ended",
+      "label_suffix": "es_epoch_cast_ended",
+      "quote": "Cast time of your next Reverse Wounds within $806728d is reduced by $806728s1%,",
+      "trigger_spell": 572628,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2090,
+      "game_time": {
+        "after": [
+          2085,
+          2170
+        ]
+      },
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "gate_spell": 806338,
+      "setup_casts": [
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "phase_auras": [
+        [
+          806728,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806728 Endless Sands Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -21 + 1 = -20% per stack ($806728s1) on class mask word 1 131072 = Reverse Wound 572628 (CastingTimeIndex 19 = 2500 ms), DurationIndex 8 = 15000 ms, 5 stacks. 806338 grants one stack per real Epoch cast (existing epoch_grant_1): Epoch 504575 is a setup cast in both phases, the passive learned between them: 2000 ms with 1 stack. read 2090 ms after the cast start: still casting without (2500 ms), done with it (2000 ms)."
+    },
+    {
+      "spell": 806728,
+      "name": "Bronze Timeways: Reverse Wound still casting at 1410 ms",
+      "kind": "metric_delta",
+      "variant": "es_ctm_cast_held",
+      "label_suffix": "es_ctm_cast_held",
+      "quote": "Cast time of your next Reverse Wounds within $806728d is reduced by $806728s1%,",
+      "trigger_spell": 572628,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1410,
+      "game_time": {
+        "after": [
+          1405,
+          1490
+        ]
+      },
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "gate_spell": 807309,
+      "setup_casts": [
+        572360
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "phase_auras": [
+        [
+          806728,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806728 Endless Sands Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -21 + 1 = -20% per stack ($806728s1) on class mask word 1 131072 = Reverse Wound 572628 (CastingTimeIndex 19 = 2500 ms), DurationIndex 8 = 15000 ms, 5 stacks. 807309 grants two stacks per Correct the Mistake cast (lane F13, existing stacks_0_allies): Correct the Mistake 572360 (2500 ms) is a setup cast in both phases: 2500 x (1 - 0.40) = 1500 ms with 2 stacks. read 1410 ms after the cast start: still casting without (2500 ms), still casting with it (1500 ms)."
+    },
+    {
+      "spell": 806728,
+      "name": "Bronze Timeways: Reverse Wound done by 1590 ms",
+      "kind": "metric_delta",
+      "variant": "es_ctm_cast_ended",
+      "label_suffix": "es_ctm_cast_ended",
+      "quote": "Cast time of your next Reverse Wounds within $806728d is reduced by $806728s1%,",
+      "trigger_spell": 572628,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1590,
+      "game_time": {
+        "after": [
+          1585,
+          1670
+        ]
+      },
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "gate_spell": 807309,
+      "setup_casts": [
+        572360
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "phase_auras": [
+        [
+          806728,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806728 Endless Sands Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -21 + 1 = -20% per stack ($806728s1) on class mask word 1 131072 = Reverse Wound 572628 (CastingTimeIndex 19 = 2500 ms), DurationIndex 8 = 15000 ms, 5 stacks. 807309 grants two stacks per Correct the Mistake cast (lane F13, existing stacks_0_allies): Correct the Mistake 572360 (2500 ms) is a setup cast in both phases: 2500 x (1 - 0.40) = 1500 ms with 2 stacks. read 1590 ms after the cast start: still casting without (2500 ms), done with it (1500 ms)."
+    },
+    {
+      "spell": 806291,
+      "name": "Aeon of Resilience: Epoch spends 25% less mana",
+      "kind": "metric_delta",
+      "variant": "res_cost",
+      "label_suffix": "res_cost",
+      "quote": "and it's mana cost by $s3%",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1129,
+      "expected": 1191,
+      "tolerance": 1,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Epoch 504575 ManaCostPercentage 18: 18% of 1376 = 247.68, an integer cost of 247 (1129 left). 806291 Effect[2] aura 108 SPELLMOD_COST (misc 14) BasePoints -26 + 1 = -25% ($s3) on class mask word 0 4 = Epoch: 185.25, so 185 (1191 left); tolerance 1 covers the rounding of both values. The Aeon is cast for real at the start of the after phase (after_gate_cast, its own 12% cost is undone by the mana reset that follows); the read is 2300 ms after the Epoch cast start (2000 ms without, 1500 ms with the Aeon).",
+      "gate_spell": 806291,
+      "after_gate_cast": true,
+      "after_start_reads": [
+        {
+          "spell": 806291,
+          "expected": 1
+        }
+      ],
+      "phase_auras": [
+        [
+          804488,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 574309,
+      "name": "Unearthed Pools: Hasten (instant) spends 10% less mana",
+      "kind": "metric_delta",
+      "variant": "pools_instant_spent",
+      "label_suffix": "pools_instant_spent",
+      "quote": "and reduces the mana cost of your instant spells by $s1%.",
+      "trigger_spell": 801304,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1143,
+      "expected": 1167,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Hasten 801304 is instant (CastingTimeIndex 1) with ManaCostPercentage 17: 233.92, cost 233 (1143 left). 574309 Effect[0] aura 357 BasePoints 9 + 1 = 10% ($s1) on instant spells: 209.7, so 209 or 210 (1167 or 1166 left; tolerance 1). Hasten's 90 s cooldown is reset before each cast.",
+      "gate_spell": 574309
+    },
+    {
+      "spell": 574312,
+      "name": "Infinite Guard: Temporal Resilience spends 50% less mana",
+      "kind": "metric_delta",
+      "variant": "guard_spent_536263",
+      "label_suffix": "guard_spent_536263",
+      "quote": "and reduces their mana costs by $s2%.",
+      "trigger_spell": 536263,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1046,
+      "expected": 1211,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Temporal Resilience 536263 (instant self buff, class mask word 2 67108864) ManaCostPercentage 24: 330.24, cost 330 (1046 left). 574312 Effect[1] aura 108 SPELLMOD_COST BasePoints -51 + 1 = -50% ($s2) on class mask word 2 67108864: 165 (1211 left).",
+      "gate_spell": 574312
+    },
+    {
+      "spell": 574312,
+      "name": "Infinite Guard: Temporal Swiftness spends 50% less mana",
+      "kind": "metric_delta",
+      "variant": "guard_spent_680390",
+      "label_suffix": "guard_spent_680390",
+      "quote": "and reduces their mana costs by $s2%.",
+      "trigger_spell": 680390,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1046,
+      "expected": 1211,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Temporal Swiftness 680390 (instant self buff, class mask word 2 67108864) ManaCostPercentage 24: 330.24, cost 330 (1046 left). 574312 Effect[1] aura 108 SPELLMOD_COST BasePoints -51 + 1 = -50% ($s2) on class mask word 2 67108864: 165 (1211 left).",
+      "gate_spell": 574312
+    },
+    {
+      "spell": 574312,
+      "name": "Infinite Guard: Temporal Restoration spends 50% less mana",
+      "kind": "metric_delta",
+      "variant": "guard_spent_680456",
+      "label_suffix": "guard_spent_680456",
+      "quote": "and reduces their mana costs by $s2%.",
+      "trigger_spell": 680456,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1046,
+      "expected": 1211,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Temporal Restoration 680456 (instant self buff, class mask word 2 67108864) ManaCostPercentage 24: 330.24, cost 330 (1046 left). 574312 Effect[1] aura 108 SPELLMOD_COST BasePoints -51 + 1 = -50% ($s2) on class mask word 2 67108864: 165 (1211 left).",
+      "gate_spell": 574312
+    },
+    {
+      "spell": 680808,
+      "name": "Life Cycles: Babify spends 15% less mana",
+      "kind": "metric_delta",
+      "variant": "babify_spent",
+      "label_suffix": "babify_spent",
+      "quote": "and its mana cost by $s2%.",
+      "trigger_spell": 804461,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1118,
+      "expected": 1157,
+      "tolerance": 1,
+      "wait_ms": 1800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Babify 804461 ManaCost 25 + ManaCostPercentage 17 of 1376 (233.9) = 258 (1118 left). 680808 Effect[1] aura 108 SPELLMOD_COST BasePoints -16 + 1 = -15% ($s2) on class mask word 0 2097152 = Babify: 258 x 0.85 = 219.3, so 219 (1157 left; tolerance 1). Babify only works on Humanoids and Beasts: the target is creature 299, Young Wolf, a Beast (the class file's Wand of Time crit_rate control). Read 1800 ms after the cast start (1500 ms without, 1250 ms with the talent).",
+      "gate_spell": 680808,
+      "target_entry": 299
+    },
+    {
+      "spell": 680946,
+      "name": "Paradox: Unmake after Melt Reality spends no mana",
+      "kind": "metric_delta",
+      "variant": "paradox_spent",
+      "label_suffix": "paradox_spent",
+      "quote": "and cost $680947s1% less mana.",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 895,
+      "expected": 1060,
+      "tolerance": 1,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Melt Reality 572835 (ManaCostPercentage 23: 316) is a setup cast at the dummy in both phases, then Unmake 574345 (ManaCostPercentage 12: 165, 2000 ms cast). 680946 Effect[0] aura 42 -> 680947 (6000 ms) on the Melt Reality cast: Effect[0] aura 108 SPELLMOD_COST BasePoints -101 + 1 = -100% ($680947s1) and Effect[1] SPELLMOD_CASTING_TIME -100% on class mask word 1 33554432 = Unmake. Without the talent 316 + 165 are spent (895 left), with it 316 + 0 (1060 left). The setup cast's own cost is part of both reads (no refill for a cost claim). Penetration aura 823764 on the caster as the existing pd_cost fixture.",
+      "gate_spell": 680946,
+      "setup_casts": [
+        572835
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 2700,
+      "learn": [
+        572835
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 706131,
+      "name": "Timeless: Unmake spends 3% less mana with 1 Endless Sands stack",
+      "kind": "metric_delta",
+      "variant": "timeless_spent_1",
+      "label_suffix": "timeless_spent_1",
+      "quote": "While Endless Sands is active, the mana costs of your spells and abilities is reduced by $s1% per stack.",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1211,
+      "expected": 1216,
+      "tolerance": 1,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Unmake 574345 ManaCostPercentage 12: 165 (1211 left). Endless Sands 806728 (set to 1 stack at the start of each phase, after the learn) Effect[1] aura 72 school mask 127 BasePoints -1 + 1 = 0 by itself; 706131 Effect[0] aura 107 SPELLMOD_EFFECT2 (misc 12) BasePoints -4 + 1 = -3 ($s1) on class mask word 2 8388608 = Endless Sands: -3% per stack, 3% with 1: 165 x 0.97 = 160.05, so 160 (1216 left; tolerance 1). Without the talent Endless Sands takes nothing off.",
+      "gate_spell": 706131,
+      "phase_auras": [
+        [
+          806728,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 706131,
+      "name": "Timeless: Unmake spends 9% less mana with 3 Endless Sands stacks",
+      "kind": "metric_delta",
+      "variant": "timeless_spent_3",
+      "label_suffix": "timeless_spent_3",
+      "quote": "While Endless Sands is active, the mana costs of your spells and abilities is reduced by $s1% per stack.",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1211,
+      "expected": 1226,
+      "tolerance": 1,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Unmake 574345 ManaCostPercentage 12: 165 (1211 left). Endless Sands 806728 (set to 3 stacks at the start of each phase, after the learn) Effect[1] aura 72 school mask 127 BasePoints -1 + 1 = 0 by itself; 706131 Effect[0] aura 107 SPELLMOD_EFFECT2 (misc 12) BasePoints -4 + 1 = -3 ($s1) on class mask word 2 8388608 = Endless Sands: -3% per stack, 9% with 3: 165 x 0.91 = 150.15, so 150 (1226 left; tolerance 1). Without the talent Endless Sands takes nothing off.",
+      "gate_spell": 706131,
+      "phase_auras": [
+        [
+          806728,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 706131,
+      "name": "Timeless: Unmake spends 15% less mana with 5 Endless Sands stacks",
+      "kind": "metric_delta",
+      "variant": "timeless_spent_5",
+      "label_suffix": "timeless_spent_5",
+      "quote": "While Endless Sands is active, the mana costs of your spells and abilities is reduced by $s1% per stack.",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1211,
+      "expected": 1236,
+      "tolerance": 1,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Unmake 574345 ManaCostPercentage 12: 165 (1211 left). Endless Sands 806728 (set to 5 stacks at the start of each phase, after the learn) Effect[1] aura 72 school mask 127 BasePoints -1 + 1 = 0 by itself; 706131 Effect[0] aura 107 SPELLMOD_EFFECT2 (misc 12) BasePoints -4 + 1 = -3 ($s1) on class mask word 2 8388608 = Endless Sands: -3% per stack, 15% with 5: 165 x 0.85 = 140.25, so 140 (1236 left; tolerance 1). Without the talent Endless Sands takes nothing off.",
+      "gate_spell": 706131,
+      "phase_auras": [
+        [
+          806728,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707556,
+      "name": "Warpstriker rank 1: Unmake spends 5% less mana",
+      "kind": "metric_delta",
+      "variant": "warp_spent_r1",
+      "label_suffix": "warp_spent_r1",
+      "quote": "Reduces the cost of your spells by $s2%",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1211,
+      "expected": 1220,
+      "tolerance": 1,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Unmake 574345 ManaCostPercentage 12: 165 (1211 left). 707556 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT school mask 127 BasePoints -6 + 1 = -5% ($s2): 156.75, so 156 or 157 (1220 or 1219 left; tolerance 1).",
+      "gate_spell": 707556,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707830,
+      "name": "Warpstriker rank 2: Unmake spends 10% less mana",
+      "kind": "metric_delta",
+      "variant": "warp_spent_r2",
+      "label_suffix": "warp_spent_r2",
+      "quote": "Reduces the cost of your spells by $s2%",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1211,
+      "expected": 1228,
+      "tolerance": 1,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Unmake 574345 ManaCostPercentage 12: 165 (1211 left). 707830 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT school mask 127 BasePoints -11 + 1 = -10% ($s2): 148.50, so 148 or 149 (1228 or 1227 left; tolerance 1).",
+      "gate_spell": 707830,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 804490,
+      "name": "Roll Back: a second use within 5 s spends 50% more mana",
+      "kind": "metric_delta",
+      "variant": "rollback_second",
+      "label_suffix": "rollback_second",
+      "quote": "Subsequent uses increases the mana cost of this ability by $807771s1% for $807771d.",
+      "trigger_spell": 804490,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1074,
+      "expected": 620,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Roll Back 804490 ManaCostPercentage 22: 302.72, cost 302 (instant, global cooldown 1500 ms, no cooldown). Each real Roll Back casts 807771 on the caster (+50% Roll Back cost, Effect[0] aura 108 SPELLMOD_COST BasePoints 49 + 1 on class mask word 0 1 = Roll Back, DurationIndex 28 = 5000 ms). Own-cast contrast: the after phase casts Roll Back once first (setup_only_after), then the trigger Roll Back. The caster carries Corruption 172, Shadow Word: Pain 589 and Curse of Agony 980 at each phase start (the existing newest_first fixture) so each Roll Back has a harmful effect to remove; 807771 is cleared at each phase start. The setup cast's own 302 is part of the after read (no refill for a cost claim). Second use 1600 ms after the first: 302 x 1.5 = 453; 1376 - 302 - 453 = 621 (619 to 621 across the integer rounding of 302.72 and 453; expected 620, tolerance 1). A second use at the plain cost would leave 772.",
+      "setup_casts": [
+        804490
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          172,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          589,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          980,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807771,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 804490,
+      "name": "Roll Back: the increase still applies 4.4 s after the first use",
+      "kind": "metric_delta",
+      "variant": "rollback_held",
+      "label_suffix": "rollback_held",
+      "quote": "Subsequent uses increases the mana cost of this ability by $807771s1% for $807771d.",
+      "trigger_spell": 804490,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1074,
+      "expected": 620,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Roll Back 804490 ManaCostPercentage 22: 302.72, cost 302 (instant, global cooldown 1500 ms, no cooldown). Each real Roll Back casts 807771 on the caster (+50% Roll Back cost, Effect[0] aura 108 SPELLMOD_COST BasePoints 49 + 1 on class mask word 0 1 = Roll Back, DurationIndex 28 = 5000 ms). Own-cast contrast: the after phase casts Roll Back once first (setup_only_after), then the trigger Roll Back. The caster carries Corruption 172, Shadow Word: Pain 589 and Curse of Agony 980 at each phase start (the existing newest_first fixture) so each Roll Back has a harmful effect to remove; 807771 is cleared at each phase start. The setup cast's own 302 is part of the after read (no refill for a cost claim). Second use 4400 ms after the first (807771 lasts 5000 ms): still 453, 620 +/- 1 left.",
+      "setup_casts": [
+        804490
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 4400,
+      "phase_auras": [
+        [
+          172,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          589,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          980,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807771,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 804490,
+      "name": "Roll Back: the increase is gone 5.6 s after the first use",
+      "kind": "metric_delta",
+      "variant": "rollback_expired",
+      "label_suffix": "rollback_expired",
+      "quote": "Subsequent uses increases the mana cost of this ability by $807771s1% for $807771d.",
+      "trigger_spell": 804490,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1074,
+      "expected": 771,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Roll Back 804490 ManaCostPercentage 22: 302.72, cost 302 (instant, global cooldown 1500 ms, no cooldown). Each real Roll Back casts 807771 on the caster (+50% Roll Back cost, Effect[0] aura 108 SPELLMOD_COST BasePoints 49 + 1 on class mask word 0 1 = Roll Back, DurationIndex 28 = 5000 ms). Own-cast contrast: the after phase casts Roll Back once first (setup_only_after), then the trigger Roll Back. The caster carries Corruption 172, Shadow Word: Pain 589 and Curse of Agony 980 at each phase start (the existing newest_first fixture) so each Roll Back has a harmful effect to remove; 807771 is cleared at each phase start. The setup cast's own 302 is part of the after read (no refill for a cost claim). Second use 5600 ms after the first: 807771 has expired, the plain 302 is spent again: 1376 - 302 - 302 = 772 (770 to 772 across rounding; expected 771, tolerance 1).",
+      "setup_casts": [
+        804490
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 5600,
+      "phase_auras": [
+        [
+          172,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          589,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          980,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807771,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806293,
+      "name": "Aeon of Oblivion: Epoch spends 25% less mana",
+      "kind": "metric_delta",
+      "variant": "obl_cost",
+      "label_suffix": "obl_cost",
+      "quote": "Reduces Epoch's mana cost by $s1%",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1129,
+      "expected": 1191,
+      "tolerance": 1,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's casts (cast_power); the caster's mana is read after the casts. Epoch 504575 ManaCostPercentage 18 = 247 (1129 left). 806293 Effect[0] aura 108 SPELLMOD_COST BasePoints -26 + 1 = -25% ($s1) on Epoch: 185 (1191 left), tolerance 1 for rounding. Aeon of Oblivion is cast for real at the start of the after phase; read 2300 ms after the Epoch cast start.",
+      "gate_spell": 806293,
+      "after_gate_cast": true,
+      "after_start_reads": [
+        {
+          "spell": 806293,
+          "expected": 1
+        }
+      ],
+      "phase_auras": [
+        [
+          804488,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806291,
+      "name": "Aeon of Resilience: Epoch on an ally with Accelerated Recovery bounces it to one other nearby ally",
+      "kind": "metric_delta",
+      "variant": "res_bounce",
+      "label_suffix": "res_bounce",
+      "quote": "and Epoch causes an active Accelerated Recovery on the target to bounce to another nearby ally.",
+      "trigger_spell": 504575,
+      "gate_spell": 806291,
+      "gate_timing": "start",
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "learn": [
+        806291
+      ],
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0,
+        "ally3": 4.5
+      },
+      "after_auras": [
+        [
+          806291,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 504575,
+        "target": "ally"
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 3,
+        "ally_auras": [
+          [
+            501777,
+            1,
+            "ally",
+            "caster"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2",
+              "ally3"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 501777,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "560373 (Resilience, the Aeon's carrier) tooltip: Accelerated Recovery bounces to 1 more target, radius index 9 = 20 yd: exactly one of the two other grouped allies 1-1.5 yd from the healed ally holds the caster's Accelerated Recovery after the Epoch with the Aeon, none without it"
+          }
+        ]
+      },
+      "observe_source": "806291 text: Epoch causes an active Accelerated Recovery on the target to bounce to another nearby ally; the Aeon aura is set in the after phase only (gate_timing start), Accelerated Recovery 501777 (rank 7, chain 800857) set on the primary ally by the caster in both phases, one Epoch 504575 (2000 ms cast) at it; the main read is the Epoch heal on the primary ally (one per phase, cumulative), the claim is the ally arm."
     }
   ],
   "player_observations": [],
