@@ -11,7 +11,8 @@ stacks 11518 and 13518 ms after the second cast started, where an aura of 12000 
 Stock `Aura::ModStackAmount` refreshes the timers of any stackable aura that gains a stack, and no script named
 806410 or 806409. No DBC field carries the sentence (48 descriptions hold it with unrelated attribute sets), so live
 scripted it per spell. The aura is not logged, so live logs cannot decide; the tooltip stands. The server already
-does the same for Earthshaping 680441 (`AscensionCompat.cpp`) and Flamecasting 804301 (`AscensionPyromancer.cpp`).
+does the same for Earthshaping 680441 (`AscensionCompat.cpp`) and Flamecasting 804301
+(`AscensionPyromancerAbilities.cpp`).
 
 ## Options
 

@@ -32,7 +32,8 @@ pending when the buff is held; `ConsumeElectrocutioner` removes 804592 at the fi
 ## Consequences
 
 - The buff is present through the launch phase and still used up by the cast; a buff granted by the same hit
-  survives. The Never Strikes Twice? recast is triggered after the removal and gets no +20%.
+  survives. The Never Strikes Twice? recast is cast before the removal (F-15, `405e17dc2f`, after this ADR's
+  change) and takes the same +20%; see ADR 0015.
 - Scenario `stormbringer-fast-as-lightning` gained a landed-hit step: 8 real 804592 + Electrocute casts per arm,
   ratio 1.1965 in a 1.14..1.26 band. The class file's `570057 electrocute_dmg` (hit_ratio 1.20) proves the same.
   `stormbringer-electrocutioner-consumed` and `stormbringer-electrocutioner-reset-keeps-gcd` stay green. Commit
