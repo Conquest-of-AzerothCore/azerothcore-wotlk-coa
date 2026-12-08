@@ -19898,6 +19898,286 @@
       "before_expected": 0,
       "expected": 0,
       "observe_source": "532751 Effect[0] APPLY_AREA_AURA_ENEMY radius index 10 = 30 yd (SpellRadius.dbc, read by M-11-3). Control: zaps 532753 on the dummy 34 yd from the caster by 2500 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572310,
+      "quote": "Increases the damage of Stormflow by $s2%.",
+      "name": "Shockingly Powerful 572310 (Stormflow damage +50 percent)",
+      "variant": "stormflow_total",
+      "label_suffix": "stormflow_total",
+      "trigger_spell": 572866,
+      "gate_spell": 572310,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy",
+        "critical": false
+      },
+      "tolerance": 1300,
+      "before_expected": 45360,
+      "expected": 113400,
+      "wait_ms": 9600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572310 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 22 (SPELLMOD_DOT), BasePoints 49 + DieSides 1 = +50% ($s2), mask word 4 65536 = Stormflow. Eight Stormflow ticks at +20000 spell power (damage_sp_total of 572866 read 45360 in lane F round 7): the after read is cumulative: 45360 before the talent  plus 45360 x 1.5 = 68040 with it = 113400 ."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807196,
+      "quote": "Increases the damage of Torrential Wrath and Stormflow by $s1%.",
+      "name": "Torrential Rage 807196 (Stormflow damage +15 percent)",
+      "variant": "stormflow_total",
+      "label_suffix": "stormflow_total",
+      "trigger_spell": 572866,
+      "gate_spell": 807196,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy",
+        "critical": false
+      },
+      "tolerance": 1300,
+      "before_expected": 45360,
+      "expected": 97524,
+      "wait_ms": 9600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807196 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 22 (SPELLMOD_DOT), BasePoints 14 + DieSides 1 = +15% ($s1), mask word 4 65536 = Stormflow. Eight Stormflow ticks at +20000 spell power read 45360 without it (lane F round 7), the after read is cumulative: 45360 + 45360 x 1.15 = 97524 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807884,
+      "quote": "Increases the damage of Torrential Wrath and Stormflow by $s1%.",
+      "name": "Torrential Rage 807884 (Stormflow damage +30 percent)",
+      "variant": "stormflow_total",
+      "label_suffix": "stormflow_total",
+      "trigger_spell": 572866,
+      "gate_spell": 807884,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572866,
+        "target": "dummy",
+        "critical": false
+      },
+      "tolerance": 1300,
+      "before_expected": 45360,
+      "expected": 104328,
+      "wait_ms": 9600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807884 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 22 (SPELLMOD_DOT), BasePoints 29 + DieSides 1 = +30% ($s1), mask word 4 65536 = Stormflow. Eight Stormflow ticks at +20000 spell power read 45360 without it (lane F round 7), the after read is cumulative: 45360 + 45360 x 1.3 = 104328 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 400,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 524954,
+      "gate_spell": 524954,
+      "name": "Static Electricity (the dissipating elemental cuts the Drown cooldown by exactly 2000 ms)",
+      "variant": "refund_amount",
+      "label_suffix": "refund_amount",
+      "quote": "When an Electrified Water Elemental dissipates, the cooldown of your Drown is reduced by $/1000;573442S1 sec.",
+      "setup_casts": [
+        572764
+      ],
+      "setup_wait_ms": 2000,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572764
+      },
+      "before_expected": 33500,
+      "expected": 31500,
+      "wait_ms": 24500,
+      "observe_source": "573442 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms on Drown (CategoryRecoveryTime 60000). Drown is cast 2000 ms before the forced-critical Torrential Wrath and read 24500 ms after the cast: 60000 - 2000 - 24500 = 33500 ms left without the talent (before), 31500 ms with it once the elemental has dissipated (cut of 2000 ms); tolerance 400 excludes the 0 and 4000 ms cuts.",
+      "trigger_spell": 503359,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 400,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 573436,
+      "gate_spell": 573436,
+      "name": "Electrified Waters (the dissipating elemental cuts the Drown cooldown by exactly 2000 ms)",
+      "variant": "refund_amount",
+      "label_suffix": "refund_amount",
+      "quote": "When an Electrified Water Elemental dissipates, the cooldown of your Drown is reduced by $/1000;573442S1 sec.",
+      "setup_casts": [
+        572764
+      ],
+      "setup_wait_ms": 2000,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572764
+      },
+      "before_expected": 33500,
+      "expected": 31500,
+      "wait_ms": 24500,
+      "observe_source": "573442 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms on Drown (CategoryRecoveryTime 60000). Drown is cast 2000 ms before the forced-critical Torrential Wrath and read 24500 ms after the cast: 60000 - 2000 - 24500 = 33500 ms left without the talent (before), 31500 ms with it once the elemental has dissipated (cut of 2000 ms); tolerance 400 excludes the 0 and 4000 ms cuts.",
+      "trigger_spell": 503359,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
