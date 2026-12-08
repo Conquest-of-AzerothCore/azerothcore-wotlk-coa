@@ -275,64 +275,6 @@
   "stack": [],
   "behaviours": [
     {
-      "spell": 92119,
-      "name": "Aeon of Resilience (shared cooldown read on Aeon of Renewal)",
-      "kind": "metric_delta",
-      "variant": "shared_cooldown",
-      "label_suffix": "shared_cooldown",
-      "quote": "@ext:Shares a cooldown with other Aeon spells.:ext@",
-      "trigger_spell": 806291,
-      "learn": [
-        806291,
-        806290
-      ],
-      "target": "caster",
-      "cast_in_before": false,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "cast_power": 1376,
-      "metric": "cooldown_ms",
-      "fields": {
-        "spell": 806290
-      },
-      "before_expected": 0,
-      "expected": 4500,
-      "tolerance": 1000,
-      "void_on_cast_failure": true,
-      "observe_source": "806291 (Aeon of Resilience) and 806290 (Aeon of Renewal) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). One cast of 806291, then 806290, never cast, is read 500 ms later: 0 before, 5000 less the elapsed time after."
-    },
-    {
-      "spell": 92119,
-      "name": "Aeon of Resilience (Aeon of Renewal refused after the cast)",
-      "kind": "metric_delta",
-      "variant": "shared_refused",
-      "label_suffix": "shared_refused",
-      "quote": "@ext:Shares a cooldown with other Aeon spells.:ext@",
-      "trigger_spell": 806290,
-      "learn": [
-        806291,
-        806290
-      ],
-      "target": "caster",
-      "cast_power": 1376,
-      "metric": "cast_failure",
-      "fields": {
-        "spell": 806290
-      },
-      "before_expected": 0,
-      "expected": 67,
-      "tolerance": 0,
-      "setup_casts": [
-        806291
-      ],
-      "setup_target": "caster",
-      "setup_only_after": true,
-      "setup_wait_ms": 1600,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "observe_source": "806291 (Aeon of Resilience) and 806290 (Aeon of Renewal) both carry Category 68 with CategoryRecoveryTime 5000 (Spell.dbc). Without a cast of 806291 the cast of 806290 goes through (0, the control); 806291 is cast for real and 1600 ms later 806290 is refused with SPELL_FAILED_NOT_READY (67), the shared Category 68 cooldown."
-    },
-    {
       "spell": 806291,
       "name": "Aeon of Resilience (shared cooldown read on Aeon of Renewal)",
       "kind": "metric_delta",
@@ -949,6 +891,84 @@
       "expire_ms": 16000,
       "void_on_cast_failure": true,
       "observe_source": "706249 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 570152 Effect[0] aura 118 MOD_HEALING_PCT BasePoints 5 + 1 = +6% on SchoolMask 127 (Spell.dbc). spell_healing_taken reads the incoming bonus of a heal of 1000: 1000 before the talent, 1060 with the talent after one real Accelerated Recovery at the caster."
+    },
+    {
+      "spell": 92119,
+      "name": "Aeon of Resilience (the passive teaches the Aeon)",
+      "kind": "metric_delta",
+      "variant": "teaches",
+      "label_suffix": "teaches",
+      "quote": "Teaches you Aeon of Resilience.",
+      "trigger_spell": 504575,
+      "gate_spell": 92119,
+      "specialization": 31,
+      "unlearn_after_specialization": [
+        92119,
+        806291
+      ],
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 806291
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "92119 tooltip 'Teaches you Aeon of Resilience.' with the link @s:806291:0@; Aeon of Resilience 806291 is the castable Aeon (Category 68). AscensionTaughtAbilityData.h row {22, 31, 10, 92119, 806291}: SynchronizeTaughtAbilities teaches 806291 when specialization 31 is active, level 10 is reached and 92119 is known. The caster switches to specialization 31, knows_spell of 806291 is read before and after the passive 92119 is learned."
+    },
+    {
+      "spell": 520042,
+      "name": "Keep Accelerating (Accelerated Recovery also lands on one nearby grouped ally)",
+      "kind": "metric_delta",
+      "variant": "spread",
+      "label_suffix": "spread",
+      "quote": "Your Accelerated Recovery now also applies to a nearby target.",
+      "trigger_spell": 501777,
+      "gate_spell": 520042,
+      "target": "caster",
+      "cast_power": 1376,
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0,
+        "ally3": 4.5
+      },
+      "ally_arm": {
+        "allies": 3,
+        "arms": [
+          {
+            "actors": [
+              "ally",
+              "ally2",
+              "ally3"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 501777,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Keep Accelerating 520118 MaxAffectedTargets 1: exactly one of the three grouped allies holds the caster's Accelerated Recovery after the talent, none before it"
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 501777,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "520042 Effect[0] aura 42 with TriggerSpell 520118 (Spread aura effect 169, MaxAffectedTargets 1, radius index 23 = 40 yd). Accelerated Recovery 501777 is cast at the caster with three grouped allies 3 to 4.5 yd away: the caster holds it in both phases and, after the talent, exactly one ally holds the caster's copy (the sum over the three allies is 0 before and 1 after)."
     }
   ],
   "player_observations": [],
