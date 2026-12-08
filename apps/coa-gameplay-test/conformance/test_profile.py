@@ -703,5 +703,45 @@ class FormBeforePowerTest(unittest.TestCase):
                              ['set_aura', 'set_power', 'reset_cooldown', 'cast'])
 
 
+
+class ClassFileAmongTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.first = Path(folder.name) / 'first.json'
+        self.second = Path(folder.name) / 'second.json'
+        self.first.write_text(json.dumps({'class_id': 91, 'spells': [1, 2]}), encoding='utf-8')
+        self.second.write_text(json.dumps({'class_id': 92, 'spells': [3]}), encoding='utf-8')
+
+    def test_a_repeated_load_parses_each_unchanged_file_once(self):
+        with mock.patch('profile.json.loads', wraps=json.loads) as loads:
+            for _ in range(3):
+                self.assertEqual(class_file_among([self.first, self.second], 92), {'class_id': 92, 'spells': [3]})
+        self.assertEqual(loads.call_count, 2)
+
+    def test_every_load_returns_its_own_copy(self):
+        loaded = class_file_among([self.first], 91)
+        loaded['spells'].append(99)
+        loaded['added'] = True
+        self.assertEqual(class_file_among([self.first], 91), {'class_id': 91, 'spells': [1, 2]})
+        self.assertIsNot(class_file_among([self.first], 91), class_file_among([self.first], 91))
+
+    def test_a_rewritten_file_is_parsed_again(self):
+        self.assertEqual(class_file_among([self.first], 91)['spells'], [1, 2])
+        self.first.write_text(json.dumps({'class_id': 91, 'spells': [7, 8]}), encoding='utf-8')
+        self.assertEqual(class_file_among([self.first], 91)['spells'], [7, 8])
+        self.first.write_text(json.dumps({'class_id': 93, 'spells': [7, 8]}), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'No class file for class 91'):
+            class_file_among([self.first], 91)
+
+    def test_the_first_listed_file_of_the_class_wins_and_checks_still_run(self):
+        self.second.write_text(json.dumps({'class_id': 91, 'spells': [4]}), encoding='utf-8')
+        self.assertEqual(class_file_among([self.second, self.first], 91)['spells'], [4])
+        self.first.write_text(json.dumps({'class_id': 91, WEAPON_SET_SPELLS: {'Valkyr': [1]}}), encoding='utf-8')
+        for _ in range(2):
+            with self.assertRaisesRegex(ValueError, 'weapon_sets'):
+                class_file_among([self.first], 91)
+
+
 if __name__ == '__main__':
     unittest.main()
