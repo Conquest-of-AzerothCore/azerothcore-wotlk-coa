@@ -649,7 +649,8 @@
     "labels": [
       "501395 effect_value e0 #0",
       "501395 hit_mean",
-      "501395 behaviour_hit_ratio sp_slope"
+      "501395 behaviour_hit_ratio sp_slope",
+      "501395 behaviour_metric_delta damage_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -1170,7 +1171,8 @@
     "clause": "dealing ${$532753m1+$532753ppl1+$spn*.55} Nature damage.",
     "labels": [
       "532751 effect_value 532753e0 #3",
-      "532751 behaviour_hit_ratio sp_slope"
+      "532751 behaviour_hit_ratio sp_slope",
+      "532751 behaviour_metric_delta zap_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -4100,7 +4102,8 @@
     "labels": [
       "501428 effect_value e0 #0",
       "501428 hit_mean",
-      "501428 behaviour_hit_ratio sp_slope"
+      "501428 behaviour_hit_ratio sp_slope",
+      "501428 behaviour_metric_delta damage_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -4135,7 +4138,8 @@
     "labels": [
       "567520 effect_value e0 #0",
       "567520 hit_mean",
-      "567520 behaviour_hit_ratio sp_slope"
+      "567520 behaviour_hit_ratio sp_slope",
+      "567520 behaviour_metric_delta damage_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -4172,7 +4176,8 @@
     "labels": [
       "582304 effect_value e0 #0",
       "582304 hit_mean",
-      "582304 behaviour_hit_ratio sp_slope"
+      "582304 behaviour_hit_ratio sp_slope",
+      "582304 behaviour_metric_delta damage_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -4527,7 +4532,8 @@
     "clause": "Blast an enemy and up to 2 nearby enemies with a powerful gust of wind for ${$m1+0+$spn*0.42} Nature damage.",
     "labels": [
       "570141 effect_value e0 #0",
-      "570141 behaviour_hit_ratio sp_slope"
+      "570141 behaviour_hit_ratio sp_slope",
+      "570141 behaviour_metric_delta damage_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -4920,7 +4926,8 @@
     "labels": [
       "807259 effect_value e0 #1",
       "807259 hit_mean",
-      "807259 behaviour_hit_ratio sp_slope"
+      "807259 behaviour_hit_ratio sp_slope",
+      "807259 behaviour_metric_delta damage_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",

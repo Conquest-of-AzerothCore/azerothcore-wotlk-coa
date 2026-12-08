@@ -5146,7 +5146,7 @@
       "expected": 1.15,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 40,
+      "trials": 65,
       "learn": [
         560020,
         804020
@@ -5171,7 +5171,7 @@
           ]
         ]
       },
-      "expected_source": "Cloudsurfer 806414 Effect[0] aura 108 (BasePoints 14 + DieSides 1 = +15%, EffectSpellClassMask[1] 128 = Brine family flags word 1): Brine hits with and without it, 823764, non-critical. Two identical parts of 40 trials pool to 80 per arm: the Brine die (667 base, 46 sides) needs about 75 trials per arm for a 99% half-width under 1 point, more than the 65 one scenario holds.",
+      "expected_source": "Cloudsurfer 806414 Effect[0] aura 108 (BasePoints 14 + DieSides 1 = +15%, EffectSpellClassMask[1] 128 = Brine family flags word 1): Brine hits with and without it, 823764, non-critical. Two identical parts of 40 trials pool to 80 per arm: the Brine die (667 base, 46 sides) needs about 75 trials per arm for a 99% half-width under 1 point, more than the 65 one scenario holds. Sized at 65 trials x 2 parts = 130 per arm (R-1, M-19-4 cause): 65 is the trial limit; P-1 at 80 read 0.977 and 0.956 against the 1.0 limit; 130 gives about 0.77.",
       "parts": 2
     },
     {
@@ -8085,8 +8085,8 @@
         "wait_ms": 8300
       },
       "trials": 200,
-      "parts": 64,
-      "expected_source": "Undertow 705666 Effect[1] aura 107 SPELLMOD 7 (critical chance), BasePoints 24 + die 1 = +25 points, mask 0x100000 = family flag word 0 of the Drown burst 806408 (M-1-6): Drown 572764 at the dummy, the burst 806408 lands one periodic tick (7900 ms) later; both arms 823764, the control share is the caster's own crit chance on the burst, no forced crit."
+      "parts": 128,
+      "expected_source": "Undertow 705666 Effect[1] aura 107 SPELLMOD 7 (critical chance), BasePoints 24 + die 1 = +25 points, mask 0x100000 = family flag word 0 of the Drown burst 806408 (M-1-6): Drown 572764 at the dummy, the burst 806408 lands one periodic tick (7900 ms) later; both arms 823764, the control share is the caster's own crit chance on the burst, no forced crit. Sized at 200 trials x 128 parts = 25600 hits per arm (R-1, M-19-5): a run passes while it reads within 25 +- 1.17 of the 2.0-point half-band; residual failure about 0.03% per run at this size."
     },
     {
       "kind": "crit_rate",
@@ -8122,8 +8122,8 @@
         "wait_ms": 8300
       },
       "trials": 200,
-      "parts": 64,
-      "expected_source": "Undertow 707796 Effect[1] aura 107 SPELLMOD 7 (critical chance), BasePoints 49 + die 1 = +50 points, mask 0x100000 = family flag word 0 of the Drown burst 806408 (M-1-6): Drown 572764 at the dummy, the burst 806408 lands one periodic tick (7900 ms) later; both arms 823764, the control share is the caster's own crit chance on the burst, no forced crit."
+      "parts": 128,
+      "expected_source": "Undertow 707796 Effect[1] aura 107 SPELLMOD 7 (critical chance), BasePoints 49 + die 1 = +50 points, mask 0x100000 = family flag word 0 of the Drown burst 806408 (M-1-6): Drown 572764 at the dummy, the burst 806408 lands one periodic tick (7900 ms) later; both arms 823764, the control share is the caster's own crit chance on the burst, no forced crit. Sized at 200 trials x 128 parts = 25600 hits per arm (R-1, M-19-5): standard error about 0.34 points, 99% half-width about 0.88 against the 2.5-point half-band, so a run passes while it reads within 50 +- 1.62; residual failure about 0.07% per run at the pooled +50.53 of five earlier reads (2e-6 at +50)."
     },
     {
       "kind": "hit_ratio",
@@ -8239,8 +8239,8 @@
         "target_health_pct": 25
       },
       "trials": 125,
-      "parts": 80,
-      "expected_source": "Lethal Current 705663 Effect[0] aura 112 (OVERRIDE_CLASS_SCRIPTS selector 20000 condition 2 = target below 20% health, BasePoints 29 + die 1 = 30%, mask word 1 2097152 = Electrocute 501428), read by Unit::GetAscensionConditionalCombatModifier for the critical chance of a spell: Electrocute at a dummy set to 25% health before every cast, 823764 in both arms, no forced crit; the control share is the caster's own crit chance. The dummy stands above the 20% threshold, so no difference is expected."
+      "parts": 110,
+      "expected_source": "Lethal Current 705663 Effect[0] aura 112 (OVERRIDE_CLASS_SCRIPTS selector 20000 condition 2 = target below 20% health, BasePoints 29 + die 1 = 30%, mask word 1 2097152 = Electrocute 501428), read by Unit::GetAscensionConditionalCombatModifier for the critical chance of a spell: Electrocute at a dummy set to 25% health before every cast, 823764 in both arms, no forced crit; the control share is the caster's own crit chance. The dummy stands above the 20% threshold, so no difference is expected. Sized at 125 trials x 110 parts (R-1, M-19-4 cause): P-1 at 80 parts read 0.933 and 0.839 of the 1.0 limit; 110 parts give about 0.80."
     },
     {
       "kind": "hit_ratio",
@@ -10280,6 +10280,68 @@
       "expected_source": "Call Lightning (Nature spell power term): the tooltip states the term ${$m1+0+$spn*1} of Call Lightning 501395. The reference character reads 0 spell power, so the hit mean cannot see it. Two nature spell powers at one level: QA Test +1000 SP 10030 Effect[0] (aura 345, all schools, MiscValue 127) set to 1000 (control) and 3000 (treatment), read as spell_power school 3 before every cast; the per-hit difference is the coefficient x the read difference x the damage-done factor (spell_damage_done, a 1000 probe of the spell at the dummy: carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial when the spell spends Static. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels)."
     },
     {
+      "spell": 501395,
+      "name": "Call Lightning (damage at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "dealing ${$m1+0+$spn*1} Nature damage",
+      "trigger_spell": 501395,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501395,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 29240,
+      "after_at_least": 28780,
+      "after_at_most": 29700,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Call Lightning 501395 tooltip dealing ${$m1+0+$spn*1} Nature damage: Effect[0] BasePoints 1162 DieSides 52, SpellLevel 60 at caster level 60 (no per-level term) gives m1 1163..1214, plus 1 x Nature spell power (spell_bonus_data row 501395 direct 1, data/sql/updates/pending_db_world/rev_20261207_05_stormbringer_spell_power_coefficients.sql). player_spell_power 20000 raises every school, so the term is 20000; the engine adds the term as int32(spell power x float coefficient) (Unit.cpp:10111), which can lose 1 point, so the floor takes the lowest roll plus the term minus 1: raw 21163..21214, times the class tuning 887004 (+36%: 7 + 1 + int(60 x 0.48) = 36, read as known_aura): the floor is (lowest roll + 20000 - 1) x 1.36 = 28780; the band's top is the highest raw x 1.40 = 29700 because every Stormbringer landed-hit mean carries about +2% over the 1.36 model (I-0: 1.0157-1.0226; 504634 damage_sp read 15972, 1.388 of its raw mean; P-1 hit_mean 501395 read 1448.35 against the school model 1422.33, +1.8%), recorded as an observation, never as the expectation. 823764 removes the dummy's partial resist; Static 803102 at 100 and the marker 707050 are set before the cast as in the sp_slope entry (Call Lightning spends 50 Static); 16255 -100% removes spell crits. The 2000 ms cast lands inside the 2600 ms wait. A coefficient 10% lower (0.9) would read at most 26899 and 10% higher (1.1) at least 31501: both fall outside the band 28780..29700. Control (before) is the uncast read 0. This is the applied hit with spell power > 0 that the claim's spell_bonus_data row requires (coverage.py bonus_terms_unproven, M-19-2)."
+    },
+    {
       "kind": "hit_ratio",
       "spell": 567520,
       "quote": "dealing ${$m1+0+$spn*1.2} Nature damage",
@@ -10349,6 +10411,62 @@
         "done_effect": 0
       },
       "expected_source": "Arm of Thorim (Nature spell power term): the tooltip states the term ${$m1+0+$spn*1.2} of Arm of Thorim 567520. The reference character reads 0 spell power, so the hit mean cannot see it. Two nature spell powers at one level: QA Test +1000 SP 10030 Effect[0] (aura 345, all schools, MiscValue 127) set to 1000 (control) and 3000 (treatment), read as spell_power school 3 before every cast; the per-hit difference is the coefficient x the read difference x the damage-done factor (spell_damage_done, a 1000 probe of the spell at the dummy: carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial when the spell spends Static. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels)."
+    },
+    {
+      "spell": 567520,
+      "name": "Arm of Thorim (damage at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "dealing ${$m1+0+$spn*1.2} Nature damage",
+      "trigger_spell": 567520,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567520,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 38055,
+      "after_at_least": 37432,
+      "after_at_most": 38678,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Arm of Thorim 567520 tooltip dealing ${$m1+0+$spn*1.2} Nature damage: Effect[0] BasePoints 974 DieSides 93, RealPointsPerLevel 9.2382 x (60 - 58) = 18.48 truncated to 18 (SpellInfo.cpp:497-498) gives m1 993..1085, plus 1.2 x Nature spell power (spell_bonus_data row 567520 direct 1.2, data/sql/updates/pending_db_world/rev_20261207_05_stormbringer_spell_power_coefficients.sql). player_spell_power 20000 raises every school, so the term is 24000; the engine adds the term as int32(spell power x float coefficient) (Unit.cpp:10111), which can lose 1 point, so the floor takes the lowest roll plus the term minus 1: raw 24993..25085, times 887004 effect 0 (+36%: 7 + 1 + int(60 x 0.48), read as known_aura) and effect 2 (aura 108 +10%, class mask word 1 = 2, the Arm of Thorim family flag; the sp_slope model 1.2 x 2000 x 1.496 = 3590.4 carries both) and Static 1 x 1.0012 (owner answer Q-sb-4 B, damage x (1 + 0.12 x Static / 100), the static_1_100 label): the floor is (lowest roll + 24000 - 1) x 1.36 x 1.10 x 1.0012 = 37432; the band's top is the highest raw x 1.40 x 1.10 x 1.0012 = 38678 because every Stormbringer landed-hit mean carries about +2% over the 1.36 model (I-0: 1.0157-1.0226; 504634 damage_sp read 15972, 1.388 of its raw mean; P-1 hit_mean 567520 read 1386.88 against the school model 1367.68, +1.4%), recorded as an observation, never as the expectation. 823764 removes the dummy's partial resist; Static 803102 at 1 as in the sp_slope entry; 16255 -100% removes spell crits. The 1000 ms cast at Static 1 lands inside the 2600 ms wait. A coefficient 10% lower (1.08) would read at most 34976 and 10% higher (1.32) at least 41028: both fall outside the band 37432..38678. Control (before) is the uncast read 0. This is the applied hit with spell power > 0 that the claim's spell_bonus_data row requires (coverage.py bonus_terms_unproven, M-19-2)."
     },
     {
       "kind": "hit_ratio",
@@ -10495,6 +10613,60 @@
       "cast_power": 1535
     },
     {
+      "spell": 501428,
+      "name": "Electrocute (damage at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "for ${$m1+0+$spn*0.45} Nature damage",
+      "trigger_spell": 501428,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "phase_target_health_pct": [
+        30,
+        29
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501428,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 13294,
+      "after_at_least": 13070,
+      "after_at_most": 13519,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Electrocute 501428 tooltip for ${$m1+0+$spn*0.45} Nature damage: Effect[0] BasePoints 611 DieSides 45, SpellLevel 60 at caster level 60 (no per-level term) gives m1 612..656, plus 0.45 x Nature spell power (spell_bonus_data row 501428 direct 0.45, data/sql/updates/pending_db_world/rev_20261207_05_stormbringer_spell_power_coefficients.sql). player_spell_power 20000 raises every school, so the term is 9000; the engine adds the term as int32(spell power x float coefficient) (Unit.cpp:10111), which can lose 1 point, so the floor takes the lowest roll plus the term minus 1: raw 9612..9656, times the class tuning 887004 (+36%: 7 + 1 + int(60 x 0.48) = 36, read as known_aura): the floor is (lowest roll + 9000 - 1) x 1.36 = 13070; the band's top is the highest raw x 1.40 = 13519 because every Stormbringer landed-hit mean carries about +2% over the 1.36 model (I-0: 1.0157-1.0226; 504634 damage_sp read 15972, 1.388 of its raw mean; P-1 hit_mean 501428 read 770.97 against the school model 758.71, +1.6%), recorded as an observation, never as the expectation. 823764 removes the dummy's partial resist; the dummy is held at 30% then 29% health (phase_target_health_pct, as the static_gain entry: Electrocute is usable below 35% health; the dummy has 50,000,000 health, so the hit cannot kill it); 16255 -100% removes spell crits. The instant cast lands inside the 1500 ms wait. A coefficient 10% lower (0.405) would read at most 12258 and 10% higher (0.495) at least 14295: both fall outside the band 13070..13519. Control (before) is the uncast read 0. This is the applied hit with spell power > 0 that the claim's spell_bonus_data row requires (coverage.py bonus_terms_unproven, M-19-2)."
+    },
+    {
       "kind": "hit_ratio",
       "spell": 582304,
       "quote": "dealing ${$m1+$sp*0.49} Nature damage",
@@ -10557,6 +10729,56 @@
       },
       "expected_source": "Forked Lightning (spell power term): the tooltip states the term ${$m1+$sp*0.49} of Forked Lightning 582304. The reference character reads 0 spell power, so the hit mean cannot see it. Two nature spell powers at one level: QA Test +1000 SP 10030 Effect[0] (aura 345, all schools, MiscValue 127) set to 1000 (control) and 3000 (treatment), read as spell_power school 3 before every cast; the per-hit difference is the coefficient x the read difference x the damage-done factor (spell_damage_done, a 1000 probe of the spell at the dummy: carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial when the spell spends Static. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels).",
       "cast_power": 1535
+    },
+    {
+      "spell": 582304,
+      "name": "Forked Lightning (damage at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "dealing ${$m1+$sp*0.49} Nature damage",
+      "trigger_spell": 582304,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582304,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 14438,
+      "after_at_least": 14192,
+      "after_at_most": 14685,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Forked Lightning 582304 tooltip dealing ${$m1+$sp*0.49} Nature damage: Effect[0] BasePoints 634 DieSides 53, RealPointsPerLevel 1.00473 x (60 - 58) = 2.009 truncated to 2 (SpellInfo.cpp:497-498) gives m1 637..689, plus 0.49 x Nature spell power (spell_bonus_data row 582304 direct 0.49 (the $sp of the text: the row takes the spell power of the spell's Nature school), data/sql/updates/pending_db_world/rev_20261207_05_stormbringer_spell_power_coefficients.sql). player_spell_power 20000 raises every school, so the term is 9800; the engine adds the term as int32(spell power x float coefficient) (Unit.cpp:10111), which can lose 1 point, so the floor takes the lowest roll plus the term minus 1: raw 10437..10489, times the class tuning 887004 (+36%: 7 + 1 + int(60 x 0.48) = 36, read as known_aura): the floor is (lowest roll + 9800 - 1) x 1.36 = 14192; the band's top is the highest raw x 1.40 = 14685 because every Stormbringer landed-hit mean carries about +2% over the 1.36 model (I-0: 1.0157-1.0226; 504634 damage_sp read 15972, 1.388 of its raw mean; P-1 hit_mean 582304 read 805.77 against the school model 793.42, +1.6%), recorded as an observation, never as the expectation. 823764 removes the dummy's partial resist; 16255 -100% removes spell crits; the scenario holds one dummy, so the chain (EffectChainTarget 4) strikes it once. The 2000 ms cast lands inside the 2600 ms wait. A coefficient 10% lower (0.441) would read at most 13312 and 10% higher (0.539) at least 15526: both fall outside the band 14192..14685. Control (before) is the uncast read 0. This is the applied hit with spell power > 0 that the claim's spell_bonus_data row requires (coverage.py bonus_terms_unproven, M-19-2)."
     },
     {
       "kind": "hit_ratio",
@@ -10636,6 +10858,68 @@
         "done_effect": 0
       },
       "expected_source": "Discharge (Nature spell power term): the tooltip states the term ${$m1+0+$spn*0.25} of Discharge 807259. The reference character reads 0 spell power, so the hit mean cannot see it. Two nature spell powers at one level: QA Test +1000 SP 10030 Effect[0] (aura 345, all schools, MiscValue 127) set to 1000 (control) and 3000 (treatment), read as spell_power school 3 before every cast; the per-hit difference is the coefficient x the read difference x the damage-done factor (spell_damage_done, a 1000 probe of the spell at the dummy: carries the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only; Static fixture and threshold marker set before every trial when the spell spends Static. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels)."
+    },
+    {
+      "spell": 807259,
+      "name": "Discharge (damage at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "${$m1+0+$spn*0.25} Nature damage",
+      "trigger_spell": 807259,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807259,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 7307,
+      "after_at_least": 7194,
+      "after_at_most": 7420,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Discharge 807259 tooltip ${$m1+0+$spn*0.25} Nature damage: Effect[0] BasePoints 290 DieSides 10, SpellLevel 60 at caster level 60 (no per-level term) gives m1 291..300, plus 0.25 x Nature spell power (spell_bonus_data row 807259 direct 0.25, data/sql/updates/pending_db_world/rev_20261207_05_stormbringer_spell_power_coefficients.sql). player_spell_power 20000 raises every school, so the term is 5000; the engine adds the term as int32(spell power x float coefficient) (Unit.cpp:10111), which can lose 1 point, so the floor takes the lowest roll plus the term minus 1: raw 5291..5300, times the class tuning 887004 (+36%: 7 + 1 + int(60 x 0.48) = 36, read as known_aura): the floor is (lowest roll + 5000 - 1) x 1.36 = 7194; the band's top is the highest raw x 1.40 = 7420 because every Stormbringer landed-hit mean carries about +2% over the 1.36 model (I-0: 1.0157-1.0226; 504634 damage_sp read 15972, 1.388 of its raw mean; P-1 hit_mean 807259 read 359.12 against the school model 353.62, +1.6%), recorded as an observation, never as the expectation. 823764 removes the dummy's partial resist; Static 803102 at 100 and the marker 681016 (At Least 20 Static) are set before the cast as in the sp_slope entry (Discharge spends 20 Static); 16255 -100% removes spell crits. The dummy stands 3 yd away, inside the small area around the caster, as in the sp_slope entry; the instant cast lands inside the 1000 ms wait. A coefficient 10% lower (0.225) would read at most 6720 and 10% higher (0.275) at least 7875: both fall outside the band 7194..7420. Control (before) is the uncast read 0. This is the applied hit with spell power > 0 that the claim's spell_bonus_data row requires (coverage.py bonus_terms_unproven, M-19-2)."
     },
     {
       "kind": "hit_ratio",
@@ -10781,6 +11065,69 @@
       "expected_source": "Stormfury zap 532753: tooltip term $532753m1+$532753ppl1+$spn*.55 of the 532751 text (M-2-2: DBC coefficient 1.0 on effect 2 cleared at load). Spell power read before every cast, +1000 then +3000 (aura 10030); hit difference = 0.55 x 2000 x damage-done factor. 823764, non-critical, Static 100 and marker 707050 set before every trial. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels)."
     },
     {
+      "spell": 532751,
+      "name": "Stormfury (zap 532753 damage at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "zap_sp",
+      "label_suffix": "zap_sp",
+      "quote": "dealing ${$532753m1+$532753ppl1+$spn*.55} Nature damage.",
+      "trigger_spell": 532751,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "dummy_distance": 8,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 532753,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 15962,
+      "after_at_least": 15693,
+      "after_at_most": 16231,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Stormfury 532751 tooltip dealing ${$532753m1+$532753ppl1+$spn*.55} Nature damage. The zap 532753 Effect[0] BasePoints 539 DieSides 54, SpellLevel 60 at caster level 60 (no per-level term) gives $532753m1 540..593, plus 0.55 x Nature spell power (spell_bonus_data row 532753 direct 0.55 (M-2-2: the DBC coefficient is cleared at load), data/sql/updates/pending_db_world/rev_20261207_05_stormbringer_spell_power_coefficients.sql). player_spell_power 20000 raises every school, so the term is 11000; the engine adds the term as int32(spell power x float coefficient) (Unit.cpp:10111), which can lose 1 point, so the floor takes the lowest roll plus the term minus 1: raw 11540..11593, times the class tuning 887004 (+36%: 7 + 1 + int(60 x 0.48) = 36, read as known_aura): the floor is (lowest roll + 11000 - 1) x 1.36 = 15693; the band's top is the highest raw x 1.40 = 16231 because every Stormbringer landed-hit mean carries about +2% over the 1.36 model (I-0: 1.0157-1.0226; 504634 damage_sp read 15972, 1.388 of its raw mean; the zap has no hit_mean label: 532751 hit_mean is unmodelled, Stormfury itself has no damage effect), recorded as an observation, never as the expectation. Static 803102 at 100 and the marker 707050 are set before the cast as in the sp_slope entry (Stormfury spends 50 Static); 823764 removes the dummy's partial resist; 16255 -100% removes spell crits. Stormfury 532751 Effect[0] aura 23 zaps every 2000 ms (EffectAmplitude 2000); the dummy at 8 yd is read 3500 ms after the cast, the window in which the zap_10yd and zap_20yd controls count exactly one zap, so the total is one zap. A coefficient 10% lower (0.495) would read at most 14690 and 10% higher (0.605) at least 17190: both fall outside the band 15693..16231. Control (before) is the uncast read 0. This is the applied hit with spell power > 0 that the claim's spell_bonus_data row requires (coverage.py bonus_terms_unproven, M-19-2)."
+    },
+    {
       "kind": "hit_ratio",
       "spell": 570141,
       "quote": "for ${$m1+0+$spn*0.42} Nature damage.",
@@ -10844,6 +11191,57 @@
         "done_effect": 0
       },
       "expected_source": "Gale (Nature spell power term): the tooltip states ${$m1+0+$spn*0.42}. Same design as lot C Call Lightning sp_slope: QA Test +1000 SP 10030 Effect[0] set to 1000 (control) and 3000 (treatment), spell_power school 3 read before every cast; the per-hit difference is 0.42 x the read difference x the damage-done factor (spell_damage_done probe carrying the class tuning 887004). Spell penetration 823764 in both arms, non-critical hits only, charges restored between casts. Since the spell_bonus_data row (F-2) the 1000 probe carries the spell power term, so the damage-done factor is read on the spell path (done_effect 0: the 2000 probe minus the 1000 probe of Effect[0], where the spell power term cancels)."
+    },
+    {
+      "spell": 570141,
+      "name": "Gale (damage at +20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "for ${$m1+0+$spn*0.42} Nature damage.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "cast_power": 1535,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570141,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 12209,
+      "after_at_least": 12007,
+      "after_at_most": 12411,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gale 570141 tooltip for ${$m1+0+$spn*0.42} Nature damage. Effect[0] BasePoints 423 DieSides 36, RealPointsPerLevel 1.56432 x (60 - 56) = 6.26 truncated to 6 (SpellInfo.cpp:497-498) gives m1 430..465, plus 0.42 x Nature spell power (spell_bonus_data row 570141 direct 0.42, data/sql/updates/pending_db_world/rev_20261207_05_stormbringer_spell_power_coefficients.sql). player_spell_power 20000 raises every school, so the term is 8400; the engine adds the term as int32(spell power x float coefficient) (Unit.cpp:10111), which can lose 1 point, so the floor takes the lowest roll plus the term minus 1: raw 8830..8865, times the class tuning 887004 (+36%: 7 + 1 + int(60 x 0.48) = 36, read as known_aura): the floor is (lowest roll + 8400 - 1) x 1.36 = 12007; the band's top is the highest raw x 1.40 = 12411 because every Stormbringer landed-hit mean carries about +2% over the 1.36 model (I-0: 1.0157-1.0226; 504634 damage_sp read 15972, 1.388 of its raw mean; 570141 hit_mean is insufficient_trials in P-1, so the lean is the class-wide one), recorded as an observation, never as the expectation. 823764 removes the dummy's partial resist; 16255 -100% removes spell crits; the caster's mana is set to 1535 before the cast (cast_power, as in the sp_slope entry); a single cast spends the first of the 3 charges, so the sp_slope entry's restore_charges is not needed; the scenario holds one dummy, so the chain (EffectChainTarget 3) strikes it once. The instant cast (missile speed 50 at 3 yd) lands inside the 1500 ms wait. A coefficient 10% lower (0.378) would read at most 11235 and 10% higher (0.462) at least 13150: both fall outside the band 12007..12411. Control (before) is the uncast read 0. This is the applied hit with spell power > 0 that the claim's spell_bonus_data row requires (coverage.py bonus_terms_unproven, M-19-2)."
     },
     {
       "spell": 501475,
@@ -11339,7 +11737,7 @@
       "expected": 0.3,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 12,
+      "trials": 36,
       "learn": [
         806400
       ],
@@ -11405,7 +11803,7 @@
         "done_factor": true
       },
       "cast_power": 1535,
-      "expected_source": "Deluge (spell power term, all schools raised): tooltip term of 807716 ($spn*0.3 of Deluge 807716 (all schools raised)). Spell power read before every cast; +1000 then +3000 of aura 10030; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+      "expected_source": "Deluge (spell power term, all schools raised): tooltip term of 807716 ($spn*0.3 of Deluge 807716 (all schools raised)). Spell power read before every cast; +1000 then +3000 of aura 10030; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical. Sized at 36 trials (R-1, M-19-4 cause): P-1 at 12 read a half-width of 18.48 and 17.60 against the 20.4 limit (0.91 and 0.86 of it), the R-1 sample run 17.83 (0.87); 36 gives about 0.52 of it."
     },
     {
       "kind": "hit_ratio",
@@ -11418,7 +11816,7 @@
       "expected": 0.3,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 12,
+      "trials": 36,
       "learn": [
         806400
       ],
@@ -11484,7 +11882,7 @@
         "done_factor": true
       },
       "cast_power": 1535,
-      "expected_source": "Deluge (Frost spell power term, Frost only raised): tooltip term of 807716 ($spfr*0.3 of Deluge 807716 (Frost spell power only)). Spell power read before every cast; +1000 then +3000 of aura 7697; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical."
+      "expected_source": "Deluge (Frost spell power term, Frost only raised): tooltip term of 807716 ($spfr*0.3 of Deluge 807716 (Frost spell power only)). Spell power read before every cast; +1000 then +3000 of aura 7697; hit difference = coefficient x read difference x damage-done factor (M-2-2, M-2-13). 823764, non-critical. Sized at 36 trials (R-1, M-19-4 cause): P-1 at 12 read a half-width of 17.33 and 17.54 against the 20.4 limit (0.85 and 0.86 of it) and the R-1 sample run 20.60 (1.01, insufficient_trials); 36 gives about 0.58 of it."
     },
     {
       "kind": "hit_ratio",
@@ -11497,7 +11895,7 @@
       "expected": 0.3,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 12,
+      "trials": 24,
       "learn": [
         806400
       ],
@@ -11563,7 +11961,7 @@
         "done_factor": true
       },
       "cast_power": 1535,
-      "expected_source": "Deluge (Nature spell power term, Nature only raised): tooltip term of 807716 ($spn*0.3, Frost spell power not strictly higher than Nature). Owner answer Q-sb-5 A (M-3-3): the Frost coefficient applies only when Frost spell power is strictly higher, else the Nature one. Spell power read before every cast; +1000 then +3000 of aura 7690 (Nature only, M-2-13); hit difference = coefficient x read difference x damage-done factor. 823764, non-critical."
+      "expected_source": "Deluge (Nature spell power term, Nature only raised): tooltip term of 807716 ($spn*0.3, Frost spell power not strictly higher than Nature). Owner answer Q-sb-5 A (M-3-3): the Frost coefficient applies only when Frost spell power is strictly higher, else the Nature one. Spell power read before every cast; +1000 then +3000 of aura 7690 (Nature only, M-2-13); hit difference = coefficient x read difference x damage-done factor. 823764, non-critical. Sized at 24 trials (R-1, M-19-4 cause): P-1 at 12 read a half-width of 18.24 and 19.88 against the 20.4 limit (0.89 and 0.97 of it); 24 gives about 0.69 of it."
     },
     {
       "kind": "hit_ratio",
@@ -16495,7 +16893,7 @@
       "expected": 1.0833,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 40,
+      "trials": 51,
       "cast_power": 1535,
       "control": {
         "auras": [
@@ -16522,8 +16920,8 @@
           681110
         ]
       },
-      "expected_source": "Storm Ascendance 681110 Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE misc 126 (all magic schools), BasePoints 19 + 1 = +20%; Power Surge 800699 Effect[0] aura 107 flat modifier misc 12 (SPELLMOD_EFFECT2), BasePoints 9 + 1 = +10, class mask word 2 = 1 (Storm Ascendance family flags[2] 1): the Ascendance bonus becomes +30%. A real Ascendance cast is made before every Shock in both arms; Shock hits are non-critical with 823764: treatment / control = 1.30 / 1.20 = 1.0833.",
-      "parts": 3
+      "expected_source": "Storm Ascendance 681110 Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE misc 126 (all magic schools), BasePoints 19 + 1 = +20%; Power Surge 800699 Effect[0] aura 107 flat modifier misc 12 (SPELLMOD_EFFECT2), BasePoints 9 + 1 = +10, class mask word 2 = 1 (Storm Ascendance family flags[2] 1): the Ascendance bonus becomes +30%. A real Ascendance cast is made before every Shock in both arms; Shock hits are non-critical with 823764: treatment / control = 1.30 / 1.20 = 1.0833. Sized at 51 trials x 5 parts = 255 per arm (R-1, M-19-3): 51 is the trial limit; P-1 at 120 per arm read a 99% half-width of 1.043 and 1.067 against the 1.0 limit, so 255 gives about 0.73.",
+      "parts": 5
     },
     {
       "kind": "metric_delta",
@@ -17721,7 +18119,7 @@
       "expected": 1.3,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 40,
+      "trials": 58,
       "cast_power": 1535,
       "control": {
         "auras": [
@@ -17744,8 +18142,8 @@
         ],
         "casts_wait_ms": 1000
       },
-      "expected_source": "Thundershocker 300610 Effect[0] ADD_FLAT_MODIFIER MiscValue 23 (SPELLMOD_EFFECT3) BasePoints 29 + 1 = +30 ($s1) on SpellClassMask word 2 = 2, the family flags of the Eye of the Storm root 807712 (the contract's SPELL_EYE_OF_THE_STORM_ROOT) whose Effect[2] is aura 271 MOD_DAMAGE_FROM_CASTER MiscValue 127 BasePoints -1 + 1 = 0 percent without the passive: a dummy holding that root from the caster takes 30 percent more from the caster's Shock 504634 hits, with the passive learned in the treatment only; 823764 on the caster, the root set on the dummy by the caster (target_auras) before every cast. Lead wait (M-8-2): casts_wait_ms 1000 in both arms makes a trial 4600 ms, longer than the 4000 ms root, so every trial sets a fresh root (set_aura keeps an aura already held) and the 2000 ms Shock hit lands 3000 ms into it.",
-      "parts": 5,
+      "expected_source": "Thundershocker 300610 Effect[0] ADD_FLAT_MODIFIER MiscValue 23 (SPELLMOD_EFFECT3) BasePoints 29 + 1 = +30 ($s1) on SpellClassMask word 2 = 2, the family flags of the Eye of the Storm root 807712 (the contract's SPELL_EYE_OF_THE_STORM_ROOT) whose Effect[2] is aura 271 MOD_DAMAGE_FROM_CASTER MiscValue 127 BasePoints -1 + 1 = 0 percent without the passive: a dummy holding that root from the caster takes 30 percent more from the caster's Shock 504634 hits, with the passive learned in the treatment only; 823764 on the caster, the root set on the dummy by the caster (target_auras) before every cast. Lead wait (M-8-2): casts_wait_ms 1000 in both arms makes a trial 4600 ms, longer than the 4000 ms root, so every trial sets a fresh root (set_aura keeps an aura already held) and the 2000 ms Shock hit lands 3000 ms into it. Sized at 58 trials x 6 parts = 348 per arm (R-1, M-19-4): 58 is the trial limit; P-1 at 200 read 1.019 and 0.988 against the 1.0 limit; 290 (5 parts) extrapolates to 0.846, at the 0.85 target, so one part more: 348 gives about 0.77.",
+      "parts": 6,
       "learn": [
         504634
       ],
@@ -17767,7 +18165,7 @@
       "expected": 1.0,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 40,
+      "trials": 74,
       "cast_power": 1535,
       "control": {
         "auras": [
@@ -17788,7 +18186,7 @@
           ]
         ]
       },
-      "expected_source": "Control of rooted_dmg: the same Shock hits on a dummy without the root 807712, with and without the passive: ratio 1.0.",
+      "expected_source": "Control of rooted_dmg: the same Shock hits on a dummy without the root 807712, with and without the passive: ratio 1.0. Sized at 74 trials x 3 parts = 222 per arm (R-1, M-19-4 cause): 74 is the trial limit; P-1 at 120 read 0.968 and 0.948 of the 1.0 limit, the R-1 sample run 0.964; 222 gives about 0.71.",
       "parts": 3,
       "learn": [
         504634
@@ -19068,7 +19466,7 @@
       "expected": 1.3,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 40,
+      "trials": 58,
       "cast_power": 1535,
       "control": {
         "auras": [
@@ -19097,11 +19495,11 @@
           ]
         ]
       },
-      "parts": 6,
+      "parts": 7,
       "learn": [
         503359
       ],
-      "expected_source": "807884 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + DieSides 1 = +30% ($s1), EffectSpellClassMask[1] 1 = Torrential Wrath 503359. Landed non-critical Torrential Wrath hits at Static 100 with and without the talent: ratio 1.3."
+      "expected_source": "807884 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + DieSides 1 = +30% ($s1), EffectSpellClassMask[1] 1 = Torrential Wrath 503359. Landed non-critical Torrential Wrath hits at Static 100 with and without the talent: ratio 1.3. Sized at 58 trials x 7 parts = 406 per arm (R-1, M-19-4): 58 is the trial limit; P-1 at 240 read 0.979 and 1.006 against the 1.0 limit; 348 (6 parts) extrapolates to 0.835, under the 0.85 target by too thin a margin, so one part more: 406 gives about 0.77."
     },
     {
       "kind": "hit_ratio",
@@ -19821,7 +20219,7 @@
       "expected": 1.5,
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 40,
+      "trials": 64,
       "cast_power": 1535,
       "learn": [
         707220
@@ -19847,7 +20245,7 @@
         ],
         "casts_wait_ms": 1600
       },
-      "expected_source": "Volt 501409 Effect[2] (the $504900s1 of the tooltip, same mask word 2 = 4) aura 271 MOD_DAMAGE_FROM_CASTER; 504900 Effect[0] aura 271 MOD_DAMAGE_FROM_CASTER BasePoints 49 + 1 = +50% ($504900s1) with the class mask word 2 = 4 shared by Thunder Wave 707220 (SpellFamilyFlags[2] 36): Thunder Wave hits on a dummy without and with a real Volt 501409 cast on it, 823764 on the caster, non-critical: ratio 1.5."
+      "expected_source": "Volt 501409 Effect[2] (the $504900s1 of the tooltip, same mask word 2 = 4) aura 271 MOD_DAMAGE_FROM_CASTER; 504900 Effect[0] aura 271 MOD_DAMAGE_FROM_CASTER BasePoints 49 + 1 = +50% ($504900s1) with the class mask word 2 = 4 shared by Thunder Wave 707220 (SpellFamilyFlags[2] 36): Thunder Wave hits on a dummy without and with a real Volt 501409 cast on it, 823764 on the caster, non-critical: ratio 1.5. Sized at 64 trials x 5 parts = 320 per arm (R-1, M-19-4 cause): P-1 at 200 read 1.232 and 1.204 against the 1.25 limit (0.99 and 0.96 of it); 320 gives about 0.78 of it."
     },
     {
       "kind": "flat_chance_rate",
@@ -21956,13 +22354,27 @@
         "health": 100000,
         "max_health": 100000,
         "count": 1,
-        "wait_ms": 100,
-        "melee_hit_bonus": true
+        "wait_ms": 100
       },
       "before_expected": 1,
       "expected": 0,
       "wait_ms": 8900,
-      "observe_source": "Airing Out 705675 Effect[0..2] SPELL_AURA_MECHANIC_DURATION_MOD (aura 232) mechanics 30, 2 (disorient) and 14 (knockout / incapacitate), BasePoints -21 + 1 = -20 ($s1 = 20). Blind 2094 (Mechanic 2, DurationIndex 1) from a hostile striker lasts 10000 ms; the aura on the caster is read 9000 ms after the strike (strike wait 100 ms + wait_ms 8900), once before and once after learning 705675 (20000 ms between the phases: the diminishing-returns reset, 15 s after the first application fades)."
+      "observe_source": "Airing Out 705675 Effect[0..2] SPELL_AURA_MECHANIC_DURATION_MOD (aura 232) mechanics 30, 2 (disorient) and 14 (knockout / incapacitate), BasePoints -21 + 1 = -20 ($s1 = 20). Blind 2094 (Mechanic 2, DurationIndex 1) from a hostile striker lasts 10000 ms; the aura on the caster is read 9000 ms after the strike (strike wait 100 ms + wait_ms 8900), once before and once after learning 705675 (20000 ms between the phases: the diminishing-returns reset, 15 s after the first application fades). Blind 2094 is SPELL_DAMAGE_CLASS_RANGED (DmgClass 3): Unit::MeleeSpellHitResult rolls it as RANGED_ATTACK (Unit.cpp:3859-3861), so the striker's melee and spell hit bonuses do not reach it, and its miss chance is the caster's GetUnitMissChance(RANGED_ATTACK) = 5 minus SPELL_AURA_MOD_ATTACKER_RANGED_HIT_CHANCE (Unit.cpp:4451-4457) minus the striker's m_modRangedHitChance (Unit.cpp:17115), clamped at 0. Both phases set Bringing the Law 681148 on the caster before the strike (Effect[0] aura 185 SPELL_AURA_MOD_ATTACKER_RANGED_HIT_CHANCE, BasePoints 1 + 1 = +2, raised to +100 by phase_aura_amounts; DurationIndex 31 = 8000 ms, far past the strike 100 ms later; Effect[2] aura 184 +2 attacker melee hit is unused here; no script references 681148), so the Blind cannot miss (R-1, M-19-6: before this fixture about 5% of applications missed). A ranged strike is not dodged or parried; the caster has no resist or deflect aura (Unit.cpp:3904-3923). The landed strike shows in cast_failures: the caster's 804826 cast is refused with SPELL_FAILED_CONFUSED (26) in both phases.",
+      "phase_auras": [
+        [
+          681148,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          681148,
+          0,
+          100
+        ]
+      ]
     },
     {
       "kind": "metric_delta",
@@ -21986,13 +22398,27 @@
         "health": 100000,
         "max_health": 100000,
         "count": 1,
-        "wait_ms": 100,
-        "melee_hit_bonus": true
+        "wait_ms": 100
       },
       "before_expected": 1,
       "expected": 1,
       "wait_ms": 6900,
-      "observe_source": "Airing Out 705675 Effect[0..2] SPELL_AURA_MECHANIC_DURATION_MOD (aura 232) mechanics 30, 2 (disorient) and 14 (knockout / incapacitate), BasePoints -21 + 1 = -20 ($s1 = 20). Blind 2094 (Mechanic 2, DurationIndex 1) from a hostile striker lasts 10000 ms; the aura on the caster is read 7000 ms after the strike (strike wait 100 ms + wait_ms 6900), once before and once after learning 705675 (20000 ms between the phases: the diminishing-returns reset, 15 s after the first application fades)."
+      "observe_source": "Airing Out 705675 Effect[0..2] SPELL_AURA_MECHANIC_DURATION_MOD (aura 232) mechanics 30, 2 (disorient) and 14 (knockout / incapacitate), BasePoints -21 + 1 = -20 ($s1 = 20). Blind 2094 (Mechanic 2, DurationIndex 1) from a hostile striker lasts 10000 ms; the aura on the caster is read 7000 ms after the strike (strike wait 100 ms + wait_ms 6900), once before and once after learning 705675 (20000 ms between the phases: the diminishing-returns reset, 15 s after the first application fades). Blind 2094 is SPELL_DAMAGE_CLASS_RANGED (DmgClass 3): Unit::MeleeSpellHitResult rolls it as RANGED_ATTACK (Unit.cpp:3859-3861), so the striker's melee and spell hit bonuses do not reach it, and its miss chance is the caster's GetUnitMissChance(RANGED_ATTACK) = 5 minus SPELL_AURA_MOD_ATTACKER_RANGED_HIT_CHANCE (Unit.cpp:4451-4457) minus the striker's m_modRangedHitChance (Unit.cpp:17115), clamped at 0. Both phases set Bringing the Law 681148 on the caster before the strike (Effect[0] aura 185 SPELL_AURA_MOD_ATTACKER_RANGED_HIT_CHANCE, BasePoints 1 + 1 = +2, raised to +100 by phase_aura_amounts; DurationIndex 31 = 8000 ms, far past the strike 100 ms later; Effect[2] aura 184 +2 attacker melee hit is unused here; no script references 681148), so the Blind cannot miss (R-1, M-19-6: before this fixture about 5% of applications missed). A ranged strike is not dodged or parried; the caster has no resist or deflect aura (Unit.cpp:3904-3923). The landed strike shows in cast_failures: the caster's 804826 cast is refused with SPELL_FAILED_CONFUSED (26) in both phases.",
+      "phase_auras": [
+        [
+          681148,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          681148,
+          0,
+          100
+        ]
+      ]
     },
     {
       "kind": "metric_delta",
