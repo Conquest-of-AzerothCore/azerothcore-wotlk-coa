@@ -47,7 +47,10 @@ enum ChronomancerTalentSpells : uint32
     SPELL_DISCOVERY = 500116,
     SPELL_DISCOVERY_STACK = 704197,
     SPELL_DISCOVERY_CONSUME = 524963,
-    SPELL_THE_BIEKO_EFFECT_CUT = 707312
+    SPELL_THE_BIEKO_EFFECT_CUT = 707312,
+    SPELL_RESONANCE = 706079,
+    SPELL_RESONANCE_HASTEN_CUT = 570084,
+    SPELL_CRYSTAL_CANNON = 704481
 };
 
 constexpr uint32 TimeguardHeavyHitPercent = 20;
@@ -465,6 +468,17 @@ void GrantDiscovery(Player* player)
     player->CastSpell(player, SPELL_DISCOVERY_STACK, true);
 }
 
+void RollResonance(Player* player)
+{
+    Aura const* talent = player->GetAura(SPELL_RESONANCE, player->GetGUID());
+    if (!talent)
+        return;
+    float chance = float(talent->GetSpellInfo()->ProcChance);
+    player->ApplySpellMod(SPELL_RESONANCE, SPELLMOD_CHANCE_OF_SUCCESS, chance);
+    if (roll_chance_f(chance))
+        player->CastSpell(player, SPELL_RESONANCE_HASTEN_CUT, true);
+}
+
 class chronomancer_talent_casts : public AllSpellScript
 {
 public:
@@ -482,6 +496,9 @@ public:
         }
         if (!spell->IsTriggered() && IsDiscoveryWandCast(info))
             GrantDiscovery(player);
+        if ((!spell->IsTriggered() && (info->SpellFamilyFlags[2] & ArtificersWandCastFamilyFlag2)) ||
+            info->Id == SPELL_CRYSTAL_CANNON)
+            RollResonance(player);
         if (spell->HasTriggeredCastFlag(TRIGGERED_IGNORE_GCD) || !IsAeonActivation(info->Id))
             return;
         if (player->HasAura(SPELL_SHIMMERING_SHARD))
@@ -577,6 +594,12 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
     }
     if (info->Id == SPELL_DISCOVERY && info->Effects[EFFECT_0].IsAura(SPELL_AURA_PROC_TRIGGER_SPELL) &&
         info->Effects[EFFECT_0].TriggerSpell == SPELL_DISCOVERY_STACK)
+    {
+        info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_DUMMY;
+        info->Effects[EFFECT_0].TriggerSpell = 0;
+    }
+    if (info->Id == SPELL_RESONANCE && info->Effects[EFFECT_0].IsAura(SPELL_AURA_PROC_TRIGGER_SPELL) &&
+        info->Effects[EFFECT_0].TriggerSpell == SPELL_RESONANCE_HASTEN_CUT)
     {
         info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_DUMMY;
         info->Effects[EFFECT_0].TriggerSpell = 0;
