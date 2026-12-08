@@ -1,6 +1,6 @@
-# ADR 1660 — Code-chained rank groups and lower-case Spirit in the conformance tool
+# ADR 1653 — Code-chained rank groups and lower-case Spirit in the conformance tool
 
-- **Status:** proposed (provisional number, renumbered at merge)
+- **Status:** accepted
 - **Date:** 2026-12-07
 - **Decided by:** Pyromancer mentor ruling M-1-7 (tool lane T1, opt-in class-file key); shared tool change under O-12
 - **Amends:** ADR 1500 (talent replacement ranks are chains in the conformance tool)

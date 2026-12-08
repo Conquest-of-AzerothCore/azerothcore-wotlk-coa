@@ -621,7 +621,7 @@ from the expectation. A token's value includes its caster stat terms: Argent Bla
   (`hit-scenarios.md`). The verdict keeps `factor` and `modifiers` in `detail.done_damage_fold`, and its uint32
   truncation (`Unit.cpp:9975`) lies within the deterministic margin. Other auras, absent known auras and other
   schools are judged on the plain token (ADR 1388). A rolled effect gets the same fold only in a class file with
-  `"rolled_done_damage_fold": true` (ADR 1661): each roll's formula value is multiplied by the factor, the
+  `"rolled_done_damage_fold": true` (ADR 1654): each roll's formula value is multiplied by the factor, the
   allowance below the range is the CalcValue truncation times the factor plus 1 for the uint32 truncation, and a
   token with modelled `spell_bonus_data` terms keeps its plain roll.
 - Counts (`max_stacks`): `measured == expected`, no tolerance.

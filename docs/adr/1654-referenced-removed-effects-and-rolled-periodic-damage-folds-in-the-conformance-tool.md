@@ -1,6 +1,6 @@
-# ADR 1661 — Referenced removed effects and rolled periodic damage folds in the conformance tool
+# ADR 1654 — Referenced removed effects and rolled periodic damage folds in the conformance tool
 
-- **Status:** proposed (provisional number, renumbered at merge)
+- **Status:** accepted
 - **Date:** 2026-12-07
 - **Decided by:** Pyromancer tool lane T2 (gaps left by I-0); shared tool change under O-12
 - **Amends:** ADR 1501 (a removed own effect is not read for its value), ADR 1388 (a periodic damage amount is judged

@@ -1,6 +1,6 @@
-# ADR 1664 — Client cancel after the trigger in the conformance tool
+# ADR 1657 — Client cancel after the trigger in the conformance tool
 
-- **Status:** proposed (provisional number, renumbered at merge)
+- **Status:** accepted
 - **Date:** 2026-12-07
 - **Decided by:** Pyromancer mentor decision M-2h-4 (tool item T-h1); shared tool change under O-12
 - **Amends:** ADR 0582 (`metric_delta` option modules)

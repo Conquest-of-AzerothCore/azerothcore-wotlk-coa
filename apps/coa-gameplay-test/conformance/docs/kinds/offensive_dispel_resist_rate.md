@@ -65,7 +65,7 @@ Tinker: Nanobot Cleanser 502537 and Nanobot Swarm 803449 `undispellable` (claims
 Fortitude 48161 on a grouped ally): 0 of 50 control survivals, 50 of 50 treatment survivals with 0 of 50 for the
 control buff beside it, in both runs.
 
-## Buff carrying its own dispel resistance (ADR 1662, provisional)
+## Buff carrying its own dispel resistance (ADR 1655)
 
 With `control_buff_spell` and an interior treatment rate (`0 < treatment_resist_pct < 100`), `buff_spell` is a Magic
 buff (`Dispel = 1`) with an `SPELL_AURA_MOD_DISPEL_RESIST` (235) effect, such as Volcanic Shell 807622 (+70%). The

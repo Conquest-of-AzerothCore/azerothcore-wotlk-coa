@@ -1,4 +1,4 @@
-# Client cancel after the trigger (`metric_delta` `cancel_aura_after_ms`, ADR 1664)
+# Client cancel after the trigger (`metric_delta` `cancel_aura_after_ms`, ADR 1657)
 
 `cancel_aura_after_ms` is `{"spell": id, "ms": n}`. In the treatment phase only, `ms` after the trigger cast, the caster
 sends the client's cancel of aura `spell` (the harness `cancel_aura` step, CMSG_CANCEL_AURA). The reading keeps its

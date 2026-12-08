@@ -8,7 +8,7 @@ read unit metrics on it: `aura`, `aura_stacks` and the other unit reads, which a
 owned-creature readbacks (`owned_aura`, `owned_creature_aura_max_duration_ms`). With `summon`, the caster learns the
 spell, its cooldown is reset, it casts it at itself and waits `summon_wait_ms` before the bind, so a creature that the
 phases do not summon (a turret) exists at the first read. The id must be read by the entry, hold its phase auras or be the
-[`ally_setup_casts`](ally_setup_casts.md) `target` (ADR 1663); the creature must still
+[`ally_setup_casts`](ally_setup_casts.md) `target` (ADR 1656); the creature must still
 be alive at every read (the harness refuses a read on a creature that disappeared). Absent, the scenario is unchanged.
 
 The creature may also hold the entry's `phase_auras` and `after_auras` (ADR 1579, provisional): `on` names the `as` id

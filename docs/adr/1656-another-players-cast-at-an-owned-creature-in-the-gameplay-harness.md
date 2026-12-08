@@ -1,6 +1,6 @@
-# ADR 1663 — Another player's cast at an owned creature in the gameplay harness
+# ADR 1656 — Another player's cast at an owned creature in the gameplay harness
 
-- **Status:** proposed (provisional number, renumbered at merge)
+- **Status:** accepted
 - **Date:** 2026-12-07
 - **Decided by:** Pyromancer mentor ruling M-2g-12 (tool item T-g1); shared tool change under O-12
 - **Amends:** ADR 0530 (`target_owner`), ADR 1409 (`ally_setup_casts`), ADR 1576 (`bind_owned`)

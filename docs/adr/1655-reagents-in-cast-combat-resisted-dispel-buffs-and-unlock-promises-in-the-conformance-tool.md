@@ -1,6 +1,6 @@
-# ADR 1662 — Reagents in cast_combat, self-resisting dispel buffs and unlock promises in the conformance tool
+# ADR 1655 — Reagents in cast_combat, self-resisting dispel buffs and unlock promises in the conformance tool
 
-- **Status:** proposed (provisional number, renumbered at merge)
+- **Status:** accepted
 - **Date:** 2026-12-07
 - **Decided by:** Pyromancer mentor decision M-2a-6 (tool lane T3, gaps of lot C2); shared tool change under O-12
 - **Amends:** ADR 0537 (`cast_combat` resurrection), ADR 1560 (`offensive_dispel_resist_rate` with a control buff),

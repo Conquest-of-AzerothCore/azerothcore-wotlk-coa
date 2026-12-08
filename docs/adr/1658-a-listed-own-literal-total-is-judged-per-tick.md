@@ -1,6 +1,6 @@
-# 1665. A listed own literal total is judged per tick
+# 1658. A listed own literal total is judged per tick
 
-- Status: proposed (provisional number, numbered at merge)
+- Status: accepted
 - Date: 2026-12-08
 - Decided by: mentor ruling M-2j-1 (Pyromancer conformance)
 - Builds on: ADR 1248

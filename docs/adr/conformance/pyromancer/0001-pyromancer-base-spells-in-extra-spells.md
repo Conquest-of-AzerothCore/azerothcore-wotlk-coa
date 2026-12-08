@@ -1,8 +1,8 @@
 # 0001. Pyromancer base spells in extra_spells
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-07
-- Mentor rulings: one pending (Echo of Nozdormu ranks, see "Echo of Nozdormu ranks")
+- Mentor rulings: M-1-7 (Echo of Nozdormu ranks, see "Echo of Nozdormu ranks")
 
 ## Context
 
@@ -87,18 +87,17 @@ spell level the player has reached, Rank 1 `802174` always (PR #7440), and repla
 highest one. A level 60 Pyromancer casts Rank 10 `567590`. Trainer 900024 also offers Rank 2-10 with a
 `ReqAbility1` chain (PR #6840 gates them to the Draconic specialization and the talent).
 
-No rank chain source of the tool holds these ranks: `AscensionSpellProgressionData.h` has no `802174` row,
-`AscensionTalentReplacementData.h` has no class 24 row, and `spell_ranks` has no `802174` chain. `audit-extra` therefore
-reports Rank 2-10 as `unchained_ranks` (same name as the covered `520937` and `802174`, `Rank N` text). They need no
-`extra_spells` entry: the ability is in scope through `520937`, and `--strict` does not count unchained ranks.
+No DBC or SQL rank chain holds these ranks: `AscensionSpellProgressionData.h` has no `802174` row,
+`AscensionTalentReplacementData.h` has no class 24 row, and `spell_ranks` has no `802174` chain. They need no
+`extra_spells` entry: the ability is in scope through `520937`.
 
-The generated set reads Rank 1 at the `@s:802174:0@` mark (`$m1` 144 instead of 1297 at Rank 10), the gap that
-[ADR 1500](../../1500-talent-replacement-ranks-are-chains-in-the-conformance-tool.md) closed for Knight of Xoroth.
-Pending mentor ruling (tool extension reading the Echo chain, a Guardian-style Rank 10 entry, or
-Rank 1 kept).
+Without a chain the generated set would read Rank 1 at the `@s:802174:0@` mark (`$m1` 144 instead of 1297 at Rank 10),
+the gap that [ADR 1500](../../1500-talent-replacement-ranks-are-chains-in-the-conformance-tool.md) closed for Knight of
+Xoroth. Mentor ruling M-1-7: the class file lists the ten ranks under the opt-in key `code_rank_chains`
+([ADR 1653](../../1653-code-chained-rank-groups-and-lower-case-spirit-in-the-conformance-tool.md)).
 
-`conformance.py audit-extra --class 24 --strict` then reports `advancement=173 extra=29 excluded=1 stock=4
-unchained=9 unaccounted=0 missing_dbc=0` and exits 0.
+With that key, `conformance.py audit-extra --class 24 --strict` reports `advancement=173 extra=29 excluded=1 stock=4
+unchained=0 unaccounted=0 missing_dbc=0` and exits 0.
 
 ## Consequences
 
