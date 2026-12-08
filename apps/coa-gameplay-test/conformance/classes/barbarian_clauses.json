@@ -94,9 +94,14 @@
     "spell": 300497,
     "clause": "Increases the effectiveness of your Outrage by $s1%.",
     "labels": [
-      "300497 effect_value e0 #0"
+      "300497 effect_value e0 #0",
+      "300497 behaviour_metric_delta extend_two"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin1b",
+    "reason": "Bloodthirsty 300497: after one forced Physical crit Outrage 801759 is held at 11.5-11.9 s and gone at 12.1-12.7 s (10000 + 2000 ms), both runs (fin1b)."
   },
   {
     "spell": 300499,
@@ -237,9 +242,15 @@
     "clause": "dealing $s2% Weapon Damage plus ${$m1+0}.",
     "labels": [
       "501001 effect_value e1 #0",
-      "501001 effect_value e0 #1"
+      "501001 effect_value e0 #1",
+      "501001 behaviour_metric_delta swing_ap",
+      "501001 behaviour_metric_delta swing_base"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin1",
+    "reason": "Brutal Swing 501001: 40 swings at the reference attack power gain 13,409 / 13,276 against 13,418.8 and at +20000 attack power 259,480 / 259,536 against 259,628.4 (+-553, two-phase sum), flat added after the weapon percent (Q-bb-10 A, ADR 0015), both runs."
   },
   {
     "spell": 501009,
@@ -369,26 +380,41 @@
     "spell": 503092,
     "clause": "Hurl a spear in a $a1 yd frontal line,",
     "labels": [
-      "503092 effect_radius e0 #0"
+      "503092 effect_radius e0 #0",
+      "503092 behaviour_metric_delta line_reach"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b3-fin3",
+    "reason": "Impaling Spear 503092: a dummy 28 yd away in the line is struck, 1 hit of 503092 (radius 30 yd), both runs."
   },
   {
     "spell": 503092,
     "clause": "dealing $s3% Ranged Weapon Damage plus $s1, dealing less damage with each enemy struck.",
     "labels": [
       "503092 effect_value e2 #1",
-      "503092 effect_value e0 #2"
+      "503092 effect_value e0 #2",
+      "503092 behaviour_metric_delta line_order"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b3-fin3",
+    "reason": "Three units in the line at 0, 4 and 8 yd are all struck (3 hits) and the damage falls with each enemy struck (204 / 184 / 179 first cast; judged strictly falling), both runs."
   },
   {
     "spell": 503092,
     "clause": "At the spear's impact location the spear shatters, dealing ${$255846m2+$255846ppl2+$RAP*0.15} Physical damage to nearby enemies.",
     "labels": [
-      "503092 effect_value 255846e1 #3"
+      "503092 effect_value 255846e1 #3",
+      "503092 behaviour_metric_delta shatter_hits"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b3-fin3",
+    "reason": "255846 (the shatter) hits a dummy 28 yd away exactly once, both runs (a dummy at 15 yd reads 0, observation in fix-notes)."
   },
   {
     "spell": 503092,
@@ -485,9 +511,15 @@
     "spell": 520539,
     "clause": "and cause your next Ancestral Strike to deal $524684s1% increased damage.",
     "labels": [
-      "520539 effect_value 524684e0 #2"
+      "520539 effect_value 524684e0 #2",
+      "520539 behaviour_metric_delta next_strike_aura",
+      "520539 behaviour_hit_ratio strike_bonus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b3-fin3",
+    "reason": "The next-strike aura 524684 appears after a forced 520539 proc and Ancestral Strike 802450 deals x1.50 with it (10886 -> 16329, 20 trials per arm, both runs)."
   },
   {
     "spell": 560205,
@@ -634,17 +666,29 @@
     "spell": 560517,
     "clause": "Increases your critical strike chance against enemies above 80% health by $s1%.",
     "labels": [
-      "560517 effect_value e0 #0"
+      "560517 effect_value e0 #0",
+      "560517 behaviour_metric_delta above",
+      "560517 behaviour_metric_delta below"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b2-fin1",
+    "reason": "Skullseeker 560517: spell_taken_crit_chance of Smash on the dummy at 81% health 0 -> 25, at 79% 0 -> 0 (above/below), both runs (fin1; metric read through the target-side conditional path, Unit.cpp:10778)."
   },
   {
     "spell": 561013,
     "clause": "Charge an enemy dealing ${$m2+0+$RAP*.35} Physical damage",
     "labels": [
-      "561013 effect_value e1 #0"
+      "561013 effect_value e1 #0",
+      "561013 behaviour_metric_delta rush_base",
+      "561013 behaviour_metric_delta rush_rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin1",
+    "reason": "Rush 560519 hit 237 at the reference ranged attack power and 7007 at +20000 (expected 237.0 and 7007.07), both runs."
   },
   {
     "spell": 561013,
@@ -763,12 +807,14 @@
     "spell": 560564,
     "clause": "While enraged, casting Spears now refreshes 3 charges of Berserker Axe",
     "labels": [
-      "560564 behaviour_metric_delta refresh_charges"
+      "560564 behaviour_metric_delta refresh_charges",
+      "560564 behaviour_metric_delta axe_recast"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "r9"
+    "source_prove": "c2-c2-b2-fin3",
+    "reason": "Enraged Barbed Spear refreshes the Berserker Axe charges: the fourth axe cast result is 67 (NOT_READY) before the learn and 0 (accepted) after, both runs (fin3)."
   },
   {
     "spell": 560564,
@@ -801,43 +847,72 @@
     "spell": 560586,
     "clause": "Your Gutspiller now allows your abilities to ignore $560626s1% of the enemy's Armor.",
     "labels": [
-      "560586 effect_value 560626e0 #0"
+      "560586 effect_value 560626e0 #0",
+      "560586 behaviour_hit_ratio guts_armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin1",
+    "reason": "Throw Weapon hit ratio 1.0377 / 1.0276 with Gutspiller on a 2000-armor dummy against 1.0325 (276 trials per arm), both runs."
   },
   {
     "spell": 560880,
     "clause": "Increases the critical strike chance of Guts Spilled by $s2% and it now applies Break to the target and critically striking with it will apply an additional stack.",
     "labels": [
-      "560880 effect_value e1 #0"
+      "560880 effect_value e1 #0",
+      "560880 behaviour_metric_delta guts_crit",
+      "560880 behaviour_metric_delta applies_break"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b2-fin3",
+    "reason": "To The Bone 560880: Guts Spilled crit chance 0 -> 10; aura 561019 (Break) 0 -> 1 on the dummy after a Guts Spilled hit, both runs (fin3)."
   },
   {
     "spell": 560880,
     "clause": "Break an enemy's defenses, reducing their armor by $561019s1% for $561019d,",
     "labels": [
       "560880 effect_value 561019e0 #1",
-      "560880 spell_duration 561019 #2"
+      "560880 spell_duration 561019 #2",
+      "560880 behaviour_metric_delta break_armor",
+      "560880 behaviour_metric_delta break_expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b2-fin3",
+    "reason": "Break armor: forced ranged crit gives two stacks, dummy armor 528 -> 485 (x0.92, two stacks of 4%); Break present at 29 s and gone at 30.3-31.5 s (30000 ms), both runs (fin3)."
   },
   {
     "spell": 560880,
     "clause": "stacking $561019u times.",
     "labels": [
-      "560880 max_stacks 561019 #3"
+      "560880 max_stacks 561019 #3",
+      "560880 behaviour_metric_delta crit_two_stacks",
+      "560880 behaviour_metric_delta break_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b2-fin3",
+    "reason": "Forced ranged crit applies 2 stacks (0 -> 2); with 4 preset stacks a forced crit reads 5, not 6 (cap 5), both runs (fin3)."
   },
   {
     "spell": 560558,
     "clause": "Throw a heavy spear with precision at an enemy, dealing $s3% Ranged Weapon Damage plus ${$m1+0},",
     "labels": [
       "560558 effect_value e2 #0",
-      "560558 effect_value e0 #1"
+      "560558 effect_value e0 #1",
+      "560558 behaviour_metric_delta spear_base",
+      "560558 behaviour_metric_delta spear_rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin1",
+    "reason": "Barbed Spear one hit 401 / 386 at the reference ranged attack power and 6572 / 6558 at +20000 against 393.01 and 6582.79, flat after the percent (Q-bb-10 A), both runs."
   },
   {
     "spell": 560558,
@@ -1101,17 +1176,28 @@
     "spell": 561326,
     "clause": "Your melee attacks bypass $s1% of enemy armor while a two-handed weapon is equipped.",
     "labels": [
-      "561326 effect_value e0 #0"
+      "561326 effect_value e0 #0",
+      "561326 behaviour_hit_ratio armor_penetration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b2-fin2",
+    "reason": "Battering Ram 561326: Smash per-hit mean 4548.55/4547.79 over 500 hits against 4407.23/4407.77 control, ratio 1.0321/1.0318 against 1.0345 (+-2 points), both runs (fin2)."
   },
   {
     "spell": 561331,
     "clause": "Your melee attacks bypass $s1% of enemy armor while a two-handed weapon is equipped.",
     "labels": [
-      "561331 effect_value e0 #0"
+      "561331 effect_value e0 #0",
+      "561331 behaviour_metric_delta ram_armor",
+      "561331 behaviour_metric_delta ram_trigger"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin1b",
+    "reason": "Battering Ram 561331: the periodic 10 s aura 561362 is absent before the learn and present 10.5 s after it (0 -> 1); Smash armor-reduced damage per 1000 913 -> 929 (20% bypass), both runs (fin1b)."
   },
   {
     "spell": 561332,
@@ -1131,8 +1217,9 @@
     "clause": "Casting Unbridled Rage now causes you to begin swinging your weapon around you, dealing ${$560932m1+$560932ppl1+$AP*.3} Physical damage to up to $560932i nearby enemies every second for $560933d.",
     "labels": [
       "561359 effect_value 560932e0 #0",
-      "561359 effect_value #1",
-      "561359 spell_duration 560933 #2"
+      "561359 spell_duration 560933 #2",
+      "561359 behaviour_metric_delta whirl_ticks",
+      "561359 behaviour_metric_delta whirl_target_cap"
     ],
     "kind": "claim",
     "text_source": {
@@ -1144,7 +1231,11 @@
       "ruling": null,
       "spell": 561359,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b3-fin3",
+    "reason": "Unbridled Rage with the talent: 7 hits of 560932 on a dummy over the aura, and 5 hits at most with six units in range, both runs. 7 ticks (6 s aura plus the talent 1 s, designs-m10 D-m10-3); the spell_duration 560933 alert (7000 against 6000) stays a class-report reason, no owner card."
   },
   {
     "spell": 561360,
@@ -1175,25 +1266,41 @@
     "spell": 561360,
     "clause": "Challenge an enemy to a duel to the death for $d,",
     "labels": [
-      "561360 spell_duration 801753 #0"
+      "561360 spell_duration 801753 #0",
+      "801753 behaviour_metric_delta makgora_ends",
+      "801753 behaviour_metric_delta makgora_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin1b",
+    "reason": "Mak'gora 801753 on the dummy at 9.6 s and gone at 10.6 s (10000 ms), both runs (fin1b)."
   },
   {
     "spell": 561360,
     "clause": "reducing their healing received by $s1%",
     "labels": [
-      "561360 effect_value 801753e0 #1"
+      "561360 effect_value 801753e0 #1",
+      "801753 behaviour_metric_delta makgora_heal_cut"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin1b",
+    "reason": "Mak'gora healing received -20%: two Gift of Life heals land 777 more than the 1623 absorb (2 x 1200 - 1623), both runs (fin1b). Read as the cumulative landed heal total: spell_heal_max is cumulative across phases; a third heal lands at 1500 because the aura ends when its absorb is spent (diagnostic dg1-dg3, not a defect)."
   },
   {
     "spell": 561360,
     "clause": "and absorbing the next ${$m2+0+$AP*1} healing done to them.",
     "labels": [
-      "561360 effect_value 801753e1 #2"
+      "561360 effect_value 801753e1 #2",
+      "801753 behaviour_metric_delta makgora_absorb"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin1b",
+    "reason": "Mak'gora absorb: 1623 healing absorbed over the heals (1244 + 379 AP), both runs (fin1b)."
   },
   {
     "spell": 561394,
@@ -1222,12 +1329,15 @@
     "spell": 561397,
     "clause": "Once applied it cannot be applied again.",
     "labels": [
-      "561397 behaviour_metric_delta applied_once"
+      "561397 behaviour_metric_delta applied_once",
+      "561397 behaviour_metric_delta once_gone",
+      "561397 behaviour_metric_delta once_held"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/barbarian-conformance/c1/lot-h2/verdicts/h2final"
+    "source_prove": "c2-c2-b-fin1b",
+    "reason": "Berserker 804141 held 14.5 s after the first enraged ranged crit and gone at 15.5 s though a second crit came at 1.6 s, both runs (fin1b)."
   },
   {
     "spell": 561397,
@@ -1241,25 +1351,41 @@
     "spell": 561397,
     "clause": "dealing $520518s2% Ranged Weapon Damage.",
     "labels": [
-      "561397 effect_value 520518e1 #1"
+      "561397 effect_value 520518e1 #1",
+      "804141 behaviour_metric_delta throw_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin1",
+    "reason": "Berserker Throw 520518 one hit 63 / 53 against 62.21 +-12.07, both runs."
   },
   {
     "spell": 561397,
     "clause": "Lasts $d.",
     "labels": [
-      "561397 spell_duration 804141 #2"
+      "561397 spell_duration 804141 #2",
+      "804141 behaviour_metric_delta lasts_gone",
+      "804141 behaviour_metric_delta lasts_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin1b",
+    "reason": "Berserker 804141 held at 14.5 s and gone at 15.5 s (15000 ms), both runs (fin1b)."
   },
   {
     "spell": 561397,
     "clause": "While active, every offensive ranged ability used increases its chance to trigger by $572531s1%.",
     "labels": [
-      "561397 effect_value 572531e0 #3"
+      "561397 effect_value 572531e0 #3",
+      "804141 behaviour_metric_delta chance_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin1b",
+    "reason": "Berserker: three ranged abilities give 572531 stacks 0 -> 3 with 804141 set (and 0 without it), both runs (fin1b)."
   },
   {
     "spell": 570122,
@@ -1397,9 +1523,13 @@
     "spell": 681063,
     "clause": "Your Smash now has a $h% chance to not trigger a cooldown.",
     "labels": [
-      "681063 effect_value #0"
+      "681063 behaviour_metric_delta smash_reset_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b2-fin2",
+    "reason": "Reckful 681063: Smash reset rate 8870 of 29450 (0.3012) and 8795 of 29450 (0.2986) against 30% (Wilson 0.9995 inside the band), 19 pooled parts, both runs (fin2)."
   },
   {
     "spell": 681466,
@@ -1487,9 +1617,14 @@
     "spell": 705152,
     "clause": "Increases the damage of Keg Smash by $s1%",
     "labels": [
-      "705152 effect_value e0 #0"
+      "705152 effect_value e0 #0",
+      "705152 behaviour_hit_ratio keg_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin1",
+    "reason": "Keg Smash hit ratio 1.1034 / 1.0985 against 1.10 (332 trials per arm), both runs."
   },
   {
     "spell": 705152,
@@ -1575,9 +1710,14 @@
     "spell": 705158,
     "clause": "Breath of The North now causes the target to bleed for an additional 30% of its damage over $300870d as Frost damage.",
     "labels": [
-      "705158 spell_duration 300870 #0"
+      "705158 spell_duration 300870 #0",
+      "705158 trigger_magnitude_ratio"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b2-fin1",
+    "reason": "Frostbite 705158: 300870 bleed total / Breath of The North hit = 0.2591 / 0.2551 against 0.264 (tooltip 0.3 x the Frost factor the tool applies), both runs (fin1)."
   },
   {
     "spell": 705161,
@@ -1620,12 +1760,15 @@
     "spell": 705162,
     "clause": "Critical strikes extend the duration of the buff by $/1000;573259s1 sec.",
     "labels": [
-      "705162 behaviour_metric_delta crit_extension"
+      "705162 behaviour_metric_delta crit_extension",
+      "705162 behaviour_metric_delta crit_held",
+      "705162 behaviour_metric_delta plain_ends"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a3"
+    "source_prove": "c2-c2-b2-fin1",
+    "reason": "Uniting Voice 705162: with a forced ranged crit the buff is held at 19009 ms and gone at 19918 ms after the trigger; the plain Roar ends between 19.6-19.95 s held and 20.3 s gone, both runs (fin1)."
   },
   {
     "spell": 705167,
@@ -1905,8 +2048,15 @@
   {
     "spell": 705211,
     "clause": "Can only occur once per sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705211 behaviour_metric_delta icd_one_stack",
+      "705211 behaviour_metric_delta icd_one_stack_hits"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin2",
+    "reason": "Frost Fill Level: two simultaneous Frost crits on two dummies (crit hits 2) give one stack of 805813 (0 -> 1), both runs (fin2)."
   },
   {
     "spell": 705212,
@@ -1921,17 +2071,28 @@
     "clause": "Enemies damaged by your Frozen Tankard now take $560125s1% increased damage from you for $560125d.",
     "labels": [
       "705214 effect_value 560125e0 #0",
-      "705214 spell_duration 560125 #1"
+      "705214 spell_duration 560125 #1",
+      "705214 behaviour_hit_ratio tankard_vuln",
+      "705214 behaviour_metric_delta vuln_expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b2-fin2",
+    "reason": "Hodir's Revenge 705214: Smash per-hit mean 812.81/810.17 against 540.79/539.08 control over 332 trials per arm, ratio 1.503/1.5029 against 1.50; 560125 held 5.4-5.9 s and gone 6.1-6.6 s (6000 ms), both runs (fin2)."
   },
   {
     "spell": 705216,
     "clause": "Increases the critical strike chance of Breath of the North by $s2%.",
     "labels": [
-      "705216 effect_value e1 #0"
+      "705216 effect_value e1 #0",
+      "705216 behaviour_hit_ratio breath_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin2",
+    "reason": "Breath of The North critical rate +10.04 / +9.92 points against +10 (12616 casts per arm), both runs."
   },
   {
     "spell": 705216,
@@ -1994,17 +2155,28 @@
     "spell": 705227,
     "clause": "Increases the damage of Throw Weapon, Gutspiller, and Guts Spilled by $s1%.",
     "labels": [
-      "705227 effect_value e0 #0"
+      "705227 effect_value e0 #0",
+      "705227 behaviour_hit_ratio damage_572614",
+      "705227 behaviour_hit_ratio damage_520577"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b2-fin2",
+    "reason": "Increases the damage of Throw Weapon and Guts Spilled by 10%: Throw Weapon 572614 ratio 1.0987/1.0972 (390 trials per arm) and Guts Spilled 520577 ratio 1.0972, both runs (fin2); Gutspiller (the third named spell) has no entry: partial coverage, see gaps.md. Kept partial (C-101, C-105): Gutspiller 806887 has no damage-percent entry (the 358 entry spilled_rap reads the RAP term, not the 10%)."
   },
   {
     "spell": 705232,
     "clause": "Increases the damage dealt by your Guts Spilled by $s1%.",
     "labels": [
-      "705232 effect_value e0 #0"
+      "705232 effect_value e0 #0",
+      "705232 behaviour_hit_ratio guts_spilled"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin2",
+    "reason": "Guts Spilled hit ratio 1.7361 against 1.75 (integer hits 125 against 72, 80 per arm), both runs."
   },
   {
     "spell": 705234,
@@ -2024,30 +2196,45 @@
     "spell": 705235,
     "clause": "Increases the tick rate of Born in Blood by $s2%, allows its healing to scale with your Agility, and it can now critically heal you.",
     "labels": [
+      "705235 behaviour_metric_delta tick_rate",
+      "705235 behaviour_metric_delta crit_heal",
       "705235 behaviour_metric_delta agility_heal"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "t2",
-    "reason": "T2 (ADR 1620, power_term_direction sample heal): the Agility half of row 168 only; the tick-rate and critical-heal halves stay with the row's route-a entries (B3 author). Born in Blood 560521 self cast 12 times per arm, +300 Agility (300111 x3) with the attack power held at 379 (530003 + 9141): mean non-critical heal 23 / 23 (control low / high), 37 / 67 (learned low / high), interaction +30 (Agility x 0.1 per tick), ok in both runs."
+    "source_prove": "lane-f10/f10 + c2-c2-b3-fin3",
+    "reason": "Born in Blood tick rate 4 -> 9 heals (tick_rate, C2-B3 fin3, ok in both runs), critical heals 0 -> 5 of 5 (crit_heal, lane F10 prove f10 after F-bb-22) and the Agility scaling (agility_heal, lane F10 f10, ok in both runs)."
   },
   {
     "spell": 705238,
     "clause": "Damage dealt by bleed effects now increases your Agility by $783102s1% for $783102d,",
     "labels": [
       "705238 effect_value 783102e0 #0",
-      "705238 spell_duration 783102 #1"
+      "705238 spell_duration 783102 #1",
+      "705238 behaviour_metric_delta entrails_agility",
+      "705238 behaviour_metric_delta entrails_ends",
+      "705238 behaviour_metric_delta entrails_gain",
+      "705238 behaviour_metric_delta entrails_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin2",
+    "reason": "Entrails 783102: 0 -> 1 after the first bleed tick, Agility 133 -> 134 (+1%, tolerance 0.5), held at 19.5 s and gone at 20.5 s, both runs (fin2)."
   },
   {
     "spell": 705238,
     "clause": "stacking $783102u times.",
     "labels": [
-      "705238 max_stacks 783102 #2"
+      "705238 max_stacks 783102 #2",
+      "705238 behaviour_metric_delta entrails_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin2",
+    "reason": "Entrails 783102 reaches 10 stacks (cap) from 12 bleed hits, both runs (fin2)."
   },
   {
     "spell": 705240,
@@ -2339,9 +2526,13 @@
     "spell": 707661,
     "clause": "Transforms your Throw Weapon into Javelin Toss and increases the critical strike chance of Javelin Toss by $s1%.",
     "labels": [
-      "707661 effect_value e0 #0"
+      "707661 behaviour_metric_delta javelin_replaces",
+      "707661 behaviour_metric_delta javelin_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f9/verdicts/f9"
   },
   {
     "spell": 707661,
@@ -2512,9 +2703,14 @@
     "spell": 707766,
     "clause": "Increases the damage of Keg Smash by $s1%",
     "labels": [
-      "707766 effect_value e0 #0"
+      "707766 effect_value e0 #0",
+      "707766 behaviour_hit_ratio keg_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin1",
+    "reason": "Keg Smash hit ratio 1.1982 / 1.1957 against 1.20 (498 trials per arm), both runs."
   },
   {
     "spell": 707766,
@@ -2561,9 +2757,15 @@
     "spell": 707779,
     "clause": "Increases the critical strike chance of Spears and Berserker Axe by $s1% against bleeding targets.",
     "labels": [
-      "707779 effect_value e0 #0"
+      "707779 effect_value e0 #0",
+      "707779 behaviour_hit_ratio bleed_crit",
+      "707779 behaviour_hit_ratio no_bleed_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin2",
+    "reason": "Barbed Spear critical rate +15.33 / +15.32 points with Gutspiller on the dummy against +15, and 0 without it (12616 and 5776 casts per arm), both runs."
   },
   {
     "spell": 712429,
@@ -2700,39 +2902,58 @@
     "spell": 712673,
     "clause": "and increases their Magic damage taken by $803513s2% for $803513d.",
     "labels": [
-      "712673 behaviour_metric_delta magic_hit",
-      "712673 behaviour_metric_delta magic_amount",
-      "712673 behaviour_metric_delta curse_duration"
+      "712673 effect_value 803513e1 #1",
+      "712673 spell_duration 803513 #2",
+      "712673 behaviour_hit_ratio magic_taken_ratio"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane-f7/verdicts/f7"
+    "source_prove": "c2-c2-b3-fin3",
+    "reason": "To The Bone: Magic damage taken x1.0196 / 1.0194 against the stated +2% (80 trials per arm, +-2 points), both runs; F7 server."
   },
   {
     "spell": 800131,
     "clause": "Killing an enemy that yields experience or honor now grants you $802760s1% increased armor penetration",
     "labels": [
-      "800131 effect_value 802760e0 #0"
+      "800131 effect_value 802760e0 #0",
+      "800131 behaviour_metric_delta kill_grant",
+      "800131 behaviour_hit_ratio kill_arp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b3-fin3",
+    "reason": "A kill grants 802760 (0 -> 1), and armor penetration ratio 1.017 / 1.0169 against 1.0169 (1660 trials per arm), both runs."
   },
   {
     "spell": 800131,
     "clause": "and $802760s2% increased movement speed for $802760d,",
     "labels": [
       "800131 effect_value 802760e1 #1",
-      "800131 spell_duration 802760 #2"
+      "800131 spell_duration 802760 #2",
+      "800131 behaviour_metric_delta kill_speed",
+      "800131 behaviour_metric_delta kill_expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b3-fin3",
+    "reason": "Run speed 1.0 -> 1.1 after the kill; the aura is held at 4.6-4.95 s and gone at 5.2-5.55 s (5000 ms), both runs."
   },
   {
     "spell": 800131,
     "clause": "stacking $802760u times.",
     "labels": [
-      "800131 max_stacks 802760 #3"
+      "800131 max_stacks 802760 #3",
+      "800131 behaviour_metric_delta kill_stack_two",
+      "800131 behaviour_metric_delta kill_stack_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b3-fin3",
+    "reason": "802760 goes 1 -> 2 stacks on a kill and stays at 10 with 10 stacks, both runs."
   },
   {
     "spell": 800132,
@@ -2760,9 +2981,14 @@
     "spell": 800152,
     "clause": "Erupt with the power of Hodir, dealing ${$m2+0+$AP*1.2} Frost damage to nearby enemies",
     "labels": [
-      "800152 effect_value e1 #0"
+      "800152 effect_value e1 #0",
+      "800152 behaviour_hit_ratio ap_hodir"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin1",
+    "reason": "Hodir's Wrath attack power term +2514 / +2544 per hit at +2000 attack power against the stated 2544 (1.2 per point, done factor read on Effect[1]), both runs."
   },
   {
     "spell": 800152,
@@ -2792,9 +3018,14 @@
     "clause": "Display mastery over throwing weapons, causing $?s707661[Javelin Toss][Throw Weapon], Gutspiller, and Berserker Axe to strike $s1 additional nearby enemies,",
     "labels": [
       "800401 effect_value e0 #0",
-      "800401 aura_amount e0 #0"
+      "800401 aura_amount e0 #0",
+      "800401 behaviour_metric_delta throw_chain"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin1",
+    "reason": "With Axe Twirling 800401 cast (aura read present), Throw Weapon hits 1 -> 4: three more targets, both runs (D-m11-2)."
   },
   {
     "spell": 800401,
@@ -3355,9 +3586,15 @@
     "clause": "Hurl a light spear at an enemy dealing $s2% Ranged Weapon Damage plus ${$m1+0}",
     "labels": [
       "503406 effect_value e1 #0",
-      "503406 effect_value e0 #1"
+      "503406 effect_value e0 #1",
+      "503406 behaviour_metric_delta spear_base",
+      "503406 behaviour_metric_delta spear_rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin1",
+    "reason": "Headhunter's Spear one hit 372 / 396 at the reference ranged attack power and 5822 / 5815 at +20000 against 391.16 and 5807.21, flat after the percent (Q-bb-10 A), both runs."
   },
   {
     "spell": 503406,
@@ -3428,17 +3665,29 @@
     "clause": "and reducing their armor by $561020s1% for $561020d,",
     "labels": [
       "503413 effect_value 561020e0 #1",
-      "503413 spell_duration 561020 #2"
+      "503413 spell_duration 561020 #2",
+      "503413 behaviour_metric_delta armor_ends",
+      "503413 behaviour_metric_delta armor_lasts",
+      "503413 behaviour_metric_delta armor_two_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin2",
+    "reason": "Berserker Axe armor debuff 561020: held at 19.5 s and gone at 20.5 s (20000 ms); two stacks reduce armor 528 -> 485 (x0.92, 4% per stack), both runs (fin2)."
   },
   {
     "spell": 503413,
     "clause": "stacking up to $561020u times.",
     "labels": [
-      "503413 max_stacks 561020 #3"
+      "503413 max_stacks 561020 #3",
+      "503413 behaviour_metric_delta armor_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin2",
+    "reason": "Berserker Axe armor debuff reaches 5 stacks (cap) after three casts, both runs (fin2)."
   },
   {
     "spell": 806892,
@@ -3628,9 +3877,15 @@
     "spell": 804729,
     "clause": "@ext::ext@",
     "labels": [
-      "804729 effect_value 500061e1 #0"
+      "500534 behaviour_metric_delta ancestor_share",
+      "500534 behaviour_metric_delta ancestor_share_pet",
+      "500534 behaviour_metric_delta ancestor_share_overheal",
+      "500534 behaviour_metric_delta ancestor_share_overheal_pet"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f9/verdicts/f9"
   },
   {
     "spell": 804730,
@@ -3816,16 +4071,31 @@
   {
     "spell": 804748,
     "clause": "Entering combat or moving while drinking from the keg will end the effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804748 behaviour_metric_delta drink_moves",
+      "804748 behaviour_metric_delta drink_holds",
+      "804748 behaviour_metric_delta drink_combat"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b3-fin3",
+    "reason": "Drink 570762: gone after the drinker moves 3 yd and back, present when standing still, and gone after a striker hit puts the caster in combat, both runs."
   },
   {
     "spell": 804749,
     "clause": "Removes the minimum range from Maiming Spear and increases its duration by $s2%.",
     "labels": [
-      "804749 effect_value e1 #0"
+      "804749 effect_value e1 #0",
+      "804749 behaviour_metric_delta maiming_ends",
+      "804749 behaviour_metric_delta maiming_lasts",
+      "804749 behaviour_metric_delta no_min_range"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin2",
+    "reason": "Maiming Spear 3 yd refusal 128 -> 0 with 804749; aura held at 12.0 s and gone at 13.0 s (10 s + 30%), both runs (fin2)."
   },
   {
     "spell": 804750,
@@ -3929,9 +4199,15 @@
     "spell": 805804,
     "clause": "Enrage party and raid members near you for $d,",
     "labels": [
-      "805804 aura_duration_ms #0"
+      "805804 aura_duration_ms #0",
+      "805804 behaviour_metric_delta ally_enraged",
+      "805804 behaviour_metric_delta ally_expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b3-fin3",
+    "reason": "A grouped ally holds 805804 after the cast and loses it between 3.3 and 3.65 s (3000 ms), both runs."
   },
   {
     "spell": 805804,
@@ -3952,9 +4228,14 @@
     "clause": "and regenerating $805805s1% of their maximum health every $t1 sec.",
     "labels": [
       "805804 effect_value 805805e0 #2",
-      "805804 aura_amplitude_ms #3"
+      "805804 aura_amplitude_ms #3",
+      "805804 behaviour_metric_delta ally_heal_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b3-fin3",
+    "reason": "The grouped ally receives 2 heals of 805805 in 3 s, both runs."
   },
   {
     "spell": 805804,
@@ -3999,13 +4280,15 @@
       "804337 behaviour_metric_delta gcd_floor",
       "804337 behaviour_metric_delta gcd_unenraged",
       "804337 behaviour_metric_delta gcd_base_holds",
-      "804337 behaviour_metric_delta gcd_base_ends"
+      "804337 behaviour_metric_delta gcd_base_ends",
+      "805804 behaviour_metric_delta gcd_ready",
+      "805804 behaviour_metric_delta gcd_early_blocked"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-c2/g4",
-    "reason": "Ramhorn Rage global cooldown while enraged: gcd_enraged, gcd_floor, gcd_unenraged, gcd_base_holds, gcd_base_ends ok in both runs of lot C2 prove g4; owner card Q-bb-7 = A (2026-12-07, keep the flat -500 ms, C-79) released the row."
+    "source_prove": "lot-c2/g4 + c2-c2-b3-fin3",
+    "reason": "Ramhorn Rage global cooldown while enraged: the flat -500 ms readback labels of spell 804337 (gcd_enraged, gcd_floor, gcd_unenraged, gcd_base_holds, gcd_base_ends, ok in both runs of lot C2 prove g4, Q-bb-7 A) plus the bracket of C2-B3 fin3 (a second Ancestral Strike 1100 ms after the first goes in, 980 ms is refused). The gcd_text_order entry is dropped (C-98)."
   },
   {
     "spell": 572331,
@@ -4179,9 +4462,14 @@
     "spell": 805821,
     "clause": "and $805822s1% reduced damage taken.",
     "labels": [
-      "805821 effect_value 805822e0 #1"
+      "805821 effect_value 805822e0 #1",
+      "805821 behaviour_hit_ratio glory_reduction"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin1",
+    "reason": "Damage taken ratio 0.9001 with Blood and Glory 805822 on the caster against none (856 against 951, 6 trials per arm), both runs."
   },
   {
     "spell": 806887,
@@ -4210,17 +4498,28 @@
     "clause": "causing them to bleed out for an additional ${$m2+0+$RAP*0.4} damage.",
     "labels": [
       "806887 effect_value e1 #3",
-      "806887 aura_amount e1 #3"
+      "806887 aura_amount e1 #3",
+      "806887 behaviour_hit_ratio spilled_rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-a-fin1",
+    "reason": "Gutspiller ticks only: 704 at the reference ranged attack power and 8441 at +20000, ratio 11.99 against 11.986 (20 trials per arm), both runs (D-m11-3)."
   },
   {
     "spell": 805835,
     "clause": "Increases the range of your Spirit spells by $s1 yds.",
     "labels": [
-      "805835 effect_value e0 #0"
+      "805835 effect_value e0 #0",
+      "805835 behaviour_metric_delta radius_extended",
+      "805835 behaviour_metric_delta radius_capped"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b2-fin1",
+    "reason": "Vital Spirit 805835: Spirit of Bloodshed aura 712681 reaches a dummy at 15 yd only after the learn (0 -> 1) and not at 26 yd (0 -> 0), both runs (fin1); the base radius reaches 12 yd (combat reach included)."
   },
   {
     "spell": 805864,
@@ -4362,9 +4661,14 @@
     "spell": 807861,
     "clause": "Killing blows extend the duration of your Unbridled Rage by $/1000;577978S1 sec.",
     "labels": [
-      "807861 effect_value 577978e0 #1"
+      "807861 effect_value 577978e0 #1",
+      "807861 behaviour_metric_delta kill_extends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b-fin2",
+    "reason": "Savage Cadence: a killing blow keeps Unbridled Rage 801761 on the caster at 8.15 s (8000 + 500 ms), absent without the kill, both runs (fin2)."
   },
   {
     "spell": 807863,
@@ -4416,17 +4720,29 @@
     "spell": 850043,
     "clause": "Charge at an enemy, dealing ${$m2+0+$AP*0.3} Physical damage.",
     "labels": [
-      "850043 effect_value e1 #0"
+      "850043 effect_value e1 #0",
+      "850043 behaviour_hit_ratio ap_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b2-fin1",
+    "reason": "Killing Spree 850043: difference +580.1/+582.8 per hit between AP 1000 and 3000 against +600 (+-30), ratio 0.29 per AP, both runs (fin1)."
   },
   {
     "spell": 850043,
     "clause": "Can only be used within $850025d of scoring a killing blow or applying Born in Blood.",
     "labels": [
-      "850043 spell_duration 850025 #1"
+      "850043 spell_duration 850025 #1",
+      "850043 behaviour_cast_gate caster_aura_blocked",
+      "850043 behaviour_cast_gate caster_aura_allowed",
+      "850043 behaviour_metric_delta ready_expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2-c2-b2-fin1",
+    "reason": "Killing Spree gate: refused 22 without Ready to Kill 850025 and accepted with it; Born in Blood 560521 applies 850025, held 5.6-5.95 s and gone 6.2-6.55 s (6000 ms), both runs (fin1)."
   },
   {
     "spell": 926591,
