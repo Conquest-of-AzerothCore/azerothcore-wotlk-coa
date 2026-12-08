@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "name": "Guild bank shows gold after the Personal Bank was open (#14885)",
+  "contract": "#14885: the guild bank showed no gold, no Deposit or Withdraw buttons and only its first tab. The client keeps the bank kind of the last SMSG_BANK_PERMISSIONS (0x0769) payload: the first byte marks a Personal Bank, the second a Realm Bank, and the guild bank frame hides its money frame, the gold buttons and tabs 2 to 4 while either is set. The Personal Bank sends (1, 0); activating a guild vault sent nothing, so the flag from an earlier Personal Bank stayed. Expected: activating a guild vault leaves the last payload at (0, 0), which the client reads as a guild bank.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "banker",
+      "race": 1,
+      "class": 22,
+      "level": 26
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "banker",
+      "item": 134985
+    },
+    {
+      "action": "use_item",
+      "actor": "banker",
+      "item": 134985,
+      "spell": 100702
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "personal_bank_open",
+      "actor": "banker",
+      "entry": 475001
+    },
+    {
+      "action": "assert",
+      "actor": "banker",
+      "metric": "server_packet_u8",
+      "opcode": 1897,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 2000,
+      "label": "SETUP: the Personal Bank told the client it is a personal bank"
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "banker",
+      "entry": 187290,
+      "distance": 2
+    },
+    {
+      "action": "client_packet",
+      "actor": "banker",
+      "opcode": 998,
+      "early": false,
+      "consumed": false,
+      "fields": [
+        {
+          "gameobject_guid": 187290
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "label": "Activate the guild vault"
+    },
+    {
+      "action": "assert",
+      "actor": "banker",
+      "metric": "server_packet_u8",
+      "opcode": 1897,
+      "index": 0,
+      "equals": 0,
+      "within_ms": 2000,
+      "label": "DISCRIMINATING: the guild vault clears the personal bank flag"
+    },
+    {
+      "action": "assert",
+      "actor": "banker",
+      "metric": "server_packet_u8",
+      "opcode": 1897,
+      "index": 1,
+      "equals": 0,
+      "label": "the guild vault is not a Realm Bank either"
+    }
+  ]
+}
