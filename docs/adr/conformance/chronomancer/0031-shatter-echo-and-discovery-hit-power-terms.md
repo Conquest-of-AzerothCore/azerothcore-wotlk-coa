@@ -1,10 +1,9 @@
-# 0024. Shatter Echo and the Discovery hit add their tooltip power terms in class code
+# 0031. Shatter Echo and the Discovery hit add their tooltip power terms in class code
 
 - Status: accepted
 - Date: 2026-12-08
 - Mentor rulings: M-2-5 (lane F28, no card), lot A2 fix note fn-a2-5
 - Claims: 14 and 303 (audit rows)
-- Number: provisional (cycle 2 lane LB); the integrator renumbers on a collision
 
 ## Context
 

@@ -1,10 +1,9 @@
-# 0023. Threads of Eternity: a Wand of Time consumes the Thread for the active Continuum spell's effect
+# 0030. Threads of Eternity: a Wand of Time consumes the Thread for the active Continuum spell's effect
 
 - Status: accepted
 - Date: 2026-12-08
 - Mentor rulings: M-2-4 (lane F27, diagnosis first), lot A2 fix note fn-a2-4
 - Claims: 324-327 (lot A2 numbering; audit rows 327-330)
-- Number: provisional (cycle 2 lane LB); the integrator renumbers on a collision
 
 ## Context
 

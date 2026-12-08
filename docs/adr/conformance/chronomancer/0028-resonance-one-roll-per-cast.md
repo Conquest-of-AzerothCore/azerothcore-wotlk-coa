@@ -1,10 +1,9 @@
-# 0024. Resonance rolls once per Artificer's Wand cast and per Crystal Cannon launch
+# 0028. Resonance rolls once per Artificer's Wand cast and per Crystal Cannon launch
 
 - Status: accepted
 - Date: 2026-12-08
 - Mentor rulings: M-2-2 (confirmed defect by text, lane F25, no owner card), lot A2 fix note fn-a2-3
 - Claim: 178
-- Number: provisional (cycle 2 lane LA); the integration may renumber it.
 
 ## Context
 
@@ -22,7 +21,7 @@ casts, and with the roll forced 2 per Artificer's Wand cast and 2 per Crystal Ca
 `res_cc`, two runs).
 
 No live event of `706079` or `570084` exists (0 in 279 logs). The tooltip word "Casting" is per cast on live for
-Discovery (class ADR 0023, M-2-1).
+Discovery (class ADR 0027, M-2-1).
 
 ## Options
 

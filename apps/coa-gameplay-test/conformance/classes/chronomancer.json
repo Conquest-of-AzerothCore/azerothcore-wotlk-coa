@@ -16909,7 +16909,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0023). "
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0030). "
     },
     {
       "spell": 572127,
@@ -16958,7 +16958,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0023). ",
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0030). ",
       "setup_casts": [
         804438
       ],
@@ -17011,7 +17011,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0023). ",
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0030). ",
       "setup_casts": [
         804435
       ],
@@ -17064,7 +17064,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0023). ",
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0030). ",
       "setup_casts": [
         806203
       ],
@@ -17118,7 +17118,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0023). ",
+      "observe_source": "Spell.dbc 806209 Effect[0] aura 42 -> 572127 (Thread of Eternity, DurationIndex 32, StackAmount 8, Effect[1] aura +s2 % damage taken from Wand of Time); spell_proc 806209: family mask0 33554432 (Discordance), ProcFlags 65536, SpellPhaseMask 2, Chance 100. Each phase removes the caster's Thread and sets a fresh one (fixture set_aura only sets the stacks of an existing aura, so the cycle 1 phase-2 Thread had expired after its 6000 ms; class ADR 0030). ",
       "setup_casts": [
         804438
       ],

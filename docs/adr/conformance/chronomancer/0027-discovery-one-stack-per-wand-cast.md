@@ -1,10 +1,9 @@
-# 0023. Discovery gives one stack per Artificer's Wand or Wand of Time cast
+# 0027. Discovery gives one stack per Artificer's Wand or Wand of Time cast
 
 - Status: accepted
 - Date: 2026-12-08
 - Mentor rulings: M-2-1 (confirmed defect, lane F24, no owner card), lot A2 fix note fn-a2-1
 - Claim: 11
-- Number: provisional (cycle 2 lane LA); the integration may renumber it.
 
 ## Context
 

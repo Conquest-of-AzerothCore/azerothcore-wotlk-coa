@@ -1,10 +1,9 @@
-# 0025. Splitting Time makes Crystal Cannon strike two additional enemies
+# 0029. Splitting Time makes Crystal Cannon strike two additional enemies
 
 - Status: accepted
 - Date: 2026-12-08
 - Mentor rulings: M-2-6 (confirmed defect, lane F26, no owner card), lot A2 fix note fn-a2-6
 - Row: 195
-- Number: provisional (cycle 2 lane LA); the integration may renumber it.
 
 ## Context
 
