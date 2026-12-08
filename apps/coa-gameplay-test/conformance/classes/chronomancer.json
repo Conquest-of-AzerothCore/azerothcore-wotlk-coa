@@ -17564,6 +17564,1487 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "520936 DurationIndex 32 = 6000 ms (SpellDuration.dbc); the roll is forced to 100 % (forced_roll); the remaining duration is read 1900 ms after the Unmake cast (its last periodic tick refreshes the buff)."
+    },
+    {
+      "spell": 520043,
+      "name": "Past Mistakes: Chromatic Shard hits the marked enemy for 20% more",
+      "kind": "hit_ratio",
+      "variant": "pm_shard",
+      "label_suffix": "pm_shard",
+      "quote": "causing them to take $s1% more magic damage from you.",
+      "expected": 1.2,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 45,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 520043 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 19 + 1 = 20 ($s1), on the enemy (target 6), DurationIndex 31 = 8000 ms. Treatment: a real Past Mistakes cast at the dummy before every observed cast (arm casts reset its 90000 ms cooldown); control: no Past Mistakes. Non-critical Chromatic Shard 567544 hits (ten 503829 stacks: instant), 823764 in both arms: 1.20.",
+      "observe_spell": 567544,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544,
+          520043
+        ],
+        "casts": [
+          520043
+        ]
+      },
+      "parts": 3
+    },
+    {
+      "spell": 520171,
+      "name": "Magic Sensitivity: after a critical Shatter Echo the enemy takes 10% more damage from the caster",
+      "kind": "hit_ratio",
+      "variant": "ms_shard",
+      "label_suffix": "ms_shard",
+      "quote": "Critical strikes with Shatter Echo now increases the enemy's damage taken from you by $520177s1% for $520177d.",
+      "expected": 1.1,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 39,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 520171 Effect[0] aura 42 -> 520177 (Effect[0] aura 271 BasePoints 9 + 1 = 10, MiscValue 127, DurationIndex 31 = 8000 ms, on the enemy). Both arms cast Shatter Echo 572417 at the dummy before every observed cast under force_crit ranged (Shatter Echo is DmgClass 3, a wand shot: every cast crits); the treatment knows 520171. Observed: non-critical Chromatic Shard 567544 hits (force_crit ranged does not reach a DmgClass 1 spell): 1.10.",
+      "observe_spell": 567544,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544,
+          572417
+        ],
+        "casts": [
+          572417
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544,
+          572417,
+          520171
+        ],
+        "casts": [
+          572417
+        ]
+      },
+      "force_crit": "ranged",
+      "parts": 3
+    },
+    {
+      "spell": 520171,
+      "name": "Magic Sensitivity still on the enemy 7.5 s after a critical Shatter Echo",
+      "kind": "metric_delta",
+      "variant": "ms_held",
+      "label_suffix": "ms_held",
+      "quote": "for $520177d.",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "520177 DurationIndex 31 = 8000 ms. Ideal Time 807210 (+100% critical chance) in both phases, one Shatter Echo at the dummy: 520177 from the caster on the dummy 7500 ms later with 520171 learned, none without.",
+      "trigger_spell": 572417,
+      "learn": [
+        572417
+      ],
+      "gate_spell": 520171,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807210,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520177,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7500,
+      "expire_ms": 500
+    },
+    {
+      "spell": 520171,
+      "name": "Magic Sensitivity gone 8.5 s after a critical Shatter Echo",
+      "kind": "metric_delta",
+      "variant": "ms_gone",
+      "label_suffix": "ms_gone",
+      "quote": "for $520177d.",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "As ms_held read at 8500 ms: gone in both phases.",
+      "trigger_spell": 572417,
+      "learn": [
+        572417
+      ],
+      "gate_spell": 520171,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807210,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520177,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 8500,
+      "expire_ms": 500
+    },
+    {
+      "spell": 570067,
+      "name": "Incarnation of Chaos: damage dealt +15% while transformed",
+      "kind": "hit_ratio",
+      "variant": "ic_damage",
+      "label_suffix": "ic_damage",
+      "quote": "In addition, your damage dealt is increased by $s3% for $d.",
+      "expected": 1.15,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 45,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 570067 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 BasePoints 14 + 1 = 15 ($s3), DurationIndex 8 = 15000 ms. Treatment: a real Incarnation of Chaos cast (learned, its 180000 ms cooldown reset by the arm cast) before every observed cast; control: none. Non-critical Chromatic Shard hits: 1.15.",
+      "observe_spell": 567544,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544,
+          570067
+        ],
+        "casts": [
+          570067
+        ]
+      },
+      "parts": 3
+    },
+    {
+      "spell": 570067,
+      "name": "Incarnation of Chaos still on at 14.5 s",
+      "kind": "metric_delta",
+      "variant": "ic_held",
+      "label_suffix": "ic_held",
+      "quote": "In addition, your damage dealt is increased by $s3% for $d.",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "570067 DurationIndex 8 = 15000 ms, instant self cast: on 14500 ms after the cast, none before it.",
+      "trigger_spell": 570067,
+      "learn": [
+        570067
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570067,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14500,
+      "expire_ms": 500
+    },
+    {
+      "spell": 570067,
+      "name": "Incarnation of Chaos gone at 15.5 s",
+      "kind": "metric_delta",
+      "variant": "ic_gone",
+      "label_suffix": "ic_gone",
+      "quote": "In addition, your damage dealt is increased by $s3% for $d.",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "As ic_held read at 15500 ms: gone.",
+      "trigger_spell": 570067,
+      "learn": [
+        570067
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570067,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 15500,
+      "expire_ms": 500
+    },
+    {
+      "spell": 572357,
+      "name": "Time Means Nothing: magic damage dealt +3% (Discordance)",
+      "kind": "hit_ratio",
+      "variant": "tmn_discordance",
+      "label_suffix": "tmn_discordance",
+      "quote": "Increases your magic damage dealt by $s3%",
+      "expected": 1.03,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 572357 Effect[2] aura 79 MiscValue 126 (magic schools) BasePoints 2 + 1 = 3 ($s3). Observed: non-critical Discordance 582760 (school mask 124, instant with Caverns of Time 520166) so the talent's Chromatic Shard debuff 572405 (Effect[1]) never lands; treatment learns 572357, control not; 823764 in both arms: 1.03.",
+      "observe_spell": 582760,
+      "learn": [
+        520166
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          572357
+        ]
+      }
+    },
+    {
+      "spell": 707557,
+      "name": "Black Hole: Chromatic Shard +15% against a slowed enemy",
+      "kind": "hit_ratio",
+      "variant": "bh_shard_hit",
+      "label_suffix": "bh_shard_hit",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "expected": 1.15,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 707557 Effect[0] aura 112 misc 20007 BasePoints 14 + 1 = 15 ($s1) on Melt Reality and Unmake (mask word 1 33554944), Chromatic Shard by the class contract (owner answer Q-ch-5 A). Slow 31589 set on the dummy by the caster before every observed cast in both arms; treatment learns 707557: 1.15.",
+      "observe_spell": 567544,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544,
+          707557
+        ]
+      },
+      "target_auras": [
+        [
+          31589,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 707557,
+      "name": "Black Hole: Chromatic Shard unchanged against an enemy that is not slowed",
+      "kind": "hit_ratio",
+      "variant": "bh_shard_unslowed_hit",
+      "label_suffix": "bh_shard_unslowed_hit",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "expected": 1.0,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "As bh_shard_hit without the Slow on the dummy: the condition is false, 1.00 (control of the condition).",
+      "observe_spell": 567544,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544,
+          707557
+        ]
+      }
+    },
+    {
+      "spell": 707557,
+      "name": "Black Hole: Unmake ticks +15% against a slowed enemy",
+      "kind": "hit_ratio",
+      "variant": "bh_unmake_hit",
+      "label_suffix": "bh_unmake_hit",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "expected": 1.15,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 707557 Effect[0] mask word 1 33554944 includes Unmake 574345 (SpellFamilyFlags[1] 33554432). Unmake per tick (2000 ms cast, 250 ms amplitude), cast_wait_ms 4300 as 560528 unmake_slope_base; Slow 31589 on the dummy in both arms; treatment learns 707557: 1.15.",
+      "observe_spell": 574345,
+      "learn": [
+        574345
+      ],
+      "cast_wait_ms": 4300,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707557
+        ]
+      },
+      "target_auras": [
+        [
+          31589,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 805844,
+      "name": "Eternity: Chromatic Shard hits a Clasp-rooted enemy for 15% more",
+      "kind": "hit_ratio",
+      "variant": "clasp_shard",
+      "label_suffix": "clasp_shard",
+      "quote": "Your Clasp of Infinity now increases your damage dealt to the target by $s1%.",
+      "expected": 1.15,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 805844 Effect[0] aura 107 SPELLMOD_EFFECT2 (misc 12) BasePoints 14 + 1 = 15 on Clasp of Infinity 805847 (mask word 0 0x800000), whose Effect[1] is aura 271 MiscValue 127 BasePoints -1 + 1 = 0. Both arms cast Clasp at the dummy before every observed cast (cooldown reset); treatment knows 805844. Non-critical Chromatic Shard hits: 1.00 without, 1.15 with.",
+      "observe_spell": 567544,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544,
+          805847
+        ],
+        "casts": [
+          805847
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544,
+          805847,
+          805844
+        ],
+        "casts": [
+          805847
+        ]
+      }
+    },
+    {
+      "spell": 706100,
+      "name": "Charm of Power: Gravity Bomb explosion +50%",
+      "kind": "hit_ratio",
+      "variant": "cop_bomb",
+      "label_suffix": "cop_bomb",
+      "quote": "Increases the damage dealt by Gravity Bomb by $s1%.",
+      "expected": 1.5,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 706100 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 49 + 1 = 50 on mask word 0 65536 = the explosion 801282 (SpellFamilyFlags[0] 65536). Gravity Bomb 801281 (1500 ms cast) triggers 801282 after 5999 ms; cast_spell 801281, observed 801282, cast_wait_ms 8000; treatment knows 706100: 1.50.",
+      "observe_spell": 801282,
+      "cast_spell": 801281,
+      "learn": [
+        801281
+      ],
+      "cast_wait_ms": 8000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706100
+        ]
+      }
+    },
+    {
+      "spell": 707551,
+      "name": "Wand Master (10%): Wand of Time damage +10%",
+      "kind": "hit_ratio",
+      "variant": "wm_wot_hit",
+      "label_suffix": "wm_wot_hit",
+      "quote": "Increases the damage of Wand of Time and Artificer's Wand by $s1%.",
+      "expected": 1.1,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 707551 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 9 + 1 = 10 on mask word 0 16777216 (Wand of Time 520707) and word 2 512 (the Artificer's Wand attacks 561064). Non-critical Wand of Time hits on the Mechanical dummy: 1.10.",
+      "observe_spell": 520707,
+      "learn": [
+        520707
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707551
+        ]
+      }
+    },
+    {
+      "spell": 707551,
+      "name": "Wand Master (10%): Artificer's Wand attacks +10%",
+      "kind": "hit_ratio",
+      "variant": "wm_aw_hit",
+      "label_suffix": "wm_aw_hit",
+      "quote": "Increases the damage of Wand of Time and Artificer's Wand by $s1%.",
+      "expected": 1.1,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "As wm_wot_hit on the Artificer's Wand attacks 561064 (cast_spell 561357, level 60 rank of 804478, 2000 ms cast, two attacks; cast_wait_ms 3500 as lot E): 1.10.",
+      "observe_spell": 561064,
+      "cast_spell": 561357,
+      "learn": [
+        804478
+      ],
+      "cast_wait_ms": 3500,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707551
+        ]
+      }
+    },
+    {
+      "spell": 707831,
+      "name": "Wand Master (20%): Wand of Time damage +20%",
+      "kind": "hit_ratio",
+      "variant": "wm_wot_hit",
+      "label_suffix": "wm_wot_hit",
+      "quote": "Increases the damage of Wand of Time and Artificer's Wand by $s1%.",
+      "expected": 1.2,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 707831 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 19 + 1 = 20, same masks as 707551: 1.20.",
+      "observe_spell": 520707,
+      "learn": [
+        520707
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707831
+        ]
+      }
+    },
+    {
+      "spell": 707831,
+      "name": "Wand Master (20%): Artificer's Wand attacks +20%",
+      "kind": "hit_ratio",
+      "variant": "wm_aw_hit",
+      "label_suffix": "wm_aw_hit",
+      "quote": "Increases the damage of Wand of Time and Artificer's Wand by $s1%.",
+      "expected": 1.2,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "As 707831 wm_wot_hit on 561064 (cast_spell 561357, cast_wait_ms 3500): 1.20.",
+      "observe_spell": 561064,
+      "cast_spell": 561357,
+      "learn": [
+        804478
+      ],
+      "cast_wait_ms": 3500,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707831
+        ]
+      }
+    },
+    {
+      "spell": 706071,
+      "name": "Hyperwand: Shatter Echo damage +30%",
+      "kind": "hit_ratio",
+      "variant": "hw_damage",
+      "label_suffix": "hw_damage",
+      "quote": "Increases the damage and critical damage of your Shatter Echo by $s1%.",
+      "expected": 1.3,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 706071 Effect[0] aura 108 SPELLMOD_DAMAGE (misc 0) BasePoints 29 + 1 = 30 on Shatter Echo (mask word 2 16). Player::ApplySpellMod multiplies percent SPELLMOD_DAMAGE modifiers, so the Echo Fragment the harness sets before every Shatter Echo (CasterAuraSpell 804455, +40%) cancels in the ratio. Non-critical hits: 1.30.",
+      "observe_spell": 572417,
+      "learn": [
+        572417
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706071
+        ]
+      }
+    },
+    {
+      "spell": 706071,
+      "name": "Hyperwand: critical Shatter Echo +30% damage and +30% critical bonus",
+      "kind": "hit_ratio",
+      "variant": "hw_crit",
+      "label_suffix": "hw_crit",
+      "quote": "Increases the damage and critical damage of your Shatter Echo by $s1%.",
+      "expected": 1.495,
+      "cast_power": 1376,
+      "critical": true,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 706071 Effect[0] SPELLMOD_DAMAGE +30 and Effect[1] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) +30. A DmgClass 3 critical adds 100% of the hit as its bonus (Unit::SpellCriticalDamageBonus); critical damage read as the critical bonus (precedent 706040 crit_discordance, ADR 1441): control 2.0 D, treatment 1.3 D x (1 + 1.3) = 2.99 D: 1.495. Forced ranged crits in both arms.",
+      "observe_spell": 572417,
+      "learn": [
+        572417
+      ],
+      "force_crit": "ranged",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706071
+        ]
+      }
+    },
+    {
+      "spell": 706121,
+      "name": "Pulse Driver: Shatter Echo +30% while Singularity Core is active",
+      "kind": "hit_ratio",
+      "variant": "pd_se",
+      "label_suffix": "pd_se",
+      "quote": "Singularity Core now increases the damage of Shatter Echo while its active by $s2% and allows Shatter Echo to trigger its damage.",
+      "expected": 1.3,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 706121 Effect[1] aura 107 SPELLMOD_EFFECT3 (misc 23) BasePoints 29 + 1 = 30 on Singularity Core 804438 (mask word 2 64), whose Effect[2] is aura 108 SPELLMOD_DAMAGE BasePoints -1 + 1 = 0 on Shatter Echo (mask word 2 16): +30% while it is active. Both arms cast Singularity Core (cooldown reset, 5000 ms + 5000 per fragment) before every Shatter Echo; treatment knows 706121. Non-critical 572417 hits: 1.30.",
+      "observe_spell": 572417,
+      "learn": [
+        572417,
+        804438
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          804438
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706121
+        ],
+        "casts": [
+          804438
+        ]
+      }
+    },
+    {
+      "spell": 706122,
+      "name": "Concentrated Fate: five Echo Fragments raise Shatter Echo by 48% each instead of 40%",
+      "kind": "hit_ratio",
+      "variant": "cf_frag5",
+      "label_suffix": "cf_frag5",
+      "quote": "Increases the effectiveness of your Echo Fragments by $s1%.",
+      "expected": 1.1333,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 706122 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS (misc 8) BasePoints 19 + 1 = 20 on Echo Fragment 804455 (mask word 0 16): its Effect[2] 40 becomes 48 per stack. Five fragments in both arms (auras_after_required), treatment knows 706122: (1 + 5 x 0.48) / (1 + 5 x 0.40) = 3.4 / 3.0 = 1.1333.",
+      "observe_spell": 572417,
+      "learn": [
+        572417
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "auras_after_required": [
+          [
+            804455,
+            5
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706122
+        ],
+        "auras_after_required": [
+          [
+            804455,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 804452,
+      "name": "Conduction Burst: Shatter Echo +20% while Singularity Core is active",
+      "kind": "hit_ratio",
+      "variant": "cb_core",
+      "label_suffix": "cb_core",
+      "quote": "Your Shatter Echo now deals $s1% additional damage while a Continuum spell is active.",
+      "expected": 1.2,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 804452 Effect[0] aura 107 SPELLMOD_EFFECT2 (misc 12) BasePoints 19 + 1 = 20 on the Continuum spells (mask word 2 8); Singularity Core 804438 Effect[1] is aura 108 SPELLMOD_DAMAGE 0 on Shatter Echo (mask word 2 16): +20%. Both arms cast Singularity Core before every Shatter Echo; treatment knows 804452: 1.20.",
+      "observe_spell": 572417,
+      "learn": [
+        572417,
+        804438
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          804438
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          804452
+        ],
+        "casts": [
+          804438
+        ]
+      }
+    },
+    {
+      "spell": 804452,
+      "name": "Conduction Burst: Shatter Echo +20% while Flux Emitter is active",
+      "kind": "hit_ratio",
+      "variant": "cb_flux",
+      "label_suffix": "cb_flux",
+      "quote": "Your Shatter Echo now deals $s1% additional damage while a Continuum spell is active.",
+      "expected": 1.2,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "As cb_core with Flux Emitter 804435 (Effect[1] aura 108 SPELLMOD_DAMAGE 0 on mask word 2 16): 1.20.",
+      "observe_spell": 572417,
+      "learn": [
+        572417,
+        804435
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          804435
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          804452
+        ],
+        "casts": [
+          804435
+        ]
+      }
+    },
+    {
+      "spell": 804452,
+      "name": "Conduction Burst: Shatter Echo +20% while Paradox Cannon is active",
+      "kind": "hit_ratio",
+      "variant": "cb_paradox",
+      "label_suffix": "cb_paradox",
+      "quote": "Your Shatter Echo now deals $s1% additional damage while a Continuum spell is active.",
+      "expected": 1.2,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Tooltip: any Continuum spell. Paradox Cannon 806203 Effect[1] is aura 107 misc 18 on mask word 1 0x800000, not a Shatter Echo damage modifier, so the DBC gives the 20 no Shatter Echo carrier: suspected defect (M-3). Expected from the text: 1.20.",
+      "observe_spell": 572417,
+      "learn": [
+        572417,
+        806203
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          806203
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          804452
+        ],
+        "casts": [
+          806203
+        ]
+      }
+    },
+    {
+      "spell": 804452,
+      "name": "Conduction Burst: Shatter Echo unchanged with no Continuum spell",
+      "kind": "hit_ratio",
+      "variant": "cb_none",
+      "label_suffix": "cb_none",
+      "quote": "Your Shatter Echo now deals $s1% additional damage while a Continuum spell is active.",
+      "expected": 1.0,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Control of the condition: no Continuum spell cast in either arm, treatment knows 804452: 1.00.",
+      "observe_spell": 572417,
+      "learn": [
+        572417
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          804452
+        ]
+      }
+    },
+    {
+      "spell": 572417,
+      "name": "Shatter Echo: three Echo Fragments consumed against one (+40% each)",
+      "kind": "hit_ratio",
+      "variant": "frag_3",
+      "label_suffix": "frag_3",
+      "quote": "Damage increased by $804455s3% for each Echo Fragment consumed.",
+      "expected": 1.5714,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 804455 Effect[2] aura 108 SPELLMOD_DAMAGE BasePoints 39 + 1 = 40 per stack on Shatter Echo (mask word 2 4); lot E: a stack aura amount grows linearly (Decomposition 1.25 / 1.75 / 2.25). Control: the one fragment the harness sets before every Shatter Echo (x1.4); treatment sets 3 after it (auras_after_required): x2.2. 2.2 / 1.4 = 1.5714.",
+      "observe_spell": 572417,
+      "learn": [
+        572417
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "auras_after_required": [
+          [
+            804455,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 572417,
+      "name": "Shatter Echo: five Echo Fragments consumed against one",
+      "kind": "hit_ratio",
+      "variant": "frag_5",
+      "label_suffix": "frag_5",
+      "quote": "Damage increased by $804455s3% for each Echo Fragment consumed.",
+      "expected": 2.1429,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "As frag_3 with 5 fragments: 3.0 / 1.4 = 2.1429.",
+      "observe_spell": 572417,
+      "learn": [
+        572417
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "auras_after_required": [
+          [
+            804455,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 807589,
+      "name": "Intuition: critical Chromatic Shard bonus +25%",
+      "kind": "hit_ratio",
+      "variant": "int_shard_crit",
+      "label_suffix": "int_shard_crit",
+      "quote": "Increases your critical damage by $s1%.",
+      "expected": 1.0833,
+      "cast_power": 1376,
+      "critical": true,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 807589 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS MiscValue 127 MiscValueB 0, BasePoints 24 + 1 = 25. A spell critical adds 50% (Unit::SpellCriticalDamageBonus); critical damage read as the critical bonus (precedent 706040, ADR 1441): 1.5 D -> 1.625 D, 1.0833. Forced spell crits in both arms; I-0 reads no 807589 on the reference character (known_auras [887010]).",
+      "observe_spell": 567544,
+      "force_crit": "spell",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544,
+          807589
+        ]
+      }
+    },
+    {
+      "spell": 807589,
+      "name": "Intuition: critical Wand of Time bonus +25%",
+      "kind": "hit_ratio",
+      "variant": "int_wot_crit",
+      "label_suffix": "int_wot_crit",
+      "quote": "Increases your critical damage by $s1%.",
+      "expected": 1.125,
+      "cast_power": 1376,
+      "critical": true,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "As int_shard_crit on Wand of Time 520707 (DmgClass 3: the critical bonus is 100% of the hit): 2.0 D -> 2.25 D, 1.125. Forced ranged crits.",
+      "observe_spell": 520707,
+      "learn": [
+        520707
+      ],
+      "force_crit": "ranged",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          807589
+        ]
+      }
+    },
+    {
+      "spell": 583245,
+      "name": "Chaotic Time: Melt Reality +30% while Incarnation of Chaos is active",
+      "kind": "hit_ratio",
+      "variant": "ct_melt",
+      "label_suffix": "ct_melt",
+      "quote": "While Incarnation of Chaos is active, your Melt Reality deals $s1% increased damage",
+      "expected": 1.3,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Tooltip $s1 = 30 (Effect[0] BasePoints 29 + 1). Both arms cast Incarnation of Chaos 570067 before every Melt Reality 572835 (2500 ms cast, first tick at 4000 ms; cast_wait_ms 6900 holds one tick per trial); its own +15% is in both arms. DBC: 583245 Effect[0] is aura 107 SPELLMOD_EFFECT1 on mask word 2 4194304, the flags of the replication passive 504727, not a damage modifier of Melt Reality, and no class code names 583245: suspected defect (M-3).",
+      "observe_spell": 572835,
+      "learn": [
+        572835,
+        570067
+      ],
+      "cast_wait_ms": 6900,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          570067
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          583245
+        ],
+        "casts": [
+          570067
+        ]
+      }
+    },
+    {
+      "spell": 583245,
+      "name": "Chaotic Time: Melt Reality unchanged without Incarnation of Chaos",
+      "kind": "hit_ratio",
+      "variant": "ct_melt_off",
+      "label_suffix": "ct_melt_off",
+      "quote": "While Incarnation of Chaos is active, your Melt Reality deals $s1% increased damage",
+      "expected": 1.0,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Control of the condition: no Incarnation of Chaos in either arm, treatment knows 583245: 1.00 by the text (a permanent replication bonus would not show here; see ct_repl).",
+      "observe_spell": 572835,
+      "learn": [
+        572835
+      ],
+      "cast_wait_ms": 6900,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          583245
+        ]
+      }
+    },
+    {
+      "spell": 583245,
+      "name": "Chaotic Time: Melt Reality replicates 40% of each tick while Incarnation of Chaos is active",
+      "kind": "metric_delta",
+      "variant": "ct_repl",
+      "label_suffix": "ct_repl",
+      "quote": "and replicates an additional $s2%",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: 504727 $s1 20% + 583245 $s2 20% (Effect[1] aura 107 misc 12 BasePoints 19 + 1 on Incarnation of Chaos, whose Effect[1] adds to 504727's Effect[0]). After phase only: Incarnation of Chaos set up, then Melt Reality at the dummy with two area dummies; the copy 807570 on area1 over the tick on the dummy: 0.40 (repl_tick read 20% exactly without the talent). If the copy also takes the +15% done of Incarnation, the ratio reads 0.46: report, do not retune.",
+      "trigger_spell": 572835,
+      "gate_spell": 583245,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        572835,
+        570067
+      ],
+      "cast_in_before": false,
+      "area_dummies": [
+        4.0,
+        5.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          570067,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807570,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 807570,
+              "target": "area1"
+            },
+            "source": "replicated copy on area1"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 572835,
+              "target": "dummy"
+            },
+            "source": "Melt Reality tick on the dummy"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "expected": 0.4,
+            "tolerance": 0.01,
+            "source": "504727 Effect[0] 19+1 = 20 plus 583245 Effect[1] 19+1 = 20 while Incarnation of Chaos is active"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 806302,
+      "name": "Shimmering Shard: activating an Aeon grants Shimmer",
+      "kind": "metric_delta",
+      "variant": "shimmer_grant",
+      "label_suffix": "shimmer_grant",
+      "quote": "Activating Aeon spells now grants you $806303s1% increased damage",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 806302 (aura 4, class code SPELL_SHIMMERING_SHARD) and 806303 (StackAmount 3, DurationIndex 18). One Aeon of Resilience 806291 cast at the caster; Shimmer 806303 stacks 0 before, 1 after with 806302 learned.",
+      "trigger_spell": 806291,
+      "learn": [
+        806291
+      ],
+      "gate_spell": 806302,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806303,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500
+    },
+    {
+      "spell": 806302,
+      "name": "Shimmer: one stack raises damage by 4%",
+      "kind": "hit_ratio",
+      "variant": "shimmer_damage",
+      "label_suffix": "shimmer_damage",
+      "quote": "Activating Aeon spells now grants you $806303s1% increased damage",
+      "expected": 1.04,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 806303 Effect[0] aura 79 MiscValue 127 BasePoints 3 + 1 = 4 ($806303s1). One Shimmer stack set before every observed cast in the treatment (the grant itself is shimmer_grant): non-critical Chromatic Shard hits 1.04.",
+      "observe_spell": 567544,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ],
+          [
+            806303,
+            1
+          ]
+        ],
+        "learn": [
+          801292,
+          567544
+        ]
+      }
     }
   ],
   "player_observations": [],
