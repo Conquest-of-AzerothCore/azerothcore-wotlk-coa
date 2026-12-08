@@ -16,15 +16,20 @@ struct HigherSchoolSpellPowerTerm
     uint32 LastSpellId;
     float FrostCoefficient;
     float NatureCoefficient;
+    SpellEffIndex DamageEffect = EFFECT_0;
 };
 
-constexpr std::array<HigherSchoolSpellPowerTerm, 5> HIGHER_SCHOOL_SPELL_POWER_TERMS =
+constexpr std::array<HigherSchoolSpellPowerTerm, 9> HIGHER_SCHOOL_SPELL_POWER_TERMS =
 {{
     { 807105, 807111, 0.571f, 0.871f },
     { 503352, 503360, 1.0f, 1.5f },
     { 804017, 804017, 1.0f, 1.5f },
     { 806400, 806400, 0.3f, 0.3f },
-    { 807713, 807717, 0.3f, 0.3f }
+    { 807713, 807717, 0.3f, 0.3f },
+    { 806308, 806308, 0.42f, 0.42f },
+    { 806455, 806455, 0.64f, 0.64f, EFFECT_1 },
+    { 806408, 806408, 1.0f, 1.0f },
+    { 567560, 567560, 0.585f, 0.35f }
 }};
 
 HigherSchoolSpellPowerTerm const* FindHigherSchoolSpellPowerTerm(uint32 spellId)
@@ -45,12 +50,12 @@ public:
 
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
-        if (!caster || !caster->IsPlayer() || caster->getClass() != CLASS_STORMBRINGER || index != EFFECT_0 ||
-            !info->Effects[EFFECT_0].IsEffect(SPELL_EFFECT_SCHOOL_DAMAGE))
+        if (!caster || !caster->IsPlayer() || caster->getClass() != CLASS_STORMBRINGER || index >= MAX_SPELL_EFFECTS ||
+            !info->Effects[index].IsEffect(SPELL_EFFECT_SCHOOL_DAMAGE))
             return;
 
         HigherSchoolSpellPowerTerm const* term = FindHigherSchoolSpellPowerTerm(info->Id);
-        if (!term)
+        if (!term || index != term->DamageEffect)
             return;
 
         Player* player = const_cast<Unit*>(caster)->ToPlayer();

@@ -1,0 +1,374 @@
+{
+  "schema": 1,
+  "name": "Eye of the Storm, Drown's burst and Conduction gain the higher of Frost and Nature spell power",
+  "contract": "Owner answers Q-sb-3 A and Q-sb-5 A, mentor M-10 (lane F F-20): Eye of the Storm's tick 806308 and end hit 806455, Drown's burst 806408 and Conduction 567560 quote the two-school term ${$cond($gt($spfr, $spn), ... $spfr*A, ... $spn*B)}: Eye of the Storm tick 0.42 / 0.42, end hit 0.64 / 0.64, Drown 1 / 1, Conduction Frost 0.585 / Nature 0.35. None has a client multiplier, a spell_bonus_data row or a script term, so spell power added nothing (lot X fix notes 03 and 05). The class script stormbringer_higher_school_spell_power adds the term to the damage effect's base value (Effect[1] for 806455, Effect[0] for the others), which spell_effect_value reads (SpellEffectInfo::CalcValue with the caster): the read is the base plus the term. Bases at level 60 from the server DBC: 806308, 806455 Effect[1] and 806408 are BasePoints 0 + DieSides 1 = 1; Conduction is BasePoints 334 + 1 = 335 times the Ascension level scaling (AscensionScalingBase, 0.987 at level 60, applied before the term because its hook is registered first), so 330; no level penalty (no MaxLevel). Spell power from QA Test +1000 SP 10030 (all schools), Increase Frost Dam 1 7697 and Increase Nature Dam 1 7690 set to the amounts named. Equal powers take the Nature coefficient ($gt is strict); Frost 3000 over Nature 1000 takes Frost power with the Frost coefficient. Windows allow float truncation (+-2 on the term, 330 or 335 on Conduction's base); Conduction's Frost and Nature coefficients differ by 235 per 1000 spell power, so the windows separate them. An unchanged server reads the base in every phase.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "w",
+      "race": 1,
+      "class": 16,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 0",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 4,
+      "min": -0.5,
+      "max": 0.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power 0",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 3,
+      "min": -0.5,
+      "max": 0.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Eye of the Storm tick 806308 base without spell power (1)",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806308,
+      "effect": 0,
+      "min": 0.5,
+      "max": 1.5
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Eye of the Storm end hit 806455 base without spell power (1)",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806455,
+      "effect": 1,
+      "min": 0.5,
+      "max": 1.5
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Drown burst 806408 base without spell power (1)",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806408,
+      "effect": 0,
+      "min": 0.5,
+      "max": 1.5
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Conduction 567560 base without spell power (335 x level scaling: 330 at level 60)",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 567560,
+      "effect": 0,
+      "min": 329.5,
+      "max": 336.5
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 10030,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 1000",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 4,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power 1000",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 3,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Eye of the Storm tick 806308 equal Frost and Nature 1000: Nature coefficient 0.42, +420",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806308,
+      "effect": 0,
+      "min": 419,
+      "max": 423
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Eye of the Storm end hit 806455 equal Frost and Nature 1000: Nature coefficient 0.64, +640",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806455,
+      "effect": 1,
+      "min": 639,
+      "max": 643
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Drown burst 806408 equal Frost and Nature 1000: Nature coefficient 1, +1000",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806408,
+      "effect": 0,
+      "min": 999,
+      "max": 1003
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Conduction 567560 equal Frost and Nature 1000: Nature coefficient 0.35, +350",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 567560,
+      "effect": 0,
+      "min": 678,
+      "max": 688
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 10030,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 7697,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 1000",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 4,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power 0",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 3,
+      "min": -0.5,
+      "max": 0.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Eye of the Storm tick 806308 Frost only 1000: Frost coefficient 0.42, +420",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806308,
+      "effect": 0,
+      "min": 419,
+      "max": 423
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Eye of the Storm end hit 806455 Frost only 1000: Frost coefficient 0.64, +640",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806455,
+      "effect": 1,
+      "min": 639,
+      "max": 643
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Drown burst 806408 Frost only 1000: Frost coefficient 1, +1000",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806408,
+      "effect": 0,
+      "min": 999,
+      "max": 1003
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Conduction 567560 Frost only 1000: Frost coefficient 0.585, +585",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 567560,
+      "effect": 0,
+      "min": 913,
+      "max": 923
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 7697,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 7690,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 0",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 4,
+      "min": -0.5,
+      "max": 0.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power 1000",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 3,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Eye of the Storm tick 806308 Nature only 1000: Nature coefficient 0.42, +420",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806308,
+      "effect": 0,
+      "min": 419,
+      "max": 423
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Eye of the Storm end hit 806455 Nature only 1000: Nature coefficient 0.64, +640",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806455,
+      "effect": 1,
+      "min": 639,
+      "max": 643
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Drown burst 806408 Nature only 1000: Nature coefficient 1, +1000",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806408,
+      "effect": 0,
+      "min": 999,
+      "max": 1003
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Conduction 567560 Nature only 1000: Nature coefficient 0.35, +350",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 567560,
+      "effect": 0,
+      "min": 678,
+      "max": 688
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 7690,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 10030,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 7697,
+      "stacks": 1,
+      "amount": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 3000",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 4,
+      "min": 2999.5,
+      "max": 3000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power 1000",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 3,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Eye of the Storm tick 806308 Frost 3000 over Nature 1000: Frost coefficient 0.42, +1260",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806308,
+      "effect": 0,
+      "min": 1259,
+      "max": 1263
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Eye of the Storm end hit 806455 Frost 3000 over Nature 1000: Frost coefficient 0.64, +1920",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806455,
+      "effect": 1,
+      "min": 1919,
+      "max": 1923
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Drown burst 806408 Frost 3000 over Nature 1000: Frost coefficient 1, +3000",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 806408,
+      "effect": 0,
+      "min": 2999,
+      "max": 3003
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Conduction 567560 Frost 3000 over Nature 1000: Frost coefficient 0.585, +1755",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 567560,
+      "effect": 0,
+      "min": 2083,
+      "max": 2093
+    }
+  ]
+}

@@ -16809,6 +16809,186 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Stormflow 572866 tooltip ($d x 1000 / $T1) x ($m1 + $SP x .2): DurationIndex 31 (8000 ms), Amplitude 1000 ms = 8 ticks; per tick m1 (BasePoints 88, DieSides 7, rolled once per aura) plus 0.2 x 20000 = 4000 from the spell_bonus_data dot_bonus row (rev_20261207_05, lane F F-19, mentor M-10-2); 20000 spell power raises every school (player_spell_power); class tuning 887004 x1.36 (band top raw x 1.40); 823764 removes partial resist, 16255 -100% removes crits. Before the row the channel read 992 at +20000 (lot X fix note 03)."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "before_expected": 0,
+      "after_at_least": 34000,
+      "after_at_most": 36500,
+      "spell": 807585,
+      "trigger_spell": 807585,
+      "name": "Eye of the Storm (three ticks at +20000 spell power)",
+      "variant": "tick_sp_total",
+      "label_suffix": "tick_sp_total",
+      "quote": "enemies near them take ${$cond($gt($spfr, $spn), $m2+0+$spfr*0.42, $m2+0+$spn*0.42)} Nature damage.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "area_dummies": [
+        9
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806308,
+        "target": "area1"
+      },
+      "expected": 34600,
+      "wait_ms": 3500,
+      "observe_source": "Eye of the Storm 807585 Effect[1] (BasePoints 64, 0.42 per level) feeds trigger 806308 every 1000 ms as a triggered value (SPELLVALUE_BASE_POINT0); tooltip $m2 + 0.42 x the higher of Frost / Nature spell power, equal at +20000 (spn 20000): 8400 per tick plus m2 from stormbringer_higher_school_spell_power (lane F F-20, mentor M-10, Q-sb-5 A), three ticks in 3500 ms, x1.36 (887004), band top x1.40. Before F-20 the three ticks read 270 (lot X fix note 03)."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "before_expected": 0,
+      "after_at_least": 9900,
+      "after_at_most": 10400,
+      "spell": 807716,
+      "trigger_spell": 807716,
+      "name": "Deluge (Conduction hit at +20000 spell power, 0 Conductive)",
+      "variant": "conduction_sp0",
+      "label_suffix": "conduction_sp0",
+      "quote": "triggering Conduction and reducing their attack power by $s2 for $806399d.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567560,
+        "target": "dummy",
+        "critical": false
+      },
+      "expected": 10000,
+      "wait_ms": 900,
+      "observe_source": "Conduction 567560 tooltip $567560m1 x $<scalingbp> + 0.35 x the higher of Nature spell power (spfr equals spn at +20000, so the Nature coefficient: spn x 0.35 = 7000) from stormbringer_higher_school_spell_power (lane F F-20, mentor M-10, Q-sb-5 A); the level scaling multiplies $m1 only (its hook runs first). Flat part 334 + 1 = 335 observed, raw 7335, x1.36 = 9976, band top x1.40; 0 Conductive. Before F-20 the hit read 456 (lot X fix note 03)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572764,
+      "trigger_spell": 572764,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 1535,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Drown (the burst at +20000 spell power)",
+      "variant": "burst_sp",
+      "label_suffix": "burst_sp",
+      "quote": "At the end of the duration, unleash a creature from the depths dealing ${$cond($gt($spfr, $spn), $m3+0+$spfr*1, $m3+0+$spn*1)} Frost Damage.",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806408,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 27709,
+      "wait_ms": 8600,
+      "observe_source": "Drown 572764 Effect[2] aura 227 periodic trigger with value (BasePoints 373 + 1 = 374 = $m3, amplitude 7900 ms) triggers 806408 (Effect[0] SCHOOL_DAMAGE, so the value reaches the damage effect); class tuning 887004 x1.36, crits off (16255 -100%), no partial resist (823764); band top raw x 1.40. Tooltip $m3 + $spn x 1 with 20000 spell power (player_spell_power raises every school; equal powers take the Nature coefficient, 1 like Frost) from stormbringer_higher_school_spell_power (lane F F-20, mentor M-10, Q-sb-5 A): (374 + 20000) x 1.36 = 27709. Before F-20 the burst read 519 (lot X fix note 05).",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 27200,
+      "after_at_most": 28600
     }
   ],
   "player_observations": [],
