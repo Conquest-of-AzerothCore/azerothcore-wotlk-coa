@@ -2256,6 +2256,1310 @@
         ]
       },
       "observe_source": "706098 Effect[0] aura 42 with TriggerSpell 542725 (MaxAffectedTargets 2, radius index 23 = 40 yd) and BasePoints 49 + 1 = 50 (Spell.dbc); AscensionChronomancerTime.cpp CastEpicRecovery casts the highest known Epoch rank on up to MaxAffectedTargets nearby allies holding the caster's Accelerated Recovery. Four grouped allies hold the caster's Accelerated Recovery, one Epoch is cast at the first: the second and third get a copy of about half the heal, the fourth none, and nothing before the talent. Critical chance is removed (16255 at -100%) so the ratio reads the rolls only."
+    },
+    {
+      "spell": 567544,
+      "name": "Chromatic Shard: one Anomaly Spike damage gives one cast-time stack 503829",
+      "kind": "metric_delta",
+      "variant": "stack_gain",
+      "label_suffix": "stack_gain",
+      "quote": "Dealing damage with Anomaly Spikes reduces the cast time of this ability by $503829s1% for $503829d,",
+      "trigger_spell": 503826,
+      "gate_spell": 801292,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 503829
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503829,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "M-1-6 (+1 per Anomaly Spike damage). 503826 is learned in both phases and cast at the dummy; the server gives the stack only to a caster that knows Chromatic Shard rank 1 801292 (AscensionChronomancerSecondary.cpp:`damage && info->Id == SPELL_ANOMALY_SPIKE && HasSpell(801292)`), learned between the phases as the gate. 503829 is cleared before each phase: 0 without 801292, 1 with it."
+    },
+    {
+      "spell": 567544,
+      "name": "Chromatic Shard: the cast-time stacks cap at 10",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $503829u times.",
+      "trigger_spell": 503826,
+      "gate_spell": 801292,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 503829
+      },
+      "before_expected": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503829,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 503829 StackAmount 10 ($503829u). Ten stacks are set before each phase and one Anomaly Spike 503826 damage is dealt in the phase after 801292 is learned: the count stays 10."
+    },
+    {
+      "spell": 567544,
+      "name": "Chromatic Shard: a ninth stack becomes the tenth (one stack per Anomaly Spike damage)",
+      "kind": "metric_delta",
+      "variant": "stack_nine_ten",
+      "label_suffix": "stack_nine_ten",
+      "quote": "stacking $503829u times.",
+      "trigger_spell": 503826,
+      "gate_spell": 801292,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 503829
+      },
+      "before_expected": 9,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503829,
+          9,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Nine stacks set before each phase; one Anomaly Spike damage with 801292 learned adds exactly one (10), not more; without it the nine stay."
+    },
+    {
+      "spell": 567544,
+      "name": "Chromatic Shard casts 3150 ms with 1 cast-time stack(s) (3500 ms base, -10 % per stack)",
+      "kind": "metric_delta",
+      "variant": "cast_time_1",
+      "label_suffix": "cast_time_1",
+      "quote": "Dealing damage with Anomaly Spikes reduces the cast time of this ability by $503829s1% for $503829d,",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 3500,
+      "expected": 3150,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          503829,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 567544 CastingTimeIndex 22 = 3500 ms; 503829 Effect[0] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -11 + 1 = -10 % per stack ($503829s1), class mask Chromatic Shard (word 1 0x1000): the calculated cast time is 3500 ms without the aura and 3150 ms with 1 stack(s) set in the second phase (F2 regression: 2450 ms at 3 stacks, instant at 10)."
+    },
+    {
+      "spell": 567544,
+      "name": "Chromatic Shard casts 2450 ms with 3 cast-time stack(s) (3500 ms base, -10 % per stack)",
+      "kind": "metric_delta",
+      "variant": "cast_time_3",
+      "label_suffix": "cast_time_3",
+      "quote": "Dealing damage with Anomaly Spikes reduces the cast time of this ability by $503829s1% for $503829d,",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 3500,
+      "expected": 2450,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          503829,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 567544 CastingTimeIndex 22 = 3500 ms; 503829 Effect[0] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -11 + 1 = -10 % per stack ($503829s1), class mask Chromatic Shard (word 1 0x1000): the calculated cast time is 3500 ms without the aura and 2450 ms with 3 stack(s) set in the second phase (F2 regression: 2450 ms at 3 stacks, instant at 10)."
+    },
+    {
+      "spell": 567544,
+      "name": "Chromatic Shard casts 0 ms with 10 cast-time stack(s) (3500 ms base, -10 % per stack)",
+      "kind": "metric_delta",
+      "variant": "cast_time_10",
+      "label_suffix": "cast_time_10",
+      "quote": "Dealing damage with Anomaly Spikes reduces the cast time of this ability by $503829s1% for $503829d,",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 3500,
+      "expected": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          503829,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 567544 CastingTimeIndex 22 = 3500 ms; 503829 Effect[0] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -11 + 1 = -10 % per stack ($503829s1), class mask Chromatic Shard (word 1 0x1000): the calculated cast time is 3500 ms without the aura and 0 ms with 10 stack(s) set in the second phase (F2 regression: 2450 ms at 3 stacks, instant at 10)."
+    },
+    {
+      "spell": 570067,
+      "name": "Incarnation of Chaos resets the Chromatic Shard cooldown",
+      "kind": "metric_delta",
+      "variant": "ic_reset",
+      "label_suffix": "ic_reset",
+      "quote": "Transform into an Incarnate of Chaos, instantly resetting the cooldown of Chromatic Shard,",
+      "trigger_spell": 570067,
+      "learn": [
+        801292,
+        567544
+      ],
+      "setup_casts": [
+        567544
+      ],
+      "setup_wait_ms": 4200,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 29500,
+      "expected": 0,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 567544 CategoryRecoveryTime 30000 (Category 888); AscensionChronomancerSecondary.cpp ResetChromaticShard on the cast of 570067. A real Chromatic Shard cast starts the cooldown in both phases; Incarnation of Chaos is cast in the second phase only (cast_in_before false): about 30000 minus the time since the Shard cast before, 0 after."
+    },
+    {
+      "spell": 570067,
+      "name": "Incarnation of Chaos: the next Chromatic Shard has no cooldown",
+      "kind": "metric_delta",
+      "variant": "ic_next_free",
+      "label_suffix": "ic_next_free",
+      "quote": "and causing your next cast to not incur a cooldown.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292
+      ],
+      "setup_casts": [
+        570067
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 29500,
+      "expected": 0,
+      "tolerance": 1000,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 570067 and 567544 (CategoryRecoveryTime 30000). The Shard cast 4000 ms after its start leaves about 29500 ms of cooldown without Incarnation of Chaos and 0 after it was cast first (setup cast in the second phase only)."
+    },
+    {
+      "spell": 570067,
+      "name": "Incarnation of Chaos: only the next Chromatic Shard is free (the second one keeps its cooldown)",
+      "kind": "metric_delta",
+      "variant": "ic_once",
+      "label_suffix": "ic_once",
+      "quote": "and causing your next cast to not incur a cooldown.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292
+      ],
+      "setup_casts": [
+        570067,
+        567544
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 5200,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 29500,
+      "expected": 29500,
+      "tolerance": 1000,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "After Incarnation of Chaos and one free Chromatic Shard (setup casts, second phase only), the second Shard (the timed cast) incurs its normal 30000 ms cooldown: about 29500 ms read 4000 ms after its start, as without Incarnation."
+    },
+    {
+      "spell": 570067,
+      "name": "Incarnation of Chaos: Chromatic Shard casts while moving (51 refused without)",
+      "kind": "metric_delta",
+      "variant": "ic_moving",
+      "label_suffix": "ic_moving",
+      "quote": "allowing you to cast it while moving,",
+      "trigger_spell": 567544,
+      "learn": [
+        801292
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          570067,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Chromatic Shard 567544 InterruptFlags 14 (movement) and the script's SPELL_INTERRUPT_FLAG_MOVEMENT; 570067 is set in the second phase: cast_failure 51 (SPELL_FAILED_MOVING) without it, 0 with it (lot N2 wr_shard_control reads 51 for the same cast under Warped Reality)."
+    },
+    {
+      "spell": 807578,
+      "name": "Chaos Fusion: Incarnation of Chaos lasts 3 seconds longer",
+      "kind": "metric_delta",
+      "variant": "cf_duration",
+      "label_suffix": "cf_duration",
+      "quote": "Increases the duration of Incarnation of Chaos by $/1000;s2 sec",
+      "trigger_spell": 570067,
+      "gate_spell": 807578,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 570067,
+        "caster": "caster"
+      },
+      "before_expected": 14500,
+      "expected": 17500,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 570067 DurationIndex 8; 807578 Effect[1] aura 107 SPELLMOD_DURATION (misc 1) BasePoints 2999 + 1 = 3000 ms ($/1000;s2) on class mask word 5 0x2000 (Incarnation of Chaos): the aura left 500 ms after the cast is 3000 ms longer with the talent."
+    },
+    {
+      "spell": 807578,
+      "name": "Chaos Fusion: Melt Reality has no cooldown during Incarnation of Chaos",
+      "kind": "metric_delta",
+      "variant": "cf_melt_free",
+      "label_suffix": "cf_melt_free",
+      "quote": "while active your Melt Reality now has no cooldown.",
+      "trigger_spell": 572835,
+      "gate_spell": 807578,
+      "setup_casts": [
+        570067
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572835
+      },
+      "before_expected": 29500,
+      "expected": 0,
+      "tolerance": 600,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572835 CategoryRecoveryTime 30000 (Category 732); 807578 casts 807755 (aura 108 SPELLMOD_COOLDOWN -100 %, mask Melt Reality) when Incarnation of Chaos is cast. Incarnation of Chaos is cast in both phases; Melt Reality (2500 ms cast, cooldown starts at the cast end) read 3000 ms after its start has about 29500 ms left without the talent and 0 with it."
+    },
+    {
+      "spell": 592008,
+      "name": "Chronological: the trigger period is 20 seconds",
+      "kind": "metric_delta",
+      "variant": "chron_period",
+      "label_suffix": "chron_period",
+      "quote": "Every $t1 sec,",
+      "trigger_spell": 60229,
+      "gate_spell": 592008,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 592008,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 20000,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 592008 Effect[0] aura 23 (periodic trigger spell) EffectAmplitude 20000 ms ($t1 = 20): the aura effect period reads 0 without the passive (no aura) and 20000 ms with it."
+    },
+    {
+      "spell": 592008,
+      "name": "Chronological: the instant-cast buff 542728 appears about 20 seconds after the learn",
+      "kind": "metric_delta",
+      "variant": "chron_buff",
+      "label_suffix": "chron_buff",
+      "quote": "Every $t1 sec,",
+      "trigger_spell": 60229,
+      "gate_spell": 592008,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 542728
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 15000,
+      "observe_source": "Spell.dbc 592008 Effect[0] aura 23 EffectAmplitude 20000 ms, EffectTriggerSpell 542728 (DurationIndex 1 = 10000 ms). The passive is learned at the start of the second phase and 542728 is read about 22 seconds later (between the first tick at 20 s and its end at 30 s): absent without the passive, present with it."
+    },
+    {
+      "spell": 592008,
+      "name": "Chronological: the next Discordance is instant cast (542728 on the caster)",
+      "kind": "metric_delta",
+      "variant": "chron_instant",
+      "label_suffix": "chron_instant",
+      "quote": "your next Discordance within $542728d is instant cast.",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 582760
+      },
+      "before_expected": 1500,
+      "expected": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "after_auras": [
+        [
+          542728,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 542728 Effect[0] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -101 + 1 = -100 % on Discordance (class mask word 0 0x02000000): the calculated cast time of Discordance 582760 without the aura and with it set in the second phase."
+    },
+    {
+      "spell": 592008,
+      "name": "Chronological: a Discordance cast consumes the buff (only the next one is instant)",
+      "kind": "metric_delta",
+      "variant": "chron_consumed",
+      "label_suffix": "chron_consumed",
+      "quote": "your next Discordance within $542728d is instant cast.",
+      "trigger_spell": 582760,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 542728
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          542728,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "542728 is set before each phase; the first phase reads it without a cast (1), the second reads it 2500 ms after a real Discordance cast: the buff is gone."
+    },
+    {
+      "spell": 592008,
+      "name": "Chronological: an unrelated cast (Unmake) keeps the buff",
+      "kind": "metric_delta",
+      "variant": "chron_kept",
+      "label_suffix": "chron_kept",
+      "quote": "your next Discordance within $542728d is instant cast.",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 542728
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          542728,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "542728 is set before each phase; a real Unmake cast (not a Discordance) leaves it in place: 1 before the cast and 1 after."
+    },
+    {
+      "spell": 582356,
+      "name": "Excruciating Discord: a Discordance used with Chronological always crits",
+      "kind": "crit_rate",
+      "variant": "excruciating_crit",
+      "label_suffix": "excruciating_crit",
+      "quote": "Your Discordances used with Chronological are now guaranteed to critically strike.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 582760,
+      "cast_power": 1376,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            542728,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          582356
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            542728,
+            1
+          ]
+        ]
+      },
+      "trials": 32,
+      "parts": 5,
+      "expected_source": "Spell.dbc 582356 Effect[0] aura 107 SPELLMOD_EFFECT2 (misc 12) BasePoints 99 + 1 = +100 on the class mask of Chronological's buff 542728 (word 2 0x4000), whose effect 1 is aura 107 SPELLMOD_CRITICAL_CHANCE (misc 7) at 0: 100 % critical chance. Control: Chronological buff 542728 set, 582356 unlearned; treatment: learned. Spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 92118,
+      "name": "Infinite Power: a Timerend cast (observation: does it cut its own fresh cooldown)",
+      "kind": "metric_delta",
+      "variant": "ip_own_timerend",
+      "label_suffix": "ip_own_timerend",
+      "quote": "Casting damaging spells now reduces your damaging spell cooldowns by $528312s1% of their remaining cooldown.",
+      "trigger_spell": 572578,
+      "gate_spell": 92118,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572578
+      },
+      "before_expected": 19500,
+      "expected": 17500,
+      "tolerance": 200,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572578 CategoryRecoveryTime 20000. Timerend cast at the dummy, cooldown read 500 ms later, without and with Infinite Power. 503946 effects 0-2 are effect 192 (misc 801291, 801292, 806335 = Timerend, Chromatic Shard and Melt Reality rank 1), BasePoints 9 + 1 = 10 % ($528312s1)."
+    },
+    {
+      "spell": 92118,
+      "name": "Infinite Power: a Chromatic Shard cast cuts its own fresh cooldown by 10 % (27 s of 30 s)",
+      "kind": "metric_delta",
+      "variant": "ip_own_shard",
+      "label_suffix": "ip_own_shard",
+      "quote": "Casting damaging spells now reduces your damaging spell cooldowns by $528312s1% of their remaining cooldown.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292
+      ],
+      "gate_spell": 92118,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 29500,
+      "expected": 26500,
+      "tolerance": 600,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 92118 Effect[0] aura 42 (proc trigger) -> 503946, whose effects 0-2 are effect 192 (percent cut of the remaining cooldown, misc 801291 Timerend, 801292 Chromatic Shard, 806335 Melt Reality; rank ids resolve to the chain), BasePoints 9 + 1 = 10 % ($528312s1). 'Remaining' judged as written (amendment M-1b 7); the fresh own cooldown is cut too: June live logs fit a Timerend cooldown starting at 18 s and a Chromatic Shard one at 27 s (amendment M-1b 7), so the baseline of every cut arm already carries the 10 % of its own cast. Chromatic Shard 567544 CategoryRecoveryTime 30000, cast 3500 ms, cooldown from the cast end: read 4000 ms after the cast start (500 ms after the end) without and with Infinite Power."
+    },
+    {
+      "spell": 92118,
+      "name": "Infinite Power: Unmake cuts 10 % of the remaining Timerend cooldown at the cooldown start",
+      "kind": "metric_delta",
+      "variant": "ip_cut_timerend",
+      "label_suffix": "ip_cut_timerend",
+      "quote": "Casting damaging spells now reduces your damaging spell cooldowns by $528312s1% of their remaining cooldown.",
+      "trigger_spell": 574345,
+      "gate_spell": 92118,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572578
+      },
+      "before_expected": 15800,
+      "expected": 12370,
+      "tolerance": 300,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 92118 Effect[0] aura 42 (proc trigger) -> 503946, whose effects 0-2 are effect 192 (percent cut of the remaining cooldown, misc 801291 Timerend, 801292 Chromatic Shard, 806335 Melt Reality; rank ids resolve to the chain), BasePoints 9 + 1 = 10 % ($528312s1). 'Remaining' judged as written (amendment M-1b 7); the fresh own cooldown is cut too: June live logs fit a Timerend cooldown starting at 18 s and a Chromatic Shard one at 27 s (amendment M-1b 7), so the baseline of every cut arm already carries the 10 % of its own cast. Infinite Power is learned between the phases. Timerend (20000 ms) is cast as setup, 1700 ms later Unmake 574345 (2000 ms cast) is cast, the cooldown of Timerend is read 2500 ms after the Unmake start (4200 ms after the Timerend cast): 20000 - 4200 = 15800 without the talent; with it the own cut leaves 18000 ms and the cut of 10 % of the remaining 14300 ms at the Unmake cast end (3700 ms) leaves 12370 at the read."
+    },
+    {
+      "spell": 92118,
+      "name": "Infinite Power: Unmake cuts 10 % of the remaining Timerend cooldown at half time",
+      "kind": "metric_delta",
+      "variant": "ip_cut_timerend_half",
+      "label_suffix": "ip_cut_timerend_half",
+      "quote": "Casting damaging spells now reduces your damaging spell cooldowns by $528312s1% of their remaining cooldown.",
+      "trigger_spell": 574345,
+      "gate_spell": 92118,
+      "setup_casts": [
+        572578
+      ],
+      "setup_wait_ms": 7500,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572578
+      },
+      "before_expected": 10000,
+      "expected": 7150,
+      "tolerance": 300,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 92118 Effect[0] aura 42 (proc trigger) -> 503946, whose effects 0-2 are effect 192 (percent cut of the remaining cooldown, misc 801291 Timerend, 801292 Chromatic Shard, 806335 Melt Reality; rank ids resolve to the chain), BasePoints 9 + 1 = 10 % ($528312s1). 'Remaining' judged as written (amendment M-1b 7); the fresh own cooldown is cut too: June live logs fit a Timerend cooldown starting at 18 s and a Chromatic Shard one at 27 s (amendment M-1b 7), so the baseline of every cut arm already carries the 10 % of its own cast. As ip_cut_timerend with the Unmake cast 7500 ms after the Timerend cast (Timerend's 6000 ms duration is over, so only the Unmake cast acts): read at 10000 ms: 20000 - 10000 = 10000 without the talent; with it 18000 ms after the own cut, the cut of 10 % of the remaining 8500 ms at the Unmake cast end (9500 ms) leaves 7150."
+    },
+    {
+      "spell": 92118,
+      "name": "Infinite Power: Unmake cuts 10 % of the remaining Chromatic Shard cooldown",
+      "kind": "metric_delta",
+      "variant": "ip_cut_shard",
+      "label_suffix": "ip_cut_shard",
+      "quote": "Casting damaging spells now reduces your damaging spell cooldowns by $528312s1% of their remaining cooldown.",
+      "trigger_spell": 574345,
+      "learn": [
+        801292,
+        567544
+      ],
+      "gate_spell": 92118,
+      "setup_casts": [
+        567544
+      ],
+      "setup_wait_ms": 5200,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 25800,
+      "expected": 20470,
+      "tolerance": 400,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 92118 Effect[0] aura 42 (proc trigger) -> 503946, whose effects 0-2 are effect 192 (percent cut of the remaining cooldown, misc 801291 Timerend, 801292 Chromatic Shard, 806335 Melt Reality; rank ids resolve to the chain), BasePoints 9 + 1 = 10 % ($528312s1). 'Remaining' judged as written (amendment M-1b 7); the fresh own cooldown is cut too: June live logs fit a Timerend cooldown starting at 18 s and a Chromatic Shard one at 27 s (amendment M-1b 7), so the baseline of every cut arm already carries the 10 % of its own cast. Chromatic Shard (3500 ms cast, cooldown from the cast end, own cut: 27000 ms) is cast as setup, Unmake 5200 ms after the Shard start (cast end 7200 ms), cooldown read at 7700 ms: 30000 - 4200 = 25800 without the talent; with it 27000 ms after the own cut and the cut of 10 % of the remaining 23300 ms at the Unmake cast end leaves 20470."
+    },
+    {
+      "spell": 92118,
+      "name": "Infinite Power: Unmake cuts 10 % of the remaining Melt Reality cooldown",
+      "kind": "metric_delta",
+      "variant": "ip_cut_melt",
+      "label_suffix": "ip_cut_melt",
+      "quote": "Casting damaging spells now reduces your damaging spell cooldowns by $528312s1% of their remaining cooldown.",
+      "trigger_spell": 574345,
+      "gate_spell": 92118,
+      "setup_casts": [
+        572835
+      ],
+      "setup_wait_ms": 4200,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572835
+      },
+      "before_expected": 25800,
+      "expected": 20470,
+      "tolerance": 400,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 92118 Effect[0] aura 42 (proc trigger) -> 503946, whose effects 0-2 are effect 192 (percent cut of the remaining cooldown, misc 801291 Timerend, 801292 Chromatic Shard, 806335 Melt Reality; rank ids resolve to the chain), BasePoints 9 + 1 = 10 % ($528312s1). 'Remaining' judged as written (amendment M-1b 7); the fresh own cooldown is cut too: June live logs fit a Timerend cooldown starting at 18 s and a Chromatic Shard one at 27 s (amendment M-1b 7), so the baseline of every cut arm already carries the 10 % of its own cast. Melt Reality 572835 (2500 ms cast, CategoryRecoveryTime 30000, cooldown from the cast end, own cut: 27000 ms) is cast as setup, Unmake 4200 ms after its start (cast end 6200 ms), cooldown read at 6700 ms: 30000 - 4200 = 25800 without the talent; with it 27000 ms after the own cut and the cut of 10 % of the remaining 23300 ms leaves 20470."
+    },
+    {
+      "spell": 92118,
+      "name": "Infinite Power: Timerend periodic ticks do not cut cooldowns (only the cast does)",
+      "kind": "metric_delta",
+      "variant": "ip_tick_control",
+      "label_suffix": "ip_tick_control",
+      "quote": "Casting damaging spells now reduces your damaging spell cooldowns by $528312s1% of their remaining cooldown.",
+      "trigger_spell": 572578,
+      "learn": [
+        801292,
+        567544
+      ],
+      "gate_spell": 92118,
+      "setup_casts": [
+        567544
+      ],
+      "setup_wait_ms": 4200,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 22800,
+      "expected": 17170,
+      "tolerance": 400,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 92118 Effect[0] aura 42 (proc trigger) -> 503946, whose effects 0-2 are effect 192 (percent cut of the remaining cooldown, misc 801291 Timerend, 801292 Chromatic Shard, 806335 Melt Reality; rank ids resolve to the chain), BasePoints 9 + 1 = 10 % ($528312s1). 'Remaining' judged as written (amendment M-1b 7); the fresh own cooldown is cut too: June live logs fit a Timerend cooldown starting at 18 s and a Chromatic Shard one at 27 s (amendment M-1b 7), so the baseline of every cut arm already carries the 10 % of its own cast. Chromatic Shard cast as setup (own cut: 27000 ms from 3500 ms), Timerend cast at 4200 ms (cuts 10 % of the remaining 26300 ms once), then its six periodic ticks (4200-10700 ms) run; the Shard cooldown is read at 10700 ms: 30000 - 7200 = 22800 without the talent; with it 23670 - 6500 = 17170 if only the cast cuts (a cut at every tick would leave about 11800)."
+    },
+    {
+      "spell": 503826,
+      "name": "Anomaly Spike damage at spell power 0 is 159",
+      "kind": "metric_delta",
+      "variant": "spike_damage",
+      "label_suffix": "spike_damage",
+      "quote": "Deals ${$cond($gt($spa, $sps), $m1*$<scalingbp>+$spa*.25, $m1*$<scalingbp>+$sps*.25)} Chromatic Damage.",
+      "trigger_spell": 503826,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 503826,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 159,
+      "after_at_least": 157,
+      "after_at_most": 161,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 503826 EffectBasePoints[0] 160 (+1, DieSides 1) = 161 = $m1; $<scalingbp> is SpellDescriptionVariables 182 (0.0267291844060354 + 0.0048541098014737 x $PL + 0.0001859597762293 x $PL^2 = 0.987431 at level 60), so 161 x 0.987431 = 158.98; the spell power term $spa / $sps is 0.25 per point (the larger of arcane and shadow power, all schools alike with QA Test +1000 SP 10030). Spell penetration 823764 on the caster, crits off. One direct Anomaly Spike 503826 cast in the second phase: 0 before, about 159 after."
+    },
+    {
+      "spell": 503826,
+      "name": "Anomaly Spike damage with +1000 spell power is 409",
+      "kind": "metric_delta",
+      "variant": "spike_damage_sp",
+      "label_suffix": "spike_damage_sp",
+      "quote": "Deals ${$cond($gt($spa, $sps), $m1*$<scalingbp>+$spa*.25, $m1*$<scalingbp>+$sps*.25)} Chromatic Damage.",
+      "trigger_spell": 503826,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 503826,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 409,
+      "after_at_least": 407,
+      "after_at_most": 411,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 503826 EffectBasePoints[0] 160 (+1, DieSides 1) = 161 = $m1; $<scalingbp> is SpellDescriptionVariables 182 (0.0267291844060354 + 0.0048541098014737 x $PL + 0.0001859597762293 x $PL^2 = 0.987431 at level 60), so 161 x 0.987431 = 158.98; the spell power term $spa / $sps is 0.25 per point (the larger of arcane and shadow power, all schools alike with QA Test +1000 SP 10030). Spell penetration 823764 on the caster, crits off. With QA Test +1000 SP 10030: 159 + 0.25 x 1000 = 409 (407 to 411)."
+    },
+    {
+      "spell": 807690,
+      "name": "End of Time: the Clasp of Infinity root ends in an Anomaly Spike on the enemy",
+      "kind": "metric_delta",
+      "variant": "eot_spike",
+      "label_suffix": "eot_spike",
+      "quote": "At the end of the duration of Clasp of Infinity, you launch an Anomaly Spike at affected enemies",
+      "trigger_spell": 805847,
+      "gate_spell": 807690,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 503826,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 159,
+      "after_at_least": 157,
+      "after_at_most": 161,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionChronomancerRipple.cpp chronomancer_expiry_events: when Clasp of Infinity 805847 expires on an enemy of a caster holding 807690, 525050 is cast at it (Spell.dbc 525050 Effect[0] 64 triggers 503826). Clasp is cast at the dummy in both phases: no Anomaly Spike damage without 807690, one of Spell.dbc 503826 EffectBasePoints[0] 160 (+1, DieSides 1) = 161 = $m1 (about 159) with it. The Clasp duration is DurationIndex 35."
+    },
+    {
+      "spell": 807690,
+      "name": "End of Time: the Anomaly Spike at the end of Clasp of Infinity carries +1000 spell power (409)",
+      "kind": "metric_delta",
+      "variant": "eot_spike_sp",
+      "label_suffix": "eot_spike_sp",
+      "quote": "At the end of the duration of Clasp of Infinity, you launch an Anomaly Spike at affected enemies",
+      "trigger_spell": 805847,
+      "gate_spell": 807690,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 503826,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 409,
+      "after_at_least": 407,
+      "after_at_most": 411,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 503826 EffectBasePoints[0] 160 (+1, DieSides 1) = 161 = $m1; $<scalingbp> is SpellDescriptionVariables 182 (0.0267291844060354 + 0.0048541098014737 x $PL + 0.0001859597762293 x $PL^2 = 0.987431 at level 60), so 161 x 0.987431 = 158.98; the spell power term $spa / $sps is 0.25 per point (the larger of arcane and shadow power, all schools alike with QA Test +1000 SP 10030). Spell penetration 823764 on the caster, crits off. Same read with QA Test +1000 SP 10030 on the caster."
+    },
+    {
+      "spell": 807690,
+      "name": "End of Time: the debuff 525050 reduces the damage dealt of the affected enemy",
+      "kind": "metric_delta",
+      "variant": "eot_debuff",
+      "label_suffix": "eot_debuff",
+      "quote": "At the end of the duration of Clasp of Infinity, you launch an Anomaly Spike at affected enemies",
+      "trigger_spell": 805847,
+      "gate_spell": 807690,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 525050
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 525050 Effect[1] aura 79 (damage done percent, -11 + 1 = -10 %, $525050s2) for DurationIndex 35: the debuff is on the dummy after the Clasp ends only with 807690 learned (read at 8000 ms; the read waits for the Clasp end)."
+    },
+    {
+      "spell": 503825,
+      "name": "Anomaly Spikes: 8 % chance per Unmake periodic tick to launch an Anomaly Spike",
+      "kind": "flat_chance_rate",
+      "variant": "spike_rate",
+      "label_suffix": "spike_rate",
+      "quote": "Periodic damage dealt now has a $h% chance to launch an Anomaly Spike at your target.",
+      "chance_pct": 8,
+      "trigger_spell": 574345,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every Unmake tick deals damage and enters the proc check (test-only aura, no player cast)"
+        }
+      ],
+      "cast_wait_ms": 4000,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 574345,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 503826
+      },
+      "cycles": 35,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 7,
+      "parts": 5,
+      "streams": 6,
+      "isolation": {
+        "reach_yd": 5.0,
+        "source": "Unmake 574345 Effect[0] TargetA 6 (one enemy), Anomaly Spike 503826 TargetA 6 (one enemy) and Hourglass 504726 / Null Orbs 572723 are caster-only (TargetA 1); the streams stand 100/(streams-1) yd apart (beyond 5 + 2 x 2 yd) and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 503825 ProcChance 8 ($h), Effect[0] aura 42 -> 503826; pending_db_world/rev_20260919_86_chronomancer_anomaly_spikes_proc.sql: ProcFlags 262144 (DONE_PERIODIC), SpellTypeMask 1, SpellPhaseMask 2, Chance 8. Each cycle casts Unmake 574345 (7 periodic ticks over 1500 ms, first tick at the cast end) and waits 4000 ms; the trials are its periodic damage events on the dummy, the events the Anomaly Spike 503826 casts. Control: 3 x 7 x 5 x 6 = 630 trials, expects 0 events. Treatment: 35 x 7 x 5 x 6 = 7350 trials (>= 7292, the flip-proof size for 8 % with the 2-point band over 5 parts)."
+    },
+    {
+      "spell": 504886,
+      "name": "Anomaly Spikes rank 2: 15 % chance per Unmake periodic tick to launch an Anomaly Spike",
+      "kind": "flat_chance_rate",
+      "variant": "spike_rate",
+      "label_suffix": "spike_rate",
+      "quote": "Periodic damage dealt now has a $h% chance to launch an Anomaly Spike at your target.",
+      "chance_pct": 15,
+      "trigger_spell": 574345,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every Unmake tick deals damage and enters the proc check (test-only aura, no player cast)"
+        }
+      ],
+      "cast_wait_ms": 4000,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 574345,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 503826
+      },
+      "cycles": 61,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 7,
+      "parts": 5,
+      "streams": 6,
+      "isolation": {
+        "reach_yd": 5.0,
+        "source": "Unmake 574345 Effect[0] TargetA 6 (one enemy), Anomaly Spike 503826 TargetA 6 (one enemy) and Hourglass 504726 / Null Orbs 572723 are caster-only (TargetA 1); the streams stand 100/(streams-1) yd apart (beyond 5 + 2 x 2 yd) and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 504886 ProcChance 15 ($h), Effect[0] aura 42 -> 503826; pending_db_world/rev_20261004_04_class_mechanics_rank_procs.sql: ProcFlags 262144 (DONE_PERIODIC), SpellTypeMask 1, SpellPhaseMask 2, Chance 15. Each cycle casts Unmake 574345 (7 periodic ticks, first at the cast end) and waits 4000 ms; trials are its periodic damage events on the dummy, events the Anomaly Spike 503826 casts. Control: 3 x 7 x 5 x 6 = 630 trials, expects 0 events. Treatment: 61 x 7 x 5 x 6 = 12810 trials (>= 12632, the flip-proof size for 15 % with the 2-point band over 5 parts)."
+    },
+    {
+      "spell": 704489,
+      "name": "Erasion: Anomaly Spikes chance 8 % + 5 points = 13 % per Unmake periodic tick",
+      "kind": "flat_chance_rate",
+      "variant": "erasion_rate",
+      "label_suffix": "erasion_rate",
+      "quote": "Increases the chance to trigger Anomaly Spikes by $s1%",
+      "chance_pct": 13,
+      "trigger_spell": 574345,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every Unmake tick deals damage and enters the proc check (test-only aura, no player cast)"
+        }
+      ],
+      "cast_wait_ms": 4000,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 574345,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 503826
+      },
+      "cycles": 54,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 7,
+      "parts": 5,
+      "streams": 6,
+      "isolation": {
+        "reach_yd": 5.0,
+        "source": "Unmake 574345 Effect[0] TargetA 6 (one enemy), Anomaly Spike 503826 TargetA 6 (one enemy) and Hourglass 504726 / Null Orbs 572723 are caster-only (TargetA 1); the streams stand 100/(streams-1) yd apart (beyond 5 + 2 x 2 yd) and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 704489 Effect[0] aura 107 (ADD_FLAT_MODIFIER) misc 18 (SPELLMOD_CHANCE_OF_SUCCESS) BasePoints 4 + 1 = +5 ($s1) on the class mask of Anomaly Spikes (word 0 0x2000): a flat modifier adds 5 points to the 8 of 503825 (13 %), it does not scale it (+5 % of 8 would be 8.4 %). Treatment learns 503825 and 704489, the control neither. Treatment: 54 x 7 x 5 x 6 = 11340 trials (>= 11205, the flip-proof size for 13 % with the 2-point band over 5 parts); events: Anomaly Spike 503826 casts.",
+      "talents": [
+        503825,
+        704489
+      ]
+    },
+    {
+      "spell": 806337,
+      "name": "Hourglass of Eternity: 5 % chance per Unmake periodic tick to grant the haste buff 504726",
+      "kind": "flat_chance_rate",
+      "variant": "hourglass_rate",
+      "label_suffix": "hourglass_rate",
+      "quote": "Periodic damage dealt now has a $h% chance to grant you $504726s1% increased haste for $504726d.",
+      "chance_pct": 5,
+      "trigger_spell": 574345,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every Unmake tick deals damage and enters the proc check (test-only aura, no player cast)"
+        }
+      ],
+      "cast_wait_ms": 4000,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 574345,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 504726
+      },
+      "cycles": 24,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 7,
+      "parts": 5,
+      "streams": 6,
+      "isolation": {
+        "reach_yd": 5.0,
+        "source": "Unmake 574345 Effect[0] TargetA 6 (one enemy), Anomaly Spike 503826 TargetA 6 (one enemy) and Hourglass 504726 / Null Orbs 572723 are caster-only (TargetA 1); the streams stand 100/(streams-1) yd apart (beyond 5 + 2 x 2 yd) and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 806337 ProcChance 5 ($h), Effect[0] aura 42 -> 504726 (aura 216 +25 %, DurationIndex 28); pending_db_world/rev_20260919_87_chronomancer_hourglass_of_eternity_proc.sql: ProcFlags 262144 (DONE_PERIODIC), SpellTypeMask 1, SpellPhaseMask 2, Chance 5. Trials are the periodic damage events of Unmake 574345 on the dummy, events the 504726 casts. Control: 630 trials, expects 0 events. Treatment: 24 x 7 x 5 x 6 = 5040 trials (>= 4706, the flip-proof size for 5 % with the 2-point band over 5 parts)."
+    },
+    {
+      "spell": 572722,
+      "name": "Null Orbs: 20 % chance per critical periodic Unmake tick to grant Null Orbs",
+      "kind": "flat_chance_rate",
+      "variant": "nullorbs_rate",
+      "label_suffix": "nullorbs_rate",
+      "quote": "Periodic critical damage dealt now has a $h% chance to grant Null Orbs for $572723d.",
+      "chance_pct": 20,
+      "trigger_spell": 574345,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every Unmake tick deals damage and enters the proc check (test-only aura, no player cast)"
+        },
+        {
+          "spell": 560949,
+          "stacks": 1,
+          "source": "precondition fixture: Impeccable Timing 560949 (aura 286, periodic spells can critically strike) so Unmake ticks can crit (#2164)"
+        },
+        {
+          "spell": 10043,
+          "stacks": 1,
+          "source": "precondition fixture: QA Test +100% School Crit chance 10043 (aura 71, +100 % spell critical chance) so every tick is critical"
+        }
+      ],
+      "cast_wait_ms": 4000,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 574345,
+        "target": "dummy",
+        "periodic": true,
+        "critical": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 572723
+      },
+      "cycles": 77,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 7,
+      "parts": 5,
+      "streams": 6,
+      "isolation": {
+        "reach_yd": 5.0,
+        "source": "Unmake 574345 Effect[0] TargetA 6 (one enemy), Anomaly Spike 503826 TargetA 6 (one enemy) and Hourglass 504726 / Null Orbs 572723 are caster-only (TargetA 1); the streams stand 100/(streams-1) yd apart (beyond 5 + 2 x 2 yd) and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 572722 ProcChance 20 ($h), Effect[0] aura 42 -> 572723; pending_db_world/rev_20260919_89_chronomancer_null_orbs_proc.sql: ProcFlags 262144, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 (critical), Chance 20. Impeccable Timing 560949 and QA Test +100% School Crit 10043 force every tick critical (a crit-gated proc is forced, never waited for); the trials are the critical periodic damage events of Unmake 574345, the events the 572723 casts. Control: 630 trials, expects 0 events. Treatment: 77 x 7 x 5 x 6 = 16170 trials (>= 15852, the flip-proof size for 20 % with the 2-point band over 5 parts)."
     }
   ],
   "player_observations": [],
