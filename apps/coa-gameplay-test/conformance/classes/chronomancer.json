@@ -7371,6 +7371,146 @@
         ]
       ],
       "observe_source": "Flux Emitter 804435 Effect[0] aura 107 SPELLMOD_JUMP_TARGETS (EffectMiscValue[0] 17) on Wand of Time (DBC); its cast needs an Echo Fragment (CasterAuraSpell 804455, set before each cast) and lasts 10000 ms with one, so it is cast again before every Wand of Time 520707 and read present on the caster right before it. The extra dummy stands 3 yd behind the primary on the same line, inside the 7.5 yd ranged jump radius (Spell::SearchChainTargets, Spell.cpp:2223-2225). Beeg spellpen 823764 removes partial resists; only non-critical events count. Direction only: the text states no figure; live extra / primary non-critical ratio medians 0.66 (one extra), 0.50 (two), 0.49 (three) are observations, not expectations (M-1c-8). The DBC EffectDamageMultiplier of 520707 (0.7 on both damage effects) is a data observation, not judged."
+    },
+    {
+      "spell": 805851,
+      "name": "Deconstruction R1: Unmake's periodic effect snapshots +5 critical strike chance (Impeccable Timing known)",
+      "kind": "metric_delta",
+      "variant": "decon_crit",
+      "label_suffix": "decon_crit",
+      "quote": "Increases the critical strike chance of Unmake by $s1%.",
+      "trigger_spell": 574345,
+      "learn": [
+        560949
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_crit_chance",
+      "fields": {
+        "spell": 574345,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.0001,
+      "wait_ms": 2600,
+      "expire_ms": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 5 (805851 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE, MiscValue 7, BasePoints 4 + DieSides 1, EffectSpellClassMask word 1 33554432 = Unmake's SpellFamilyFlags word 1; Spell.dbc). Unmake 574345 has no direct damage effect (Effect 6/3/6, auras 3/4/271), so its crit is the periodic snapshot of AuraEffect::CalcPeriodicCritChance (SpellAuraEffects.cpp:1180-1210): 0 unless an aura 286 covers the spell, else the caster's SpellDoneCritChance with skipEffectCheck, which applies SPELLMOD_CRITICAL_CHANCE (Unit.cpp:10524-10526). Impeccable Timing 560949 (aura 286, mask word 1 319291904, which holds 33554432) is learned up front in both phases; Deconstruction is learned between them. aura_crit_chance of 574345 effect 0 on the dummy is read 2600 ms after each cast (2000 ms cast, 1500 ms duration); the judge is the gain after - before = 5. A floor at 0 cannot hide the gain: without an aura 286 both readings are 0."
+    },
+    {
+      "spell": 807894,
+      "name": "Deconstruction R2: Unmake's periodic effect snapshots +10 critical strike chance (Impeccable Timing known)",
+      "kind": "metric_delta",
+      "variant": "decon_crit",
+      "label_suffix": "decon_crit",
+      "quote": "Increases the critical strike chance of Unmake by $s1%.",
+      "trigger_spell": 574345,
+      "learn": [
+        560949
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_crit_chance",
+      "fields": {
+        "spell": 574345,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.0001,
+      "wait_ms": 2600,
+      "expire_ms": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10 (807894 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE, MiscValue 7, BasePoints 9 + DieSides 1, EffectSpellClassMask word 1 33554432 = Unmake's SpellFamilyFlags word 1; Spell.dbc). Same read as 805851 decon_crit: Impeccable Timing 560949 learned up front in both phases, rank 2 alone learned between them, aura_crit_chance of Unmake 574345 effect 0 on the dummy 2600 ms after each cast; the judge is the gain after - before = 10."
+    },
+    {
+      "spell": 560949,
+      "name": "Impeccable Timing: Unmake's periodic damage snapshots the caster's Fire spell crit chance (0 without the talent)",
+      "kind": "metric_delta",
+      "variant": "it_periodic_damage",
+      "label_suffix": "it_periodic_damage",
+      "quote": "Your periodic damage and healing effects can now critically strike.",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_crit_chance",
+      "fields": {
+        "spell": 574345,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_crit_chance",
+        "fields": {
+          "school": 2
+        },
+        "actor": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2600,
+      "expire_ms": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "560949 Effect[0] aura 286 SPELL_AURA_ABILITY_PERIODIC_CRIT, EffectSpellClassMask [0, 319291904, 16777216] (Spell.dbc); word 1 holds Unmake's 33554432. AuraEffect::CalcPeriodicCritChance (SpellAuraEffects.cpp:1180-1210) returns 0 without such an aura and the caster's SpellDoneCritChance with it: for a magic spell PLAYER_SPELL_CRIT_PERCENTAGE1 + the first school of Unmake's SchoolMask 124 = Fire (2) (Unit.cpp:10456-10458). Each reading of aura_crit_chance of 574345 effect 0 on the dummy is divided by the caster's spell_crit_chance of school 2 read right after it: 0 before the talent, 1 (the caster's chance) after it."
+    },
+    {
+      "spell": 560949,
+      "name": "Impeccable Timing: Accelerated Recovery's periodic heal snapshots the caster's Holy spell crit chance (0 without the talent)",
+      "kind": "metric_delta",
+      "variant": "it_periodic_heal",
+      "label_suffix": "it_periodic_heal",
+      "quote": "Your periodic damage and healing effects can now critically strike.",
+      "trigger_spell": 501777,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "aura_crit_chance",
+      "fields": {
+        "spell": 501777,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_crit_chance",
+        "fields": {
+          "school": 1
+        }
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 300,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "560949 Effect[0] aura 286, EffectSpellClassMask word 1 319291904 holds Accelerated Recovery's SpellFamilyFlags word 1 268435456 (501777 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL, SchoolMask 2 Holy, 15000 ms; Spell.dbc). Each reading of aura_crit_chance of 501777 effect 0 on the caster is divided by the caster's spell_crit_chance of school 1 (Holy) read right after it: 0 before the talent, 1 (the caster's chance) after it. expire_ms 15500 lets the first heal end, so the second cast creates a new aura and its snapshot."
     }
   ],
   "player_observations": [],
