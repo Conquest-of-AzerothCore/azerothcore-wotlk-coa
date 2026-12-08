@@ -1594,6 +1594,30 @@ void ManastormRewards::InvalidateCharacterCache(ObjectGuid::LowType characterGui
     _characterCaches.erase(characterGuid);
 }
 
+void ManastormRewards::StoreCommittedRewardState(ObjectGuid::LowType characterGuid, ManastormMode mode,
+    bool endgame, ManastormRewardStateSnapshot const& state) const
+{
+    bool const online =
+        ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(characterGuid)) != nullptr;
+    uint16 const key = (uint16(uint8(mode)) << 8) | uint16(endgame ? 1 : 0);
+
+    std::lock_guard<std::mutex> lock(_cacheMutex);
+    ++_cacheGeneration;
+    auto itr = _characterCaches.find(characterGuid);
+    if (itr == _characterCaches.end())
+    {
+        // Same rule as LoadCachedState: only online characters are cached.
+        if (online)
+            _characterCaches[characterGuid].RewardStates.insert_or_assign(key, state);
+        return;
+    }
+
+    // The commit also changed the token and weekly rows: reload those.
+    itr->second.CoATokenState.reset();
+    itr->second.WeeklyCacheAllowance.reset();
+    itr->second.RewardStates.insert_or_assign(key, state);
+}
+
 bool ManastormRewards::LoadState(
     ObjectGuid::LowType characterGuid,
     ManastormMode mode,
@@ -1848,9 +1872,11 @@ bool ManastormRewards::PrepareStageCompletion(
     CharacterDatabaseTransaction const& transaction,
     ManastormCoATokenClaims& claims,
     std::vector<std::shared_ptr<ManastormRewardPublication>>& publications,
+    std::vector<std::pair<ObjectGuid::LowType, ManastormRewardStateSnapshot>>& savedStates,
     std::string& error) const
 {
     publications.clear();
+    savedStates.clear();
     error.clear();
 
     if (!_loaded ||
@@ -2145,6 +2171,16 @@ bool ManastormRewards::PrepareStageCompletion(
             nextCachesEarned,
             nextBedlamEarned,
             nextBonzoEarned);
+
+        // What LoadState would read back once this commits.
+        ManastormRewardStateSnapshot saved;
+        saved.CacheChancePct = std::min<uint32>(100, uint8(nextCacheChance));
+        saved.BedlamRemainderBp = uint32(uint16(nextBedlamRemainder)) % BASIS_POINTS;
+        saved.BonzoRemainderBp = uint32(uint16(nextBonzoRemainder)) % BASIS_POINTS;
+        saved.CachesEarned = nextCachesEarned;
+        saved.BedlamEarned = nextBedlamEarned;
+        saved.BonzoEarned = nextBonzoEarned;
+        savedStates.emplace_back(characterGuid, saved);
 
         std::vector<
             std::pair<uint32, uint32>>

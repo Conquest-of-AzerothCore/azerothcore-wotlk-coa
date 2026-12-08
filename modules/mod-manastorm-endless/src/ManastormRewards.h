@@ -124,6 +124,7 @@ public:
         CharacterDatabaseTransaction const& transaction,
         ManastormCoATokenClaims& claims,
         std::vector<std::shared_ptr<ManastormRewardPublication>>& publications,
+        std::vector<std::pair<ObjectGuid::LowType, ManastormRewardStateSnapshot>>& savedStates,
         std::string& error) const;
 
     bool LoadWeeklyCacheAllowance(ObjectGuid::LowType characterGuid,
@@ -133,6 +134,12 @@ public:
         ManastormWeeklyCacheAllowance& allowance) const;
 
     void InvalidateCharacterCache(ObjectGuid::LowType characterGuid) const;
+
+    // After a stage commit: drop the character's cached reads, but keep the
+    // reward state the commit itself wrote, so the next state push does not
+    // read back what was just saved.
+    void StoreCommittedRewardState(ObjectGuid::LowType characterGuid, ManastormMode mode, bool endgame,
+        ManastormRewardStateSnapshot const& state) const;
 
     bool SettlePendingCurrency(ObjectGuid::LowType characterGuid) const;
 

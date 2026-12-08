@@ -106,6 +106,10 @@ struct PendingStageCompletion
     // character_manastorm_completed_depth, all in completedDepthIndex.
     std::vector<std::pair<ObjectGuid::LowType, uint32>> completedDepths;
     std::size_t completedDepthIndex = 0;
+    // Reward state each member's row holds once the transaction commits.
+    std::vector<std::pair<ObjectGuid::LowType, ManastormRewardStateSnapshot>> savedRewardStates;
+    ManastormMode mode = ManastormMode(0);
+    bool endgame = false;
     bool shouldSettleExperience = false;
 };
 
@@ -574,6 +578,7 @@ bool ManastormProgression::CommitStageCompletion(
             transaction,
             pendingCommit->coaTokenClaims,
             pendingCommit->rewardPublications,
+            pendingCommit->savedRewardStates,
             error))
     {
         return false;
@@ -833,6 +838,8 @@ bool ManastormProgression::CommitStageCompletion(
     else
         pendingCommit->completedDepthIndex = CompletedDepthIndex(mode, trackBit);
     pendingCommit->shouldSettleExperience = ManastormExperience::Instance().ShouldSettleAfterCompletion(run);
+    pendingCommit->mode = run.GetMode();
+    pendingCommit->endgame = run.IsEndgame();
 
     TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(transaction);
     callback.AfterComplete([pendingCommit, onComplete = std::move(onComplete)](bool success)
@@ -849,6 +856,9 @@ bool ManastormProgression::CommitStageCompletion(
         pendingCommit->coaTokenClaims.Keep();
         for (ObjectGuid::LowType guid : pendingCommit->members)
             ManastormRewards::Instance().InvalidateCharacterCache(guid);
+        for (auto const& [guid, state] : pendingCommit->savedRewardStates)
+            ManastormRewards::Instance().StoreCommittedRewardState(
+                guid, pendingCommit->mode, pendingCommit->endgame, state);
         for (auto const& [guid, depth] : pendingCommit->completedDepths)
             AddCachedCompletedDepth(guid, pendingCommit->completedDepthIndex, depth);
 
