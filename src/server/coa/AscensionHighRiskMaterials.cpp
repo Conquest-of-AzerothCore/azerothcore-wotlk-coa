@@ -10,6 +10,7 @@
 #include "Item.h"
 #include "LootMgr.h"
 #include "Map.h"
+#include "ObjectMgr.h"
 #include "Player.h"
 #include "Random.h"
 #include "ScriptMgr.h"
@@ -101,12 +102,16 @@ public:
 
         if (&store == &LootTemplates_Disenchant)
         {
-            if (!loot->containerGUID.IsItem())
+            ItemTemplate const* proto = nullptr;
+            if (loot->containerGUID.IsItem())
+            {
+                if (Item const* item = owner->GetItemByGuid(loot->containerGUID))
+                    proto = item->GetTemplate();
+            }
+            else if (loot->sourceItemEntry)
+                proto = sObjectMgr->GetItemTemplate(loot->sourceItemEntry);
+            if (!proto)
                 return;
-            Item const* item = owner->GetItemByGuid(loot->containerGUID);
-            if (!item)
-                return;
-            ItemTemplate const* proto = item->GetTemplate();
             bool const weaponOrArmor = proto->Class == ITEM_CLASS_WEAPON || proto->Class == ITEM_CLASS_ARMOR;
             if (!IsBloodforgedEquipment(proto->ItemId, weaponOrArmor, proto->Name1, proto->Description))
                 return;

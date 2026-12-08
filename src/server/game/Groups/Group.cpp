@@ -1808,11 +1808,12 @@ void Group::CountTheRoll(Rolls::iterator rollI)
 
                         if (msg == EQUIP_ERR_OK)
                         {
-                            player->AutoStoreLoot(pProto->DisenchantID, LootTemplates_Disenchant, true);
+                            player->AutoStoreLoot(pProto->DisenchantID, LootTemplates_Disenchant, true, roll->itemid);
                         }
                         else
                         {
                             Loot loot;
+                            loot.sourceItemEntry = roll->itemid;
                             loot.FillLoot(pProto->DisenchantID, LootTemplates_Disenchant, player, true);
 
                             uint32 max_slot = loot.GetMaxSlotInLootFor(player);

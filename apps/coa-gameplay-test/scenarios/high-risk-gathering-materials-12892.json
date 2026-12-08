@@ -140,6 +140,7 @@
     { "action": "assert", "label": "PvE disenchant loots Echoes of Blood from Bloodforged Rare", "actor": "pve_gatherer", "metric": "item_count", "item": 1303734, "equals": 1, "within_ms": 2000 },
     { "action": "assert", "label": "Bloodforged Rare 6013096 is consumed on loot close", "actor": "pve_gatherer", "metric": "item_count", "item": 6013096, "equals": 0, "within_ms": 2000 },
 
+    { "action": "snapshot", "actor": "pve_gatherer", "metric": "item_count", "item": 20725, "save_as": "nexus_before_epic" },
     { "action": "add_item", "actor": "pve_gatherer", "item": 6311623 },
     { "action": "cast", "label": "Disenchant Bloodforged Epic 6311623 outside High-Risk", "actor": "pve_gatherer", "spell": 13262, "target_item": 6311623 },
     { "action": "assert", "label": "Bloodforged Epic 6311623 drops Nexus Crystal 20725 from DisenchantID 65", "actor": "pve_gatherer", "metric": "loot_count", "item": 20725, "equals": 1, "within_ms": 6000 },
@@ -147,7 +148,7 @@
     { "action": "loot_slot", "actor": "pve_gatherer", "slot": 0 },
     { "action": "loot_slot", "actor": "pve_gatherer", "slot": 1 },
     { "action": "close_loot", "actor": "pve_gatherer" },
-    { "action": "assert", "label": "PvE disenchant loots Nexus Crystal from Bloodforged Epic", "actor": "pve_gatherer", "metric": "item_count", "item": 20725, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "PvE disenchant loots 1-2 Nexus Crystals from Bloodforged Epic", "actor": "pve_gatherer", "metric": "item_count", "item": 20725, "relative_to": "nexus_before_epic", "min": 1, "max": 2, "within_ms": 2000 },
     { "action": "assert", "label": "PvE disenchant loots second Echoes of Blood from Bloodforged Epic", "actor": "pve_gatherer", "metric": "item_count", "item": 1303734, "equals": 2, "within_ms": 2000 },
     { "action": "assert", "label": "Bloodforged Epic 6311623 is consumed on loot close", "actor": "pve_gatherer", "metric": "item_count", "item": 6311623, "equals": 0, "within_ms": 2000 },
 
