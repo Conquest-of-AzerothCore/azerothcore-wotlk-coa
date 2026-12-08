@@ -16053,6 +16053,801 @@
         ]
       ],
       "disable_regeneration": true
+    },
+    {
+      "spell": 500060,
+      "kind": "cast_time_cut",
+      "label_suffix": "throw_cast_cut",
+      "repeats": 4,
+      "treatment_learn": [
+        500060
+      ],
+      "cast_spell": 572614,
+      "cast_target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "expected_pct": 20,
+      "windows": [
+        [
+          1800,
+          1960
+        ],
+        [
+          1450,
+          1570
+        ]
+      ],
+      "variant": "throw_cast_cut",
+      "quote": "Reduces the cast time of $?s707661[Sen'jin's Guidance][Throw Weapon] by $s1%",
+      "name": "500060 throw_cast_cut",
+      "observe_source": "500060 e0 aura 108 SPELLMOD_CASTING_TIME (Misc 10) BasePoints -21+1=-20, e1 aura 149 REDUCE_PUSHBACK BasePoints 99+1=100, mask word1 262148 incl. 572614 SpellFamilyFlags[1] 262144; 572614 CastingTimeIndex 19 = 2500 ms (SpellCastTimes.dbc); RangeIndex 54 min 5 yd -> dummy at 10 yd",
+      "base_cast_ms": 1879
+    },
+    {
+      "spell": 500060,
+      "kind": "pushback_reduction",
+      "label_suffix": "throw_pushback",
+      "cast_spell": 572614,
+      "cast_power": 100,
+      "reducer_spell": 500060,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          1800,
+          1960
+        ],
+        [
+          2300,
+          2460
+        ],
+        [
+          1450,
+          1570
+        ],
+        [
+          1450,
+          1570
+        ]
+      ],
+      "expected_pct": 100,
+      "repeats": 4,
+      "dummy_distance": 10,
+      "variant": "throw_pushback",
+      "quote": "and removes your spell pushback suffered from taking damage.",
+      "name": "500060 throw_pushback",
+      "observe_source": "500060 e0 aura 108 SPELLMOD_CASTING_TIME (Misc 10) BasePoints -21+1=-20, e1 aura 149 REDUCE_PUSHBACK BasePoints 99+1=100, mask word1 262148 incl. 572614 SpellFamilyFlags[1] 262144; 572614 CastingTimeIndex 19 = 2500 ms (SpellCastTimes.dbc); RangeIndex 54 min 5 yd -> dummy at 10 yd",
+      "base_cast_ms": 1879
+    },
+    {
+      "spell": 501001,
+      "kind": "metric_delta",
+      "label_suffix": "swing_targets",
+      "trigger_spell": 501001,
+      "target": "dummy",
+      "attack_swings": 1,
+      "swing_cast": 501001,
+      "learn": [
+        501001
+      ],
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "area_dummies": [
+        3.0,
+        3.5,
+        4.0
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501001,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "variant": "swing_targets",
+      "quote": "Your next attack causes you to swing violently at an enemy and up to 2 nearby enemies,",
+      "name": "501001 swing_targets",
+      "observe_source": "501001 EffectChainTarget[0]=[1]=3 (Spell.dbc, /srv/coa/server-data/dbc); tooltip \"an enemy and up to 2 nearby enemies\""
+    },
+    {
+      "spell": 561013,
+      "kind": "metric_delta",
+      "label_suffix": "leap_back",
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "trigger_spell": 561013,
+      "target": "dummy",
+      "dummy_distance": 3.0,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "server_packet_float",
+      "fields": {
+        "opcode": 239,
+        "from_end": true,
+        "index": 1
+      },
+      "before_expected": -1,
+      "expected": -18,
+      "void_on_cast_failure": true,
+      "variant": "leap_back",
+      "quote": "and rooting them for $560553d, then leap backwards.",
+      "name": "561013 leap_back",
+      "observe_source": "800327 -> 804140 Effect[0] LEAP_BACK MiscValue -180: Spell::EffectLeapBack sends Unit::JumpTo(-180 / 10, ...) with forward = true to a player as SMSG_MOVE_KNOCK_BACK (opcode 239; payload packed guid, sequence, vcos, vsin, speedXY, -speedZ; from_end index 1 = speedXY, as Knight of Xoroth 804788 advance_speed_0): a negative speed along the facing is a leap backwards. The socketless harness player has no client, so its position does not change (first design, displacement, read 1.87 yd forward from the Rush itself)."
+    },
+    {
+      "spell": 561013,
+      "kind": "metric_delta",
+      "label_suffix": "root_ends",
+      "trigger_spell": 561013,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "root_ends",
+      "quote": "and rooting them for $560553d, then leap backwards.",
+      "name": "561013 root_ends",
+      "observe_source": "560553 e0 aura 26 MOD_ROOT, DurationIndex 39 = 2000 ms; 561013 e2 183 delayed trigger BasePoints 699+1=700 ms -> 800327 -> 804140 e0 138 LEAP_BACK MiscValue -180 (speedxy /10, SpellEffects.cpp:6166-6169); no DBC distance, so the leap is judged by direction (displacement doc: bearing, at least 1 yd)"
+    },
+    {
+      "spell": 561013,
+      "kind": "metric_delta",
+      "label_suffix": "rooted_target",
+      "trigger_spell": 561013,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "rooted_target",
+      "quote": "and rooting them for $560553d, then leap backwards.",
+      "name": "561013 rooted_target",
+      "observe_source": "560553 e0 aura 26 MOD_ROOT, DurationIndex 39 = 2000 ms; 561013 e2 183 delayed trigger BasePoints 699+1=700 ms -> 800327 -> 804140 e0 138 LEAP_BACK MiscValue -180 (speedxy /10, SpellEffects.cpp:6166-6169); no DBC distance, so the leap is judged by direction (displacement doc: bearing, at least 1 yd)"
+    },
+    {
+      "spell": 560558,
+      "kind": "metric_delta",
+      "label_suffix": "heal_cut",
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "trigger_spell": 802450,
+      "target": "dummy",
+      "target_entry": 299,
+      "cast_power": 100,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 23783,
+        "target": "dummy",
+        "caster_entry": 299
+      },
+      "before_expected": 1500,
+      "expected": 2550,
+      "expected_gain": 1050,
+      "void_on_cast_failure": true,
+      "variant": "heal_cut",
+      "quote": "and reducing their healing received by $560879s1% for $560879d.",
+      "name": "560558 heal_cut",
+      "observe_source": "560879 e0 BasePoints -31+1=-30, DurationIndex 1=10000 ms (Spell.dbc, /srv/coa/server-data/dbc); 1500 heal base from ranger 680276 heal_reduction (ok); fixture as Ranger 680276 heal_reduction: the debuff 560879 set on the Young Wolf 299 by the caster before the after phase (the real cast of 560558 applying it is the healing_reduced entry), Ancestral Strike 802450 cast in both phases; cumulative 1500 + 1050",
+      "measure_actor": "caster",
+      "after_auras": [
+        [
+          560879,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "target_casts": [
+        23783
+      ],
+      "enemy_cast_wait_ms": 500
+    },
+    {
+      "spell": 681466,
+      "kind": "cooldown_reset_rate",
+      "label_suffix": "reset_rate",
+      "talent": 681466,
+      "trigger_spell": 501034,
+      "reset_spell": 501034,
+      "chance_pct": 60,
+      "trial_casts": true,
+      "cast_power": 100,
+      "attempt_auras": [
+        {
+          "spell": 705213,
+          "stacks": 1,
+          "source": "precondition fixture: Smash 501034 needs an Enrage state (Unified Rage 705213)"
+        }
+      ],
+      "control_casts": 10,
+      "casts": 360,
+      "parts": 20,
+      "cast_wait_ms": 1600,
+      "residual_target": 0.001,
+      "min_detectable": 10,
+      "variant": "reset_rate",
+      "quote": "Your Smash now has a $h% chance to not trigger a cooldown.",
+      "name": "681466 reset_rate",
+      "reset_between_attempts": true,
+      "observe_source": "681466 ProcChance 60 (Spell.dbc, /srv/coa/server-data/dbc); roll in OnSpellCast + RemoveSpellCooldown (AscensionBarbarianCompletion.cpp:583)"
+    },
+    {
+      "spell": 705152,
+      "name": "Trip to the Alehouse R1 (Keg Smash at 13.5 yd: refused)",
+      "kind": "metric_delta",
+      "variant": "range_capped",
+      "label_suffix": "range_capped",
+      "quote": "and its range by $s2 yds.",
+      "trigger_spell": 572331,
+      "gate_spell": 705152,
+      "learn": [
+        572331
+      ],
+      "target": "dummy",
+      "dummy_distance": 13.5,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572331
+      },
+      "before_expected": 97,
+      "expected": 97,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "705152 e1 flat SPELLMOD_RANGE +3 yd; 572331 RangeIndex 193 = 6 yd Flags 0 (SpellRange.dbc); +3 yd combat reaches (Spell.cpp:7351-7425, Cultist 300302 precedent): reach 9 -> 12 yd"
+    },
+    {
+      "spell": 705152,
+      "name": "Trip to the Alehouse R1 (Keg Smash at 10.5 yd: accepted)",
+      "kind": "metric_delta",
+      "variant": "range_extended",
+      "label_suffix": "range_extended",
+      "quote": "and its range by $s2 yds.",
+      "trigger_spell": 572331,
+      "gate_spell": 705152,
+      "learn": [
+        572331
+      ],
+      "target": "dummy",
+      "dummy_distance": 10.5,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572331
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "expected_gain": -97,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "705152 e1 flat SPELLMOD_RANGE +3 yd; 572331 RangeIndex 193 = 6 yd Flags 0 (SpellRange.dbc); +3 yd combat reaches (Spell.cpp:7351-7425, Cultist 300302 precedent): reach 9 -> 12 yd"
+    },
+    {
+      "spell": 707541,
+      "kind": "party_stat_ratio",
+      "label_suffix": "party_armor",
+      "raid": true,
+      "relation": "additive",
+      "expected": 1140,
+      "metric": "armor",
+      "variant": "party_armor",
+      "quote": "You now emanate an aura around you, increasing the Armor of party and raid members by ${$m1}.",
+      "name": "707541 party_armor",
+      "radius_reason": "707541 e0 aura 22 Misc 1 BasePoints 389+1=390, EffectRealPointsPerLevel 25, BaseLevel 30, class level 60: 390 + 25 x 30 (Spell.dbc, /srv/coa/server-data/dbc; classes/barbarian.json level)"
+    },
+    {
+      "spell": 707766,
+      "name": "Trip to the Alehouse R2 (Keg Smash at 16.5 yd: refused)",
+      "kind": "metric_delta",
+      "variant": "range_capped",
+      "label_suffix": "range_capped",
+      "quote": "and its range by $s2 yds.",
+      "trigger_spell": 572331,
+      "gate_spell": 707766,
+      "learn": [
+        572331
+      ],
+      "target": "dummy",
+      "dummy_distance": 16.5,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572331
+      },
+      "before_expected": 97,
+      "expected": 97,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "707766 e1 SPELLMOD_RANGE +6 yd; reach 9 -> 15 yd (as row 122)"
+    },
+    {
+      "spell": 707766,
+      "name": "Trip to the Alehouse R2 (Keg Smash at 12 yd: accepted)",
+      "kind": "metric_delta",
+      "variant": "range_extended",
+      "label_suffix": "range_extended",
+      "quote": "and its range by $s2 yds.",
+      "trigger_spell": 572331,
+      "gate_spell": 707766,
+      "learn": [
+        572331
+      ],
+      "target": "dummy",
+      "dummy_distance": 12.0,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572331
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "expected_gain": -97,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "707766 e1 SPELLMOD_RANGE +6 yd; reach 9 -> 15 yd (as row 122)"
+    },
+    {
+      "spell": 804456,
+      "name": "804456 ally_haste",
+      "kind": "metric_delta",
+      "variant": "ally_haste",
+      "label_suffix": "ally_haste",
+      "quote": "Enrage all nearby allies, increasing their haste by $s1% for $d.",
+      "trigger_spell": 804456,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3200,
+      "expected": 2461.54,
+      "expected_gain": -738.46,
+      "tolerance": 5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "observe_source": "804456 e1 aura 192 MELEE_RANGED_HASTE BasePoints 29+1=30 (Spell.dbc, /srv/coa/server-data/dbc); 3200 ally base from 500995 ally_melee_haste (ok)"
+    },
+    {
+      "spell": 804456,
+      "name": "804456 worn_out",
+      "kind": "metric_delta",
+      "variant": "worn_out",
+      "label_suffix": "worn_out",
+      "quote": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
+      "trigger_spell": 804456,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 804457
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804456 e2 64 TRIGGER_SPELL 804457 (Spell.dbc, /srv/coa/server-data/dbc)"
+    },
+    {
+      "spell": 573064,
+      "kind": "metric_delta",
+      "label_suffix": "ale_hits",
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "trigger_spell": 573064,
+      "learn": [
+        573064
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false,
+        "pet_auras": [
+          [
+            62531,
+            1
+          ],
+          [
+            6560,
+            1
+          ]
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 805785,
+        "target": "dummy",
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "void_on_cast_failure": true,
+      "variant": "ale_hits",
+      "quote": "Empower your Honored Ancestor's melee attacks to deal additional Frost damage scaling with your attack power.",
+      "name": "573064 ale_hits",
+      "observe_source": "code value base + 0.2 AP (AscensionBarbarianEvents.cpp:340-352); tooltip states no coefficient, so attack_power_arms (direction only)"
+    },
+    {
+      "spell": 573064,
+      "kind": "metric_delta",
+      "label_suffix": "ale_charges",
+      "tolerance": 0,
+      "wait_ms": 19500,
+      "expire_ms": 500,
+      "trigger_spell": 573064,
+      "learn": [
+        573064
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 19000,
+        "pet_attack_in_before": false,
+        "pet_auras": [
+          [
+            62531,
+            1
+          ],
+          [
+            6560,
+            1
+          ]
+        ]
+      },
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "entry": 51265,
+        "spell": 805785
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "void_on_cast_failure": true,
+      "variant": "ale_charges",
+      "quote": "Lasts for $d or $n attacks.",
+      "name": "573064 ale_charges",
+      "observe_source": "573064 DurationIndex 18=20000 ms, ProcCharges 10 (Spell.dbc, /srv/coa/server-data/dbc); the hits are counted as casts of 805785 by the Ancestor (a miss is still a charge); pet hasted by the fixtures Molten 62531 and 6560 so that 10 charges fall inside the 20 s"
+    },
+    {
+      "spell": 573064,
+      "kind": "metric_delta",
+      "label_suffix": "ale_ends",
+      "tolerance": 0,
+      "wait_ms": 20500,
+      "expire_ms": 500,
+      "trigger_spell": 573064,
+      "learn": [
+        573064
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "measure_actor": "owned_ancestor",
+      "metric": "aura",
+      "fields": {
+        "spell": 573064
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "void_on_cast_failure": true,
+      "variant": "ale_ends",
+      "quote": "Lasts for $d or $n attacks.",
+      "name": "573064 ale_ends",
+      "observe_source": "573064 DurationIndex 18=20000 ms, ProcCharges 10 (Spell.dbc, /srv/coa/server-data/dbc)",
+      "bind_owned": {
+        "entry": 51265,
+        "as": "owned_ancestor"
+      }
+    },
+    {
+      "spell": 573064,
+      "kind": "metric_delta",
+      "label_suffix": "ale_lasts",
+      "tolerance": 0,
+      "wait_ms": 19500,
+      "expire_ms": 500,
+      "trigger_spell": 573064,
+      "learn": [
+        573064
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "measure_actor": "owned_ancestor",
+      "metric": "aura",
+      "fields": {
+        "spell": 573064
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "void_on_cast_failure": true,
+      "variant": "ale_lasts",
+      "quote": "Lasts for $d or $n attacks.",
+      "name": "573064 ale_lasts",
+      "observe_source": "573064 DurationIndex 18=20000 ms, ProcCharges 10 (Spell.dbc, /srv/coa/server-data/dbc)",
+      "bind_owned": {
+        "entry": 51265,
+        "as": "owned_ancestor"
+      }
+    },
+    {
+      "spell": 926591,
+      "kind": "metric_delta",
+      "label_suffix": "twirl_targets",
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "trigger_spell": 572614,
+      "gate_spell": 926591,
+      "learn": [
+        572614,
+        800401
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "area_dummies": [
+        3.0,
+        3.5,
+        4.0,
+        4.5
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800401,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572614,
+        "target": "dummy"
+      },
+      "before_expected": 3,
+      "expected": 7,
+      "expected_gain": 4,
+      "void_on_cast_failure": true,
+      "variant": "twirl_targets",
+      "quote": "Axe Twirling now lets you strike $s1 additional enemy.",
+      "name": "926591 twirl_targets",
+      "observe_source": "926591 e0 SPELLMOD_EFFECT1 (Misc 3) +1 on 800401 (word2 4096); 800401 e0 SPELLMOD_JUMP_TARGETS (Misc 17) BasePoints 1+1=2 on 572614 (Spell.dbc, /srv/coa/server-data/dbc); Axe Twirling 800401 is an active toggle: its aura is set in both phases (fixture); the count is cumulative over the two phases (3, then 4 more)"
+    },
+    {
+      "spell": 705221,
+      "name": "Rage of the North (Ale hits of the hasted Ancestor: 10 without the talent, 20 more with it)",
+      "kind": "metric_delta",
+      "variant": "ale_procs",
+      "label_suffix": "ale_procs",
+      "quote": "Increases the amount of attacks that can trigger your Ale of The God-King by $s1.",
+      "trigger_spell": 573064,
+      "gate_spell": 705221,
+      "learn": [
+        573064
+      ],
+      "target": "caster",
+      "phase_auras": [
+        [
+          805814,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "entry": 51265,
+        "spell": 805785
+      },
+      "before_expected": 10,
+      "expected": 30,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 21000,
+        "pet_auras": [
+          [
+            62531,
+            1
+          ],
+          [
+            6560,
+            1
+          ]
+        ]
+      },
+      "select_dummy": true,
+      "observe_source": "573064 ProcCharges 10 ($n); 705221 Effect[0] +10 charges ($s1); one charge per proc (SpellAuras.cpp:2229-2234, :2440-2452); hit spell 805785 (AscensionBarbarianEvents.cpp:337-353); Molten 62531 and LeCraft Test Spell Haste 6560 on the Ancestor are fixtures (designs-m12.md D-m12-2); counted as casts of 805785 by the Ancestor (spell_damage_count lost the misses of the Frost hit: 10 and 29, 9 and 28)"
+    },
+    {
+      "spell": 805804,
+      "name": "Ramhorn Rage (one auto attack: held 4.6 s after the cast, gone 5.3 s after it)",
+      "kind": "metric_delta",
+      "variant": "swing_extends",
+      "label_suffix": "swing_extends",
+      "quote": "Melee auto attacks extend the duration of this effect by $/1000;805806S1 sec,",
+      "trigger_spell": 805804,
+      "gate_spell": 805804,
+      "gate_cast": true,
+      "target": "dummy",
+      "attack_swings": 1,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805804
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 100,
+      "post_swing_wait_ms": 800,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "805804 DurationIndex 27 = 3000 ms; 805806 Effect[0] effect 177 BasePoints 1999+1 = 2000 ms; AscensionBarbarianEvents.cpp:120-132, :206, :296; timeline of designs-m12.md D-m12-3"
+    },
+    {
+      "spell": 520539,
+      "name": "Sustaining Swings (524675 heals for 10% of the damage of the Ancestral Strike hit)",
+      "kind": "metric_delta",
+      "variant": "heal_amount",
+      "label_suffix": "heal_amount",
+      "quote": "Melee attacks now have an $h% chance to heal you for $s1% of the damage dealt",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 524675
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 802450,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.1,
+      "tolerance": 0.006,
+      "caster_health": [
+        2000,
+        100000
+      ],
+      "trigger_spell": 802450,
+      "gate_spell": 520539,
+      "forced_roll": {
+        "talent": 520539,
+        "forced_percent": 1200
+      },
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          500061,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "disable_regeneration": true,
+      "wait_ms": 1600,
+      "expire_ms": 1600,
+      "observe_source": "520539 Effect[0] aura 354 BasePoints 9 + 1 = 10% ($s1; Spell.dbc): the heal 524675 carries damage / 10 of the proccing hit (AscensionBarbarianEvents.cpp:265-267); the share is read as the 524675 heal over the 802450 damage of the same window, so it does not depend on the stats; roll forced as heal_proc; designs-m11.md D-m11-4b"
     }
   ],
   "player_observations": [],
