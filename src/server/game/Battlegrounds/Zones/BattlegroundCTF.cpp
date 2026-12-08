@@ -2,6 +2,7 @@
 #include "BattlegroundMgr.h"
 #include "BattlegroundSeasonData.h"
 #include "GameGraveyard.h"
+#include "GameObject.h"
 #include "Log.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -148,6 +149,8 @@ void BattlegroundCTF::StartingEventCloseDoors()
 
         DoorClose(ObjectSlot(i));
         SpawnBGObject(ObjectSlot(i), RESPAWN_IMMEDIATELY);
+        if (GameObject* gate = GetBGObject(ObjectSlot(i)))
+            gate->SetGameObjectFlag(GO_FLAG_NOT_SELECTABLE);
     }
 
     SpawnObjectsOfKind(Ctf::ObjectKind::Buff, RESPAWN_ONE_DAY);

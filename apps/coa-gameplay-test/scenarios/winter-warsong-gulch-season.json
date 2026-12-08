@@ -27,6 +27,7 @@
     {"action": "teleport", "label": "The Alliance player stands at the flag-room doors", "actor": "alliance", "map": 1682, "x": 1505, "y": 1485, "z": 352.2, "o": 0},
     {"action": "assert", "label": "The teleport landed", "actor": "alliance", "metric": "position_x", "min": 1504, "max": 1506, "within_ms": 5000},
     {"action": "assert", "label": "The flag-room door is closed during preparation", "actor": "alliance", "metric": "nearby_gameobject_state", "entry": 179918, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "Players cannot click or select the flag-room door", "actor": "alliance", "metric": "nearby_gameobject_flags", "entry": 179918, "equals": 48, "within_ms": 5000},
     {"action": "assert", "label": "The match starts and Preparation fades", "actor": "alliance", "metric": "aura", "spell": 44521, "equals": 0, "within_ms": 150000},
     {"action": "assert", "label": "The inner door is gone at the start", "actor": "alliance", "metric": "nearby_gameobject_at_client", "entry": 180322, "equals": 0, "within_ms": 2000},
     {"action": "assert", "label": "The flag-room door opens at the start", "actor": "alliance", "metric": "nearby_gameobject_state", "entry": 179918, "equals": 0, "within_ms": 5000},
