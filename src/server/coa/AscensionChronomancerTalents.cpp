@@ -44,6 +44,7 @@ enum ChronomancerTalentSpells : uint32
     SPELL_THE_VAST_INFINITE = 706083,
     SPELL_THE_VAST_INFINITE_SHARE = 707600,
     SPELL_THE_VAST_INFINITE_HEAL = 707601,
+    SPELL_DISCOVERY = 500116,
     SPELL_DISCOVERY_STACK = 704197,
     SPELL_DISCOVERY_CONSUME = 524963,
     SPELL_THE_BIEKO_EFFECT_CUT = 707312
@@ -51,6 +52,8 @@ enum ChronomancerTalentSpells : uint32
 
 constexpr uint32 TimeguardHeavyHitPercent = 20;
 constexpr uint8 DiscoveryEmpoweredStacks = 3;
+constexpr uint32 WandOfTimeFamilyFlag1 = 0x00100000;
+constexpr uint32 ArtificersWandCastFamilyFlag2 = 0x00000400;
 constexpr uint16 AscensionReduceRemainingCooldownPctEffect = 192;
 
 bool IsAeonActivation(uint32 id)
@@ -336,11 +339,13 @@ class spell_ascension_discovery : public AuraScript
     bool HasEmpoweredDiscovery(AuraEffect const*, ProcEventInfo&)
     {
         Aura const* stacks = GetTarget()->GetAura(SPELL_DISCOVERY_STACK, GetTarget()->GetGUID());
-        return stacks && stacks->GetStackAmount() >= DiscoveryEmpoweredStacks;
+        return GetAura()->GetScriptValue(SPELL_DISCOVERY_STACK) && stacks &&
+            stacks->GetStackAmount() >= DiscoveryEmpoweredStacks;
     }
 
     void ConsumeDiscovery(AuraEffect const*, ProcEventInfo&)
     {
+        GetAura()->SetScriptValue(SPELL_DISCOVERY_STACK, 0);
         GetTarget()->CastSpell(GetTarget(), SPELL_DISCOVERY_CONSUME, true);
     }
 
@@ -443,6 +448,23 @@ class spell_ascension_the_vast_infinite : public AuraScript
     }
 };
 
+bool IsDiscoveryWandCast(SpellInfo const* info)
+{
+    return (info->SpellFamilyFlags[1] & WandOfTimeFamilyFlag1) ||
+        (info->SpellFamilyFlags[2] & ArtificersWandCastFamilyFlag2);
+}
+
+void GrantDiscovery(Player* player)
+{
+    Aura* talent = player->GetAura(SPELL_DISCOVERY, player->GetGUID());
+    if (!talent)
+        return;
+    Aura const* stacks = player->GetAura(SPELL_DISCOVERY_STACK, player->GetGUID());
+    bool const empowered = stacks && stacks->GetStackAmount() >= DiscoveryEmpoweredStacks;
+    talent->SetScriptValue(SPELL_DISCOVERY_STACK, empowered ? 1 : 0);
+    player->CastSpell(player, SPELL_DISCOVERY_STACK, true);
+}
+
 class chronomancer_talent_casts : public AllSpellScript
 {
 public:
@@ -458,6 +480,8 @@ public:
             player->CastSpell(player, SPELL_ROLL_BACK_COST, true);
             return;
         }
+        if (!spell->IsTriggered() && IsDiscoveryWandCast(info))
+            GrantDiscovery(player);
         if (spell->HasTriggeredCastFlag(TRIGGERED_IGNORE_GCD) || !IsAeonActivation(info->Id))
             return;
         if (player->HasAura(SPELL_SHIMMERING_SHARD))
@@ -548,6 +572,12 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
     if (info->Id == SPELL_TIME_SKIP)
     {
         info->ProcFlags = 0;
+        info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_DUMMY;
+        info->Effects[EFFECT_0].TriggerSpell = 0;
+    }
+    if (info->Id == SPELL_DISCOVERY && info->Effects[EFFECT_0].IsAura(SPELL_AURA_PROC_TRIGGER_SPELL) &&
+        info->Effects[EFFECT_0].TriggerSpell == SPELL_DISCOVERY_STACK)
+    {
         info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_DUMMY;
         info->Effects[EFFECT_0].TriggerSpell = 0;
     }
