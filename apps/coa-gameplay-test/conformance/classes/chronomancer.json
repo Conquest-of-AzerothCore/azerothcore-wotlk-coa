@@ -7371,6 +7371,1888 @@
         ]
       ],
       "observe_source": "Flux Emitter 804435 Effect[0] aura 107 SPELLMOD_JUMP_TARGETS (EffectMiscValue[0] 17) on Wand of Time (DBC); its cast needs an Echo Fragment (CasterAuraSpell 804455, set before each cast) and lasts 10000 ms with one, so it is cast again before every Wand of Time 520707 and read present on the caster right before it. The extra dummy stands 3 yd behind the primary on the same line, inside the 7.5 yd ranged jump radius (Spell::SearchChainTargets, Spell.cpp:2223-2225). Beeg spellpen 823764 removes partial resists; only non-critical events count. Direction only: the text states no figure; live extra / primary non-critical ratio medians 0.66 (one extra), 0.50 (two), 0.49 (three) are observations, not expectations (M-1c-8). The DBC EffectDamageMultiplier of 520707 (0.7 on both damage effects) is a data observation, not judged."
+    },
+    {
+      "spell": 520854,
+      "name": "Procrastination (Timeguard cooldown -30 sec)",
+      "kind": "metric_delta",
+      "variant": "cd_cut",
+      "label_suffix": "cd_cut",
+      "quote": "Reduces the cooldown of Timeguard by $/1000;s1 sec.",
+      "trigger_spell": 804441,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 804441
+      },
+      "before_expected": 119500,
+      "expected": 89500,
+      "tolerance": 700,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "520854 Effect[0] aura 107 ADD_FLAT_MODIFIER op 11 (cooldown) BasePoints -30001 + 1 = -30000 ms on Timeguard 804441 (RecoveryTime 120000 ms, Spell.dbc). Timeguard cast at the caster, cooldown read 500 ms later: about 119500 without the talent and about 89500 with it.",
+      "gate_spell": 520854
+    },
+    {
+      "spell": 680845,
+      "name": "Timekeeper (Timeguard holds one more charge)",
+      "kind": "metric_delta",
+      "variant": "charges",
+      "label_suffix": "charges",
+      "quote": "Adds $s1 additional charges to Timeguard.",
+      "trigger_spell": 804441,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 804441
+      },
+      "before_expected": 3,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "680845 Effect[0] aura 107 ADD_FLAT_MODIFIER op 4 (charges) BasePoints 1 with DieSides 1 (effect value 2, the s1 of the text); Timeguard 804441 has ProcCharges 3 (Spell.dbc), so a cast at the caster holds 3 charges without the talent and 5 with it (BasePoints 1 with DieSides 1 reads as the effect value 2: the measured run reads 3 then 5).",
+      "gate_spell": 680845
+    },
+    {
+      "spell": 706128,
+      "name": "Infinity (Infinite Shield has no cooldown)",
+      "kind": "metric_delta",
+      "variant": "cd_removed",
+      "label_suffix": "cd_removed",
+      "quote": "Removes the cooldown of Infinite Shield.",
+      "trigger_spell": 520457,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 520457
+      },
+      "before_expected": 14500,
+      "expected": 0,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "706128 Effect[0] aura 107 ADD_FLAT_MODIFIER op 11 (cooldown) BasePoints -15001 + 1 = -15000 ms; Infinite Shield 520457 RecoveryTime 15000 ms (Spell.dbc). Infinite Shield cast at the caster, cooldown read 500 ms later: about 14500 ms without the talent and 0 with it.",
+      "gate_spell": 706128
+    },
+    {
+      "spell": 706096,
+      "name": "Epoch forced critical (Ideal Time 807210)",
+      "kind": "metric_delta",
+      "variant": "heal_crit",
+      "label_suffix": "heal_crit",
+      "quote": "Your damaging and healing critical strikes now reduce the remaining cooldown of Ripple by $/1000;706783s1 sec.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806296
+      },
+      "before_expected": 25788,
+      "expected": 24788,
+      "tolerance": 300,
+      "wait_ms": 2600,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "706096 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 706783 (Effect 165 modify cooldown, 1 sec per the text), spell_proc row rev_20260919_72 (any damaging or healing critical hit of the caster). Ripple 806296 (RecoveryTime 30000 ms) is cast at the caster, then Epoch forced critical (Ideal Time 807210): the cooldown of Ripple is read after the cast; the talent takes 1000 ms off it when the hit is critical and nothing when it is not.",
+      "gate_spell": 706096,
+      "setup_casts": [
+        806296
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          807210,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health": [
+        20000,
+        500000
+      ]
+    },
+    {
+      "spell": 706096,
+      "name": "Epoch with the critical chance removed",
+      "kind": "metric_delta",
+      "variant": "heal_plain",
+      "label_suffix": "heal_plain",
+      "quote": "Your damaging and healing critical strikes now reduce the remaining cooldown of Ripple by $/1000;706783s1 sec.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806296
+      },
+      "before_expected": 25788,
+      "expected": 25788,
+      "tolerance": 300,
+      "wait_ms": 2600,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "706096 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 706783 (Effect 165 modify cooldown, 1 sec per the text), spell_proc row rev_20260919_72 (any damaging or healing critical hit of the caster). Ripple 806296 (RecoveryTime 30000 ms) is cast at the caster, then Epoch with the critical chance removed: the cooldown of Ripple is read after the cast; the talent takes 1000 ms off it when the hit is critical and nothing when it is not.",
+      "gate_spell": 706096,
+      "setup_casts": [
+        806296
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "caster_health": [
+        20000,
+        500000
+      ]
+    },
+    {
+      "spell": 706096,
+      "name": "Chromatic Shard forced critical (Ideal Time 807210)",
+      "kind": "metric_delta",
+      "variant": "dmg_crit",
+      "label_suffix": "dmg_crit",
+      "quote": "Your damaging and healing critical strikes now reduce the remaining cooldown of Ripple by $/1000;706783s1 sec.",
+      "trigger_spell": 801292,
+      "target": "dummy",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806296
+      },
+      "before_expected": 24888,
+      "expected": 23888,
+      "tolerance": 300,
+      "wait_ms": 3500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "706096 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 706783 (Effect 165 modify cooldown, 1 sec per the text), spell_proc row rev_20260919_72 (any damaging or healing critical hit of the caster). Ripple 806296 (RecoveryTime 30000 ms) is cast at the caster, then Chromatic Shard forced critical (Ideal Time 807210): the cooldown of Ripple is read after the cast; the talent takes 1000 ms off it when the hit is critical and nothing when it is not.",
+      "gate_spell": 706096,
+      "setup_casts": [
+        806296
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          807210,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 801292,
+              "critical": true,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "precondition: the Chromatic Shard hit is critical (running total of critical hits of 801292 on the dummy: 1 after the before cast, 2 after the after cast)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 706096,
+      "name": "Chromatic Shard with the critical chance removed",
+      "kind": "metric_delta",
+      "variant": "dmg_plain",
+      "label_suffix": "dmg_plain",
+      "quote": "Your damaging and healing critical strikes now reduce the remaining cooldown of Ripple by $/1000;706783s1 sec.",
+      "trigger_spell": 801292,
+      "target": "dummy",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806296
+      },
+      "before_expected": 24888,
+      "expected": 24888,
+      "tolerance": 300,
+      "wait_ms": 3500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "706096 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 706783 (Effect 165 modify cooldown, 1 sec per the text), spell_proc row rev_20260919_72 (any damaging or healing critical hit of the caster). Ripple 806296 (RecoveryTime 30000 ms) is cast at the caster, then Chromatic Shard with the critical chance removed: the cooldown of Ripple is read after the cast; the talent takes 1000 ms off it when the hit is critical and nothing when it is not.",
+      "gate_spell": 706096,
+      "setup_casts": [
+        806296
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "spell": 803897,
+      "name": "Time Out! (instantly restores 15% of maximum mana)",
+      "kind": "metric_delta",
+      "variant": "instant",
+      "label_suffix": "instant",
+      "quote": "instantly restoring $s3% of your maximum mana",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 445,
+      "tolerance": 3,
+      "wait_ms": 300,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Time Out! 803897 (RecoveryTime 180000 ms, DurationIndex 32 = 6000 ms): Effect[2] SPELL_EFFECT 137 (energize) BasePoints 14 + 1 = 15 % of maximum mana at once; Effect[1] aura 24 turned into OBS_MOD_POWER by the contract, BasePoints 4 + 1 = 5 % every 500 ms (EffectAmplitude 500). Maximum mana of the reference character 2971 (read by the precondition arm). Mana set to 0 at each phase start, regeneration off, Time Out! cast at the caster with its cooldown cleared. Read 300 ms after the cast, before the first tick: 15% of the maximum mana 2971 = 445.",
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "max_power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2971,
+            "expected": 2971,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "maximum mana of the reference character (the percentages of Time Out! are of the maximum: 15% = 445, 30% = 890); read, not assumed"
+          }
+        ]
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 803897,
+      "name": "Time Out! (regenerates 5% of maximum mana every 0.5 sec, 2 ticks)",
+      "kind": "metric_delta",
+      "variant": "ticks_2",
+      "label_suffix": "ticks_2",
+      "quote": "and regenerating $s2% of your maximum mana every $/1000;T2 sec.",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 757,
+      "tolerance": 45,
+      "wait_ms": 1300,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Time Out! 803897 (RecoveryTime 180000 ms, DurationIndex 32 = 6000 ms): Effect[2] SPELL_EFFECT 137 (energize) BasePoints 14 + 1 = 15 % of maximum mana at once; Effect[1] aura 24 turned into OBS_MOD_POWER by the contract, BasePoints 4 + 1 = 5 % every 500 ms (EffectAmplitude 500). Maximum mana of the reference character 2971 (read by the precondition arm). Mana set to 0 at each phase start, regeneration off, Time Out! cast at the caster with its cooldown cleared. Read 1300 ms after the cast: the 15% instant part plus 2 ticks of 5% of the maximum mana (148.55 each) plus the natural regeneration of the reference character (about 12.4 per second, read in the diagnostic diag_free: 2145 against 2073 at 5800 ms); regeneration stays on because the periodic energize does not tick with it disabled (measured: 445 at 1300 and 2300 ms). The tolerance of 45 is a third of one tick.",
+      "disable_regeneration": false,
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "max_power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2971,
+            "expected": 2971,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "maximum mana of the reference character (the percentages of Time Out! are of the maximum: 15% = 445, 30% = 890); read, not assumed"
+          }
+        ]
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 803897,
+      "name": "Time Out! (regenerates 5% of maximum mana every 0.5 sec, 4 ticks)",
+      "kind": "metric_delta",
+      "variant": "ticks_4",
+      "label_suffix": "ticks_4",
+      "quote": "and regenerating $s2% of your maximum mana every $/1000;T2 sec.",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 1066,
+      "tolerance": 45,
+      "wait_ms": 2300,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Time Out! 803897 (RecoveryTime 180000 ms, DurationIndex 32 = 6000 ms): Effect[2] SPELL_EFFECT 137 (energize) BasePoints 14 + 1 = 15 % of maximum mana at once; Effect[1] aura 24 turned into OBS_MOD_POWER by the contract, BasePoints 4 + 1 = 5 % every 500 ms (EffectAmplitude 500). Maximum mana of the reference character 2971 (read by the precondition arm). Mana set to 0 at each phase start, regeneration off, Time Out! cast at the caster with its cooldown cleared. Read 2300 ms after the cast: the 15% instant part plus 4 ticks of 5% of the maximum mana (148.55 each) plus the natural regeneration of the reference character (about 12.4 per second, read in the diagnostic diag_free: 2145 against 2073 at 5800 ms); regeneration stays on because the periodic energize does not tick with it disabled (measured: 445 at 1300 and 2300 ms). The tolerance of 45 is a third of one tick.",
+      "disable_regeneration": false,
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "max_power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2971,
+            "expected": 2971,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "maximum mana of the reference character (the percentages of Time Out! are of the maximum: 15% = 445, 30% = 890); read, not assumed"
+          }
+        ]
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 706055,
+      "name": "Expediting Time (Time Out! channel time -40%)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Reduces the channel time of your Time Out! by $s1%.",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 802228,
+        "caster": "caster"
+      },
+      "before_expected": 5700,
+      "expected": 3300,
+      "tolerance": 300,
+      "wait_ms": 300,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "706055 Effect[0] and Effect[1] aura 108 ADD_PCT_MODIFIER op 1 (duration) BasePoints -41 + 1 = -40 % on the Time Out! class mask (the contract adds the stasis 802228's family flags to both effects); the stasis 802228 lasts 6000 ms (DurationIndex 32). Time Out! cast at the caster, remaining duration of 802228 read 300 ms later: about 5700 without the talent, 3300 with it (6000 x 0.6 - 300).",
+      "gate_spell": 706055
+    },
+    {
+      "spell": 807691,
+      "name": "Nozdormu's Gaze (instant restore +15% of maximum mana)",
+      "kind": "metric_delta",
+      "variant": "instant",
+      "label_suffix": "instant",
+      "quote": "but casting it now instantly restores an additional $504838s1% of your maximum mana.",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 445,
+      "expected": 890,
+      "tolerance": 3,
+      "wait_ms": 300,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Time Out! 803897 (RecoveryTime 180000 ms, DurationIndex 32 = 6000 ms): Effect[2] SPELL_EFFECT 137 (energize) BasePoints 14 + 1 = 15 % of maximum mana at once; Effect[1] aura 24 turned into OBS_MOD_POWER by the contract, BasePoints 4 + 1 = 5 % every 500 ms (EffectAmplitude 500). Maximum mana of the reference character 2971 (read by the precondition arm). Mana set to 0 at each phase start, regeneration off, Time Out! cast at the caster with its cooldown cleared. 807691 Effect[1] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 504838 (Energize 15 %, BasePoints 14 + 1 = 15 % of maximum mana), spell_proc row rev_20260919_77. 15% (445) without the talent and 15% + 15% (890) with it, read 300 ms after the cast.",
+      "gate_spell": 807691,
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "max_power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2971,
+            "expected": 2971,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "maximum mana of the reference character (the percentages of Time Out! are of the maximum: 15% = 445, 30% = 890); read, not assumed"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 807691,
+      "name": "Nozdormu's Gaze (regenerates 2% less per tick)",
+      "kind": "metric_delta",
+      "variant": "ticks_6",
+      "label_suffix": "ticks_6",
+      "quote": "Your Time Out! now regenerates $s1% less mana per tick,",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1374,
+      "expected": 1465,
+      "tolerance": 45,
+      "wait_ms": 3300,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Time Out! 803897 (RecoveryTime 180000 ms, DurationIndex 32 = 6000 ms): Effect[2] SPELL_EFFECT 137 (energize) BasePoints 14 + 1 = 15 % of maximum mana at once; Effect[1] aura 24 turned into OBS_MOD_POWER by the contract, BasePoints 4 + 1 = 5 % every 500 ms (EffectAmplitude 500). Maximum mana of the reference character 2971 (read by the precondition arm). Mana set to 0 at each phase start, regeneration off, Time Out! cast at the caster with its cooldown cleared. 807691 Effect[0] aura 107 op 3 BasePoints -3 + 1 = -2 % per tick: the plan note says the contract moves the modifier to the tick effect; expected per tick 5% - 2% = 3% of 2971 = 89. Read 3300 ms after the cast (6 ticks): without the talent 445 + 6 x 148, with it 890 + 6 x 89, plus the natural regeneration (about 12.4 per second); regeneration stays on because the periodic energize does not tick with it disabled.",
+      "gate_spell": 807691,
+      "disable_regeneration": false,
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "max_power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2971,
+            "expected": 2971,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "maximum mana of the reference character (the percentages of Time Out! are of the maximum: 15% = 445, 30% = 890); read, not assumed"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 803897,
+      "name": "Time Out! (direct damage ends the effect, 6 hits)",
+      "kind": "metric_delta",
+      "variant": "breaks_direct",
+      "label_suffix": "breaks_direct",
+      "quote": "While active, your damage taken is reduced by $s1% but any direct damage taken may end the effect.",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 803897,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_proc rows of rev_20261201_01: ProcFlags 139944 (taken direct damage, periodic left out), Chance 70 (the ranks' ProcChance, the DBC value behind 'may'). Time Out! cast at the caster, six direct hits of Light of the Naaru 41394 (Holy, 1100) 400 ms apart; each hit ends the effect with 70 %, so the chance of still holding the aura after six hits is 0.3^6 = 0.07 %. Aura 803897 on the caster read 4000 ms after the cast: gone.",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 6,
+        "wait_ms": 400,
+        "after_trigger_ms": 500
+      }
+    },
+    {
+      "spell": 803897,
+      "name": "Time Out! (without damage the effect holds)",
+      "kind": "metric_delta",
+      "variant": "holds_no_damage",
+      "label_suffix": "holds_no_damage",
+      "quote": "While active, your damage taken is reduced by $s1% but any direct damage taken may end the effect.",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 803897,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of breaks_direct: the same read with no strike, the aura 803897 is still on the caster 4000 ms after the cast (DurationIndex 32 = 6000 ms).",
+      "cast_in_before": false
+    },
+    {
+      "spell": 804462,
+      "name": "Titan's Gaze (Time Out! keeps holding through six direct hits)",
+      "kind": "metric_delta",
+      "variant": "holds_direct",
+      "label_suffix": "holds_direct",
+      "quote": "Your Time Out! no longer breaks on damage, but reduces its damage reduction by $s3%.",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 803897,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "804462 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 680843; the SQL aura script aura_ascension_time_out_break skips Titan's Gaze owners. The same six hits as breaks_direct on a caster that knows 804462: aura 803897 still on the caster 4000 ms after the cast.",
+      "gate_spell": 804462,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 6,
+        "wait_ms": 400,
+        "after_trigger_ms": 500
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "the six strikes landed on the caster"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 802228,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the stasis 802228 is still on the caster"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 804462,
+      "name": "Titan's Gaze (damage taken during Time Out!)",
+      "kind": "metric_delta",
+      "variant": "taken",
+      "label_suffix": "taken",
+      "quote": "Your Time Out! no longer breaks on damage, but reduces its damage reduction by $s3%.",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "spell_damage_taken",
+      "fields": {
+        "target": "caster",
+        "spell": 133
+      },
+      "before_expected": 100,
+      "expected": 775,
+      "tolerance": 6,
+      "wait_ms": 500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "The damage-taken calculation of a fixed 1000 Fire (Fireball 133) read on the caster 500 ms after Time Out! without and with Titan's Gaze; the tooltip value: damage reduction 90% (803897 Effect[0] BasePoints -91 + 1) lowered by 75% of itself (804462 Effect[2] BasePoints -76 + 1) = 22.5%, so 1000 x (1 - 0.225) = 775 (the additive reading, 90 - 75 = 15%, would give 850); measured 100 then 780 (the text says the talent lowers the reduction by s3, 804462 Effect[2] BasePoints -76 + 1 = -75).",
+      "gate_spell": 804462,
+      "cast_in_before": true
+    },
+    {
+      "spell": 520457,
+      "name": "Infinite Shield (one hit costs one charge and heals)",
+      "kind": "metric_delta",
+      "variant": "charge_one",
+      "label_suffix": "charge_one",
+      "quote": "and lose 1 charge.",
+      "trigger_spell": 520457,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 520457
+      },
+      "before_expected": 0,
+      "expected": 9,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. One strike: the shield holds 9 of its 10 charges and one heal event of 520458 happened.",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 520458,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "heal events of Infinite Shield 520458 on the caster (the before phase casts nothing, so none)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the strikes landed on the caster in the after phase (the before phase's strikes are counted in the running total only if the harness strikes there)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 520457,
+      "name": "Infinite Shield (two hits inside one second give one heal)",
+      "kind": "metric_delta",
+      "variant": "icd_inside",
+      "label_suffix": "icd_inside",
+      "quote": "Can only occur once per sec and can only affect 1 target at a time.",
+      "trigger_spell": 520457,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 520457
+      },
+      "before_expected": 0,
+      "expected": 9,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Two strikes 300 ms apart: one heal and one charge spent (the second hit is inside the 1000 ms cooldown of the proc row).",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 2,
+        "wait_ms": 300,
+        "after_trigger_ms": 500
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 520458,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "heal events of Infinite Shield 520458 on the caster (the before phase casts nothing, so none)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "the strikes landed on the caster in the after phase (the before phase's strikes are counted in the running total only if the harness strikes there)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 520457,
+      "name": "Infinite Shield (two hits more than one second apart give two heals)",
+      "kind": "metric_delta",
+      "variant": "icd_after",
+      "label_suffix": "icd_after",
+      "quote": "Can only occur once per sec and can only affect 1 target at a time.",
+      "trigger_spell": 520457,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 520457
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Two strikes 1200 ms apart: two heals and two charges spent.",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 2,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 520458,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "heal events of Infinite Shield 520458 on the caster (the before phase casts nothing, so none)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "the strikes landed on the caster in the after phase (the before phase's strikes are counted in the running total only if the harness strikes there)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 520457,
+      "name": "Infinite Shield (one hit on a shielded ally costs one charge)",
+      "kind": "metric_delta",
+      "variant": "ally_charge",
+      "label_suffix": "ally_charge",
+      "quote": "and lose 1 charge.",
+      "trigger_spell": 520457,
+      "target": "ally",
+      "cast_power": 1376,
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 520457
+      },
+      "before_expected": 0,
+      "expected": 9,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. The shield cast at a grouped ally 3 yd away; one strike of 1100 on the ally; the ally's charges 10 -> 9.",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500,
+        "actors": [
+          "ally"
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3.0
+      },
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 520458,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "heal events of 520458 on the ally"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 520457,
+      "name": "Infinite Shield (heal per hit)",
+      "kind": "metric_delta",
+      "variant": "heal_amount",
+      "label_suffix": "heal_amount",
+      "quote": "Each time they take damage, they will be healed for ${$520458m1+$520458ppl1+$SP*.25}",
+      "trigger_spell": 520457,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 520458,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 190,
+      "tolerance": 6,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Heal amount of the one proc: the tooltip is m1 190 (BasePoints 189 + 1, no per-level term) + spell power x 0.25; reference character 0 spell power.",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      }
+    },
+    {
+      "spell": 520457,
+      "name": "Infinite Shield (heal per hit with +1000 spell power)",
+      "kind": "metric_delta",
+      "variant": "heal_amount_sp",
+      "label_suffix": "heal_amount_sp",
+      "quote": "Each time they take damage, they will be healed for ${$520458m1+$520458ppl1+$SP*.25}",
+      "trigger_spell": 520457,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 520458,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 440,
+      "tolerance": 10,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Same read with QA Test +1000 spell power (aura 10030 on the caster): 190 + 1000 x 0.25 = 440 by the tooltip.",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 804441,
+      "name": "Timeguard (a hit above 20% of total health deals 50% less)",
+      "kind": "metric_delta",
+      "variant": "big_hit",
+      "label_suffix": "big_hit",
+      "quote": "causing the next 3 instances of direct damage that deal more than 20% of their total health or reduce the target below 35% health to deal $s3% less damage.",
+      "trigger_spell": 804441,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1500,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Timeguard 804441 (RecoveryTime 120000 ms, DurationIndex 4 = 120000 ms, ProcCharges 3): Effect[2] aura 4 BasePoints 49 + 1 = 50 % less damage on the next 3 qualifying direct hits (the tooltip's s3). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster set to the stated health. The damage reading is a running total over both phases: 1100 from the strike of the before phase (no Timeguard), then the strike of the after phase adds 550 when halved, so the total is 1650 (ratio 1.5; unreduced 2200, ratio 2). One strike of 1100 on a caster of 5000 maximum health (22%): damage after against the damage of the same strike without Timeguard.",
+      "strike": {
+        "spell": 41394,
+        "health": 5000,
+        "max_health": 5000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      },
+      "expected_ratio": 1.5,
+      "cast_in_before": false
+    },
+    {
+      "spell": 804441,
+      "name": "Timeguard (a small hit is not reduced)",
+      "kind": "metric_delta",
+      "variant": "small_hit",
+      "label_suffix": "small_hit",
+      "quote": "causing the next 3 instances of direct damage that deal more than 20% of their total health or reduce the target below 35% health to deal $s3% less damage.",
+      "trigger_spell": 804441,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 2000,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Timeguard 804441 (RecoveryTime 120000 ms, DurationIndex 4 = 120000 ms, ProcCharges 3): Effect[2] aura 4 BasePoints 49 + 1 = 50 % less damage on the next 3 qualifying direct hits (the tooltip's s3). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster set to the stated health. One strike of 1100 on a caster of 100000 maximum health at full health (1.1%, stays above 35%): the damage is the same with and without Timeguard.",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      },
+      "expected_ratio": 2.0,
+      "cast_in_before": false
+    },
+    {
+      "spell": 804441,
+      "name": "Timeguard (a hit that leaves less than 35% health is reduced)",
+      "kind": "metric_delta",
+      "variant": "below_35",
+      "label_suffix": "below_35",
+      "quote": "causing the next 3 instances of direct damage that deal more than 20% of their total health or reduce the target below 35% health to deal $s3% less damage.",
+      "trigger_spell": 804441,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1500,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Timeguard 804441 (RecoveryTime 120000 ms, DurationIndex 4 = 120000 ms, ProcCharges 3): Effect[2] aura 4 BasePoints 49 + 1 = 50 % less damage on the next 3 qualifying direct hits (the tooltip's s3). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster set to the stated health. One strike of 1100 on a caster at 35500 of 100000 health (1.1% of total health, leaves 34400 = 34.4%): damage after against the damage without Timeguard.",
+      "strike": {
+        "spell": 41394,
+        "health": 35500,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      },
+      "expected_ratio": 1.5,
+      "cast_in_before": false
+    },
+    {
+      "spell": 804441,
+      "name": "Timeguard (only the next 3 hits are reduced)",
+      "kind": "metric_delta",
+      "variant": "three_charges",
+      "label_suffix": "three_charges",
+      "quote": "causing the next 3 instances of direct damage that deal more than 20% of their total health or reduce the target below 35% health to deal $s3% less damage.",
+      "trigger_spell": 804441,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1625,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Timeguard 804441 (RecoveryTime 120000 ms, DurationIndex 4 = 120000 ms, ProcCharges 3): Effect[2] aura 4 BasePoints 49 + 1 = 50 % less damage on the next 3 qualifying direct hits (the tooltip's s3). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster set to the stated health. Four strikes of 1100 on a caster of 5000 maximum health: three reduced hits and one full hit, the after phase adds 3 x 550 + 1100 = 2750 to the 4400 of the before phase: (4400 + 2750) / 4400 = 1.625.",
+      "strike": {
+        "spell": 41394,
+        "health": 5000,
+        "max_health": 5000,
+        "count": 4,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      },
+      "expected_ratio": 1.625,
+      "cast_in_before": false
+    },
+    {
+      "spell": 680845,
+      "name": "Timekeeper (a fourth hit is reduced)",
+      "kind": "metric_delta",
+      "variant": "tk_charges",
+      "label_suffix": "tk_charges",
+      "quote": "Adds $s1 additional charges to Timeguard.",
+      "trigger_spell": 804441,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 2000,
+      "expected": 3600,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Timeguard 804441 (RecoveryTime 120000 ms, DurationIndex 4 = 120000 ms, ProcCharges 3): Effect[2] aura 4 BasePoints 49 + 1 = 50 % less damage on the next 3 qualifying direct hits (the tooltip's s3). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster set to the stated health. Timeguard cast in both phases, four strikes of 1100 on a caster of 5000 maximum health in each: before the talent three halved hits and one full (2750), after it four halved hits (2200), so the running total is 4950 against a first read of 2750: ratio 1.8.",
+      "strike": {
+        "spell": 41394,
+        "health": 5000,
+        "max_health": 5000,
+        "count": 4,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      },
+      "expected_ratio": 1.8,
+      "gate_spell": 680845
+    },
+    {
+      "spell": 806296,
+      "name": "Ripple (a channel of 1.0 sec heals nothing)",
+      "kind": "metric_delta",
+      "variant": "heal_short",
+      "label_suffix": "heal_short",
+      "quote": "When the channel ends, if you channeled for at least 1.5 sec,",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806298,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Ripple 806296 (RecoveryTime 30000 ms, DurationIndex 28 = 5000 ms, Effect[1] aura 23 EffectAmplitude 250 ms triggering 806297, Effect[0] aura 147 mechanic immunity misc 1024 = stun); the end heal 806298 (Effect 10, BasePoints 79 + 1, area allies) is cast by the class script when the channel ends with at least 6 ticks of 250 ms (AscensionChronomancerSecondary.cpp aura_ascension_ripple_release). Ripple cast at the caster, the channel cancelled by the client cancel of the aura at the stated time (cancel_aura_after_ms), heal events of 806298 on the caster counted. Cancelled at 1000 ms (4 ticks): no heal.",
+      "cast_in_before": false,
+      "cancel_aura_after_ms": {
+        "spell": 806296,
+        "ms": 1000
+      }
+    },
+    {
+      "spell": 806296,
+      "name": "Ripple (a channel of 1.4 sec heals nothing)",
+      "kind": "metric_delta",
+      "variant": "heal_1400",
+      "label_suffix": "heal_1400",
+      "quote": "When the channel ends, if you channeled for at least 1.5 sec,",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806298,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Ripple 806296 (RecoveryTime 30000 ms, DurationIndex 28 = 5000 ms, Effect[1] aura 23 EffectAmplitude 250 ms triggering 806297, Effect[0] aura 147 mechanic immunity misc 1024 = stun); the end heal 806298 (Effect 10, BasePoints 79 + 1, area allies) is cast by the class script when the channel ends with at least 6 ticks of 250 ms (AscensionChronomancerSecondary.cpp aura_ascension_ripple_release). Ripple cast at the caster, the channel cancelled by the client cancel of the aura at the stated time (cancel_aura_after_ms), heal events of 806298 on the caster counted. Cancelled at 1400 ms (5 ticks): no heal.",
+      "cast_in_before": false,
+      "cancel_aura_after_ms": {
+        "spell": 806296,
+        "ms": 1400
+      }
+    },
+    {
+      "spell": 806296,
+      "name": "Ripple (a channel of 1.7 sec heals)",
+      "kind": "metric_delta",
+      "variant": "heal_1700",
+      "label_suffix": "heal_1700",
+      "quote": "When the channel ends, if you channeled for at least 1.5 sec,",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806298,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Ripple 806296 (RecoveryTime 30000 ms, DurationIndex 28 = 5000 ms, Effect[1] aura 23 EffectAmplitude 250 ms triggering 806297, Effect[0] aura 147 mechanic immunity misc 1024 = stun); the end heal 806298 (Effect 10, BasePoints 79 + 1, area allies) is cast by the class script when the channel ends with at least 6 ticks of 250 ms (AscensionChronomancerSecondary.cpp aura_ascension_ripple_release). Ripple cast at the caster, the channel cancelled by the client cancel of the aura at the stated time (cancel_aura_after_ms), heal events of 806298 on the caster counted. Cancelled at 1700 ms (6 ticks, more than 1.5 sec): one heal event.",
+      "cast_in_before": false,
+      "cancel_aura_after_ms": {
+        "spell": 806296,
+        "ms": 1700
+      }
+    },
+    {
+      "spell": 806296,
+      "name": "Ripple (a full channel heals once)",
+      "kind": "metric_delta",
+      "variant": "heal_full",
+      "label_suffix": "heal_full",
+      "quote": "allies within $806298a1 yds are healed based on the duration of the channel.",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806298,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Ripple 806296 (RecoveryTime 30000 ms, DurationIndex 28 = 5000 ms, Effect[1] aura 23 EffectAmplitude 250 ms triggering 806297, Effect[0] aura 147 mechanic immunity misc 1024 = stun); the end heal 806298 (Effect 10, BasePoints 79 + 1, area allies) is cast by the class script when the channel ends with at least 6 ticks of 250 ms (AscensionChronomancerSecondary.cpp aura_ascension_ripple_release). Ripple cast at the caster, the channel cancelled by the client cancel of the aura at the stated time (cancel_aura_after_ms), heal events of 806298 on the caster counted. No cancel: the channel runs its 5000 ms and ends with one heal event.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 806301,
+      "name": "Eternity Warper (Renewal: heals every 0.5 sec)",
+      "kind": "metric_delta",
+      "variant": "renewal_ticks",
+      "label_suffix": "renewal_ticks",
+      "quote": "Your Ripple channel performs a unique effect based on your active Aeon:",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560385,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Eternity Warper 806301 (passive, contract dummy): the class script casts the helper of the active Aeon on the caster when the Ripple channel starts (AscensionChronomancerRipple.cpp aura_ascension_ripple_aeon), the helper lasts the channel (5000 ms, DurationIndex 28). The Aeon is set as an aura on the caster at each phase start; Ripple 806296 is cast at the caster in both phases, Eternity Warper learned between them. Aeon of Renewal 806290 active: Rippling Renewal 560384 (Effect[0] aura 23, EffectAmplitude 500 ms) ticks 560385 (Effect 10 heal, BasePoints 35 + 1). Read 2300 ms after the cast: 4 ticks (500, 1000, 1500, 2000 ms); none before the talent.",
+      "gate_spell": 806301,
+      "phase_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806301,
+      "name": "Eternity Warper (no Aeon, no effect)",
+      "kind": "metric_delta",
+      "variant": "no_aeon",
+      "label_suffix": "no_aeon",
+      "quote": "Your Ripple channel performs a unique effect based on your active Aeon:",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560385,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Eternity Warper 806301 (passive, contract dummy): the class script casts the helper of the active Aeon on the caster when the Ripple channel starts (AscensionChronomancerRipple.cpp aura_ascension_ripple_aeon), the helper lasts the channel (5000 ms, DurationIndex 28). The Aeon is set as an aura on the caster at each phase start; Ripple 806296 is cast at the caster in both phases, Eternity Warper learned between them. Control: no Aeon aura on the caster in either phase; Ripple cast with Eternity Warper known gives no Rippling Renewal tick.",
+      "gate_spell": 806301
+    },
+    {
+      "spell": 806301,
+      "name": "Eternity Warper (Oblivion: periodic damage every 0.5 sec)",
+      "kind": "metric_delta",
+      "variant": "oblivion_ticks",
+      "label_suffix": "oblivion_ticks",
+      "quote": "Your Ripple channel performs a unique effect based on your active Aeon:",
+      "trigger_spell": 806296,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560387,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Eternity Warper 806301 (passive, contract dummy): the class script casts the helper of the active Aeon on the caster when the Ripple channel starts (AscensionChronomancerRipple.cpp aura_ascension_ripple_aeon), the helper lasts the channel (5000 ms, DurationIndex 28). The Aeon is set as an aura on the caster at each phase start; Ripple 806296 is cast at the caster in both phases, Eternity Warper learned between them. Aeon of Oblivion 806293 active: Rippling Oblivion 560388 (aura 23, 500 ms) ticks 560387 (Effect 2 damage, BasePoints 37 + 1) at enemies; the dummy 8 yd from the caster, spell penetration 823764 so no tick is resisted. 4 ticks in 2300 ms.",
+      "gate_spell": 806301,
+      "phase_auras": [
+        [
+          806293,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 8
+    },
+    {
+      "spell": 806301,
+      "name": "Eternity Warper (Protection: an absorb during the channel)",
+      "kind": "metric_delta",
+      "variant": "protection_present",
+      "label_suffix": "protection_present",
+      "quote": "Your Ripple channel performs a unique effect based on your active Aeon:",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560394,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Eternity Warper 806301 (passive, contract dummy): the class script casts the helper of the active Aeon on the caster when the Ripple channel starts (AscensionChronomancerRipple.cpp aura_ascension_ripple_aeon), the helper lasts the channel (5000 ms, DurationIndex 28). The Aeon is set as an aura on the caster at each phase start; Ripple 806296 is cast at the caster in both phases, Eternity Warper learned between them. Aeon of Protection 806292 active: Rippling Protection 560394 (Effect[0] aura 69 absorb, DurationIndex 28 = 5000 ms) is on the caster 1000 ms into the channel.",
+      "gate_spell": 806301,
+      "phase_auras": [
+        [
+          806292,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 806301,
+      "name": "Eternity Warper (Protection: the absorb ends with the channel)",
+      "kind": "metric_delta",
+      "variant": "protection_gone",
+      "label_suffix": "protection_gone",
+      "quote": "Your Ripple channel performs a unique effect based on your active Aeon:",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560394,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Eternity Warper 806301 (passive, contract dummy): the class script casts the helper of the active Aeon on the caster when the Ripple channel starts (AscensionChronomancerRipple.cpp aura_ascension_ripple_aeon), the helper lasts the channel (5000 ms, DurationIndex 28). The Aeon is set as an aura on the caster at each phase start; Ripple 806296 is cast at the caster in both phases, Eternity Warper learned between them. The channel cancelled at 1000 ms: the absorb is gone 2000 ms after the cast (helper removed by aura_ascension_ripple_aeon::Stop).",
+      "gate_spell": 806301,
+      "phase_auras": [
+        [
+          806292,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cancel_aura_after_ms": {
+        "spell": 806296,
+        "ms": 1000
+      }
+    },
+    {
+      "spell": 806296,
+      "name": "Ripple (immune to stun effects while channeling)",
+      "kind": "metric_delta",
+      "variant": "stun_immune",
+      "label_suffix": "stun_immune",
+      "quote": "While channeling, you are immune to stun effects.",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "Ripple 806296 (RecoveryTime 30000 ms, DurationIndex 28 = 5000 ms, Effect[1] aura 23 EffectAmplitude 250 ms triggering 806297, Effect[0] aura 147 mechanic immunity misc 1024 = stun); the end heal 806298 (Effect 10, BasePoints 79 + 1, area allies) is cast by the class script when the channel ends with at least 6 ticks of 250 ms (AscensionChronomancerSecondary.cpp aura_ascension_ripple_release). Ripple cast at the caster, the channel cancelled by the client cancel of the aura at the stated time (cancel_aura_after_ms), heal events of 806298 on the caster counted. The dummy casts Hammer of Justice 853 (a stun) at the caster 500 ms after the Ripple cast; the stun is read as the caster's stunned state 1500 ms after the cast. Before phase: no Ripple, the stun lands (1); after phase: the caster channels Ripple and is not stunned (0).",
+      "cast_in_before": false,
+      "expected": 0,
+      "dummy_casts_at_caster": {
+        "spell": 853,
+        "casts": 1,
+        "gap_ms": 1900,
+        "lead_ms": 500,
+        "hit": true
+      },
+      "select_dummy": true
+    },
+    {
+      "spell": 804490,
+      "name": "Roll Back (the last harmful effect goes first)",
+      "kind": "metric_delta",
+      "variant": "newest_first",
+      "label_suffix": "newest_first",
+      "quote": "Roll back time, dispelling the last harmful effect placed on an ally or a positive effect placed on an enemy.",
+      "trigger_spell": 804490,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 980,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "Roll Back 804490 (Effect[0] SPELL_EFFECT_DISPEL 77 turned by the engine into a dispel of Magic, Poison, Curse and Disease, newest harmful effect first: SpellEffects.cpp rollBack, sorted by apply sequence, 1 effect, 2 with Time Skip 804451 on a friendly target). The caster carries three harmful auras set in this order: Corruption 172 (Magic), Shadow Word: Pain 589 (Magic), Curse of Agony 980 (Curse); Roll Back is cast at the caster. One Roll Back: the newest aura (Curse of Agony 980) is removed, the two older ones stay.",
+      "phase_auras": [
+        [
+          172,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          589,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          980,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 589,
+              "caster": "caster"
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the harmful aura 589 on the caster"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 172,
+              "caster": "caster"
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the harmful aura 172 on the caster"
+          }
+        ]
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 804451,
+      "name": "Time Skip (Roll Back removes 2 harmful effects)",
+      "kind": "metric_delta",
+      "variant": "two_removed",
+      "label_suffix": "two_removed",
+      "quote": "Your Roll Back now removes 1 additional harmful effect.",
+      "trigger_spell": 804490,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 589,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "Roll Back 804490 (Effect[0] SPELL_EFFECT_DISPEL 77 turned by the engine into a dispel of Magic, Poison, Curse and Disease, newest harmful effect first: SpellEffects.cpp rollBack, sorted by apply sequence, 1 effect, 2 with Time Skip 804451 on a friendly target). The caster carries three harmful auras set in this order: Corruption 172 (Magic), Shadow Word: Pain 589 (Magic), Curse of Agony 980 (Curse); Roll Back is cast at the caster. Before Time Skip Roll Back removes 980 only (589 stays, 172 stays); with Time Skip it removes 980 and 589 and leaves 172. Read here: Shadow Word: Pain 589 present before the talent, gone after it.",
+      "phase_auras": [
+        [
+          172,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          589,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          980,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 980,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the harmful aura 980 on the caster"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 172,
+              "caster": "caster"
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the harmful aura 172 on the caster"
+          }
+        ]
+      },
+      "gate_spell": 804451
+    },
+    {
+      "spell": 806315,
+      "name": "Temporal Anomaly (50% of the damage taken is stored)",
+      "kind": "metric_delta",
+      "variant": "stored",
+      "label_suffix": "stored",
+      "quote": "causing 50% of the damage taken to be stored and converted into healing at the end of the duration.",
+      "trigger_spell": 806315,
+      "target": "caster",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 98900,
+      "expected": 99450,
+      "tolerance": 5,
+      "wait_ms": 1500,
+      "expire_ms": 11500,
+      "void_on_cast_failure": true,
+      "observe_source": "Temporal Anomaly 806315 (RecoveryTime 120000, DurationIndex 1 = 10000 ms): Effect[0] aura 69 absorb 50% (BasePoints 49 + 1, misc 127 school mask all); the class script heals the stored amount at the end with Temporal Anomaly heal 807799 (AscensionChronomancerSecondary.cpp). Cast at the caster, then one Light of the Naaru 41394 (1100 Holy) strikes the caster set to 100000 of 100000 health, regeneration off. 1500 ms after the cast: health 100000 - 1100 = 98900 without the shield (before phase, no cast), 100000 - 550 = 99450 with it.",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      },
+      "disable_regeneration": true
+    },
+    {
+      "spell": 806315,
+      "name": "Temporal Anomaly (the stored damage is healed at the end)",
+      "kind": "metric_delta",
+      "variant": "end_heal",
+      "label_suffix": "end_heal",
+      "quote": "causing 50% of the damage taken to be stored and converted into healing at the end of the duration.",
+      "trigger_spell": 806315,
+      "target": "caster",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 98900,
+      "expected": 100000,
+      "tolerance": 5,
+      "wait_ms": 11000,
+      "expire_ms": 11500,
+      "void_on_cast_failure": true,
+      "observe_source": "Temporal Anomaly 806315 (RecoveryTime 120000, DurationIndex 1 = 10000 ms): Effect[0] aura 69 absorb 50% (BasePoints 49 + 1, misc 127 school mask all); the class script heals the stored amount at the end with Temporal Anomaly heal 807799 (AscensionChronomancerSecondary.cpp). Cast at the caster, then one Light of the Naaru 41394 (1100 Holy) strikes the caster set to 100000 of 100000 health, regeneration off. 11000 ms after the cast (the 10000 ms duration is over): the 550 stored are healed back: 100000 by the tooltip (50% of 1100 stored and converted into healing).",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500
+      },
+      "disable_regeneration": true
+    },
+    {
+      "spell": 706083,
+      "name": "The Vast Infinite (25% of the damage is shared equally among the three members)",
+      "kind": "metric_delta",
+      "variant": "share",
+      "label_suffix": "share",
+      "quote": "All party and raid members become one, equally sharing 25% of all damage dealt to them for $d,",
+      "trigger_spell": 706083,
+      "target": "caster",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 100000,
+      "expected": 99082,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 11500,
+      "void_on_cast_failure": true,
+      "observe_source": "The Vast Infinite 706083 (RecoveryTime 300000, DurationIndex 1 = 10000 ms): Effect[0] aura 69 absorb BasePoints 25 on party members within 100 yd. Cast at the caster with two grouped allies 3 and 4 yd away, one Light of the Naaru 41394 (1100 Holy) strikes the first ally at 100000 of 100000 health. 1500 ms after the strike: the shared 25% of 1100 = 275 split among 3 = 91 each: the caster 1000 - 91 = 909 and the second ally 1720 - 91 = 1629; the struck ally takes the other 825 plus its own 91 share (100000 - 918 = 99082).",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0
+      },
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500,
+        "actors": [
+          "ally"
+        ]
+      },
+      "disable_regeneration": true,
+      "caster_health": [
+        1000,
+        1720
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 1000,
+            "expected": 909,
+            "tolerance": 2,
+            "source": "health of the caster, set to 1000 of 1720 at each phase start"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 1720,
+            "expected": 1629,
+            "tolerance": 2,
+            "source": "health of the second ally (full, 1720)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 706083,
+      "name": "The Vast Infinite (at the end every member is healed the shared total split evenly)",
+      "kind": "metric_delta",
+      "variant": "end_heal",
+      "label_suffix": "end_heal",
+      "quote": "At the end of the duration, all affected allies are healed equal to the total damage shared split evenly amongst all allies.",
+      "trigger_spell": 706083,
+      "target": "caster",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 100000,
+      "expected": 99173,
+      "tolerance": 2,
+      "wait_ms": 11000,
+      "expire_ms": 11500,
+      "void_on_cast_failure": true,
+      "observe_source": "The Vast Infinite 706083 (RecoveryTime 300000, DurationIndex 1 = 10000 ms): Effect[0] aura 69 absorb BasePoints 25 on party members within 100 yd. Cast at the caster with two grouped allies 3 and 4 yd away, one Light of the Naaru 41394 (1100 Holy) strikes the first ally at 100000 of 100000 health. 11000 ms after the cast (the 10000 ms duration is over): each member is healed 275 / 3 = 91: the caster back to 1000, the second ally back to 1720, the struck ally 99082 + 91 = 99173.",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "ally_offsets": {
+        "ally": 3.0,
+        "ally2": 4.0
+      },
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1200,
+        "after_trigger_ms": 500,
+        "actors": [
+          "ally"
+        ]
+      },
+      "disable_regeneration": true,
+      "caster_health": [
+        1000,
+        1720
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 1000,
+            "expected": 1000,
+            "tolerance": 2,
+            "source": "health of the caster, set to 1000 of 1720 at each phase start"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 1720,
+            "expected": 1720,
+            "tolerance": 2,
+            "source": "health of the second ally (full, 1720)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 560283,
+      "name": "Sands of Life (50% of Spirit as healing power)",
+      "kind": "metric_delta",
+      "variant": "spirit_share",
+      "label_suffix": "spirit_share",
+      "quote": "Increases your healing power by $s1% of your Spirit.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "healing_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 222,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560283 Effect[0] aura 175 (healing power from a stat), BasePoints 49 + 1 = 50%, misc B 4 = Spirit (Spell.dbc). The gate cast Greatness 60235 (+300 Spirit) so Spirit reads 144 + 300 = 444 in both phases (the arm reads it). Healing power of school 2 read before and after learning the talent: gain 50% of Spirit.",
+      "gate_spell": 560283,
+      "expected_gain": 222,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "stat",
+            "fields": {
+              "stat": 4
+            },
+            "before_expected": 444,
+            "expected": 444,
+            "tolerance": 0,
+            "source": "Spirit of the reference character with Greatness (144 base + 300)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 560383,
+      "name": "Sands of Life (25% of Spirit as healing power)",
+      "kind": "metric_delta",
+      "variant": "spirit_share",
+      "label_suffix": "spirit_share",
+      "quote": "Increases your healing power by $s1% of your Spirit.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "healing_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 111,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560383 Effect[0] aura 175 (healing power from a stat), BasePoints 24 + 1 = 25%, misc B 4 = Spirit (Spell.dbc). The gate cast Greatness 60235 (+300 Spirit) so Spirit reads 144 + 300 = 444 in both phases (the arm reads it). Healing power of school 2 read before and after learning the talent: gain 25% of Spirit.",
+      "gate_spell": 560383,
+      "expected_gain": 111,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "stat",
+            "fields": {
+              "stat": 4
+            },
+            "before_expected": 444,
+            "expected": 444,
+            "tolerance": 0,
+            "source": "Spirit of the reference character with Greatness (144 base + 300)"
+          }
+        ]
+      }
     }
   ],
   "player_observations": [],
