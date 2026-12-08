@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Stormbringer: Skyfall's marker makes the Air Elemental's next damage strike once and speed allies",
-  "contract": "Skyfall 804830 reads \"Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy, dealing ${$807133m1+$807133ppl1+$spa*1} Nature damage and increasing the movement speed of all nearby allies by $807131s1% for $807131d.\" Spell.dbc: 804830 Effect[0] FORCE_CAST 807134 at TARGET_UNIT_PET; 807134 is aura 42 PROC_TRIGGER_SPELL -> 807133 with ProcFlags 0 and DurationIndex 31 (8000 ms); 807133 is SCHOOL_DAMAGE (SchoolMask Arcane) plus TRIGGER_SPELL 807131, an APPLY_AREA_AURA_RAID MOD_INCREASE_SPEED of BasePoints 29 + 1 = 30% on its caster's raid. With ProcFlags 0 and no spell_proc row the marker never procs (lot P fix note 01: the marker stayed on the pet after 6 s of pet hits, 0 strikes, ally speed 1.0). The fix (ADR 0013) gives 807134 the route of the Flurry marker 807465: the Air Elemental's Invigoration proc 806020, which fires on each of its damaging hits, removes 807134 and has the pet cast 807133 at the victim. The scenario reads the marker before and after, exactly one strike over a 6 s attack window, the grouped ally's run speed at 1.30, and no second strike over a further 6 s of pet hits without a marker. The strike's damage amount is recorded as an observation only (its spell-power term is a separate item).",
-  "timeout_ms": 120000,
+  "contract": "Skyfall 804830 reads \"Command your Air Elemental, causing its next instance of damage within $807134d to strike an enemy, dealing ${$807133m1+$807133ppl1+$spa*1} Nature damage and increasing the movement speed of all nearby allies by $807131s1% for $807131d.\" Spell.dbc: 804830 Effect[0] FORCE_CAST 807134 at TARGET_UNIT_PET; 807134 is aura 42 PROC_TRIGGER_SPELL -> 807133 with ProcFlags 0 and DurationIndex 31 (8000 ms); 807133 is SCHOOL_DAMAGE (SchoolMask Arcane) plus TRIGGER_SPELL 807131, an APPLY_AREA_AURA_RAID MOD_INCREASE_SPEED of BasePoints 29 + 1 = 30% on its caster's raid. With ProcFlags 0 and no spell_proc row the marker never procs (lot P fix note 01: the marker stayed on the pet after 6 s of pet hits, 0 strikes, ally speed 1.0). The fix (ADR 0013) gives 807134 the route of the Flurry marker 807465: the Air Elemental's Invigoration proc 806020, which fires on each of its damaging hits, removes 807134 and has the pet cast 807133 at the victim. The scenario reads the marker before and after, exactly one strike over a 6 s attack window, the grouped ally's run speed at 1.30, and no second strike over a further 6 s of pet hits without a marker. The strike's damage amount is recorded as an observation only (its spell-power term is a separate item). Strike amount (F-31, $807133m1+$807133ppl1+$spa*1): the class script casts 807133 with base points 2668 + 15 per level above 59 (2683 for the level-60 owner) + the owner's Arcane spell power x 1, the Flurry branch's route. With the pet held at Invigoration 680918 x10 (its cap, so the strike's own hit keeps it at 10) and Blessed Resilience 33143 renewed on the dummy (no crit), the strike reads 3573 at 0 spell power and about 4898 at +1000 Arcane spell power (lane F round 11 measured slope 1.3247 per point between 0 and 20000); a strike without the term stays at 3573.",
+  "timeout_ms": 180000,
   "players": [
     {
       "id": "sb",
@@ -265,6 +265,187 @@
       "target": "dummy",
       "pet": true,
       "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 680918,
+      "stacks": 10,
+      "pet": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 33143,
+      "stacks": 0,
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 33143,
+      "stacks": 1,
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "snapshot",
+      "label": "Skyfall strike damage before the sp0 strike",
+      "actor": "sb",
+      "metric": "spell_damage_total",
+      "spell": 807133,
+      "target": "dummy",
+      "pet": true,
+      "critical": false,
+      "save_as": "strike_sp0"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sb",
+      "spell": 804830
+    },
+    {
+      "action": "cast",
+      "actor": "sb",
+      "spell": 804830,
+      "target": "dummy"
+    },
+    {
+      "action": "attack",
+      "actor": "sb",
+      "target": "dummy",
+      "pet": true
+    },
+    {
+      "action": "wait",
+      "label": "The pet attacks with the marker (sp0)",
+      "ms": 4000
+    },
+    {
+      "action": "pet_stance",
+      "actor": "sb",
+      "stance": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at 0 spell power the strike deals (2683) x the pet's done multiplier: 3573",
+      "actor": "sb",
+      "metric": "spell_damage_total",
+      "spell": 807133,
+      "target": "dummy",
+      "pet": true,
+      "critical": false,
+      "relative_to": "strike_sp0",
+      "min": 3540,
+      "max": 3610
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 10030,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: QA Test +1000 SP 10030 gives 1000 Arcane spell power",
+      "actor": "sb",
+      "metric": "spell_power",
+      "school": 6,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 680918,
+      "stacks": 10,
+      "pet": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 33143,
+      "stacks": 0,
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 33143,
+      "stacks": 1,
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "snapshot",
+      "label": "Skyfall strike damage before the sp1000 strike",
+      "actor": "sb",
+      "metric": "spell_damage_total",
+      "spell": 807133,
+      "target": "dummy",
+      "pet": true,
+      "critical": false,
+      "save_as": "strike_sp1000"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sb",
+      "spell": 804830
+    },
+    {
+      "action": "cast",
+      "actor": "sb",
+      "spell": 804830,
+      "target": "dummy"
+    },
+    {
+      "action": "attack",
+      "actor": "sb",
+      "target": "dummy",
+      "pet": true
+    },
+    {
+      "action": "wait",
+      "label": "The pet attacks with the marker (sp1000)",
+      "ms": 4000
+    },
+    {
+      "action": "pet_stance",
+      "actor": "sb",
+      "stance": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: +1000 Arcane spell power adds 1000 x 1.0 x the done multiplier (about +1325): 3573 + 1325 = 4898; flat would stay at 3573",
+      "actor": "sb",
+      "metric": "spell_damage_total",
+      "spell": 807133,
+      "target": "dummy",
+      "pet": true,
+      "critical": false,
+      "relative_to": "strike_sp1000",
+      "min": 4860,
+      "max": 4940
     }
   ]
 }

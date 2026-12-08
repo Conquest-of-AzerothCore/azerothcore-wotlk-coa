@@ -151,7 +151,10 @@ class aura_ascension_air_invigoration : public AuraScript
         if (owner && GetTarget()->HasAura(SPELL_SKYFALL_READY, GetTarget()->GetGUID()))
         {
             GetTarget()->RemoveAurasDueToSpell(SPELL_SKYFALL_READY, GetTarget()->GetGUID());
-            GetTarget()->CastSpell(event.GetActionTarget(), SPELL_SKYFALL_STRIKE, true);
+            int32 amount = sSpellMgr->GetSpellInfo(SPELL_SKYFALL_STRIKE)->Effects[EFFECT_0].CalcValue(owner) +
+                owner->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_ARCANE);
+            GetTarget()->CastCustomSpell(SPELL_SKYFALL_STRIKE, SPELLVALUE_BASE_POINT0, amount,
+                event.GetActionTarget(), true);
         }
         if (owner && owner->HasActiveSpell(SPELL_AURAT_SCRIPTS) &&
             roll_chance_i(sSpellMgr->GetSpellInfo(SPELL_AURAT_SCRIPTS_PROC)->ProcChance))

@@ -29097,6 +29097,160 @@
       ],
       "observe_source": "Storm Barrier 707204 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 3 (SPELLMOD_EFFECT1) BasePoints -26 + 1 = -25 ($s1) on the barrier aura of Lightning Cage 560032, which aura_ascension_lightning_cage (AscensionStormbringerTalents.cpp:803-830) adds to the owner when 560030 applies and the owner knows 707204; 560032 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN misc 126 (all schools) BasePoints -1 + 1 = 0, so the learn moves it to -25%. Light of the Naaru 41394 (Holy, fixed damage) strikes the caster once per trial after a real Lightning Cage cast, without and with the passive learned: damage ratio 0.75. Lightning Cage costs 47% of base mana (ManaCostPercentage 47): cast_power 1535 (base_mana) is set before every cage cast; without it every cage cast after the third failed SPELL_FAILED_NO_POWER (85), so no treatment trial held the barrier (lane F round 11, F-32). Repair (M-11 fix note 05 was a test error): the cage is cancelled before every trial cast of both arms (auras [560030, 0] with refresh), so each real cast runs the apply hook with the talent state of its arm; a recast over a live cage does not run it.",
       "cast_power": 1535
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (strike amount at 0 spell power)",
+      "variant": "strike_sp0",
+      "label_suffix": "strike_sp0",
+      "quote": "dealing ${$807133m1+$807133ppl1+$spa*1} Nature damage",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807133,
+        "target": "dummy",
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 3573,
+      "wait_ms": 1000,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false,
+        "pet_auras": [
+          [
+            680918,
+            10
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "807133 Effect[0] SCHOOL_DAMAGE BasePoints 2667 + DieSides 1 = 2668, RealPointsPerLevel 15 above BaseLevel/SpellLevel 59, so 2683 on the level-60 owner; the class script (ADR 0013, F-31) casts it from the pet with base points = that value + the owner's Arcane spell power x 1 ($spa*1), the Flurry branch's route. Pet held at Invigoration 680918 x10 (StackAmount 10, +3% each, so each pet hit keeps it at 10), Blessed Resilience 33143 (6 s) removed and set again on the dummy right before the cast (no crit; set_aura alone does not renew it). Measured (lane F round 11, after the fix): 3573 at 0 and 30067 at 20000 spell power, slope 1.3247 per spell-power point = coefficient 1.0 x the strike's done multiplier (1.30 Invigoration x 1.019, by arithmetic; the 1.019 and a +19 constant at 0 spell power are not traced). Before the fix the strike was flat (2815 at 0, no gain at +1000). Coefficient 0.95 / 1.05 would read 28742 / 31392.",
+      "after_at_least": 3540,
+      "after_at_most": 3610
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804830,
+      "name": "Skyfall (strike amount at 20000 spell power)",
+      "variant": "strike_sp20000",
+      "label_suffix": "strike_sp20000",
+      "quote": "dealing ${$807133m1+$807133ppl1+$spa*1} Nature damage",
+      "trigger_spell": 804830,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807133,
+        "target": "dummy",
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 30067,
+      "wait_ms": 1000,
+      "dummy_distance": 8,
+      "select_dummy": true,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 6000,
+        "pet_attack_in_before": false,
+        "pet_auras": [
+          [
+            680918,
+            10
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "807133 Effect[0] SCHOOL_DAMAGE BasePoints 2667 + DieSides 1 = 2668, RealPointsPerLevel 15 above BaseLevel/SpellLevel 59, so 2683 on the level-60 owner; the class script (ADR 0013, F-31) casts it from the pet with base points = that value + the owner's Arcane spell power x 1 ($spa*1), the Flurry branch's route. Pet held at Invigoration 680918 x10 (StackAmount 10, +3% each, so each pet hit keeps it at 10), Blessed Resilience 33143 (6 s) removed and set again on the dummy right before the cast (no crit; set_aura alone does not renew it). Measured (lane F round 11, after the fix): 3573 at 0 and 30067 at 20000 spell power, slope 1.3247 per spell-power point = coefficient 1.0 x the strike's done multiplier (1.30 Invigoration x 1.019, by arithmetic; the 1.019 and a +19 constant at 0 spell power are not traced). Before the fix the strike was flat (2815 at 0, no gain at +1000). Coefficient 0.95 / 1.05 would read 28742 / 31392.",
+      "after_at_least": 29700,
+      "after_at_most": 30450,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
     }
   ],
   "player_observations": [],

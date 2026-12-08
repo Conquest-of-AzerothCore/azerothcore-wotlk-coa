@@ -36,3 +36,15 @@ branch. 807133's Effect[1] then casts 807131 from the pet, whose area raid aura 
 - Scenario `stormbringer-skyfall-strike` reads the marker armed and consumed, exactly one strike over 6 s of pet hits,
   the ally at 1.30 run speed and no second strike without a marker; the class file holds lot P's held arms
   `strike_once`, `speed_ally`, `marker_armed` and `marker_consumed`.
+
+## Amendment 2026-12-08: the strike's spell-power term (M-14, F-31)
+
+Measured on this route before the amendment: the strike read 2815 at 0 and no gain at +1000 Arcane spell power on the
+owner, so the text's `${$807133m1+$807133ppl1+$spa*1}` lost its `$spa*1` term. The Flurry branch of the same handler
+already puts the owner's spell power into its cast value. The Skyfall branch now does the same: the pet casts 807133
+with `SPELLVALUE_BASE_POINT0` = 807133 Effect[0] `CalcValue(owner)` (2668 + 15 per level above 59, so 2683 at level
+60) + the owner's Arcane spell power x 1. A `spell_bonus_data` row would not reach the owner's spell power, since the
+pet casts the strike. Measured after it, with Invigoration 680918 held at 10 stacks on the pet and crits excluded:
+3573 at 0 and 30067 at 20000 spell power (slope 1.3247 per point: coefficient 1.0 times the strike's done
+multiplier); the base moved from the pet's level (2668) to the owner's (2683). Class file `strike_sp0` /
+`strike_sp20000` (claim 368) and the spell-power arm of scenario `stormbringer-skyfall-strike` hold it.
