@@ -25194,6 +25194,793 @@
       "expire_ms": 500
     },
     {
+      "spell": 560129,
+      "name": "Elder Wand: the target debuff caps at 10 stacks",
+      "kind": "metric_delta",
+      "variant": "elder_cap",
+      "label_suffix": "elder_cap",
+      "quote": "stacking $560128u times.",
+      "trigger_spell": 520707,
+      "gate_spell": 560129,
+      "forced_roll": 560129,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "setup_casts": [
+        520707
+      ],
+      "setup_wait_ms": 2500,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560128,
+        "caster": "caster"
+      },
+      "before_expected": 9,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560128,
+          9,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "560128 StackAmount 10 ($560128u). 9 stacks of 560128 by the caster on the dummy in both phases; with 560129 learned and its roll forced (560129 SPELLMOD_CHANCE_OF_SUCCESS mutant), a setup Wand of Time and the trigger Wand of Time each add a stack: 9 + 2 capped at 10. Without the talent 9 stays 9.",
+      "trigger_reset_after_setup": true
+    },
+    {
+      "spell": 560397,
+      "name": "Cadence of Time: Cadence caps at 5 stacks",
+      "kind": "metric_delta",
+      "variant": "cadence_cap",
+      "label_suffix": "cadence_cap",
+      "quote": "Stacks $560398u times.",
+      "trigger_spell": 504575,
+      "gate_spell": 560397,
+      "target": "caster",
+      "cast_power": 1376,
+      "force_crit": "spell",
+      "setup_casts": [
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560398,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          560398,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Cadence 560398 StackAmount 5. 4 stacks set on the caster in both phases; crit rating forced (force_crit spell) so the setup Epoch and the trigger Epoch both crit; AscensionChronomancerTime.cpp:336-337 casts 560398 per critical Epoch with 560397: 4 + 2 capped at 5. Without the talent 4 stays 4."
+    },
+    {
+      "spell": 806728,
+      "name": "Endless Sands caps at 5 stacks (Wonders of Time)",
+      "kind": "metric_delta",
+      "variant": "sands_cap_wonders",
+      "label_suffix": "sands_cap_wonders",
+      "quote": "stacking up to $u times.",
+      "trigger_spell": 504575,
+      "gate_spell": 560541,
+      "forced_roll": 560541,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806728,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          806728,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Endless Sands 806728 StackAmount 5 ($u). 4 stacks set; with 560541 learned and its 10% roll forced, the setup and trigger Epoch heals each grant one: 4 + 2 capped at 5."
+    },
+    {
+      "spell": 806162,
+      "name": "Orderly Protector caps at 10 stacks",
+      "kind": "metric_delta",
+      "variant": "orderly_cap",
+      "label_suffix": "orderly_cap",
+      "quote": "stacking $704482u times.",
+      "trigger_spell": 504575,
+      "gate_spell": 806162,
+      "target": "caster",
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "setup_casts": [
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704482,
+        "caster": "caster"
+      },
+      "before_expected": 9,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          704482,
+          9,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Orderly Protector 704482 StackAmount 10. 9 stacks set; caster at 20000 of 500000 health so each Epoch heals (stack_damaged); setup and trigger Epoch with 806162: 9 + 2 capped at 10."
+    },
+    {
+      "spell": 806302,
+      "name": "Shimmering Shard: Shimmer caps at 3 stacks",
+      "kind": "metric_delta",
+      "variant": "shimmer_cap",
+      "label_suffix": "shimmer_cap",
+      "quote": "stacking $806303u times.",
+      "trigger_spell": 806290,
+      "gate_spell": 806302,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        806291
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806303,
+        "caster": "caster"
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          806303,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Shimmer 806303 StackAmount 3. 2 stacks set; Aeon of Resilience 806291 (setup) and Aeon of Renewal 806290 (trigger) are two Aeon activations (chronomancer_talent_casts casts 806303 per non-triggered Aeon with 806302): 2 + 2 capped at 3. Two different Aeons so no toggle-off; the fixture resets the shared 5 s cooldown.",
+      "trigger_reset_after_setup": true
+    },
+    {
+      "spell": 806728,
+      "name": "Endless Sands caps at 5 stacks (Epoch grant)",
+      "kind": "metric_delta",
+      "variant": "sands_cap_epoch",
+      "label_suffix": "sands_cap_epoch",
+      "quote": "stacking up to $u times.",
+      "trigger_spell": 504575,
+      "gate_spell": 806338,
+      "target": "caster",
+      "cast_power": 1376,
+      "setup_casts": [
+        504575
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806728,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          806728,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "806338 grants one Endless Sands per Epoch (epoch_grant_2: 2 after two casts). 4 stacks set; two Epochs with 806338: capped at 5."
+    },
+    {
+      "spell": 806728,
+      "name": "Endless Sands caps at 5 stacks (Correct the Mistake grant)",
+      "kind": "metric_delta",
+      "variant": "sands_cap_correct",
+      "label_suffix": "sands_cap_correct",
+      "quote": "stacking up to $u times.",
+      "trigger_spell": 572360,
+      "gate_spell": 807309,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806728,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          806728,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "807309 grants 2 Endless Sands per Correct the Mistake (stacks_0_allies). 4 stacks set; one cast with 807309: 4 + 2 capped at 5."
+    },
+    {
+      "spell": 520188,
+      "kind": "radius_edge",
+      "variant": "stasis_radius",
+      "label_suffix": "stasis_radius",
+      "name": "Buy Time (the stasis reaches an enemy inside 8 yd of the target point, not one outside)",
+      "quote": "Put all enemies and allies in an $a1 yd radius in target area into a stasis,",
+      "gate_spell": 520188,
+      "cast_spell": 520188,
+      "hit_spell": 520186,
+      "hit_metric": "aura",
+      "caster_auras": [
+        823764
+      ],
+      "power": 1376,
+      "radius": 8,
+      "dummy_reach": 1.275,
+      "repeats": 1,
+      "settle_ms": 1500,
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, world DB; read 1.275 in the Templar 1161 aggro_redirect edge run 20261112-053731); the judge reads each reach again and refuses a layout that does not bracket the edge",
+      "observe_source": "Buy Time 520188 Effect[1] TRIGGER_SPELL 520186 (stasis), TargetA 87 TARGET_DEST_DEST, EffectRadiusIndex 14 = 8 yd ($a1); 520186 TargetB 16 TARGET_UNIT_DEST_AREA_ENEMY, radius 8 yd. Cast at the primary dummy: the dummy 8.775 yd from the point holds 520186, the one at 9.775 yd does not. 30% base mana, RecoveryTime 180000 (one cast, gate = cast spell). The ally side (520185) is not part of this read."
+    },
+    {
+      "spell": 520922,
+      "name": "Temporal Dissonance: Chronostasis slows 10% more",
+      "kind": "metric_delta",
+      "variant": "extra_slow",
+      "label_suffix": "extra_slow",
+      "quote": "Chronostasis now slows your target's movement speed by an additional $s1%.",
+      "trigger_spell": 706969,
+      "gate_spell": 520922,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.457143,
+      "expected": 0.342857,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Chronostasis 706969 Effect[0] aura 33 BasePoints -61 + 1 = -60%; 520922 Effect[0] aura 107 MiscValue 3 (effect 1 value) BasePoints -11 + 1 = -10 on mask [262144, 0, 0] (Chronostasis): -70% with the talent. Dummy 36 run rate 8/7: 1.142857 x 0.4 = 0.457143 before, x 0.3 = 0.342857 after; spell penetration 823764 so the slow lands; expire 8500 ms (DurationIndex 31 = 8 s)."
+    },
+    {
+      "spell": 572360,
+      "kind": "ally_heal_reach",
+      "variant": "correct_radius",
+      "name": "Correct the Mistake (the heal reaches party members within 30 yd of the target)",
+      "quote": "Retell the fate of party members within $a1 yds,",
+      "allies": [
+        {
+          "id": "correct_near",
+          "dx": 3,
+          "dy": 0,
+          "grouped": true
+        },
+        {
+          "id": "correct_in",
+          "dx": 31.0,
+          "dy": 0,
+          "grouped": true
+        },
+        {
+          "id": "correct_out",
+          "dx": 32.0,
+          "dy": 0,
+          "grouped": true
+        }
+      ],
+      "casts": [
+        {
+          "spell": 572360,
+          "target": "caster",
+          "watch_ms": 3000,
+          "poll_ms": 500
+        }
+      ],
+      "checks": [
+        {
+          "name": "correct_radius",
+          "judge": "reach",
+          "spell": 572360,
+          "reference": "correct_near",
+          "minimum": 1,
+          "healed": [
+            "correct_near",
+            "correct_in"
+          ],
+          "unhealed": [
+            "correct_out"
+          ]
+        }
+      ],
+      "observe_source": "Correct the Mistake 572360 Effect[0] TargetA 21, TargetB 37 TARGET_UNIT_LASTTARGET_AREA_PARTY, EffectRadiusIndex 10 = 30 yd ($a1), 2500 ms cast, 36% base mana. Cast at the caster; the area test adds the ally's object size (1.5 yd for a scale-1 player): edge 31.5 yd from the caster. Grouped allies at 3 (reference), 31.0 (0.5 inside) and 32.0 yd (0.5 beyond), on one line; party of 4. Limit: no witness heal reaches correct_out, so its 0 is not told apart from a line-of-sight or relocation fault (same line, 1 yd further)."
+    },
+    {
+      "spell": 680971,
+      "name": "Destabilize Time: one enemy cast doubles the casting slow",
+      "kind": "metric_delta",
+      "variant": "slow_two_stacks",
+      "label_suffix": "slow_two_stacks",
+      "quote": "increasing by $570761s1% every time they cast.",
+      "trigger_spell": 680971,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        168
+      ],
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.2,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "570761 aura 65 MOD_CASTING_SPEED_NOT_STACK BasePoints -11 + 1 = -10% per stack; 680971 stacks once per enemy cast (stack_gain: 2 stacks after one Frost Armor 168). A hostile player (race 2) under 680971 casts once: 2 stacks, casting speed -20%, cast speed multiplier 1.0 -> 1.2 (a slow raises the multiplier, Unit::ApplyCastTimePercentMod); one stack would read 1.1. Ledger promise_of gives the 'casting speed' words."
+    },
+    {
+      "spell": 706969,
+      "name": "Chronostasis: -60% movement speed",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "Slows an enemy's movement speed by $s1% for $d.",
+      "trigger_spell": 706969,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.142857,
+      "expected": 0.457143,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706969 cast at the dummy in the after phase only: 1.142857 -> 0.457143 (-60%, BasePoints -61 + 1)."
+    },
+    {
+      "spell": 706969,
+      "name": "Chronostasis: the slow lasts 8 sec",
+      "kind": "metric_delta",
+      "variant": "slow_ends",
+      "label_suffix": "slow_ends",
+      "quote": "Slows an enemy's movement speed by $s1% for $d.",
+      "trigger_spell": 706969,
+      "metric": "aura",
+      "fields": {
+        "spell": 706969,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7200,
+          7800
+        ],
+        "expired": [
+          8300,
+          8900
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "target": "dummy",
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706969 on the dummy 7500 ms after the cast and gone 8500 ms after it (DurationIndex 31 = 8000 ms, $d)."
+    },
+    {
+      "spell": 801277,
+      "name": "Waves of Time: one knockback at once",
+      "kind": "metric_delta",
+      "variant": "cast_1",
+      "label_suffix": "cast_1",
+      "quote": "The knockback repeats 1 additional time after 2 sec.",
+      "trigger_spell": 801277,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802600
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Waves of Time 801277: one knockback 802600 at once and one more after 2000 ms (Effect[0] TRIGGER_SPELL_DELAYED BasePoints 1999). spell_cast_count counts every cast, triggered included (CoAGameplayTest.cpp RecordCast): 1 at 1200 ms."
+    },
+    {
+      "spell": 801277,
+      "name": "Waves of Time: the knockback repeats after 2 sec",
+      "kind": "metric_delta",
+      "variant": "cast_2",
+      "label_suffix": "cast_2",
+      "quote": "The knockback repeats 1 additional time after 2 sec.",
+      "trigger_spell": 801277,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802600
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "2 at 3200 ms (the repeat after 2 s)."
+    },
+    {
+      "spell": 801277,
+      "name": "Waves of Time: only one repeat",
+      "kind": "metric_delta",
+      "variant": "cast_after",
+      "label_suffix": "cast_after",
+      "quote": "The knockback repeats 1 additional time after 2 sec.",
+      "trigger_spell": 801277,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802600
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 5200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Still 2 at 5200 ms: one additional repeat only."
+    },
+    {
+      "spell": 801281,
+      "kind": "radius_edge",
+      "variant": "pull_radius",
+      "label_suffix": "pull_radius",
+      "name": "Gravity Bomb (an enemy 15 yd from the target is pulled in and hit by the 10 yd explosion)",
+      "quote": "Directly before the explosion occurs, all enemies within $801254a2 yds are teleported to the initial target.",
+      "gate_spell": 801281,
+      "cast_spell": 801281,
+      "hit_spell": 801282,
+      "caster_auras": [
+        823764
+      ],
+      "power": 1376,
+      "radius": 15,
+      "dummy_reach": 1.275,
+      "repeats": 1,
+      "settle_ms": 8000,
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, world DB; read 1.275 in the Templar 1161 aggro_redirect edge run 20261112-053731); the judge reads each reach again and refuses a layout that does not bracket the edge",
+      "observe_source": "Gravity Bomb 801281 (1500 ms cast): after 5500 ms 801254 (Effect[1] TELEPORT_UNITS_FACE_CASTER, radius index 18 = 15 yd, $801254a2) pulls enemies to the target, then after 6000 ms 801282 explodes in 10 yd (radius index 13). The dummy 15.775 yd from the target is only in the explosion if it was pulled; the one at 16.775 yd stays unhit. settle 8000 ms."
+    },
+    {
+      "spell": 802790,
+      "name": "Dimensional Divergence: the enemy loses 80% movement speed",
+      "kind": "metric_delta",
+      "variant": "enemy_slow",
+      "label_suffix": "enemy_slow",
+      "quote": "If they're an enemy, you steal $803301s1% of their movement speed for $803703d.",
+      "trigger_spell": 802790,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.2,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Dimensional Divergence 802790 at a hostile player (race 2): the script's enemy branch casts 803301 on the target (aura 33 BasePoints -81 + 1 = -80%, DurationIndex 27 = 3000 ms) and 803703 on the caster (aura 31 BasePoints 79 + 1 = +80%). The enemy's run rate 1.0 -> 0.2."
+    },
+    {
+      "spell": 802790,
+      "name": "Dimensional Divergence: the caster gains 80% movement speed",
+      "kind": "metric_delta",
+      "variant": "caster_gain",
+      "label_suffix": "caster_gain",
+      "quote": "If they're an enemy, you steal $803301s1% of their movement speed for $803703d.",
+      "trigger_spell": 802790,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.8,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same cast: the caster's run rate 1.0 -> 1.8 (803703)."
+    },
+    {
+      "spell": 802790,
+      "name": "Dimensional Divergence: the stolen speed lasts 3 sec",
+      "kind": "metric_delta",
+      "variant": "steal_ends",
+      "label_suffix": "steal_ends",
+      "quote": "If they're an enemy, you steal $803301s1% of their movement speed for $803703d.",
+      "trigger_spell": 802790,
+      "metric": "aura",
+      "fields": {
+        "spell": 803703,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2200,
+          2800
+        ],
+        "expired": [
+          3300,
+          3900
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "803703 on the caster 2500 ms after the cast and gone 3500 ms after it ($803703d = 3 s)."
+    },
+    {
+      "spell": 807754,
+      "name": "Discordance blasts the enemy and 6 nearby enemies with Timelost Power",
+      "kind": "fixed_count",
+      "variant": "discordance_extra",
+      "label_suffix": "discordance_extra",
+      "quote": "Your Discordance now strikes $s1 additional enemies.",
+      "expected": 6,
+      "radius": 8,
+      "far_dummy": true,
+      "metric": "spell_damage_count",
+      "cast_spell": 582760,
+      "target_rank": 582760,
+      "repeats": 1,
+      "settle_ms": 1100,
+      "auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "count_primary": false,
+      "learn": [
+        807754
+      ],
+      "radius_reason": "Discordance 582760 EffectChainTarget[0] 4 ($x1 = 4) plus Timelost Power 807754 Effect[0] +3 jump targets ($s1 = 3, BasePoints 2 + 1): 6 nearby enemies; the chain jump radius of a magic spell is 10 yd, so the extra dummies stand inside 8 yd of the primary and one beyond it.",
+      "observe_source": "Timelost Power 807754 Effect[0] aura 107 MiscValue 17 (jump targets) BasePoints 2 + 1 = 3 ($s1 = 3; the c0 effect_value verdict reads 3) on Discordance (mask [33554432, 0, 0]); Discordance 582760 EffectChainTarget 4 ($x1 - 1 = 3 nearby): 6 nearby enemies with the talent, 7 candidates inside 8 yd, one beyond."
+    },
+    {
+      "spell": 500116,
+      "name": "Discovery: a Wand of Time cast at 3 stacks holds a fourth stack until its hit",
+      "kind": "metric_delta",
+      "variant": "disc_fourth_window",
+      "label_suffix": "disc_fourth_window",
+      "quote": "stacking $704197u times.",
+      "trigger_spell": 520707,
+      "gate_spell": 500116,
+      "target": "dummy",
+      "dummy_distance": 30,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704197
+      },
+      "before_expected": 3,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          704197,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 704197 StackAmount 4 ($704197u); Wand of Time 520707 instant (CastingTimeIndex 18, negative = 0 ms) with Speed 35: at 30 yd the hit lands about 857 ms after the cast. The class hook grants one stack per completed cast (M-3-3, lane LA): 3 stacks set before the cast, read 300 ms after it, before the hit consumes them: 3 without the talent, 4 with it. The read after the hit (0) is disc_three_consumed."
+    },
+    {
       "spell": 524853,
       "name": "Arc Collision on the dummy lasts 6 s with 1 Echo Fragment consumed",
       "kind": "metric_delta",
