@@ -25192,6 +25192,1900 @@
       "tolerance": 0,
       "wait_ms": 11000,
       "expire_ms": 500
+    },
+    {
+      "spell": 524853,
+      "name": "Arc Collision on the dummy lasts 6 s with 1 Echo Fragment consumed",
+      "kind": "metric_delta",
+      "variant": "arc_lasts_1",
+      "label_suffix": "arc_lasts_1",
+      "quote": "repeating over $d.",
+      "trigger_spell": 524853,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 524853,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 5750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          5600,
+          5999
+        ],
+        "expired": [
+          6001,
+          6550
+        ]
+      },
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 524853 DurationIndex 35 = 4000 ms ($d), instant, Speed 0, CasterAuraSpell 804455; 807711 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 1999 + 1 = +2000 ms per consumed fragment ($/1000;807711s1). 1 fragment(s) set before the cast (EF1; the cast needs one): 4000 + 2000 x 1 = 6000 ms on the dummy. Read with no cast (0), 5750 ms after the cast starts (1) and 6250 ms after it (0): the end lies in (5750, 6250] ms against the stated 6000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524853,
+      "name": "Arc Collision on the dummy lasts 10 s with 3 Echo Fragments consumed",
+      "kind": "metric_delta",
+      "variant": "arc_lasts_3",
+      "label_suffix": "arc_lasts_3",
+      "quote": "repeating over $d.",
+      "trigger_spell": 524853,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 524853,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9600,
+          9999
+        ],
+        "expired": [
+          10001,
+          10550
+        ]
+      },
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          804455,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 524853 DurationIndex 35 = 4000 ms ($d), instant, Speed 0, CasterAuraSpell 804455; 807711 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 1999 + 1 = +2000 ms per consumed fragment ($/1000;807711s1). 3 fragment(s) set before the cast (EF1; the cast needs one): 4000 + 2000 x 3 = 10000 ms on the dummy. Read with no cast (0), 9750 ms after the cast starts (1) and 10250 ms after it (0): the end lies in (9750, 10250] ms against the stated 10000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524853,
+      "name": "Arc Collision on the dummy lasts 14 s with 5 Echo Fragments consumed",
+      "kind": "metric_delta",
+      "variant": "arc_lasts_5",
+      "label_suffix": "arc_lasts_5",
+      "quote": "Duration increased by $/1000;807711s1 sec for each Echo Fragment consumed.",
+      "trigger_spell": 524853,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 524853,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 13750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          13600,
+          13999
+        ],
+        "expired": [
+          14001,
+          14550
+        ]
+      },
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          804455,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 524853 DurationIndex 35 = 4000 ms ($d), instant, Speed 0, CasterAuraSpell 804455; 807711 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 1999 + 1 = +2000 ms per consumed fragment ($/1000;807711s1). 5 fragment(s) set before the cast (EF1; the cast needs one): 4000 + 2000 x 5 = 14000 ms on the dummy. Read with no cast (0), 13750 ms after the cast starts (1) and 14250 ms after it (0): the end lies in (13750, 14250] ms against the stated 14000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706077,
+      "name": "Tamed Incantations: Flux Emitter with 3 fragments lasts 21.5 s (held at 21250 ms)",
+      "kind": "metric_delta",
+      "variant": "tamed_3_held",
+      "label_suffix": "tamed_3_held",
+      "quote": "Increases the duration of Continuum spells per Echo Fragment consumed by $/1000;S2 sec.",
+      "trigger_spell": 804435,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 21250,
+      "game_time": {
+        "after": [
+          21100,
+          21499
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706077 Effect[1] aura 107 misc 12 (SPELLMOD_EFFECT2) BasePoints 499 + 1 = +500 ms on class mask word 0 = 16 (Echo Fragment 804455 SpellFamilyFlags[0]): 804455 Effect[1] (+5000 ms per stack on Continuum spells) becomes +5500. Flux Emitter 804435 DurationIndex 28 = 5000 ms, cast with 3 fragments (phase aura; the cast consumes them, EF3): 5000 + 5000 x 3 without the talent, 5000 + 5500 x 3 with it. Read 21250 ms after the trigger cast starts: without the gate the effect ends about 20000 ms after it (reads 0), with the gate about 21500 ms (reads 1). The held and gone pair brackets the treatment end in (21250, 21750] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706077,
+      "name": "Tamed Incantations: Flux Emitter with 3 fragments lasts 21.5 s (gone at 21750 ms)",
+      "kind": "metric_delta",
+      "variant": "tamed_3_gone",
+      "label_suffix": "tamed_3_gone",
+      "quote": "Increases the duration of Continuum spells per Echo Fragment consumed by $/1000;S2 sec.",
+      "trigger_spell": 804435,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 21750,
+      "game_time": {
+        "after": [
+          21501,
+          22050
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706077 Effect[1] aura 107 misc 12 (SPELLMOD_EFFECT2) BasePoints 499 + 1 = +500 ms on class mask word 0 = 16 (Echo Fragment 804455 SpellFamilyFlags[0]): 804455 Effect[1] (+5000 ms per stack on Continuum spells) becomes +5500. Flux Emitter 804435 DurationIndex 28 = 5000 ms, cast with 3 fragments (phase aura; the cast consumes them, EF3): 5000 + 5000 x 3 without the talent, 5000 + 5500 x 3 with it. Read 21750 ms after the trigger cast starts: without the gate the effect ends about 20000 ms after it (reads 0), with the gate about 21500 ms (reads 0). The held and gone pair brackets the treatment end in (21250, 21750] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706077,
+      "name": "Tamed Incantations: Flux Emitter with 5 fragments lasts 32.5 s (held at 32250 ms)",
+      "kind": "metric_delta",
+      "variant": "tamed_5_held",
+      "label_suffix": "tamed_5_held",
+      "quote": "Increases the duration of Continuum spells per Echo Fragment consumed by $/1000;S2 sec.",
+      "trigger_spell": 804435,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 32250,
+      "game_time": {
+        "after": [
+          32100,
+          32499
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706077 Effect[1] aura 107 misc 12 (SPELLMOD_EFFECT2) BasePoints 499 + 1 = +500 ms on class mask word 0 = 16 (Echo Fragment 804455 SpellFamilyFlags[0]): 804455 Effect[1] (+5000 ms per stack on Continuum spells) becomes +5500. Flux Emitter 804435 DurationIndex 28 = 5000 ms, cast with 5 fragments (phase aura; the cast consumes them, EF3): 5000 + 5000 x 5 without the talent, 5000 + 5500 x 5 with it. Read 32250 ms after the trigger cast starts: without the gate the effect ends about 30000 ms after it (reads 0), with the gate about 32500 ms (reads 1). The held and gone pair brackets the treatment end in (32250, 32750] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706077,
+      "name": "Tamed Incantations: Flux Emitter with 5 fragments lasts 32.5 s (gone at 32750 ms)",
+      "kind": "metric_delta",
+      "variant": "tamed_5_gone",
+      "label_suffix": "tamed_5_gone",
+      "quote": "Increases the duration of Continuum spells per Echo Fragment consumed by $/1000;S2 sec.",
+      "trigger_spell": 804435,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 32750,
+      "game_time": {
+        "after": [
+          32501,
+          33050
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706077 Effect[1] aura 107 misc 12 (SPELLMOD_EFFECT2) BasePoints 499 + 1 = +500 ms on class mask word 0 = 16 (Echo Fragment 804455 SpellFamilyFlags[0]): 804455 Effect[1] (+5000 ms per stack on Continuum spells) becomes +5500. Flux Emitter 804435 DurationIndex 28 = 5000 ms, cast with 5 fragments (phase aura; the cast consumes them, EF3): 5000 + 5000 x 5 without the talent, 5000 + 5500 x 5 with it. Read 32750 ms after the trigger cast starts: without the gate the effect ends about 30000 ms after it (reads 0), with the gate about 32500 ms (reads 0). The held and gone pair brackets the treatment end in (32250, 32750] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804435,
+      "name": "Flux Emitter lasts 10 s with 1 Echo Fragment(s)",
+      "kind": "metric_delta",
+      "variant": "flux_lasts_1",
+      "label_suffix": "flux_lasts_1",
+      "quote": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "trigger_spell": 804435,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9600,
+          9999
+        ],
+        "expired": [
+          10001,
+          10550
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 804435 DurationIndex 28 = 5000 ms + 804455 Effect[1] BasePoints 4999 + 1 = 5000 ms per fragment ($/1000;804455s2), 1 fragment(s): 10000 ms. The text says '3 sec': text/DBC divergence settled M-1c-7 Q-e-1 (server = DBC = live, text-align), so the DBC 5000 is the base. Read with no cast (0), 9750 ms after the cast starts (1) and 10250 ms after it (0): the end lies in (9750, 10250] ms against the stated 10000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804435,
+      "name": "Flux Emitter lasts 20 s with 3 Echo Fragment(s)",
+      "kind": "metric_delta",
+      "variant": "flux_lasts_3",
+      "label_suffix": "flux_lasts_3",
+      "quote": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "trigger_spell": 804435,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 19750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          19600,
+          19999
+        ],
+        "expired": [
+          20001,
+          20550
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 804435 DurationIndex 28 = 5000 ms + 804455 Effect[1] BasePoints 4999 + 1 = 5000 ms per fragment ($/1000;804455s2), 3 fragment(s): 20000 ms. The text says '3 sec': text/DBC divergence settled M-1c-7 Q-e-1 (server = DBC = live, text-align), so the DBC 5000 is the base. Read with no cast (0), 19750 ms after the cast starts (1) and 20250 ms after it (0): the end lies in (19750, 20250] ms against the stated 20000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804435,
+      "name": "Flux Emitter: one Wand of Time strikes the target and 2 nearby enemies",
+      "kind": "metric_delta",
+      "variant": "flux_targets",
+      "label_suffix": "flux_targets",
+      "quote": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        804435
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520707
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "area_dummies": [
+        3.0,
+        4.0,
+        5.0,
+        6.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "804435 Effect[0] aura 107 misc 17 (SPELLMOD_JUMP_TARGETS) BasePoints 2 + 1 = 3 ($m1; 'up to $m1-1 = 2 additional enemies') on Wand of Time. Four extra dummies 3 to 6 yd from the primary (AF7). Before phase: Wand of Time alone, 1 hit. After phase: Flux Emitter cast first (setup, one fragment), then Wand of Time: 3 hits (primary + 2), cumulative 1 + 3 = 4; a third extra enemy would read 5.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804436,
+      "name": "Aether Compression lasts 5 s with 0 Echo Fragment(s)",
+      "kind": "metric_delta",
+      "variant": "aether_lasts_0",
+      "label_suffix": "aether_lasts_0",
+      "quote": "Artificer's Wand and Reverse Wound can be cast while moving for $d.",
+      "trigger_spell": 804436,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804436,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 4750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4600,
+          4999
+        ],
+        "expired": [
+          5001,
+          5550
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 804436 DurationIndex 28 = 5000 ms ($d), no CasterAuraSpell, keeps its fragments (EF3); 804455 Effect[1] +5000 ms per stack: 0 fragment(s) give 5000 ms. Read with no cast (0), 4750 ms after the cast starts (1) and 5250 ms after it (0): the end lies in (4750, 5250] ms against the stated 5000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804436,
+      "name": "Aether Compression: Artificer's Wand can be cast while moving",
+      "kind": "metric_delta",
+      "variant": "aether_move_aw",
+      "label_suffix": "aether_move_aw",
+      "quote": "Artificer's Wand and Reverse Wound can be cast while moving for $d.",
+      "trigger_spell": 561357,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        804436
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 561357
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 6000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          804455,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "804436 Effect[0] aura 313 (cast while moving) on class mask word 1 131072 (Reverse Wound 572628 SpellFamilyFlags[1]) and word 2 1024 (Artificer's Wand 561357 SpellFamilyFlags[2]); DurationIndex 28 = 5000 ms with 0 fragments. The caster moves forward during the cast (the wr_melt_moving fixture): cast_failure 51 (SPELL_FAILED_MOVING) without Aether Compression; with it cast 500 ms earlier (setup, after phase only) the 2000 ms cast starts and ends inside the 5000 ms window and is accepted (0).",
+      "learn": [
+        804478
+      ]
+    },
+    {
+      "spell": 804436,
+      "name": "Aether Compression: Reverse Wound can be cast while moving",
+      "kind": "metric_delta",
+      "variant": "aether_move_rw",
+      "label_suffix": "aether_move_rw",
+      "quote": "Artificer's Wand and Reverse Wound can be cast while moving for $d.",
+      "trigger_spell": 572628,
+      "target": "caster",
+      "measure_actor": "caster",
+      "setup_casts": [
+        804436
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572628
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 6000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          804455,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "804436 Effect[0] aura 313 (cast while moving) on class mask word 1 131072 (Reverse Wound 572628 SpellFamilyFlags[1]) and word 2 1024 (Artificer's Wand 561357 SpellFamilyFlags[2]); DurationIndex 28 = 5000 ms with 0 fragments. The caster moves forward during the cast (the wr_melt_moving fixture): cast_failure 51 (SPELL_FAILED_MOVING) without Aether Compression; with it cast 500 ms earlier (setup, after phase only) the 2500 ms cast starts and ends inside the 5000 ms window and is accepted (0)."
+    },
+    {
+      "spell": 804436,
+      "name": "Aether Compression lasts 10 s with 1 Echo Fragment(s)",
+      "kind": "metric_delta",
+      "variant": "aether_lasts_1",
+      "label_suffix": "aether_lasts_1",
+      "quote": "Duration increased by $/1000;804455s2 sec per Echo Fragment.",
+      "trigger_spell": 804436,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804436,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9600,
+          9999
+        ],
+        "expired": [
+          10001,
+          10550
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 804436 DurationIndex 28 = 5000 ms ($d), no CasterAuraSpell, keeps its fragments (EF3); 804455 Effect[1] +5000 ms per stack: 1 fragment(s) give 10000 ms. Read with no cast (0), 9750 ms after the cast starts (1) and 10250 ms after it (0): the end lies in (9750, 10250] ms against the stated 10000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804436,
+      "name": "Aether Compression lasts 20 s with 3 Echo Fragment(s)",
+      "kind": "metric_delta",
+      "variant": "aether_lasts_3",
+      "label_suffix": "aether_lasts_3",
+      "quote": "Duration increased by $/1000;804455s2 sec per Echo Fragment.",
+      "trigger_spell": 804436,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804436,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 19750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          19600,
+          19999
+        ],
+        "expired": [
+          20001,
+          20550
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 804436 DurationIndex 28 = 5000 ms ($d), no CasterAuraSpell, keeps its fragments (EF3); 804455 Effect[1] +5000 ms per stack: 3 fragment(s) give 20000 ms. Read with no cast (0), 19750 ms after the cast starts (1) and 20250 ms after it (0): the end lies in (19750, 20250] ms against the stated 20000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804438,
+      "name": "Singularity Core lasts 10 s with 1 Echo Fragment(s)",
+      "kind": "metric_delta",
+      "variant": "core_lasts_1",
+      "label_suffix": "core_lasts_1",
+      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "trigger_spell": 804438,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804438,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9600,
+          9999
+        ],
+        "expired": [
+          10001,
+          10550
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 804438 DurationIndex 28 = 5000 ms + 5000 ms per fragment, 1 fragment(s): 10000 ms. Text '3 sec' = the Q-e-1 text-align divergence. Read with no cast (0), 9750 ms after the cast starts (1) and 10250 ms after it (0): the end lies in (9750, 10250] ms against the stated 10000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804438,
+      "name": "Singularity Core lasts 20 s with 3 Echo Fragment(s)",
+      "kind": "metric_delta",
+      "variant": "core_lasts_3",
+      "label_suffix": "core_lasts_3",
+      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "trigger_spell": 804438,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804438,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 19750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          19600,
+          19999
+        ],
+        "expired": [
+          20001,
+          20550
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 804438 DurationIndex 28 = 5000 ms + 5000 ms per fragment, 3 fragment(s): 20000 ms. Text '3 sec' = the Q-e-1 text-align divergence. Read with no cast (0), 19750 ms after the cast starts (1) and 20250 ms after it (0): the end lies in (19750, 20250] ms against the stated 20000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804438,
+      "name": "Singularity Core: a Wand of Time under it deals the extra Arcane hit 804437",
+      "kind": "metric_delta",
+      "variant": "core_wand_hit",
+      "label_suffix": "core_wand_hit",
+      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        804438
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804437,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "804438 Effect[0] aura 42 -> 804437 (the empowered wand damage). Before phase: Wand of Time alone, no 804437 hit; after phase: Singularity Core cast first (one fragment), then Wand of Time: one 804437 hit on the dummy (th_core_hits reads the same 1 without a Thread).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806203,
+      "name": "Paradox Cannon lasts 10 s with 1 Echo Fragment(s)",
+      "kind": "metric_delta",
+      "variant": "paradox_lasts_1",
+      "label_suffix": "paradox_lasts_1",
+      "quote": "plus an additional $/1000;804455s2 sec per Echo Fragment consumed.",
+      "trigger_spell": 806203,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 806203,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9600,
+          9999
+        ],
+        "expired": [
+          10001,
+          10550
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 806203 DurationIndex 28 = 5000 ms ($d) + 804455 Effect[1] 5000 ms per consumed fragment ($/1000;804455s2), 1 fragment(s): 10000 ms. The fragments it generates every 2500 ms do not change its own duration. Read with no cast (0), 9750 ms after the cast starts (1) and 10250 ms after it (0): the end lies in (9750, 10250] ms against the stated 10000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806203,
+      "name": "Paradox Cannon lasts 20 s with 3 Echo Fragment(s)",
+      "kind": "metric_delta",
+      "variant": "paradox_lasts_3",
+      "label_suffix": "paradox_lasts_3",
+      "quote": "plus an additional $/1000;804455s2 sec per Echo Fragment consumed.",
+      "trigger_spell": 806203,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 806203,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 19750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          19600,
+          19999
+        ],
+        "expired": [
+          20001,
+          20550
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 806203 DurationIndex 28 = 5000 ms ($d) + 804455 Effect[1] 5000 ms per consumed fragment ($/1000;804455s2), 3 fragment(s): 20000 ms. The fragments it generates every 2500 ms do not change its own duration. Read with no cast (0), 19750 ms after the cast starts (1) and 20250 ms after it (0): the end lies in (19750, 20250] ms against the stated 20000 ms.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524945,
+      "name": "Cheating Time: Shatter Echo extends Flux Emitter by 4 s (held at 8600 ms)",
+      "kind": "metric_delta",
+      "variant": "cheat_ext_held",
+      "label_suffix": "cheat_ext_held",
+      "quote": "Casting Shatter Echo now extends the duration of your Flux Emitter by $/1000;524944s1 sec.",
+      "trigger_spell": 572417,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8600,
+      "game_time": {
+        "after": [
+          8450,
+          8799
+        ]
+      },
+      "gate_spell": 524945,
+      "expire_ms": 500,
+      "learn": [
+        92120
+      ],
+      "setup_casts": [
+        804435,
+        520707
+      ],
+      "setup_wait_ms": 2600,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "524944 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 3999 + 1 = +4000 ms ($/1000;524944s1) on Flux Emitter, applied at the Shatter Echo cast (spell_proc SpellPhaseMask 1; AscensionChronomancerTime.cpp:283). The extension_cap fixture: Flux Emitter 804435 with one fragment (5000 + 5000 = 10000 ms), then Wand of Time 520707 (makes the fragment Shatter Echo needs, 92120 learned), 2600 ms after each setup cast, then Shatter Echo 572417 (instant): 10000 - 5200 = 4800 ms left without the talent, 4800 + 4000 = 8800 with it, under the 10000 ms maximum. Read 8600 ms after the trigger cast starts: without the gate the effect ends about 4800 ms after it (reads 0), with the gate about 8800 ms (reads 1). The held and gone pair brackets the treatment end in (8600, 9000] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524945,
+      "name": "Cheating Time: Shatter Echo extends Flux Emitter by 4 s (gone at 9000 ms)",
+      "kind": "metric_delta",
+      "variant": "cheat_ext_gone",
+      "label_suffix": "cheat_ext_gone",
+      "quote": "Casting Shatter Echo now extends the duration of your Flux Emitter by $/1000;524944s1 sec.",
+      "trigger_spell": 572417,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "game_time": {
+        "after": [
+          8801,
+          9300
+        ]
+      },
+      "gate_spell": 524945,
+      "expire_ms": 500,
+      "learn": [
+        92120
+      ],
+      "setup_casts": [
+        804435,
+        520707
+      ],
+      "setup_wait_ms": 2600,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "524944 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 3999 + 1 = +4000 ms ($/1000;524944s1) on Flux Emitter, applied at the Shatter Echo cast (spell_proc SpellPhaseMask 1; AscensionChronomancerTime.cpp:283). The extension_cap fixture: Flux Emitter 804435 with one fragment (5000 + 5000 = 10000 ms), then Wand of Time 520707 (makes the fragment Shatter Echo needs, 92120 learned), 2600 ms after each setup cast, then Shatter Echo 572417 (instant): 10000 - 5200 = 4800 ms left without the talent, 4800 + 4000 = 8800 with it, under the 10000 ms maximum. Read 9000 ms after the trigger cast starts: without the gate the effect ends about 4800 ms after it (reads 0), with the gate about 8800 ms (reads 0). The held and gone pair brackets the treatment end in (8600, 9000] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524945,
+      "name": "Cheating Time: the Flux Emitter extension stops at its 10 s maximum (held at 9700 ms)",
+      "kind": "metric_delta",
+      "variant": "cheat_cap_held",
+      "label_suffix": "cheat_cap_held",
+      "quote": "Cannot be extended beyond maximum duration.",
+      "trigger_spell": 572417,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9700,
+      "game_time": {
+        "after": [
+          9550,
+          9950
+        ]
+      },
+      "gate_spell": 524945,
+      "expire_ms": 500,
+      "learn": [
+        92120
+      ],
+      "setup_casts": [
+        804435,
+        520707
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Same fixture, 1600 ms after each setup cast: 10000 - 3200 = 6800 ms left; +4000 would give 10800, the cap holds the remaining duration at the 10000 ms maximum (extension_cap readback 9688 at 300 ms). The gone read at 10300 ms fails an uncapped 10800 ms end. Read 9700 ms after the trigger cast starts: without the gate the effect ends about 6800 ms after it (reads 0), with the gate about 10000 ms (reads 1). The held and gone pair brackets the treatment end in (9700, 10300] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524945,
+      "name": "Cheating Time: the Flux Emitter extension stops at its 10 s maximum (gone at 10300 ms)",
+      "kind": "metric_delta",
+      "variant": "cheat_cap_gone",
+      "label_suffix": "cheat_cap_gone",
+      "quote": "Cannot be extended beyond maximum duration.",
+      "trigger_spell": 572417,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 10300,
+      "game_time": {
+        "after": [
+          10050,
+          10600
+        ]
+      },
+      "gate_spell": 524945,
+      "expire_ms": 500,
+      "learn": [
+        92120
+      ],
+      "setup_casts": [
+        804435,
+        520707
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Same fixture, 1600 ms after each setup cast: 10000 - 3200 = 6800 ms left; +4000 would give 10800, the cap holds the remaining duration at the 10000 ms maximum (extension_cap readback 9688 at 300 ms). The gone read at 10300 ms fails an uncapped 10800 ms end. Read 10300 ms after the trigger cast starts: without the gate the effect ends about 6800 ms after it (reads 0), with the gate about 10000 ms (reads 0). The held and gone pair brackets the treatment end in (9700, 10300] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706076,
+      "name": "Clocked In: Discordance grants Clocked In for 10 s (held at 11200 ms)",
+      "kind": "metric_delta",
+      "variant": "clocked_held",
+      "label_suffix": "clocked_held",
+      "quote": "Casting Discordance now makes your next Artificer's Wand within $520168d instant cast and causes it to generate an additional Echo Fragment.",
+      "trigger_spell": 582760,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 520168,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11200,
+      "game_time": {
+        "after": [
+          11050,
+          11450
+        ]
+      },
+      "gate_spell": 706076,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "observe_source": "706076 Effect[0] aura 42 -> 520168 (Clocked In, DurationIndex 1 = 10000 ms, $520168d) on a Discordance cast. Discordance 582760 casts 1500 ms (SpellCastTimes 16): 1500 + 10000 = 11500 ms after the cast start; no Artificer's Wand is cast, so the buff is not consumed. Read 11200 ms after the trigger cast starts: without the gate the effect ends about 0 ms after it (reads 0), with the gate about 11500 ms (reads 1). The held and gone pair brackets the treatment end in (11200, 11800] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706076,
+      "name": "Clocked In: Discordance grants Clocked In for 10 s (gone at 11800 ms)",
+      "kind": "metric_delta",
+      "variant": "clocked_gone",
+      "label_suffix": "clocked_gone",
+      "quote": "Casting Discordance now makes your next Artificer's Wand within $520168d instant cast and causes it to generate an additional Echo Fragment.",
+      "trigger_spell": 582760,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 520168,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 11800,
+      "game_time": {
+        "after": [
+          11550,
+          12100
+        ]
+      },
+      "gate_spell": 706076,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "observe_source": "706076 Effect[0] aura 42 -> 520168 (Clocked In, DurationIndex 1 = 10000 ms, $520168d) on a Discordance cast. Discordance 582760 casts 1500 ms (SpellCastTimes 16): 1500 + 10000 = 11500 ms after the cast start; no Artificer's Wand is cast, so the buff is not consumed. Read 11800 ms after the trigger cast starts: without the gate the effect ends about 0 ms after it (reads 0), with the gate about 11500 ms (reads 0). The held and gone pair brackets the treatment end in (11200, 11800] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706076,
+      "name": "Clocked In: the next Artificer's Wand after Discordance is instant",
+      "kind": "metric_delta",
+      "variant": "clocked_instant",
+      "label_suffix": "clocked_instant",
+      "quote": "Casting Discordance now makes your next Artificer's Wand within $520168d instant cast and causes it to generate an additional Echo Fragment.",
+      "trigger_spell": 561357,
+      "gate_spell": 706076,
+      "learn": [
+        804478
+      ],
+      "setup_casts": [
+        582760
+      ],
+      "setup_wait_ms": 1800,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 561357,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "520168 Effect[2] aura 108 misc 10 (SPELLMOD_CASTING_TIME) BasePoints -101 + 1 = -100 % on class mask word 2 1024 (Artificer's Wand 561357). 561357 casts 2000 ms (SpellCastTimes 5) and applies its 1000 ms aura (aura 227, TargetA 6) on the dummy when the cast ends. Discordance is cast first in both phases (setup, 1800 ms). Read 600 ms after the Artificer's Wand cast starts: without the talent the cast is still running (0), with it the cast is instant and the aura is on the dummy (1).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706076,
+      "name": "Clocked In: that Artificer's Wand generates an additional Echo Fragment",
+      "kind": "metric_delta",
+      "variant": "clocked_fragment",
+      "label_suffix": "clocked_fragment",
+      "quote": "Casting Discordance now makes your next Artificer's Wand within $520168d instant cast and causes it to generate an additional Echo Fragment.",
+      "trigger_spell": 561357,
+      "gate_spell": 706076,
+      "learn": [
+        804478,
+        92120
+      ],
+      "setup_casts": [
+        582760
+      ],
+      "setup_wait_ms": 1800,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804455
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          804455,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "561357 'Generates 1 Echo Fragment' (artificer_gain: 0 -> 1 with 92120); 520168 Effect[1] aura 42 -> 520170 for the additional fragment. Discordance 582760 generates a fragment only with Caverns of Time 520166 ($?s520166), not learned here. Fragments set to 0 at phase start; Discordance then Artificer's Wand: 1 stack without the talent, 2 with it.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 561357,
+      "name": "Artificer's Wand unleashes 2 wand attacks",
+      "kind": "metric_delta",
+      "variant": "aw_two_attacks",
+      "label_suffix": "aw_two_attacks",
+      "quote": "Focus to unleash 2 wand attacks dealing Ranged Weapon damage plus ${$m1+0} over $d.",
+      "trigger_spell": 561357,
+      "learn": [
+        804478
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 561064,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "561357 (rank of 804478) casts 2000 ms, then Effect[0] aura 227 amplitude 1000 over DurationIndex 36 = 1000 ms ($d) triggers 561064 (Speed 50, 60 ms at 3 yd); the disc_gain_artificer source records two 561064 attacks 1000 ms apart. Read 5000 ms after the cast start, 2000 ms after the aura is gone: exactly 2 hits on the dummy (wand hit rating 10000 in the class ratings, no miss); a third tick reads 3.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806204,
+      "name": "Crystal Cannon: Discordance launches 2 lesser wand attacks",
+      "kind": "metric_delta",
+      "variant": "cc_disc_hits",
+      "label_suffix": "cc_disc_hits",
+      "quote": "Casting Discordance now unleashes the Crystal Cannon, launching 2 quick lesser Wand attacks at the enemy over $704481d, scaling with Spirit.",
+      "trigger_spell": 582760,
+      "gate_spell": 806204,
+      "learn": [
+        520166
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560134,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_proc 806204: ProcFlags 65536, SpellPhaseMask 2 (Discordance hit) -> 704481 (Crystal Cannon, DurationIndex 1000 ms, amplitude 500 -> 560134, Speed 40). Discordance 582760 instant with Caverns of Time 520166 (th_apply fixture), Speed 35. Read 3000 ms after the cast: 0 hits of 560134 without the talent, 2 with it (ticks at 500 and 1000 ms of the 1000 ms aura).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806204,
+      "name": "Crystal Cannon: one of the 2 attacks has landed 950 ms after Discordance",
+      "kind": "metric_delta",
+      "variant": "cc_disc_mid",
+      "label_suffix": "cc_disc_mid",
+      "quote": "Casting Discordance now unleashes the Crystal Cannon, launching 2 quick lesser Wand attacks at the enemy over $704481d, scaling with Spirit.",
+      "trigger_spell": 582760,
+      "gate_spell": 806204,
+      "learn": [
+        520166
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560134,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 950,
+      "expire_ms": 2500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Same fixture. Discordance lands about 86 ms after the instant cast (3 yd / Speed 35); 704481 ticks at 500 and 1000 ms; each 560134 flies about 75 ms: hits about 661 and 1161 ms after the cast. Read at 950 ms: 1 hit (the attacks are spread over $704481d = 1000 ms, not landed together).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806206,
+      "name": "Time Is A Circle: Wand of Time extends Flux Emitter by 3 s (held at 7800 ms)",
+      "kind": "metric_delta",
+      "variant": "circle_ext_held",
+      "label_suffix": "circle_ext_held",
+      "quote": "Casting Wand of Time now extends the duration of your Continuum spells by $/1000;524962s1 sec.",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7800,
+      "game_time": {
+        "after": [
+          7650,
+          7999
+        ]
+      },
+      "gate_spell": 806206,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "setup_casts": [
+        804435
+      ],
+      "setup_wait_ms": 5000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "524962 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 2999 + 1 = +3000 ms ($/1000;524962s1) on Paradox Cannon 806203, Flux Emitter 804435 and Aether Compression 804436, applied at the Wand of Time cast phase (Wand of Time 520707 instant). Flux Emitter with one fragment (10000 ms) is cast 5000 ms before Wand of Time: 5000 ms left without the talent, 8000 with it. Read 7800 ms after the trigger cast starts: without the gate the effect ends about 5000 ms after it (reads 0), with the gate about 8000 ms (reads 1). The held and gone pair brackets the treatment end in (7800, 8200] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806206,
+      "name": "Time Is A Circle: Wand of Time extends Flux Emitter by 3 s (gone at 8200 ms)",
+      "kind": "metric_delta",
+      "variant": "circle_ext_gone",
+      "label_suffix": "circle_ext_gone",
+      "quote": "Casting Wand of Time now extends the duration of your Continuum spells by $/1000;524962s1 sec.",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 8200,
+      "game_time": {
+        "after": [
+          8001,
+          8500
+        ]
+      },
+      "gate_spell": 806206,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "setup_casts": [
+        804435
+      ],
+      "setup_wait_ms": 5000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "524962 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 2999 + 1 = +3000 ms ($/1000;524962s1) on Paradox Cannon 806203, Flux Emitter 804435 and Aether Compression 804436, applied at the Wand of Time cast phase (Wand of Time 520707 instant). Flux Emitter with one fragment (10000 ms) is cast 5000 ms before Wand of Time: 5000 ms left without the talent, 8000 with it. Read 8200 ms after the trigger cast starts: without the gate the effect ends about 5000 ms after it (reads 0), with the gate about 8000 ms (reads 0). The held and gone pair brackets the treatment end in (7800, 8200] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806206,
+      "name": "Time Is A Circle: Wand of Time extends Aether Compression by 3 s (held at 4600 ms)",
+      "kind": "metric_delta",
+      "variant": "circle_aether_held",
+      "label_suffix": "circle_aether_held",
+      "quote": "Casting Wand of Time now extends the duration of your Continuum spells by $/1000;524962s1 sec.",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804436,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4600,
+      "game_time": {
+        "after": [
+          4450,
+          4799
+        ]
+      },
+      "gate_spell": 806206,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "setup_casts": [
+        804436
+      ],
+      "setup_wait_ms": 3200,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804455,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "524962 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 2999 + 1 = +3000 ms ($/1000;524962s1) on Paradox Cannon 806203, Flux Emitter 804435 and Aether Compression 804436, applied at the Wand of Time cast phase (Wand of Time 520707 instant). Aether Compression with no fragment (5000 ms) is cast 3200 ms before Wand of Time: 1800 ms left without the talent, 4800 with it. Read 4600 ms after the trigger cast starts: without the gate the effect ends about 1800 ms after it (reads 0), with the gate about 4800 ms (reads 1). The held and gone pair brackets the treatment end in (4600, 5000] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806206,
+      "name": "Time Is A Circle: Wand of Time extends Aether Compression by 3 s (gone at 5000 ms)",
+      "kind": "metric_delta",
+      "variant": "circle_aether_gone",
+      "label_suffix": "circle_aether_gone",
+      "quote": "Casting Wand of Time now extends the duration of your Continuum spells by $/1000;524962s1 sec.",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804436,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "game_time": {
+        "after": [
+          4801,
+          5300
+        ]
+      },
+      "gate_spell": 806206,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "setup_casts": [
+        804436
+      ],
+      "setup_wait_ms": 3200,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804455,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "524962 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 2999 + 1 = +3000 ms ($/1000;524962s1) on Paradox Cannon 806203, Flux Emitter 804435 and Aether Compression 804436, applied at the Wand of Time cast phase (Wand of Time 520707 instant). Aether Compression with no fragment (5000 ms) is cast 3200 ms before Wand of Time: 1800 ms left without the talent, 4800 with it. Read 5000 ms after the trigger cast starts: without the gate the effect ends about 1800 ms after it (reads 0), with the gate about 4800 ms (reads 0). The held and gone pair brackets the treatment end in (4600, 5000] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806206,
+      "name": "Time Is A Circle: Flux Emitter is not extended beyond its 10 s maximum (held at 9700 ms)",
+      "kind": "metric_delta",
+      "variant": "circle_cap_held",
+      "label_suffix": "circle_cap_held",
+      "quote": "Continuum spells cannot be extended beyond their maximum duration.",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9700,
+      "game_time": {
+        "after": [
+          9550,
+          9950
+        ]
+      },
+      "gate_spell": 806206,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "setup_casts": [
+        804435
+      ],
+      "setup_wait_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "524962 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 2999 + 1 = +3000 ms ($/1000;524962s1) on Paradox Cannon 806203, Flux Emitter 804435 and Aether Compression 804436, applied at the Wand of Time cast phase (Wand of Time 520707 instant). Flux Emitter (one fragment, 10000 ms maximum) cast 1700 ms before Wand of Time: 8300 ms left; +3000 would give 11300, the cap keeps 10000 (extension_cap readback 9688 at 300 ms). The gone read at 10300 ms fails an uncapped end. Read 9700 ms after the trigger cast starts: without the gate the effect ends about 8300 ms after it (reads 0), with the gate about 10000 ms (reads 1). The held and gone pair brackets the treatment end in (9700, 10300] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806206,
+      "name": "Time Is A Circle: Flux Emitter is not extended beyond its 10 s maximum (gone at 10300 ms)",
+      "kind": "metric_delta",
+      "variant": "circle_cap_gone",
+      "label_suffix": "circle_cap_gone",
+      "quote": "Continuum spells cannot be extended beyond their maximum duration.",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804435,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 10300,
+      "game_time": {
+        "after": [
+          10050,
+          10600
+        ]
+      },
+      "gate_spell": 806206,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "setup_casts": [
+        804435
+      ],
+      "setup_wait_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "524962 Effect[0] aura 107 SPELLMOD_DURATION BasePoints 2999 + 1 = +3000 ms ($/1000;524962s1) on Paradox Cannon 806203, Flux Emitter 804435 and Aether Compression 804436, applied at the Wand of Time cast phase (Wand of Time 520707 instant). Flux Emitter (one fragment, 10000 ms maximum) cast 1700 ms before Wand of Time: 8300 ms left; +3000 would give 11300, the cap keeps 10000 (extension_cap readback 9688 at 300 ms). The gone read at 10300 ms fails an uncapped end. Read 10300 ms after the trigger cast starts: without the gate the effect ends about 8300 ms after it (reads 0), with the gate about 10000 ms (reads 0). The held and gone pair brackets the treatment end in (9700, 10300] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572127,
+      "name": "Thread of Eternity: the mark lasts 6 s (held at 5700 ms)",
+      "kind": "metric_delta",
+      "variant": "thread_lasts_held",
+      "label_suffix": "thread_lasts_held",
+      "quote": "Marked for $d.",
+      "trigger_spell": 582760,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572127,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5700,
+      "game_time": {
+        "after": [
+          5550,
+          5950
+        ]
+      },
+      "gate_spell": 806209,
+      "measure_actor": "dummy",
+      "expire_ms": 500,
+      "learn": [
+        520166
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806209 marks the Discordance target with 572127 (th_apply fixture: Caverns of Time 520166 learned, so Discordance is instant; Speed 35, about 86 ms at 3 yd). 572127 DurationIndex = 6000 ms ($d). Read 5700 ms after the trigger cast starts: without the gate the effect ends about 0 ms after it (reads 0), with the gate about 6000 (+ up to 100 ms of travel) ms (reads 1). The held and gone pair brackets the treatment end in (5700, 6400] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572127,
+      "name": "Thread of Eternity: the mark lasts 6 s (gone at 6400 ms)",
+      "kind": "metric_delta",
+      "variant": "thread_lasts_gone",
+      "label_suffix": "thread_lasts_gone",
+      "quote": "Marked for $d.",
+      "trigger_spell": 582760,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572127,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 6400,
+      "game_time": {
+        "after": [
+          6150,
+          6700
+        ]
+      },
+      "gate_spell": 806209,
+      "measure_actor": "dummy",
+      "expire_ms": 500,
+      "learn": [
+        520166
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806209 marks the Discordance target with 572127 (th_apply fixture: Caverns of Time 520166 learned, so Discordance is instant; Speed 35, about 86 ms at 3 yd). 572127 DurationIndex = 6000 ms ($d). Read 6400 ms after the trigger cast starts: without the gate the effect ends about 0 ms after it (reads 0), with the gate about 6000 (+ up to 100 ms of travel) ms (reads 0). The held and gone pair brackets the treatment end in (5700, 6400] ms; an end outside it fails.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804438,
+      "name": "Singularity Core hit 804437 spell power term: 0.25",
+      "kind": "hit_ratio",
+      "variant": "slope_core_sp",
+      "label_suffix": "slope_core_sp",
+      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "observe_spell": 804437,
+      "cast_power": 1376,
+      "learn": [
+        804437
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.25,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 6,
+        "coefficient": 0.25,
+        "source": "clause of Singularity Core 804438: ${$804437m1+$SP*0.25+$RAP*0.12} (the hit 804437, Arcane); no spell_bonus_data row and BonusMultiplier 0 for 804437; spell power enters the flat only",
+        "held": [
+          "attack_power",
+          "ranged_attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "clause of 804438 (row 276): $SP*0.25 of the 804437 flat; 804437 cast directly at the dummy (precedent slope_discovery 806201), aura 10030 at 1000 and 3000 spell power, ranged attack power held"
+    },
+    {
+      "spell": 804438,
+      "name": "Singularity Core hit 804437 ranged attack power: 0.12 flat + 50 % of the normalized wand roll = 0.22",
+      "kind": "hit_ratio",
+      "variant": "slope_core_rap",
+      "label_suffix": "slope_core_rap",
+      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "observe_spell": 804437,
+      "cast_power": 1376,
+      "learn": [
+        804437
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.22,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            1,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            1,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "ranged_attack_power",
+        "coefficient": 0.22,
+        "source": "clause of 804438: $804437s2% Ranged Weapon Damage (Effect[1] BasePoints 49 + 1 = 50) plus $RAP*0.12 in the flat; the normalized wand roll adds RAP / 14 x 2.8 (ranged wand 5239, inventory type 26, Unit::GetAPMultiplier) = 0.2 per point, times 50 % = 0.10; total 0.22 per point. QA Test 10031 Effect[1] aura 124 at 1000 and 3000 (Barbarian rap_slope precedent)",
+        "held": [
+          "attack_power",
+          "spell_power"
+        ],
+        "school": 6,
+        "done_factor": true
+      },
+      "expected_source": "clause of 804438 (row 276): 0.12 flat + 0.5 x 0.2 weapon roll = 0.22 per ranged attack power point; separates no flat RAP term (0.10), a 100 % percent (0.32) and a flat inside the percent (0.16)"
+    },
+    {
+      "spell": 561357,
+      "name": "Artificer's Wand: first wand attack inside its 1 s window (1 at 2500 ms)",
+      "kind": "metric_delta",
+      "variant": "aw_spacing_1",
+      "label_suffix": "aw_spacing_1",
+      "quote": "Focus to unleash 2 wand attacks dealing Ranged Weapon damage plus ${$m1+0} over $d.",
+      "trigger_spell": 561357,
+      "learn": [
+        804478
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 561064,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "561357 CastingTimeIndex 5 = 2000 ms, aura 227 amplitude 1000, DurationIndex 36 = 1000 ms ($d), AttributesEx5 0x200: attacks of 561064 (Speed 50, 3 yd) at about 2060 and 3060 ms after the cast starts. Read at 2500 ms: 1."
+    },
+    {
+      "spell": 561357,
+      "name": "Artificer's Wand: second wand attack 1 s later (2 at 3500 ms)",
+      "kind": "metric_delta",
+      "variant": "aw_spacing_2",
+      "label_suffix": "aw_spacing_2",
+      "quote": "Focus to unleash 2 wand attacks dealing Ranged Weapon damage plus ${$m1+0} over $d.",
+      "trigger_spell": 561357,
+      "learn": [
+        804478
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 561064,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "As aw_spacing_1, read at 3500 ms: 2 (the second attack 1000 ms after the first, $d = 1000 ms)."
+    },
+    {
+      "spell": 561357,
+      "name": "Artificer's Wand: no third attack (2 at 5500 ms)",
+      "kind": "metric_delta",
+      "variant": "aw_spacing_after",
+      "label_suffix": "aw_spacing_after",
+      "quote": "Focus to unleash 2 wand attacks dealing Ranged Weapon damage plus ${$m1+0} over $d.",
+      "trigger_spell": 561357,
+      "learn": [
+        804478
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 561064,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "As aw_spacing_1, read at 5500 ms: still 2 (2 wand attacks)."
     }
   ],
   "player_observations": [],
