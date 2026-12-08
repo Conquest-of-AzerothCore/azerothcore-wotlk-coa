@@ -33619,6 +33619,61 @@
         ]
       ],
       "observe_source": "Windpelt 806016 (the Air Elemental's autocast damage spell, Nature, family 22 flags[2] 16384) is the pet spell the class mask of Effect[0] covers (the only damage spell of the pet's list with that bit: 300836 Breath of Air and 804022 Blessing of Air carry it too but are a knockback and a haste aura): Effect[0] of 707799 is aura 108 ADD_PCT_MODIFIER misc 0 (damage), class mask word 2 = 16384, +20% (none for the control). Invigoration 680918 is pinned at its cap of 10 stacks on the pet (+3% each, the pet's own hits keep it there), so the read no longer depends on how many melee swings landed before the first Windpelt (at 0 stacks it read 86 / 94 / 103, one stack more 88 / 97 / 106); the smallest non-critical, unresisted Windpelt hit at the cap is 112 / 123 / 134 (86 x 1.30, +10%, +20%), the same three states read on the same first cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804833,
+      "name": "Stormcloak (each attack at you generates 10 Static: Static gained per Add Static cast)",
+      "variant": "static_per_proc",
+      "label_suffix": "static_per_proc",
+      "quote": "and generate 10",
+      "trigger_spell": 804833,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803102
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 5500,
+      "measure_actor": "caster",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 10,
+        "wait_ms": 400,
+        "after_trigger_ms": 500,
+        "triggered": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1535,
+      "ratio_to_metric": {
+        "metric": "spell_cast_count",
+        "fields": {
+          "spell": 804084
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "observe_source": "Stormcloak 804833 aura 42 PROC_TRIGGER_SPELL, EffectTriggerSpell[1] 804084 (ProcChance 50, ProcFlags 1048576 taken damage): each cast of the helper 804084 adds 10 Static 803102 (Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS, MiscValue 10, M-18-9). Static starts at 0 in both phases (set_aura 0 from the start; no other Static source is learned); the after phase casts Stormcloak and then 10 untriggered Light of the Naaru 41394 strikes at the caster 400 ms apart (each a damaging attack, caster health 100000); the judged value is the Static stacks read right after the last strike divided by the increase of the cast count of 804084 over the phase = 10 exactly (10 attacks at 50% give at most 10 procs = the cap of 100 Static and 0 procs only 0.1% of runs, then the base is 0 and the run reads unmeasured). The before phase casts nothing: no Stormcloak, no strike, 0 Static and 0 casts, judged as the Static total itself (0)."
     }
   ],
   "player_observations": [],
