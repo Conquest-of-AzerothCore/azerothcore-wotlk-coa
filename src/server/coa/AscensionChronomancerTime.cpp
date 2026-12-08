@@ -63,6 +63,9 @@ enum TimeSpells : uint32
     SingularityCore = 804438,
     CheatingTimeExtension = 524944,
     FabricOfTimeBuff = 706774,
+    ReverseWound = 801303,
+    ReverseWoundExtension = 804679,
+    Saviour = 706109,
     SpellRangeThirtyYards = 4
 };
 
@@ -326,6 +329,11 @@ public:
             ApplyOvercorrection(player, target, healing, spell->GetScriptHealingIncludingOverheal());
         else if (IsRank(id, Fortify))
             ExtendRecovery(player, target);
+        else if (IsRank(id, ReverseWound))
+        {
+            if (player->HasAura(Saviour))
+                player->CastSpell(target, ReverseWoundExtension, true);
+        }
         else if (IsRank(id, Epoch))
         {
             ApplyEpochAeon(player, target, healing, spell->GetScriptHealingIncludingOverheal());
@@ -451,6 +459,9 @@ void ApplyTimeContracts(SpellInfo* info)
         info->AscensionFlatAfterWeaponPercent = true;
     }
     if (IsRank(info->Id, Fortify))
+        info->Effects[EFFECT_1].Effect = 0;
+    if (IsRank(info->Id, ReverseWound) && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_TRIGGER_SPELL &&
+        info->Effects[EFFECT_1].TriggerSpell == ReverseWoundExtension)
         info->Effects[EFFECT_1].Effect = 0;
     if (info->Id == FabricOfTimeBuff)
         info->ProcCharges = 1;

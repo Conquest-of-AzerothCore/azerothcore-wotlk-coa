@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Reverse Wound extends Accelerated Recovery only with Saviour",
+  "contract": [
+    "Reverse Wound (nine ranks 801303 ... 572628) reads `$?s706109[Extends the duration of Accelerated Recovery by",
+    "$/1000;804679s1 sec.][]` and Saviour 706109 reads \"Reverse Wound now extends the duration of Accelerated",
+    "Recovery by 2 sec\". Every rank's Effect[1] is an unconditional TRIGGER_SPELL 804679 (effect 177, BasePoints",
+    "1999 + 1 = 2000 ms on the chain 800857), so the server extended without the talent (lot H2: 12385 ms with and",
+    "without). Live: 16 Accelerated Recovery windows holding Reverse Wound heals, none longer than the 21.0 s of",
+    "the 980 windows without (mentor M-1e-3, H2-3). The class contract drops that effect and the class hit hook",
+    "casts 804679 on the healed unit only when the caster has Saviour (class ADR 0010). Accelerated Recovery",
+    "501777 (15000 ms) is cast on self, Reverse Wound (2500 ms cast) 1600 ms later and the remaining duration read",
+    "3000 ms after that: 10400 ms expected without Saviour, 12400 ms with it. A third arm keeps Constant Recovery",
+    "555729's Recovering 680843 on the Reverse Wound heal."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000,
+      "label": "Let spawn AI and level scaling settle"
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 501777
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 572628
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Saviour is not known yet",
+      "actor": "chrono",
+      "metric": "knows_spell",
+      "spell": 706109,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 501777,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "chrono",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 501777
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 572628
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: global cooldown free before phase 1",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 501777,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 501777,
+      "target": "chrono",
+      "label": "Accelerated Recovery on self (without Saviour)"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 572628,
+      "target": "chrono",
+      "label": "Reverse Wound Rank 9 on self (without Saviour)"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Reverse Wound healed (without Saviour)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 572628,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: without Saviour Reverse Wound does not extend Accelerated Recovery",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 501777,
+      "caster": "chrono",
+      "min": 9900,
+      "max": 10900
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 706109
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Saviour is known",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 706109,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 501777,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "chrono",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 501777
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 572628
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: global cooldown free before phase 2",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 501777,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 501777,
+      "target": "chrono",
+      "label": "Accelerated Recovery on self (with Saviour)"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 572628,
+      "target": "chrono",
+      "label": "Reverse Wound Rank 9 on self (with Saviour)"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Reverse Wound healed (with Saviour)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 572628,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with Saviour Reverse Wound extends Accelerated Recovery by 2000 ms",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 501777,
+      "caster": "chrono",
+      "min": 11900,
+      "max": 12900
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 555729
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 680843,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 501777,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "chrono",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 501777
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 572628
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: global cooldown free before phase 3",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 501777,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 501777,
+      "target": "chrono",
+      "label": "Accelerated Recovery on self (with Saviour and Constant Recovery)"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 572628,
+      "target": "chrono",
+      "label": "Reverse Wound Rank 9 on self (with Saviour and Constant Recovery)"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Reverse Wound healed (with Saviour and Constant Recovery)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 572628,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "Constant Recovery still grants Recovering from the Reverse Wound heal",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 680843,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Saviour's extension still applies beside Constant Recovery",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 501777,
+      "caster": "chrono",
+      "min": 11900,
+      "max": 12900
+    }
+  ]
+}
