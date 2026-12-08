@@ -184,6 +184,7 @@ namespace
         bool finalKilled = false;
         uint32 champions = 0;           // Mythic Champions killed
         uint32 deaths = 0;
+        uint32 deathPenaltyMs = 0;
         uint32 championsPlaced = 0;
         uint32 championsRequired = 0;
         BrickCause brick = BrickCause::NONE;
@@ -280,16 +281,16 @@ namespace
         player->SendDirectMessage(&data);
     }
 
-    uint32 DeathPenaltyMs()
+    uint32 DeathPenaltySeconds()
     {
-        return sConfigMgr->GetOption<uint32>("MythicPlus.DeathPenaltySeconds", 5) * IN_MILLISECONDS;
+        return sConfigMgr->GetOption<uint32>("MythicPlus.DeathPenaltySeconds", 5);
     }
 
     void SendDeaths(Player* player, Run const& run)
     {
         WorldPacket packet;
         ChatHandler::BuildChatPacket(packet, CHAT_MSG_WHISPER, LANG_ADDON, player, player,
-            Acore::StringFormat("COAMythic\tDEATHS\t{}\t{}", run.deaths, run.deaths * DeathPenaltyMs() / IN_MILLISECONDS));
+            Acore::StringFormat("COAMythic\tDEATHS\t{}\t{}", run.deaths, run.deathPenaltyMs / IN_MILLISECONDS));
         player->SendDirectMessage(&packet);
     }
 
@@ -1577,9 +1578,9 @@ class coa_mythic_plus_player : public PlayerScript
 public:
     coa_mythic_plus_player() : PlayerScript("coa_mythic_plus_player",
         { PLAYERHOOK_ON_PLAYER_RESURRECT, PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_MAP_CHANGED,
-          PLAYERHOOK_ON_PLAYER_JUST_DIED, PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT }) { }
+          PLAYERHOOK_ON_PLAYER_DEATH_STATE_ENTERED, PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT }) { }
 
-    void OnPlayerJustDied(Player* player) override
+    void OnPlayerDeathStateEntered(Player* player) override
     {
         Map* map = player->FindMap();
         if (!Enabled() || !map || !map->IsDungeon() || map->IsRaid())
@@ -1589,7 +1590,9 @@ public:
         if (!run || run->state != STATE_RUNNING)
             return;
         ++run->deaths;
-        run->elapsedMs += DeathPenaltyMs();
+        uint32 const penaltyMs = DeathPenaltySeconds() * IN_MILLISECONDS;
+        run->elapsedMs += penaltyMs;
+        run->deathPenaltyMs += penaltyMs;
         ForEachPlayer(map, [run](Player* p)
         {
             SendTimer(p, *run);
@@ -3181,6 +3184,7 @@ public:
             { "wings",    HandleWings,    SEC_ADMINISTRATOR, Console::Yes },
             { "setbest",  HandleSetBest,  SEC_ADMINISTRATOR, Console::Yes },
             { "elapsed",  HandleElapsed,  SEC_ADMINISTRATOR, Console::Yes },
+            { "deathpenalty", HandleDeathPenalty, SEC_ADMINISTRATOR, Console::Yes },
         };
         static ChatCommandTable commandTable =
         {
@@ -3328,6 +3332,19 @@ public:
             return false;
         CharacterDatabase.DirectExecute("REPLACE INTO coa_mythic_best (guid, level) VALUES ({}, {})", target->GetGUID().GetCounter(), level);
         handler->PSendSysMessage("Highest Mythic Level Completed of {}: {}", target->GetName(), level);
+        return true;
+    }
+
+    static bool HandleDeathPenalty(ChatHandler* handler, Optional<uint32> expected)
+    {
+        uint32 const seconds = DeathPenaltySeconds();
+        if (expected && *expected != seconds)
+        {
+            handler->SendErrorMessage("MythicPlus.DeathPenaltySeconds is {}; expected {}.", seconds, *expected);
+            return false;
+        }
+
+        handler->PSendSysMessage("MythicPlus.DeathPenaltySeconds is {}.", seconds);
         return true;
     }
 

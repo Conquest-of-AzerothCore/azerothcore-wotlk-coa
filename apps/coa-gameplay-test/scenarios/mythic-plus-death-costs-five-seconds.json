@@ -26,6 +26,11 @@
   "steps": [
     {
       "action": "console",
+      "label": "PREREQUISITE: MythicPlus.DeathPenaltySeconds is 5",
+      "command": "mythic deathpenalty 5"
+    },
+    {
+      "action": "console",
       "label": "SETUP: Mythic+ released up to +40",
       "command": "mythic stage 4",
       "restore": "mythic stage"
@@ -159,6 +164,26 @@
       "from": "hero",
       "text": "COAMythic\tDEATHS\t1\t5",
       "equals": 2,
+      "within_ms": 1500
+    },
+    {
+      "action": "console",
+      "label": "SETUP: Revive the hero for a second death",
+      "command": "revive Deathcount"
+    },
+    {
+      "action": "die",
+      "label": "The same hero dies again during the run",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "The tracker counts each death once and reports the accumulated time lost",
+      "actor": "hero",
+      "metric": "whispers_received",
+      "from": "hero",
+      "text": "COAMythic\tDEATHS\t2\t10",
+      "equals": 1,
       "within_ms": 1500
     }
   ]

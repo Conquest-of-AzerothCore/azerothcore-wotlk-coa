@@ -12891,9 +12891,13 @@ void Unit::SendSpeedToController(UnitMoveType mtype, Player* target) const
 
 void Unit::setDeathState(DeathState s, bool despawn)
 {
+    Player* dyingPlayer = (s == DeathState::JustDied || s == DeathState::Corpse) && IsAlive() ? ToPlayer() : nullptr;
     // death state needs to be updated before RemoveAllAurasOnDeath() calls HandleChannelDeathItem(..) so that
     // it can be used to check creation of death items (such as soul shards).
     m_deathState = s;
+
+    if (dyingPlayer)
+        sScriptMgr->OnPlayerDeathStateEntered(dyingPlayer);
 
     if (s != DeathState::Alive && s != DeathState::JustRespawned)
     {

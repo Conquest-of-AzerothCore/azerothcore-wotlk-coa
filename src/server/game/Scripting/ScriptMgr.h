@@ -320,6 +320,7 @@ public: /* AchievementCriteriaScript */
 
 public: /* PlayerScript */
     void OnPlayerJustDied(Player* player);
+    void OnPlayerDeathStateEntered(Player* player);
     void OnPlayerCalculateTalentsPoints(Player const* player, uint32& talentPointsForLevel);
     void OnPlayerReleasedGhost(Player* player);
     void OnPlayerSendInitialPacketsBeforeAddToMap(Player* player, WorldPacket& data);
