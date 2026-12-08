@@ -24,8 +24,13 @@
   {
     "spell": 92119,
     "clause": "Teaches you Aeon of Resilience.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92119 behaviour_metric_delta teaches"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p7"
   },
   {
     "spell": 92119,
@@ -47,9 +52,13 @@
     "spell": 92119,
     "clause": "@ext:Shares a cooldown with other Aeon spells.:ext@",
     "labels": [
-      "92119 effect_value #2"
+      "806291 behaviour_metric_delta shared_cooldown",
+      "806291 behaviour_metric_delta shared_refused"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p3"
   },
   {
     "spell": 92120,
@@ -61,14 +70,24 @@
   {
     "spell": 92120,
     "clause": "Wand of Time now generates an Echo Fragment, which can be used to unleash Distortion and Continuum spells.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92120 behaviour_metric_delta wand_gain"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 92120,
     "clause": "Decomposition is now a Distortion spell, dealing increased damage based on how many Echo Fragments you have.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92120 behaviour_metric_delta decomposition_consumes"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 300873,
@@ -166,10 +185,12 @@
     "spell": 582760,
     "clause": "Blast an enemy and up to ${$x1-1} nearby enemies for ${$m1+0+$SP*0.250505} Chromatic Damage.",
     "labels": [
-      "582760 effect_value #0",
-      "582760 effect_value e0 #1"
+      "582760 discordance_targets behaviour_fixed_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 582760,
@@ -235,8 +256,13 @@
   {
     "spell": 520042,
     "clause": "Your Accelerated Recovery now also applies to a nearby target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520042 behaviour_metric_delta spread"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p7"
   },
   {
     "spell": 520043,
@@ -335,14 +361,25 @@
   {
     "spell": 520707,
     "clause": "This spell is guaranteed to critically strike against Undead and Demons.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520707 behaviour_crit_rate undead_crit",
+      "520707 behaviour_crit_rate demon_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 520707,
     "clause": "$?s524965[\r\n\r\nGenerates 1 Echo Fragment.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92120 behaviour_metric_delta wand_gain"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 520188,
@@ -501,25 +538,37 @@
   {
     "spell": 524853,
     "clause": "Distortion Spell",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "524853 behaviour_metric_delta arc_consumes"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 524853,
     "clause": "Create a timestorm around an enemy that causes them and up to $i nearby enemies to take ${($d*1000/$T1)*($m1+0+$SP*0.12)} Arcane damage,",
     "labels": [
-      "524853 effect_value #0",
-      "524853 effect_value #1"
+      "524853 arc_targets behaviour_fixed_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 524853,
     "clause": "repeating over $d.",
     "labels": [
-      "524853 aura_duration_ms #2"
+      "524853 behaviour_metric_delta arc_duration_1",
+      "524853 behaviour_metric_delta arc_duration_3",
+      "524853 behaviour_metric_delta arc_duration_5"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 524853,
@@ -1531,10 +1580,12 @@
     "spell": 706098,
     "clause": "When you cast Epoch, you now cast its highest known rank at $s1% efficiency on up to $542725i other allies affected by Accelerated Recovery.",
     "labels": [
-      "706098 effect_value e0 #0",
-      "706098 effect_value #1"
+      "706098 behaviour_metric_delta copies"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p8"
   },
   {
     "spell": 706099,
@@ -1890,8 +1941,15 @@
   {
     "spell": 802597,
     "clause": "$?s92120[ \r\n\r\nDamage increased by $804455s1% for each Echo Fragment consumed.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802597 behaviour_metric_delta decomp_fragments_1",
+      "802597 behaviour_metric_delta decomp_fragments_3",
+      "802597 behaviour_metric_delta decomp_fragments_5"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 802597,
@@ -1936,14 +1994,25 @@
   {
     "spell": 504575,
     "clause": "stacking 5 times.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804488 behaviour_metric_delta stacks_after_5"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p2"
   },
   {
     "spell": 504575,
     "clause": "Upon spending the 5th stack, all stacks are consumed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804488 behaviour_metric_delta stacks_after_6",
+      "804488 behaviour_metric_delta stacks_after_7"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p2"
   },
   {
     "spell": 801271,
@@ -2175,8 +2244,13 @@
   {
     "spell": 804435,
     "clause": "Continuum Spell",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804435 behaviour_metric_delta flux_consumes"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 804435,
@@ -2197,14 +2271,24 @@
   {
     "spell": 804435,
     "clause": "Can only have 1 Continuum spell active at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804435 behaviour_exclusivity"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17"
   },
   {
     "spell": 804436,
     "clause": "Continuum Spell",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804436 behaviour_exclusivity"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17"
   },
   {
     "spell": 804436,
@@ -2225,14 +2309,24 @@
   {
     "spell": 804436,
     "clause": "Can only have 1 Continuum spell active at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804436 behaviour_exclusivity"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17"
   },
   {
     "spell": 804438,
     "clause": "Continuum Spell",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804438 behaviour_metric_delta singularity_consumes"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 804438,
@@ -2247,8 +2341,13 @@
   {
     "spell": 804438,
     "clause": "Can only have 1 Continuum spell active at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804438 behaviour_exclusivity"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17"
   },
   {
     "spell": 804441,
@@ -2337,8 +2436,13 @@
   {
     "spell": 804478,
     "clause": "Transforms your Unmake into Artificer's Wand.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804478 behaviour_metric_delta transform"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 804478,
@@ -2352,8 +2456,13 @@
   {
     "spell": 804478,
     "clause": "Generates 1 Echo Fragment.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "561357 behaviour_metric_delta artificer_gain"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 804490,
@@ -2433,8 +2542,13 @@
   {
     "spell": 572417,
     "clause": "Distortion Spell",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572417 behaviour_metric_delta shatter_consumes"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 572417,
@@ -2549,8 +2663,13 @@
   {
     "spell": 806203,
     "clause": "Continuum Spell",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806203 behaviour_metric_delta paradox_consumes"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17"
   },
   {
     "spell": 806203,
@@ -2572,8 +2691,13 @@
   {
     "spell": 806203,
     "clause": "Can only have 1 Continuum spell active at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806203 behaviour_exclusivity"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17"
   },
   {
     "spell": 806204,
@@ -2711,9 +2835,14 @@
     "spell": 806290,
     "clause": "@ext:Shares a cooldown with other Aeon spells. Healing done by this ability cannot critically hit.:ext@",
     "labels": [
-      "806290 effect_value #3"
+      "806290 behaviour_metric_delta shared_cooldown",
+      "806290 behaviour_metric_delta shared_refused",
+      "806290 behaviour_metric_delta renewal_no_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p6"
   },
   {
     "spell": 806292,
@@ -2747,9 +2876,13 @@
     "spell": 806292,
     "clause": "@ext:Shares a cooldown with other Aeon spells.:ext@",
     "labels": [
-      "806292 effect_value #4"
+      "806292 behaviour_metric_delta shared_cooldown",
+      "806292 behaviour_metric_delta shared_refused"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p3"
   },
   {
     "spell": 806293,
@@ -2772,16 +2905,25 @@
   {
     "spell": 806293,
     "clause": "and Epoch now deals 100% of its healing done as damage to a nearby enemy.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806293 behaviour_metric_delta copy_damaged"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p4"
   },
   {
     "spell": 806293,
     "clause": "@ext:Shares a cooldown with other Aeon spells.:ext@",
     "labels": [
-      "806293 effect_value #2"
+      "806293 behaviour_metric_delta shared_cooldown",
+      "806293 behaviour_metric_delta shared_refused"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p3"
   },
   {
     "spell": 806296,
@@ -2979,8 +3121,14 @@
   {
     "spell": 806338,
     "clause": "Casting Epoch now grants you Endless Sands.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806338 behaviour_metric_delta epoch_grant_1",
+      "806338 behaviour_metric_delta epoch_grant_2"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p1"
   },
   {
     "spell": 806338,
@@ -3017,9 +3165,12 @@
     "spell": 807036,
     "clause": "Every $t1 sec, your next ability is guaranteed to critically strike.",
     "labels": [
-      "807036 aura_amplitude_ms #0"
+      "807036 behaviour_metric_delta tick_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p9"
   },
   {
     "spell": 807309,
