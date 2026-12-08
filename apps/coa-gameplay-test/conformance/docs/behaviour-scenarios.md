@@ -776,6 +776,13 @@ leaves the run; the contract names them and the model and judge are unchanged. T
 (2000 ms cast, `charge_at_cast_end`) with `unlearn: [75]`, as Auto Shot 75 grants +33% ranged attack speed while it is
 known (`AscensionAutoShotHaste.cpp`), which shortens the ranged-slot cast and moves the charge spend earlier.
 
+Two more opt-in fields (ADR 1639, provisional) serve a charged spell that needs a place or a target state.
+`location` (the `metric_delta` `location` shape) starts the scenario there; `phase_auras` (`[spell, stacks, on, by]`)
+sets each aura right before every cast, the over-cast attempt included. Absent, both leave the scenario, model and
+judge unchanged. Stormbringer: Stormbreaker 705669, a hostile dispel refused in the Northshire sanctuary, casts in
+Elwynn with Arcane Intellect 1459 and Prayer of Fortitude 21562 on the dummy and spell penetration 823764 on the
+caster (3 charges, 15000 ms from SpellChargesCategory 40; the tooltip says 12 sec).
+
 ### Cast-gate scenarios (`behaviour_cast_gate`, `kind: "cast_gate"`)
 
 Some tooltips state a castability condition on the *target*'s own health, rather than a magnitude or a count:
@@ -1668,6 +1675,9 @@ each cast of `cast_spell` at it, and the verdict counts the buffs it lost (the m
 Magic Feeder 705546: Leyfeed 520269 takes 2 of Arcane Intellect 1459, Prayer of Fortitude 21562 and Mark of the
 Wild 1126 per cast without the talent and all 3 with it, a no-cast arm none. Leyfeed is a binary spell (a resist
 removes the whole cast), so both cast arms carry spell penetration 823764.
+
+`location` (ADR 1639, provisional; the `metric_delta` `location` shape) starts the scenario there, for a hostile
+dispel the Northshire sanctuary refuses; the steps, model and judge are unchanged.
 
 ### Threat-tick periods
 
@@ -2749,7 +2759,8 @@ every module imports, names its kind and has a test file); its page is `docs/kin
 - [`disease_copy`](kinds/disease_copy.md): a disease copied by a snapshot ability, its amount and duration kept against
   a fresh cast after a spell power raise (ADR 0622)
 - [`effectiveness_delta`](kinds/effectiveness_delta.md): an effect cast without and with the modifier that raises its
-  effectiveness (ADR 0601; a slow read as the run speed rate, ADR 1160, provisional)
+  effectiveness (ADR 0601; a slow read as the run speed rate, ADR 1160, provisional; armor, haste and spell crit
+  reads, ADR 1636, provisional)
 - [`energize_range`](kinds/energize_range.md): an energize amount range read from single-event intervals (ADR 0549)
 - [`extra_strikes`](kinds/extra_strikes.md): the strikes an off-hand proc adds, counted per proc against a control
   without the talent (ADR 0693, provisional)
@@ -2966,6 +2977,9 @@ Options with a module:
   `Unit::RewardRage` formula from the phase's melee damage and landed hits, 1 without the passive (ADR 1523)
 - [`select_ally`](metric_delta_options/select_ally.md): the caster selects an ally player right before every trigger
   cast, for a spell that reads the caster's selection (ADR 1526, provisional)
+- [`ally_accepts_summon`](metric_delta_options/ally_accepts_summon.md): a grouped ally answers a summon with
+  `CMSG_SUMMON_RESPONSE` accept, in the control phase with none pending and after the trigger cast once a
+  `summon_pending` read is 1, else unmeasured (ADR 1634, provisional)
 - [`stop_shooting_after_ms`](metric_delta_options/stop_shooting_after_ms.md): the caster moved out of range a set
   time after an auto-repeat shot, its hits read so no shot fires after the move (ADR 1005)
 - [`ally_arm`](metric_delta_options/ally_arm.md): grouped ally players to read or target, their health and casts at

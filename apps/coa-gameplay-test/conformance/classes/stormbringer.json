@@ -3,6 +3,16 @@
   "name": "Stormbringer",
   "race": 1,
   "level": 60,
+  "missile_wait_at_dummy": true,
+  "per_tick_count_products": [
+    {
+      "spell": 707058,
+      "effect": 0,
+      "ticks_spell": 560336,
+      "ticks_effect": 0,
+      "reason": "Shock 504634 shows ${($560336d*1000/$560336T1)*($707058m1)}%: the 10% per tick of 707058 effect 0 (aura 354, BasePoints 9) times the ticks of the Shock DoT 560336 effect 0 (SPELL_AURA_PERIODIC_DAMAGE, amplitude 500 ms over its duration: 2 ticks) = 20. The probe reads 707058 effect 0 once (10) and the judge divides the token by the tick count (lot C gap 5, claim 337)."
+    }
+  ],
   "weapon": {
     "item": 2535,
     "slot": 15,
@@ -2440,6 +2450,84 @@
       "recharge_ms": 10000,
       "target": "dummy",
       "observe_source": "Gale 570141 tooltip 3 Charges, 10 sec recharge: three real casts at the dummy leave 2, 1, 0 charges, a fourth is refused, no charge is back before 10000 ms and one is back by 10000 ms (5% band)."
+    },
+    {
+      "spell": 705669,
+      "name": "Stormbreaker (3 charges, recharge 15000 ms: SpellChargesCategory 40; the tooltip says 12 sec)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges,",
+      "max_charges": 3,
+      "recharge_ms": 15000,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "location": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          21562,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "observe_source": "Stormbreaker 705669 is a hostile dispel: in Elwynn (the Northshire sanctuary refuses it 86) with Arcane Intellect 1459 and Prayer of Fortitude 21562 (Dispel 1, magic) set on the dummy and the spell penetration aura 823764 on the caster before each cast, three real casts leave 2, 1, 0 charges, a fourth is refused, no charge is back before 15000 ms and one is back by 15000 ms (5% band). SpellCharges 705669 -> category 40 (MaxCharges 3, RecoveryTime 15000); live log 2026-08-31-18.59.52: the next cast 15.08 s after the first. The tooltip's 12 sec is a text-align point (lot X claim 190)."
+    },
+    {
+      "spell": 807233,
+      "name": "Predictable Weather (only the first Storm Alert after the talent is instant: a later one within 30 sec is not)",
+      "kind": "metric_delta",
+      "variant": "second_not_instant",
+      "label_suffix": "second_not_instant",
+      "quote": "Every 30 sec, your next Storm Alert or Torrential Wrath is instant cast.",
+      "trigger_spell": 707905,
+      "gate_spell": 807233,
+      "setup_only_after": true,
+      "setup_casts": [
+        707905
+      ],
+      "setup_wait_ms": 2200,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 707905
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 1200,
+      "phase_since": true,
+      "observe_source": "Storm Alert 707905 has a 1800 ms cast (CastingTimeIndex 23) and a 1500 ms global cooldown. With Predictable Weather 807233 known throughout (EffectApplyAuraName 23, amplitude 30000), the first Storm Alert goes off within 600 ms (spell_go_count +1); in the second phase a setup Storm Alert (cast to its end, 2200 ms) and then the judged one, whose count starts right before it (phase_since), has not gone off 600 ms later (+0). Lot X held entry e14b; closes lot X gap 3."
     },
     {
       "spell": 572399,
@@ -5819,6 +5907,42 @@
       "select_ally": "ally"
     },
     {
+      "spell": 804724,
+      "name": "Windride (the ally who accepts arrives at the caster)",
+      "kind": "metric_delta",
+      "variant": "summon_arrival",
+      "label_suffix": "summon_arrival",
+      "quote": "You call upon the wind to bring a friendly party or raid member to your location.",
+      "trigger_spell": 804724,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 30.0,
+      "expected": 0.0,
+      "tolerance": 0.5,
+      "after_at_least": 0.0,
+      "after_at_most": 2.0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Windride 804724 (CastingTimeIndex 6 = 5000 ms, RangeIndex 1) Effect[0] SPELL_EFFECT_SUMMON_PLAYER: the spell sets the summon point at the caster's own position (Spell::EffectSummonPlayer, m_caster->GetPosition). The grouped ally stands 30 yd away along x (ally_offsets) and answers CMSG_SUMMON_RESPONSE accept in both phases: with no cast it stays 30 yd away; 6000 ms after a real cast (the summon read pending first) it arrives at the caster, read 2000 ms after the answer at most 2 yd away. Closes gap G-U-4.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 30
+      },
+      "select_ally": "ally",
+      "ally_accepts_summon": {
+        "ally": "ally",
+        "after_ms": 6000
+      }
+    },
+    {
       "spell": 806433,
       "name": "Aerodynamics (does not stack with Battle Screech 705070: the strongest applies)",
       "kind": "metric_delta",
@@ -6912,6 +7036,30 @@
       "observe_source": "Spellstorm Mastery 705659 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) BasePoints 14 + 1 = +15% on the Aegis family (flag 8, also Whirlwind Aegis 680594: Effect[0] aura 22 MOD_RESISTANCE armor, BasePoints 559 + 1 = 560 = $m1): the armor gain 500 ms after a real cast with the talent learned is 560 x 1.15 = 644. Observed with Shocking Aegis (680316 crit +5, p24): the same talents read gains of 5 and 6, the pct modifier truncated to a whole number (5.75, 6.5), so the Shocking Aegis crit cannot show them."
     },
     {
+      "spell": 705659,
+      "name": "Spellstorm Mastery (Aegis effectiveness +15%: Whirlwind Aegis armor without and with the talent)",
+      "kind": "effectiveness_delta",
+      "variant": "aegis_effectiveness",
+      "label_suffix": "aegis_effectiveness",
+      "quote": "Increases the effectiveness of your Aegis spells by $s1%.",
+      "trigger_spell": 680594,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 560,
+      "expected": 644,
+      "expected_gain": 84,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "gate_spell": 705659,
+      "cast_power": 1535,
+      "observe_source": "Spellstorm Mastery 705659 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) +15% on the Aegis family (Whirlwind Aegis 680594 Effect[0] aura 22 MOD_RESISTANCE armor, $m1 = 560). A real Whirlwind Aegis cast without the talent, the talent learned, a second real cast past the 1500 ms global cooldown (StartRecoveryTime 1500; expire_ms 1500): the second cast refreshes the aura and recalculates its amount with the caster's modifiers (Aura::ModStackAmount -> SetStackAmount -> CalculateAmount). Armor gain between the two reads 560 x 0.15 = 84; the first read is at least the 560 of the untalented aura. T-4b: the clause word 'effectiveness' promises this learned-contrast armor read (effectiveness_armor)."
+    },
+    {
       "spell": 705660,
       "name": "Spellstorm Mastery (Aegis effectiveness +30%: Whirlwind Aegis armor 560 -> 728)",
       "kind": "metric_delta",
@@ -6934,6 +7082,30 @@
       "gate_spell": 705660,
       "cast_power": 1535,
       "observe_source": "Spellstorm Mastery 705660 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) BasePoints 29 + 1 = +30% on the Aegis family (flag 8, also Whirlwind Aegis 680594: Effect[0] aura 22 MOD_RESISTANCE armor, BasePoints 559 + 1 = 560 = $m1): the armor gain 500 ms after a real cast with the talent learned is 560 x 1.3 = 728. Observed with Shocking Aegis (680316 crit +5, p24): the same talents read gains of 5 and 6, the pct modifier truncated to a whole number (5.75, 6.5), so the Shocking Aegis crit cannot show them."
+    },
+    {
+      "spell": 705660,
+      "name": "Spellstorm Mastery (Aegis effectiveness +30%: Whirlwind Aegis armor without and with the talent)",
+      "kind": "effectiveness_delta",
+      "variant": "aegis_effectiveness",
+      "label_suffix": "aegis_effectiveness",
+      "quote": "Increases the effectiveness of your Aegis spells by $s1%.",
+      "trigger_spell": 680594,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 560,
+      "expected": 728,
+      "expected_gain": 168,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "gate_spell": 705660,
+      "cast_power": 1535,
+      "observe_source": "Spellstorm Mastery 705660 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) +30% on the Aegis family (Whirlwind Aegis 680594 Effect[0] aura 22 MOD_RESISTANCE armor, $m1 = 560). A real Whirlwind Aegis cast without the talent, the talent learned, a second real cast past the 1500 ms global cooldown (StartRecoveryTime 1500; expire_ms 1500): the second cast refreshes the aura and recalculates its amount with the caster's modifiers (Aura::ModStackAmount -> SetStackAmount -> CalculateAmount). Armor gain between the two reads 560 x 0.3 = 168; the first read is at least the 560 of the untalented aura. T-4b: the clause word 'effectiveness' promises this learned-contrast armor read (effectiveness_armor)."
     },
     {
       "spell": 504634,

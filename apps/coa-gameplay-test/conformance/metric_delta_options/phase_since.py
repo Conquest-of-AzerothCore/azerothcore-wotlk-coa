@@ -17,8 +17,6 @@ def check(spec, since):
     if not spec.cast_in_before or spec.trigger_only_after or spec.attack_swings or spec.trigger_item is not None:
         raise ValueError(f'{spec.spell} phase_since reads each phase from its own trigger cast, so both phases cast '
                          f'the trigger spell')
-    if spec.trigger_spell in spec.setup_casts:
-        raise ValueError(f'{spec.spell} phase_since finds each phase by its trigger cast, which a setup cast repeats')
     combined = [name for name, _ in spec.options if name in SUMMED]
     if combined:
         raise ValueError(f'{spec.spell} phase_since cannot difference a summed or windowed reading ({combined})')
@@ -52,8 +50,13 @@ def fixtures(class_file: dict, spec, since: bool, scenario: dict):
              if step.get('action') == 'cast' and step.get('actor') == CASTER
              and step.get('spell') == spec.trigger_spell]
     before_read = scenario['steps'].index(reads['before'][False])
-    anchors = {'before': next(index for index in casts if index < before_read),
-               'after': next(index for index in casts if index > before_read)}
+    if spec.trigger_spell in spec.setup_casts:
+        after_read = scenario['steps'].index(reads['after'][False])
+        anchors = {'before': max(index for index in casts if index < before_read),
+                   'after': max(index for index in casts if before_read < index < after_read)}
+    else:
+        anchors = {'before': next(index for index in casts if index < before_read),
+                   'after': next(index for index in casts if index > before_read)}
     inserted = {anchors[phase]: [snapshot_step(read, snapshot_name(spec, phase, base))
                                  for base, read in reads[phase].items() if read is not None]
                 for phase in PHASES}
@@ -69,3 +72,6 @@ def fixtures(class_file: dict, spec, since: bool, scenario: dict):
     scenario['contract'] += (' Each judged reading counts only its own phase: the read (and its ratio base) is '
                              'snapshot right before the phase\'s trigger cast and judged relative to it, so a '
                              'cumulative event total of the before phase does not enter the after reading.')
+    if spec.trigger_spell in spec.setup_casts:
+        scenario['contract'] += (f' A setup cast repeats the trigger {spec.trigger_spell}, so each phase starts at its '
+                                 f'last trigger cast before its reading and the setup cast\'s own events stay out.')

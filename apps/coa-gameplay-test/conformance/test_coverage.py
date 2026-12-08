@@ -2514,6 +2514,18 @@ class ManaRegenPromiseTest(unittest.TestCase):
     def test_an_unpromised_clause_stays_data(self):
         self.assertEqual(self.evidence('Increases your Spirit by $s1%.'), [DATA])
 
+    def test_mana_restored_every_period_promises_the_regeneration_read(self):
+        label = '503323 behaviour_metric_delta regen_ally'
+        own = judged(label, BEHAVIOUR_METRIC_DELTA, 'mana_regen', contrast=OWN_CAST_CONTRAST)
+        for words in ('Call upon the power of the wind to empower an allied player, restoring $s1 mana every 5 '
+                      'seconds for $d.', 'restores 33 mana every 5 sec.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], [own])[0], [BEHAVIOUR])
+        for words in ('Restores $s1 mana.', 'restoring $s1 health every 5 seconds for $d.',
+                      'Your heals restore mana to the target.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], [own])[0], [DATA])
+
 
 class SummonPendingEvidenceTest(unittest.TestCase):
     def test_summon_pending_is_registered_as_event_evidence(self):
