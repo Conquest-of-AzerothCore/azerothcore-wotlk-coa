@@ -14197,6 +14197,76 @@
     },
     {
       "spell": 510236,
+      "name": "Fray Magic: the silence 510237 is held 3500 ms after the interrupt",
+      "kind": "metric_delta",
+      "variant": "silence_held",
+      "label_suffix": "silence_held",
+      "quote": "Successfully interrupting an enemy will additionally silence them for $510237d.",
+      "trigger_spell": 510236,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 510237
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, Mechanic 26. 510237 Frayed (Effect[0] SPELL_AURA_MOD_SILENCE, DurationIndex 35 = 4000 ms, $510237d) is cast by chronomancer_control_effects on the unit a Fray Magic cast actually interrupted (class ADR 0024). The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) right before the cast (target_casts_before). 510237 is on the dummy 3500 ms after the instant cast.",
+      "target_casts_before": [
+        12051
+      ]
+    },
+    {
+      "spell": 510236,
+      "name": "Fray Magic: the silence 510237 is gone 4500 ms after the interrupt",
+      "kind": "metric_delta",
+      "variant": "silence_gone",
+      "label_suffix": "silence_gone",
+      "quote": "Successfully interrupting an enemy will additionally silence them for $510237d.",
+      "trigger_spell": 510236,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 510237
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "510236 Effect[0] SPELL_EFFECT_INTERRUPT_CAST (68) at the enemy target, Mechanic 26. 510237 Frayed (Effect[0] SPELL_AURA_MOD_SILENCE, DurationIndex 35 = 4000 ms, $510237d) is cast by chronomancer_control_effects on the unit a Fray Magic cast actually interrupted (class ADR 0024). The dummy channels Evocation 12051 (Arcane, interruptible, 8 s) right before the cast (target_casts_before). 510237 is gone 4500 ms after the instant cast, past its 4000 ms duration.",
+      "target_casts_before": [
+        12051
+      ]
+    },
+    {
+      "spell": 510236,
       "name": "Fray Magic: no silence without an interrupt",
       "kind": "metric_delta",
       "variant": "silence_none",
@@ -14259,7 +14329,7 @@
     },
     {
       "spell": 520855,
-      "name": "Mass Babify: the aura on an enemy player is present at 7000 ms",
+      "name": "Mass Babify: 8 sec versus players (held 7500 ms, gone 8500 ms into the aura)",
       "kind": "metric_delta",
       "variant": "player_held",
       "label_suffix": "player_held",
@@ -14279,20 +14349,31 @@
       ],
       "metric": "aura",
       "fields": {
-        "spell": 520855
+        "spell": 520855,
+        "caster": "caster"
       },
       "before_expected": 0,
       "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 7000,
+      "wait_ms": 8500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "520855 Mass Babify: Effect[0] MOD_STUN, Effect[1] TRANSFORM 26365, Effect[2] PERIODIC_TRIGGER_SPELL 801260 every 1000 ms (HEAL_PCT BasePoints 2 + 1 = 3 %), TargetA TARGET_SRC_CASTER, TargetB TARGET_UNIT_SRC_AREA_ENEMY, DurationIndex 64 = 40000 ms, CastingTimeIndex 4 = 1000 ms. Versus an enemy player the text says 8 sec: the aura is present 7000 ms after the cast.",
+      "observe_source": "520855 Mass Babify: DurationIndex 64 = 40000 ms ($d), Effect[0] MOD_STUN Mechanic 17, TargetB TARGET_UNIT_SRC_AREA_ENEMY, CastingTimeIndex 4 = 1000 ms. The tooltip states 8 sec against players: a PvP-flagged orc enemy player next to the caster. The aura lands at the end of the 1000 ms cast, so a read 8500 ms after the cast command is 7500 ms into the aura and the expiry read 8500 ms into it. chronomancer_control_effects caps 520855 at 8000 ms on a player before diminishing returns (class ADR 0025); before it the engine's 10000 ms player limit applied (lane LC step 1: held 9500, gone 10500 ms into the aura).",
       "enemy_player_race": 2,
       "gate_timing": "start",
       "trigger_only_after": true,
-      "expiry_wait_ms": 1800,
-      "after_expiry_expected": 0
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          8200,
+          8800
+        ],
+        "expired": [
+          9300,
+          9900
+        ]
+      },
+      "tolerance": 0
     },
     {
       "spell": 520855,
@@ -14576,6 +14657,52 @@
       "select_dummy": true
     },
     {
+      "spell": 804461,
+      "name": "Babify: 8 sec versus players (held 7500 ms, gone 8500 ms into the aura)",
+      "kind": "metric_delta",
+      "variant": "player_held",
+      "label_suffix": "player_held",
+      "quote": "Transform the enemy into a baby, preventing it from acting for $520499d (8 sec vs players), damage dealt will interrupt this effect.",
+      "trigger_spell": 804461,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "measure_actor": "enemy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520499,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9300,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9000,
+          9600
+        ],
+        "expired": [
+          10100,
+          10700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "804461 Babify: CastingTimeIndex 16 = 1500 ms, Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED 300 ms -> 520499 (stun + transform, DurationIndex 64 = 40000 ms, $520499d), TargetCreatureType 193 (players are Humanoid). The tooltip states 8 sec against players: a PvP-flagged orc enemy player as the target. The aura lands 1800 ms after the cast command, so a read 9300 ms after it is 7500 ms into the aura and the expiry read 8500 ms into it. chronomancer_control_effects caps 520499 at 8000 ms on a player before diminishing returns (class ADR 0025); before it the engine's 10000 ms player limit applied (lane LC step 1: held 9500, gone 10500 ms into the aura)."
+    },
+    {
       "spell": 801277,
       "name": "Waves of Time: knockback casts 1 after 1200 ms",
       "kind": "metric_delta",
@@ -14808,7 +14935,7 @@
       "wait_ms": 800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. AscensionChronomancerMovement.cpp spell_ascension_displacement NearTeleportTo the caster's near position 2 yd in front and RemoveMovementImpairingAuras. The grouped ally stands 20 yd from the caster (ally_offsets) with Entangling Roots 339 (root) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (the script puts it 2 yd in front of the caster); the aura arm reads the auras.",
+      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. The three effects run natively (class ADR 0023 removed the unbound effect-2 rewrite of #3930). The grouped ally stands 20 yd from the caster (ally_offsets) with Entangling Roots 339 (root) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (PULL_TOWARDS); the aura arm reads the auras.",
       "ally_offsets": {
         "ally": 20
       },
@@ -14869,7 +14996,7 @@
       "wait_ms": 800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. AscensionChronomancerMovement.cpp spell_ascension_displacement NearTeleportTo the caster's near position 2 yd in front and RemoveMovementImpairingAuras. The grouped ally stands 20 yd from the caster (ally_offsets) with Frostbolt 116 (snare, Mechanic 11) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (the script puts it 2 yd in front of the caster); the aura arm reads the auras.",
+      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. The three effects run natively (class ADR 0023 removed the unbound effect-2 rewrite of #3930). The grouped ally stands 20 yd from the caster (ally_offsets) with Frostbolt 116 (snare, Mechanic 11) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (PULL_TOWARDS); the aura arm reads the auras.",
       "ally_offsets": {
         "ally": 20
       },
@@ -14930,7 +15057,7 @@
       "wait_ms": 800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. AscensionChronomancerMovement.cpp spell_ascension_displacement NearTeleportTo the caster's near position 2 yd in front and RemoveMovementImpairingAuras. The grouped ally stands 20 yd from the caster (ally_offsets) with Hamstring 1715 (snare, Mechanic 11) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (the script puts it 2 yd in front of the caster); the aura arm reads the auras.",
+      "observe_source": "806727 Displacement: Effect[0] PULL_TOWARDS, Effect[1] DISPEL_MECHANIC 7 (root), Effect[2] DISPEL_MECHANIC 11 (snare) at TARGET_UNIT_TARGET_RAID, range index 5 = 40 yd. The three effects run natively (class ADR 0023 removed the unbound effect-2 rewrite of #3930). The grouped ally stands 20 yd from the caster (ally_offsets) with Hamstring 1715 (snare, Mechanic 11) from the caster: it is 20 yd away before the cast and within 2.5 yd after it (PULL_TOWARDS); the aura arm reads the auras.",
       "ally_offsets": {
         "ally": 20
       },
