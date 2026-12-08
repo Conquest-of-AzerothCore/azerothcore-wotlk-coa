@@ -10,13 +10,16 @@
     "spell": 92096,
     "clause": "Dealing spell damage now has a $92096h% chance to grant you Electrocutioner.",
     "labels": [
-      "92096 effect_value #0",
       "92096 proc_rate"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p15"
+    "source_prove": "p15",
+    "dropped_labels": [
+      "92096 effect_value #0"
+    ],
+    "reason": "M-9-2 (M-2-14 rule): the label is an unmodelled readback of the chance token; proc_rate measures it"
   },
   {
     "spell": 92096,
@@ -1335,8 +1338,13 @@
   {
     "spell": 572303,
     "clause": "Depletes 10 Static",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572303 behaviour_metric_delta static_loss"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f/r6-a"
   },
   {
     "spell": 572303,
@@ -3519,18 +3527,23 @@
     "labels": [
       "803564 effect_value 803567e1 #0",
       "803564 behaviour_metric_delta root_held",
-      "803564 behaviour_metric_delta root_gone",
       "803564 behaviour_metric_delta root_landed",
       "803564 behaviour_metric_delta main_area_aura",
       "803564 behaviour_metric_delta area_aura_on_dummy",
       "803564 behaviour_metric_delta fear_held",
-      "803564 behaviour_metric_delta fear_gone",
-      "803564 behaviour_metric_delta horror_area_aura_on_dummy"
+      "803564 behaviour_metric_delta horror_area_aura_on_dummy",
+      "803564 behaviour_metric_delta root_plain_held",
+      "803564 behaviour_metric_delta fear_plain_held"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane-f/conf-f5-f6,conf-r3"
+    "source_prove": "lane-f/r6-a",
+    "dropped_labels": [
+      "803564 behaviour_metric_delta root_gone",
+      "803564 behaviour_metric_delta fear_gone"
+    ],
+    "reason": "M-9-1: lane F round 6 folded root_gone / fear_gone into root_held / fear_held (expiry read) and removed both entries"
   },
   {
     "spell": 803564,
@@ -3933,13 +3946,16 @@
     "spell": 804828,
     "clause": "Your Electrocute now has a $h% chance to strike again.",
     "labels": [
-      "804828 effect_value #0",
       "804828 proc_rate"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p14"
+    "source_prove": "p14",
+    "dropped_labels": [
+      "804828 effect_value #0"
+    ],
+    "reason": "M-9-2 (M-2-14 rule): the label is an unmodelled readback of the chance token; proc_rate measures it"
   },
   {
     "spell": 804830,
