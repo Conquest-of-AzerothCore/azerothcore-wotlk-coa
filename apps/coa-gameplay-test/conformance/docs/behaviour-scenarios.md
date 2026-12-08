@@ -2958,6 +2958,9 @@ Options with a module:
   (ADR 1596, provisional)
 - [`teleport_site`](metric_delta_options/teleport_site.md): the caster teleported once, right after the base steps,
   to cited coordinates, such as a flying area for a flight form (ADR 1474, provisional)
+- [`binder_activate`](metric_delta_options/binder_activate.md): with `teleport_site`, an innkeeper summoned at the
+  site and the caster's home moved to it in the after phase, before a self-cast teleport to the home bind cast 40 yd
+  away in both phases (ADR 1671, provisional)
 - [`submerge_arms`](metric_delta_options/submerge_arms.md): pairs `teleport_site` at surface water with an identical
   `control` player arm, submerges both by `dive_dz` (after casting the form on `caster` only), proves submersion on
   both arms and form survival on `caster`, and checks `SMSG_START_MIRROR_TIMER` (473, `BREATH_TIMER = 1`)
