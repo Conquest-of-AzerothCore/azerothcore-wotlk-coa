@@ -24637,6 +24637,583 @@
           "reset_cooldown": false
         }
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520083,
+      "name": "Surge of Might (the ally's own cast 573254 adds the Nature hit at +1000 spell power)",
+      "variant": "ally_extra_damage",
+      "label_suffix": "ally_extra_damage",
+      "quote": "causing allied players within $a yds to deal ${$spn*0.7} additional damage as Nature damage when they deal direct damage.",
+      "trigger_spell": 520083,
+      "target": "caster",
+      "tolerance": 15,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573254,
+        "caster": "ally",
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 970,
+      "wait_ms": 1500,
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "player_spell_power": 1000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "ally_attacks": [
+          {
+            "spell": 66903,
+            "power": 0,
+            "source": "Hammer of the Righteous 66903 (flat 16000 Holy direct hit, 0 cost) is the ally's direct hit, as in the Bloodmage Purify Blood entry ally_shadow_damage"
+          }
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 520084,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The grouped ally receives Surge of Might's aura 520084 in the treatment phase only."
+          }
+        ]
+      },
+      "observe_source": "Surge of Might 520083 Effect[0] TRIGGER_SPELL_WITH_VALUE 520084 on allies in radius index 12; 520084 Effect[0] aura 231 PROC_TRIGGER_SPELL_WITH_VALUE of 573254 (Nature, tooltip $spn*0.7; spell_bonus_data row 573254 has no coefficient: the script forwards 0.7 x the caster's Nature spell power as Effect[0], AscensionStormbringerSurge.cpp). The ally casts a flat 16000 Holy direct hit 66903 at the 50000000-health dummy in both phases (823764 on the ally, 33143 no crit on the dummy); the caster's spell power is set to 1000, so the tooltip amount is 700. The ally's 573254 damage total on the dummy is read from the ally: 0 in the control phase, and 700 x 1.3857 = 970 with the talent (mentor M-12-2: the stored try read the dummy health drop 22173 (control Hammer) and 23143 (with Surge), so the extra hit was 970; 22173 / 16000 = 1.3858 is the same multiplier as the ally's own Hammer, the class tuning 887004 x1.36 times the fixture gear's PvE power 1.019). Band 955..985 excludes 700 (no multiplier) and 952 (1.36 alone)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520083,
+      "name": "Surge of Might (the ally's own cast 573254 adds the Nature hit at +2000 spell power)",
+      "variant": "ally_extra_slope",
+      "label_suffix": "ally_extra_slope",
+      "quote": "causing allied players within $a yds to deal ${$spn*0.7} additional damage as Nature damage when they deal direct damage.",
+      "trigger_spell": 520083,
+      "target": "caster",
+      "tolerance": 25,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573254,
+        "caster": "ally",
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1940,
+      "wait_ms": 1500,
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "player_spell_power": 2000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "ally_attacks": [
+          {
+            "spell": 66903,
+            "power": 0,
+            "source": "Hammer of the Righteous 66903 (flat 16000 Holy direct hit, 0 cost) is the ally's direct hit, as in the Bloodmage Purify Blood entry ally_shadow_damage"
+          }
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 520084,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The grouped ally receives Surge of Might's aura 520084 in the treatment phase only."
+          }
+        ]
+      },
+      "observe_source": "Same arm at caster spell power 2000: the tooltip amount is 0.7 x 2000 = 1400 and the ally's 573254 damage reads 1400 x 1.3857 = 1940 (band 1915..1965): the hit follows the caster's spell power with the coefficient 0.7, twice the +1000 arm (970), not a fixed amount."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705719,
+      "name": "Master Airbender (a second Kiss of the Clouds is still refused 28.5 s after the first)",
+      "variant": "gale_kiss_early",
+      "label_suffix": "gale_kiss_early",
+      "quote": "Casting Gale now reduces the cooldown of abilities that deplete Static by $/1000;680878s1 sec.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 900,
+      "cast_in_before": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 501446
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "gate_spell": 705719,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        501446
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "after_trigger_casts": [
+        {
+          "spell": 501446,
+          "target": "caster",
+          "delay_ms": 26900,
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "observe_source": "Kiss of the Clouds 501446 CategoryRecoveryTime 30000 (cast time index 1, instant); Master Airbender 705719 proc 680878 Effect[1] MODIFY_COOLDOWN of 500039 by -1001 (-1 s): a Gale cast shortly after the first Kiss leaves its cooldown at 29 s, so a second Kiss about 28.5 s after the first is refused (NOT_READY) with and without the talent; both phases cast the first Kiss (setup), the Gale and the second Kiss, the control phase without the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705719,
+      "name": "Master Airbender (a second Kiss of the Clouds goes 29.4 s after the first)",
+      "variant": "gale_kiss_late",
+      "label_suffix": "gale_kiss_late",
+      "quote": "Casting Gale now reduces the cooldown of abilities that deplete Static by $/1000;680878s1 sec.",
+      "trigger_spell": 570141,
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 900,
+      "cast_in_before": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 501446
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 900,
+      "dummy_distance": 8,
+      "gate_spell": 705719,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          681016,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          573249,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681126,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        501446
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "after_trigger_casts": [
+        {
+          "spell": 501446,
+          "target": "caster",
+          "delay_ms": 27800,
+          "reset_cooldown": false,
+          "in_before": true
+        }
+      ],
+      "observe_source": "Kiss of the Clouds 501446 CategoryRecoveryTime 30000 (cast time index 1, instant); Master Airbender 705719 proc 680878 Effect[1] MODIFY_COOLDOWN of 500039 by -1001 (-1 s): a Gale cast shortly after the first Kiss leaves its cooldown at 29 s, so a second Kiss about 29.4 s after the first is refused without the talent (30 s) and goes with it (29 s); both phases cast the first Kiss (setup), the Gale and the second Kiss, the control phase without the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704201,
+      "name": "Raging Zephyr (the zephyr has still pulled 1 time 9.0 s after the cast start)",
+      "variant": "pull_hold",
+      "label_suffix": "pull_hold",
+      "quote": "Every $725390t1 sec, it will pull all enemies within $704210a1 yds inside of it.",
+      "trigger_spell": 504634,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "entry": 4078281,
+        "spell": 704210
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 6400,
+      "dummy_distance": 14,
+      "measure_actor": "caster",
+      "learn": [
+        704222,
+        704201,
+        504634
+      ],
+      "setup_casts": [
+        704201
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1800,
+      "observe_source": "Raging Zephyr 725390 PERIODIC_TRIGGER_SPELL 704210 every 4000 ms from the zephyr's birth: the owned zephyr 4078281 has cast 704210 once at 6.6 s after the cast start (pull_first), twice at 10.6 s (pull_second), and still once at 9.0 s (this read is the same cast and read as those with a 6400 ms wait, 2.6 s after the cast start): the second pull comes after 9.0 s, so the period is above 3.75 s (first tick one period after the 1.5 s cast: 5.5 s)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704201,
+      "name": "Raging Zephyr (no pull after the zephyr ended, with an enemy in its area)",
+      "variant": "pull_stop",
+      "label_suffix": "pull_stop",
+      "quote": "Every $725390t1 sec, it will pull all enemies within $704210a1 yds inside of it.",
+      "trigger_spell": 704201,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 4078281,
+        "spell": 704210,
+        "cumulative": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 14500,
+      "dummy_distance": 8,
+      "measure_actor": "caster",
+      "destination_unit": "caster",
+      "learn": [
+        704222,
+        704201
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_expiry_expected": 3,
+      "expiry_wait_ms": 6000,
+      "game_time": {
+        "after": [
+          13200,
+          14700
+        ],
+        "expired": [
+          19500,
+          21500
+        ]
+      },
+      "observe_source": "Lane F's scenario stormbringer-raging-zephyr-lifetime-enemy (ADR 0012): the hostile dummy 8 yd away is pulled by 704210 about every 4 s (ticks near 5.5, 9.5 and 13.5 s), the zephyr is gone by 14.5 s, and the cumulative pull count 14.5 s after the cast is the count of the pulls it made; it reads the same 6 s later."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 501455,
+      "name": "Tempest Calling (the Aeroblast hit at +20000 spell power)",
+      "variant": "hit_sp",
+      "label_suffix": "hit_sp",
+      "quote": "Crush an enemy with the weight of the winds, dealing ${$m1+0+$spn*0.635} Nature damage to them and then an additional time for $705700s2% of the damage dealt after $802750d.",
+      "trigger_spell": 501455,
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501455,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 19290,
+      "wait_ms": 4000,
+      "dummy_distance": 8,
+      "measure_actor": "caster",
+      "learn": [
+        707615,
+        501455
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_at_least": 18900,
+      "after_at_most": 19700,
+      "observe_source": "Aeroblast 501455 tooltip ${$m1+0+$spn*0.635}: Effect[0] BasePoints 1241 + DieSides 48 (m1 1242..1289) + EffectRealPointsPerLevel 6.21 x (60 - SpellLevel 58) = +12.4, plus 0.635 x 20000 = 12700: raw 13954..14001, times the class tuning 887004 (+36%) = 18977..19041; the band's top is raw x 1.40 = 19600 (every Stormbringer landed-hit mean carries about +2% over the 1.36 model, an observation). player_spell_power 20000 raises every school; 823764 removes the partial resist and 16255 -100% removes spell crits. A coefficient of 0.5 would read at most 17160, 0.7 at least 20700. Control (before) is the uncast read 0."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 501455,
+      "name": "Tempest Calling (the Aeroblast hit lands with the cast)",
+      "variant": "echo_hit_first",
+      "label_suffix": "echo_hit_first",
+      "quote": "then an additional time for $705700s2% of the damage dealt after $802750d.",
+      "trigger_spell": 501455,
+      "target": "dummy",
+      "tolerance": 60,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "metric": "event_first_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 501455,
+        "target": "dummy",
+        "since_spell": 501455
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4000,
+      "dummy_distance": 8,
+      "measure_actor": "caster",
+      "learn": [
+        707615,
+        501455
+      ],
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Aeroblast 501455 Effect[0] SCHOOL_DAMAGE is instant (no missile: its damage log carries the time of the cast's SMSG_SPELL_GO); the echo is the periodic damage aura 802750 (Effect[0] PERIODIC_DAMAGE, EffectAmplitude 999, DurationIndex 36 = 1000 ms, $802750d), whose first tick comes one amplitude after the hit. The first damage log of 501455 on the dummy is stamped 0 ms after the cast's SMSG_SPELL_GO (the other bound of the delay read of echo_first); both phases cast the same Aeroblast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 501455,
+      "name": "Tempest Calling (the echo tick lands 1 sec after the Aeroblast hit)",
+      "variant": "echo_first",
+      "label_suffix": "echo_first",
+      "quote": "then an additional time for $705700s2% of the damage dealt after $802750d.",
+      "trigger_spell": 501455,
+      "target": "dummy",
+      "tolerance": 60,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "metric": "event_first_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 802750,
+        "target": "dummy",
+        "since_spell": 501455
+      },
+      "before_expected": 999,
+      "expected": 999,
+      "wait_ms": 4000,
+      "dummy_distance": 8,
+      "measure_actor": "caster",
+      "learn": [
+        707615,
+        501455
+      ],
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Aeroblast 501455 Effect[0] SCHOOL_DAMAGE is instant (no missile: its damage log carries the time of the cast's SMSG_SPELL_GO); the echo is the periodic damage aura 802750 (Effect[0] PERIODIC_DAMAGE, EffectAmplitude 999, DurationIndex 36 = 1000 ms, $802750d), whose first tick comes one amplitude after the hit. The first damage log of 802750 on the dummy is stamped 999 ms after the cast's SMSG_SPELL_GO (expected 999, band 939..1059 for the 25 ms world-update resolution): the echo comes one second after the hit, not 0.5 s or 1.5 s; both phases cast the same Aeroblast."
     }
   ],
   "player_observations": [],
