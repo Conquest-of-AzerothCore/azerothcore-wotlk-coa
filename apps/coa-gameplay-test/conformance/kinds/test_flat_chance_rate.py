@@ -723,6 +723,92 @@ class FlatChanceAdditiveMetricsTests(unittest.TestCase):
         self.assertEqual(flat_chance_verdict(base_verdict(exp), FakeRun(bad_setup), exp.model).status, 'unmeasured')
 
 
+VOLT = 501409
+FORKED_LIGHTNING = 582304
+LIGHTNING_ROD = {
+    'spell': 300609, 'name': 'Lightning Rod (Volt spread rate)', 'kind': 'flat_chance_rate', 'variant': 'spread_rate',
+    'label_suffix': 'spread_rate',
+    'quote': 'Damage dealt by Forked Lightning now has a $h% chance to spread an active Volt on your target to each '
+             'affected enemy.', 'chance_pct': 15, 'learn': [VOLT], 'trigger_spell': FORKED_LIGHTNING,
+    'cast_power': 1535, 'dummy_distance': 8, 'attempt_auras': [RESIST],
+    'setup': {'spell': VOLT, 'target': 'dummy', 'power': 1535, 'every': 1, 'stop_aura': True, 'verify_aura': True},
+    'layout': [{'do': 'start'}, {'do': 'setup', 'wait_ms': 1600}, {'do': 'trigger', 'wait_ms': 2300},
+               {'do': 'end'}],
+    'trial': {'metric': 'spell_damage_count', 'spell': FORKED_LIGHTNING, 'target': 'dummy'},
+    'event': {'metric': 'aura', 'spell': VOLT, 'target': 'spare'},
+    'spare': {'gap_yd': 3, 'radius_yd': 8, 'source': 'SpellRadius 14 of Lightning Rod 300928 effect 0'},
+    'cycles': 84, 'unlearned_cycles': 2, 'trials_per_cycle': 1, 'parts': 27, 'streams': 6,
+    'isolation': {'reach_yd': 10, 'source': 'Forked Lightning chain jump 10 yd (magic default)'}}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceSpareTests(unittest.TestCase):
+    def test_every_stream_reads_and_clears_the_event_aura_on_its_own_spare(self):
+        scenario, [expectation] = behaviour_scenario(CLASS_FILE, LIGHTNING_ROD)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        spares = [creature for creature in scenario['creatures'] if creature['id'].startswith('spare')]
+        dummies = {creature['id']: creature for creature in scenario['creatures']
+                   if creature['id'].startswith('dummy')}
+        self.assertEqual([creature['id'] for creature in spares], ['spare'] + [f'spare{i}' for i in range(1, 6)])
+        for index, spare in enumerate(spares):
+            dummy = dummies['dummy' if index == 0 else f'dummy{index}']
+            self.assertEqual(spare['owner'], dummy['owner'])
+            self.assertEqual((spare['dx'], spare['dy']), (dummy['distance'] - 3, 0))
+        cycles = 86
+        reads = [step for step in scenario['steps'] if step.get('metric') == 'aura' and step['spell'] == VOLT
+                 and step['actor'].startswith('spare')]
+        self.assertEqual(len(reads), 6 * cycles * 2)
+        self.assertTrue(all(step['caster'] == step['actor'].replace('spare', 'caster') for step in reads))
+        clears = [step for step in scenario['steps'] if step['action'] == 'set_aura' and step['stacks'] == 0
+                  and step.get('target', '').startswith('spare')]
+        self.assertEqual(len(clears), 6 * cycles)
+        placed = [step for step in scenario['steps'] if step['action'] == 'assert'
+                  and step['label'].endswith('caster to spare distance')]
+        self.assertEqual(len(placed), 6)
+        self.assertTrue(all(step['min'] <= 8.544 <= step['max'] for step in placed))
+        crossing = [step for step in scenario['steps'] if step['action'] == 'assert' and ' spare ' in step['label']
+                    and step['metric'] == 'spell_damage_count']
+        self.assertEqual(len(crossing), 6 * 5 * len({step['spell'] for step in crossing}))
+        self.assertEqual(expectation.model['spare'], {'gap_yd': 3.0, 'radius_yd': 8.0})
+        self.assertIn('spare', scenario['contract'])
+
+    def test_a_single_stream_spare_stands_between_the_caster_and_its_dummy(self):
+        entry = {key: value for key, value in LIGHTNING_ROD.items() if key not in ('streams', 'isolation')}
+        scenario, _ = behaviour_scenario(CLASS_FILE, {**entry, 'cycles': 500})
+        spare = next(creature for creature in scenario['creatures'] if creature['id'] == 'spare')
+        self.assertEqual((spare['dx'], spare['dy']), (5, 0))
+        placed = [step for step in scenario['steps'] if step.get('label', '').endswith('caster to spare distance')]
+        self.assertEqual([(step['min'], step['max']) for step in placed], [(4.5, 5.5)])
+
+    def test_a_leaked_spare_copy_at_a_cycle_start_is_unmeasured(self):
+        _, [expectation] = behaviour_scenario(CLASS_FILE, LIGHTNING_ROD)
+        values = {item['label']: (item['min'] + item['max']) / 2 for item in expectation.model['isolation']}
+        trials = 0.0
+        for arm in expectation.model['arms']:
+            for label in arm['setup_auras']:
+                values[label] = 1.0
+            for segment in arm['segments']:
+                values[segment['start trials']], values[segment['end trials']] = trials, trials + 1
+                values[segment['start events']], values[segment['end events']] = 0.0, 0.0
+                trials += 1
+        leaked = dict(values)
+        segment = expectation.model['arms'][1]['segments'][0]
+        leaked[segment['start events']] = leaked[segment['end events']] = 1.0
+        self.assertEqual(flat_chance_verdict(base_verdict(expectation), FakeRun(leaked), expectation.model).status,
+                         'unmeasured')
+
+    def test_refused_spare_inputs(self):
+        for changes in ({'spare': {'gap_yd': 8, 'radius_yd': 8, 'source': 'x'}},
+                        {'spare': {'gap_yd': 3, 'radius_yd': 8}},
+                        {'spare': None},
+                        {'event': {'metric': 'aura', 'spell': VOLT, 'target': 'dummy'}},
+                        {'event': {'metric': 'spell_cast_count', 'spell': VOLT, 'target': 'spare'}},
+                        {'streams': 7}):
+            entry = {key: value for key, value in {**LIGHTNING_ROD, **changes}.items() if value is not None}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(CLASS_FILE, entry)
+
+
 TRUESHOT = 520590
 STAR_GUIDED_ARROWS = {
     'spell': 524642, 'name': 'Star-Guided Arrows (Trueshot charge rate)', 'kind': 'flat_chance_rate',

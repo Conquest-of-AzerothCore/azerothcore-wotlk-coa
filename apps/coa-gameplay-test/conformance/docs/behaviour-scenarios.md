@@ -346,6 +346,9 @@ phase's dispel with no debuff is not refused. Reaper Soulrot 805196 (claim 338, 
 Dispel 2, deals 805089 to its dispeller through an `AfterDispel` hook on any dispeller,
 AscensionReaperTalentProcs.cpp:221-241) reads `spell_damage_total` of 805089 from the caster to the dummy after the
 dummy's curse dispel 475 (Effect[0] 38, misc 2); no option is needed (`TargetCastsDispelTests`).
+`setup_only_after` always casts the trigger in the before phase and reads no expiry: `cast_in_before` is inert there
+(kept, 58 entries of other classes carry it), `expiry_wait_ms` is refused (ADR 1641); for "no cast before, setup and
+trigger after" use `gate_timing: start` with `trigger_only_after` and `setup_casts`.
 
 ### Health-threshold ratio scenarios (`behaviour_ratio`, `kind: "health_ratio"`)
 
@@ -781,7 +784,8 @@ Two more opt-in fields (ADR 1639, provisional) serve a charged spell that needs 
 sets each aura right before every cast, the over-cast attempt included. Absent, both leave the scenario, model and
 judge unchanged. Stormbringer: Stormbreaker 705669, a hostile dispel refused in the Northshire sanctuary, casts in
 Elwynn with Arcane Intellect 1459 and Prayer of Fortitude 21562 on the dummy and spell penetration 823764 on the
-caster (3 charges, 15000 ms from SpellChargesCategory 40; the tooltip says 12 sec).
+caster (3 charges, 15000 ms from SpellChargesCategory 40; the tooltip says 12 sec). `phase_auras` also funds a
+resource spender: Updraft 570166 (20 Static per cast, CasterAuraSpell 681016) with Static 803102 at 100 stacks.
 
 ### Cast-gate scenarios (`behaviour_cast_gate`, `kind: "cast_gate"`)
 
