@@ -737,6 +737,218 @@
       "wait_ms": 2000,
       "expire_ms": 500,
       "observe_source": "806338 Effect[0] aura 42 with EffectTriggerSpell 806728; AscensionChronomancerTime.cpp OnSpellCast casts 806728 (StackAmount 5) on each real Epoch cast while the talent aura is present. 2 Epoch cast(s) at the caster: aura_stacks of 806728 2 with the talent, 0 without."
+    },
+    {
+      "spell": 806293,
+      "name": "Aeon of Oblivion (100% of the Epoch heal as damage, damaged caster)",
+      "kind": "metric_delta",
+      "variant": "copy_damaged",
+      "label_suffix": "copy_damaged",
+      "quote": "and Epoch now deals 100% of its healing done as damage to a nearby enemy.",
+      "trigger_spell": 504575,
+      "gate_spell": 806293,
+      "gate_timing": "start",
+      "target": "caster",
+      "dummy_distance": 8,
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          806293,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 583921,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 583921,
+              "target": "dummy"
+            },
+            "source": "Oblivion damage 583921 dealt to the dummy"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 504575
+            },
+            "source": "Epoch heal 504575 on the caster, including overhealing"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "expected": 1.0,
+            "tolerance": 0.01,
+            "source": "806293 Effect[2] aura 354 BasePoints 99 + 1 = 100% with TriggerSpell 583921 (Spell.dbc); AscensionChronomancerTime.cpp ApplyEpochAeon casts 583921 with the Epoch heal at the nearest enemy within 15 yd of the healed unit. Caster at 20000 of 500000 health, aura 806293 set in the after phase only, one Epoch cast at the caster, dummy 8 yd away: the damage of 583921 equals the Epoch heal."
+          }
+        ]
+      },
+      "observe_source": "806293 Effect[2] aura 354 BasePoints 99 + 1 = 100% with TriggerSpell 583921 (Spell.dbc); AscensionChronomancerTime.cpp ApplyEpochAeon casts 583921 with the Epoch heal at the nearest enemy within 15 yd of the healed unit. Caster at 20000 of 500000 health, aura 806293 set in the after phase only, one Epoch cast at the caster, dummy 8 yd away: the damage of 583921 equals the Epoch heal."
+    },
+    {
+      "spell": 807036,
+      "name": "Ideal Time (the guaranteed-crit aura is applied every 30 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "Every $t1 sec, your next ability is guaranteed to critically strike.",
+      "amplitude": [
+        807036,
+        0
+      ],
+      "stream": "aura_apply",
+      "event_spell": 807210,
+      "on": "caster",
+      "trigger_spell": 504575,
+      "trigger_target": "caster",
+      "learn": [
+        807036,
+        504575
+      ],
+      "events": 2,
+      "window_ms": 66000,
+      "poll_ms": 100,
+      "observe_source": "807036 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL, EffectAmplitude 30000 ms, TriggerSpell 807210 (Spell.dbc). The passive is learned and the applications of 807210 on the caster are read as game-time events: the two applications are one amplitude apart."
+    },
+    {
+      "spell": 806290,
+      "name": "Aeon of Renewal (Renewal ticks never critically hit)",
+      "kind": "metric_delta",
+      "variant": "renewal_no_crit",
+      "label_suffix": "renewal_no_crit",
+      "quote": "Healing done by this ability cannot critically hit.",
+      "trigger_spell": 504575,
+      "gate_spell": 560949,
+      "gate_timing": "start",
+      "target": "caster",
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "learn": [
+        806290
+      ],
+      "phase_auras": [
+        [
+          807210,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560355,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 504575,
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Epoch is forced to crit by Ideal Time 807210 (Effect[0] aura 290 BasePoints 99 + 1 = +100% critical chance) in both phases, a running total of one critical Epoch per phase; the crit is the premise of the claim"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 560355
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 1,
+            "source": "Renewal 560355 DurationIndex 27 = 3000 ms with a 1000 ms amplitude: three ticks by the DBC, at least two must land for the claim to be read"
+          }
+        ]
+      },
+      "observe_source": "806290 tooltip 'Healing done by this ability cannot critically hit.': Impeccable Timing 560949 known, Ideal Time 807210 (+100% critical chance) on the caster, Aeon of Renewal active in the after phase only, one Epoch cast at the damaged caster: Epoch crits (1) and none of the Renewal ticks is critical (0)."
+    },
+    {
+      "spell": 706249,
+      "name": "Accelerated Mending (healing received by the Accelerated Recovery target is increased)",
+      "kind": "metric_delta",
+      "variant": "mending",
+      "label_suffix": "mending",
+      "quote": "now increases healing received by an ally by $570152s1%.",
+      "trigger_spell": 501777,
+      "gate_spell": 706249,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 504575,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1060,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "706249 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 570152 Effect[0] aura 118 MOD_HEALING_PCT BasePoints 5 + 1 = +6% on SchoolMask 127 (Spell.dbc). spell_healing_taken reads the incoming bonus of a heal of 1000: 1000 before the talent, 1060 with the talent after one real Accelerated Recovery at the caster."
     }
   ],
   "player_observations": [],
