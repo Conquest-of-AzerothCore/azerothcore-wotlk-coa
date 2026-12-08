@@ -681,6 +681,44 @@
         "added": 0,
         "source": "Thunder Ward 800098 blocks Static gains, so the Shock trigger adds no stack before the roll (M-1-4)"
       }
+    },
+    {
+      "aura": 705692,
+      "name": "Thunder Wave",
+      "tooltip": "Damage dealt by |cFFFFFFFFForked Lightning|r has a $h% chance to transform it into |cFFFFFFFFThunder Wave|r.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "trigger": {
+        "action": "cast",
+        "spell": 582304
+      },
+      "trigger_text": "Damage dealt by Forked Lightning",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 707220,
+      "events_per_proc": 1,
+      "base_mana_per_attempt": true,
+      "proc_spell_source": "Thunder Wave 707220 is cast on the target by the script (AscensionStormbringerLightning.cpp StrikeThunderWave, CastSpell(target, 707220, true)) after a landed damaging non-triggered hit of Forked Lightning (first rank of the chain 582304) when the caster knows 705692, once per cast (script value), with roll_chance_i(ProcChance of 705692). The events are the casts of 707220.",
+      "handler": "AscensionStormbringerLightning.cpp:229-239 (OnSpellHitResult, StrikeThunderWave): no spell_proc row, the PROC_TRIGGER_SPELL aura of 705692 never procs natively. M-1-5: chance, once per cast, not triggered.",
+      "dbc": {
+        "705692": {
+          "ProcChance": 5,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration 823764 so no landed-hit trial is lost to a full resist"
+        }
+      ],
+      "sized_attempts": 8700
     }
   ],
   "triggers": [],
@@ -14519,6 +14557,87 @@
       "expected": 0,
       "wait_ms": 800,
       "observe_source": "Piercing Lightning 578302 Effect[1] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1 is the modifier type 3 of the DBC; the $s2 of the tooltip is its BasePoints 0 + 1 = 1) on the family mask of Stormbreaker 705669 (EffectSpellClassMask[4] 4 as read in the DBC). Arcane Intellect 1459 and Prayer of Fortitude 21562 (Dispel 1, magic) are set on the dummy before a real Stormbreaker cast (Elwynn, the location of the Stormbreaker entries): one of the two remains without the passive, none remains with it."
+    },
+    {
+      "spell": 707220,
+      "name": "Thunder Wave (strike damage at 0 spell power)",
+      "kind": "metric_delta",
+      "variant": "wave_hit",
+      "label_suffix": "wave_hit",
+      "quote": "Bring lightning down upon an enemy",
+      "trigger_spell": 707220,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 707220,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 620,
+      "after_at_least": 588,
+      "after_at_most": 671,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thunder Wave 707220: Effect[0] BasePoints 405 DieSides 48 (m1 406..453) plus EffectRealPointsPerLevel 1.65 x (60 - SpellLevel 44) = +26.4 (the tooltip writes $m1+0, M-1-5 text gap), raw 432..479, times the class tuning 887004 (+36%) = 588..652 at exactly 1.36; the band's top is raw x 1.40 = 671 (every Stormbringer landed-hit mean carries about +2% over the 1.36 model, an observation). The spell power half of the clause ($spa*.65) is the held wave_sp entry: no spell_bonus_data row and no EffectBonusMultiplier for 707220, fix-notes/04. 823764 removes the dummy's partial resist and 16255 -100% removes spell crits. Control (before) is the uncast read 0."
+    },
+    {
+      "spell": 707220,
+      "name": "Thunder Wave (refreshes the duration of Volt on the enemy struck)",
+      "kind": "metric_delta",
+      "variant": "volt_refresh",
+      "label_suffix": "volt_refresh",
+      "quote": "refreshing the duration of",
+      "trigger_spell": 707220,
+      "setup_casts": [
+        501409
+      ],
+      "setup_wait_ms": 12000,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 501409
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thunder Wave 707220 Effect[1] SPELL_EFFECT_ASCENSION_REFRESH_AURA misc 500928 BasePoints 17999 + 1 = 18000 ms on the enemies struck; Volt 501409 (level 60 rank, chain 500928 of the refresh misc; DurationIndex 85) is cast on the dummy and 12000 ms later Thunder Wave strikes it: the Volt aura is read 8000 ms after the strike, 20000 ms after its cast, which a Volt that is not refreshed has already left (it lasts at most 18000 ms); present means it was refreshed. Control: the same read without the strike is 0."
     }
   ],
   "player_observations": [],
