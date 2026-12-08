@@ -1304,11 +1304,13 @@ uint32 RefundStoredMoney()
         uint64 const money = fields[2].Get<uint64>();
         uint64 const account = ownerKind == OWNER_REALM ? ownerId : fields[3].Get<uint64>();
         QueryResult recipient = account ? CharacterDatabase.Query(
-            "SELECT guid FROM characters WHERE account = {} ORDER BY level DESC, logout_time DESC, guid ASC LIMIT 1",
+            "SELECT c.guid FROM characters c WHERE c.account = {} "
+            "AND NOT EXISTS (SELECT 1 FROM coa_character_challenge cc WHERE cc.guid = c.guid) "
+            "ORDER BY c.level DESC, c.logout_time DESC, c.guid ASC LIMIT 1",
             account) : nullptr;
         if (!recipient)
         {
-            LOG_WARN("coa", "Bank gold kept for owner kind {} id {} ({} copper): no living character to mail it to",
+            LOG_WARN("coa", "Bank gold kept for owner kind {} id {} ({} copper): no living character off a challenge",
                 ownerKind, ownerId, money);
             continue;
         }
