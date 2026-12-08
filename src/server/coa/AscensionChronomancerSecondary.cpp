@@ -48,7 +48,8 @@ enum ChronomancerSecondarySpells : uint32
     SPELL_TEMPORAL_ANOMALY_HEAL = 807799,
     SPELL_INFINITE_SHIELD_HEAL = 520458,
     SPELL_AEON_REND = 583248,
-    SPELL_TIME_LOOP_SHARD = 807989
+    SPELL_TIME_LOOP_SHARD = 807989,
+    SPELL_CAVERNS_OF_TIME = 520166
 };
 
 constexpr uint32 ChronomancerSpellFamily = 28;
@@ -56,6 +57,7 @@ constexpr uint32 TimerendFamilyFlag1 = 0x01000000;
 constexpr uint32 ChromaticShardFamilyFlag1 = 0x00001000;
 constexpr uint32 ChromaticShardFamilyFlag2 = 0x02000000;
 constexpr uint32 AnomalySpikeFamilyFlag0 = 0x08000000;
+constexpr uint32 DiscordanceFamilyFlag0 = 0x02000000;
 
 Player* SecondaryChronomancer(Unit* unit)
 {
@@ -542,6 +544,9 @@ public:
             }
             if (info->Id == SPELL_INCARNATION_OF_CHAOS)
                 ResetChromaticShard(player);
+            if (info->SpellFamilyName == ChronomancerSpellFamily &&
+                (info->SpellFamilyFlags[0] & DiscordanceFamilyFlag0) && player->HasAura(SPELL_CAVERNS_OF_TIME))
+                player->CastSpell(player, SPELL_ECHO_FRAGMENT, true);
             if (IsChromaticShardRank(info->Id))
             {
                 player->RemoveAurasDueToSpell(SPELL_CHROMATIC_SHARD_CAST_TIME, player->GetGUID());
@@ -643,6 +648,12 @@ public:
         {
             info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_DUMMY;
             info->Effects[EFFECT_0].TriggerSpell = 0;
+        }
+        if (info->Id == SPELL_CAVERNS_OF_TIME && info->Effects[EFFECT_1].IsAura(SPELL_AURA_PROC_TRIGGER_SPELL) &&
+            info->Effects[EFFECT_1].TriggerSpell == SPELL_ECHO_FRAGMENT)
+        {
+            info->Effects[EFFECT_1].ApplyAuraName = SPELL_AURA_DUMMY;
+            info->Effects[EFFECT_1].TriggerSpell = 0;
         }
         if (info->Id == SPELL_ANOMALY_SPIKE && info->SpellFamilyName == ChronomancerSpellFamily &&
             info->Effects[EFFECT_1].Effect == SPELL_EFFECT_TRIGGER_SPELL &&
