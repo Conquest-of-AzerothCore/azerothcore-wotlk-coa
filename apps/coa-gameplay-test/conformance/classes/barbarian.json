@@ -18679,59 +18679,6 @@
       "observe_source": "503406 e0 flat 286, e1 140% (Spell.dbc, /srv/coa/server-data/dbc, Q-bb-10 card); model.py weapon_flat Q-bb-10 answer A (F-bb-15, ADR 0015): flat after the weapon percent."
     },
     {
-      "spell": 503413,
-      "name": "Throw Weapon (125% of the ranged roll plus 161, reference ranged attack power)",
-      "kind": "metric_delta",
-      "variant": "axes_base",
-      "label_suffix": "axes_base",
-      "quote": "Hurl two axes at an enemy, each dealing ${$m1+0+$RAP*.4} Physical damage",
-      "trigger_spell": 503413,
-      "target": "dummy",
-      "cast_in_before": false,
-      "cast_power": 100,
-      "disable_regeneration": true,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          705213,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          16255,
-          0,
-          -100
-        ]
-      ],
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 806960,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 386.28,
-      "tolerance": 4.29,
-      "wait_ms": 2500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "dummy_distance": 15,
-      "observe_source": "503413 e0/e1 148 missile BasePoints 124 DieSides 4 (125-128) -> 806960; 806960 ap 0.4 (rev_20260906_01); model.py school_ap"
-    },
-    {
       "spell": 805821,
       "kind": "taken_hit",
       "label_suffix": "glory_reduction",
@@ -20815,6 +20762,372 @@
       },
       "expected_source": "barbarian 705216 ignores_armor_frozen (Lesser Armor 673 set 5000 -> 5528)",
       "clear_target_diminishing": true
+    },
+    {
+      "spell": 503413,
+      "name": "Throw Weapon (125% of the ranged roll plus 161, reference ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "axes_base",
+      "label_suffix": "axes_base",
+      "quote": "Hurl two axes at an enemy, each dealing ${$m1+0+$RAP*.4} Physical damage",
+      "trigger_spell": 503413,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806960,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 389.06,
+      "tolerance": 4.31,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "observe_source": "503413 e0/e1 148 missile BasePoints 124 DieSides 4 (125-128) -> 806960; 806960 ap 0.4 (rev_20260906_01); model.py school_ap 806960 Effect[1] 64 casts 561020 (armor -4% per stack, BasePoints -5 + 1) at launch (SpellEffects.cpp:1722-1726); the two axes are launched together and armor is applied at the hit (Spell.cpp:2923), so both land on the dummy at -8%: armor int32(528 x 0.92) = 485, kept 5500 / 5985. (125..128 + 0.4 x RAP) x 1.06 x 0.91896 per axe."
+    },
+    {
+      "spell": 805811,
+      "name": "Blind Stupor (Keg Smash slows the enemy's casting speed by 30%)",
+      "kind": "metric_delta",
+      "variant": "cast_speed_slow",
+      "label_suffix": "cast_speed_slow",
+      "quote": "Damage dealt by Keg Smash now reduces enemies' casting speed by $583020s1% for $583020d.",
+      "trigger_spell": 572331,
+      "gate_spell": 805811,
+      "learn": [
+        572331
+      ],
+      "cast_power": 100,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "measure_actor": "enemy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "tolerance": 0.001,
+      "wait_ms": 1500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "583020 casting speed -30% ($583020s1 = -30, c0 ok) from a Keg Smash 572331 hit (AscensionBarbarianEvents.cpp:205); a -30 value multiplies UNIT_MOD_CAST_SPEED by 1.30 (Unit.cpp:15152-15162). 583020 Speed 30 is launched when Keg Smash (Speed 14) lands: 357 + 166 ms at the 5 yd minimum (Spell.cpp:2488-2496); read 1500 ms after the cast."
+    },
+    {
+      "spell": 805811,
+      "name": "Blind Stupor (Keg Smash slows the enemy's casting speed by 30%)",
+      "kind": "metric_delta",
+      "variant": "aura_enemy",
+      "label_suffix": "aura_enemy",
+      "quote": "Damage dealt by Keg Smash now reduces enemies' casting speed by $583020s1% for $583020d.",
+      "trigger_spell": 572331,
+      "gate_spell": 805811,
+      "learn": [
+        572331
+      ],
+      "cast_power": 100,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "measure_actor": "enemy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 583020
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "583020 casting speed -30% ($583020s1 = -30, c0 ok) from a Keg Smash 572331 hit (AscensionBarbarianEvents.cpp:205); a -30 value multiplies UNIT_MOD_CAST_SPEED by 1.30 (Unit.cpp:15152-15162). 583020 Speed 30 is launched when Keg Smash (Speed 14) lands: 357 + 166 ms at the 5 yd minimum (Spell.cpp:2488-2496); read 1500 ms after the cast."
+    },
+    {
+      "spell": 805811,
+      "name": "Blind Stupor (583020 lasts 15 s)",
+      "kind": "metric_delta",
+      "variant": "slow_expiry",
+      "label_suffix": "slow_expiry",
+      "quote": "Damage dealt by Keg Smash now reduces enemies' casting speed by $583020s1% for $583020d.",
+      "trigger_spell": 572331,
+      "gate_spell": 805811,
+      "learn": [
+        572331
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 583020
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14000,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13500,
+          14700
+        ],
+        "expired": [
+          15300,
+          16500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$583020d = 15000 ms (c0 readback 583020 d 15000): held 13.5-14.7 s, gone 15.3-16.5 s."
+    },
+    {
+      "spell": 503413,
+      "name": "Throw Weapon (125% of the ranged roll at +20000 ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "axes_rap",
+      "label_suffix": "axes_rap",
+      "quote": "Hurl two axes at an enemy, each dealing ${$m1+0+$RAP*.4} Physical damage",
+      "trigger_spell": 503413,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806960,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 15974.69,
+      "tolerance": 19.9,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "player_ranged_attack_power": 20000,
+      "observe_source": "503413 e0/e1 148 missile BasePoints 124 DieSides 4 (125-128) -> 806960; 806960 ap 0.4 (rev_20260906_01); model.py school_ap 806960 Effect[1] 64 casts 561020 (armor -4% per stack, BasePoints -5 + 1) at launch (SpellEffects.cpp:1722-1726); the two axes are launched together and armor is applied at the hit (Spell.cpp:2923), so both land on the dummy at -8%: armor int32(528 x 0.92) = 485, kept 5500 / 5985. (125..128 + 0.4 x RAP) x 1.06 x 0.91896 per axe."
+    },
+    {
+      "spell": 503413,
+      "name": "503413 stacks_at_launch",
+      "kind": "metric_delta",
+      "variant": "stacks_at_launch",
+      "label_suffix": "stacks_at_launch",
+      "quote": "Hurl two axes at an enemy, each dealing ${$m1+0+$RAP*.4} Physical damage",
+      "trigger_spell": 503413,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561020
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "observe_source": "561020 (armor -4% per stack) is cast by 806960 Effect[1] at launch, once per axe: two stacks on the dummy while the axes still fly (15 yd, 500 ms flight less combat reach, Spell.cpp:2488-2496).",
+      "measure_actor": "dummy",
+      "tolerance": 0
+    },
+    {
+      "spell": 503413,
+      "name": "503413 dummy_armor",
+      "kind": "metric_delta",
+      "variant": "dummy_armor",
+      "label_suffix": "dummy_armor",
+      "quote": "Hurl two axes at an enemy, each dealing ${$m1+0+$RAP*.4} Physical damage",
+      "trigger_spell": 503413,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 528,
+      "expected": 485,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "observe_source": "Unit::GetArmor() of the dummy (CoAGameplayTest.cpp:4703-4704): 528 x 0.92 = 485.76, cut to 485; 561020 lasts 20 s so it is up at 2500 ms.",
+      "measure_actor": "dummy",
+      "tolerance": 1
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705227,
+      "name": "damage_806887",
+      "variant": "damage_806887",
+      "label_suffix": "damage_806887",
+      "quote": "Increases the damage of Throw Weapon, Gutspiller, and Guts Spilled by $s1%.",
+      "observe_spell": 520577,
+      "cast_spell": 806887,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 1.1,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            572389,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            572389,
+            1
+          ]
+        ],
+        "learn": [
+          705227
+        ]
+      },
+      "dummy_distance": 15,
+      "expected_source": "705227 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 9 + 1 = 10% ($s1, c0 ok) on Gutspiller 806887: the hits read are the ticks of 806887 Effect[1] (aura 227, amplitude 6000); same fixture as the 806887 spilled_rap entry without the RAP arm.",
+      "cast_wait_ms": 6500
     }
   ],
   "player_observations": [],
