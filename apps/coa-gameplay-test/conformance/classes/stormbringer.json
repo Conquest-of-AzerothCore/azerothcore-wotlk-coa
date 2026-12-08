@@ -21397,6 +21397,108 @@
       },
       "after_at_least": 7700,
       "after_at_most": 7880
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801868,
+      "name": "Orb Shock (first pulse amount at 0 spell power)",
+      "variant": "pulse_sp0",
+      "label_suffix": "pulse_sp0",
+      "quote": "Deals ${$m1+0+$spn*0.04} Nature Damage",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 801868,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 21,
+      "after_at_least": 20,
+      "after_at_most": 23,
+      "wait_ms": 500,
+      "observe_source": "801868 Effect[0] SCHOOL_DAMAGE BasePoints 15 + DieSides 1 = 16, no points per level, cannot crit (SPELL_ATTR2_CANT_CRIT); the owner casts the pulse (r10 probe: hits attributed to the player, 0 to the orb 50074). Done multiplier: class tuning 887004 1.36 (spell_damage_done reads 1360 on the fixed 1000 base), x the PvE power 1.019 when the fixture's gear carries it (lane F round 8), so 1.36..1.3858. 0 spell power: 16 x 1.36 = 21.8 .. 16 x 1.3858 = 22.2, truncated; read 21 (lot M t78, r10 probe 42 over 2 pulses)."
+    },
+    {
+      "kind": "metric_delta",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 801868,
+      "name": "Orb Shock (first pulse amount at 20000 spell power)",
+      "variant": "pulse_sp20000",
+      "label_suffix": "pulse_sp20000",
+      "quote": "Deals ${$m1+0+$spn*0.04} Nature Damage",
+      "trigger_spell": 801802,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 801868,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 1120,
+      "after_at_least": 1100,
+      "after_at_most": 1145,
+      "wait_ms": 500,
+      "observe_source": "801868 Effect[0] SCHOOL_DAMAGE BasePoints 15 + DieSides 1 = 16, no points per level, cannot crit (SPELL_ATTR2_CANT_CRIT); the owner casts the pulse (r10 probe: hits attributed to the player, 0 to the orb 50074). Done multiplier: class tuning 887004 1.36 (spell_damage_done reads 1360 on the fixed 1000 base), x the PvE power 1.019 when the fixture's gear carries it (lane F round 8), so 1.36..1.3858. 20000 spell power: the spell_bonus_data row 0.04 (Q-sb-3 A, text $spn*0.04; the client 0.15 is cleared by StockCoefficientSpells) adds 800: 816 x 1.36 = 1109.8 .. 816 x 1.3858 = 1130.8. No term stays at 21-22; the client 0.15 would give about 4100.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
     }
   ],
   "player_observations": [],

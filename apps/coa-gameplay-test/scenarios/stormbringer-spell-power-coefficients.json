@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Stormbringer spells gain spell power at their tooltip coefficients",
-  "contract": "Owner answer Q-sb-3 A (2026-12-07): the Stormbringer spells whose tooltips carry a spell-power term and had no spell_bonus_data row get one at the tooltip coefficient (rev_20261207_05_stormbringer_spell_power_coefficients.sql): Call Lightning $spn*1, Arm of Thorim $spn*1.2, Electrocute $spn*0.45, Forked Lightning $sp*0.49, Discharge $spn*0.25, Stormfury zap 532753 $spn*.55, Gale $spn*0.42, Invigorating Surge heal $SP*.245, Volt ticks $spn*.19 per tick, Updraft ticks $spn*0.0683 per tick, Stormflow ticks $SP*.2 per tick (dot_bonus, read with periodic: true; Updraft's client multiplier 0.07 is cleared at load because its ids are in StockCoefficientSpells, and the tooltip's 0.0683 is the row). Thunder Wave 707220 $spa*.65 and Ride the Lightning 800099 $SP*.5 (direct_bonus; SpellLevel 44 and 58 with MaxLevel 0, so no level penalty either; Thunder Wave's school mask is Nature + Arcane and aura 345 counts once for it). Unit::SpellDamageBonusDone / SpellHealingBonusDone return (base + spell power x coefficient x level penalty) x the done multipliers; every other spell here has SpellLevel 56 to 60 (no level penalty), so on the fixed base of 1000 the read at 1000 spell power divided by the read at 0 spell power is 1 + coefficient, whatever the class tuning multipliers. Before the rows the ratio is 1.000 (no term). Geyser 800374, the eruption Stormcloud 801859 quotes as ${$800374m1+$800374ppl1+$spfr*.25}: direct_bonus 0.25 on the Frost spell power (SchoolMask 16), not the client's 0.30, which StockCoefficientSpells clears at load; SpellLevel 29 with MaxLevel 0, so no level penalty. Shock 504634 already had its 0.55 row: control. Spell power from QA Test +1000 SP 10030 (aura 345, all schools) set to 1000 on a level-60 Stormbringer whose reference spell power is 0. Window +-0.004 covers the integer truncation of the bonus and of the result. No random term: the reads are native bonus calculations (README), no hit, crit or damage roll.",
+  "contract": "Owner answer Q-sb-3 A (2026-12-07): the Stormbringer spells whose tooltips carry a spell-power term and had no spell_bonus_data row get one at the tooltip coefficient (rev_20261207_05_stormbringer_spell_power_coefficients.sql): Call Lightning $spn*1, Arm of Thorim $spn*1.2, Electrocute $spn*0.45, Forked Lightning $sp*0.49, Discharge $spn*0.25, Stormfury zap 532753 $spn*.55, Gale $spn*0.42, Invigorating Surge heal $SP*.245, Volt ticks $spn*.19 per tick, Updraft ticks $spn*0.0683 per tick, Stormflow ticks $SP*.2 per tick (dot_bonus, read with periodic: true; Updraft's client multiplier 0.07 is cleared at load because its ids are in StockCoefficientSpells, and the tooltip's 0.0683 is the row). Thunder Wave 707220 $spa*.65 and Ride the Lightning 800099 $SP*.5 (direct_bonus; SpellLevel 44 and 58 with MaxLevel 0, so no level penalty either; Thunder Wave's school mask is Nature + Arcane and aura 345 counts once for it). Unit::SpellDamageBonusDone / SpellHealingBonusDone return (base + spell power x coefficient x level penalty) x the done multipliers; every other spell here has SpellLevel 56 to 60 (no level penalty), so on the fixed base of 1000 the read at 1000 spell power divided by the read at 0 spell power is 1 + coefficient, whatever the class tuning multipliers. Before the rows the ratio is 1.000 (no term). Geyser 800374, the eruption Stormcloud 801859 quotes as ${$800374m1+$800374ppl1+$spfr*.25}: direct_bonus 0.25 on the Frost spell power (SchoolMask 16), not the client's 0.30, which StockCoefficientSpells clears at load; SpellLevel 29 with MaxLevel 0, so no level penalty. Orb Shock 801868, the Thunder Orb pulse ${$m1+0+$spn*0.04}: direct_bonus 0.04 on the Nature spell power, not the client's 0.15, which StockCoefficientSpells clears at load; the owner, not the orb, casts the pulse (periodic trigger of 801863 from its caster; the landed hits are attributed to the player); SpellLevel 57 with MaxLevel 0. Shock 504634 already had its 0.55 row: control. Spell power from QA Test +1000 SP 10030 (aura 345, all schools) set to 1000 on a level-60 Stormbringer whose reference spell power is 0. Window +-0.004 covers the integer truncation of the bonus and of the result. No random term: the reads are native bonus calculations (README), no hit, crit or damage roll.",
   "timeout_ms": 60000,
   "players": [
     {
@@ -165,6 +165,15 @@
       "spell": 800374,
       "target": "dummy",
       "save_as": "s800374"
+    },
+    {
+      "action": "snapshot",
+      "label": "Orb Shock 801868 damage at 0 spell power",
+      "actor": "sb",
+      "metric": "spell_damage_done",
+      "spell": 801868,
+      "target": "dummy",
+      "save_as": "s801868"
     },
     {
       "action": "snapshot",
@@ -358,6 +367,17 @@
       "ratio_to": "s800374",
       "min": 1.246,
       "max": 1.254
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Orb Shock 801868 damage at 1000 spell power is 1 + 0.04 of the 0 spell power read",
+      "actor": "sb",
+      "metric": "spell_damage_done",
+      "spell": 801868,
+      "target": "dummy",
+      "ratio_to": "s801868",
+      "min": 1.036,
+      "max": 1.044
     },
     {
       "action": "assert",
