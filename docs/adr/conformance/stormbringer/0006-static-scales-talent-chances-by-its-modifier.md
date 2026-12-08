@@ -31,4 +31,6 @@ the same function.
 - `stormbringer-lightning-rod-static-chance` separates the formula (60 Forked Lightning casts per arm, 99.9% binomial
   windows at Static 0 and 100). `stormbringer-electrocutioner-static-chance` proves the modifier reaches 92096 (600
   casts per arm) but cannot tell 30% from 25%; its contract says so.
-- The exact 30% for the ledger waits a percent-of-base proc entry sized by the tool's interval rule.
+- The exact 30% is read by the class file's proc entry `92096 proc_rate held 100` (a percent-of-base rate sized by the
+  tool's interval rule, 38200 trials): 0.2996 and 0.3017 in the class-end pair, Wilson intervals inside the 0.28 to
+  0.32 band, which excludes 25%.
