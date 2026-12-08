@@ -7548,13 +7548,13 @@
       "fields": {
         "spell": 806296
       },
-      "before_expected": 24888,
-      "expected": 23888,
+      "before_expected": 23888,
+      "expected": 22888,
       "tolerance": 300,
-      "wait_ms": 3500,
+      "wait_ms": 4500,
       "expire_ms": 2000,
       "void_on_cast_failure": true,
-      "observe_source": "706096 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 706783 (Effect 165 modify cooldown, 1 sec per the text), spell_proc row rev_20260919_72 (any damaging or healing critical hit of the caster). Ripple 806296 (RecoveryTime 30000 ms) is cast at the caster, then Chromatic Shard forced critical (Ideal Time 807210): the cooldown of Ripple is read after the cast; the talent takes 1000 ms off it when the hit is critical and nothing when it is not.",
+      "observe_source": "706096 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 706783 (Effect 165 modify cooldown, 1 sec per the text), spell_proc row rev_20260919_72 (any damaging or healing critical hit of the caster). Ripple 806296 (RecoveryTime 30000 ms) is cast at the caster, then Chromatic Shard forced critical (Ideal Time 807210): the cooldown of Ripple is read after the cast; the talent takes 1000 ms off it when the hit is critical and nothing when it is not. The read is 4500 ms after the trigger cast: Chromatic Shard 801292 has a 3500 ms cast (SpellCastTimes) and a missile, so the hit has landed; the cooldown of Ripple reads 30000 - 1600 (setup wait) - 4500 = 23900 without the cut and 1000 less after a critical hit (tolerance 300).",
       "gate_spell": 706096,
       "setup_casts": [
         806296
@@ -7607,13 +7607,13 @@
       "fields": {
         "spell": 806296
       },
-      "before_expected": 24888,
-      "expected": 24888,
+      "before_expected": 23888,
+      "expected": 23888,
       "tolerance": 300,
-      "wait_ms": 3500,
+      "wait_ms": 4500,
       "expire_ms": 2000,
       "void_on_cast_failure": true,
-      "observe_source": "706096 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 706783 (Effect 165 modify cooldown, 1 sec per the text), spell_proc row rev_20260919_72 (any damaging or healing critical hit of the caster). Ripple 806296 (RecoveryTime 30000 ms) is cast at the caster, then Chromatic Shard with the critical chance removed: the cooldown of Ripple is read after the cast; the talent takes 1000 ms off it when the hit is critical and nothing when it is not.",
+      "observe_source": "706096 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 706783 (Effect 165 modify cooldown, 1 sec per the text), spell_proc row rev_20260919_72 (any damaging or healing critical hit of the caster). Ripple 806296 (RecoveryTime 30000 ms) is cast at the caster, then Chromatic Shard with the critical chance removed: the cooldown of Ripple is read after the cast; the talent takes 1000 ms off it when the hit is critical and nothing when it is not. The read is 4500 ms after the trigger cast: Chromatic Shard 801292 has a 3500 ms cast (SpellCastTimes) and a missile, so the hit has landed; the cooldown of Ripple reads 30000 - 1600 (setup wait) - 4500 = 23900 without the cut and 1000 less after a critical hit (tolerance 300).",
       "gate_spell": 706096,
       "setup_casts": [
         806296
@@ -7637,7 +7637,27 @@
           0,
           -100
         ]
-      ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 801292,
+              "critical": false,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "precondition: the Chromatic Shard hit is not critical (running total of non-critical hits of 801292 on the dummy: 1 after the before cast, 2 after the after cast)"
+          }
+        ]
+      }
     },
     {
       "spell": 803897,
@@ -7902,7 +7922,7 @@
     },
     {
       "spell": 803897,
-      "name": "Time Out! (direct damage ends the effect, 6 hits)",
+      "name": "Time Out! (direct damage ends the effect, 8 hits)",
       "kind": "metric_delta",
       "variant": "breaks_direct",
       "label_suffix": "breaks_direct",
@@ -7917,18 +7937,52 @@
       "before_expected": 0,
       "expected": 0,
       "tolerance": 0,
-      "wait_ms": 4000,
+      "wait_ms": 500,
       "expire_ms": 7000,
       "void_on_cast_failure": true,
-      "observe_source": "spell_proc rows of rev_20261201_01: ProcFlags 139944 (taken direct damage, periodic left out), Chance 70 (the ranks' ProcChance, the DBC value behind 'may'). Time Out! cast at the caster, six direct hits of Light of the Naaru 41394 (Holy, 1100) 400 ms apart; each hit ends the effect with 70 %, so the chance of still holding the aura after six hits is 0.3^6 = 0.07 %. Aura 803897 on the caster read 4000 ms after the cast: gone.",
+      "observe_source": "spell_proc rows of rev_20261201_01: ProcFlags 139944 (taken direct damage, periodic left out), AttributesMask 2, Chance 70 (the ranks' ProcChance, the DBC value behind 'may'). Time Out! cast at the caster, 8 direct hits of Light of the Naaru 41394 (Holy, 1100) 400 ms apart; each hit ends the effect with 70 %, so the chance of still holding the aura after 8 hits is 0.3^8 = 0.0066 % per run. Aura 803897 on the caster is read 500 + 8 x 400 + 500 = 4200 ms after the cast, inside its 6000 ms (DurationIndex 32): the control holds_no_damage reads it present at 4000 ms, so a read of 0 here is a break, not an expiry. The stasis 802228 (same 6000 ms) is gone too.",
       "cast_in_before": false,
       "strike": {
         "spell": 41394,
         "health": 100000,
         "max_health": 100000,
-        "count": 6,
+        "count": 8,
         "wait_ms": 400,
         "after_trigger_ms": 500
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "before_expected": 8,
+            "expected": 16,
+            "tolerance": 0,
+            "source": "the strikes landed on the caster: a strike at the caster runs in both phases, so the running total of landed hits of 41394 reads 8 after the before phase and 16 after the after phase"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 802228,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the stasis 802228 on the caster is gone"
+          }
+        ]
       }
     },
     {
@@ -7955,6 +8009,70 @@
       "cast_in_before": false
     },
     {
+      "spell": 803897,
+      "name": "Time Out! (periodic damage does not end the effect)",
+      "kind": "metric_delta",
+      "variant": "periodic_holds",
+      "label_suffix": "periodic_holds",
+      "quote": "While active, your damage taken is reduced by $s1% but any direct damage taken may end the effect.",
+      "trigger_spell": 803897,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 803897,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_proc rows of rev_20261201_01: ProcFlags 139944 without PROC_FLAG_TAKEN_PERIODIC, so a damage-over-time tick must not end the effect. The striker casts Lacerating Slash 42395 (Effect[0] SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000 ms, 1734 + 1 Physical, DurationIndex 85) at the caster before the Time Out! cast (a strike without after_trigger_ms is made before the trigger cast, in the after phase only here: the before phase casts nothing). Aura 803897 is read 5000 ms after the cast, inside its 6000 ms: the arm reads at least two ticks of 42395 on the caster (ticks 2000 ms apart, the read window is about 5000 ms, so 2 or 3) and the stasis 802228 still on it. The control without damage is holds_no_damage.",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 42395,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 42395,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 2.5,
+            "tolerance": 0.5,
+            "source": "periodic ticks of Lacerating Slash 42395 landed on the caster during the 5000 ms: 2 or 3 (EffectAmplitude 2000 ms)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 802228,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the stasis 802228 on the caster is still on it"
+          }
+        ]
+      }
+    },
+    {
       "spell": 804462,
       "name": "Titan's Gaze (Time Out! keeps holding through six direct hits)",
       "kind": "metric_delta",
@@ -7971,10 +8089,10 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 4000,
+      "wait_ms": 500,
       "expire_ms": 7000,
       "void_on_cast_failure": true,
-      "observe_source": "804462 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 680843; the SQL aura script aura_ascension_time_out_break skips Titan's Gaze owners. The same six hits as breaks_direct on a caster that knows 804462: aura 803897 still on the caster 4000 ms after the cast.",
+      "observe_source": "804462 Effect[0] aura 42 PROC_TRIGGER_SPELL, TriggerSpell 680843; the SQL aura script aura_ascension_time_out_break skips Titan's Gaze owners (AscensionChronomancerTime.cpp, CheckProc). The same six hits as breaks_direct on a caster that knows 804462: aura 803897 is still on the caster 500 + 6 x 400 + 500 = 3400 ms after the cast (before its 6000 ms end and before the 4000 ms read of holds_no_damage).",
       "gate_spell": 804462,
       "cast_in_before": false,
       "strike": {
@@ -7998,10 +8116,10 @@
               "caster": "striker",
               "target": "caster"
             },
-            "before_expected": 0,
-            "expected": 6,
+            "before_expected": 6,
+            "expected": 12,
             "tolerance": 0,
-            "source": "the six strikes landed on the caster"
+            "source": "the strikes landed on the caster: a strike at the caster runs in both phases, so the running total of landed hits of 41394 reads 6 after the before phase and 12 after the after phase"
           },
           {
             "actors": [
@@ -8015,7 +8133,7 @@
             "before_expected": 0,
             "expected": 1,
             "tolerance": 0,
-            "source": "the stasis 802228 is still on the caster"
+            "source": "the stasis 802228 on the caster is still on it"
           }
         ]
       }
@@ -8064,7 +8182,7 @@
       "wait_ms": 500,
       "expire_ms": 2000,
       "void_on_cast_failure": true,
-      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. One strike: the shield holds 9 of its 10 charges and one heal event of 520458 happened.",
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. One untriggered strike: the shield holds 9 of its 10 charges and one heal event of 520458 happened. The strike is untriggered because the spell_proc row of 520457 has AttributesMask 0 (Aura::GetProcEffectMask refuses a triggered strike, ADR 1536).",
       "cast_in_before": false,
       "strike": {
         "spell": 41394,
@@ -8072,7 +8190,8 @@
         "max_health": 100000,
         "count": 1,
         "wait_ms": 1200,
-        "after_trigger_ms": 500
+        "after_trigger_ms": 500,
+        "triggered": false
       },
       "ally_arm": {
         "allies": 0,
@@ -8101,10 +8220,10 @@
               "caster": "striker",
               "target": "caster"
             },
-            "before_expected": 0,
-            "expected": 1,
+            "before_expected": 1,
+            "expected": 2,
             "tolerance": 0,
-            "source": "the strikes landed on the caster in the after phase (the before phase's strikes are counted in the running total only if the harness strikes there)"
+            "source": "the untriggered strikes landed on the caster: a strike at the caster runs in both phases, so the running total reads 1 after the before phase and 2 after the after phase"
           }
         ]
       }
@@ -8129,7 +8248,7 @@
       "wait_ms": 500,
       "expire_ms": 2000,
       "void_on_cast_failure": true,
-      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Two strikes 300 ms apart: one heal and one charge spent (the second hit is inside the 1000 ms cooldown of the proc row).",
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Two untriggered strikes 300 ms apart: one heal and one charge spent (the second hit is inside the 1000 ms cooldown of the proc row).",
       "cast_in_before": false,
       "strike": {
         "spell": 41394,
@@ -8137,7 +8256,8 @@
         "max_health": 100000,
         "count": 2,
         "wait_ms": 300,
-        "after_trigger_ms": 500
+        "after_trigger_ms": 500,
+        "triggered": false
       },
       "ally_arm": {
         "allies": 0,
@@ -8166,10 +8286,10 @@
               "caster": "striker",
               "target": "caster"
             },
-            "before_expected": 0,
-            "expected": 2,
+            "before_expected": 2,
+            "expected": 4,
             "tolerance": 0,
-            "source": "the strikes landed on the caster in the after phase (the before phase's strikes are counted in the running total only if the harness strikes there)"
+            "source": "the untriggered strikes landed on the caster: a strike at the caster runs in both phases, so the running total reads 2 after the before phase and 4 after the after phase"
           }
         ]
       }
@@ -8194,7 +8314,7 @@
       "wait_ms": 500,
       "expire_ms": 2000,
       "void_on_cast_failure": true,
-      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Two strikes 1200 ms apart: two heals and two charges spent.",
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Two untriggered strikes 1200 ms apart: two heals and two charges spent.",
       "cast_in_before": false,
       "strike": {
         "spell": 41394,
@@ -8202,7 +8322,8 @@
         "max_health": 100000,
         "count": 2,
         "wait_ms": 1200,
-        "after_trigger_ms": 500
+        "after_trigger_ms": 500,
+        "triggered": false
       },
       "ally_arm": {
         "allies": 0,
@@ -8231,10 +8352,10 @@
               "caster": "striker",
               "target": "caster"
             },
-            "before_expected": 0,
-            "expected": 2,
+            "before_expected": 2,
+            "expected": 4,
             "tolerance": 0,
-            "source": "the strikes landed on the caster in the after phase (the before phase's strikes are counted in the running total only if the harness strikes there)"
+            "source": "the untriggered strikes landed on the caster: a strike at the caster runs in both phases, so the running total reads 2 after the before phase and 4 after the after phase"
           }
         ]
       }
@@ -8259,7 +8380,7 @@
       "wait_ms": 500,
       "expire_ms": 2000,
       "void_on_cast_failure": true,
-      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. The shield cast at a grouped ally 3 yd away; one strike of 1100 on the ally; the ally's charges 10 -> 9.",
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. The shield cast at a grouped ally 3 yd away; one untriggered strike of 1100 on the ally (after phase only); the ally's charges 10 -> 9.",
       "cast_in_before": false,
       "measure_actor": "ally",
       "strike": {
@@ -8269,6 +8390,7 @@
         "count": 1,
         "wait_ms": 1200,
         "after_trigger_ms": 500,
+        "triggered": false,
         "actors": [
           "ally"
         ]
@@ -8292,6 +8414,21 @@
             "expected": 1,
             "tolerance": 0,
             "source": "heal events of 520458 on the ally"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the untriggered strike landed on the ally in the after phase only"
           }
         ]
       }
@@ -8325,7 +8462,28 @@
         "max_health": 100000,
         "count": 1,
         "wait_ms": 1200,
-        "after_trigger_ms": 500
+        "after_trigger_ms": 500,
+        "triggered": false
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "the untriggered strikes landed on the caster: a strike at the caster runs in both phases, so the running total reads 1 after the before phase and 2 after the after phase"
+          }
+        ]
       }
     },
     {
@@ -8357,7 +8515,8 @@
         "max_health": 100000,
         "count": 1,
         "wait_ms": 1200,
-        "after_trigger_ms": 500
+        "after_trigger_ms": 500,
+        "triggered": false
       },
       "phase_auras": [
         [
@@ -8366,7 +8525,147 @@
           "caster",
           "caster"
         ]
-      ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "the untriggered strikes landed on the caster: a strike at the caster runs in both phases, so the running total reads 1 after the before phase and 2 after the after phase"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 520457,
+      "name": "Infinite Shield (a second cast at the caster moves the shield off the ally)",
+      "kind": "metric_delta",
+      "variant": "moves",
+      "label_suffix": "moves",
+      "quote": "Can only occur once per sec and can only affect 1 target at a time.",
+      "trigger_spell": 520457,
+      "target": "ally",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 520457,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Both phases cast the shield at a grouped ally 3 yd away; only the after phase then recasts it at the caster 2000 ms later (cooldown reset, after_trigger_casts). The ally's aura 520457 from the caster is read 500 ms after the last cast: present before (the control keeps it), gone after; the caster's own aura is the arm (0 then 1).",
+      "measure_actor": "ally",
+      "ally_offsets": {
+        "ally": 3.0
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 520457,
+          "delay_ms": 2000,
+          "target": "caster"
+        }
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 520457,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the shield is on the caster after the second cast (none in the control phase)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 520457,
+      "name": "Infinite Shield (ten hits spend the ten charges and end the shield)",
+      "kind": "metric_delta",
+      "variant": "ten_hits",
+      "label_suffix": "ten_hits",
+      "quote": "Shield an ally with 10 charges of Infinite Shield for $d.",
+      "trigger_spell": 520457,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 520457,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Ten untriggered strikes 1100 ms apart (above the 1000 ms cooldown of the proc row): the shield has healed ten times (arm) and is gone about 12 s after the cast, long before its 30 s duration; the DBC says 6 charges, the text and the class patch 10. A read of 1 would mean an eleventh charge, fewer than ten heals a shorter shield.",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 10,
+        "wait_ms": 1100,
+        "after_trigger_ms": 500,
+        "triggered": false
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 520458,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 10,
+            "tolerance": 0,
+            "source": "heal events of Infinite Shield 520458 on the caster (the before phase casts nothing, so none)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster"
+            },
+            "before_expected": 10,
+            "expected": 20,
+            "tolerance": 0,
+            "source": "the untriggered strikes landed on the caster: a strike at the caster runs in both phases, so the running total reads 10 after the before phase and 20 after the after phase"
+          }
+        ]
+      }
     },
     {
       "spell": 804441,
@@ -9253,6 +9552,726 @@
           }
         ]
       }
+    },
+    {
+      "spell": 804444,
+      "name": "Shield of the Ages (one critical hit gives one stack)",
+      "kind": "metric_delta",
+      "variant": "crit_stack",
+      "label_suffix": "crit_stack",
+      "quote": "When hit by a damaging critical strike, your damage taken is reduced by $804445s1%,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804445
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shield of the Ages 804444 Effect[0] aura 42 PROC_TRIGGER_SPELL 804445 (spell_proc row rev_20260919_73: ProcFlags 139944, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, AttributesMask 0): 804445 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -4 + 1 = -3 % per stack, Effect[1] aura 319 healing received BasePoints 4 + 1 = +5 % per stack, StackAmount 3, DurationIndex 27 = 3000 ms. The row has no PROC_ATTR_TRIGGERED_CAN_PROC, so the striker casts Light of the Naaru 41394 (1100 Holy, DmgClass magic) untriggered (ADR 1536); Vulnerable 213 on the caster (Effect[1] aura 197, +9999 % attacker crit chance) makes every strike a critical hit, as in Protective Warding 800756 crit_cooldown. The strike runs in both phases (talent known only in the after phase). One critical strike: 804445 holds one stack about 700 ms after the hit (before its 3000 ms end); none before the talent.",
+      "gate_spell": 804444,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "triggered": false,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "diagnostic: every untriggered strike is a critical hit; running total over both phases, 1 then 2"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 804444,
+      "name": "Shield of the Ages (a non-critical hit gives no stack)",
+      "kind": "metric_delta",
+      "variant": "plain_none",
+      "label_suffix": "plain_none",
+      "quote": "When hit by a damaging critical strike, your damage taken is reduced by $804445s1%,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804445
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shield of the Ages 804444 Effect[0] aura 42 PROC_TRIGGER_SPELL 804445 (spell_proc row rev_20260919_73: ProcFlags 139944, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, AttributesMask 0): 804445 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -4 + 1 = -3 % per stack, Effect[1] aura 319 healing received BasePoints 4 + 1 = +5 % per stack, StackAmount 3, DurationIndex 27 = 3000 ms. The row has no PROC_ATTR_TRIGGERED_CAN_PROC, so the striker casts Light of the Naaru 41394 (1100 Holy, DmgClass magic) untriggered (ADR 1536); Vulnerable 213 on the caster (Effect[1] aura 197, +9999 % attacker crit chance) makes every strike a critical hit, as in Protective Warding 800756 crit_cooldown. The strike runs in both phases (talent known only in the after phase). One non-critical strike (the striker's crit chance removed): no 804445 after the talent either.",
+      "gate_spell": 804444,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "triggered": false,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster",
+              "critical": false
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "diagnostic: every untriggered strike is a non-critical hit (striker crit chance -100 % by 16255); running total over both phases, 1 then 2"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 804444,
+      "name": "Shield of the Ages (stacking up to three times)",
+      "kind": "metric_delta",
+      "variant": "stacks_three",
+      "label_suffix": "stacks_three",
+      "quote": "stacking $804445u times.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804445
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shield of the Ages 804444 Effect[0] aura 42 PROC_TRIGGER_SPELL 804445 (spell_proc row rev_20260919_73: ProcFlags 139944, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, AttributesMask 0): 804445 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -4 + 1 = -3 % per stack, Effect[1] aura 319 healing received BasePoints 4 + 1 = +5 % per stack, StackAmount 3, DurationIndex 27 = 3000 ms. The row has no PROC_ATTR_TRIGGERED_CAN_PROC, so the striker casts Light of the Naaru 41394 (1100 Holy, DmgClass magic) untriggered (ADR 1536); Vulnerable 213 on the caster (Effect[1] aura 197, +9999 % attacker crit chance) makes every strike a critical hit, as in Protective Warding 800756 crit_cooldown. The strike runs in both phases (talent known only in the after phase). Four critical strikes 300 ms apart: the stacks stop at 3 (StackAmount 3), read about 500 ms after the last hit.",
+      "gate_spell": 804444,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 4,
+        "wait_ms": 300,
+        "triggered": false,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster",
+              "critical": true
+            },
+            "before_expected": 4,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "diagnostic: every untriggered strike is a critical hit; running total over both phases, 4 then 8"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 804444,
+      "name": "Shield of the Ages (the stacks end after 3 sec)",
+      "kind": "metric_delta",
+      "variant": "expires",
+      "label_suffix": "expires",
+      "quote": "and healing received is increased by $804445s2% for $804445d,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804445
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shield of the Ages 804444 Effect[0] aura 42 PROC_TRIGGER_SPELL 804445 (spell_proc row rev_20260919_73: ProcFlags 139944, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, AttributesMask 0): 804445 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -4 + 1 = -3 % per stack, Effect[1] aura 319 healing received BasePoints 4 + 1 = +5 % per stack, StackAmount 3, DurationIndex 27 = 3000 ms. The row has no PROC_ATTR_TRIGGERED_CAN_PROC, so the striker casts Light of the Naaru 41394 (1100 Holy, DmgClass magic) untriggered (ADR 1536); Vulnerable 213 on the caster (Effect[1] aura 197, +9999 % attacker crit chance) makes every strike a critical hit, as in Protective Warding 800756 crit_cooldown. The strike runs in both phases (talent known only in the after phase). One critical strike, 804445 read about 3800 ms after it (DurationIndex 27 = 3000 ms): gone; crit_stack reads it present 700 ms after the same strike.",
+      "gate_spell": 804444,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "triggered": false,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "diagnostic: every untriggered strike is a critical hit; running total over both phases, 1 then 2"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 804444,
+      "name": "Shield of the Ages (one stack reduces damage taken by 3%)",
+      "kind": "metric_delta",
+      "variant": "taken_one",
+      "label_suffix": "taken_one",
+      "quote": "When hit by a damaging critical strike, your damage taken is reduced by $804445s1%,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_taken",
+      "fields": {
+        "target": "caster",
+        "spell": 133
+      },
+      "before_expected": 1000,
+      "expected": 970,
+      "tolerance": 6,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shield of the Ages 804444 Effect[0] aura 42 PROC_TRIGGER_SPELL 804445 (spell_proc row rev_20260919_73: ProcFlags 139944, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, AttributesMask 0): 804445 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -4 + 1 = -3 % per stack, Effect[1] aura 319 healing received BasePoints 4 + 1 = +5 % per stack, StackAmount 3, DurationIndex 27 = 3000 ms. The row has no PROC_ATTR_TRIGGERED_CAN_PROC, so the striker casts Light of the Naaru 41394 (1100 Holy, DmgClass magic) untriggered (ADR 1536); Vulnerable 213 on the caster (Effect[1] aura 197, +9999 % attacker crit chance) makes every strike a critical hit, as in Protective Warding 800756 crit_cooldown. The strike runs in both phases (talent known only in the after phase). The damage-taken calculation of a fixed 1000 Fire (Fireball 133) on the caster after one critical strike: 1000 without the talent, 1000 x (1 - 3 %) = 970 with one stack.",
+      "gate_spell": 804444,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "triggered": false,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "diagnostic: every untriggered strike is a critical hit; running total over both phases, 1 then 2"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 804444,
+      "name": "Shield of the Ages (three stacks reduce damage taken by 9%)",
+      "kind": "metric_delta",
+      "variant": "taken_three",
+      "label_suffix": "taken_three",
+      "quote": "When hit by a damaging critical strike, your damage taken is reduced by $804445s1%,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_taken",
+      "fields": {
+        "target": "caster",
+        "spell": 133
+      },
+      "before_expected": 1000,
+      "expected": 910,
+      "tolerance": 6,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shield of the Ages 804444 Effect[0] aura 42 PROC_TRIGGER_SPELL 804445 (spell_proc row rev_20260919_73: ProcFlags 139944, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, AttributesMask 0): 804445 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -4 + 1 = -3 % per stack, Effect[1] aura 319 healing received BasePoints 4 + 1 = +5 % per stack, StackAmount 3, DurationIndex 27 = 3000 ms. The row has no PROC_ATTR_TRIGGERED_CAN_PROC, so the striker casts Light of the Naaru 41394 (1100 Holy, DmgClass magic) untriggered (ADR 1536); Vulnerable 213 on the caster (Effect[1] aura 197, +9999 % attacker crit chance) makes every strike a critical hit, as in Protective Warding 800756 crit_cooldown. The strike runs in both phases (talent known only in the after phase). The same read after three critical strikes: 3 x -3 % = 910.",
+      "gate_spell": 804444,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 300,
+        "triggered": false,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster",
+              "critical": true
+            },
+            "before_expected": 3,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "diagnostic: every untriggered strike is a critical hit; running total over both phases, 3 then 6"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 804444,
+      "name": "Shield of the Ages (one stack raises healing received by 5%)",
+      "kind": "metric_delta",
+      "variant": "healing_one",
+      "label_suffix": "healing_one",
+      "quote": "and healing received is increased by $804445s2% for $804445d,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 2050,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1050,
+      "tolerance": 1,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shield of the Ages 804444 Effect[0] aura 42 PROC_TRIGGER_SPELL 804445 (spell_proc row rev_20260919_73: ProcFlags 139944, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, AttributesMask 0): 804445 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -4 + 1 = -3 % per stack, Effect[1] aura 319 healing received BasePoints 4 + 1 = +5 % per stack, StackAmount 3, DurationIndex 27 = 3000 ms. The row has no PROC_ATTR_TRIGGERED_CAN_PROC, so the striker casts Light of the Naaru 41394 (1100 Holy, DmgClass magic) untriggered (ADR 1536); Vulnerable 213 on the caster (Effect[1] aura 197, +9999 % attacker crit chance) makes every strike a critical hit, as in Protective Warding 800756 crit_cooldown. The strike runs in both phases (talent known only in the after phase). The healing-taken calculation of a fixed 1000 Greater Heal 2050 on the caster after one critical strike: 1000 without the talent, 1050 with one stack (aura 319, +5 %).",
+      "gate_spell": 804444,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "triggered": false,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "diagnostic: every untriggered strike is a critical hit; running total over both phases, 1 then 2"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 804444,
+      "name": "Shield of the Ages (three stacks raise healing received by 15%)",
+      "kind": "metric_delta",
+      "variant": "healing_three",
+      "label_suffix": "healing_three",
+      "quote": "and healing received is increased by $804445s2% for $804445d,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 2050,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1150,
+      "tolerance": 1,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shield of the Ages 804444 Effect[0] aura 42 PROC_TRIGGER_SPELL 804445 (spell_proc row rev_20260919_73: ProcFlags 139944, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, AttributesMask 0): 804445 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -4 + 1 = -3 % per stack, Effect[1] aura 319 healing received BasePoints 4 + 1 = +5 % per stack, StackAmount 3, DurationIndex 27 = 3000 ms. The row has no PROC_ATTR_TRIGGERED_CAN_PROC, so the striker casts Light of the Naaru 41394 (1100 Holy, DmgClass magic) untriggered (ADR 1536); Vulnerable 213 on the caster (Effect[1] aura 197, +9999 % attacker crit chance) makes every strike a critical hit, as in Protective Warding 800756 crit_cooldown. The strike runs in both phases (talent known only in the after phase). The same read after three critical strikes: 3 x +5 % = 1150.",
+      "gate_spell": 804444,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 300,
+        "triggered": false,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 41394,
+              "caster": "striker",
+              "target": "caster",
+              "critical": true
+            },
+            "before_expected": 3,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "diagnostic: every untriggered strike is a critical hit; running total over both phases, 3 then 6"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 806301,
+      "name": "Eternity Warper (Aeon of Resilience: Ripple delays 30% of direct Physical damage)",
+      "kind": "taken_hit",
+      "variant": "res_delay",
+      "label_suffix": "res_delay",
+      "quote": "Your Ripple channel performs a unique effect based on your active Aeon:",
+      "judge": "absorb",
+      "strike_spell": 92559,
+      "arms": [
+        {
+          "name": "control",
+          "casts": [
+            [
+              806296,
+              "caster"
+            ]
+          ]
+        },
+        {
+          "name": "resilience",
+          "auras": [
+            [
+              806291,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              806296,
+              "caster"
+            ]
+          ],
+          "absorb": "share",
+          "share_pct": 30,
+          "debt_removed_pct": 0
+        }
+      ],
+      "observe_source": "Eternity Warper 806301 with Aeon of Resilience 806291 set on the caster: the class script (AscensionChronomancerRipple.cpp aura_ascension_ripple_aeon) casts Rippling Resilience 560396 on the caster when Ripple 806296 starts; its absorb (aura_ascension_ripple_resilience) takes 30 % of a direct Physical hit while the channel runs and stores it as the debt Rippling Resilience 806733 (DurationIndex 28 = 5000 ms), which the script pays in equal installments over its duration (aura_ascension_ripple_debt). Ripple is cast at the caster before every strike; the strike is Void Zone 92559 (1000 Physical, DmgClass none, instant) by a passive striker, the caster held at 20000 of 20000 health. The control arm casts Ripple with Eternity Warper known and no Aeon. Every strike of the resilience arm must absorb floor(30% of its damage) and the debt 806733 must pay exactly that amount by 500 ms after its 5000 ms end; the control absorbs nothing.",
+      "trials": 3,
+      "cast_power": 1376,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "debt_spell": 806733,
+      "learn": [
+        806301
+      ]
+    },
+    {
+      "spell": 806301,
+      "name": "Eternity Warper (Aeon of Resilience: the delayed damage is taken over 5 sec)",
+      "kind": "taken_hit",
+      "variant": "res_over",
+      "label_suffix": "res_over",
+      "quote": "Your Ripple channel performs a unique effect based on your active Aeon:",
+      "judge": "absorb",
+      "strike_spell": 92559,
+      "arms": [
+        {
+          "name": "control",
+          "casts": [
+            [
+              806296,
+              "caster"
+            ]
+          ]
+        },
+        {
+          "name": "resilience",
+          "auras": [
+            [
+              806291,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              806296,
+              "caster"
+            ]
+          ],
+          "absorb": "share",
+          "share_pct": 30,
+          "debt_removed_pct": 0
+        }
+      ],
+      "observe_source": "Eternity Warper 806301 with Aeon of Resilience 806291 set on the caster: the class script (AscensionChronomancerRipple.cpp aura_ascension_ripple_aeon) casts Rippling Resilience 560396 on the caster when Ripple 806296 starts; its absorb (aura_ascension_ripple_resilience) takes 30 % of a direct Physical hit while the channel runs and stores it as the debt Rippling Resilience 806733 (DurationIndex 28 = 5000 ms), which the script pays in equal installments over its duration (aura_ascension_ripple_debt). Ripple is cast at the caster before every strike; the strike is Void Zone 92559 (1000 Physical, DmgClass none, instant) by a passive striker, the caster held at 20000 of 20000 health. The control arm casts Ripple with Eternity Warper known and no Aeon. As res_delay, and the debt must still be present with part of it unpaid 500 ms before its 5000 ms end: the delayed damage is taken over the whole duration.",
+      "trials": 3,
+      "cast_power": 1376,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "debt_spell": 806733,
+      "debt_ends": true,
+      "learn": [
+        806301
+      ]
+    },
+    {
+      "spell": 806301,
+      "name": "Eternity Warper (Aeon of Resilience: Holy damage is not delayed)",
+      "kind": "taken_hit",
+      "variant": "res_holy",
+      "label_suffix": "res_holy",
+      "quote": "Your Ripple channel performs a unique effect based on your active Aeon:",
+      "judge": "absorb",
+      "strike_spell": 41394,
+      "arms": [
+        {
+          "name": "control",
+          "opening_casts": [
+            [
+              806296,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500
+        },
+        {
+          "name": "resilience",
+          "auras": [
+            [
+              806291,
+              1
+            ]
+          ],
+          "opening_casts": [
+            [
+              806296,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500,
+          "absorb": "none"
+        }
+      ],
+      "observe_source": "Eternity Warper 806301 with Aeon of Resilience 806291 set on the caster: the class script (AscensionChronomancerRipple.cpp aura_ascension_ripple_aeon) casts Rippling Resilience 560396 on the caster when Ripple 806296 starts; its absorb (aura_ascension_ripple_resilience) takes 30 % of a direct Physical hit while the channel runs and stores it as the debt Rippling Resilience 806733 (DurationIndex 28 = 5000 ms), which the script pays in equal installments over its duration (aura_ascension_ripple_debt). Ripple is cast once at the start of each arm and the three strikes land inside its 5000 ms; the strike is Light of the Naaru 41394 (1100 Holy, DmgClass magic) by a passive striker, the caster held at 20000 of 20000 health. The control arm casts Ripple with Eternity Warper known and no Aeon. Negative control: a direct Holy hit is not Physical, so nothing is absorbed in either arm.",
+      "trials": 3,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "learn": [
+        806301
+      ]
+    },
+    {
+      "spell": 806301,
+      "name": "Eternity Warper (Aeon of Resilience: periodic Physical damage is not delayed)",
+      "kind": "taken_hit",
+      "variant": "res_periodic",
+      "label_suffix": "res_periodic",
+      "quote": "Your Ripple channel performs a unique effect based on your active Aeon:",
+      "judge": "damage_ratio",
+      "strike_spell": 42395,
+      "arms": [
+        {
+          "name": "control",
+          "casts": [
+            [
+              806296,
+              "caster"
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              806291,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              806296,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "Eternity Warper 806301 with Aeon of Resilience 806291 set on the caster: the class script (AscensionChronomancerRipple.cpp aura_ascension_ripple_aeon) casts Rippling Resilience 560396 on the caster when Ripple 806296 starts; its absorb (aura_ascension_ripple_resilience) takes 30 % of a direct Physical hit while the channel runs and stores it as the debt Rippling Resilience 806733 (DurationIndex 28 = 5000 ms), which the script pays in equal installments over its duration (aura_ascension_ripple_debt). Ripple is cast at the caster before every strike; the strike is Lacerating Slash 42395 (periodic Physical bleed, 1734 + 1 every 2000 ms, DurationIndex 85) by a passive striker, the caster held at 20000 of 20000 health. The control arm casts Ripple with Eternity Warper known and no Aeon. Negative control, read as a hit ratio because a periodic strike has no spell damage log for the absorb judge: a periodic Physical tick is not direct damage (DamageType DOT), so the mean tick the caster takes in the treatment arm equals the control arm's (ratio 1.0); a delayed share would read 0.7 on the ticks inside the channel (the first tick lands about 2000 ms after the strike, inside the 5000 ms channel, and every trial waits 3500 ms).",
+      "expected": 1.0,
+      "trials": 3,
+      "settle_ms": 3500,
+      "cast_power": 1376,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "learn": [
+        806301
+      ]
+    },
+    {
+      "spell": 706083,
+      "name": "The Vast Infinite (the shared absorb stops at 100% of maximum health)",
+      "kind": "taken_hit",
+      "variant": "capped",
+      "label_suffix": "capped",
+      "quote": "up to a maximum of 100% of their total health.",
+      "judge": "absorb",
+      "strike_spell": 41394,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "infinite",
+          "opening_casts": [
+            [
+              706083,
+              "caster"
+            ]
+          ],
+          "absorb": "capped_share",
+          "share_pct": 25,
+          "cap_pct": 100
+        }
+      ],
+      "observe_source": "The Vast Infinite 706083 Effect[0] SCHOOL_ABSORB (aura 69), EffectBasePoints 25 (the 25 % of the text), EffectMiscValueB 100 (the cap, percent of maximum health), DurationIndex 1 = 10000 ms (AscensionChronomancerTalents.cpp, spell_ascension_the_vast_infinite::Absorb stops at the unit's absorbed total reaching MaxHealth x MiscValueB). The caster stands alone, held at 2000 of 2000 maximum health before every trial; a passive striker casts Light of the Naaru 41394 (1100) at it once per trial, 9 trials of 600 ms inside the 10000 ms effect cast once at the arm's start. The arm must absorb floor(25% of each strike) = 275 until the total reaches 2000: 275 seven times, 75, then 0; the judge needs one trial below the cap and one held by it. The control absorbs nothing.",
+      "trials": 9,
+      "settle_ms": 300,
+      "caster_health_pct": 100,
+      "caster_max_health": 2000
     }
   ],
   "player_observations": [],
@@ -9261,7 +10280,9 @@
   "conditional_spells": [],
   "weapon_percent_before_flat": [],
   "passive_stat_exact_before": true,
-  "token_reads": ["known_aura_factors"],
+  "token_reads": [
+    "known_aura_factors"
+  ],
   "self_stack_bonus": [],
   "dual_target_effects": [],
   "target_aura_gates": [],
