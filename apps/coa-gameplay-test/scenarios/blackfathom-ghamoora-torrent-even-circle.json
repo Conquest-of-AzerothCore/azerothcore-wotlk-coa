@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "name": "Ghamoo-ra's Torrent dummy walks an even, invisible circle",
+  "contract": [
+    "Ghomoo-ra Dummy (300206) walks path 4200001 while Ghamoo-ra (4887) channels Torrent (2102687). The recorded path",
+    "ran between 30 and 38 yd from the middle of his platform and had a zigzag where the recording started and ended,",
+    "and the dummy used display 100003, which the client draws. The path is now an even circle of 35.8 yd around",
+    "(-440.831, 212.198), and the dummy uses the invisible stalker display 11686. p stands in the middle and samples",
+    "the dummy's distance five times during the channel."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 48,
+      "x": -440.831,
+      "y": 212.198,
+      "z": -52.6,
+      "o": 3.1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p is in a Heroic Blackfathom Deeps",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "ghamoora",
+      "entry": 4887,
+      "distance": 3
+    },
+    {
+      "action": "attack",
+      "actor": "p",
+      "target": "ghamoora"
+    },
+    {
+      "action": "assert",
+      "label": "His SmartAI channels Torrent at the dummy",
+      "actor": "p",
+      "metric": "nearby_creature_aura_count",
+      "entry": 300206,
+      "spell": 2102687,
+      "min": 1,
+      "within_ms": 16000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the dummy uses the invisible stalker display",
+      "actor": "p",
+      "metric": "nearby_creature_display",
+      "entry": 300206,
+      "equals": 11686
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: sample 1, the dummy stays on the 35.8 yd circle around the middle of the platform",
+      "actor": "p",
+      "metric": "nearest_creature_distance",
+      "entry": 300206,
+      "min": 35.0,
+      "max": 36.6
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: sample 2, the dummy stays on the 35.8 yd circle around the middle of the platform",
+      "actor": "p",
+      "metric": "nearest_creature_distance",
+      "entry": 300206,
+      "min": 35.0,
+      "max": 36.6
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: sample 3, the dummy stays on the 35.8 yd circle around the middle of the platform",
+      "actor": "p",
+      "metric": "nearest_creature_distance",
+      "entry": 300206,
+      "min": 35.0,
+      "max": 36.6
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: sample 4, the dummy stays on the 35.8 yd circle around the middle of the platform",
+      "actor": "p",
+      "metric": "nearest_creature_distance",
+      "entry": 300206,
+      "min": 35.0,
+      "max": 36.6
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: sample 5, the dummy stays on the 35.8 yd circle around the middle of the platform",
+      "actor": "p",
+      "metric": "nearest_creature_distance",
+      "entry": 300206,
+      "min": 35.0,
+      "max": 36.6
+    }
+  ]
+}
