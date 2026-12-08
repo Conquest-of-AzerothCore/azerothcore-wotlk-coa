@@ -10,7 +10,8 @@
     "the Shatter Echo damage-done factor of the caster (MeleeDamageBonusDone on a 1000 probe, the function the",
     "Shatter Echo hit uses): x1.25 with the buff; one Shatter Echo hit removes it while more than 3000 ms of it",
     "remain, x1.00 after; an unused buff is gone 6 s after it was applied. Without the talent or without a",
-    "Continuum spell: no buff and the Thread stays."
+    "Continuum spell: no buff and the Thread stays. The class contract drops 572166's unscoped remove-aura",
+    "effect; the hook removes only the consuming caster's Thread."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -23,6 +24,12 @@
       "melee_hit_rating": 10000,
       "expertise_rating": 10000,
       "ranged_hit_rating": 10000
+    },
+    {
+      "id": "chrono2",
+      "race": 1,
+      "class": 22,
+      "level": 60
     }
   ],
   "creatures": [

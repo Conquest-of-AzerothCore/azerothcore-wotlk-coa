@@ -52,12 +52,16 @@ at 6400 ms). The control without a Continuum spell has no 1700 ms setup wait and
 runs on every hit of a Wand of Time rank (chain of `520175`) that did not miss, by a Chronomancer who has Threads of
 Eternity `806209`, at a target carrying that caster's `572127`, and acts on the caster's active Continuum spell:
 
-- Singularity Core `804438`: option B; the Thread is removed with `RemoveAurasDueToSpell`, as effect 164 does.
+- Singularity Core `804438`: option B.
 - Flux Emitter `804435`: `572167` with base points = Wand of Time damage dealt to that target x `807628` Effect[0]
-  (50) / 100; the DBC chain deals the explosion and removes the Thread.
-- Paradox Cannon `806203`: `572165`; the DBC chain applies `572166` and removes the Thread.
+  (50) / 100; the DBC chain deals the explosion.
+- Paradox Cannon `806203`: `572165`; the DBC chain applies `572166`.
 
-With no Continuum spell the Thread stays. `chronomancer_thread_contracts` gives `572166` one charge, so the next
+After any of the three the hook removes the consuming caster's Thread from the struck target only
+(`RemoveAurasDueToSpell(572127, caster)`). Effect 164 (`Spell::EffectRemoveAura`) removes the aura of every caster,
+and `572168` applies it to every enemy within 8 yd: the class contract turns that effect off on `572168` and `572166`
+so the explosion does not strip Threads from other enemies and no caster's Thread but the consumer's is touched
+(review of the first commit of this lane). With no Continuum spell the Thread stays. `chronomancer_thread_contracts` gives `572166` one charge, so the next
 Shatter Echo spends it ("your next Shatter Echo"), as Fabric of Time `706774` does in the Time contract.
 
 ## Consequences
@@ -70,6 +74,7 @@ Shatter Echo spends it ("your next Shatter Echo"), as Fabric of Time `706774` do
   after; an unused buff ends 6 s after it was applied).
 - Class file: the five `572127` entries remove the caster's Thread before setting a fresh one in each phase;
   `th_core_hits` reads 5 (1 + 4) and the consume entries now measure a consumption.
-- Observation, not changed: effect 164 of `572168` and `572166` (and the Singularity Core removal that copies it)
-  removes every caster's Thread on the target, not only the consuming caster's.
+- Scoping regressions: in the Flux Emitter scenario a second Chronomancer's Thread on one enemy 5 yd away and the
+  caster's own Thread on another stay after the explosion. Observed: a second Chronomancer's Thread set on the same
+  target replaces the first caster's (one Thread per target in this engine), so a same-target arm cannot exist.
 - Reversible by removing the two scripts.

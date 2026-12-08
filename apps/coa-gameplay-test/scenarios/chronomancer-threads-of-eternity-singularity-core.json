@@ -9,9 +9,11 @@
     "Eternity 806209 and Singularity Core 804438, the class hit hook casts Singularity Core damage 804437 as many",
     "times as the DBC chain 572170 (804437 twice + 572172) -> 572172 (804437 once) names (3), as procs of the",
     "Singularity Core aura so they do not proc it again (the DBC chain's own casts did: 7 hits), and removes the",
-    "Thread as 572172 does. The Thread is set fresh before each arm (6000 ms).",
+    "consuming caster's Thread. The Thread is set fresh before each arm (6000 ms).",
     "Without the talent: one 804437 hit (the Singularity Core proc) and the Thread stays; with it: 4 hits and the",
-    "Thread is gone; with the talent and no Continuum spell: no 804437 hit and the Thread stays."
+    "Thread is gone; with the talent and no Continuum spell: no 804437 hit and the Thread stays. A second",
+    "Chronomancer's Thread set on the same dummy replaces the caster's (one Thread per target), so the scoped",
+    "removal is shown on other targets in chronomancer-threads-of-eternity-flux-emitter."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -24,6 +26,12 @@
       "melee_hit_rating": 10000,
       "expertise_rating": 10000,
       "ranged_hit_rating": 10000
+    },
+    {
+      "id": "chrono2",
+      "race": 1,
+      "class": 22,
+      "level": 60
     }
   ],
   "creatures": [
@@ -357,6 +365,56 @@
       "actor": "chrono",
       "spell": 804438,
       "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono2"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono2"
+    },
+    {
+      "action": "assert",
+      "label": "A second Chronomancer's Thread on dummy stays",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "One Thread per target: a second Chronomancer's Thread replaces the caster's",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 0
     },
     {
       "action": "set_aura",

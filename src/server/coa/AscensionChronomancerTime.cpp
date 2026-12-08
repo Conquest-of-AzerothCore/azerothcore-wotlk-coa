@@ -566,6 +566,7 @@ enum ThreadSpells : uint32
     ThreadSingularityCoreLast = 572172,
     ThreadFluxEmitter = 572167,
     ThreadFluxEmitterShare = 807628,
+    ThreadFluxEmitterExplosion = 572168,
     ThreadParadoxCannon = 572165,
     ThreadParadoxCannonBuff = 572166
 };
@@ -597,7 +598,6 @@ public:
         {
             for (uint32 instance = ThreadSingularityCoreInstances(); instance; --instance)
                 player->CastSpell(target, SingularityCoreTrigger, true, nullptr, core);
-            target->RemoveAurasDueToSpell(ThreadOfEternity);
         }
         else if (player->HasAura(FluxEmitter, player->GetGUID()))
         {
@@ -607,6 +607,9 @@ public:
         }
         else if (player->HasAura(ParadoxCannon, player->GetGUID()))
             player->CastSpell(target, ThreadParadoxCannon, true);
+        else
+            return;
+        target->RemoveAurasDueToSpell(ThreadOfEternity, player->GetGUID());
     }
 };
 
@@ -618,8 +621,14 @@ public:
 
     void OnLoadSpellCustomAttr(SpellInfo* info) override
     {
-        if (info && info->Id == ThreadParadoxCannonBuff)
+        if (!info || info->SpellFamilyName != 28)
+            return;
+        if (info->Id == ThreadParadoxCannonBuff)
             info->ProcCharges = 1;
+        if (info->Id == ThreadParadoxCannonBuff || info->Id == ThreadFluxEmitterExplosion)
+            for (SpellEffectInfo& effect : info->Effects)
+                if (effect.Effect == SPELL_EFFECT_REMOVE_AURA && effect.TriggerSpell == ThreadOfEternity)
+                    effect.Effect = 0;
     }
 };
 

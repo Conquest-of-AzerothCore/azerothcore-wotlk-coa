@@ -8,7 +8,10 @@
     "radius index 14 = 8 yd, removes 572127) (class ADR 0023). Enemies at 0, 5 and 5 yd from the marked dummy take",
     "one explosion each, the one at 12 yd none; the explosion amount on the marked dummy and on an enemy 5 yd away",
     "is 0.49-0.51 of the Wand of Time damage on the marked dummy (integer halving). Without the talent no",
-    "explosion and the Thread stays; with the talent and no Continuum spell no explosion and the Thread stays."
+    "explosion and the Thread stays; with the talent and no Continuum spell no explosion and the Thread stays. A",
+    "second Chronomancer's Thread on one enemy 5 yd away and the caster's own Thread on the other stay: the class",
+    "contract drops 572168's area-wide remove-aura effect and the hook removes only the consuming caster's",
+    "Thread on the struck target."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -21,6 +24,12 @@
       "melee_hit_rating": 10000,
       "expertise_rating": 10000,
       "ranged_hit_rating": 10000
+    },
+    {
+      "id": "chrono2",
+      "race": 1,
+      "class": 22,
+      "level": 60
     }
   ],
   "creatures": [
@@ -325,6 +334,38 @@
     {
       "action": "set_aura",
       "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "near1",
+      "caster": "chrono2"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "near1",
+      "caster": "chrono2"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "near2",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "near2",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
       "spell": 804455,
       "stacks": 1
     },
@@ -482,6 +523,24 @@
       "spell": 572127,
       "caster": "chrono",
       "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "A second Chronomancer's Thread on near1 stays",
+      "actor": "near1",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The caster's own Thread on an enemy 5 yd away stays (only the struck target's is consumed)",
+      "actor": "near2",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 1
     },
     {
       "action": "snapshot",
