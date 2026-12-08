@@ -24,7 +24,8 @@
 --   500000 givers/enders  13433 and 13418, as for 200169. The captured completion log names "Riko", which no
 --                         archive holds as a spawned creature.
 --   500000 reward text    quest_offer_reward RewardText.
---   499455 level          35 (Alterac Mountains band); CoA has no holiday or world-boss level scaling.
+--   499455 level          35 (Alterac Mountains band) sets its base stats; the captured type_flags 76
+--                         include BOSS_MOB, so it fights each player at their level + WorldBossLevelDiff.
 --   499455 faction        14; unit_class 2, so the captured ManaModifier pays for its spells; damage modifier 1;
 --                         no loot; MovementType 0.
 --   499455 spawn          guid 12142450 in the Alterac Mountains, respawn 300 s, present only during game
