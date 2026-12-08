@@ -12,9 +12,13 @@
     "coin flip. Soulrend's base roll is 432-464 plus attack power and spell power terms (max/min under 1.08), so",
     "one 1.5x cast over one control falls in 1.25-1.75 and an unbuffed one in 0.8-1.2 for any max/min roll ratio",
     "under 1.2; the two bands reject each other. 823764 removes resists; 803031 is Soulrend's caster aura; the",
-    "one-hand weapon 15811 and skills follow the generated next-ability conformance scenario."
+    "one-hand weapon 15811 and skills follow the generated next-ability conformance scenario.",
+    "Damage over time: Deathchaser 573053 deals all its damage through a periodic aura (4 ticks over 1 sec), whose",
+    "tick amount is set when it lands, inside its cast, from SPELLMOD_DOT. With Litany up again, one Deathchaser",
+    "deals 1.25-1.75x a control Deathchaser over its ticks (its roll is 176-197 plus an attack power term, max/min",
+    "under 1.12), its cast uses up the buff, and the Soulrend after it deals the control damage (0.8-1.2)."
   ],
-  "timeout_ms": 90000,
+  "timeout_ms": 150000,
   "players": [
     {
       "id": "reaper",
@@ -348,6 +352,200 @@
       "spell": 572342,
       "target": "dummy",
       "equals": 3
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 573053
+    },
+    {
+      "action": "snapshot",
+      "label": "Deathchaser damage before its control cast",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 573053,
+      "target": "dummy",
+      "save_as": "before_dc_control"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 573053
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573053,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let all four Deathchaser ticks land",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "label": "CONTROL one Deathchaser without Sinister Litany",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 573053,
+      "target": "dummy",
+      "save_as": "dc_control",
+      "relative_to": "before_dc_control"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 705427,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 800797,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 805185
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 805185,
+      "target": "reaper"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Sinister Litany is up again with one use",
+      "actor": "reaper",
+      "metric": "aura_charges",
+      "spell": 805185,
+      "caster": "reaper",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Deathchaser damage before the buffed cast",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 573053,
+      "target": "dummy",
+      "save_as": "before_dc_buffed"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 573053
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573053,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let all four Deathchaser ticks land",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION Deathchaser as the next ability deals 50% more over its ticks (1.25 to 1.75)",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 573053,
+      "target": "dummy",
+      "relative_to": "before_dc_buffed",
+      "ratio_to": "dc_control",
+      "min": 1.25,
+      "max": 1.75
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION casting the damage over time ability used up the buff",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 805185,
+      "caster": "reaper",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Soulrend damage before the cast after Deathchaser",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 572342,
+      "target": "dummy",
+      "save_as": "before_after_dc"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 572342
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 572342,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the Soulrend after Deathchaser deals the control damage (0.8 to 1.2)",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 572342,
+      "target": "dummy",
+      "relative_to": "before_after_dc",
+      "ratio_to": "control",
+      "min": 0.8,
+      "max": 1.2
     }
   ]
 }

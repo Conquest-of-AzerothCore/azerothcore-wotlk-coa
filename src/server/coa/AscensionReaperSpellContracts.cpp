@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <array>
 #include <list>
+#include <memory>
 
 namespace
 {
@@ -278,11 +279,58 @@ public:
     }
 };
 
+class aura_ascension_reaper_sinister_litany : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_reaper_sinister_litany);
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        return spellInfo->Id == SPELL_SINISTER_LITANY &&
+            spellInfo->Effects[EFFECT_2].ApplyAuraName == SPELL_AURA_ADD_PCT_MODIFIER &&
+            spellInfo->Effects[EFFECT_2].MiscValue == SPELLMOD_DAMAGE;
+    }
+
+    void AddPeriodicBonus(AuraEffect const* aurEff, AuraEffectHandleModes)
+    {
+        Player* player = GetTarget()->ToPlayer();
+        if (!player || _periodicBonus)
+            return;
+
+        _periodicBonus = std::make_unique<SpellModifier>(GetAura());
+        _periodicBonus->op = SPELLMOD_DOT;
+        _periodicBonus->type = SPELLMOD_PCT;
+        _periodicBonus->value = aurEff->GetAmount();
+        _periodicBonus->mask = aurEff->GetSpellInfo()->Effects[EFFECT_2].SpellClassMask;
+        _periodicBonus->spellId = SPELL_SINISTER_LITANY;
+        player->AddSpellMod(_periodicBonus.get(), true);
+    }
+
+    void RemovePeriodicBonus(AuraEffect const*, AuraEffectHandleModes)
+    {
+        if (!_periodicBonus)
+            return;
+
+        if (Player* player = GetTarget()->ToPlayer())
+            player->AddSpellMod(_periodicBonus.get(), false);
+        _periodicBonus.reset();
+    }
+
+    void Register() override
+    {
+        AfterEffectApply += AuraEffectApplyFn(aura_ascension_reaper_sinister_litany::AddPeriodicBonus, EFFECT_2,
+            SPELL_AURA_ADD_PCT_MODIFIER, AURA_EFFECT_HANDLE_REAL);
+        AfterEffectRemove += AuraEffectRemoveFn(aura_ascension_reaper_sinister_litany::RemovePeriodicBonus, EFFECT_2,
+            SPELL_AURA_ADD_PCT_MODIFIER, AURA_EFFECT_HANDLE_REAL);
+    }
+
+    std::unique_ptr<SpellModifier> _periodicBonus;
+};
 }
 
 void AddSC_AscensionReaperSpellContracts()
 {
     new reaper_spell_contracts();
+    RegisterSpellScript(aura_ascension_reaper_sinister_litany);
     RegisterSpellScript(aura_ascension_reaper_harvesting_grounds);
     new npc_ascension_reaper_harvesting_grounds();
     new npc_ascension_reaper_soulstone_lure();
