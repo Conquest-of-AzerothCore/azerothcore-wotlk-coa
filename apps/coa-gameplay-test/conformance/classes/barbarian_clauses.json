@@ -3784,7 +3784,8 @@
     "clause": "Throw your ranged weapon at your enemy's legs, dealing $s1% Ranged Weapon Damage plus ${$m2}",
     "dbc_clause": "Throw your ranged weapon at your enemy's legs, dealing ${$m1+0+$RAP*.365} Physical damage",
     "labels": [
-      "806892 effect_value e0 #0",
+      "806892 effect_value e1 #0",
+      "806892 effect_value e2 #1",
       "806892 behaviour_hit_ratio rap_slope"
     ],
     "kind": "claim",

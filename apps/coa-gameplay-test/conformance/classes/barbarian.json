@@ -195,7 +195,14 @@
     }
   ],
   "foreign_aura_grants": [],
-  "effect_overrides": [],
+  "effect_overrides": [
+    {
+      "spell": 803513,
+      "effect": 1,
+      "base_points": 1,
+      "citation": "AscensionBarbarian::ApplyContracts gives 803513 Effect[1] the BasePoints of Cursed Blood 803722 Effect[1] (1, so the amount is +2 with the one-sided die): owner ruling Q-bb-9 answer A, fix note F-bb-14, ADR barbarian 0014; Spell.dbc has BasePoints -3 (-2)"
+    }
+  ],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],
   "literal_tokens": [],
