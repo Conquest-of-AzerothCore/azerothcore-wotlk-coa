@@ -1,6 +1,7 @@
 # 0005. Aeon of Protection's shield is half of the Epoch heal, without a level term
 
-- Status: accepted
+- Status: superseded
+- Superseded by: [0008](0008-aeon-of-protection-keeps-the-dbc-level-term.md) (mentor M-1e-1, live absorb reads)
 - Date: 2026-12-08
 - Mentor rulings: M-1c-4 (confirmed defect, lane F7, no owner card)
 

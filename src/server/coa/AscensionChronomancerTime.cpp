@@ -482,10 +482,7 @@ void ApplyTimeContracts(SpellInfo* info)
     if (info->Id == OvercorrectionHeal)
         info->AscensionInheritsResolvedAmount = true;
     if (info->Id == Protection)
-    {
         info->AscensionInheritsPowerScaling = true;
-        info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
-    }
     if (info->Id == Renewal || info->Id == Protection || info->Id == OvercorrectionHeal)
     {
         info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;

@@ -5,21 +5,16 @@
     "Aeon of Protection (806292) reads: \"Increases Epoch's cast time by 25%, healing done by 25%, and Epoch now",
     "applies a damage absorption shield equal to 50% of the amount healed for 8 sec.\" Live Ascension combat logs",
     "(May-Aug 2026) confirm Protection (560374) never stacks across repeated Epoch casts: each Epoch heal",
-    "(including 100% overhealing) replaces the active Protection shield with floor(0.50 * heal) and refreshes",
-    "its duration, without PvE Power double-scaling the absorb. The absorb has no level term (class ADR 0005: the",
-    "shield amount is not in the logs, the tooltip's 50% is the expected value).",
+    "(including 100% overhealing) replaces the active Protection shield with floor(0.50 * heal) + 59 at level 60",
+    "and refreshes its duration, without PvE Power double-scaling the absorb.",
     "Phase 1: Three consecutive Epoch Rank 8 (504575) casts onto Felsworn ally tank holding Impenetrable Wards",
     "(705128, Aura 317 +20% absorb effectiveness) replace Protection rather than stacking or compounding across",
-    "Aura 317 (ratio_to epoch_k_heal in [0.595, 0.605] = 1.20 * 0.50) and refresh duration to 14-16 s with Time",
-    "Beacon Rank 2.",
-    "Phase 2: A smaller Epoch Rank 1 (801270) cast replaces the larger Protection shield (ratio_to its own heal in",
-    "[0.55, 0.61]: the small heal's integer floors widen the band, the larger shield kept would read above 1).",
-    "Phase 3: Full-health overhealing with Epoch Rank 8 applies bounded Protection (ratio_to epoch_p3_heal in",
-    "[0.595, 0.605]).",
+    "Aura 317 (ratio_to epoch_k_heal in [0.60, 0.69]) and refresh duration to 14-16 s with Time Beacon Rank 2.",
+    "Phase 2: A smaller Epoch Rank 1 (801270) cast replaces the larger Protection shield with [80, 400].",
+    "Phase 3: Full-health overhealing with Epoch Rank 8 applies bounded Protection (ratio_to epoch_p3_heal in [0.60, 0.69]).",
     "Phase 4: With +234 PvE Power (+4.68%) equipped via Starfire pieces, a positive control with Power Word: Shield",
     "(25218) verifies +4.68% PvE Power scaling in Deadmines (map 36) vs open world (ratio in [1.044, 1.050]), before",
-    "two consecutive Epoch casts on self keep Protection at [0.495, 0.505] of Epoch healing, proving no double-scaling",
-    "(a second PvE Power multiplier would read 0.523)."
+    "two consecutive Epoch casts on self keep Protection at [0.530, 0.556] of Epoch healing, proving no double-scaling."
   ],
   "timeout_ms": 90000,
   "location": {
@@ -153,14 +148,14 @@
     },
     {
       "action": "assert",
-      "label": "Cast 1 Protection matches 1.20 * 0.50 * H",
+      "label": "Cast 1 Protection matches 1.20 * (0.50 * H + 59)",
       "actor": "tank",
       "metric": "aura_amount",
       "spell": 560374,
       "caster": "chrono",
       "ratio_to": "epoch_1_heal",
-      "min": 0.595,
-      "max": 0.605
+      "min": 0.60,
+      "max": 0.69
     },
     {
       "action": "set_power",
@@ -229,8 +224,8 @@
       "spell": 560374,
       "caster": "chrono",
       "ratio_to": "epoch_2_heal",
-      "min": 0.595,
-      "max": 0.605
+      "min": 0.60,
+      "max": 0.69
     },
     {
       "action": "assert",
@@ -309,8 +304,8 @@
       "spell": 560374,
       "caster": "chrono",
       "ratio_to": "epoch_3_heal",
-      "min": 0.595,
-      "max": 0.605
+      "min": 0.60,
+      "max": 0.69
     },
     {
       "action": "set_power",
@@ -333,13 +328,6 @@
       "within_ms": 2000
     },
     {
-      "action": "snapshot",
-      "actor": "chrono",
-      "metric": "spell_heal_total",
-      "spell": 801270,
-      "save_as": "epoch_r1_before"
-    },
-    {
       "action": "cast",
       "label": "Phase 2: Smaller Epoch Rank 1 cast on tank while larger Protection is active",
       "actor": "chrono",
@@ -355,23 +343,14 @@
       "within_ms": 4000
     },
     {
-      "action": "snapshot",
-      "actor": "chrono",
-      "metric": "spell_heal_total",
-      "spell": 801270,
-      "relative_to": "epoch_r1_before",
-      "save_as": "epoch_r1_heal"
-    },
-    {
       "action": "assert",
       "label": "DISCRIMINATING: Smaller Epoch replaces larger Protection shield",
       "actor": "tank",
       "metric": "aura_amount",
       "spell": 560374,
       "caster": "chrono",
-      "ratio_to": "epoch_r1_heal",
-      "min": 0.55,
-      "max": 0.61
+      "min": 80,
+      "max": 400
     },
     {
       "action": "set_aura",
@@ -446,14 +425,14 @@
     },
     {
       "action": "assert",
-      "label": "100% overheal applies bounded Protection shield matching 1.20 * 0.50 * H",
+      "label": "100% overheal applies bounded Protection shield matching 1.20 * (0.50 * H + 59)",
       "actor": "tank",
       "metric": "aura_amount",
       "spell": 560374,
       "caster": "chrono",
       "ratio_to": "epoch_p3_heal",
-      "min": 0.595,
-      "max": 0.605
+      "min": 0.60,
+      "max": 0.69
     },
     {
       "action": "add_item",
@@ -757,8 +736,8 @@
       "spell": 560374,
       "caster": "chrono",
       "ratio_to": "epoch_p4_heal",
-      "min": 0.495,
-      "max": 0.505
+      "min": 0.530,
+      "max": 0.556
     },
     {
       "action": "set_health",
@@ -833,8 +812,8 @@
       "spell": 560374,
       "caster": "chrono",
       "ratio_to": "epoch_p4_heal_2",
-      "min": 0.495,
-      "max": 0.505
+      "min": 0.530,
+      "max": 0.556
     }
   ]
 }
