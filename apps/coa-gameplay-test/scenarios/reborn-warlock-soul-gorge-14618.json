@@ -1,0 +1,142 @@
+{
+ "schema": 1,
+ "name": "Warcraft Reborn Soul Gorge heals and restores mana (#14618)",
+ "contract": "Soul Gorge 1161363 tooltip: 'Casting this restores $1161373c mana and regenerates 5% of your max health.' 1161373 carries the heal (effect 136 SPELL_EFFECT_HEAL_PCT, 5%), the mana (effect 166) and a further SPELL_EFFECT_HEAL (effect 10) the client data also gives it; something must cast it with Soul Gorge. One Soul Gorge must cast 1161373 exactly once. The caster's health gain must be at least the tooltip's 5% of maximum health; above it is the effect-10 heal (a level 60 caster measured +238 of 2,166, with regeneration off).",
+ "timeout_ms": 60000,
+ "players": [
+  {
+   "id": "x",
+   "race": 1,
+   "class": 9,
+   "level": 60,
+   "allow_regeneration": false
+  }
+ ],
+ "creatures": [
+  {
+   "id": "e",
+   "owner": "x",
+   "entry": 1601,
+   "level": 60,
+   "health": 10000000,
+   "distance": 3,
+   "stationary": true
+  }
+ ],
+ "steps": [
+  {
+   "action": "wait",
+   "label": "Let login hooks settle",
+   "ms": 3000
+  },
+  {
+   "action": "learn",
+   "actor": "x",
+   "spell": 1154321
+  },
+  {
+   "action": "learn",
+   "actor": "x",
+   "spell": 1161363
+  },
+  {
+   "action": "cast",
+   "actor": "x",
+   "spell": 1154321
+  },
+  {
+   "action": "assert",
+   "label": "SETUP: Dark Apotheosis is up",
+   "actor": "x",
+   "metric": "aura",
+   "spell": 1154321,
+   "equals": 1,
+   "within_ms": 12000
+  },
+  {
+   "action": "set_health",
+   "actor": "x",
+   "value": 1000
+  },
+  {
+   "action": "set_power",
+   "actor": "x",
+   "power": 0,
+   "value": 1500
+  },
+  {
+   "action": "wait",
+   "ms": 200
+  },
+  {
+   "action": "snapshot",
+   "actor": "x",
+   "metric": "max_health",
+   "save_as": "maxhp"
+  },
+  {
+   "action": "snapshot",
+   "actor": "x",
+   "metric": "health",
+   "save_as": "hp"
+  },
+  {
+   "action": "snapshot",
+   "actor": "x",
+   "metric": "power",
+   "power": 0,
+   "save_as": "mana"
+  },
+  {
+   "action": "cast",
+   "label": "Soul Gorge rank 1",
+   "actor": "x",
+   "spell": 1161363,
+   "target": "e"
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: Soul Gorge damaged the target",
+   "actor": "e",
+   "metric": "health",
+   "within_ms": 3000,
+   "max": 9999999
+  },
+  {
+   "action": "assert",
+   "label": "Soul Gorge healed the caster by at least the tooltip's 5% of maximum health",
+   "actor": "x",
+   "metric": "health",
+   "relative_to": "hp",
+   "ratio_to": "maxhp",
+   "min": 0.05,
+   "within_ms": 1500
+  },
+  {
+   "action": "assert",
+   "label": "Soul Gorge cast its heal and mana spell exactly once",
+   "actor": "x",
+   "metric": "spell_cast_count",
+   "spell": 1161373,
+   "equals": 1
+  },
+  {
+   "action": "assert",
+   "label": "Soul Gorge restored mana",
+   "actor": "x",
+   "metric": "power",
+   "power": 0,
+   "relative_to": "mana",
+   "min": 1
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: the health gain stays a single cast's heal, not a repeated one",
+   "actor": "x",
+   "metric": "health",
+   "relative_to": "hp",
+   "ratio_to": "maxhp",
+   "max": 0.2
+  }
+ ]
+}
