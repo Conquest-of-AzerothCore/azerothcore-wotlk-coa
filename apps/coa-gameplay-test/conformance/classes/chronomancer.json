@@ -22176,11 +22176,11 @@
       "kind": "duration_ratio",
       "quote": "Reduces the duration of harmful magic effects on you by $s1%.",
       "expected_ratio": 0.7,
-      "vehicle_spell": 116,
+      "vehicle_spell": 29991,
       "striker_entry": 36,
       "attempts": 1,
       "margin_ms": 50,
-      "observe_source": "806753 Effect[0] aura 245 MOD_AURA_DURATION_BY_DISPEL MiscValue 1 (Magic) BasePoints -31 + 1 = -30%. Frostbolt 116 (Dispel 1) cast by the striker at the caster lasts 0.7 of its duration after the learn; the generator adds 806753 behaviour_expiry (520780 precedent)."
+      "observe_source": "806753 Effect[0] aura 245 MOD_AURA_DURATION_BY_DISPEL MiscValue 1 (Magic) BasePoints -31 + 1 = -30%. Vehicle Chains of Ice 29991 (Dispel 1 Magic, 10000 ms; the Starcaller 801976 and Runemaster 806718 magic vehicle) cast once per phase by the striker 36 at the caster before and after a real learn: 7000 ms expected. Author change of the planner's Frostbolt 116 (its run read 4677 ms 509 ms after the landing, a 186 ms landing lag beyond the 75 ms margin: void trial); the generator adds 806753 behaviour_expiry (520780 precedent)."
     }
   ],
   "player_observations": [],
