@@ -3884,7 +3884,8 @@
     "spell": 573228,
     "clause": "Only usable on enemies below 35% health.",
     "labels": [
-      "573228 behaviour_metric_delta below_35"
+      "573228 behaviour_metric_delta below_35",
+      "573228 behaviour_metric_delta below_35_refused"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -4857,7 +4858,7 @@
     "spell": 807875,
     "clause": "Melee auto attacks now have a $h% chance to reset the cooldown of Crush.",
     "labels": [
-      "807875 effect_value #0"
+      "807875 behaviour_metric_delta swing_reset_rate"
     ],
     "kind": "claim"
   },

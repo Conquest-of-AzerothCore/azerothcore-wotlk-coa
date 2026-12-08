@@ -6363,7 +6363,7 @@
     },
     {
       "spell": 573228,
-      "name": "Decapitate (only usable below 35% health: refused 111 at full health, castable at 30%)",
+      "name": "Decapitate (castable on a dummy at 30% health: the 35% health state is fresh before the cast)",
       "kind": "metric_delta",
       "variant": "below_35",
       "label_suffix": "below_35",
@@ -6374,15 +6374,52 @@
       "fields": {
         "spell": 573228
       },
-      "before_expected": 111,
+      "before_expected": 0,
       "expected": 0,
       "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
-      "expected_gain": -111,
+      "expected_gain": 0,
       "cast_power": 100,
       "target_health_pct": 30,
-      "observe_source": "573228 TargetAuraState 13 (AURA_STATE_HEALTHLESS_35_PERCENT): refused with SPELL_FAILED_TARGET_AURASTATE 111 against the dummy at full health, castable after the dummy is set to 30% health (0)."
+      "observe_source": "573228 TargetAuraState 13 (AURA_STATE_HEALTHLESS_35_PERCENT): refused with SPELL_FAILED_TARGET_AURASTATE 111 against the dummy at full health, castable after the dummy is set to 30% health (0).",
+      "cast_in_before": false,
+      "aura_state_before_trigger": {
+        "unit": "dummy",
+        "state": 13,
+        "expected": 1,
+        "wait_ms": 100
+      }
+    },
+    {
+      "spell": 573228,
+      "name": "Decapitate (refused 111 on a dummy at 50% health: the 35% health state is fresh and absent before the cast)",
+      "kind": "metric_delta",
+      "variant": "below_35_refused",
+      "label_suffix": "below_35_refused",
+      "quote": "Only usable on enemies below 35% health.",
+      "trigger_spell": 573228,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 573228
+      },
+      "before_expected": 0,
+      "expected": 111,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_gain": 111,
+      "cast_power": 100,
+      "target_health_pct": 50,
+      "observe_source": "573228 TargetAuraState 13 (AURA_STATE_HEALTHLESS_35_PERCENT): refused with SPELL_FAILED_TARGET_AURASTATE 111 against the dummy at full health, castable after the dummy is set to 30% health (0).",
+      "cast_in_before": false,
+      "aura_state_before_trigger": {
+        "unit": "dummy",
+        "state": 13,
+        "expected": 0,
+        "wait_ms": 100
+      }
     },
     {
       "spell": 573228,
@@ -6406,7 +6443,14 @@
       "cast_power": 100,
       "target_health_pct": 30,
       "disable_regeneration": true,
-      "observe_source": "573228 ManaCost 45 Energy (PowerType 3): 100 - 45 = 55 remaining, half = 27.5, below the cap $s3 = 55 (EffectBasePoints[2] 54 + 1): 100 - 45 - 27 = 28 (+-1 for the rounding of the half) on a hit against a dummy at 30% health."
+      "observe_source": "573228 ManaCost 45 Energy (PowerType 3): 100 - 45 = 55 remaining, half = 27.5, below the cap $s3 = 55 (EffectBasePoints[2] 54 + 1): 100 - 45 - 27 = 28 (+-1 for the rounding of the half) on a hit against a dummy at 30% health.",
+      "cast_in_before": false,
+      "aura_state_before_trigger": {
+        "unit": "dummy",
+        "state": 13,
+        "expected": 1,
+        "wait_ms": 100
+      }
     },
     {
       "spell": 573228,
@@ -14517,7 +14561,7 @@
       "observe_spell": 572614,
       "critical": false,
       "trials": 46,
-      "parts": 6,
+      "parts": 7,
       "expected": 1.11142,
       "control": {
         "auras": [
@@ -17645,14 +17689,14 @@
       "kind": "swing_reset_rate",
       "quote": "Melee auto attacks now have a $h% chance to reset the cooldown of Crush.",
       "talent": 807875,
-      "reset_spell": 501009,
+      "reset_spell": 500915,
       "chance_pct": 20,
       "control_ms": 60000,
       "attack_ms": 3400000,
       "parts": 21,
       "residual_target": 0.001,
       "min_detectable": 4,
-      "radius_reason": "807875 ProcChance 20 ($h), ProcFlags 4 (auto attack), trigger 807911 (effect 195 reset cooldown) (Spell.dbc); Crush 501009 RecoveryTime 25000. Felsworn 300480 shape; 21 parts x 3400000 ms are needed at the 3600 ms two-hander speed (generator band). Unverified: 807911 misc 500915 resolves to the learned Crush 501009."
+      "radius_reason": "807875 ProcChance 20 ($h), ProcFlags 4 (auto attack), trigger 807911 (effect 195 reset cooldown) (Spell.dbc); Crush 501009 RecoveryTime 25000. Felsworn 300480 shape; 21 parts x 3400000 ms are needed at the 3600 ms two-hander speed (generator band). 807911 (effect 195 reset cooldown) misc 500915 names the chain head, and the clear-cooldown packet the proc sends carries 500915 (pair diag: 783 of 3848 landed hits, 20.3%); the learned rank 501009 is cleared only while cooling, so the rate is read on the chain head row as for 803817."
     },
     {
       "spell": 705221,
