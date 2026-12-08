@@ -141,7 +141,7 @@ struct npc_ascension_pyromancer_summon : public ScriptedAI
             me->GetMotionMaster()->Clear(false);
             me->GetMotionMaster()->MoveIdle();
             me->SetDisplayId(20245);
-            timers.RescheduleEvent(1, dormantPeriod);
+            timers.RescheduleEvent(2, dormantPeriod);
         }
     }
     void Shields(Player* player)
@@ -202,18 +202,29 @@ struct npc_ascension_pyromancer_summon : public ScriptedAI
         }
         FollowOwner(player);
         timers.Update(diff);
-        if (timers.ExecuteEvent() != 1)
-            return;
-        if (me->GetEntry() == 50258)
+        while (uint32 event = timers.ExecuteEvent())
+            Pulse(player, event);
+    }
+    void Heal(Player* player, uint32 id)
+    {
+        SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
+        float radius = info->Effects[0].CalcRadius(player);
+        for (Unit* ally : Allies(player, me, radius > 0 ? radius : 15, info->MaxAffectedTargets))
+            Cast(player, ally, id);
+    }
+    void Pulse(Player* player, uint32 event)
+    {
+        if (event == 2)
         {
-            uint32 id = dormantHeals ? 706856 : 707110;
-            SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
-            float radius = info->Effects[0].CalcRadius(player);
-            for (Unit* ally : Allies(player, me, radius > 0 ? radius : 15, info->MaxAffectedTargets))
-                Cast(player, ally, id);
-            if (dormantHeals)
-                --dormantHeals;
+            if (!dormantHeals)
+                return;
+            Heal(player, 706856);
+            if (--dormantHeals)
+                timers.ScheduleEvent(2, dormantPeriod);
+            return;
         }
+        if (me->GetEntry() == 50258)
+            Heal(player, 707110);
         if (me->GetEntry() == 52258)
         {
             std::set<ObjectGuid> current;
@@ -230,8 +241,6 @@ struct npc_ascension_pyromancer_summon : public ScriptedAI
         Milliseconds next = 5000ms;
         if (me->GetEntry() == 52258)
             next = 200ms;
-        else if (dormantHeals)
-            next = dormantPeriod;
         else if (me->GetEntry() == 50258)
             next = eggPeriod;
         timers.ScheduleEvent(1, next);

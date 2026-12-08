@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Pyromancer: Kael's Command's dormant Phoenix heals 5 times, then its Phoenix Egg heals resume",
-  "contract": "Kael's Command 707060 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): 'go dormant for $d ... radiates healing ... every $t2 sec.' DurationIndex 1 (10 s); effect 1 is a periodic trigger of 706856 every 2000 ms: 5 heals. Live (mentor record M-2g-8): 71 of 95 dormant windows show 5 heal instants at 1.96, 3.97, 5.97, 7.97 and 9.98 s (medians), none shows 6. The Phoenix AI lowered its dormancy before it served its timer, so at the fifth event the dormancy had ended and it cast the Phoenix Egg heal 707110 instead: 4 dormant heals (lot W2). It now counts 707060's duration / amplitude heals, 2 s apart, and resumes 707110 on its Phoenix Egg period after the fifth. A grouped ally at 1000 of 100000 health stays damaged through all heals. Command 3 s after the Egg: no 706856 by 1.5 s, one by 2.7 s, five by 11 s with no 707110 since the command, still five at 13.5 s, and a 707110 by 18.5 s (the egg period of 5 s after the fifth heal at about 10 s).",
+  "name": "Pyromancer: Kael's Command's dormant Phoenix heals 5 times while its Phoenix Egg heals keep their period",
+  "contract": "Kael's Command 707060 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): 'go dormant for $d ... radiates healing ... every $t2 sec.' DurationIndex 1 (10 s); effect 1 is a periodic trigger of 706856 every 2000 ms: 5 heals. Live (mentor record M-2g-8): 71 of 95 dormant windows show 5 heal instants at 1.96, 3.97, 5.97, 7.97 and 9.98 s (medians), none shows 6. The Phoenix AI lowered its dormancy before it served its timer, so at the fifth event the dormancy had ended and it cast the Phoenix Egg heal 707110 instead: 4 dormant heals (lot W2). It now counts 707060's duration / amplitude heals, 2 s apart, on their own timer; the Phoenix Egg heal 707110 keeps its own period through the dormancy (lane F44, mentor M-2i-9, ADR 0044). A grouped ally at 1000 of 100000 health stays damaged through all heals. Command 3 s after the Egg: no 706856 by 1.5 s, one by 2.7 s, five by 11 s, still five at 13.5 s; the Phoenix Egg heal 707110 lands at least once between the command and 11 s (its 5 s period runs on), and again within 5.5 s after 13.5 s.",
   "timeout_ms": 90000,
   "players": [
     {
@@ -160,9 +160,9 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: no Phoenix Egg heal replaces the fifth dormant heal",
+      "label": "The Phoenix Egg heal keeps its own period during the dormancy",
       "actor": "caster",
-      "equals": 0,
+      "min": 1,
       "metric": "spell_heal_count",
       "spell": 707110,
       "target": "ally",
@@ -183,15 +183,23 @@
       "relative_to": "heal0"
     },
     {
-      "action": "assert",
-      "label": "The Phoenix Egg heals resume after the fifth dormant heal",
+      "action": "snapshot",
       "actor": "caster",
-      "min": 1,
-      "within_ms": 5000,
       "metric": "spell_heal_count",
       "spell": 707110,
       "target": "ally",
-      "relative_to": "egg0"
+      "save_as": "egg1"
+    },
+    {
+      "action": "assert",
+      "label": "The Phoenix Egg heals go on after the dormancy",
+      "actor": "caster",
+      "min": 1,
+      "within_ms": 5500,
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "ally",
+      "relative_to": "egg1"
     }
   ]
 }

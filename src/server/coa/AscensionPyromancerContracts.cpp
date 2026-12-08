@@ -203,7 +203,7 @@ void ApplyContracts(SpellInfo* info)
     {
         info->AscensionIgnoreAbsorbAndResistance = true;
     }
-    if (Named(info, 802107) || id == 520019)
+    if (Named(info, 802107) || id == 520019 || id == 803547)
         info->AttributesEx4 |= SPELL_ATTR4_NO_CAST_LOG;
     if (id == 680370 || id == 680371)
         info->Attributes |= SPELL_ATTR0_NO_IMMUNITIES;
@@ -376,8 +376,25 @@ class pyromancer_scaling : public UnitScript
         }
     }
 };
+class pyromancer_summoned_ember_spenders : public GlobalScript
+{
+  public:
+    pyromancer_summoned_ember_spenders()
+        : GlobalScript("pyromancer_summoned_ember_spenders", {GLOBALHOOK_ON_IS_AFFECTED_BY_SPELL_MOD_CHECK})
+    {
+    }
+    bool OnIsAffectedBySpellModCheck(SpellInfo const* affectSpell, SpellInfo const* checkSpell,
+                                     SpellModifier const* mod) override
+    {
+        bool const spenderTalent = affectSpell->Id == 300956 || affectSpell->Id == 707480;
+        bool const summonedSpender = checkSpell->Id == 803704 || checkSpell->Id == 704279;
+        bool const amount = mod->op == SPELLMOD_DAMAGE || mod->op == SPELLMOD_DOT;
+        return !(spenderTalent && summonedSpender && amount);
+    }
+};
 }
 void AddSC_AscensionPyromancerContracts()
 {
     new pyromancer_scaling();
+    new pyromancer_summoned_ember_spenders();
 }
