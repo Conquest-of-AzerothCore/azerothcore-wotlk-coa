@@ -5,7 +5,7 @@
     "Thread of Eternity 572127 reads \"Paradox Cannon: Increases the damage of your next Shatter Echo within 6 sec",
     "by 25%.\" The class hit hook casts 572165, which triggers 572166 (caster: aura 108 SPELLMOD_DAMAGE +25 on family",
     "28 word 2 0x10, exactly the six Shatter Echo ranks; DurationIndex 32 = 6000 ms; target: removes 572127). The",
-    "class contract gives 572166 one charge so the next Shatter Echo spends it (class ADR 0023). Paradox Cannon and",
+    "class contract gives 572166 one charge so the next Shatter Echo spends it (class ADR 0030). Paradox Cannon and",
     "Echo Fragments are cleared before each damage-done read (fragments add 40% each to Shatter Echo). The read is",
     "the Shatter Echo damage-done factor of the caster (MeleeDamageBonusDone on a 1000 probe, the function the",
     "Shatter Echo hit uses): x1.25 with the buff; one Shatter Echo hit removes it while more than 3000 ms of it",

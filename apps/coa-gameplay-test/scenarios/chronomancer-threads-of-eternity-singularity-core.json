@@ -5,7 +5,7 @@
     "Thread of Eternity 572127 reads \"You may consume this debuff with Wand of Time to gain an additional effect",
     "based on your active Continuum Spell. Singularity Core: Triggers 3 instances of Singularity Core damage.\"",
     "Nothing consumed the Thread: the cycle 1 consume entries read 0 only because the 6 s Thread expired (class",
-    "ADR 0023). On a Wand of Time hit at a target carrying the caster's Thread, when the caster has Threads of",
+    "ADR 0030). On a Wand of Time hit at a target carrying the caster's Thread, when the caster has Threads of",
     "Eternity 806209 and Singularity Core 804438, the class hit hook casts Singularity Core damage 804437 as many",
     "times as the DBC chain 572170 (804437 twice + 572172) -> 572172 (804437 once) names (3), as procs of the",
     "Singularity Core aura so they do not proc it again (the DBC chain's own casts did: 7 hits), and removes the",

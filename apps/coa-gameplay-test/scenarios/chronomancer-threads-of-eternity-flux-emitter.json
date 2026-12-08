@@ -5,7 +5,7 @@
     "Thread of Eternity 572127 reads \"Flux Emitter: Explodes on the enemy, dealing 50% of the damage dealt to all",
     "enemies within 8 yds.\" The class hit hook casts 572167 (trigger with value) with 50% (807628 Effect[0]) of the",
     "Wand of Time damage dealt to the marked target; 572167 triggers 572168 (school damage at the target, area",
-    "radius index 14 = 8 yd, removes 572127) (class ADR 0023). Enemies at 0, 5 and 5 yd from the marked dummy take",
+    "radius index 14 = 8 yd, removes 572127) (class ADR 0030). Enemies at 0, 5 and 5 yd from the marked dummy take",
     "one explosion each, the one at 12 yd none; the explosion amount on the marked dummy and on an enemy 5 yd away",
     "is 0.49-0.51 of the Wand of Time damage on the marked dummy (integer halving). Without the talent no",
     "explosion and the Thread stays; with the talent and no Continuum spell no explosion and the Thread stays. A",

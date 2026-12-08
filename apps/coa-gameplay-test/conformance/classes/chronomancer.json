@@ -20575,14 +20575,14 @@
     },
     {
       "spell": 806292,
-      "name": "Aeon of Protection: the Epoch shield absorbs 50% of the amount healed",
+      "name": "Aeon of Protection: the Epoch shield absorbs 50% of the amount healed plus the level term",
       "kind": "metric_delta",
       "variant": "protection_shield",
       "label_suffix": "protection_shield",
       "quote": "and Epoch now applies a damage absorption shield equal to $s1% of the amount healed",
       "cast_power": 1376,
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806292 Effect[0] aura 354 BasePoints 49 + 1 = 50 -> Protection 560374 (aura 69 absorb). After phase only, Aeon set, one Epoch at the caster at full health (the amount healed includes overhealing, H1 engine answer b), crits removed; Light of the Naaru 41394 (1100 Holy) after the heal breaks the shield: absorbed over the Epoch heal 0.50.",
+      "observe_source": "Spell.dbc 806292 Effect[0] aura 354 BasePoints 49 + 1 = 50 -> Protection 560374 (aura 69 absorb, EffectRealPointsPerLevel 1.0, SpellLevel 1). Live ruling M-1e-1 (46 single-hit breaks of logs 98, 99, 192, 193): absorbed = floor(0.50 x Epoch heal) + 59 at level 60. After phase only, Aeon set, one Epoch at the caster at full health (the amount healed includes overhealing, H1 engine answer b), crits removed; Light of the Naaru 41394 (1100 Holy) after the heal breaks the shield: absorbed over the Epoch heal = 0.50 + 59 / H. The Epoch heal H under the Aeon lies in 803 to 840 in the four earlier reads, so the ratio lies between 0.5702 and 0.5735; expected 0.572, tolerance 0.0035 (the floor moves it by 0.0006 at most) keeps the 0.50 of the text outside.",
       "trigger_spell": 504575,
       "target": "caster",
       "measure_actor": "caster",
@@ -20617,8 +20617,8 @@
         "target": "caster"
       },
       "before_expected": 0,
-      "expected": 0.5,
-      "tolerance": 0.005,
+      "expected": 0.572,
+      "tolerance": 0.0035,
       "wait_ms": 1000,
       "ratio_to_metric": {
         "metric": "spell_heal_total",
