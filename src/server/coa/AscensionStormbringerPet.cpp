@@ -28,7 +28,8 @@ enum AirElementalSpells : uint32
     SPELL_COMFORTING_WINDS = 704209,
     SPELL_COMFORTING_WINDS_PET_BOND = 584238,
     SPELL_GIFT_OF_AIR_PET = 804033,
-    SPELL_GIFT_OF_AIR_TAILWIND = 583254
+    SPELL_GIFT_OF_AIR_TAILWIND = 583254,
+    SPELL_UNBOUND_ELEMENTALIST = 705702
 };
 
 enum AirElementalEntries : uint32
@@ -110,6 +111,9 @@ public:
         if (!pet->HasAura(SPELL_AIR_ELEMENTAL_PASSIVE, player->GetGUID()) ||
             !pet->HasAura(SPELL_INVIGORATION_PROC, pet->GetGUID()))
             player->CastSpell(pet, SPELL_AIR_ELEMENTAL_PASSIVE, true);
+        if (player->HasSpell(SPELL_UNBOUND_ELEMENTALIST) && (!player->HasAura(SPELL_UNBOUND_ELEMENTALIST) ||
+            !pet->HasAura(SPELL_UNBOUND_ELEMENTALIST, player->GetGUID())))
+            player->CastSpell(player, SPELL_UNBOUND_ELEMENTALIST, true);
         bool const bonded = player->HasAura(SPELL_COMFORTING_WINDS);
         bool const petBonded = pet->HasAura(SPELL_COMFORTING_WINDS_PET_BOND, player->GetGUID());
         if (bonded && !petBonded)

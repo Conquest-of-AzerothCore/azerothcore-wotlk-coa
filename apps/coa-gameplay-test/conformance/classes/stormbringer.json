@@ -26912,15 +26912,24 @@
       "trigger_spell": 706625,
       "target": "caster",
       "tolerance": 0.003,
-      "void_on_cast_failure": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            705702,
+            27
+          ]
+        ]
+      },
       "expire_ms": 16000,
-      "cast_in_before": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
       "metric": "owned_creature_cast_speed",
       "fields": {
         "entry": 500941
       },
-      "before_expected": 0.769231,
+      "before_expected": 1.0,
       "expected": 0.735294,
+      "observe_source": "Air Elemental cast speed: 1 without Unshackle, 1 / (1 + 0.30 x 1.20) = 0.735294 with Unshackle 706625 Effect[2] (aura 216, +30% haste) made 20% more effective by 705702 (Effect[1] BasePoints 19 + 1, copied to the owner effect by ApplyUnboundElementalistContract); 0.769231 = 1 / 1.30 without the talent. Learned at base, before the Air Elemental is summoned (gate_timing start, the order of a real login): the learn-time cast of the passive is refused with SPELL_FAILED_DONT_REPORT (27) while no pet exists (Spell::CheckCast TARGET_UNIT_PET), the named exception of void_on_cast_failure, and stormbringer_pet_lifecycle applies the passive once the pet exists (F-36, ADR 0019).",
       "wait_ms": 700,
       "select_dummy": true,
       "summoned_pet": {
@@ -32752,9 +32761,17 @@
       "trigger_spell": 804830,
       "target": "dummy",
       "tolerance": 0,
-      "void_on_cast_failure": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            705702,
+            27
+          ]
+        ]
+      },
       "expire_ms": 500,
-      "cast_in_before": false,
+      "gate_timing": "start",
+      "trigger_only_after": true,
       "metric": "spell_damage_total",
       "fields": {
         "spell": 807133,
@@ -32825,7 +32842,7 @@
           "caster"
         ]
       ],
-      "observe_source": "Skyfall strike 807133 (Effect[0] SCHOOL_DAMAGE, DBC 2683 at level 60, Arcane, cast by the pet, no family flags) at 0 spell power, non-critical (Blessed Resilience on the dummy), Raid Debuff 530414 +100 spell hit on the dummy (R-6): the strike carries the pet's damage-done auras to the point: floor(floor(2683 x damage multiplier) x 1.019), 1.019 the fixture gear's PvE power (lane F round 12, 3553 at 10 stacks). 705702 Effect[1] aura 108 ADD_PCT_MODIFIER misc 8 (all effects), BasePoints 19 + 1 = 20% on Unshackle (family 22 flag 16): Unshackle's +25% damage becomes +30% (the haste reads 0.735294 = 1 / 1.36 in effective_haste); on top of Invigoration x10 (1.30).",
+      "observe_source": "Skyfall strike 807133 (Effect[0] SCHOOL_DAMAGE, DBC 2683 at level 60, Arcane, cast by the pet, no family flags) at 0 spell power, non-critical (Blessed Resilience on the dummy), Raid Debuff 530414 +100 spell hit on the dummy (R-6): the strike carries the pet's damage-done auras to the point: floor(floor(2683 x damage multiplier) x 1.019), 1.019 the fixture gear's PvE power (lane F round 12, 3553 at 10 stacks). 705702 Effect[1] aura 108 ADD_PCT_MODIFIER misc 8 (all effects), BasePoints 19 + 1 = 20% on Unshackle (family 22 flag 16): Unshackle's +25% damage becomes +30% (the haste reads 0.735294 = 1 / 1.36 in effective_haste); on top of Invigoration x10 (1.30). Learned at base, before the Air Elemental is summoned (gate_timing start, the order of a real login): the learn-time cast of the passive is refused with SPELL_FAILED_DONT_REPORT (27) while no pet exists (Spell::CheckCast TARGET_UNIT_PET), the named exception of void_on_cast_failure, and stormbringer_pet_lifecycle applies the passive once the pet exists (F-36, ADR 0019).",
       "after_at_least": 4612,
       "after_at_most": 4628,
       "phase_aura_amounts": [
