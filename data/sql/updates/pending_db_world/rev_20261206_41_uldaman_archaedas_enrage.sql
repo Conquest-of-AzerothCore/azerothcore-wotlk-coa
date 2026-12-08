@@ -4,6 +4,10 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 (2748, 0, 29, 30, 2, 0, 100, 0, 0, 15, 120000, 120000, 0, 0, 11, 8599, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Archaedas - Between 0-15% Health - Cast ''Enrage'''),
 (2748, 0, 30, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 1, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Archaedas - Between 0-15% Health - Say Line 4');
 
+DELETE FROM `conditions` WHERE `SourceTypeOrReferenceId` = 22 AND `SourceGroup` = 30 AND `SourceEntry` = 2748 AND `SourceId` = 0;
+INSERT INTO `conditions` (`SourceTypeOrReferenceId`, `SourceGroup`, `SourceEntry`, `SourceId`, `ElseGroup`, `ConditionTypeOrReference`, `ConditionTarget`, `ConditionValue1`, `ConditionValue2`, `ConditionValue3`, `NegativeCondition`, `ErrorType`, `ErrorTextId`, `ScriptName`, `Comment`) VALUES
+(22, 30, 2748, 0, 0, 38, 1, 15, 4, 0, 0, 0, 0, '', 'Archaedas casts Enrage only at or below 15% health');
+
 DELETE FROM `creature_text` WHERE `CreatureID` = 2748 AND `GroupID` = 4;
 INSERT INTO `creature_text` (`CreatureID`, `GroupID`, `ID`, `Text`, `Type`, `Language`, `Probability`, `Emote`, `Duration`, `Sound`, `BroadcastTextId`, `TextRange`, `comment`) VALUES
 (2748, 4, 0, '%s becomes enraged!', 16, 0, 100, 0, 0, 0, 24144, 0, 'Archaedas - Enrage');
