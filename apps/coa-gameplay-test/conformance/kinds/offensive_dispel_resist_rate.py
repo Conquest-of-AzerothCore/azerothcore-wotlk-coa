@@ -53,6 +53,7 @@ class OffensiveDispelResistSpec:
     buff_source: str = ''
     gate_auras: tuple[tuple[int, int], ...] = ()
     control_buff_spell: int | None = None
+    gate_renew_every: int | None = None
 
 
 def clamped_survive_rate(resist_pct: float) -> float:
@@ -217,6 +218,14 @@ def parse_gate_auras(spell: int, raw) -> tuple[tuple[int, int], ...]:
     return tuple(parsed)
 
 
+def parse_gate_renew_every(spell: int, raw) -> int | None:
+    if raw is None:
+        return None
+    if type(raw) is not int or raw < 1:
+        raise ValueError(f'{spell} {KIND} gate_renew_every must be a positive whole number of trials, not {raw!r}')
+    return raw
+
+
 def treatment_resist_pct(entry: dict) -> float:
     if 'treatment_resist_pct' not in entry and entry.get('control_buff_spell') is not None:
         return 100.0
@@ -249,10 +258,13 @@ def offensive_dispel_resist_spec(entry: dict) -> OffensiveDispelResistSpec:
         None if entry.get('control_trials') is None else int(entry['control_trials']),
         str(entry.get('buff_source', '')),
         gate_auras,
-        None if entry.get('control_buff_spell') is None else int(entry['control_buff_spell']))
+        None if entry.get('control_buff_spell') is None else int(entry['control_buff_spell']),
+        parse_gate_renew_every(spell, entry.get('gate_renew_every')))
     check_undispellable(spec)
     if spec.gate_auras and spec.gate_cast is None:
         raise ValueError(f'{spell} {KIND} gate_auras requires gate_cast')
+    if spec.gate_renew_every is not None and spec.gate_cast is None:
+        raise ValueError(f'{spell} {KIND} gate_renew_every requires gate_cast')
     if spec.target not in TARGETS:
         raise ValueError(f'{spell} {KIND} target must be one of {TARGETS}, not {spec.target!r}')
     if spec.parts < 1 or not 0 < spec.residual < 1 or spec.gate_settle_ms < 0:
@@ -317,6 +329,23 @@ def co_applied(spec: OffensiveDispelResistSpec, arm: str) -> bool:
     return arm == TREATMENT and spec.control_buff_spell is not None
 
 
+def renewal_trials(spec: OffensiveDispelResistSpec, arm: str, count: int) -> range:
+    if spec.gate_renew_every is None or arm == GATE_OFF:
+        return range(0)
+    return range(spec.gate_renew_every + 1, count + 1, spec.gate_renew_every)
+
+
+def gate_on_steps(records: Records, spec: OffensiveDispelResistSpec) -> list[dict]:
+    steps = [{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.gate_cast}]
+    steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks}
+              for aura, stacks in spec.gate_auras]
+    steps += required_aura_steps(facts_of(records, spec.gate_cast))
+    steps.append({'action': 'cast', 'actor': CASTER, 'spell': spec.gate_cast, 'target': CASTER})
+    if spec.gate_settle_ms:
+        steps.append({'action': 'wait', 'label': f'{KIND} gate settle', 'ms': spec.gate_settle_ms})
+    return steps
+
+
 def arm_steps(records: Records, spec: OffensiveDispelResistSpec, arm: str, count: int) -> list[dict]:
     prefix = check_label(spec)
     steps = clear_steps(spec)
@@ -329,15 +358,15 @@ def arm_steps(records: Records, spec: OffensiveDispelResistSpec, arm: str, count
             if spec.gate_settle_ms:
                 steps.append({'action': 'wait', 'label': f'{KIND} gate off settle', 'ms': spec.gate_settle_ms})
         else:
-            steps.append({'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.gate_cast})
-            steps += gate_auras
-            steps += required_aura_steps(facts_of(records, spec.gate_cast))
-            steps.append({'action': 'cast', 'actor': CASTER, 'spell': spec.gate_cast, 'target': CASTER})
-            if spec.gate_settle_ms:
-                steps.append({'action': 'wait', 'label': f'{KIND} gate settle', 'ms': spec.gate_settle_ms})
+            steps += gate_on_steps(records, spec)
         steps.append(measurement(gate_label(prefix, arm, 'before'), CASTER, 'aura', spell=spec.gate_cast))
     buff = applied_buff(spec, arm)
+    renewals = renewal_trials(spec, arm, count)
     for trial in range(1, count + 1):
+        if trial in renewals:
+            steps += gate_on_steps(records, spec)
+            steps.append(measurement(gate_label(prefix, arm, f'renewed before trial {trial}'), CASTER, 'aura',
+                                     spell=spec.gate_cast))
         steps.append({'action': 'set_aura', 'actor': CASTER, 'spell': buff, 'stacks': 1,
                       'target': spec.target, 'caster': CASTER})
         if co_applied(spec, arm):
@@ -383,6 +412,10 @@ def scenario_contract(spec: OffensiveDispelResistSpec) -> str:
     gate_note = (f' Gate {spec.gate_cast} is cast before control and treatment (read present before and after each '
                  f'arm) and removed before gate_off (read absent before and after: {trials[GATE_OFF]} trials/part, '
                  f'expected survive rate {rates[GATE_OFF]:.4f}).' if spec.gate_cast is not None else '')
+    if spec.gate_renew_every is not None:
+        gate_note += (f' The gate is cast again before every trial that follows {spec.gate_renew_every} trials of a '
+                      f'control or treatment arm, and read present after each renewal, so a gate that outlasts its '
+                      f'own duration cannot run out inside an arm.')
     if spec.control_buff_spell is not None:
         return undispellable_contract(spec, holder, buff_note, trials, risk)
     return (f'Offensive dispel survival through Aura::CalcDispelChance (SpellAuras.cpp:1153-1178, resistChance clamped '
@@ -472,6 +505,8 @@ def offensive_dispel_resist_scenario(class_file: dict,
               'rates': rates, 'trials': trials, 'minimum': minimum, 'gate_cast': spec.gate_cast}
     if spec.control_buff_spell is not None:
         common['control_buff_spell'] = spec.control_buff_spell
+    if spec.gate_renew_every is not None:
+        common['gate_renew_every'] = spec.gate_renew_every
     rule = prose_rule(entry.quote, spec.spell)
     expectations = [
         Expectation(check_label(spec), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.buff_spell, None,
@@ -495,6 +530,15 @@ def arm_reads(run: Run, model: dict, arm: str) -> tuple[list[bool], str | None]:
             if (value == 0) != (want == 0):
                 state = 'absent' if want == 0 else 'present'
                 return [], f'{arm} gate aura {model["gate_cast"]} read {value:g} ({edge}), expected {state}'
+    if model.get('gate_renew_every') is not None and arm != GATE_OFF:
+        every, count = int(model['gate_renew_every']), int(model['trials'][arm])
+        for trial in range(every + 1, count + 1, every):
+            label = gate_label(prefix, arm, f'renewed before trial {trial}')
+            value = run.values.get(label)
+            if value is None:
+                return [], missing_measurement(run, label)
+            if value == 0:
+                return [], f'{arm} gate aura {model["gate_cast"]} read {value:g} after its renewal before trial {trial}'
     found = []
     for trial in range(1, int(model['trials'][arm]) + 1):
         label = read_label(prefix, arm, trial)
