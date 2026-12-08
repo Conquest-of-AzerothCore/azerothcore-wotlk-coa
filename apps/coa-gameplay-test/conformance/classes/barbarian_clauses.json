@@ -2416,15 +2416,51 @@
   {
     "spell": 706653,
     "clause": "Increases the effectiveness of your Spirit spells by $s1%.",
-    "labels": [
-      "706653 effect_value e0 #0",
-      "706653 behaviour_metric_delta hunt_slow"
+    "claims": [
+      {
+        "claim": "Increases the effectiveness of your Spirit spells by $s1%: Spirit of the Hunt's movement speed reduction",
+        "labels": [
+          "706653 effect_value e0 #0",
+          "706653 behaviour_metric_delta hunt_slow"
+        ]
+      },
+      {
+        "claim": "Increases the effectiveness of your Spirit spells by $s1%: Spirit of Savagery's attack power reduction",
+        "labels": [
+          "706653 behaviour_metric_delta spirit_ap"
+        ]
+      },
+      {
+        "claim": "Increases the effectiveness of your Spirit spells by $s1%: Spirit of Conflict's resource costs increase",
+        "labels": [
+          "706653 behaviour_metric_delta spirit_cost",
+          "706653 behaviour_metric_delta spirit_spend"
+        ]
+      },
+      {
+        "claim": "Increases the effectiveness of your Spirit spells by $s1%: Spirit of War's spell critical strike chance reduction",
+        "labels": [
+          "706653 behaviour_metric_delta spirit_crit"
+        ]
+      },
+      {
+        "claim": "Increases the effectiveness of your Spirit spells by $s1%: Spirit of War's spell pushback increase",
+        "labels": [
+          "706653 behaviour_metric_delta spirit_push"
+        ]
+      },
+      {
+        "claim": "Increases the effectiveness of your Spirit spells by $s1%: Spirit of Bloodshed's damage taken increase",
+        "labels": [
+          "706653 behaviour_metric_delta spirit_taken"
+        ]
+      }
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b33-h1",
-    "reason": "Hunt effectiveness +25% on a Spirit spell: Spirit of the Hunt 707763 slow reads 0.914288 -> 0.857145 (0.9142857 -> 0.8571429 expected, tolerance 0.001): both runs ok."
+    "source_prove": "lot-y",
+    "reason": "+25% ALL_EFFECTS on the Spirit mask (family 18, c0 65536; reaches Spirit of the Hunt 707763, Savagery 707775, Conflict 707764, War 712467 and Bloodshed 712468/712681; 705387 and 782801 are mask collisions outside the ledger). One claim per Spirit spell, each learned-contrast metric_delta with 706653 as the gate: speed -20% to -25%, attack power -240 to -300, cost +15% to +18% (int32 of 18.75), spell crit -10 to -12 (int32 of -12.5), pushback -20 to -25, damage taken +10% to +12% (int32 of 12.5); ok in both lot-y runs."
   },
   {
     "spell": 706804,

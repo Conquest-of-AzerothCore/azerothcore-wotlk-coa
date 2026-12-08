@@ -15113,6 +15113,218 @@
       "observe_source": "Row 180: 707763 BasePoints -21+1 = -20; 706653 +25% ALL_EFFECTS on Spirit mask (c0 25); dummy 1.1428571429. Expected: dummy speed 0.9142857 -> 0.8571429."
     },
     {
+      "spell": 706653,
+      "name": "706653 spirit_ap",
+      "kind": "metric_delta",
+      "variant": "spirit_ap",
+      "label_suffix": "spirit_ap",
+      "quote": "Increases the effectiveness of your Spirit spells by $s1%.",
+      "trigger_spell": 707775,
+      "target": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 561,
+      "expected": 501,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Row 180: 707775 Effect[0] aura 344 BasePoints -33 + 1 with -4 per level at level 60 = -240; 706653 +25% ALL_EFFECTS on the Spirit mask (c0 65536): -240 x 1.25 = -300, so the enemy attack power 801 -> 561 (Spirit of Savagery alone) -> 501 (with 706653 learned).",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "gate_spell": 706653,
+      "expected_gain": -60
+    },
+    {
+      "spell": 706653,
+      "name": "706653 spirit_cost",
+      "kind": "metric_delta",
+      "variant": "spirit_cost",
+      "label_suffix": "spirit_cost",
+      "quote": "Increases the effectiveness of your Spirit spells by $s1%.",
+      "trigger_spell": 707764,
+      "target": "caster",
+      "enemy_player_race": 2,
+      "enemy_player_class": 8,
+      "measure_actor": "enemy",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 25306
+      },
+      "before_expected": 264.5,
+      "expected": 271.4,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Row 180: 707764 Effect[0] aura 72 BasePoints 14 + 1 = 15; 706653 +25% ALL_EFFECTS: 15 x 1.25 = 18.75, SpellEffectInfo::CalcValue returns int32 = 18, so Fireball 25306 costs 230 x 1.15 = 264.5 before and 230 x 1.18 = 271.4 with 706653 learned.",
+      "gate_spell": 706653,
+      "expected_gain": 6.899999999999977
+    },
+    {
+      "spell": 706653,
+      "name": "706653 spirit_spend",
+      "kind": "metric_delta",
+      "variant": "spirit_spend",
+      "label_suffix": "spirit_spend",
+      "quote": "Increases the effectiveness of your Spirit spells by $s1%.",
+      "trigger_spell": 707764,
+      "target": "caster",
+      "enemy_player_race": 2,
+      "enemy_player_class": 8,
+      "measure_actor": "enemy",
+      "enemy_casts": [
+        10202
+      ],
+      "enemy_cast_wait_ms": 500,
+      "enemy_regeneration_off": true,
+      "enemy_power": [
+        0,
+        1000
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 694.1,
+      "expected": 686.12,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Row 180: 707764 Effect[0] aura 72 15 -> int32(15 x 1.25) = 18 with 706653; Arcane Explosion 10202 base 266 mana (1000 - 734): 266 x 1.15 = 305.9 -> 694.1 left before, 266 x 1.18 = 313.88 -> 686.12 left with 706653 learned.",
+      "gate_spell": 706653
+    },
+    {
+      "spell": 706653,
+      "name": "706653 spirit_crit",
+      "kind": "metric_delta",
+      "variant": "spirit_crit",
+      "label_suffix": "spirit_crit",
+      "quote": "Increases the effectiveness of your Spirit spells by $s1%.",
+      "trigger_spell": 712467,
+      "target": "caster",
+      "enemy_player_race": 2,
+      "enemy_player_class": 8,
+      "measure_actor": "enemy",
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": -5.82358,
+      "expected": -7.82358,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Row 180: 712467 Effect[0] aura 71 BasePoints -11 + 1 = -10; 706653 +25% ALL_EFFECTS: -10 x 1.25 = -12.5, int32 = -12, so the enemy mage's Fire spell crit chance 4.17642 -> -5.82358 (Spirit of War alone) -> -7.82358 with 706653 learned.",
+      "gate_spell": 706653,
+      "expected_gain": -2.0
+    },
+    {
+      "spell": 706653,
+      "name": "706653 spirit_push",
+      "kind": "metric_delta",
+      "variant": "spirit_push",
+      "label_suffix": "spirit_push",
+      "quote": "Increases the effectiveness of your Spirit spells by $s1%.",
+      "trigger_spell": 802450,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "enemy_player_class": 8,
+      "measure_actor": "enemy",
+      "setup_casts": [
+        712467
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "enemy_cast_before_trigger": {
+        "spell": 116,
+        "lead_ms": 800
+      },
+      "metric": "cast_pushback_ms",
+      "fields": {},
+      "before_expected": 600,
+      "expected": 1225,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "Row 180: 712467 Effect[2] aura 149 REDUCE_PUSHBACK BasePoints -21 + 1 = -20; 706653 +25% ALL_EFFECTS: -20 x 1.25 = -25. Spell::Delayed pushes a 500 ms delay by that percent (AddPct): 600 ms with the Spirit alone, 625 ms with 706653 learned; cast_pushback_ms is the enemy's cumulative pushback over both phases, 600 before and 600 + 625 = 1225 after.",
+      "gate_spell": 706653,
+      "expected_gain": 625
+    },
+    {
+      "spell": 706653,
+      "name": "706653 spirit_taken",
+      "kind": "metric_delta",
+      "variant": "spirit_taken",
+      "label_suffix": "spirit_taken",
+      "quote": "Increases the effectiveness of your Spirit spells by $s1%.",
+      "trigger_spell": 500453,
+      "target": "dummy",
+      "cast_in_before": true,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "player_attack_power": 20000,
+      "setup_casts": [
+        712468
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500453,
+        "target": "dummy"
+      },
+      "before_expected": 7112.116000000001,
+      "expected": 14353.543200000002,
+      "tolerance": 37.6,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Row 180: 712681 Effect[0] aura 271 BasePoints 9 + 1 = 10; 706653 +25% ALL_EFFECTS: 10 x 1.25 = 12.5, int32 = 12. Barbaric Whirl 500453 probe on the dummy at 30% health (plain hit 6465.56, half band 32.66 from taken_low): the Spirit of Bloodshed cast in both phases, damage_total cumulative, 1.10 x plain before (7112.1) and 1.12 x plain more with 706653 learned (gain 7241.4).",
+      "phase_target_health_pct": [
+        30,
+        29
+      ],
+      "gate_spell": 706653,
+      "expected_gain": 7241.427200000001
+    },
+    {
       "spell": 807864,
       "name": "807864 hunt_reach",
       "kind": "metric_delta",
