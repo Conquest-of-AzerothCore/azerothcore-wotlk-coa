@@ -2256,6 +2256,73 @@
         ]
       },
       "observe_source": "706098 Effect[0] aura 42 with TriggerSpell 542725 (MaxAffectedTargets 2, radius index 23 = 40 yd) and BasePoints 49 + 1 = 50 (Spell.dbc); AscensionChronomancerTime.cpp CastEpicRecovery casts the highest known Epoch rank on up to MaxAffectedTargets nearby allies holding the caster's Accelerated Recovery. Four grouped allies hold the caster's Accelerated Recovery, one Epoch is cast at the first: the second and third get a copy of about half the heal, the fourth none, and nothing before the talent. Critical chance is removed (16255 at -100%) so the ratio reads the rolls only."
+    },
+    {
+      "spell": 520707,
+      "kind": "metric_delta",
+      "variant": "additional_arcane",
+      "label_suffix": "additional_arcane",
+      "name": "Wand of Time: one non-critical hit lies in the wand roll plus 121 to 140 Arcane damage",
+      "quote": "Fires off a Wand attack at an enemy and deals an additional $s2 Arcane damage.",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520707,
+        "target": "dummy",
+        "critical": false
+      },
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "expected": 194,
+      "after_at_least": 167,
+      "after_at_most": 221,
+      "void_on_cast_failure": true,
+      "observe_source": "DBC 520707 (Wand of Time, DmgClass 3 ranged, SchoolMask 64 Arcane): Effect[0] 121 NORMALIZED_WEAPON_DMG, EffectBasePoints[0] 1, EffectDieSides[0] 1, so a fixed bonus of 2 is added to the weapon roll (Spell::EffectWeaponDmg, SpellEffects.cpp:4757-4759); Effect[1] 2 SCHOOL_DAMAGE, EffectBasePoints[1] 120, EffectDieSides[1] 20, so $s2 rolls 121..140. Both effects land as one Arcane hit. The weapon part is the ranged Blackbone Wand 5239 (class file weapon set, 39..74, INVTYPE_RANGEDRIGHT, normalized speed 2.8 at Unit.cpp:15317-15320) plus the reference ranged attack power 25 / 14 x 2.8 = 5, so 44..79, plus 2: 46..81. One non-critical hit therefore lies in [46 + 121, 81 + 140] = [167, 221], mean 63.5 + 130.5 = 194. Before = no cast, 0. Beeg spellpen 823764 removes the dummy's partial resists; the fixture 984954 (Reg's Test Aura) holds the caster's weapon crit modifier at -100 (phase_aura_amounts, Effect[0] aura 52) so the hit cannot crit (the Witch Hunter bolt_sp precedent), and only non-critical events count (critical false). The dummy (entry 36) is neither Undead nor Demon. A server without the Arcane part reads at most 81; with half of it at most 151."
+    },
+    {
+      "spell": 804435,
+      "kind": "extra_target_direction",
+      "label_suffix": "extra_target_less",
+      "name": "Flux Emitter: a Wand of Time deals the extra enemy strictly less non-critical damage than the primary",
+      "quote": "Affected attacks deal less damage per additional enemy hit.",
+      "hit_spell": 520707,
+      "empower_spell": 804435,
+      "empower_aura": 804435,
+      "empower_wait_ms": 1600,
+      "cast_wait_ms": 1500,
+      "casts": 14,
+      "extra_distance": 3.0,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "observe_source": "Flux Emitter 804435 Effect[0] aura 107 SPELLMOD_JUMP_TARGETS (EffectMiscValue[0] 17) on Wand of Time (DBC); its cast needs an Echo Fragment (CasterAuraSpell 804455, set before each cast) and lasts 10000 ms with one, so it is cast again before every Wand of Time 520707 and read present on the caster right before it. The extra dummy stands 3 yd behind the primary on the same line, inside the 7.5 yd ranged jump radius (Spell::SearchChainTargets, Spell.cpp:2223-2225). Beeg spellpen 823764 removes partial resists; only non-critical events count. Direction only: the text states no figure; live extra / primary non-critical ratio medians 0.66 (one extra), 0.50 (two), 0.49 (three) are observations, not expectations (M-1c-8). The DBC EffectDamageMultiplier of 520707 (0.7 on both damage effects) is a data observation, not judged."
     }
   ],
   "player_observations": [],
