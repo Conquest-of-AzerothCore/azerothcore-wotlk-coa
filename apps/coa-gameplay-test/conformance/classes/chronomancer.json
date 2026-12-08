@@ -21591,8 +21591,9 @@
           "caster"
         ]
       ],
-      "observe_source": "Desynchronization 561310 casts 1250 ms (SpellCastTimes 206), DurationIndex 32 = 6000 ms on the dummy; aura_ascension_desynchronization::End casts Resynchronization 561388 at removal (AscensionChronomancerSecondary.cpp:241-249): starts 7250 ms after the cast start. Read with no cast (0), 6950 ms after the cast starts (0) and 7550 ms after it (1): the end lies in (6950, 7550] ms against the stated 7250 ms.",
-      "void_on_cast_failure": true
+      "observe_source": "Desynchronization 561310 casts 1250 ms (SpellCastTimes 206), DurationIndex 32 = 6000 ms on the dummy; aura_ascension_desynchronization::End casts Resynchronization 561388 at removal (AscensionChronomancerSecondary.cpp:241-249): starts 7250 ms after the cast start. Read with no cast (0), 6950 ms after the cast starts (0) and 7550 ms after it (1): the end lies in (6950, 7550] ms against the stated 7250 ms. Author change: target_entry 38 (an armed creature): the first proves refused the cast on creature 36 with SPELL_FAILED_TARGET_NO_WEAPONS (124), a disarm needs a weapon.",
+      "void_on_cast_failure": true,
+      "target_entry": 38
     },
     {
       "spell": 561310,
@@ -21637,8 +21638,9 @@
           "caster"
         ]
       ],
-      "observe_source": "561388 DurationIndex 32 = 6000 ms ($561388d), applied at 7250 ms: ends 13250 ms after the Desynchronization cast start. Read with no cast (0), 12950 ms after the cast starts (1) and 13550 ms after it (0): the end lies in (12950, 13550] ms against the stated 13250 ms.",
-      "void_on_cast_failure": true
+      "observe_source": "561388 DurationIndex 32 = 6000 ms ($561388d), applied at 7250 ms: ends 13250 ms after the Desynchronization cast start. Read with no cast (0), 12950 ms after the cast starts (1) and 13550 ms after it (0): the end lies in (12950, 13550] ms against the stated 13250 ms. Author change: target_entry 38 (an armed creature): the first proves refused the cast on creature 36 with SPELL_FAILED_TARGET_NO_WEAPONS (124), a disarm needs a weapon.",
+      "void_on_cast_failure": true,
+      "target_entry": 38
     },
     {
       "spell": 806296,
