@@ -21180,6 +21180,118 @@
       "quote": "Empower your Honored Ancestor's melee attacks to deal additional Frost damage scaling with your attack power.",
       "name": "573064 ale_ap",
       "observe_source": "tooltip states no coefficient: direction only. The Barbarian's melee attack power is read at each proc (AscensionBarbarianEvents.cpp:339-353, base + 0.2 x AP, a local choice, not judged); the learned arm recasts at the raised attack power; largest non-critical 805785 hit of the pet on the dummy; the rank helper 573065 rolls 25..27 and the code adds 200 per 1000 attack power, so a gain of 30 is far above a flat hit's spread and far below the stated term."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 561359,
+      "name": "Maximum Carnage (whirl tick: attack power term 0.3)",
+      "variant": "whirl_ap",
+      "label_suffix": "whirl_ap",
+      "quote": "Casting Unbridled Rage now causes you to begin swinging your weapon around you, dealing ${$560932m1+$560932ppl1+$AP*.3} Physical damage to up to $560932i nearby enemies every second for $560933d.",
+      "expected": 0.3,
+      "observe_spell": 560932,
+      "learn": [
+        561359
+      ],
+      "cast_spell": 560933,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.3,
+        "source": "tooltip of Maximum Carnage 561359: ${$560932m1+$560932ppl1+$AP*.3} Physical damage",
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "561359 tooltip term $AP*.3; 560932 Effect[0] SCHOOL_DAMAGE Physical (SchoolMask 1, DmgClass 2, Spell.dbc sha 4e4ed9ba); spell_bonus_data 560932 ap_bonus 0.3. The whirl aura 560933 is cast directly (the spell Unbridled Rage 801761 grants with 561359 known, AscensionBarbarianCompletion.cpp talent(561359, 560933)) so that the done-factor probe read before every cast is the factor the ticks carry: cast through 801761 the ticks also carry the +10% Physical of Unbridled Rage (801761 Effect[0] aura 79, its own tooltip claim), a factor the probe cannot read before the cast (run a2: +638 per hit against +580.3 = x1.10). Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] at 1000 (control) and 3000 (treatment); the per-hit difference of non-critical 560932 hits at the dummy is 0.3 x the read attack-power difference x done factor x armor factor read before every cast. Spell penetration 823764 in both arms.",
+      "cast_wait_ms": 1400
+    },
+    {
+      "spell": 561359,
+      "name": "Maximum Carnage (first whirl tick: 151..154 plus 0.3 attack power, with the +10 percent Physical of Unbridled Rage) at the reference attack power 379",
+      "kind": "metric_delta",
+      "variant": "whirl_base",
+      "label_suffix": "whirl_base",
+      "quote": "Casting Unbridled Rage now causes you to begin swinging your weapon around you, dealing ${$560932m1+$560932ppl1+$AP*.3} Physical damage to up to $560932i nearby enemies every second for $560933d.",
+      "trigger_spell": 801761,
+      "gate_spell": 561359,
+      "target": "caster",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560932,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 283.2,
+      "tolerance": 2.6,
+      "wait_ms": 1400,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "560932 Effect[0] SCHOOL_DAMAGE BasePoints 149, DieSides 4 (roll 1..4, SpellEffectInfo::CalcValue) so 150..153, plus EffectRealPointsPerLevel 1.69 x (level 60 - BaseLevel 59 = 1) truncated to 1: 151..154 ($560932m1 + $560932ppl1, Spell.dbc sha 4e4ed9ba, MaxLevel 60); attack power term 0.3 x 379 = 113.7 (tooltip $AP*.3, spell_bonus_data 560932). Multipliers: class tuning 887000 (+6%, done factor 1060 of 1000 read in whirl_ap), the dummy's armor 528 (factor 0.912409 read in whirl_ap), and the +10% Physical of Unbridled Rage 801761 (Effect[0] aura 79 base 9 + 1) that the whirl cast through 801761 carries (measured x1.10 on the slope, whirl_ap run a2), multiplicatively: k = 1.06 x 0.912409 x 1.10 = 1.063869. Model min (151 + 113.7) x k = 281.61, max (154 + 113.7) x k = 284.80; expectation the midpoint, bounds widened by 1. One tick read: 560932 spell_damage_total on the dummy 1400 ms after the cast of 801761 (7 ticks over the aura, whirl_ticks). Spell penetration 823764 and 16255 = -100 (no crit)."
     }
   ],
   "player_observations": [],
