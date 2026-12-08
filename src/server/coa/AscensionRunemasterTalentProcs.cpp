@@ -38,7 +38,8 @@ enum RunemasterTalentProcSpells : uint32
     SPELL_ICEBOUND_MOMENTUM_DAMAGE = 712491,
     SPELL_WATER_ENGRAVING_FROST = 712492,
     SPELL_ARCANE_ENGRAVING_DETONATION = 712493,
-    SPELL_EXPANSIVE_ENGRAVER = 807496
+    SPELL_EXPANSIVE_ENGRAVER = 807496,
+    SPELL_LEYFROST_BUFF = 712464
 };
 
 bool IsRunemaster(Unit const* unit)
@@ -233,6 +234,22 @@ class aura_ascension_runemaster_leyfrost : public AuraScript
     void Register() override
     {
         DoCheckProc += AuraCheckProcFn(aura_ascension_runemaster_leyfrost::CheckHoarfrost);
+    }
+};
+
+class runemaster_leyfrost_cast_snapshot : public AllSpellScript
+{
+public:
+    runemaster_leyfrost_cast_snapshot() : AllSpellScript("runemaster_leyfrost_cast_snapshot",
+        {ALLSPELLHOOK_ON_BEFORE_EFFECTS}) { }
+
+    void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
+    {
+        if (!spell || !IsRunemaster(caster) || !info)
+            return;
+        if (AuraEffect const* leyfrost = caster->GetAuraEffect(SPELL_LEYFROST_BUFF, EFFECT_0))
+            if (leyfrost->IsAffectedOnSpell(info))
+                spell->SetScriptValue(SPELL_LEYFROST_BUFF, 1);
     }
 };
 
@@ -530,6 +547,7 @@ void AddSC_AscensionRunemasterTalentProcs()
     RegisterSpellScript(aura_ascension_runemaster_air_engraving);
     RegisterSpellScript(aura_ascension_runemaster_engraving_per_weapon);
     RegisterSpellScript(aura_ascension_runemaster_leyfrost);
+    new runemaster_leyfrost_cast_snapshot();
     RegisterSpellScript(aura_ascension_runemaster_convergence);
     new runemaster_ley_lock_duration();
     RegisterSpellScript(spell_ascension_runemaster_ley_power);
