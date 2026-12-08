@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Shadowstorm 100% heal capped at 25% max HP avoids PvE Power double-scaling, Noctis 80%, no Desecrate ICD, and 1-roll Guardbreaker cap",
-  "contract": "Inside Deadmines (map 36, PvE Power HealingMaps active): (A0) equipping +114 PvE Power (24585/24583/24602) raises an ordinary non-inheriting heal (Gift of Life 23783, base 1500) by ~2.28% (ratio in [1.018, 1.028]); (A) hitting 3 enemies at high max HP (20000 -> cap 5000) yields exactly 1 Shadowstorm 520278 hit on each of e1, e2, and e3 (total 3 hits, ~1977 damage) and 1 single aggregated 520793 heal event at 100% of total damage ([0.995, 1.003], no PvE Power double-scaling); (A_cap) lowering max HP to 4000 (25% cap = 1000, while per-target damage ~659 < 1000 and 3-target sum ~1977 > 1000 across 1 hit each on e1, e2, e3) yields 1 single 520793 heal equal to 1000, proving the cap applies to the cast's total heal rather than per target; (A2) Noctis Blade 680615 heal 574337 / damage lies in [0.795, 0.803] (80%, no PvE Power double-scaling); (B0) with gear/stats fixed, Bloody Sacrifice 705742 (+50% healing received) increases ordinary heal 23783 by +50% ([1.49, 1.51]) as a positive control; (B) under that active +50% bonus, 520793 ignores the positive bonus (SPELL_ATTR6_IGNORE_HEALTH_MODIFIERS) in both uncapped ([0.995, 1.003]) and capped (equals 1000) states; (C) Mortal Strike 12294 (-50% healing taken) halves both the uncapped heal ([0.495, 0.505]) and the capped 25% max HP heal (1000 -> 500); (D1) four rapid Desecrate casts spaced 1600 ms apart all trigger Shadowstorm (confirming removal of the 3s Desecrate ICD); (D3) 150 consecutive Pommel Smash + Guardbreaker R2 casts hitting all 3 enemies yield [12, 50] Shadowstorm casts (single 20% roll mean 30 vs 3-target retry-on-miss mean 73.2).",
+  "name": "Shadowstorm 100% heal capped at 25% max HP avoids PvE Power double-scaling, Noctis 100%, no Desecrate ICD, and 1-roll Guardbreaker cap",
+  "contract": "Inside Deadmines (map 36, PvE Power HealingMaps active): (A0) equipping +114 PvE Power (24585/24583/24602) raises an ordinary non-inheriting heal (Gift of Life 23783, base 1500) by ~2.28% (ratio in [1.018, 1.028]); (A) hitting 3 enemies at high max HP (20000 -> cap 5000) yields exactly 1 Shadowstorm 520278 hit on each of e1, e2, and e3 (total 3 hits, ~1977 damage) and 1 single aggregated 520793 heal event at 100% of total damage ([0.995, 1.003], no PvE Power double-scaling); (A_cap) lowering max HP to 4000 (25% cap = 1000, while per-target damage ~659 < 1000 and 3-target sum ~1977 > 1000 across 1 hit each on e1, e2, e3) yields 1 single 520793 heal equal to 1000, proving the cap applies to the cast's total heal rather than per target; (A2) Noctis Blade 680615 heal 574337 / damage lies in [0.995, 1.003] (100%, no PvE Power double-scaling); (B0) with gear/stats fixed, Bloody Sacrifice 705742 (+50% healing received) increases ordinary heal 23783 by +50% ([1.49, 1.51]) as a positive control; (B) under that active +50% bonus, 520793 ignores the positive bonus (SPELL_ATTR6_IGNORE_HEALTH_MODIFIERS) in both uncapped ([0.995, 1.003]) and capped (equals 1000) states; (C) Mortal Strike 12294 (-50% healing taken) halves both the uncapped heal ([0.495, 0.505]) and the capped 25% max HP heal (1000 -> 500); (D1) four rapid Desecrate casts spaced 1600 ms apart all trigger Shadowstorm (confirming removal of the 3s Desecrate ICD); (D3) 150 consecutive Pommel Smash + Guardbreaker R2 casts hitting all 3 enemies yield [12, 50] Shadowstorm casts (single 20% roll mean 30 vs 3-target retry-on-miss mean 73.2).",
   "timeout_ms": 540000,
   "location": {
     "map": 36,
@@ -611,15 +611,15 @@
     },
     {
       "action": "assert",
-      "label": "Phase A2: Noctis Blade heals for 80% of damage without PvE Power double-scaling",
+      "label": "Phase A2: Noctis Blade heals for 100% of damage without PvE Power double-scaling",
       "actor": "wh",
       "metric": "spell_heal_total",
       "spell": 574337,
       "target": "wh",
       "relative_to": "nb_heal_0",
       "ratio_to": "nb_dmg",
-      "min": 0.795,
-      "max": 0.803
+      "min": 0.995,
+      "max": 1.003
     },
     {
       "action": "set_health",
