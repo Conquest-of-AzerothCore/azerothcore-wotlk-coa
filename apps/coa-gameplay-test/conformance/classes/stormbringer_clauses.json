@@ -77,9 +77,16 @@
     "clause": "Increases the damage of your Air Elemental by $s1% for $d,",
     "labels": [
       "92097 effect_value 680918e0 #0",
-      "92097 spell_duration 680918 #1"
+      "92097 spell_duration 680918 #1",
+      "680918 behaviour_metric_delta strike_s3",
+      "680918 behaviour_metric_delta strike_s7",
+      "680918 behaviour_metric_delta strike_s10",
+      "680918 behaviour_metric_delta hit_held",
+      "680918 behaviour_metric_delta hit_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 92097,
@@ -711,12 +718,15 @@
       "500042 behaviour_metric_delta moving_late",
       "500042 behaviour_metric_delta intercept_first",
       "500042 behaviour_metric_delta intercept_armed",
-      "500042 behaviour_metric_delta intercept_expired"
+      "500042 behaviour_metric_delta intercept_expired",
+      "500042 behaviour_metric_delta ranged_landed",
+      "500042 behaviour_metric_delta ranged_cast",
+      "500042 behaviour_metric_delta ranged_control"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "p17"
   },
   {
     "spell": 500069,
@@ -2276,12 +2286,15 @@
     "clause": "Your Call Lightning against marked enemies deals an additional $s1% of its damage to them and nearby enemies.",
     "labels": [
       "705643 effect_value e0 #1",
-      "705643 behaviour_metric_delta splash_share"
+      "705643 behaviour_metric_delta splash_share",
+      "705643 behaviour_metric_delta splash_nearby",
+      "705643 behaviour_metric_delta splash_far",
+      "705643 behaviour_metric_delta splash_unmarked"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p16"
+    "source_prove": "p34"
   },
   {
     "spell": 705645,
@@ -2722,9 +2735,16 @@
     "clause": "Increases the damage of your Air Elemental by $s1% for $d,",
     "labels": [
       "705700 effect_value 680918e0 #0",
-      "705700 spell_duration 680918 #1"
+      "705700 spell_duration 680918 #1",
+      "680918 behaviour_metric_delta strike_s3",
+      "680918 behaviour_metric_delta strike_s7",
+      "680918 behaviour_metric_delta strike_s10",
+      "680918 behaviour_metric_delta hit_held",
+      "680918 behaviour_metric_delta hit_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 705700,
@@ -2755,12 +2775,13 @@
     "clause": "Increases the effectiveness of your Unshackle by $s2%.",
     "labels": [
       "705702 effect_value e1 #0",
-      "705702 behaviour_metric_delta effective_haste"
+      "705702 behaviour_metric_delta effective_haste",
+      "705702 behaviour_metric_delta strike_effective"
     ],
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04",
+    "source_prove": "p14",
     "effectiveness_of": 706625
   },
   {
@@ -2853,9 +2874,12 @@
     "spell": 705715,
     "clause": "Increases damage dealt by $s2%,",
     "labels": [
-      "705715 effect_value 804033e1 #2"
+      "705715 effect_value 804033e1 #2",
+      "804033 behaviour_metric_delta strike_gift"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 705715,
@@ -2948,9 +2972,13 @@
     "spell": 705721,
     "clause": "Increases the damage dealt by your Air Elemental's spells by $s1%",
     "labels": [
-      "705721 effect_value e0 #0"
+      "705721 effect_value e0 #0",
+      "705721 behaviour_metric_delta windpelt_none",
+      "705721 behaviour_metric_delta windpelt_r1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17"
   },
   {
     "spell": 705721,
@@ -3121,9 +3149,11 @@
     "clause": "increasing damage dealt by $s2%",
     "labels": [
       "706625 effect_value e1 #1",
-      "706625 aura_amount e1 #1"
+      "706625 behaviour_metric_delta strike_unshackle"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 706625,
@@ -3408,7 +3438,6 @@
     "spell": 707543,
     "clause": "Command your Air Elemental, causing its next instance of damage to unleash a flurry of air on your target, dealing ${($807555d*1000/$807555T1)*($807555m1+$807555ppl1+$spn*.2)} Nature damage over $807555d,",
     "labels": [
-      "707543 effect_value 807555e0 #0",
       "707543 spell_duration 807555 #1",
       "707543 behaviour_metric_delta flurry_dot",
       "707543 behaviour_metric_delta dot_sp0",
@@ -3800,9 +3829,13 @@
     "spell": 707799,
     "clause": "Increases the damage dealt by your Air Elemental's spells by $s1%",
     "labels": [
-      "707799 effect_value e0 #0"
+      "707799 effect_value e0 #0",
+      "705721 behaviour_metric_delta windpelt_none",
+      "707799 behaviour_metric_delta windpelt_r2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17"
   },
   {
     "spell": 707799,
@@ -3870,9 +3903,14 @@
     "spell": 712431,
     "clause": "Increases the damage gained per stack of Invigoration by $s1%.",
     "labels": [
-      "712431 effect_value e0 #0"
+      "712431 effect_value e0 #0",
+      "712431 behaviour_metric_delta strike_aurat_s3",
+      "712431 behaviour_metric_delta strike_aurat_s7",
+      "712431 behaviour_metric_delta strike_aurat_s10"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 712431,
