@@ -17342,54 +17342,51 @@
     },
     {
       "kind": "metric_delta",
-      "spell": 707365,
-      "trigger_spell": 707365,
-      "name": "Overload Mechanical (a player in a Mechanical form is disoriented for 8 sec), end bracket",
-      "variant": "player_ends",
-      "label_suffix": "player_ends",
-      "quote": "Overload all Mechanical enemies in a target area, disorienting them for $d (8 sec vs players).",
-      "target": "enemy",
-      "enemy_player_race": 1,
-      "enemy_player_class": 28,
-      "enemy_casts_before": [
-        803451
-      ],
-      "measure_actor": "enemy",
-      "tolerance": 0,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
+      "spell": 531512,
+      "name": "Aether Current (the server sends the feather fall state: slowly descend)",
+      "variant": "feather_fall_sent",
+      "label_suffix": "feather_fall_sent",
+      "quote": "While controlling the winds, you can control your direction and will slowly descend downwards.",
+      "trigger_spell": 531512,
+      "target": "caster",
+      "measure_actor": "caster",
       "cast_in_before": false,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "aura",
+      "cast_power": 1535,
+      "metric": "server_packets",
       "fields": {
-        "spell": 707365,
-        "caster": "caster"
+        "opcode": 242
       },
       "before_expected": 0,
       "expected": 1,
-      "after_expiry_expected": 0,
-      "wait_ms": 7500,
-      "expiry_wait_ms": 1000,
-      "game_time": {
-        "after": [
-          7000,
-          7900
-        ],
-        "expired": [
-          8100,
-          9000
-        ]
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aether Current 531512 (TARGET_UNIT_TARGET_RAID, self cast) Effect[0] aura 105 SPELL_AURA_FEATHER_FALL: the server tells the caster's client the new movement state, opcode 242 (SMSG_MOVE_FEATHER_FALL 0x0F2), counted by the harness session (server_packets): 0 before the cast, 1 after it. The first half of the clause (control your direction) is client movement and not observable server-side."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 531512,
+      "name": "Aether Current (the server sends the hover state: levitate)",
+      "variant": "hover_sent",
+      "label_suffix": "hover_sent",
+      "quote": "While controlling the winds, you can control your direction and will slowly descend downwards.",
+      "trigger_spell": 531512,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1535,
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 244
       },
-      "gate_timing": "start",
-      "trigger_only_after": true,
-      "observe_source": "Mechanical player fixture: an enemy player (Human, Tinker class 28) casts Build: Mechsuit 803451 (Effect[2] SHAPESHIFT misc 49 = SpellShapeshiftForm 49, creatureType 9 Mechanical) before the trigger (enemy_casts_before), so the player is a Mechanical enemy for Overload Mechanical 707365 (Effect[0] MOD_CONFUSE, DurationIndex 64, '(8 sec vs players)'). The aura is read held at about 7.5 s and gone about 1 s later."
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aether Current 531512 (TARGET_UNIT_TARGET_RAID, self cast) Effect[1] aura 106 SPELL_AURA_HOVER: the server tells the caster's client the new movement state, opcode 244 (SMSG_MOVE_SET_HOVER 0x0F4), counted by the harness session (server_packets): 0 before the cast, 1 after it. The first half of the clause (control your direction) is client movement and not observable server-side."
     }
   ],
   "player_observations": [],
