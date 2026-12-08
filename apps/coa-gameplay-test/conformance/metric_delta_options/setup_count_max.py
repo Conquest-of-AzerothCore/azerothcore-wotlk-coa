@@ -54,10 +54,23 @@ def fixtures(class_file: dict, spec, value: dict, scenario: dict):
 
 
 def model(spec, value: dict) -> dict:
-    return {NAME: {**value, 'labels': [read_label(spec, index) for index in range(len(spec.setup_casts))]}}
+    from metric_delta_options import void_on_cast_failure
+    modelled = {**value, 'labels': [read_label(spec, index) for index in range(len(spec.setup_casts))]}
+    void = dict(spec.options).get(void_on_cast_failure.NAME)
+    if void is not None:
+        modelled['void_on_cast_failure'] = void_on_cast_failure.model(spec, void)[void_on_cast_failure.NAME]
+    return {NAME: modelled}
 
 
 def verdict(verdict, run, value: dict):
+    from metric_delta_options import void_on_cast_failure
+    judged = judge(verdict, run, value)
+    if 'void_on_cast_failure' not in value:
+        return judged
+    return void_on_cast_failure.verdict(judged, run, value['void_on_cast_failure'])
+
+
+def judge(verdict, run, value: dict):
     from compare import missing_measurement
     reads = []
     for label in value['labels']:
