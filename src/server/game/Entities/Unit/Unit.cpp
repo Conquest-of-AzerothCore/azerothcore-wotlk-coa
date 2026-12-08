@@ -4593,6 +4593,13 @@ int32 Unit::GetAscensionConditionalCombatModifier(Unit const* victim, SpellInfo 
                 (periodic && periodic->GetScriptValue(801747)))
                 return true;
         }
+        if (getClass() == CLASS_SPIRIT_MAGE && !creature && condition == AURA_STATE_FROZEN && spellInfo)
+        {
+            Spell const* cast = ToPlayer()->m_spellModTakingSpell;
+            if ((cast && cast->GetSpellInfo() == spellInfo && cast->GetScriptValue(712464)) ||
+                victim->HasAuraState(AURA_STATE_FROZEN, spellInfo, this))
+                return true;
+        }
         // Reviewed disease selector: a disease of the caster's own family on the victim. The Necromancer's
         // Fiend contract and the Bloodmage's Blood Plague both express "against Diseased targets" as 31.
         if (!creature && condition == 31 &&

@@ -54,6 +54,14 @@ enum RunemasterSecondarySpells : uint32
     SPELL_EXPANSIVE_ENGRAVER = 807496
 };
 
+constexpr uint32 SPELL_CATEGORY_SMOLDER = 2688;
+
+bool IsSmolder(SpellInfo const* info)
+{
+    return info && (sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_SMOLDER ||
+        (info->SpellFamilyName == 38 && info->GetCategory() == SPELL_CATEGORY_SMOLDER));
+}
+
 bool IsPrimordialBlast(uint32 spellId)
 {
     if (sSpellMgr->GetFirstSpellInChain(spellId) == SPELL_PRIMORDIAL_BLAST)
@@ -84,10 +92,12 @@ bool HasTattoo(Player* player, uint32 root)
 
 uint32 KnownRank(Player* player, uint32 root)
 {
+    uint32 best = 0;
     for (auto const& [id, entry] : player->GetSpellMap())
-        if (player->HasActiveSpell(id) && sSpellMgr->GetFirstSpellInChain(id) == root)
-            return id;
-    return 0;
+        if (player->HasActiveSpell(id) && sSpellMgr->GetFirstSpellInChain(id) == root &&
+            (!best || sSpellMgr->GetSpellRank(id) > sSpellMgr->GetSpellRank(best)))
+            best = id;
+    return best;
 }
 
 void SyncUnleashed(Player* player)
@@ -169,13 +179,14 @@ public:
         if (!player || player->getClass() != CLASS_SPIRIT_MAGE || !player->IsAlive() || spell->IsTriggered())
             return;
         uint32 root = sSpellMgr->GetFirstSpellInChain(info->Id);
-        if (root == SPELL_SMOLDER)
+        bool const smolder = IsSmolder(info);
+        if (smolder)
             player->RemoveAurasDueToSpell(SPELL_SPELLFIRE_READY, player->GetGUID());
         bool const riftblade = player->HasAura(SPELL_RIFTBLADE, player->GetGUID());
         bool const eternalMagic = player->HasAura(SPELL_ETERNAL_MAGIC, player->GetGUID());
         bool const primordialBlast = IsPrimordialBlast(info->Id);
         if ((primordialBlast && (riftblade || eternalMagic)) ||
-            (root == SPELL_SMOLDER && riftblade))
+            (smolder && riftblade))
         {
             if (uint32 rank = KnownRank(player, SPELL_RUNEBLADE))
                 player->RestoreSpellCharge(rank,
@@ -197,11 +208,7 @@ public:
             SpellInfo const* reference = sSpellMgr->GetSpellInfo(root == SPELL_RUNEBLADE
                 ? SPELL_SPELLFIRE_CHANCE : SPELL_SPELLFIRE_RUNES);
             if (reference && roll_chance_i(reference->ProcChance))
-            {
-                if (uint32 rank = KnownRank(player, SPELL_SMOLDER))
-                    player->RemoveSpellCooldown(rank, true);
-                player->AddAura(SPELL_SPELLFIRE_READY, player);
-            }
+                player->CastSpell(player, SPELL_SPELLFIRE_READY, true);
         }
     }
 
