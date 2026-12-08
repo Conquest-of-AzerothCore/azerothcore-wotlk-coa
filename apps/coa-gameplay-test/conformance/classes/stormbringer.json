@@ -17010,6 +17010,145 @@
       "expected": 5,
       "wait_ms": 3500,
       "observe_source": "Thunderkeg 195002 is a SPELLCASTER gameobject (Data0 807850, party only): Conjure Thunderale 807850 Effect[0] CREATE_ITEM, BasePoints 4 + 1 = 5 ($s1); spell_ascension_thunderkeg_ale (AscensionThunderkeg.cpp:30-55) replaces the item by the rank for the player's level, the item of Conjure Thunder Ale 808073 for a level-60 player: 2000405 (the same item as the 808073 tankards entry). A grouped ally uses the caster's keg and holds 5 of 2000405 afterwards (0 before)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704212,
+      "name": "Nimbus (the Unshackle cooldown is cleared)",
+      "variant": "reset_unshackle",
+      "label_suffix": "reset_unshackle",
+      "quote": "Instantly resets the cooldown of your Wind Gate: Evacuate, Windsurf, and Unshackle spells.",
+      "trigger_spell": 704212,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "client_cooldown_clears",
+      "fields": {
+        "spell": 706625
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 500,
+      "setup_in_before": true,
+      "setup_casts": [
+        706625
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "select_dummy": true,
+      "observe_source": "Nimbus 704212 (DBC): Effect[0] 195 ASCENSION_RESET_COOLDOWN MiscValue 500042, Effect[1] 195 MiscValue 706625, Effect[2] 187 ASCENSION_RESTORE_SPELL_CHARGES MiscValue 532 (SpellCharges 504643 category 532, 2 charges, 60000 ms). Unshackle 706625: RecoveryTime 120000, every effect TARGET_UNIT_PET, CasterAuraSpell 707050, 50 Static (AscensionCustomResourceData.h). Windsurf 500042: RecoveryTime 90000, Effect[0] FORCE_CAST 537152 at TARGET_UNIT_PET. Both are refused NO_PET without a pet (lot W G-W-1), so the Air Elemental 500941 is summoned by 804019 (AscensionStormbringerPet.cpp). The client counts a cooldown clear only while that cooldown runs (CoAGameplayTest.cpp:2022-2028), and the after phase's reset_cooldown fixture (RemoveSpellCooldown(spell, true), CoAGameplayTest.cpp:10314) clears the cooldown the before phase's setup cast left running, so the after read is 2 when Nimbus clears the after phase's cooldown and 1 when it does not."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704212,
+      "name": "Nimbus (the Windsurf cooldown is cleared)",
+      "variant": "reset_windsurf",
+      "label_suffix": "reset_windsurf",
+      "quote": "Instantly resets the cooldown of your Wind Gate: Evacuate, Windsurf, and Unshackle spells.",
+      "trigger_spell": 704212,
+      "target": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "metric": "client_cooldown_clears",
+      "fields": {
+        "spell": 500042
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 500,
+      "setup_in_before": true,
+      "setup_casts": [
+        500042
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "summoned_pet": {
+        "spell": 804019,
+        "entry": 500941,
+        "pet_stance": 0,
+        "summon_wait_ms": 24000,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false
+      },
+      "select_dummy": true,
+      "observe_source": "Nimbus 704212 (DBC): Effect[0] 195 ASCENSION_RESET_COOLDOWN MiscValue 500042, Effect[1] 195 MiscValue 706625, Effect[2] 187 ASCENSION_RESTORE_SPELL_CHARGES MiscValue 532 (SpellCharges 504643 category 532, 2 charges, 60000 ms). Unshackle 706625: RecoveryTime 120000, every effect TARGET_UNIT_PET, CasterAuraSpell 707050, 50 Static (AscensionCustomResourceData.h). Windsurf 500042: RecoveryTime 90000, Effect[0] FORCE_CAST 537152 at TARGET_UNIT_PET. Both are refused NO_PET without a pet (lot W G-W-1), so the Air Elemental 500941 is summoned by 804019 (AscensionStormbringerPet.cpp). The client counts a cooldown clear only while that cooldown runs (CoAGameplayTest.cpp:2022-2028), and the after phase's reset_cooldown fixture (RemoveSpellCooldown(spell, true), CoAGameplayTest.cpp:10314) clears the cooldown the before phase's setup cast left running, so the after read is 2 when Nimbus clears the after phase's cooldown and 1 when it does not."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704212,
+      "name": "Nimbus (the Wind Gate: Evacuate charges are restored)",
+      "variant": "reset_evacuate",
+      "label_suffix": "reset_evacuate",
+      "quote": "Instantly resets the cooldown of your Wind Gate: Evacuate, Windsurf, and Unshackle spells.",
+      "trigger_spell": 504401,
+      "target": "caster",
+      "destination_unit": "caster",
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 504643
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 1500,
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": true
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 504643,
+          "target": "ally",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 504643,
+          "target": "ally",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 704212,
+          "target": "caster",
+          "delay_ms": 1600
+        },
+        {
+          "spell": 504643,
+          "target": "ally",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        }
+      ],
+      "observe_source": "Nimbus 704212 Effect[2] 187 ASCENSION_RESTORE_SPELL_CHARGES MiscValue 532 calls Player::RestoreSpellChargeCategory (SpellEffects.cpp:1152-1161, Player.cpp:17879-17891); Wind Gate: Evacuate 504643 is the SpellCharges.dbc spell of category 532 (SpellChargesCategory 532: 2 charges, 60000 ms), with no RecoveryTime. Evacuate needs a live Wind Gate 504401 of the caster (summoned at the cast's destination, AscensionStormbringerWindGate.cpp Summon) and a grouped ally in range of it (CanEvacuate); learning Wind Gate grants Evacuate (SyncEvacuate). The treatment phase places the gate at the caster's ground position, spends both charges at the grouped ally, casts Nimbus and casts Evacuate a third time: 3 Evacuate spell_go when Nimbus restores a charge, 2 when it does not (the 60000 ms recharge is far longer than the phase). The Evacuate casts keep their cooldown state (reset_cooldown false), so no fixture touches the charges. Wind Gate and Evacuate share StartRecoveryCategory 133 with StartRecoveryTime 1500, so each cast waits 1600 ms after the previous one."
     }
   ],
   "player_observations": [],
