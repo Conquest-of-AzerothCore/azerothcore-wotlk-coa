@@ -8161,8 +8161,8 @@
         "target_health_pct": 15
       },
       "trials": 125,
-      "parts": 200,
-      "expected_source": "Lethal Current 705663 Effect[0] aura 112 (OVERRIDE_CLASS_SCRIPTS selector 20000 condition 2 = target below 20% health, BasePoints 29 + die 1 = 30%, mask word 1 2097152 = Electrocute 501428), read by Unit::GetAscensionConditionalCombatModifier for the critical chance of a spell: Electrocute at a dummy set to 15% health before every cast, 823764 in both arms, no forced crit; the control share is the caster's own crit chance."
+      "parts": 280,
+      "expected_source": "Lethal Current 705663 Effect[0] aura 112 (OVERRIDE_CLASS_SCRIPTS selector 20000 condition 2 = target below 20% health, BasePoints 29 + die 1 = 30%, mask word 1 2097152 = Electrocute 501428), read by Unit::GetAscensionConditionalCombatModifier for the critical chance of a spell: Electrocute at a dummy set to 15% health before every cast, 823764 in both arms, no forced crit; the control share is the caster's own crit chance. Sized at 125 trials x 280 parts (F-1): at 200 parts the class-end reads reached 0.95 of the half-width limit."
     },
     {
       "kind": "hit_ratio",
