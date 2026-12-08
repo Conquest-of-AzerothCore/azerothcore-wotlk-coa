@@ -272,13 +272,14 @@
       "501009 effect_value e2 #1",
       "501009 spell_duration 504875 #2",
       "501009 behaviour_metric_delta stun_held",
-      "501009 behaviour_metric_delta stun_gone"
+      "501009 behaviour_metric_delta stun_gone",
+      "501009 hit_mean"
     ],
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c2-b3-1-fin",
-    "reason": "Stun held/gone by behaviour (both runs); the hit_mean part waits for the class-end pair."
+    "source_prove": "class-end pair final1",
+    "reason": "Stun held/gone by behaviour (both runs); the hit_mean part waits for the class-end pair. Class-end pair final1 (20261208-021309 / 20261208-022039): 501009 hit_mean ok in both runs (label held for the pair)."
   },
   {
     "spell": 501062,
@@ -1366,9 +1367,12 @@
     "spell": 561397,
     "clause": "Your ranged abilities have a $h% chance to unleash Berserker Throw,",
     "labels": [
-      "561397 effect_value #0"
+      "804141 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "class-end pair final1 + pair-long / pair-flips5",
+    "reason": "The chance_pct readback 561397 effect_value #0 is unmeasurable (no no-combat metric) and is replaced by the rate label, as rows 113 (681063) and 181 (706804) do. 804141 proc_rate: ok in both pair runs and in the long counted runs on the pair build."
   },
   {
     "spell": 561397,
@@ -1521,9 +1525,12 @@
     "spell": 574321,
     "clause": "Casting Throw Weapon now has a $h% chance to reset the cooldown of your Spears.",
     "labels": [
-      "574321 effect_value #0"
+      "574321 behaviour_metric_delta reset_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "class-end pair final1 + pair-long / pair-flips5",
+    "reason": "The chance_pct readback 574321 effect_value #0 is unmeasurable (no no-combat metric) and is replaced by the rate label, as rows 113 (681063) and 181 (706804) do. 574321 behaviour_metric_delta reset_rate: ok in both pair runs and in the long counted runs on the pair build."
   },
   {
     "spell": 681441,
@@ -1563,9 +1570,12 @@
     "spell": 681466,
     "clause": "Your Smash now has a $h% chance to not trigger a cooldown.",
     "labels": [
-      "681466 effect_value #0"
+      "681466 behaviour_metric_delta reset_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "class-end pair final1 + pair-long / pair-flips5",
+    "reason": "The chance_pct readback 681466 effect_value #0 is unmeasurable (no no-combat metric) and is replaced by the rate label, as rows 113 (681063) and 181 (706804) do. 681466 behaviour_metric_delta reset_rate: ok in both pair runs and in the long counted runs on the pair build."
   },
   {
     "spell": 681473,
@@ -1821,13 +1831,15 @@
     "clause": "Unbridled Rage now also increases your Frost damage and critical strike chance by $s1%.",
     "labels": [
       "705168 effect_value e0 #0",
-      "705168 behaviour_hit_ratio frost_damage"
+      "705168 behaviour_hit_ratio frost_damage",
+      "705168 behaviour_metric_delta frost_spell_crit",
+      "705168 behaviour_metric_delta melee_crit"
     ],
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane-f7/verdicts/f7-705168",
-    "reason": "Frost damage by behaviour (prove f7-705168, 2 runs): +9.55 and +9.47 against +10 (pooled 3 x 166 trials). The critical strike half is not counted yet (controller I-9a: it waits for the class-end pair): after F-bb-13 the entries frost_spell_crit (10 / 10 points) and melee_crit (control, 0 / 0) read ok in both runs of f7-705168."
+    "source_prove": "class-end pair final1",
+    "reason": "Frost damage by behaviour (prove f7-705168, 2 runs): +9.55 and +9.47 against +10 (pooled 3 x 166 trials). The critical strike half is not counted yet (controller I-9a: it waits for the class-end pair): after F-bb-13 the entries frost_spell_crit (10 / 10 points) and melee_crit (control, 0 / 0) read ok in both runs of f7-705168. Class-end pair final1 (20261208-021309 / 20261208-022039): 705168 behaviour_metric_delta frost_spell_crit, 705168 behaviour_metric_delta melee_crit ok in both runs (label held for the pair)."
   },
   {
     "spell": 705169,
@@ -1959,9 +1971,12 @@
     "clause": "each dealing $807236s3% Ranged Weapon Damage plus ${$807236m1+$807236ppl1} Physical damage.",
     "labels": [
       "705198 effect_value 807236e2 #2",
-      "705198 effect_value 807236e0 #3"
+      "705198 effect_value 807236e0 #3",
+      "807236 hit_mean"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "source_prove": "class-end pair final1",
+    "reason": "Class-end pair final1 (20261208-021309 / 20261208-022039): 807236 hit_mean ok in both runs (label held for the pair)."
   },
   {
     "spell": 705198,
@@ -2096,9 +2111,12 @@
     "spell": 705212,
     "clause": "Your Unbridled Rage now increases your chance to trigger Ancestral Combat by $s1%.",
     "labels": [
-      "705212 effect_value e0 #0"
+      "705212 effect_value e0 #0",
+      "705212 behaviour_hit_ratio unbridled_rage_chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "source_prove": "class-end pair final1",
+    "reason": "Class-end pair final1 (20261208-021309 / 20261208-022039): 705212 behaviour_hit_ratio unbridled_rage_chance ok in both runs (label held for the pair)."
   },
   {
     "spell": 705214,
@@ -2581,9 +2599,12 @@
     "clause": "Take aim and hurl a javelin at an enemy dealing $s2% Ranged Weapon Damage plus ${$m1+0}.",
     "labels": [
       "707661 effect_value 504217e1 #1",
-      "707661 effect_value 504217e0 #2"
+      "707661 effect_value 504217e0 #2",
+      "504217 hit_mean"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "source_prove": "class-end pair final1",
+    "reason": "Class-end pair final1 (20261208-021309 / 20261208-022039): 504217 hit_mean ok in both runs (label held for the pair)."
   },
   {
     "spell": 707661,
@@ -3609,9 +3630,12 @@
     "spell": 803817,
     "clause": "Melee auto attacks now have a $h% chance to reset the cooldown of Crush.",
     "labels": [
-      "803817 effect_value #0"
+      "803817 behaviour_metric_delta crush_reset_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "class-end pair final1 + pair-long / pair-flips5",
+    "reason": "The chance_pct readback 803817 effect_value #0 is unmeasurable (no no-combat metric) and is replaced by the rate label, as rows 113 (681063) and 181 (706804) do. 803817 behaviour_metric_delta crush_reset_rate: ok in both pair runs and in the long counted runs on the pair build."
   },
   {
     "spell": 572614,
@@ -3826,9 +3850,12 @@
     "clause": "Attempt to decapitate an injured enemy, dealing $s2% Weapon Damage plus ${$m1+0}.",
     "labels": [
       "573228 effect_value e1 #0",
-      "573228 effect_value e0 #1"
+      "573228 effect_value e0 #1",
+      "573228 hit_mean"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "source_prove": "class-end pair final1",
+    "reason": "Class-end pair final1 (20261208-021309 / 20261208-022039): 573228 hit_mean ok in both runs (label held for the pair)."
   },
   {
     "spell": 573228,
@@ -4531,9 +4558,12 @@
     "spell": 807809,
     "clause": "Throw one of your extra tankards at an enemy, dealing ${$m2+0} Frost damage",
     "labels": [
-      "807809 effect_value e1 #0"
+      "807809 effect_value e1 #0",
+      "807809 hit_mean"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "source_prove": "class-end pair final1",
+    "reason": "Class-end pair final1 (20261208-021309 / 20261208-022039): 807809 hit_mean ok in both runs (label held for the pair)."
   },
   {
     "spell": 807809,
