@@ -1525,6 +1525,53 @@
       "read_after_ms": 400
     },
     {
+      "kind": "metric_delta",
+      "spell": 707365,
+      "trigger_spell": 707365,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801816,
+          100,
+          "enemy",
+          "enemy"
+        ]
+      ],
+      "metric": "aura",
+      "name": "Overload Mechanical (a Mechanical player is disoriented for 8 sec), end bracket",
+      "variant": "player_ends",
+      "label_suffix": "player_ends",
+      "quote": "Overload all Mechanical enemies in a target area, disorienting them for $d (8 sec vs players).",
+      "target": "enemy",
+      "enemy_player_race": 6,
+      "enemy_player_class": 28,
+      "measure_actor": "enemy",
+      "fields": {
+        "spell": 707365,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "enemy_casts_before": [
+        801384
+      ],
+      "observe_source": "Mechanical player fixture: an enemy Tauren Tinker (class 28) holds Scrap 801816 x100 (phase_auras on the enemy, so the Tinker script does not leave Mechsuit: AscensionTinker.cpp ExitMechsuit runs when Scrap is 0) and casts Build: Mechsuit 803451 (SHAPESHIFT form 49, creatureType 9 Mechanical) on itself before the trigger, so it is a valid target of 707365 (TargetCreatureType 256, Effect[0] MOD_CONFUSE, DurationIndex 64 = 40000 ms, '(8 sec vs players)'). The aura is read held at 7.5 s and gone at 8.5 s."
+    },
+    {
       "spell": 500041,
       "name": "Body of Lightning (the aura lasts 12 sec)",
       "kind": "metric_delta",

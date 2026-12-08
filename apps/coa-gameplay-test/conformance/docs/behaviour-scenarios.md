@@ -2246,6 +2246,10 @@ Four kinds can set auras around their casts. Without the fields every scenario i
   Test 100% Parry 10019 on an aggressive striker that turns to the caster. `on` and `by` may also name an area dummy
   (`area1`, `area2`, ...) that the entry's `area_dummies` creates (ADR 1624; refused otherwise): Surging Slash 705579
   sets Stun 2880 on `area1` in the after phase, and 803736 no longer chains to it.
+  `on` and `by` may also be `enemy` when the entry has `enemy_player_race` (ADR 1644; refused otherwise): the aura is
+  set on the enemy player before `enemy_casts_before` runs, so a class state the enemy needs for its own casts exists
+  first. Overload Mechanical 707365 `player_ends` sets Scrap 801816 x100 on an enemy Tauren Tinker, which then casts
+  Build: Mechsuit 801384 (it needs Scrap) to be a Mechanical player.
   `on` may also be the `as` id of the
   entry's [`bind_owned`](metric_delta_options/bind_owned.md) creature (ADR 1579, provisional): Turret Upgrade Z-15
   524979 sets 573269 at 5 stacks on the bound Sentry Turret (`z15_crit`). `on` and `by` may also be `ally` when the

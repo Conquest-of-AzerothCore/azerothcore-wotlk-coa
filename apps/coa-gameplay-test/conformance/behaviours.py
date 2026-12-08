@@ -1977,11 +1977,12 @@ def phase_aura(raw, units: frozenset[str] = PHASE_AURA_UNITS) -> tuple[int, int,
 
 
 def phase_aura_units(entry: dict) -> frozenset[str]:
+    units = PHASE_AURA_UNITS | ({ENEMY_PLAYER} if entry.get('enemy_player_race') else set())
     if entry.get('area_dummies') is None:
-        return PHASE_AURA_UNITS
+        return units
     from metric_delta_options import area_dummies
     count = len(area_dummies.parse(entry['area_dummies']))
-    return PHASE_AURA_UNITS | {area_dummies.area_dummy_id(index) for index in range(count)}
+    return units | {area_dummies.area_dummy_id(index) for index in range(count)}
 
 
 def phase_aura_step(aura: tuple[int, int, str, str]) -> dict:
