@@ -12,8 +12,9 @@ import compare
 from classes import PROGRESSION_HEADER as HEADER, ClassSpell, class_spells, table_rows
 from passives import (ALIASED_REASON_MARKER, AURA_STATE_METRIC, FAMILIES, MAX_SPELLMOD, PARRY_CHANCE, PASSIVE_DELTA,
                       PHRASES, REMOVED_EFFECT, STAT_EXACT_METRIC, STAT_METRIC, MetricPlan, NotModelled, PassiveTarget,
-                      active_class_ranks, classify, crit_plans, effect_override, family_of, literal_token,
-                      named_targets, own_token, passive_effects, passive_scenario, reference_spell, stat_after_token)
+                      active_class_ranks, class_code_chains, class_level_ranks, classify, crit_plans, effect_override,
+                      family_of, literal_token, named_targets, own_token, passive_effects, passive_scenario,
+                      reached_ranks, reference_spell, stat_after_token)
 from procs import proc_scenario
 from profile import CASTER, load_class_file, load_fixture_class_file, spell_power_label, stat_label
 from tooltip import Displayed, Records
@@ -1309,6 +1310,29 @@ class RemovedOwnEffectPassiveTest(unittest.TestCase):
         mutant, checks = passive_scenario(self.without(self.CHOP_SHOP, 1), spell)
         self.assertIsNotNone(mutant)
         self.assertIn(PASSIVE_DELTA, {expectation.check for expectation in checks})
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class CodeRankChainTargetTest(unittest.TestCase):
+    ECHO_OF_NOZDORMU_RANKS = {802174, 803407, 803408, 803409, 803410, 578307, 578308, 578309, 567589, 567590}
+    ECHO_HELPER = 802804
+
+    def test_a_modifier_naming_echo_of_nozdormu_targets_the_rank_the_pyromancer_casts(self):
+        chains = class_code_chains(load_class_file(24))
+        self.assertEqual(class_level_ranks(self.ECHO_OF_NOZDORMU_RANKS, 60, chains), [567590])
+        self.assertEqual(class_level_ranks(self.ECHO_OF_NOZDORMU_RANKS, 18, chains), [803407])
+        self.assertEqual(reached_ranks(self.ECHO_OF_NOZDORMU_RANKS | {self.ECHO_HELPER}, 60, chains),
+                         {567590, self.ECHO_HELPER})
+
+    def test_the_spells_triggered_by_chained_cast_ranks_follow_the_character_level(self):
+        arcane_missiles = ((5143, ((5144, 16),)),)
+        self.assertEqual(class_level_ranks({7268, 7269}, 60, arcane_missiles), [7269])
+        self.assertEqual(class_level_ranks({7268, 7269}, 10, arcane_missiles), [7268])
+        self.assertEqual(class_level_ranks({7268, 7269}, 60), [7268, 7269])
+
+    def test_without_the_class_file_chain_every_echo_of_nozdormu_rank_stays_a_target(self):
+        self.assertEqual(class_level_ranks(self.ECHO_OF_NOZDORMU_RANKS, 60), sorted(self.ECHO_OF_NOZDORMU_RANKS))
+        self.assertEqual(class_code_chains(load_class_file(19)), ())
 
 
 if __name__ == '__main__':

@@ -14,6 +14,8 @@
 #include "ItemScript.h"
 #include "LocalLevelScaling.h"
 #include "Log.h"
+#include "Mail.h"
+#include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Opcodes.h"
 #include "Player.h"
@@ -25,7 +27,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <limits>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -37,6 +38,19 @@ constexpr uint8 BANK_SLOTS = GUILD_BANK_MAX_SLOTS;
 
 constexpr uint8 OWNER_CHARACTER = 0;
 constexpr uint8 OWNER_REALM = 1;
+
+constexpr uint32 REFUND_MAIL_MONEY_LIMIT = MAX_MONEY_AMOUNT / 2;
+
+[[nodiscard]] uint32 RefundPartLimit(uint64 account)
+{
+    uint32 const trialMoneyCap = sWorld->getIntConfig(CONFIG_TRIAL_MONEY_CAP);
+    if (!trialMoneyCap)
+        return REFUND_MAIL_MONEY_LIMIT;
+    QueryResult const flags = LoginDatabase.Query("SELECT Flags FROM account WHERE id = {}", account);
+    if (!flags || !(flags->Fetch()[0].Get<uint32>() & ACCOUNT_FLAG_TRIAL))
+        return REFUND_MAIL_MONEY_LIMIT;
+    return std::min(REFUND_MAIL_MONEY_LIMIT, trialMoneyCap);
+}
 
 [[nodiscard]] uint64 BankOwnerId(Player const* player, uint8 kind)
 {
@@ -266,7 +280,7 @@ void SendItemLevel(Player* player, Item const* item)
 
 [[nodiscard]] bool RefuseSoulboundIntoRealmBank(Player* player, OpenBank const& bank, Item* item)
 {
-    if (bank.OwnerKind != OWNER_REALM || !item->IsSoulBound())
+    if (bank.OwnerKind != OWNER_REALM || !item->IsSoulBound() || item->IsBoundAccountWide())
         return false;
 
     player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
@@ -279,7 +293,7 @@ void SendRights(Player* player, uint8 tabs)
     WorldPackets::Guild::GuildPermissionsQueryResults rights;
     rights.RankID = 0;
     rights.Flags = GR_RIGHT_ALL;
-    rights.WithdrawGoldLimit = int32(BANK_SLOTS * BANK_TABS);
+    rights.WithdrawGoldLimit = 0;
     rights.NumTabs = int8(std::min<uint8>(tabs, BANK_TABS));
     for (uint8 tab = 0; tab < BANK_TABS; ++tab)
     {
@@ -293,7 +307,7 @@ void SendRights(Player* player, uint8 tabs)
 void SendTabList(Player* player, OpenBank const& bank, uint8 tab, bool sendAllSlots)
 {
     WorldPackets::Guild::GuildBankQueryResults packet;
-    packet.Money = bank.Money;
+    packet.Money = 0;
     packet.Tab = tab;
     packet.FullUpdate = sendAllSlots;
     packet.WithdrawalsRemaining = BANK_SLOTS;
@@ -456,6 +470,15 @@ void StoreInBank(CharacterDatabaseTransaction trans, OpenBank& bank, uint8 tab, 
     StoreSlot(trans, bank, tab, slot, item);
 }
 
+uint32 MergeIntoBankStack(CharacterDatabaseTransaction trans, Item* dest, uint32 count)
+{
+    uint32 const amount = std::min<uint32>(dest->GetMaxStackCount() - dest->GetCount(), count);
+    dest->SetCount(dest->GetCount() + amount);
+    dest->FSetState(ITEM_CHANGED);
+    dest->SaveToDB(trans);
+    return amount;
+}
+
 void RemoveFromInventory(CharacterDatabaseTransaction trans, Player* player, uint8 bag, uint8 slot, Item* item)
 {
     player->MoveItemFromInventory(bag, slot, true);
@@ -510,6 +533,7 @@ void DepositToBank(Player* player, OpenBank& bank, uint8 bag, uint8 slot, uint8 
         split = 0;
 
     Item* dest = bank.Items[tab][bankSlot];
+    uint32 deposited = sourceCount;
     CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
 
     if (split)
@@ -555,18 +579,27 @@ void DepositToBank(Player* player, OpenBank& bank, uint8 bag, uint8 slot, uint8 
     {
         if (CanMergeInto(dest, source))
         {
-            uint32 const room = dest->GetMaxStackCount() - dest->GetCount();
-            uint32 const amount = std::min<uint32>(room, source->GetCount());
+            uint32 remaining = sourceCount - MergeIntoBankStack(trans, dest, sourceCount);
+            for (uint8 other = 0; remaining && other < BANK_SLOTS; ++other)
+                if (other != bankSlot && CanMergeInto(bank.Items[tab][other], source))
+                    remaining -= MergeIntoBankStack(trans, bank.Items[tab][other], remaining);
 
-            dest->SetCount(dest->GetCount() + amount);
-            dest->FSetState(ITEM_CHANGED);
-            dest->SaveToDB(trans);
+            uint8 freeSlot = 0;
+            while (remaining && freeSlot < BANK_SLOTS && bank.Items[tab][freeSlot])
+                ++freeSlot;
 
-            if (amount >= source->GetCount())
+            if (!remaining)
                 RemoveFromInventory(trans, player, bag, slot, source);
+            else if (freeSlot < BANK_SLOTS)
+            {
+                source->SetCount(remaining);
+                RemoveFromInventory(trans, player, bag, slot, source);
+                StoreInBank(trans, bank, tab, freeSlot, source);
+            }
             else
             {
-                source->SetCount(source->GetCount() - amount);
+                deposited = sourceCount - remaining;
+                source->SetCount(remaining);
                 source->SetState(ITEM_CHANGED, player);
                 player->SaveInventoryAndGoldToDB(trans);
             }
@@ -604,7 +637,7 @@ void DepositToBank(Player* player, OpenBank& bank, uint8 bag, uint8 slot, uint8 
     CharacterDatabase.CommitTransaction(trans);
     SendTabChanged(player, bank, tab);
     LogBankEvent(bank, GUILD_BANK_LOG_DEPOSIT_ITEM, tab, player, sourceEntry,
-                 uint16(split ? split : sourceCount));
+                 uint16(split ? split : deposited));
 }
 
 void WithdrawToPlayer(Player* player, OpenBank& bank, uint8 tab, uint8 bankSlot, uint8 bag, uint8 slot,
@@ -799,20 +832,6 @@ void MoveWithinBank(Player* player, OpenBank& bank, uint8 tab, uint8 slot, uint8
                  uint16(split ? split : sourceCount), destTab);
 }
 
-[[nodiscard]] uint32 TabPrice(uint8 tab)
-{
-    switch (tab)
-    {
-        case 0: return sWorld->getIntConfig(CONFIG_GUILD_BANK_TAB_COST_0);
-        case 1: return sWorld->getIntConfig(CONFIG_GUILD_BANK_TAB_COST_1);
-        case 2: return sWorld->getIntConfig(CONFIG_GUILD_BANK_TAB_COST_2);
-        case 3: return sWorld->getIntConfig(CONFIG_GUILD_BANK_TAB_COST_3);
-        case 4: return sWorld->getIntConfig(CONFIG_GUILD_BANK_TAB_COST_4);
-        case 5: return sWorld->getIntConfig(CONFIG_GUILD_BANK_TAB_COST_5);
-        default: return 0;
-    }
-}
-
 template <typename T, typename Use>
 void WithBankPacket(WorldPacket const& packet, Use&& use)
 {
@@ -882,23 +901,12 @@ void HandleSwapItems(Player* player, OpenBank& bank, WorldPacket const& packet)
         });
 }
 
-void HandleDepositMoney(Player* player, OpenBank& bank, WorldPacket const& packet)
+void RefuseDepositMoney(Player* player, WorldPacket const& packet)
 {
     WithBankPacket<WorldPackets::Guild::GuildBankDepositMoney>(packet,
-        [&](WorldPackets::Guild::GuildBankDepositMoney& deposit)
+        [&](WorldPackets::Guild::GuildBankDepositMoney&)
         {
-            if (deposit.Banker != bank.Vault || !deposit.Money || !player->HasEnoughMoney(deposit.Money))
-                return;
-
-            CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
-            player->ModifyMoney(-int32(deposit.Money));
-            player->SaveGoldToDB(trans);
-            bank.Money += deposit.Money;
-            StoreMoney(trans, bank);
-            CharacterDatabase.CommitTransaction(trans);
-
-            SendTabChanged(player, bank, 0);
-            LogBankEvent(bank, GUILD_BANK_LOG_DEPOSIT_MONEY, 0, player, deposit.Money, 0);
+            ChatHandler(player->GetSession()).SendSysMessage("This bank does not store gold.");
         });
 }
 
@@ -927,34 +935,14 @@ void HandleWithdrawMoney(Player* player, OpenBank& bank, WorldPacket const& pack
         });
 }
 
-void HandleBuyTab(Player* player, OpenBank& bank, WorldPacket const& packet)
+void RefuseBuyTab(Player* player, OpenBank const& bank, WorldPacket const& packet)
 {
     WithBankPacket<WorldPackets::Guild::GuildBankBuyTab>(packet,
-        [&](WorldPackets::Guild::GuildBankBuyTab& buy)
+        [&](WorldPackets::Guild::GuildBankBuyTab&)
         {
-            if (buy.Banker != bank.Vault || bank.Tabs >= BANK_TABS || uint8(buy.BankTab) != bank.Tabs)
-                return;
-
-            uint32 const price = TabPrice(bank.Tabs);
-            if (!price || !player->HasEnoughMoney(price))
-                return;
-
-            CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
-            player->ModifyMoney(-int32(price));
-            player->SaveGoldToDB(trans);
-            StoreTab(trans, bank, bank.Tabs);
-            CharacterDatabase.CommitTransaction(trans);
-            ++bank.Tabs;
-
-            SendBankData(player, bank, bank.OwnerKind == OWNER_REALM ? AscensionPersonalBank::REALM
-                                                                     : AscensionPersonalBank::PERSONAL,
-                         true);
-
-            LogBankEvent(bank, GUILD_BANK_LOG_WITHDRAW_MONEY, 0, player, price, 0);
-
-            LOG_INFO("coa",
-                     "Personal bank: {} bought tab {} ({} copper) as kind {} id {}",
-                     player->GetName(), bank.Tabs - 1, price, bank.OwnerKind, bank.OwnerId);
+            ChatHandler(player->GetSession()).SendSysMessage(bank.OwnerKind == OWNER_REALM
+                ? "Realm Bank tabs are unlocked with a Realm Bank Tab Voucher."
+                : "Personal Bank tabs are unlocked with a Personal Bank Tab Voucher.");
         });
 }
 
@@ -1073,7 +1061,7 @@ void HandleWithdrawAllowanceQuery(Player* player, OpenBank&, WorldPacket const& 
         [&](WorldPackets::Guild::GuildBankRemainingWithdrawMoneyQuery&)
         {
             WorldPackets::Guild::GuildBankRemainingWithdrawMoney result;
-            result.RemainingWithdrawMoney = std::numeric_limits<int32>::max();
+            result.RemainingWithdrawMoney = 0;
             player->GetSession()->SendPacket(result.Write());
         });
 }
@@ -1175,6 +1163,14 @@ void SendKindHint(Player* player, uint8 kind)
     player->GetSession()->SendPacket(&packet);
 }
 
+void ClearKindHint(Player* player)
+{
+    WorldPacket packet(SMSG_BANK_PERMISSIONS, 2);
+    packet << uint8(0);
+    packet << uint8(0);
+    player->GetSession()->SendPacket(&packet);
+}
+
 bool IsOpen(Player* player)
 {
     return player && openBanks.find(player->GetGUID().GetCounter()) != openBanks.end();
@@ -1245,13 +1241,13 @@ bool HandlePacket(Player* player, WorldPacket const& packet)
             HandleSwapItems(player, bank, packet);
             return true;
         case CMSG_GUILD_BANK_DEPOSIT_MONEY:
-            HandleDepositMoney(player, bank, packet);
+            RefuseDepositMoney(player, packet);
             return true;
         case CMSG_GUILD_BANK_WITHDRAW_MONEY:
             HandleWithdrawMoney(player, bank, packet);
             return true;
         case CMSG_GUILD_BANK_BUY_TAB:
-            HandleBuyTab(player, bank, packet);
+            RefuseBuyTab(player, bank, packet);
             return true;
         case CMSG_GUILD_BANK_UPDATE_TAB:
             HandleUpdateTab(player, bank, packet);
@@ -1295,10 +1291,76 @@ bool AddTab(Player* player, uint8 kind)
     CharacterDatabase.CommitTransaction(trans);
     return true;
 }
+
+uint32 RefundStoredMoney()
+{
+    QueryResult rows = CharacterDatabase.Query(
+        "SELECT b.owner_kind, b.owner_id, b.money, COALESCE(NULLIF(c.account, 0), c.deleteInfos_Account, 0) "
+        "FROM mod_ascension_bank_money b LEFT JOIN characters c ON b.owner_kind = {} AND c.guid = b.owner_id "
+        "WHERE b.money > 0", OWNER_CHARACTER);
+    if (!rows)
+        return 0;
+
+    uint32 refunded = 0;
+    do
+    {
+        Field* fields = rows->Fetch();
+        uint8 const ownerKind = fields[0].Get<uint8>();
+        uint64 const ownerId = fields[1].Get<uint64>();
+        uint64 const money = fields[2].Get<uint64>();
+        uint64 const account = ownerKind == OWNER_REALM ? ownerId : fields[3].Get<uint64>();
+        QueryResult recipient = account ? CharacterDatabase.Query(
+            "SELECT c.guid FROM characters c WHERE c.account = {} "
+            "AND NOT EXISTS (SELECT 1 FROM coa_character_challenge cc WHERE cc.guid = c.guid) "
+            "ORDER BY c.level DESC, c.logout_time DESC, c.guid ASC LIMIT 1",
+            account) : nullptr;
+        if (!recipient)
+        {
+            LOG_WARN("coa", "Bank gold kept for owner kind {} id {} ({} copper): no living character off a challenge",
+                ownerKind, ownerId, money);
+            continue;
+        }
+
+        ObjectGuid::LowType const guid = recipient->Fetch()[0].Get<uint32>();
+        char const* body = ownerKind == OWNER_REALM
+            ? "The Realm Bank no longer stores gold. Here is the gold that was in it."
+            : "The Personal Bank no longer stores gold. Here is the gold that was in it.";
+        uint32 const partLimit = RefundPartLimit(account);
+        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
+        for (uint64 left = money; left > 0;)
+        {
+            uint32 const part = uint32(std::min<uint64>(left, partLimit));
+            MailDraft("Bank gold returned", body)
+                .AddMoney(part)
+                .SendMailTo(trans, MailReceiver(ObjectAccessor::FindPlayerByLowGUID(guid), guid),
+                    MailSender(MAIL_NORMAL, 0, MAIL_STATIONERY_GM), MAIL_CHECK_MASK_NONE, 0, 365);
+            left -= part;
+        }
+        trans->Append("DELETE FROM mod_ascension_bank_money WHERE owner_kind = {} AND owner_id = {}",
+            ownerKind, ownerId);
+        CharacterDatabase.DirectCommitTransaction(trans);
+        LOG_INFO("coa", "Bank gold returned: owner kind {} id {}, {} copper mailed to character {}", ownerKind, ownerId,
+            money, guid);
+        ++refunded;
+    } while (rows->NextRow());
+    return refunded;
+}
 }
 
 namespace
 {
+class AscensionPersonalBankGoldRefund : public WorldScript
+{
+public:
+    AscensionPersonalBankGoldRefund() : WorldScript("AscensionPersonalBankGoldRefund", {WORLDHOOK_ON_STARTUP}) { }
+
+    void OnStartup() override
+    {
+        if (uint32 const refunded = AscensionPersonalBank::RefundStoredMoney())
+            LOG_INFO("coa", "Bank gold returned by mail for {} bank rows", refunded);
+    }
+};
+
 class AscensionPersonalBankPlayerScript : public PlayerScript
 {
 public:
@@ -1364,6 +1426,7 @@ public:
 
 void AddSC_AscensionPersonalBank()
 {
+    new AscensionPersonalBankGoldRefund();
     new AscensionPersonalBankPlayerScript();
     new item_ascension_bank_tab_voucher();
 }

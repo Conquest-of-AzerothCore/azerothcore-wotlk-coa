@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "name": "Stored bank gold of a trial account is mailed back in parts a trial character can take",
+  "contract": "Gold stored in mod_ascension_bank_money is returned by mail at world startup (AscensionPersonalBank::RefundStoredMoney, driven here by personal_bank_refund). Expected behaviour from the request: every copper comes back and can be taken from the mailbox. Player::ModifyMoney refuses any gain on a trial account (ACCOUNT_FLAG_TRIAL) that would leave the purse above Trial.MoneyCap, so a refund mail larger than the cap could never be taken by a trial character and would expire. With the shipped Trial.MoneyCap of 100000 copper, a trial account's mails therefore carry at most 100000 copper each. 'heir' is the only character of a trial account (trial_account, which sets the auth account flag and the session flag) at the trial level cap of 20, with an empty purse; its Realm Bank holds 250000 copper, which arrives as three mails (100000, 100000, 50000) instead of the single 250000 mail a non-trial account gets. heir takes a 100000 part from a mailbox with an empty purse; a following 50000 part is refused because the purse would pass the cap, which shows that the fixture session really is held to the trial cap.",
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -8949.95, "y": -132.49, "z": 83.53, "o": 0 },
+  "players": [
+    { "id": "heir", "race": 1, "class": 1, "level": 20, "trial_account": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 3000 },
+    { "action": "assert", "label": "SETUP: heir carries no gold", "actor": "heir", "metric": "carried_money", "equals": 0 },
+    { "action": "personal_bank_store_money", "label": "SETUP: the trial account's Realm Bank holds 25 gold, above Trial.MoneyCap", "actor": "heir", "bank_kind": "realm", "copper": 250000 },
+    { "action": "assert", "label": "SETUP: heir has no gold in its mail yet", "actor": "heir", "metric": "mail_money", "equals": 0 },
+    { "action": "snapshot", "label": "Remember heir's mail count", "actor": "heir", "metric": "mail_count", "save_as": "heir_mails" },
+    { "action": "personal_bank_refund", "label": "Return the stored bank gold by mail", "actor": "heir" },
+    { "action": "assert", "label": "DISCRIMINATING: the trial account's gold arrives as three mails of at most Trial.MoneyCap", "actor": "heir", "metric": "mail_count", "relative_to": "heir_mails", "equals": 3 },
+    { "action": "assert", "label": "The mails carry every stored copper", "actor": "heir", "metric": "mail_money", "equals": 250000 },
+    { "action": "assert", "label": "The Realm Bank gold row is gone", "actor": "heir", "metric": "personal_bank_money_row", "bank_kind": "realm", "equals": 0 },
+    { "action": "summon_gameobject", "label": "Place a mailbox beside heir", "actor": "heir", "entry": 142119 },
+    { "action": "client_packet", "label": "heir takes a 100000 copper part with an empty purse", "actor": "heir", "opcode": 581, "consumed": false, "fields": [ { "gameobject_guid": 142119 }, { "money_mail_id": 100000 } ] },
+    { "action": "assert", "label": "DISCRIMINATING: a trial character can take a full refund part", "actor": "heir", "metric": "carried_money", "equals": 100000, "within_ms": 2000 },
+    { "action": "client_packet", "label": "heir tries to take the 50000 copper part on top", "actor": "heir", "opcode": 581, "consumed": false, "fields": [ { "gameobject_guid": 142119 }, { "money_mail_id": 50000 } ] },
+    { "action": "wait", "label": "Give the refused take time to land", "ms": 1500 },
+    { "action": "assert", "label": "The trial cap holds the purse at 100000 copper", "actor": "heir", "metric": "carried_money", "equals": 100000 },
+    { "action": "assert", "label": "The refused part stays in the mailbox", "actor": "heir", "metric": "mail_money", "equals": 150000 }
+  ]
+}

@@ -1,7 +1,9 @@
+#include "../../../src/server/game/AI/CoreAI/BossControlRulesPolicy.h"
 #include "../../../src/server/game/Maps/DungeonModePolicy.h"
 #include "../../../src/server/game/Spells/DungeonSpellReach.h"
 #include <cassert>
 #include <cstdint>
+#include <vector>
 
 struct SpellRangeEntry
 {
@@ -51,6 +53,32 @@ static void CheckSpellReach()
     assert(range->RangeMin[RangeSlot(&caster, &hostile)] == 5 && range->Flags == corrected.Flags);
 }
 
+static void CheckBossControlRules()
+{
+    using namespace BossControl;
+    using namespace DungeonMode;
+
+    std::vector<Rules> const none;
+    assert(SelectRules(none, Normal).flags == RULE_SPARE_TANKS_AND_HEALERS);
+    assert(SelectRules(none, Manastorm).flags == RULE_SPARE_TANKS_AND_HEALERS);
+
+    std::vector<Rules> const arugal{{RULE_SPARE_EVERY_PLAYER, Manastorm}, {RULE_SPARE_LONE_PLAYER, Normal}};
+    assert(SelectRules(arugal, Normal).flags == RULE_SPARE_LONE_PLAYER);
+    assert(SelectRules(arugal, Manastorm).flags == RULE_SPARE_EVERY_PLAYER);
+    assert(SelectRules(arugal, Heroic).flags == 0);
+    assert(SelectRules(arugal, Mythic).flags == 0);
+
+    std::vector<Rules> const everyMode{{RULE_SPARE_TANKS_AND_HEALERS | RULE_SPARE_LONE_PLAYER, All}};
+    for (auto mode : {Normal, Heroic, Mythic, Manastorm})
+        assert(SelectRules(everyMode, mode).flags == (RULE_SPARE_TANKS_AND_HEALERS | RULE_SPARE_LONE_PLAYER));
+
+    assert(!OverlapsAny(arugal, Heroic));
+    assert(!OverlapsAny(arugal, Heroic | Mythic));
+    assert(OverlapsAny(arugal, Normal | Heroic));
+    assert(OverlapsAny(arugal, All));
+    assert(!OverlapsAny(none, All));
+}
+
 int main()
 {
     using namespace DungeonMode;
@@ -88,5 +116,6 @@ int main()
     assert(!IsValid(0x1F));
     assert(!IsValid(256));
     CheckSpellReach();
+    CheckBossControlRules();
     return 0;
 }

@@ -178,8 +178,7 @@ class aura_ascension_xoroth_event : public AuraScript
             Gain(player, 1);
             break;
         case 800997:
-            if (player->HasAura(524922))
-                player->EnergizeBySpell(player, 524922, Amount(524922), POWER_RAGE);
+            Cast(player, player, 521226);
             Blood(player);
             break;
         case 801065:

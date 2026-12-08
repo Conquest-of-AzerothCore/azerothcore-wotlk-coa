@@ -33,3 +33,22 @@ removes it, and removes `clear_auras` before every strike (precondition fixtures
   minimum, an interval keeping the other chance); an entry above `residual` is refused. `expiry_trials` per part
   read `lockout_aura` at `lockout_ms - expiry_margin_ms` and `lockout_ms + expiry_margin_ms` after the priming
   strike: on every primed trial it is held, then gone. Labels `<suffix>` and `<suffix>_expiry`.
+
+Fixtures for a strike with diminishing returns on a player (ADR 1647, provisional), both optional booleans, absent by
+default:
+
+- `clear_diminishing`: after the aura removals of every trial (and at the end of each arm) the harness
+  `clear_diminishing` step clears the caster's diminishing returns (`Unit::ClearDiminishings`), so every strike lands
+  at full duration instead of a diminished one or immunity. It lifts the added mode's need for a strike without a
+  diminishing returns group.
+- `return_to_striker`: after those removals the caster is moved back onto the striker (`relocate_to_creature` of the
+  striker's entry 36), so a fear or horror that made it flee does not carry it out of the strike's range over the
+  trials.
+
+The contract states both. Barbarian: 706352 (fear Fear 6215, horror Death Coil 47860, p 0.0399, a 0.25, 20 parts each).
+
+`treatment_auras` (ADR 1628, any mode): a list of `[spell, stacks]` pairs set on the caster before every strike
+after the learn (treatment and low-health trials, every lockout trial), after the cleared auras; the control strikes
+without them. It holds the auras a real cast leaves on the caster when the resist comes from a cast aura rather than
+a passive (Runic Tattoos: Air 802630, whose aura exists only after the tattoo is cast). A held aura cannot be the
+strike spell or a cleared aura. Without the key the scenario is unchanged.

@@ -441,11 +441,6 @@
       "spell": 801915
     },
     {
-      "action": "learn",
-      "actor": "pyro",
-      "spell": 802174
-    },
-    {
       "action": "set_aura",
       "label": "One Ember for Explode",
       "actor": "pyro",
@@ -548,6 +543,11 @@
       "spell": 801915,
       "target": "dummy",
       "min": 1
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 520937
     },
     {
       "action": "set_aura",

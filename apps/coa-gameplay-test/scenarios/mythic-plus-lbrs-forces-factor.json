@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Mythic+ Lower Blackrock Spire kills count 5% more",
+  "contract": "Lower Blackrock Spire (lfg 2032) asks for 346 forces and has enough trash that kills are not scaled up (x1.00). MythicPlus.Forces.WingFactor gives the wing a factor of 1.05 by default, so each kill counts 5% more. .mythic wings lists every wing with the factor a run there gets.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".mythic wings"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wing list names Lower Blackrock Spire",
+      "actor": "hero",
+      "metric": "system_message_contains",
+      "text": "WING 2032 ",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the line for Lower Blackrock Spire",
+      "actor": "hero",
+      "metric": "system_message_contains",
+      "text": "Lower Blackrock Spire map 229: forces",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Lower Blackrock Spire kills count x1.05",
+      "actor": "hero",
+      "metric": "system_message_contains",
+      "text": "of 346 (x1.05)",
+      "min": 1
+    }
+  ]
+}

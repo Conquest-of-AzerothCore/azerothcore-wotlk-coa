@@ -34,6 +34,8 @@ pass made are ADRs 1500 to 1534 there (provisional numbers 1471 to 1505 until th
 | [0023](0023-mounted-champion-warsteed-cooldown-applied-by-knight-code.md) | Mounted Champion's Warsteed cooldown is applied by the Knight's code | accepted (owner Q-kx-10 b, 2026-12-03; mentor M-12 A8) |
 | [0024](0024-inferno-blast-reads-burning-through-a-class-17-engine-condition.md) | Inferno Blast reads Burning through a class-17 engine condition | accepted (owner ruling Q-kx-2 a, 2026-12-03; mentor M-12-A2) |
 | [0025](0025-burning-rage-is-usable-under-gouge-type-effects.md) | Burning Rage is usable under Gouge-type effects | accepted (owner ruling Q-kx-6 b, 2026-12-03; mentor M-12-A6) |
+| [0026](0026-greater-imp-scaling-owner-ratios.md) | Greater Imp Scaling uses provisional owner stat ratios | accepted, provisional values (owner ruling, 2026-12-08) |
+| [0027](0027-skulltaker-demonfire-scaling-follows-dbc-and-live-logs.md) | Skulltaker Demonfire scaling follows Spell.dbc 500906 and post-June 2026 live logs | accepted (live combat logs and DBC, 2026-12-08) |
 
 ## Count of record
 

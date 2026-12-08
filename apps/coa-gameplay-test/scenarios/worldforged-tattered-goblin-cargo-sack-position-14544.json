@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Tattered Goblin Cargo Sack hangs at the crashed zeppelin in Stranglethorn Vale (#14544)",
+  "contract": "#14544 reported the Tattered Goblin Cargo Sack pickup (gameobject entry 97131, guid 6941095) for the Sky Shot Cloak in the wrong place. 2026_09_23_05 moved the hanging bag 23.3 yd onto a single-record pin with its origin on the terrain (41.007), so the bag was buried and the rope hung in the air. rev_20261207_14544 restores the first-pass observed spot hanging at the crashed zeppelin (-11720.2, 218.934, 47.007). The model hangs from its origin, so the origin is meant to stand well above the ground. Expected: the bag hangs there, within reach, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -11721.0,
+    "y": 221.0,
+    "z": 41.3,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 35
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 97131,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the bag hangs at the zeppelin instead of 23.3 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -11720.2,
+      "y": 218.934,
+      "z": 47.007,
+      "max": 0.3,
+      "guid": 6941095,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: its origin hangs above the ground instead of on it",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": 5.0,
+      "max": 6.5,
+      "guid": 6941095,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941095,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 97131
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

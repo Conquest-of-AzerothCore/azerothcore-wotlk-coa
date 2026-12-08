@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "name": "Starcaller Aspect of the Goddess picks the five lowest-health players out of six (#15195)",
+  "contract": [
+    "#15195 companion: with more players than Aspect of the Goddess heal slots, 801401 (MaxAffectedTargets 5) goes to",
+    "the players with the lowest health percentage. A raid of six players stands within 801401's 20 yd radius of a",
+    "dummy holding one Scattered Star: warriors w1-w5 at 100, 300, 500, 700 and 900 health (same class and level, so",
+    "the order of their percentages is the order of these values) and the Starcaller at full health, 10 yd from the",
+    "dummy. w1 stands 18 yd from the dummy, the others 2-4 yd. Moonflow 575038 in Lunar Eclipse consumes the star",
+    "(setup copied from the conformance goddess_cap case). Expected with Tear Drops learned: w1-w5 carry 801401's",
+    "healing-taken aura and the Starcaller does not. Highest health first would heal the Starcaller and leave w1 out;",
+    "the old nearest-five rule within 15 yd would also leave w1 out. The pet case stays in",
+    "starcaller-aspect-goddess-tear-drops-targets-15195."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "star",
+      "race": 1,
+      "class": 26,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "w1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w5",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "star",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "star",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "star",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "star",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "star",
+      "skill": 91,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "star",
+      "skill": 92,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "star",
+      "skill": 93,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "star",
+      "skill": 502,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "star",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "relocate",
+      "actor": "w1",
+      "dx": 10,
+      "dy": 18
+    },
+    {
+      "action": "relocate",
+      "actor": "w2",
+      "dx": 10,
+      "dy": 2
+    },
+    {
+      "action": "relocate",
+      "actor": "w3",
+      "dx": 10,
+      "dy": -2
+    },
+    {
+      "action": "relocate",
+      "actor": "w4",
+      "dx": 10,
+      "dy": 4
+    },
+    {
+      "action": "relocate",
+      "actor": "w5",
+      "dx": 10,
+      "dy": -4
+    },
+    {
+      "action": "group",
+      "actor": "star",
+      "target": "w1",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "star",
+      "target": "w2"
+    },
+    {
+      "action": "group",
+      "actor": "star",
+      "target": "w3"
+    },
+    {
+      "action": "group",
+      "actor": "star",
+      "target": "w4"
+    },
+    {
+      "action": "group",
+      "actor": "star",
+      "target": "w5"
+    },
+    {
+      "action": "set_health",
+      "actor": "w1",
+      "value": 100
+    },
+    {
+      "action": "set_health",
+      "actor": "w2",
+      "value": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "w3",
+      "value": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "w4",
+      "value": 700
+    },
+    {
+      "action": "set_health",
+      "actor": "w5",
+      "value": 900
+    },
+    {
+      "action": "select",
+      "actor": "star",
+      "target": "dummy"
+    },
+    {
+      "action": "learn",
+      "actor": "star",
+      "spell": 41394
+    },
+    {
+      "action": "learn",
+      "actor": "star",
+      "spell": 802203
+    },
+    {
+      "action": "learn",
+      "actor": "star",
+      "spell": 800386
+    },
+    {
+      "action": "learn",
+      "actor": "star",
+      "spell": 575038
+    },
+    {
+      "action": "learn",
+      "actor": "star",
+      "spell": 560896
+    },
+    {
+      "action": "set_aura",
+      "actor": "star",
+      "spell": 804378,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "star"
+    },
+    {
+      "action": "set_aura",
+      "actor": "star",
+      "spell": 802985,
+      "stacks": 4,
+      "target": "star",
+      "caster": "star"
+    },
+    {
+      "action": "cast",
+      "actor": "star",
+      "spell": 41394,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "star",
+      "spell": 802203,
+      "target": "star"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "star",
+      "spell": 704519,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "star",
+      "spell": 800386,
+      "target": "star"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "star",
+      "spell": 575038
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Aspect of the Goddess is active",
+      "actor": "star",
+      "metric": "aura",
+      "spell": 802203,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Starcaller is at full health",
+      "actor": "star",
+      "metric": "health_pct",
+      "equals": 100
+    },
+    {
+      "action": "cast",
+      "actor": "star",
+      "spell": 575038,
+      "target": "star"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: w1, lowest health and 18 yd from the enemy, is healed",
+      "actor": "w1",
+      "metric": "aura",
+      "spell": 801401,
+      "caster": "star",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w2 is healed",
+      "actor": "w2",
+      "metric": "aura",
+      "spell": 801401,
+      "caster": "star",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w3 is healed",
+      "actor": "w3",
+      "metric": "aura",
+      "spell": 801401,
+      "caster": "star",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w4 is healed",
+      "actor": "w4",
+      "metric": "aura",
+      "spell": 801401,
+      "caster": "star",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w5 is healed",
+      "actor": "w5",
+      "metric": "aura",
+      "spell": 801401,
+      "caster": "star",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the full-health Starcaller is the sixth player and is left out",
+      "actor": "star",
+      "metric": "aura",
+      "spell": 801401,
+      "caster": "star",
+      "equals": 0
+    }
+  ]
+}

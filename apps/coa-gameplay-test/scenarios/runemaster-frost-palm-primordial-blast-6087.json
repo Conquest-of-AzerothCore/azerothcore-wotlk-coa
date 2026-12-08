@@ -9,7 +9,8 @@
     "Primordial Blast 800732 is a normal direct magic probe. Reset its 8-second cooldown and restore caster mana",
     "before each separate hit to isolate the one-use Sigil behavior.",
     "The 30 percent payload floors its magnitude to whole points. A triggering hit of at least 100 limits",
-    "the ratio error to less than 0.01; the percentage assertion includes only that integer-rounding interval."
+    "the ratio error to less than 0.01; the percentage assertion includes only that integer-rounding interval.",
+    "Spell penetration 823764 removes the monster resistance roll."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -26,6 +27,8 @@
       "action": "wait",
       "ms": 3000
     },
+    {"action": "set_aura", "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "rm", "spell": 823764, "stacks": 1},
     {
       "action": "learn",
       "actor": "rm",

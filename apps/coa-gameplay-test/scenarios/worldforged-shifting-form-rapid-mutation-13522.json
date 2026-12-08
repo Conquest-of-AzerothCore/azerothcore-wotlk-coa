@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "name": "Shifting Form's Rapid Mutation applies a random Mutation every tick (#13522)",
+  "contract": [
+    "Tooltip 201035 Rapid Mutation: Undergo Rapid Mutation, sprouting new traits every $t1 second. Lasts $d.",
+    "201035 triggers 201036 every 1000 ms for 30 s; 201036 is Ascension effect 184 (trigger random spell), which the",
+    "core leaves as EffectNULL, so the trinket showed its aura and applied nothing (#13522, #14373). The pool is the",
+    "seven Spell.dbc records 201037-201043 named 'Mutation: ...' (tier spells 312261/316261/320261 point at the first",
+    "member of their own seven: 312262, 316262, 320262). No source gives weights, so the pick is uniform.",
+    "Expected: a Mutation lands within one tick of use; after 12 ticks at least two different Mutations are active",
+    "(all twelve picking the same one has probability 7 * (1/7)^12, about 5e-10); the tier tick 312261 draws from",
+    "312262-312268."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the character settle",
+      "ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 515376
+    },
+    {
+      "action": "equip",
+      "label": "Wear Shifting Form",
+      "actor": "p",
+      "item": 515376,
+      "slot": 12
+    },
+    {
+      "action": "reset_cooldown",
+      "label": "Clear the 30 s equip cooldown of an on-use trinket",
+      "actor": "p",
+      "spell": 201035
+    },
+    {
+      "action": "use_item",
+      "label": "Use Shifting Form",
+      "actor": "p",
+      "item": 515376,
+      "spell": 201035
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rapid Mutation is active",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201035,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a Mutation lands within one tick",
+      "actor": "p",
+      "metric": "carried_aura_count",
+      "spells": [201037, 201038, 201039, 201040, 201041, 201042, 201043],
+      "caster": "p",
+      "min": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "wait",
+      "label": "Let twelve ticks pass",
+      "ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "Rapid Mutation keeps ticking",
+      "actor": "p",
+      "metric": "spell_cast_count",
+      "spell": 201036,
+      "min": 12
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the ticks draw more than one Mutation",
+      "actor": "p",
+      "metric": "carried_aura_count",
+      "spells": [201037, 201038, 201039, 201040, 201041, 201042, 201043],
+      "caster": "p",
+      "min": 2,
+      "max": 7
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 312260
+    },
+    {
+      "action": "reset_cooldown",
+      "label": "Clear the category cooldown shared with the trinket",
+      "actor": "p",
+      "spell": 312260
+    },
+    {
+      "action": "cast",
+      "label": "Tier Rapid Mutation",
+      "actor": "p",
+      "spell": 312260
+    },
+    {
+      "action": "assert",
+      "label": "the tier tick draws from its own pool",
+      "actor": "p",
+      "metric": "carried_aura_count",
+      "spells": [312262, 312263, 312264, 312265, 312266, 312267, 312268],
+      "caster": "p",
+      "min": 1,
+      "within_ms": 2500
+    }
+  ]
+}

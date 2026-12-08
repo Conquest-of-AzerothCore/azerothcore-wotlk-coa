@@ -53,6 +53,18 @@ class UseGameObjectAfterTests(unittest.TestCase):
             behaviour_scenario(load_fixture_class_file(23), cauldron_entry(
                 use_gameobject_after={'entry': 129364, 'uses': 1, 'gap_ms': 300, 'user': 'dummy'}))
 
+    def test_an_ally_player_of_another_class_uses_the_object_of_the_caster(self):
+        entry = cauldron_entry(target='ally', measure_actor='ally', ally_player={'class': 8, 'power': 0},
+                               use_gameobject_after={'entry': 129364, 'uses': 1, 'gap_ms': 300, 'user': 'ally'})
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23), entry)
+        run.validate(scenario)
+        self.assertEqual([player.get('class') for player in scenario['players'] if player['id'] == 'ally'], [8])
+        used = [step for step in scenario['steps'] if step['action'] == 'use_gameobject']
+        self.assertEqual([(step['actor'], step.get('owner')) for step in used], [('ally', 'caster')])
+        cast = next(index for index, step in enumerate(scenario['steps'])
+                    if step['action'] == 'cast' and step['spell'] == 807908)
+        self.assertLess(cast, scenario['steps'].index(used[0]))
+
     def test_the_gameobject_reads_have_evidence_rows(self):
         self.assertEqual(metric_evidence()['owned_gameobject_count'], 'event')
         self.assertEqual(metric_evidence()['gameobject_remaining_ms'], 'state')

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[3]
 SHARED_DEFINES = ROOT / 'src/server/shared/SharedDefines.h'
 LIVE_BASELINE_HEADER = ROOT / 'src/server/coa/AscensionLiveBaselineData.h'
 
-CLASS_TITLE_LINE = re.compile(r'^\s*CLASS_\w+\s*=\s*(\d+),\s*//\s*TITLE\s+(.+?)\s*$', re.MULTILINE)
+CLASS_TITLE_LINE = re.compile(r'^\s*CLASS_\w+\s*=\s*(\d+),?\s*//\s*TITLE\s+(.+?)\s*$', re.MULTILINE)
 PROFICIENCIES_ARRAY = re.compile(r'\bProficiencies\s*=\s*\{\{(.*?)\}\};', re.S)
 PROFICIENCY_ROW = re.compile(r'\{\s*(\d+),\s*(\d+),\s*(\d+)\s*\}')
 

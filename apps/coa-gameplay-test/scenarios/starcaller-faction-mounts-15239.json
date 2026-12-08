@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "name": "Starcaller level-40 mount follows faction: Saber for Alliance, Kodo for Horde (#15239)",
+  "contract": [
+    "#15239: a level-43 Starcaller has no Huntress Saber. SkillLineAbility.dbc row 20077 gave Saber 524643",
+    "race mask 1544 (Night Elf, Draenei, Blood Elf) and row 24763 gave Moonchaser Kodo 525075 mask 32 (Tauren),",
+    "so a Human never saw the Saber at the class trainer and no Horde race but Tauren had a mount. The owner's",
+    "rule of 2026-12-08: Saber for every Alliance race (mask 1101), Kodo for every Horde race (mask 690), both",
+    "level 40 from trainer 900026 and the Book of Ascension. CoA.AutoProgression = 0, so the spells are bought.",
+    "A Human must see the Saber and not the Kodo at the class trainer (Oko'une 50285) and in the Book, and buy",
+    "the Saber; a Tauren must see the Kodo and not the Saber, buy the Kodo and be refused the Saber; a Blood Elf",
+    "must see the Kodo and not the Saber. A Blood Elf who already holds the Saber loses it when native level",
+    "reconciliation runs, while the Human keeps it."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "human", "race": 1, "class": 26, "level": 40 },
+    { "id": "tauren", "race": 6, "class": 26, "level": 40 },
+    { "id": "belf", "race": 10, "class": 26, "level": 40 }
+  ],
+  "creatures": [
+    { "id": "trainer_h", "owner": "human", "entry": 50285, "distance": 2, "faction": 35 },
+    { "id": "trainer_t", "owner": "tauren", "entry": 50285, "distance": 2, "faction": 35 },
+    { "id": "trainer_b", "owner": "belf", "entry": 50285, "distance": 2, "faction": 35 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 4000, "label": "Let login and level scaling settle" },
+    { "action": "money", "actor": "human", "copper": 1000000 },
+    { "action": "money", "actor": "tauren", "copper": 1000000 },
+    { "action": "money", "actor": "belf", "copper": 1000000 },
+
+    { "action": "gossip_hello", "actor": "human", "target": "trainer_h" },
+    { "action": "gossip_select", "actor": "human", "option": 0, "label": "open the class training window" },
+    { "action": "assert", "actor": "human", "metric": "trainer_window_state", "spell": 524643, "equals": 0, "label": "the trainer offers the Saber to a Human" },
+    { "action": "assert", "actor": "human", "metric": "trainer_window_state", "spell": 525075, "equals": -1, "label": "the trainer leaves the Kodo out for a Human" },
+    { "action": "gossip_hello", "actor": "tauren", "target": "trainer_t" },
+    { "action": "gossip_select", "actor": "tauren", "option": 0, "label": "open the class training window" },
+    { "action": "assert", "actor": "tauren", "metric": "trainer_window_state", "spell": 525075, "equals": 0, "label": "the trainer offers the Kodo to a Tauren" },
+    { "action": "assert", "actor": "tauren", "metric": "trainer_window_state", "spell": 524643, "equals": -1, "label": "the trainer leaves the Saber out for a Tauren" },
+    { "action": "gossip_hello", "actor": "belf", "target": "trainer_b" },
+    { "action": "gossip_select", "actor": "belf", "option": 0, "label": "open the class training window" },
+    { "action": "assert", "actor": "belf", "metric": "trainer_window_state", "spell": 525075, "equals": 0, "label": "the trainer offers the Kodo to a Blood Elf" },
+    { "action": "assert", "actor": "belf", "metric": "trainer_window_state", "spell": 524643, "equals": -1, "label": "the trainer leaves the Saber out for a Blood Elf" },
+
+    { "action": "learn", "actor": "human", "spell": 97930, "label": "learn the book companion spell" },
+    { "action": "cast", "actor": "human", "spell": 97930, "label": "summon the book" },
+    { "action": "assert", "actor": "human", "metric": "owned_creature_count", "entry": 75115, "equals": 1, "within_ms": 5000, "label": "the Human's book is out" },
+    { "action": "gossip_hello", "actor": "human", "label": "open the book" },
+    { "action": "assert", "actor": "human", "metric": "spellbook_offers_spell", "spell": 524643, "equals": 1, "label": "the book offers the Saber to a Human" },
+    { "action": "assert", "actor": "human", "metric": "spellbook_offers_spell", "spell": 525075, "equals": 0, "label": "the book does not offer the Kodo to a Human" },
+    { "action": "trainer_buy", "actor": "human", "spell": 524643, "label": "buy Huntress Saber" },
+    { "action": "assert", "actor": "human", "metric": "spellbook_buy_succeeded", "spell": 524643, "equals": 1, "label": "the Saber purchase was granted" },
+    { "action": "assert", "actor": "human", "metric": "knows_spell", "spell": 524643, "equals": 1, "label": "the Human knows the Saber" },
+
+    { "action": "learn", "actor": "tauren", "spell": 97930, "label": "learn the book companion spell" },
+    { "action": "cast", "actor": "tauren", "spell": 97930, "label": "summon the book" },
+    { "action": "assert", "actor": "tauren", "metric": "owned_creature_count", "entry": 75115, "equals": 1, "within_ms": 5000, "label": "the Tauren's book is out" },
+    { "action": "gossip_hello", "actor": "tauren", "label": "open the book" },
+    { "action": "assert", "actor": "tauren", "metric": "spellbook_offers_spell", "spell": 525075, "equals": 1, "label": "the book offers the Kodo to a Tauren" },
+    { "action": "assert", "actor": "tauren", "metric": "spellbook_offers_spell", "spell": 524643, "equals": 0, "label": "the book does not offer the Saber to a Tauren" },
+    { "action": "trainer_buy", "actor": "tauren", "spell": 525075, "label": "buy Moonchaser Kodo" },
+    { "action": "assert", "actor": "tauren", "metric": "spellbook_buy_succeeded", "spell": 525075, "equals": 1, "label": "the Kodo purchase was granted" },
+    { "action": "assert", "actor": "tauren", "metric": "knows_spell", "spell": 525075, "equals": 1, "label": "the Tauren knows the Kodo" },
+    { "action": "trainer_buy", "actor": "tauren", "spell": 524643, "label": "try to buy the Saber anyway" },
+    { "action": "assert", "actor": "tauren", "metric": "spellbook_buy_failed", "spell": 524643, "equals": 1, "label": "the Saber purchase is refused" },
+    { "action": "assert", "actor": "tauren", "metric": "knows_spell", "spell": 524643, "equals": 0, "label": "the Tauren does not learn the Saber" },
+
+    { "action": "learn", "actor": "belf", "spell": 97930, "label": "learn the book companion spell" },
+    { "action": "cast", "actor": "belf", "spell": 97930, "label": "summon the book" },
+    { "action": "assert", "actor": "belf", "metric": "owned_creature_count", "entry": 75115, "equals": 1, "within_ms": 5000, "label": "the Blood Elf's book is out" },
+    { "action": "gossip_hello", "actor": "belf", "label": "open the book" },
+    { "action": "assert", "actor": "belf", "metric": "spellbook_offers_spell", "spell": 525075, "equals": 1, "label": "the book offers the Kodo to a Blood Elf" },
+    { "action": "assert", "actor": "belf", "metric": "spellbook_offers_spell", "spell": 524643, "equals": 0, "label": "the book does not offer the Saber to a Blood Elf" },
+
+    { "action": "learn", "actor": "belf", "spell": 524643, "label": "Fixture models a Saber the Blood Elf held before the faction rule" },
+    { "action": "assert", "actor": "belf", "metric": "knows_spell", "spell": 524643, "equals": 1, "label": "SETUP: the Blood Elf holds the Saber" },
+    { "action": "set_level", "actor": "human", "value": 41 },
+    { "action": "set_level", "actor": "belf", "value": 41 },
+    { "action": "assert", "actor": "belf", "metric": "knows_spell", "spell": 524643, "equals": 0, "label": "native level reconciliation removes the Saber from the Blood Elf" },
+    { "action": "assert", "actor": "human", "metric": "knows_spell", "spell": 524643, "equals": 1, "label": "Control: the Human keeps the Saber" }
+  ]
+}

@@ -20,6 +20,40 @@ constexpr uint32 StarfireBarrageFlurryVisual = 993772;
 constexpr uint32 StarfireBarrageFlurryShots = 7;
 constexpr uint32 StarfireBarrageFlurryMs = 1000;
 constexpr uint32 selected[] ={800386, 680821, 503780, 561046, 801243, 707425, 504630, 504631, 680713, 802681, 572319};
+constexpr uint32 HaltSilence = 807722;
+constexpr uint8 HaltLandingChecks = 20;
+
+class HaltSilenceEvent final : public BasicEvent
+{
+public:
+    HaltSilenceEvent(Player* player, uint8 checksLeft) : _player(player), _checksLeft(checksLeft) { }
+
+    bool Execute(uint64, uint32) override
+    {
+        if (!_player->IsInWorld() || !_player->IsAlive())
+            return true;
+        if (_player->IsBeingTeleportedNear() && _checksLeft > 0)
+        {
+            _player->m_Events.AddEventAtOffset(new HaltSilenceEvent(_player, _checksLeft - 1), 100ms);
+            return true;
+        }
+        Cast(_player, _player, HaltSilence);
+        return true;
+    }
+
+private:
+    Player* _player;
+    uint8 _checksLeft;
+};
+
+void SilenceAtHaltLanding(Player* player)
+{
+    if (player->IsBeingTeleportedNear())
+        player->m_Events.AddEventAtOffset(new HaltSilenceEvent(player, HaltLandingChecks), 100ms);
+    else
+        Cast(player, player, HaltSilence);
+}
+
 bool IsLunarEclipseActivation(Spell const* spell)
 {
     constexpr uint32 allowedFlags = TRIGGERED_IGNORE_CAST_IN_PROGRESS | TRIGGERED_CAST_DIRECTLY;
@@ -353,13 +387,11 @@ class starcaller_spells : public AllSpellScript
                         break;
                 }
         }
-        if (healing)
-        {
-            if (Any(info, {801990, 574328}) && (player->HasAura(800504) || player->HasAura(803554)))
-                Cast(player, target, 574154);
-            if (Any(info, {801990, 574328}) && player->HasAura(300237))
-                Copy(player, target, 524703, healing / 10);
-        }
+        if (spell->GetScriptHealingIncludingOverheal() && Any(info, {801990, 574328}) &&
+            (player->HasAura(800504) || player->HasAura(803554)))
+            Cast(player, target, 574154);
+        if (healing && Any(info, {801990, 574328}) && player->HasAura(300237))
+            Copy(player, target, 524703, healing / 10);
         if (spell->GetScriptHealingIncludingOverheal() && critical && Any(info, {575030, 801987}) &&
             player->HasAura(704725))
             Cast(player, target, 574154);
@@ -417,7 +449,7 @@ class starcaller_spells : public AllSpellScript
                 Reduce(player, 801987, INT32_MAX);
         }
         if (id == 807741)
-            Cast(player, player, 807722);
+            SilenceAtHaltLanding(player);
         if (id == 680822)
         {
             Unit* target = spell->m_targets.GetUnitTarget();

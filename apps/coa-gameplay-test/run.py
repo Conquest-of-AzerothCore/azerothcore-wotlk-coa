@@ -83,8 +83,8 @@ SPELL_HEAL_METRICS = {'spell_heal_count', 'spell_heal_total', 'spell_heal_min', 
 SPELL_EXTREMUM_METRICS = {'spell_damage_min', 'spell_damage_max', 'spell_heal_min', 'spell_heal_max'}
 METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS | {
     'spell_power_cost', 'position_o', 'avoidance_samples', 'spell_effect_kind', 'spell_effect_misc', 'movie_exists',
-    'item_random_property', 'item_suffix_factor', 'item_enchantment', 'item_guid', 'item_soulbound', 'item_duration',
-    'vanity_owned',
+    'item_random_property', 'item_suffix_factor', 'item_enchantment', 'item_enchantment_duration', 'item_guid',
+    'item_soulbound', 'item_duration', 'vanity_owned',
     'mana_regen', 'mana_regen_interrupted', 'resting', 'track_creature_type', 'free_for_all_pvp', 'pvp_flagged',
     'sent_mana_regen', 'sent_mana_regen_interrupted',
     'moving', 'spline_remaining_ms', 'spline_speed', 'water_walk', 'in_water', 'terrain_in_water', 'ground_height',
@@ -131,11 +131,12 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'pool_variant_count', 'pool_retired_item_count', 'pool_row_count', 'pool_item_present',
     'cache_token_count', 'cache_token_stage', 'cache_token_present',
     'free_inventory_slots', 'mail_count', 'mail_item_count', 'mail_has_item', 'chat_log_rows', 'chat_log_dropped',
-    'economy_log_rows', 'economy_log_queued',
+    'economy_log_rows', 'economy_log_queued', 'mail_money', 'mail_min_expire_days',
     'account_character_count', 'account_other_item_count', 'account_other_bank_item_count',
+    'personal_bank_money', 'personal_bank_money_row', 'personal_bank_tab_rows',
     'account_other_mail_count', 'account_other_foreign_mail_count', 'account_other_at_login_flag',
     'mail_pool_item_count', 'notifications', 'notification_contains',
-    'bank_bag_slots', 'bank_shows', 'guild_bank_tabs',
+    'bank_bag_slots', 'bank_shows', 'bank_item_count', 'guild_bank_tabs',
     'system_messages',
     'system_message_contains', 'whispers_received', 'whisper_contains', 'challenge_start_responses',
     'challenge_start_code',
@@ -322,7 +323,7 @@ METRIC_FIELDS = {'actor', 'metric', 'notice', 'spell', 'power', 'field', 'mask',
                  'economy_item_of',
                   'guid', 'spawn_type', 'tolerance', 'map', 'z', 'glancing', 'blocked', 'resisted', 'victim_state',
                   'school_mask', 'rolls', 'stacks', 'target_entry', 'owned_entry', 'triggered', 'cumulative',
-                  'block_kind'} \
+                  'block_kind', 'bank_kind', 'owner_id'} \
     | TIMELINE_FIELDS | EVENT_TIME_FIELDS
 ACTIONS = {
     'stop_attack': ({'actor'}, {'actor'}),
@@ -333,7 +334,8 @@ ACTIONS = {
     'fall': ({'actor', 'height'}, {'actor', 'height'}),
     'level_scaling_packet': ({'actor', 'value'}, {'actor', 'value'}),
     'client_packet': ({'actor', 'opcode'},
-                      {'actor', 'opcode', 'fields', 'consumed', 'early', 'cast_before', 'pet_loading_before'}),
+                      {'actor', 'opcode', 'fields', 'consumed', 'early', 'cast_before', 'pet_loading_before',
+                       'process_queued'}),
     'discover_taxi_node': ({'actor', 'entry'}, {'actor', 'entry'}),
     'specialization': ({'actor', 'id'}, {'actor', 'id', 'entries', 'refused'}),
     'advancement_rank': ({'actor', 'entry', 'rank'}, {'actor', 'entry', 'rank', 'refused'}),
@@ -402,6 +404,10 @@ ACTIONS = {
     'gossip_hello': ({'actor'}, {'actor', 'target', 'entry'}),
     'banker_activate': ({'actor'}, {'actor', 'target', 'owner', 'entry'}),
     'personal_bank_open': ({'actor', 'entry'}, {'actor', 'entry'}),
+    'personal_bank_deposit_money': ({'actor', 'entry', 'copper'}, {'actor', 'entry', 'copper'}),
+    'personal_bank_buy_tab': ({'actor', 'entry', 'tab'}, {'actor', 'entry', 'tab'}),
+    'personal_bank_store_money': ({'actor', 'bank_kind', 'copper'}, {'actor', 'bank_kind', 'copper', 'owner_id'}),
+    'personal_bank_refund': ({'actor'}, {'actor'}),
     'personal_bank_swap': ({'actor', 'entry', 'direction'},
                            {'actor', 'entry', 'direction', 'item', 'slot', 'count', 'inventory_slot'}),
     'binder_activate': ({'actor'}, {'actor', 'target', 'owner', 'entry'}),
@@ -422,6 +428,7 @@ ACTIONS = {
     'collect_loot': ({'actor'}, {'actor'}),
     'close_loot': ({'actor'}, {'actor'}),
     'set_money': ({'actor', 'value'}, {'actor', 'value'}),
+    'set_honor': ({'actor', 'value'}, {'actor', 'value'}),
     'add_at_login_flag': ({'actor', 'id'}, {'actor', 'id'}),
     'set_player_setting': ({'actor', 'source', 'index', 'value'}, {'actor', 'source', 'index', 'value'}),
     'set_phase': ({'actor'}, {'actor', 'value'}),
@@ -441,6 +448,7 @@ ACTIONS = {
     'loot_slot': ({'actor'}, {'actor', 'slot', 'item'}),
     'loot_money': ({'actor'}, {'actor'}),
     'loot_roll': ({'actor', 'item', 'vote'}, {'actor', 'item', 'vote'}),
+    'start_group_loot': ({'actor', 'target', 'item'}, {'actor', 'target', 'item'}),
     'master_loot_give': ({'actor', 'item', 'target'}, {'actor', 'item', 'target'}),
     'send_mail': ({'actor', 'target'}, {'actor', 'target'}),
     'prepare_quest': ({'actor', 'quest'}, {'actor', 'quest', 'complete'}),
@@ -472,6 +480,7 @@ ACTIONS = {
     'set_combat_avoidance': ({'actor'}, {'actor', 'target', 'dodge', 'parry', 'block', 'rejected'}),
     'reset_cooldown': ({'actor', 'spell'}, {'actor', 'spell'}),
     'restore_charges': ({'actor', 'spell'}, {'actor', 'spell'}),
+    'clear_diminishing': ({'actor'}, {'actor', 'target'}),
     'set_power': ({'actor', 'value'}, {'actor', 'value', 'power', 'pet', 'target'}),
     'teleport': ({'actor', 'map', 'x', 'y', 'z'}, {'actor', 'map', 'x', 'y', 'z', 'o', 'ignore_access'}),
     'teleport_to_spawn': ({'actor', 'guid'}, {'actor', 'guid'}),
@@ -677,7 +686,7 @@ def validate(scenario, clock=REAL_CLOCK):
           'chat_log', 'chat_log_max_pending',
           'battleground_kill_xp', 'battleground_rank_catch_up', 'battleground_class_tuning_follow_lift',
           'battleground_stat_term_parity', 'economy_log', 'dungeon_difficulty', 'ping_enabled',
-          'toggle_xp_disabled'},
+          'toggle_xp_disabled', 'high_risk_materials_guaranteed'},
          'scenario')
     schema = scenario['schema']
     require(type(schema) is int and schema in MAX_PLAYERS, 'Unsupported scenario schema')
@@ -692,6 +701,8 @@ def validate(scenario, clock=REAL_CLOCK):
         require(scenario.get('chat_log') is True, 'chat_log_max_pending needs chat_log')
         number(scenario['chat_log_max_pending'], 'chat_log_max_pending', 1, 1000000, True)
     require(type(scenario.get('battleground_kill_xp', False)) is bool, 'battleground_kill_xp must be boolean')
+    require(type(scenario.get('high_risk_materials_guaranteed', False)) is bool,
+            'high_risk_materials_guaranteed must be boolean')
     require(type(scenario.get('toggle_xp_disabled', False)) is bool, 'toggle_xp_disabled must be boolean')
     if 'battleground_rank_catch_up' in scenario:
         rank_catch_up = scenario['battleground_rank_catch_up']
@@ -767,13 +778,17 @@ def validate(scenario, clock=REAL_CLOCK):
               'melee_crit_rating', 'ranged_crit_rating', 'ranged_hit_rating', 'melee_hit_rating',
               'expertise_rating', 'attack_power', 'ranged_attack_power', 'spell_power',
               'allow_regeneration', 'name', 'expansion', 'ascension_client', 'address', 'account_of',
-              'role', 'rotation', 'heal_spell', 'taunt_spell', 'rotation_assist', 'security'}, 'player')
+              'role', 'rotation', 'heal_spell', 'taunt_spell', 'rotation_assist', 'security',
+              'trial_account'}, 'player')
         identity = player['id']
         require(isinstance(identity, str) and ACTOR_ID.fullmatch(identity), 'Invalid player id')
         require(identity not in actor_ids, 'Duplicate actor id')
         if 'account_of' in player:
             require(isinstance(player['account_of'], str) and player['account_of'] in player_ids,
                     'account_of must reference an earlier player')
+        require(type(player.get('trial_account', False)) is bool, 'trial_account must be boolean')
+        require(not ('trial_account' in player and 'account_of' in player),
+                'trial_account belongs to the account owner, not to an account_of player')
         actor_ids.add(identity)
         player_ids.add(identity)
         if 'name' in player:
@@ -934,14 +949,13 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(step['actor'] in player_ids and 'target' not in step,
                         f'{where}: target_pet casts from a player at their current pet')
             if action == 'cast' and 'target_owner' in step:
-                require(step['actor'] not in player_ids and 'target_owned_entry' in step and 'target' not in step
-                        and step['target_owner'] in player_ids,
-                        f'{where}: target_owner casts from a creature at a creature that player owns')
+                require('target_owned_entry' in step and 'target' not in step and step['target_owner'] in player_ids,
+                        f'{where}: target_owner casts at a creature that player owns')
             if action == 'cast' and 'target_owned_entry' in step:
                 require((step['actor'] in player_ids or 'target_owner' in step) and 'target' not in step
                         and 'target_pet' not in step,
-                        f'{where}: target_owned_entry casts from a player at a creature they own, or from a creature '
-                        f'at a creature its target_owner owns')
+                        f'{where}: target_owned_entry casts from a player at a creature they own, or at a creature '
+                        f'the target_owner owns')
                 number(step['target_owned_entry'], f'{where}.target_owned_entry', 1, 2**32 - 1, True)
         for key in ('target', 'caster'):
             if key in step:
@@ -972,8 +986,9 @@ def validate(scenario, clock=REAL_CLOCK):
                 number(step[key], f'{where}.{key}', 1, 2**31 - 1, True)
         for key, maximum in (('rank', 4), ('effect', 2), ('slot', 22),('power', 6), ('choice', 5),
                              ('reward', 5), ('option', 2**32 - 1)):
-            if key in step and not (key == 'slot' and (action == 'quest_abandon' or step.get('metric')
-                                                        == 'quest_log_sent_slot_at_extended_state')):
+            if key in step and not (key == 'slot' and (action in {'quest_abandon', 'personal_bank_swap'}
+                                                       or step.get('metric')
+                                                       == 'quest_log_sent_slot_at_extended_state')):
                 number(step[key], f'{where}.{key}', 0, maximum, True)
         if 'stacks' in step:
             number(step['stacks'], f'{where}.stacks', 0, 255, True)
@@ -1243,9 +1258,26 @@ def validate(scenario, clock=REAL_CLOCK):
         if action == 'mapless_loot_hook':
             require(step['actor'] in player_ids, f'{where}: mapless loot needs a player')
             require(step.get('store') in {'mail', 'gameobject'}, f'{where}: unsupported mapless loot store')
+        if action == 'personal_bank_deposit_money':
+            require(step['actor'] in player_ids, f'{where}: {action} needs a player')
+            number(step['entry'], f'{where}.entry', 1, 2**32 - 1, True)
+            number(step['copper'], f'{where}.copper', 0, 2**32 - 1, True)
+        if action == 'personal_bank_buy_tab':
+            require(step['actor'] in player_ids, f'{where}: {action} needs a player')
+            number(step['entry'], f'{where}.entry', 1, 2**32 - 1, True)
+            number(step['tab'], f'{where}.tab', 0, 5, True)
+        if action == 'personal_bank_refund':
+            require(step['actor'] in player_ids, f'{where}: {action} needs a player')
+        if action == 'personal_bank_store_money':
+            require(step['actor'] in player_ids, f'{where}: {action} needs a player')
+            require(step['bank_kind'] in {'personal', 'realm'}, f'{where}: bank_kind must be personal or realm')
+            number(step['copper'], f'{where}.copper', 0, 2**63 - 1, True)
+            if 'owner_id' in step:
+                number(step['owner_id'], f'{where}.owner_id', 1, 2**63 - 1, True)
         if action == 'personal_bank_swap':
             require(step['direction'] in {'deposit', 'withdraw'}, f'{where}: invalid bank direction')
-            number(step.get('slot', 0), f'{where}.slot', 0, 97, True)
+            if step.get('slot') != 255 or step['direction'] != 'deposit':
+                number(step.get('slot', 0), f'{where}.slot', 0, 97, True)
             number(step.get('count', 0), f'{where}.count', 0, 2**31 - 1, True)
             if step['direction'] == 'deposit':
                 number(step.get('item'), f'{where}.item', 1, 2**32 - 1, True)
@@ -1260,6 +1292,8 @@ def validate(scenario, clock=REAL_CLOCK):
         if action == 'discover_taxi_node':
             number(step['entry'], f'{where}.entry', 1, 2**31 - 1, True)
         if action == 'client_packet':
+            if 'process_queued' in step:
+                require(type(step['process_queued']) is bool, f'{where}: process_queued must be boolean')
             if 'cast_before' in step:
                 number(step['cast_before'], f'{where}.cast_before', 1, 2**32 - 1, True)
             if 'pet_loading_before' in step:
@@ -1752,8 +1786,10 @@ def validate(scenario, clock=REAL_CLOCK):
                 number(step['school'], f'{where}.school', 0, 6, True)
             if metric in {'carried_item_level', 'carried_item_required_level', 'carried_item_armor',
                           'carried_item_scaling_level', 'carried_item_stat', 'loot_offered_item_count',
-                          'forced_loot_count'}:
+                          'forced_loot_count', 'bank_item_count'}:
                 require('item' in step, f'{where}: metric needs item')
+            if metric == 'bank_item_count':
+                require(step['actor'] in player_ids, f'{where}: bank_item_count needs a player')
             if metric == 'item_count':
                 require(('item' in step) != ('items' in step), f'{where}: metric needs item or items')
                 if 'items' in step:
@@ -1765,10 +1801,11 @@ def validate(scenario, clock=REAL_CLOCK):
             if metric == 'carried_item_stat':
                 number(step.get('stat'), f'{where}.stat', 0, 255, True)
             if metric in {'item_random_property', 'item_suffix_factor', 'item_enchantment',
-                          'item_guid', 'item_soulbound', 'item_duration', 'vanity_owned'}:
+                          'item_enchantment_duration', 'item_guid', 'item_soulbound', 'item_duration',
+                          'vanity_owned'}:
                 require(step['actor'] in player_ids, f'{where}: item observation needs a player')
                 number(step.get('item'), f'{where}.item', 1, 2**32 - 1, True)
-                if metric == 'item_enchantment':
+                if metric in {'item_enchantment', 'item_enchantment_duration'}:
                     number(step.get('slot'), f'{where}.slot', 0, 11, True)
             if metric == 'carried_pool_item_count':
                 require('cache' in step, f'{where}: metric needs the cache item it checks against')
@@ -1794,6 +1831,10 @@ def validate(scenario, clock=REAL_CLOCK):
                 require('item' in step, f'{where}: metric needs the token to look for')
             if metric in ('mail_has_item', 'account_other_item_count', 'account_other_bank_item_count'):
                 require('item' in step, f'{where}: metric needs the item to look for')
+            if metric in ('personal_bank_money', 'personal_bank_money_row', 'personal_bank_tab_rows'):
+                require(step.get('bank_kind') in {'personal', 'realm'}, f'{where}: bank_kind must be personal or realm')
+                if 'owner_id' in step:
+                    number(step['owner_id'], f'{where}.owner_id', 1, 2**63 - 1, True)
             if metric == 'mail_pool_item_count':
                 require('cache' in step, f'{where}: metric needs the cache item it checks against')
             if metric == 'notification_contains':

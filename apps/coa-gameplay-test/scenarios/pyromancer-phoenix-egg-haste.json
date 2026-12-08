@@ -1,0 +1,476 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: the Phoenix Egg period follows the owner's spell haste, read once at the summon",
+  "contract": [
+    "Phoenix Egg 712290 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): periodic trigger of 707110 every",
+    "5000 ms with SPELL_ATTR5_SPELL_HASTE_AFFECTS_PERIODIC; the engine multiplies such a period by the caster's",
+    "cast speed after SPELLMOD_ACTIVATION_TIME (SpellAuraEffects.cpp:723-731). The class replaces the aura by the",
+    "Phoenix's own timer. Live (mentor M-2-6, 279 Phoenixes): intervals spread from 2.1 to 3.1 s under Burning",
+    "Crescendo 805378 (3000 ms / 1.08 to 1.16, a gear haste) and each Phoenix keeps one value: read once.",
+    "Haste: Flamecasting 804301 effect 1 aura 216 SPELL_AURA_HASTE_SPELLS, BasePoints 4 (5% per stack); 5 stacks",
+    "give 25% spell haste, a cast speed multiplier of 1 / 1.25 = 0.80 (asserted before each summon). Flamecasting",
+    "lasts 15 s (SpellDuration 8) and is cleared before it is set, so each arm holds a fresh aura through the cast.",
+    "The caster reads its Egg heals 707110 on a grouped ally at 1000 of 100000 health; since_spell keeps the heals",
+    "after the latest Egg cast (a new Egg replaces the Phoenix). Expected medians: 5000 ms without haste,",
+    "5000 / 1.25 = 4000 ms with it; 4000 ms when Flamecasting is removed right after the Egg's cast completes",
+    "(2000 ms base cast time, SpellCastTimes 5; the period is read once at the summon); with Burning Crescendo",
+    "3000 ms and 3000 / 1.25 = 2400 ms. Tolerance +-150 ms as the Burning Crescendo regression (stamps carry the",
+    "world and creature update resolution)."
+  ],
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "set_aura",
+      "label": "Without haste: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Without haste: clear Ember 807533",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Without haste: clear Flamecasting 804301 first",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Without haste: Flamecasting 804301 at 0, fresh 15 s",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Without haste: cast speed multiplier 1.00 (Flamecasting 0 x 5% haste)",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "cast",
+      "label": "Without haste: Phoenix Egg",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster",
+      "destination_unit": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Without haste: Phoenix Egg heals 5000 ms apart",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_heal",
+      "spell": 707110,
+      "target": "ally",
+      "since_spell": 800796,
+      "min": 4850,
+      "max": 5150
+    },
+    {
+      "action": "set_aura",
+      "label": "With 25% spell haste: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With 25% spell haste: clear Ember 807533",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With 25% spell haste: clear Flamecasting 804301 first",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With 25% spell haste: Flamecasting 804301 at 5, fresh 15 s",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "With 25% spell haste: cast speed multiplier 0.80 (Flamecasting 5 x 5% haste)",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": 0.799,
+      "max": 0.801
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "cast",
+      "label": "With 25% spell haste: Phoenix Egg",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster",
+      "destination_unit": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "With 25% spell haste: Phoenix Egg heals 4000 ms apart",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_heal",
+      "spell": 707110,
+      "target": "ally",
+      "since_spell": 800796,
+      "min": 3850,
+      "max": 4150
+    },
+    {
+      "action": "set_aura",
+      "label": "With 25% spell haste removed after the summon: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With 25% spell haste removed after the summon: clear Ember 807533",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With 25% spell haste removed after the summon: clear Flamecasting 804301 first",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "With 25% spell haste removed after the summon: Flamecasting 804301 at 5, fresh 15 s",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "With 25% spell haste removed after the summon: cast speed multiplier 0.80 (Flamecasting 5 x 5% haste)",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": 0.799,
+      "max": 0.801
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "snapshot",
+      "label": "With 25% spell haste removed after the summon: Phoenix Egg casts before",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 800796,
+      "save_as": "drop_casts"
+    },
+    {
+      "action": "cast",
+      "label": "With 25% spell haste removed after the summon: Phoenix Egg",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster",
+      "destination_unit": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "With 25% spell haste removed after the summon: the Phoenix Egg cast completes (2000 ms base cast time)",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 800796,
+      "relative_to": "drop_casts",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "With 25% spell haste removed after the summon: remove Flamecasting 804301 after the summon",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "With 25% spell haste removed after the summon: the haste is gone (cast speed multiplier 1.00)",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "wait",
+      "ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "With 25% spell haste removed after the summon: Phoenix Egg heals 4000 ms apart",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_heal",
+      "spell": 707110,
+      "target": "ally",
+      "since_spell": 800796,
+      "min": 3850,
+      "max": 4150
+    },
+    {
+      "action": "learn",
+      "label": "Burning Crescendo 805378",
+      "actor": "caster",
+      "spell": 805378
+    },
+    {
+      "action": "set_aura",
+      "label": "Burning Crescendo without haste: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Burning Crescendo without haste: clear Ember 807533",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Burning Crescendo without haste: clear Flamecasting 804301 first",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Burning Crescendo without haste: Flamecasting 804301 at 0, fresh 15 s",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Burning Crescendo without haste: cast speed multiplier 1.00 (Flamecasting 0 x 5% haste)",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "cast",
+      "label": "Burning Crescendo without haste: Phoenix Egg",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster",
+      "destination_unit": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "Burning Crescendo without haste: Phoenix Egg heals 3000 ms apart",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_heal",
+      "spell": 707110,
+      "target": "ally",
+      "since_spell": 800796,
+      "min": 2850,
+      "max": 3150
+    },
+    {
+      "action": "set_aura",
+      "label": "Burning Crescendo with 25% spell haste: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Burning Crescendo with 25% spell haste: clear Ember 807533",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Burning Crescendo with 25% spell haste: clear Flamecasting 804301 first",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Burning Crescendo with 25% spell haste: Flamecasting 804301 at 5, fresh 15 s",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "Burning Crescendo with 25% spell haste: cast speed multiplier 0.80 (Flamecasting 5 x 5% haste)",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": 0.799,
+      "max": 0.801
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "cast",
+      "label": "Burning Crescendo with 25% spell haste: Phoenix Egg",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster",
+      "destination_unit": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "Burning Crescendo with 25% spell haste: Phoenix Egg heals 2400 ms apart",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_heal",
+      "spell": 707110,
+      "target": "ally",
+      "since_spell": 800796,
+      "min": 2250,
+      "max": 2550
+    }
+  ]
+}

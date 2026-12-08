@@ -11,6 +11,7 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include <algorithm>
+#include <array>
 #include <memory>
 #include <mutex>
 #include <unordered_map>
@@ -20,6 +21,33 @@ namespace
 {
 std::unordered_map<ObjectGuid, std::unique_ptr<StarcallerState>> states;
 std::mutex stateMutex;
+struct ClassMount
+{
+    uint32 SpellId;
+    uint32 AuraId;
+    uint32 DisplayId;
+};
+constexpr std::array<ClassMount, 2> ClassMounts = {{{524643, 704772, 9991}, {525075, 707752, 141231}}};
+}
+bool CanLearnMount(Player const* player, uint32 spellId)
+{
+    if (!player)
+        return false;
+    if (std::none_of(ClassMounts.begin(), ClassMounts.end(),
+            [spellId](ClassMount const& mount) { return mount.SpellId == spellId; }))
+        return true;
+    auto const bounds = sSpellMgr->GetSkillLineAbilityMapBounds(spellId);
+    for (auto itr = bounds.first; itr != bounds.second; ++itr)
+        if (itr->second->RaceMask && !(itr->second->RaceMask & player->getRaceMask()))
+            return false;
+    return true;
+}
+uint32 MountDisplay(uint32 auraId)
+{
+    for (ClassMount const& mount : ClassMounts)
+        if (mount.AuraId == auraId)
+            return mount.DisplayId;
+    return 0;
 }
 Player* Owner(Unit const* unit)
 {
@@ -245,14 +273,26 @@ bool Consume(Player* player, Unit* target)
         Cast(player, player, 802681);
     if (player->HasAura(802203))
     {
-        uint32 remaining = std::max(1u, sSpellMgr->GetSpellInfo(801401)->MaxAffectedTargets);
-        for (Unit* ally : Nearby(target, 15))
-            if (player->IsValidAssistTarget(ally) && (ally == player || player->IsInRaidWith(ally)))
-            {
-                Cast(player, ally, 801401);
-                if (!--remaining)
-                    break;
-            }
+        SpellInfo const* heal = sSpellMgr->AssertSpellInfo(801401);
+        std::list<Unit*> allies = Nearby(target, heal->Effects[EFFECT_0].CalcRadius(player));
+        allies.remove_if([player](Unit* ally)
+        {
+            return !player->IsValidAssistTarget(ally) || (ally != player && !player->IsInRaidWith(ally));
+        });
+        allies.sort([](Unit* a, Unit* b)
+        {
+            if (a->IsPlayer() != b->IsPlayer())
+                return a->IsPlayer();
+            return a->GetHealthPct() == b->GetHealthPct() ? a->GetGUID() < b->GetGUID()
+                                                         : a->GetHealthPct() < b->GetHealthPct();
+        });
+        uint32 remaining = std::max(1u, heal->MaxAffectedTargets);
+        for (Unit* ally : allies)
+        {
+            Cast(player, ally, 801401);
+            if (!--remaining)
+                break;
+        }
     }
     return true;
 }

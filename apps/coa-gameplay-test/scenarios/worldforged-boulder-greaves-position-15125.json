@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "name": "Worldforged Boulder Greaves lie in the Boulderslide Ravine cave (#15125, #11310)",
+  "contract": "The Boulder Greaves pickup (entry 1345017, guid 6941479) belongs in the Boulderslide Ravine cave, where the realm's Stolen Boots object lay (AscensionDB catalogue object 95660 at (-236.957, 92.119, 96.612), on the Md_Warmden.wmo floor 96.627). #11310 reported it missing from the cave and was fixed by grounding it on the mountain surface 81 yd above (#15125). Expected: the pickup stands on the cave floor at that spot, clear of walls, with headroom, and opens with loot for a player in the cave.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -238.5,
+    "y": 93.5,
+    "z": 96.56,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the Boulder Greaves pickup is in the cave",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345017,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup stands at the realm's Stolen Boots spot in the cave",
+      "metric": "spawn_distance",
+      "x": -236.957,
+      "y": 92.119,
+      "z": 96.612,
+      "max": 0.3,
+      "guid": 6941479,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup rests on the cave floor",
+      "metric": "spawn_ground_gap",
+      "min": -0.15,
+      "max": 0.2,
+      "guid": 6941479,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it stands out of the cave wall, at the 0.17 yd the realm's Stolen Boots spot leaves",
+      "metric": "spawn_clearance",
+      "min": 0.1,
+      "guid": 6941479,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it has headroom under the cave roof",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6941479,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not submerged",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941479,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1345017
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

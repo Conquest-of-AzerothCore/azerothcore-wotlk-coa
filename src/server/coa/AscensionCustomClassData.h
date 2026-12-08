@@ -13,7 +13,7 @@ struct ClassSpell
     std::uint32_t SpellId;
 };
 
-inline constexpr std::array<ClassSpell, 852> ClassSpells =
+inline constexpr std::array<ClassSpell, 853> ClassSpells =
 {{
     {12, 1, 81},
     {12, 1, 107},
@@ -607,6 +607,7 @@ inline constexpr std::array<ClassSpell, 852> ClassSpells =
     {26, 32, 575039},
     {26, 34, 570124},
     {26, 40, 524643},
+    {26, 40, 525075},
     {26, 40, 801793},
     {26, 56, 573348},
     {26, 56, 680301},

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged The Wanderer's Stirring Rod rests on the Jade Dragon shrine instead of under it (#14012)",
+  "contract": "#14012 (duplicate #14645) reported The Wanderer's Stirring Rod pickup (gameobject entry 254401, guid 6941223, drops item 354266) in the Misty Reed Strand, Swamp of Sorrows, sunk where it cannot be reached. rev_20261006_65 set its z to the terrain height at the realm-map pin (-1.0277), under the Pa_Shrine_Jadedragon_Focus_01 shrine and under the water level. rev_20261207_14012 restores first-pass row 6900176 (-9651.380, -3854.580, 4.339), the realm dump spot on the shrine top. Expected: the rod stands at that spot just above the shrine surface, with no model surface above it, not under water, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9651.4,
+    "y": -3854.6,
+    "z": 4.4,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 254401,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the rod stands at its first-pass realm spot (-9651.380, -3854.580, 4.339) instead of 5.4 yd below it",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -9651.38,
+      "y": -3854.58,
+      "z": 4.339,
+      "max": 0.3,
+      "guid": 6941223,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it rests just above the shrine top instead of under the terrain",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": 0.2,
+      "max": 0.6,
+      "guid": 6941223,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no shrine surface lies above it",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6941223,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941223,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254401
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

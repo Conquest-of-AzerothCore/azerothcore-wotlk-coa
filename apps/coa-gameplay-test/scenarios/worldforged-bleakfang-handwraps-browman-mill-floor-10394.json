@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Worldforged Bleakfang Handwraps sit on the Browman Mill floor and open (#10394)",
-  "contract": "The report claims guid 6940133's pickup is missing inside the Browman Mill. Its current position_z (73.6125, set by #6696's open-world float-height pass) measures essentially flush with the vmap floor here, not buried, and the pickup opens for loot: the placement is correct as stored, so the reported symptom is not a ground-height defect.",
+  "contract": "The report claims guid 6940133's pickup is missing inside the Browman Mill. The pickup lies on the mill floor (position_z 76.114, restored by rev_20261207_14083 after #6696's open-world float-height pass had put it on the terrain under the floor) and opens for loot. The floor search starts 2 yd above the object, so the ground gap alone cannot see a floor above it; worldforged-bleakfang-handwraps-mill-floor-height-14083 checks the headroom.",
   "timeout_ms": 60000,
   "location": { "map": 0, "x": 2495.2, "y": -5191.3, "z": 76.114, "o": 0 },
   "players": [ { "id": "p", "race": 1, "class": 21, "level": 60 } ],

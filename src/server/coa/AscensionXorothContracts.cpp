@@ -25,7 +25,19 @@ enum FleshHook : uint32
 
 void ApplyContracts(SpellInfo* info)
 {
-    if (!info || info->SpellFamilyName != 23)
+    if (!info)
+        return;
+    if (info->Id == 520666)
+    {
+        for (uint8 i = 0; i < 2; ++i)
+        {
+            info->Effects[i].TargetA = SpellImplicitTargetInfo(TARGET_DEST_TARGET_ENEMY);
+            info->Effects[i].BonusMultiplier = 0.0f;
+        }
+        info->_InitializeExplicitTargetMask();
+        return;
+    }
+    if (info->SpellFamilyName != 23)
         return;
     uint32 id = info->Id;
     if (id == SPELL_WARPATH_PROTECTION && info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_MOD_MINIMUM_SPEED)
@@ -228,7 +240,7 @@ void ApplyContracts(SpellInfo* info)
     {
         info->AttributesCu &= ~SPELL_ATTR0_CU_NEGATIVE_EFF0;
     }
-    if (id == 801055 || id == 560817 || id == 802855 || id == 802856 || id == 802857 || id == 801052)
+    if (id == 801055 || id == 560817 || id == 561041 || id == 802855 || id == 802856 || id == 802857 || id == 801052)
         for (auto& e : info->Effects)
             if (e.Effect)
             {
@@ -506,6 +518,8 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[EFFECT_1].Effect = 0;
     if (id == 705000)
         info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_DUMMY;
+    if (id == 630933)
+        dummy(0);
     info->_InitializeExplicitTargetMask();
 }
 }
@@ -599,7 +613,7 @@ class xoroth_scaling : public UnitScript
             value += State(player).imps.size() * Amount(805916, 2);
         if (info->Id == 803334 && index == 1)
             value = player->HasAura(680900) ? float(Amount(680900)) : 0;
-        if (info->Id == 801055 || info->Id == 560817 || info->Id == 802855)
+        if (info->Id == 801055 || info->Id == 560817 || info->Id == 561041 || info->Id == 802855)
             value *= State(player).unleash;
         value = std::clamp(value, float(INT32_MIN / 2), float(INT32_MAX / 2));
     }
@@ -668,7 +682,23 @@ class xoroth_scaling : public UnitScript
     void OnPeriodicDamageResult(Unit* target, Unit* caster, uint32 damage, SpellInfo const* info) override
     {
         Player* player = Owner(caster);
-        if (player && target && player->HasAura(802619) && Named(info, 806965))
+        if (!player || !target || !info || !Named(info, 806965))
+            return;
+        auto& state = State(player);
+        if (state.mawTickTarget == target->GetGUID() && state.mawTickSpell == info->Id)
+        {
+            state.mawTickTarget.Clear();
+            state.mawTickSpell = 0;
+            if (state.mawDeferredDetonate)
+            {
+                uint64 total = state.mawDeferredDamage + damage;
+                state.mawDeferredDamage = 0;
+                state.mawDeferredDetonate = false;
+                DetonateMaw(player, target, total);
+                return;
+            }
+        }
+        if (player->HasAura(802619))
             if (Aura* aura = target->GetAura(info->Id, player->GetGUID()))
                 aura->SetScriptValue(802619, aura->GetScriptValue(802619) + damage);
     }
@@ -676,6 +706,13 @@ class xoroth_scaling : public UnitScript
     {
         if (!damage)
             return;
+        if (caster && caster != target && caster->GetEntry() == 510100 && caster->IsAlive() && caster->HasAura(630933))
+            if (int32 pct = Amount(630933); pct > 0)
+                if (uint32 leech = uint32(std::min<uint64>(INT32_MAX, uint64(damage) * uint32(pct) / 100)))
+                {
+                    caster->CastCustomSpell(631225, SPELLVALUE_BASE_POINT0, int32(leech), caster, true);
+                    caster->EnergizeBySpell(caster, 631225, int32(leech), POWER_MANA);
+                }
         for (Player* player : {Owner(caster), Owner(target)})
             if (player)
             {

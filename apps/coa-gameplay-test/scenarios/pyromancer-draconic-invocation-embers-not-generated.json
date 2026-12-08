@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Draconic Invocation's Embers give no Ember generation bonus",
+  "contract": [
+    "Lane F45, owner answer Q-py-11 A (O-n), mentor M-2i-3: on live a Draconic Invocation 802119 cast set the",
+    "Embers to 5 without any Fire and Brimstone 707480 event in 49 of 52 casts and without any Lifebinder's Fire",
+    "680367 event in 8 of 9, at every Ember count, while single Ember gains of the same players gave one event",
+    "within 0.02 s in 845 of 847 and 981 of 983. Texts: 802119 'Invoke all of the Dragon Aspects, instantly",
+    "generating 5 Embers.'; 704849 'Generating an Ember now increases the damage and healing of Ember spenders by",
+    "$707480s1% ...'; 704862 'Generating an Ember now increases your healing done by $680367s1% ...'. The owner",
+    "chose live: Draconic Invocation's Embers (its three triggered Ember casts and its two-Ember resource row) do",
+    "not count as generated Embers. Level 60 Pyromancer with both talents, creature 36 (50,000,000 health, 3 yd).",
+    "Before each arm: Heat 807389 0, Flamecasting 804301 0, Ember 807533 at the arm's count (asserted), 680367",
+    "and 707480 cleared, mana 2800. One Draconic Invocation at 0, 4 and 5 Embers: Embers 5, 707480 0 and 680367",
+    "0 (the code before the change called the gain 5, 3 and 2 times: read, not measured). Control, after the",
+    "three casts on the same character: one Lava Shard 503237 ('Generates 1 Ember') at 3 Embers gives Embers 4",
+    "and one stack of each buff, so the marker does not outlive the cast. Superheated",
+    "681196 is not learned (a $h% roll on the same call, no assertion on it)."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 503237
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 802119
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 704849,
+      "label": "Fire and Brimstone 704849"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 704862,
+      "label": "Lifebinder's Fire 704862"
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 0 Embers: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 0 Embers: clear Flamecasting 804301",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 0 Embers: Ember 807533 at 0",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 0 Embers: clear Lifebinder's Fire 680367",
+      "actor": "caster",
+      "spell": 680367,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 0 Embers: clear Fire and Brimstone 707480",
+      "actor": "caster",
+      "spell": 707480,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 0 Embers: Ember 807533 at 0 before the cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 2800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 802119
+    },
+    {
+      "action": "snapshot",
+      "label": "Draconic Invocation at 0 Embers: Draconic Invocation casts before",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 802119,
+      "save_as": "invocation0_casts"
+    },
+    {
+      "action": "cast",
+      "label": "Draconic Invocation at 0 Embers: one Draconic Invocation ('instantly generating 5 Embers')",
+      "actor": "caster",
+      "spell": 802119
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 0 Embers: Draconic Invocation is cast once",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 802119,
+      "relative_to": "invocation0_casts",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Draconic Invocation at 0 Embers: let the Embers resolve",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 0 Embers: Ember 807533 at 5",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 0 Embers: Fire and Brimstone 707480 at 0",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 707480,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 0 Embers: Lifebinder's Fire 680367 at 0",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 680367,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 4 Embers: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 4 Embers: clear Flamecasting 804301",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 4 Embers: Ember 807533 at 4",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 4
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 4 Embers: clear Lifebinder's Fire 680367",
+      "actor": "caster",
+      "spell": 680367,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 4 Embers: clear Fire and Brimstone 707480",
+      "actor": "caster",
+      "spell": 707480,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 4 Embers: Ember 807533 at 4 before the cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "equals": 4
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 2800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 802119
+    },
+    {
+      "action": "snapshot",
+      "label": "Draconic Invocation at 4 Embers: Draconic Invocation casts before",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 802119,
+      "save_as": "invocation4_casts"
+    },
+    {
+      "action": "cast",
+      "label": "Draconic Invocation at 4 Embers: one Draconic Invocation ('instantly generating 5 Embers')",
+      "actor": "caster",
+      "spell": 802119
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 4 Embers: Draconic Invocation is cast once",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 802119,
+      "relative_to": "invocation4_casts",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Draconic Invocation at 4 Embers: let the Embers resolve",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 4 Embers: Ember 807533 at 5",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 4 Embers: Fire and Brimstone 707480 at 0",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 707480,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 4 Embers: Lifebinder's Fire 680367 at 0",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 680367,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 5 Embers: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 5 Embers: clear Flamecasting 804301",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 5 Embers: Ember 807533 at 5",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 5
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 5 Embers: clear Lifebinder's Fire 680367",
+      "actor": "caster",
+      "spell": 680367,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Draconic Invocation at 5 Embers: clear Fire and Brimstone 707480",
+      "actor": "caster",
+      "spell": 707480,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 5 Embers: Ember 807533 at 5 before the cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "equals": 5
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 2800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 802119
+    },
+    {
+      "action": "snapshot",
+      "label": "Draconic Invocation at 5 Embers: Draconic Invocation casts before",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 802119,
+      "save_as": "invocation5_casts"
+    },
+    {
+      "action": "cast",
+      "label": "Draconic Invocation at 5 Embers: one Draconic Invocation ('instantly generating 5 Embers')",
+      "actor": "caster",
+      "spell": 802119
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 5 Embers: Draconic Invocation is cast once",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 802119,
+      "relative_to": "invocation5_casts",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Draconic Invocation at 5 Embers: let the Embers resolve",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 5 Embers: Ember 807533 at 5",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 5 Embers: Fire and Brimstone 707480 at 0",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 707480,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Draconic Invocation at 5 Embers: Lifebinder's Fire 680367 at 0",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 680367,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "CONTROL Lava Shard at 3 Embers: clear Heat 807389",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "CONTROL Lava Shard at 3 Embers: clear Flamecasting 804301",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "CONTROL Lava Shard at 3 Embers: Ember 807533 at 3",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "label": "CONTROL Lava Shard at 3 Embers: clear Lifebinder's Fire 680367",
+      "actor": "caster",
+      "spell": 680367,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "CONTROL Lava Shard at 3 Embers: clear Fire and Brimstone 707480",
+      "actor": "caster",
+      "spell": 707480,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL Lava Shard at 3 Embers: Ember 807533 at 3 before the cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "equals": 3
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 2800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 503237
+    },
+    {
+      "action": "snapshot",
+      "label": "CONTROL Lava Shard at 3 Embers: Lava Shard hits before",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "dummy",
+      "save_as": "control_hits"
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL Lava Shard at 3 Embers: one Lava Shard ('Generates 1 Ember')",
+      "actor": "caster",
+      "spell": 503237,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL Lava Shard at 3 Embers: the Lava Shard hits once",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "dummy",
+      "relative_to": "control_hits",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "CONTROL Lava Shard at 3 Embers: let the generated Ember resolve",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL Lava Shard at 3 Embers: Ember 807533 at 4",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807533,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL Lava Shard at 3 Embers: Fire and Brimstone 707480 at 1",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 707480,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL Lava Shard at 3 Embers: Lifebinder's Fire 680367 at 1",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 680367,
+      "equals": 1
+    }
+  ]
+}

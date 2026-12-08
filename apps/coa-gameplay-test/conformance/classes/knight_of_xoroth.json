@@ -4043,7 +4043,7 @@
       "variant": "demonfire",
       "label_suffix": "demonfire",
       "quote": "Deals increased damage per Demonfire consumed.",
-      "expected": 1.8333,
+      "expected": 3.5,
       "observe_spell": 803900,
       "cast_power": 1000,
       "control": {
@@ -4072,7 +4072,7 @@
       },
       "critical": false,
       "void_on_cast_failure": true,
-      "expected_source": "Ascension changelog record 66622 (2025-12-22, realm 4): 'Skulltaker and Warbringer benefit from Demonfire reduced to 20/18% from 35/25% per stack'; docs/coa/knight-of-xoroth-completion.md and apps/coa-gameplay-test/scenarios/knight-of-xoroth-demonfire-spender-scaling.json cite the same record; no later archived record changes it. The tooltip gives no number. Non-critical hits of Skulltaker 803900 at the dummy with 1 Demonfire (control) and 6 Demonfire (treatment) set before every trial: expected mean ratio (1 + 6 x 0.20) / (1 + 0.20) = 1.8333.",
+      "expected_source": "Spell.dbc 500906 Effect[1] (+100% per Demonfire stack on Skulltaker's mask), post-2026-06-14 live Ascension combat logs (2026-07-12 to 2026-09-02, superseding changelog record 66622 of 2025-12-22), and Knight of Xoroth ADR 0027. The tooltip gives no number. Non-critical hits of Skulltaker 803900 at the dummy with 1 Demonfire (control) and 6 Demonfire (treatment) set before every trial: expected mean ratio (1 + 6 x 1.00) / (1 + 1.00) = 3.5.",
       "trials": 133,
       "min_trials": 133
     },
@@ -7691,14 +7691,15 @@
       "label_suffix": "imp_unleash",
       "quote": "Unleashing a Pestilence now causes your Greater Imp to unleash it's Pestilence.",
       "gate_spell": 704961,
-      "metric": "spell_cast_count",
+      "metric": "owned_creature_spell_cast_count",
       "fields": {
-        "spell": 560817
+        "spell": 561041,
+        "entry": 510100
       },
-      "before_expected": 1,
-      "expected": 3,
+      "before_expected": 0,
+      "expected": 1,
       "tolerance": 0,
-      "observe_source": "AscensionXorothAbilities.cpp:588-592: casting Unleash Pestilence 801002 casts Unleash Apocalypse 560817 from each enemy within 10 yd of the player and, with 704961 known, again around the Greater Imp (pet entry 510100). Pestilence of Apocalypse 804786 is cast first. The counter is cumulative over the scenario: the before phase (704961 unknown) makes one cast of 560817 on the dummy, the after phase makes two more (the player's and the imp's), 3 in total.",
+      "observe_source": "AscensionXorothAbilities.cpp:594-596 and AscensionXoroth.cpp: Unleash(player, pet, 1, true): casting Unleash Pestilence 801002 while Pestilence of Apocalypse 804786 is active casts Unleash Apocalypse 560817 around the player and, with Evil Duo 704961 known, casts Unleash Apocalypse (Pet) 561041 from the Greater Imp (creature 510100) around enemies within 10 yd. Control (704961 unknown): 0 casts of 561041 by the Greater Imp; treatment (704961 known): 1 cast of 561041 on the dummy.",
       "learn": [
         92101,
         520661,
@@ -7749,7 +7750,7 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "observe_source": "AscensionXoroth.cpp:322-353 (Spread): Seeking Flame 560668 hit with 704958 known copies the caster's Hellmaw (name 806965 family, here 573336) from the target onto up to 3 enemies within 10 yd. A second dummy stands 4 yd from the first; Hellmaw is cast on the first dummy as setup, Seeking Flame at the first dummy is the trigger; the second dummy is read for the aura 573336 cast by the player, absent without 704958.",
+      "observe_source": "AscensionXoroth.cpp:322-353 (Spread): Seeking Flame 560668 hit with 704958 known copies the caster's Hellmaw (name 806965 family, here 573336) from the target onto up to 3 enemies within 6 yd. A second dummy stands 4 yd from the first; Hellmaw is cast on the first dummy as setup, Seeking Flame at the first dummy is the trigger; the second dummy is read for the aura 573336 cast by the player, absent without 704958.",
       "measure_actor": "area1",
       "area_dummies": [
         4.0
@@ -7782,7 +7783,7 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "observe_source": "AscensionXoroth.cpp:322-353 (Spread): Seeking Flame 560668 hit with 704958 known copies the caster's Melt 803334 from the target onto up to 3 enemies within 10 yd. A second dummy stands 4 yd from the first; Melt is cast on the first dummy as setup, Seeking Flame is the trigger; the second dummy is read for the aura 803334 cast by the player, absent without 704958.",
+      "observe_source": "AscensionXoroth.cpp:322-353 (Spread): Seeking Flame 560668 hit with 704958 known copies the caster's Melt 803334 from the target onto up to 3 enemies within 6 yd. A second dummy stands 4 yd from the first; Melt is cast on the first dummy as setup, Seeking Flame is the trigger; the second dummy is read for the aura 803334 cast by the player, absent without 704958.",
       "measure_actor": "area1",
       "area_dummies": [
         4.0
@@ -11820,16 +11821,16 @@
       ],
       "metric": "spell_energize_total",
       "fields": {
-        "spell": 524922,
+        "spell": 521226,
         "power": 1
       },
-      "before_expected": 0,
-      "expected": 10,
+      "before_expected": 30,
+      "expected": 70,
       "tolerance": 0,
       "wait_ms": 1000,
       "expire_ms": 3000,
       "void_on_cast_failure": true,
-      "observe_source": "524922 Effect[0] aura 107 SPELLMOD_EFFECT1 (misc 3) BasePoints 9 + 1 = 10 raw = 1 Rage ($/10;s1) on 521226. AscensionXorothEvents.cpp:181-182: a Bloodied Blade 800997 hit (one Demon's Blood stack) with 524922 known energizes Amount(524922) = 10 raw Rage under the name 524922. One real Sever 501505 at the dummy: 0 energize of 524922 without the passive, 10 with it."
+      "observe_source": "524922 Effect[0] aura 107 SPELLMOD_EFFECT1 (misc 3) BasePoints 9 + 1 = 10 raw = 1 Rage ($/10;s1) on 521226 (flags=(128,0,0), Effect[0] BasePoints 29 + 1 = 30 raw = 3 Rage). AscensionXorothEvents.cpp: case 800997: a Bloodied Blade 800997 hit casts Demon's Blood 521226 on the player before Blood(player). spell_energize_total is cumulative across both phases: one real Sever 501505 at the dummy grants 30 raw Rage from 521226 before learning Demonic Rage, and 70 cumulative raw Rage (30 before + 40 after) once learned."
     },
     {
       "kind": "metric_delta",
@@ -26910,6 +26911,14 @@
           [
             630931,
             true
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
+            false
           ]
         ],
         "pet_attack_ms": 20000,
@@ -26967,6 +26976,14 @@
           [
             630931,
             true
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
+            false
           ]
         ],
         "pet_attack_ms": 20000,
@@ -27023,6 +27040,14 @@
           [
             630931,
             true
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
+            false
           ]
         ],
         "pet_attack_ms": 1200,
@@ -27077,6 +27102,14 @@
           [
             630930,
             true
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
+            false
           ]
         ],
         "pet_attack_ms": 20000
@@ -27144,6 +27177,14 @@
           [
             630931,
             false
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
+            false
           ]
         ]
       },
@@ -27207,6 +27248,14 @@
           [
             630931,
             false
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
+            false
           ]
         ]
       },
@@ -27268,6 +27317,14 @@
           ],
           [
             630931,
+            false
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
             false
           ]
         ]
@@ -27375,6 +27432,14 @@
           [
             630931,
             false
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
+            false
           ]
         ]
       },
@@ -27436,6 +27501,14 @@
           ],
           [
             630931,
+            false
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
             false
           ]
         ]
@@ -27796,6 +27869,14 @@
           [
             630931,
             false
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
+            false
           ]
         ]
       },
@@ -27866,6 +27947,14 @@
           ],
           [
             630931,
+            false
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
             false
           ]
         ]
@@ -27987,6 +28076,14 @@
           [
             630931,
             false
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
+            false
           ]
         ]
       },
@@ -28054,6 +28151,14 @@
           ],
           [
             630931,
+            false
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
             false
           ]
         ]
@@ -28273,6 +28378,14 @@
           [
             630931,
             false
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
+            false
           ]
         ]
       },
@@ -28339,6 +28452,14 @@
           [
             630931,
             false
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
+            false
           ]
         ]
       },
@@ -28402,6 +28523,14 @@
           ],
           [
             630931,
+            false
+          ],
+          [
+            630933,
+            false
+          ],
+          [
+            520666,
             false
           ]
         ]
@@ -29270,22 +29399,119 @@
     }
   ],
   "value_links": [
-    {"label": "706565 effect_value 578318e0 #2", "checked_by": ["706565 behaviour_metric_delta reprimand_ap"], "arithmetic": "${-($578318m1+$578318ppl1)} at level 60: 578318 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -16 + int((60 - BaseLevel 10) x -3.5) = -191, plus the DieSides 1 roll = -190 (SpellInfo.cpp CalcValue; server DBC set). The leading minus of the tooltip token negates that negative amount for display, so the stated 'reducing enemy attack power by 190' is the amount -190; the reprimand_ap entry measures it on the dummy's attack power: 839 before, 649 after, a gain of -190 (ADR 0645)"},
-    {"label": "801065 effect_value 801019e0 #1", "checked_by": ["801065 behaviour_hit_ratio enrage_damage"], "arithmetic": "$801019s1 = 801019 Effect[0] BasePoints 9 + DieSides 1 = 10 (server DBC set), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 127 (all schools), the +10% the Bulwark proc's Enrage applies (AscensionXorothEvents.cpp:186); the enrage_damage entry measures it as the Seeking Flame 560668 damage ratio of an arm with 801019 set over an arm without, expected 1.10, the class tuning 887005 cancelling in the ratio (ADR 0610)"},
-    {"label": "300398 effect_value #3", "checked_by": ["300398 behaviour_metric_delta famine_chance"], "arithmetic": "$h of Pestilence of Famine's Lesser aura 802603 = its DBC ProcChance 20 (the roll in the class event handler, AscensionXorothEvents.cpp:52, roll_chance_i(ProcChance)). famine_chance pools 20 identical parts (same_arm_ratio parts, ADR 1534) and measures it as the casts of Withered 520418 by the Greater Imp per melee hit of the imp with 802603 on it: 3137 in 15581 hits (0.2013, 99% interval 0.1932-0.2097) in run 1 and 3106 in 15572 (0.1995, 0.1913-0.2078) in run 2, each interval inside the band 0.18-0.22 (the larger of 5% of 20 and 2 points)."},
-    {"label": "300398 effect_value #6", "checked_by": ["300398 behaviour_metric_delta conquest_chance"], "arithmetic": "$h of Pestilence of Conquest's Lesser aura 802605 = its DBC ProcChance 20 (AscensionXorothEvents.cpp:52). conquest_chance pools 20 identical parts (same_arm_ratio parts, ADR 1534) and measures it as the casts of 803255 by the Greater Imp per melee hit of the imp with 802605 on it: 3069 in 15571 hits (0.1971, 99% interval 0.1890-0.2054) in run 1 and 3076 in 15521 (0.1982, 0.1901-0.2066) in run 2, each interval inside the band 0.18-0.22."},
-    {"label": "573448 effect_value #0", "checked_by": ["573448 targets behaviour_fixed_count"], "arithmetic": "$801003i of 'Burn up to $801003i enemies' is MaxAffectedTargets 6 of the visual helper 801003 (AscensionXorothAbilities.cpp:27, 565); Flames of Xoroth 573448 and every rank (801059, 802411-802415) carry MaxAffectedTargets 0 in the server DBC set. Mentor ruling M-10-A4 (owner rule live over DBC over tooltip text, the server follows the DBC): live struck more than 6 enemies per cast (distinct targets of 5 to 19 in the raw combat logs), so the stated 6 is text to align, not a cap; the fixed_count entry targets measures that all ten enemies of the cone are struck, the beyond-radius and the behind-the-caster dummies unhit (ADR 0610)"},
-    {"label": "300391 effect_value #1", "checked_by": ["300391 explosion_targets behaviour_fixed_count"], "arithmetic": "$804011i of 'a fiery explosion on up to $804011i nearby enemies' is MaxAffectedTargets 5 of Hellish Rebuke 804011 (server DBC set), whose school damage effect is retargeted to TARGET_UNIT_SRC_AREA_ENEMY with SpellRadius index 13 (10 yd, AscensionXorothContracts.cpp:250-257); the explosion_targets entry casts it with 6 enemies inside 10 yd and counts the targets of 804011 per cast: the primary and 4 extras (5 in all) on every cast, the sixth and the dummy beyond 10 yd unhit"},
-    {"label": "92104 effect_value #0", "checked_by": ["92104 proc_rate blocked"], "arithmetic": "$h of 92104 = its ProcChance 30 (Spell.dbc, server DBC set), the chance of the summon on a successful block, a chance_pct token with no no-combat metric. The proc_rate blocked entry measures it: the taken_hit block entry (Bark of Doom 2816, blocked at 100% block chance) reads 0.3056 and 0.2995 against 30%, between-part 99% interval inside [0.28, 0.32], both runs ok (prove e6c-05, ADR 0610)"},
-    {"label": "704971 effect_value #0", "checked_by": ["704971 proc_rate blocked"], "arithmetic": "$h of 704971 = its ProcChance 5 (Spell.dbc, server DBC set), the chance to unleash the active Pestilence on a block, a chance_pct token with no no-combat metric. The proc_rate blocked entry measures it: the taken_hit block entry (Bark of Doom 2816, blocked at 100% block chance, casts of Unleash Death 801055 as events) reads 0.0483 and 0.0503 against 5%, interval inside [0.03, 0.07], both runs ok (prove e6c-06, ADR 0610)"},
-    {"label": "805703 effect_value #0", "checked_by": ["805703 proc_rate held 0"], "arithmetic": "$h of 805703 = its ProcChance 30 (Spell.dbc, server DBC set), a chance_pct token with no no-combat metric. The roll of the class event handler adds a per-stack part (per_stack_chance, ADR 1527): Seeking Flame holds 2 Demonfire when it deals damage, so the proc_rate held 0 entry expects the derived 30 + 5 x 2 = 40% and reads 0.4011 and 0.4019, interval inside [0.38, 0.42], both runs ok (prove e6c-03, ADR 0610)"},
-    {"label": "801065 effect_value #0", "checked_by": ["801065 proc_rate avoided blocked", "801065 proc_rate avoided"], "arithmetic": "$h of 801065 = its ProcChance 30 (Spell.dbc, server DBC set), the chance of the Enrage on a successful block, parry or dodge, a chance_pct token with no no-combat metric. The two proc_rate entries measure it, one per half: blocked swings read 0.3049 and 0.2992 and dodged and parried swings 0.3058 and 0.2995 against 30%, both halves ok in both runs (prove e6c-01, ADR 0610)"},
-    {"label": "300391 effect_value #0", "checked_by": ["300391 behaviour_metric_delta explosion_rate"], "arithmetic": "$h of 300391 = its ProcChance 15 (Spell.dbc, server DBC set), the chance that a Demon's Blood stack triggers the fiery explosion, a chance_pct token with no no-combat metric. The flat_chance_rate entry explosion_rate measures it: landed Sever hits of the Bloodied Blade as trials, casts of Hellish Rebuke 804011 as events, 0.1476 and 0.1489 against 15%, both runs ok (counted pair l19, ADR 0610)"},
-    {"label": "302548 effect_value #0", "checked_by": ["302548 behaviour_metric_delta cooldown_cut_rate"], "arithmetic": "$h of 302548 = its ProcChance 15 (Spell.dbc, server DBC set), the chance that periodic damage cuts the cooldown of Curse of Xoroth, a chance_pct token with no no-combat metric. The flat_chance_rate entry cooldown_cut_rate measures it with Demonfire at 0 stacks: periodic ticks of Curse of Xoroth 804169 as trials, SMSG_MODIFY_COOLDOWN packets for 804169 as events, 0.1518 and 0.1501 against 15%, both runs ok (counted pair l41, ADR 0610); the cooldown_cut_held2 entry reads the per-stack rise (claim 42)"},
-    {"label": "573034 effect_value #0", "checked_by": ["573034 proc_rate"], "arithmetic": "$h of 573034 = its ProcChance 30 (Spell.dbc, server DBC set), the chance of a Demonfire stack when attacked, a chance_pct token with no no-combat metric. The proc_rate entry measures it: the taken_hit proc entry (Demonfire 500906 stack grants as events) reads 0.2956 and 0.3014 against 30%, both runs ok (counted pair e6b-17, ADR 0610)"},
-    {"label": "300398 effect_value #9", "checked_by": ["300398 behaviour_metric_delta war_chance"], "arithmetic": "$h of Pestilence of War's Lesser aura 802604 = its DBC ProcChance 20 (coa-dbc-viewer on /srv/coa/server-data/dbc; the roll in the class event handler, AscensionXorothEvents.cpp:52, roll_chance_i(ProcChance)). war_chance pools 20 identical parts (same_arm_ratio parts, ADR 1534) and measures it as the casts of War Heal Pet 803254 by the Knight per melee hit of the Greater Imp with 802604 on it: 3093 in 15548 hits (0.1989, 99% interval 0.1908-0.2073) in run 1 and 3154 in 15588 (0.2023, 0.1942-0.2107) in run 2, each interval inside the band 0.18-0.22 (the larger of 5% of 20 and 2 points)."},
-    {"label": "500578 effect_value #0", "checked_by": ["500578 behaviour_metric_delta partners_chance"], "arithmetic": "$500578h of Partners in Flames 500578 = its DBC ProcChance 25 (coa-dbc-viewer on /srv/coa/server-data/dbc; the roll in the class event handler on each Fire damage event of the Greater Imp, AscensionXorothEvents.cpp:25-45, Chance(player, 500578)). partners_chance pools 36 identical parts (same_arm_ratio parts, ADR 1534) and measures it as the casts of Partners in Flames 500605 by the Knight per Burning Slap 630930 hit of the Greater Imp: 2337 in 9369 hits (0.2494, 99% interval 0.2381-0.2611) in run 1 and 2328 in 9353 (0.2489, 0.2376-0.2606) in run 2, each interval inside the band 0.23-0.27 (the larger of 5% of 25 and 2 points)."},
-    {"label": "706565 effect_value #0", "checked_by": ["706565 proc_rate"], "arithmetic": "$h of 706565 = its ProcChance 20 (Spell.dbc, server DBC set), the chance of the Firebolt on an imp hit, a chance_pct token with no no-combat metric. The proc_rate entry measures it: 3396 of 16613 trials (0.2044) and 3268 of 16556 (0.1974) against 20%, between-part 99% intervals inside [0.18, 0.22], both runs ok (prove e5a-185, ADR 0610)"}
+    {
+      "label": "706565 effect_value 578318e0 #2",
+      "checked_by": [
+        "706565 behaviour_metric_delta reprimand_ap"
+      ],
+      "arithmetic": "${-($578318m1+$578318ppl1)} at level 60: 578318 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -16 + int((60 - BaseLevel 10) x -3.5) = -191, plus the DieSides 1 roll = -190 (SpellInfo.cpp CalcValue; server DBC set). The leading minus of the tooltip token negates that negative amount for display, so the stated 'reducing enemy attack power by 190' is the amount -190; the reprimand_ap entry measures it on the dummy's attack power: 839 before, 649 after, a gain of -190 (ADR 0645)"
+    },
+    {
+      "label": "801065 effect_value 801019e0 #1",
+      "checked_by": [
+        "801065 behaviour_hit_ratio enrage_damage"
+      ],
+      "arithmetic": "$801019s1 = 801019 Effect[0] BasePoints 9 + DieSides 1 = 10 (server DBC set), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 127 (all schools), the +10% the Bulwark proc's Enrage applies (AscensionXorothEvents.cpp:186); the enrage_damage entry measures it as the Seeking Flame 560668 damage ratio of an arm with 801019 set over an arm without, expected 1.10, the class tuning 887005 cancelling in the ratio (ADR 0610)"
+    },
+    {
+      "label": "300398 effect_value #3",
+      "checked_by": [
+        "300398 behaviour_metric_delta famine_chance"
+      ],
+      "arithmetic": "$h of Pestilence of Famine's Lesser aura 802603 = its DBC ProcChance 20 (the roll in the class event handler, AscensionXorothEvents.cpp:52, roll_chance_i(ProcChance)). famine_chance pools 20 identical parts (same_arm_ratio parts, ADR 1534) and measures it as the casts of Withered 520418 by the Greater Imp per melee hit of the imp with 802603 on it: 3137 in 15581 hits (0.2013, 99% interval 0.1932-0.2097) in run 1 and 3106 in 15572 (0.1995, 0.1913-0.2078) in run 2, each interval inside the band 0.18-0.22 (the larger of 5% of 20 and 2 points)."
+    },
+    {
+      "label": "300398 effect_value #6",
+      "checked_by": [
+        "300398 behaviour_metric_delta conquest_chance"
+      ],
+      "arithmetic": "$h of Pestilence of Conquest's Lesser aura 802605 = its DBC ProcChance 20 (AscensionXorothEvents.cpp:52). conquest_chance pools 20 identical parts (same_arm_ratio parts, ADR 1534) and measures it as the casts of 803255 by the Greater Imp per melee hit of the imp with 802605 on it: 3069 in 15571 hits (0.1971, 99% interval 0.1890-0.2054) in run 1 and 3076 in 15521 (0.1982, 0.1901-0.2066) in run 2, each interval inside the band 0.18-0.22."
+    },
+    {
+      "label": "573448 effect_value #0",
+      "checked_by": [
+        "573448 targets behaviour_fixed_count"
+      ],
+      "arithmetic": "$801003i of 'Burn up to $801003i enemies' is MaxAffectedTargets 6 of the visual helper 801003 (AscensionXorothAbilities.cpp:27, 565); Flames of Xoroth 573448 and every rank (801059, 802411-802415) carry MaxAffectedTargets 0 in the server DBC set. Mentor ruling M-10-A4 (owner rule live over DBC over tooltip text, the server follows the DBC): live struck more than 6 enemies per cast (distinct targets of 5 to 19 in the raw combat logs), so the stated 6 is text to align, not a cap; the fixed_count entry targets measures that all ten enemies of the cone are struck, the beyond-radius and the behind-the-caster dummies unhit (ADR 0610)"
+    },
+    {
+      "label": "300391 effect_value #1",
+      "checked_by": [
+        "300391 explosion_targets behaviour_fixed_count"
+      ],
+      "arithmetic": "$804011i of 'a fiery explosion on up to $804011i nearby enemies' is MaxAffectedTargets 5 of Hellish Rebuke 804011 (server DBC set), whose school damage effect is retargeted to TARGET_UNIT_SRC_AREA_ENEMY with SpellRadius index 13 (10 yd, AscensionXorothContracts.cpp:250-257); the explosion_targets entry casts it with 6 enemies inside 10 yd and counts the targets of 804011 per cast: the primary and 4 extras (5 in all) on every cast, the sixth and the dummy beyond 10 yd unhit"
+    },
+    {
+      "label": "92104 effect_value #0",
+      "checked_by": [
+        "92104 proc_rate blocked"
+      ],
+      "arithmetic": "$h of 92104 = its ProcChance 30 (Spell.dbc, server DBC set), the chance of the summon on a successful block, a chance_pct token with no no-combat metric. The proc_rate blocked entry measures it: the taken_hit block entry (Bark of Doom 2816, blocked at 100% block chance) reads 0.3056 and 0.2995 against 30%, between-part 99% interval inside [0.28, 0.32], both runs ok (prove e6c-05, ADR 0610)"
+    },
+    {
+      "label": "704971 effect_value #0",
+      "checked_by": [
+        "704971 proc_rate blocked"
+      ],
+      "arithmetic": "$h of 704971 = its ProcChance 5 (Spell.dbc, server DBC set), the chance to unleash the active Pestilence on a block, a chance_pct token with no no-combat metric. The proc_rate blocked entry measures it: the taken_hit block entry (Bark of Doom 2816, blocked at 100% block chance, casts of Unleash Death 801055 as events) reads 0.0483 and 0.0503 against 5%, interval inside [0.03, 0.07], both runs ok (prove e6c-06, ADR 0610)"
+    },
+    {
+      "label": "805703 effect_value #0",
+      "checked_by": [
+        "805703 proc_rate held 0"
+      ],
+      "arithmetic": "$h of 805703 = its ProcChance 30 (Spell.dbc, server DBC set), a chance_pct token with no no-combat metric. The roll of the class event handler adds a per-stack part (per_stack_chance, ADR 1527): Seeking Flame holds 2 Demonfire when it deals damage, so the proc_rate held 0 entry expects the derived 30 + 5 x 2 = 40% and reads 0.4011 and 0.4019, interval inside [0.38, 0.42], both runs ok (prove e6c-03, ADR 0610)"
+    },
+    {
+      "label": "801065 effect_value #0",
+      "checked_by": [
+        "801065 proc_rate avoided blocked",
+        "801065 proc_rate avoided"
+      ],
+      "arithmetic": "$h of 801065 = its ProcChance 30 (Spell.dbc, server DBC set), the chance of the Enrage on a successful block, parry or dodge, a chance_pct token with no no-combat metric. The two proc_rate entries measure it, one per half: blocked swings read 0.3049 and 0.2992 and dodged and parried swings 0.3058 and 0.2995 against 30%, both halves ok in both runs (prove e6c-01, ADR 0610)"
+    },
+    {
+      "label": "300391 effect_value #0",
+      "checked_by": [
+        "300391 behaviour_metric_delta explosion_rate"
+      ],
+      "arithmetic": "$h of 300391 = its ProcChance 15 (Spell.dbc, server DBC set), the chance that a Demon's Blood stack triggers the fiery explosion, a chance_pct token with no no-combat metric. The flat_chance_rate entry explosion_rate measures it: landed Sever hits of the Bloodied Blade as trials, casts of Hellish Rebuke 804011 as events, 0.1476 and 0.1489 against 15%, both runs ok (counted pair l19, ADR 0610)"
+    },
+    {
+      "label": "302548 effect_value #0",
+      "checked_by": [
+        "302548 behaviour_metric_delta cooldown_cut_rate"
+      ],
+      "arithmetic": "$h of 302548 = its ProcChance 15 (Spell.dbc, server DBC set), the chance that periodic damage cuts the cooldown of Curse of Xoroth, a chance_pct token with no no-combat metric. The flat_chance_rate entry cooldown_cut_rate measures it with Demonfire at 0 stacks: periodic ticks of Curse of Xoroth 804169 as trials, SMSG_MODIFY_COOLDOWN packets for 804169 as events, 0.1518 and 0.1501 against 15%, both runs ok (counted pair l41, ADR 0610); the cooldown_cut_held2 entry reads the per-stack rise (claim 42)"
+    },
+    {
+      "label": "573034 effect_value #0",
+      "checked_by": [
+        "573034 proc_rate"
+      ],
+      "arithmetic": "$h of 573034 = its ProcChance 30 (Spell.dbc, server DBC set), the chance of a Demonfire stack when attacked, a chance_pct token with no no-combat metric. The proc_rate entry measures it: the taken_hit proc entry (Demonfire 500906 stack grants as events) reads 0.2956 and 0.3014 against 30%, both runs ok (counted pair e6b-17, ADR 0610)"
+    },
+    {
+      "label": "300398 effect_value #9",
+      "checked_by": [
+        "300398 behaviour_metric_delta war_chance"
+      ],
+      "arithmetic": "$h of Pestilence of War's Lesser aura 802604 = its DBC ProcChance 20 (coa-dbc-viewer on /srv/coa/server-data/dbc; the roll in the class event handler, AscensionXorothEvents.cpp:52, roll_chance_i(ProcChance)). war_chance pools 20 identical parts (same_arm_ratio parts, ADR 1534) and measures it as the casts of War Heal Pet 803254 by the Knight per melee hit of the Greater Imp with 802604 on it: 3093 in 15548 hits (0.1989, 99% interval 0.1908-0.2073) in run 1 and 3154 in 15588 (0.2023, 0.1942-0.2107) in run 2, each interval inside the band 0.18-0.22 (the larger of 5% of 20 and 2 points)."
+    },
+    {
+      "label": "500578 effect_value #0",
+      "checked_by": [
+        "500578 behaviour_metric_delta partners_chance"
+      ],
+      "arithmetic": "$500578h of Partners in Flames 500578 = its DBC ProcChance 25 (coa-dbc-viewer on /srv/coa/server-data/dbc; the roll in the class event handler on each Fire damage event of the Greater Imp, AscensionXorothEvents.cpp:25-45, Chance(player, 500578)). partners_chance pools 36 identical parts (same_arm_ratio parts, ADR 1534) and measures it as the casts of Partners in Flames 500605 by the Knight per Burning Slap 630930 hit of the Greater Imp: 2337 in 9369 hits (0.2494, 99% interval 0.2381-0.2611) in run 1 and 2328 in 9353 (0.2489, 0.2376-0.2606) in run 2, each interval inside the band 0.23-0.27 (the larger of 5% of 25 and 2 points)."
+    },
+    {
+      "label": "706565 effect_value #0",
+      "checked_by": [
+        "706565 proc_rate"
+      ],
+      "arithmetic": "$h of 706565 = its ProcChance 20 (Spell.dbc, server DBC set), the chance of the Firebolt on an imp hit, a chance_pct token with no no-combat metric. The proc_rate entry measures it: 3396 of 16613 trials (0.2044) and 3268 of 16556 (0.1974) against 20%, between-part 99% intervals inside [0.18, 0.22], both runs ok (prove e5a-185, ADR 0610)"
+    }
   ],
   "player_observations": [],
   "player_tooltip_readings": [],
@@ -29312,13 +29538,23 @@
       "reason": "$?s801002 true branch names Unleash tokens of spell 560817, static values independent of caster state"
     }
   ],
-  "weapon_percent_before_flat": [800168, 802416, 802417, 802418, 802419, 802420, 802421, 803899, 803900],
+  "weapon_percent_before_flat": [
+    800168,
+    802416,
+    802417,
+    802418,
+    802419,
+    802420,
+    802421,
+    803899,
+    803900
+  ],
   "scripted_hit_factors": [
     {
       "root": 800168,
-      "factor_per_consumed": 0.2,
+      "factor_per_consumed": 1.0,
       "consumed": 1,
-      "source": "AscensionXorothAbilities.cpp:380 OnSpellCalculatedTarget: Named(info, 800168): factor *= 1 + .20f * fire"
+      "source": "AscensionXorothAbilities.cpp:380 OnSpellCalculatedTarget: Named(info, 800168): factor *= 1 + float(fire)"
     },
     {
       "root": 524897,

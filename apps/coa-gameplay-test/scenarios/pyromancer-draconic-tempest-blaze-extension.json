@@ -1,0 +1,582 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Draconic Tempest extends Blaze once per hit (lane F8)",
+  "contract": "Lane F8 (mentor M-2b-2, claims 310 and 311): Draconic Tempest 802170 reads \"Your Firefall and Lava Shard now extend the duration of your Blaze on enemies by $/1000;301212s2 sec\". Spell.dbc 301212 effect 1 is SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION (177), BasePoints 2999 + DieSides 1 = 3000 ms, MiscValue 805500 (Blaze); effect 0 is the 3% attacker spell hit chance debuff for 10 s (DurationIndex 1). The class hit code extended Blaze by a literal 3000 and then cast 301212, whose effect 1 extended it again: +6 s per hit (lot D2: +6006/+5991 Lava Shard, +5991/+5991 Firefall). Now the class keeps one extension through ExtendOwned, which also raises Blaze's maximum duration and keeps the Blaze healing reduction 806958 in step, reads its amount from 301212 effect 1, and the contract drops that effect so the engine handler does not add it twice. Five level 60 Pyromancers, each with its own dummy 36, Heat, Ember and Flamecasting cleared, spell penetration 823764, one Ember for each Blaze 572160. tempest (802170) and plain (no talent) cast Blaze, then Lava Shard 503237 twice in step: tempest's remaining Blaze time exceeds plain's by 3000 after the first hit and 6000 after the second (+-400 for the update between the two casts; the old code gave 6000 and 12000), plain keeps the natural decay, the healing reduction follows tempest's Blaze, and tempest's dummy carries 301212 for its 10 s. ff (802170) and plain_ff cast Blaze, then Firefall 572890 (2 s cast) in step: ff's Blaze exceeds plain_ff's by 3000. The Firefall arms run after every Lava Shard read, so a Firefall chain cannot reach a read already taken.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "tempest",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "ff",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "plain_ff",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "tempest_dummy",
+      "owner": "tempest",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "plain_dummy",
+      "owner": "plain",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "ff_dummy",
+      "owner": "ff",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "plain_ff_dummy",
+      "owner": "plain_ff",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "tempest",
+      "spell": 572160
+    },
+    {
+      "action": "learn",
+      "actor": "tempest",
+      "spell": 503237
+    },
+    {
+      "action": "learn",
+      "actor": "tempest",
+      "spell": 802170
+    },
+    {
+      "action": "set_aura",
+      "actor": "tempest",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "tempest",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "tempest",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "tempest",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 572160
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 503237
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "ff",
+      "spell": 572160
+    },
+    {
+      "action": "learn",
+      "actor": "ff",
+      "spell": 572890
+    },
+    {
+      "action": "learn",
+      "actor": "ff",
+      "spell": 802170
+    },
+    {
+      "action": "set_aura",
+      "actor": "ff",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ff",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ff",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ff",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "plain_ff",
+      "spell": 572160
+    },
+    {
+      "action": "learn",
+      "actor": "plain_ff",
+      "spell": 572890
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain_ff",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain_ff",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain_ff",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain_ff",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "tempest",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "tempest: Blaze",
+      "actor": "tempest",
+      "spell": 572160,
+      "target": "tempest_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "plain: Blaze",
+      "actor": "plain",
+      "spell": 572160,
+      "target": "plain_dummy"
+    },
+    {
+      "action": "assert",
+      "actor": "tempest_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "tempest",
+      "label": "SETUP tempest: Blaze burns the dummy",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "plain_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "plain",
+      "label": "SETUP plain: Blaze burns the dummy",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "tempest: first Lava Shard",
+      "actor": "tempest",
+      "spell": 503237,
+      "target": "tempest_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "plain: first Lava Shard",
+      "actor": "plain",
+      "spell": 503237,
+      "target": "plain_dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let the first Lava Shards land",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP tempest: Lava Shard hit",
+      "actor": "tempest",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "tempest_dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP plain: Lava Shard hit",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "plain_dummy",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "plain",
+      "save_as": "plain_one"
+    },
+    {
+      "action": "assert",
+      "actor": "plain_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "plain",
+      "label": "CONTROL plain: without 802170 Lava Shard does not extend Blaze (15 s minus 2.1 s)",
+      "min": 12000,
+      "max": 13400
+    },
+    {
+      "action": "assert",
+      "actor": "tempest_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "tempest",
+      "label": "DISCRIMINATING tempest: one Lava Shard hit adds 3000 ms",
+      "relative_to": "plain_one",
+      "min": 2600,
+      "max": 3400
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tempest",
+      "spell": 503237
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "plain",
+      "spell": 503237
+    },
+    {
+      "action": "cast",
+      "label": "tempest: second Lava Shard",
+      "actor": "tempest",
+      "spell": 503237,
+      "target": "tempest_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "plain: second Lava Shard",
+      "actor": "plain",
+      "spell": 503237,
+      "target": "plain_dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let the second Lava Shards land",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP tempest: two Lava Shard hits",
+      "actor": "tempest",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "tempest_dummy",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "SETUP plain: two Lava Shard hits",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "plain_dummy",
+      "equals": 2
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "plain",
+      "save_as": "plain_two"
+    },
+    {
+      "action": "assert",
+      "actor": "tempest_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "tempest",
+      "label": "DISCRIMINATING tempest: a second hit adds 3000 ms more (6000 in all)",
+      "relative_to": "plain_two",
+      "min": 5600,
+      "max": 6400
+    },
+    {
+      "action": "snapshot",
+      "actor": "tempest_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "tempest",
+      "save_as": "tempest_two"
+    },
+    {
+      "action": "assert",
+      "label": "tempest: the Blaze healing reduction follows the extended Blaze",
+      "actor": "tempest_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 806958,
+      "caster": "tempest",
+      "relative_to": "tempest_two",
+      "min": -300,
+      "max": 300
+    },
+    {
+      "action": "assert",
+      "label": "Claim 311: Draconic Tempest's hit chance debuff is on tempest's dummy",
+      "actor": "tempest_dummy",
+      "metric": "aura",
+      "spell": 301212,
+      "caster": "tempest",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Claim 311: the debuff runs its 10 s (renewed by the second hit 500 ms ago)",
+      "actor": "tempest_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 301212,
+      "caster": "tempest",
+      "min": 9000,
+      "max": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Claim 311: the debuff keeps its 3% hit chance",
+      "actor": "tempest_dummy",
+      "metric": "aura_amount",
+      "spell": 301212,
+      "caster": "tempest",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL plain: no debuff without the talent",
+      "actor": "plain_dummy",
+      "metric": "aura",
+      "spell": 301212,
+      "caster": "plain",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ff",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "ff: Blaze",
+      "actor": "ff",
+      "spell": 572160,
+      "target": "ff_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain_ff",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "plain_ff: Blaze",
+      "actor": "plain_ff",
+      "spell": 572160,
+      "target": "plain_ff_dummy"
+    },
+    {
+      "action": "assert",
+      "actor": "ff_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "ff",
+      "label": "SETUP ff: Blaze burns the dummy",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "plain_ff_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "plain_ff",
+      "label": "SETUP plain_ff: Blaze burns the dummy",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "ff: Firefall",
+      "actor": "ff",
+      "spell": 572890,
+      "target": "ff_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "plain_ff: Firefall",
+      "actor": "plain_ff",
+      "spell": 572890,
+      "target": "plain_ff_dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let the 2 s Firefall casts land",
+      "ms": 2800
+    },
+    {
+      "action": "assert",
+      "label": "SETUP ff: Firefall hit its dummy",
+      "actor": "ff",
+      "metric": "spell_damage_count",
+      "spell": 572890,
+      "target": "ff_dummy",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP plain_ff: Firefall hit its dummy",
+      "actor": "plain_ff",
+      "metric": "spell_damage_count",
+      "spell": 572890,
+      "target": "plain_ff_dummy",
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain_ff_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "plain_ff",
+      "save_as": "plain_ff_one"
+    },
+    {
+      "action": "assert",
+      "actor": "ff_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "ff",
+      "label": "DISCRIMINATING ff: one Firefall hit adds 3000 ms",
+      "relative_to": "plain_ff_one",
+      "min": 2600,
+      "max": 3400
+    }
+  ]
+}

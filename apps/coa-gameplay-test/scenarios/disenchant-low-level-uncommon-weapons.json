@@ -1,0 +1,886 @@
+{
+  "schema": 1,
+  "name": "Disenchant: low-level uncommon weapons can be disenchanted (#14998 #14999 #15000 #15001 #15002 #15006 #15007 #15015)",
+  "contract": "These uncommon weapons of item level 3 to 12 are disenchantable on live (the item cache sends RequiredDisenchantSkill 1) but kept DisenchantID 0, because no stock donor bracket exists below item level 10 (19 for thrown), so Disenchant failed with 'cannot be disenchanted'. They now use bracket 21, the uncommon weapon bracket for item level 5-15, as Patrolman's Sword 450659 does (#11800). Bracket 21 drops one stack of one or two Lesser Magic Essence 10938 or Strange Dust 10940. A character with Enchanting 300 disenchants each weapon: one loot item between 10938 and 10940, one or two received, and the weapon is consumed.",
+  "players": [
+    {
+      "id": "enchanter",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "actor": "enchanter",
+      "skill": 333,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "enchanter",
+      "spell": 13262
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 2074095
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Candlelight Chopper 2074095",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 2074095
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Candlelight Chopper 2074095 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Candlelight Chopper 2074095 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Candlelight Chopper 2074095 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Candlelight Chopper 2074095",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 2074095,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 450658
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Worn Shovel 450658",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 450658
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Worn Shovel 450658 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Worn Shovel 450658 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Worn Shovel 450658 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Worn Shovel 450658",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 450658,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 824384
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Shadewell Stabber 824384",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 824384
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Shadewell Stabber 824384 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Shadewell Stabber 824384 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Shadewell Stabber 824384 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Shadewell Stabber 824384",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 824384,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 450983
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Apprentice Staff 450983",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 450983
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Apprentice Staff 450983 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Apprentice Staff 450983 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Apprentice Staff 450983 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Apprentice Staff 450983",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 450983,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 2074088
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Thug's Shortblade 2074088",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 2074088
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Thug's Shortblade 2074088 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Thug's Shortblade 2074088 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Thug's Shortblade 2074088 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Thug's Shortblade 2074088",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 2074088,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 824382
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Old Northshire Bolter 824382",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 824382
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Old Northshire Bolter 824382 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Old Northshire Bolter 824382 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Old Northshire Bolter 824382 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Old Northshire Bolter 824382",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 824382,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 559176
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Tempered Steel Sword 559176",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 559176
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Tempered Steel Sword 559176 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Tempered Steel Sword 559176 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Tempered Steel Sword 559176 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Tempered Steel Sword 559176",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 559176,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 559177
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Grim Mace 559177",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 559177
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grim Mace 559177 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Grim Mace 559177 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Grim Mace 559177 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Grim Mace 559177",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 559177,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 559178
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Murderer's Dagger 559178",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 559178
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Murderer's Dagger 559178 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Murderer's Dagger 559178 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Murderer's Dagger 559178 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Murderer's Dagger 559178",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 559178,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 559179
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Devious Hunter's Bow 559179",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 559179
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Devious Hunter's Bow 559179 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Devious Hunter's Bow 559179 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Devious Hunter's Bow 559179 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Devious Hunter's Bow 559179",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 559179,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 559180
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Oathbound Greatsword 559180",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 559180
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Oathbound Greatsword 559180 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Oathbound Greatsword 559180 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Oathbound Greatsword 559180 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Oathbound Greatsword 559180",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 559180,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 559181
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Wandering Mystic's Staff 559181",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 559181
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Wandering Mystic's Staff 559181 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Wandering Mystic's Staff 559181 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Wandering Mystic's Staff 559181 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Wandering Mystic's Staff 559181",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 559181,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 559184
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Great Executioner's Axe 559184",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 559184
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Great Executioner's Axe 559184 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Great Executioner's Axe 559184 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Great Executioner's Axe 559184 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Great Executioner's Axe 559184",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 559184,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 559185
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Shotgun of Lethal Wit 559185",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 559185
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Shotgun of Lethal Wit 559185 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Shotgun of Lethal Wit 559185 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Shotgun of Lethal Wit 559185 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Shotgun of Lethal Wit 559185",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 559185,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 559186
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Heavy Mace of Martyrdom 559186",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 559186
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Heavy Mace of Martyrdom 559186 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Heavy Mace of Martyrdom 559186 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Heavy Mace of Martyrdom 559186 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Heavy Mace of Martyrdom 559186",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 559186,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 1061579
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Wellmade Throwing Hatchet 1061579",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 1061579
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Wellmade Throwing Hatchet 1061579 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Wellmade Throwing Hatchet 1061579 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Wellmade Throwing Hatchet 1061579 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Wellmade Throwing Hatchet 1061579",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 1061579,
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}

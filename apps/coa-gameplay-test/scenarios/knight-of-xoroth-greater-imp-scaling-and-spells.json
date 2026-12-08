@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "name": "Knight of Xoroth: Greater Imp scaling (520662), SkillLine 666 spellbook (630933, 520666), and Hellfire Imp spawn",
+  "contract": [
+    "Group 2 P1 regressions (Knight of Xoroth ADR 0026 provisional ratios):",
+    "1) Level gating in SkillLine 666: level 39 learns 630930 & 630931 only; level 60 also learns Burning Mischief (630933, L40) and Burst (520666, L58) with autocast enabled.",
+    "2) Greater Imp Scaling (520662) scales Greater Imp (510100) dynamically with owner stats: 100% owner melee AP, 75% owner Stamina (+10 HP/Sta), and 35% owner Armor over pet_levelstats base armor, preserving injured pet HP across Stamina updates.",
+    "3) Burning Slap (630930) scales with 0.60 * owner Fire SP without double-dipping 0.30 * AP from spell_bonus_data.",
+    "4) Burning Mischief (630933) autocasts on self in combat, increases Fire damage by 15%, heals and restores mana for 100% of damage dealt via 631225, and Burning Slap extends 630933 duration by +2s.",
+    "5) Burst (520666) autocasts in combat, damages enemies within 10 yd around the target, applies its -40% slow debuff, and scales with 1.50 * owner Fire SP (3290 unmitigated at +2000 SP).",
+    "6) Call: Hellfire Imp (804883) summons 50301 via collision-safe ImpPosition."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0 },
+  "players": [
+    {
+      "id": "k_low",
+      "race": 1,
+      "class": 17,
+      "level": 39,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "k",
+      "race": 1,
+      "class": 17,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "k_ap",
+      "race": 1,
+      "class": 17,
+      "level": 60,
+      "attack_power": 2000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "k_sp",
+      "race": 1,
+      "class": 17,
+      "level": 60,
+      "spell_power": 2000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "k",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 3.0,
+      "dy": 0.0,
+      "reaction": 0,
+      "stationary": true
+    },
+    {
+      "id": "d2",
+      "owner": "k",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 6.0,
+      "dy": 0.0,
+      "reaction": 0,
+      "stationary": true
+    },
+    {
+      "id": "d_ap",
+      "owner": "k_ap",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 3.0,
+      "dy": 0.0,
+      "reaction": 0,
+      "stationary": true
+    },
+    {
+      "id": "d_sp",
+      "owner": "k_sp",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 3.0,
+      "dy": 0.0,
+      "reaction": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 3000 },
+
+    { "action": "learn", "actor": "k_low", "spell": 92101 },
+    { "action": "set_aura", "actor": "k_low", "spell": 92101, "stacks": 1 },
+    { "action": "learn", "actor": "k_low", "spell": 520661 },
+    { "action": "cast", "actor": "k_low", "spell": 520661, "label": "Summon Greater Imp at level 39" },
+    { "action": "assert", "label": "SETUP: L39 Greater Imp present", "actor": "k_low", "metric": "pet_entry", "equals": 510100, "within_ms": 8000 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "L39 knows Burning Slap 630930", "actor": "k_low", "metric": "pet_knows_spell", "spell": 630930, "equals": 1 },
+    { "action": "assert", "label": "L39 knows Imp Rush 630931", "actor": "k_low", "metric": "pet_knows_spell", "spell": 630931, "equals": 1 },
+    { "action": "assert", "label": "L39 does not know Burning Mischief 630933", "actor": "k_low", "metric": "pet_knows_spell", "spell": 630933, "equals": 0 },
+    { "action": "assert", "label": "L39 does not know Burst 520666", "actor": "k_low", "metric": "pet_knows_spell", "spell": 520666, "equals": 0 },
+
+    { "action": "learn", "actor": "k", "spell": 92101 },
+    { "action": "learn", "actor": "k", "spell": 520661 },
+    { "action": "learn", "actor": "k", "spell": 804883 },
+    { "action": "set_aura", "actor": "k", "spell": 92101, "stacks": 1 },
+    { "action": "set_aura", "actor": "k", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "k", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+    { "action": "cast", "actor": "k", "spell": 520661, "label": "Summon Greater Imp at level 60" },
+    { "action": "assert", "label": "SETUP: L60 Greater Imp present", "actor": "k", "metric": "pet_entry", "equals": 510100, "within_ms": 8000 },
+    { "action": "set_aura", "actor": "k", "pet": true, "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "k", "pet": true, "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+    { "action": "wait", "ms": 600 },
+
+    { "action": "assert", "label": "L60 Greater Imp knows 630930", "actor": "k", "metric": "pet_knows_spell", "spell": 630930, "equals": 1 },
+    { "action": "assert", "label": "L60 Greater Imp knows 630931", "actor": "k", "metric": "pet_knows_spell", "spell": 630931, "equals": 1 },
+    { "action": "assert", "label": "L60 Greater Imp knows Burning Mischief 630933", "actor": "k", "metric": "pet_knows_spell", "spell": 630933, "equals": 1 },
+    { "action": "assert", "label": "L60 Greater Imp knows Burst 520666", "actor": "k", "metric": "pet_knows_spell", "spell": 520666, "equals": 1 },
+    { "action": "assert", "label": "630933 autocast enabled by default", "actor": "k", "metric": "pet_autocast_enabled", "spell": 630933, "equals": 1 },
+    { "action": "assert", "label": "520666 autocast enabled by default", "actor": "k", "metric": "pet_autocast_enabled", "spell": 520666, "equals": 1 },
+
+    { "action": "assert", "label": "SETUP: 520662 scaling aura applied", "actor": "k", "metric": "pet_aura_stacks", "spell": 520662, "equals": 1 },
+    { "action": "assert", "label": "CONTRACT: Greater Imp inherits owner Stamina at spawn (> base 86)", "actor": "k", "metric": "pet_stat", "stat": 2, "min": 90 },
+    { "action": "assert", "label": "CONTRACT: Greater Imp inherits owner Armor at spawn (> base 2427)", "actor": "k", "metric": "owned_creature_armor", "entry": 510100, "min": 2435 },
+    { "action": "assert", "label": "CONTRACT: Greater Imp inherits owner AP at spawn (> base 224)", "actor": "k", "metric": "pet_attack_power", "min": 250 },
+
+    { "action": "snapshot", "actor": "k", "metric": "pet_stat", "stat": 2, "save_as": "sta0" },
+    { "action": "snapshot", "actor": "k", "metric": "pet_max_health", "save_as": "hp0" },
+    { "action": "snapshot", "actor": "k", "metric": "owned_creature_armor", "entry": 510100, "save_as": "arm0" },
+    { "action": "snapshot", "actor": "k", "metric": "attack_power", "save_as": "owner_ap0" },
+    { "action": "snapshot", "actor": "k", "metric": "pet_attack_power", "save_as": "ap0" },
+
+    { "action": "set_aura", "actor": "k", "spell": 48161, "stacks": 1, "amount": 400, "label": "Give owner +400 Stamina" },
+    { "action": "set_aura", "actor": "k", "spell": 47889, "stacks": 1, "amount": 1000, "label": "Give owner +1000 Armor" },
+    { "action": "set_aura", "actor": "k", "spell": 16323, "stacks": 1, "amount": 500, "label": "Give owner +500 Strength" },
+    { "action": "wait", "label": "Wait for 250ms Refresh tick to update 520662", "ms": 600 },
+
+    { "action": "assert", "label": "CONTRACT: +400 owner Stamina gives +300 (75%) pet Stamina", "actor": "k", "metric": "pet_stat", "stat": 2, "relative_to": "sta0", "min": 299, "max": 301 },
+    { "action": "assert", "label": "CONTRACT: +300 pet Stamina gives +3000 pet Max Health", "actor": "k", "metric": "pet_max_health", "relative_to": "hp0", "min": 2990, "max": 3010 },
+    { "action": "assert", "label": "CONTRACT: +1000 owner Armor gives +350 (35%) pet Armor", "actor": "k", "metric": "owned_creature_armor", "entry": 510100, "relative_to": "arm0", "min": 348, "max": 352 },
+    { "action": "assert", "label": "CONTRACT: Greater Imp gains 100% of owner AP increase", "actor": "k", "metric": "pet_attack_power", "relative_to": "ap0", "min": 900, "max": 1100 },
+
+    { "action": "set_health", "actor": "k", "pet": true, "value": 3500, "label": "Injure scaled Greater Imp above unscaled base HP (~1793) before Stamina change" },
+    { "action": "set_aura", "actor": "k", "spell": 48161, "stacks": 1, "amount": 500, "label": "Increase owner Stamina to +500 so 520662 replaces Stamina amount" },
+    { "action": "wait", "ms": 600 },
+    { "action": "assert", "label": "SETUP: +500 owner Stamina gives +375 pet Stamina (+3750 Max Health)", "actor": "k", "metric": "pet_max_health", "relative_to": "hp0", "min": 3740, "max": 3760 },
+    { "action": "assert", "label": "CONTRACT: Injured Greater Imp retains HP across Stamina aura ChangeAmount", "actor": "k", "metric": "pet_health", "min": 3500, "max": 4200 },
+
+    { "action": "set_aura", "actor": "k", "spell": 48161, "stacks": 0 },
+    { "action": "set_aura", "actor": "k", "spell": 47889, "stacks": 0 },
+    { "action": "set_aura", "actor": "k", "spell": 16323, "stacks": 0 },
+    { "action": "wait", "ms": 600 },
+
+    { "action": "learn", "actor": "k_ap", "spell": 92101 },
+    { "action": "learn", "actor": "k_ap", "spell": 520661 },
+    { "action": "set_aura", "actor": "k_ap", "spell": 92101, "stacks": 1 },
+    { "action": "set_aura", "actor": "k_ap", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "k_ap", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+    { "action": "cast", "actor": "k_ap", "spell": 520661, "label": "Summon Imp for +2000 AP arm" },
+    { "action": "assert", "actor": "k_ap", "metric": "pet_entry", "equals": 510100, "within_ms": 8000 },
+    { "action": "set_aura", "actor": "k_ap", "pet": true, "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "k_ap", "pet": true, "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+
+    { "action": "learn", "actor": "k_sp", "spell": 92101 },
+    { "action": "learn", "actor": "k_sp", "spell": 520661 },
+    { "action": "set_aura", "actor": "k_sp", "spell": 92101, "stacks": 1 },
+    { "action": "set_aura", "actor": "k_sp", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "k_sp", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+    { "action": "cast", "actor": "k_sp", "spell": 520661, "label": "Summon Imp for +2000 SP arm" },
+    { "action": "assert", "actor": "k_sp", "metric": "pet_entry", "equals": 510100, "within_ms": 8000 },
+    { "action": "set_aura", "actor": "k_sp", "pet": true, "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "k_sp", "pet": true, "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+    { "action": "wait", "ms": 600 },
+
+    { "action": "pet_autocast", "actor": "k", "spell": 630931, "enabled": false },
+    { "action": "pet_autocast", "actor": "k", "spell": 630933, "enabled": false },
+    { "action": "pet_autocast", "actor": "k", "spell": 520666, "enabled": false },
+    { "action": "pet_autocast", "actor": "k_ap", "spell": 630931, "enabled": false },
+    { "action": "pet_autocast", "actor": "k_ap", "spell": 630933, "enabled": false },
+    { "action": "pet_autocast", "actor": "k_ap", "spell": 520666, "enabled": false },
+    { "action": "pet_autocast", "actor": "k_sp", "spell": 630931, "enabled": false },
+    { "action": "pet_autocast", "actor": "k_sp", "spell": 630933, "enabled": false },
+    { "action": "pet_autocast", "actor": "k_sp", "spell": 520666, "enabled": false },
+
+    { "action": "attack", "actor": "k", "target": "d1", "pet": true },
+    { "action": "attack", "actor": "k_ap", "target": "d_ap", "pet": true },
+    { "action": "attack", "actor": "k_sp", "target": "d_sp", "pet": true },
+    { "action": "assert", "label": "SETUP: k Burning Slap landed", "actor": "k", "metric": "spell_damage_count", "spell": 630930, "pet": true, "critical": false, "min": 1, "within_ms": 10000 },
+    { "action": "assert", "label": "SETUP: k_ap Burning Slap landed", "actor": "k_ap", "metric": "spell_damage_count", "spell": 630930, "pet": true, "critical": false, "min": 1, "within_ms": 10000 },
+    { "action": "assert", "label": "SETUP: k_sp Burning Slap landed", "actor": "k_sp", "metric": "spell_damage_count", "spell": 630930, "pet": true, "critical": false, "min": 1, "within_ms": 10000 },
+
+    { "action": "assert", "label": "CONTRACT: Burning Slap base (unbuffed L60 owner) is ~345 (153 base + 0.30*640 AP)", "actor": "k", "metric": "spell_damage_max", "spell": 630930, "pet": true, "critical": false, "resisted": false, "min": 280, "max": 420 },
+    { "action": "assert", "label": "CONTRACT: Burning Slap +2000 AP adds 0.30*2000=+600 without double-dip", "actor": "k_ap", "metric": "spell_damage_max", "spell": 630930, "pet": true, "critical": false, "resisted": false, "min": 650, "max": 1150 },
+    { "action": "assert", "label": "CONTRACT: Burning Slap +2000 SP adds 0.60*2000=+1200", "actor": "k_sp", "metric": "spell_damage_max", "spell": 630930, "pet": true, "critical": false, "resisted": false, "min": 1200, "max": 1800 },
+
+    { "action": "pet_autocast", "actor": "k_sp", "spell": 520666, "enabled": true },
+    { "action": "assert", "label": "CONTRACT: Burst (520666) autocasts on k_sp with 1.50*SP scaling (290 + 3000 = 3290)", "actor": "k_sp", "metric": "spell_damage_max", "spell": 520666, "pet": true, "critical": false, "resisted": false, "min": 2950, "max": 3650, "within_ms": 8000 },
+
+    { "action": "pet_stance", "actor": "k_ap", "stance": 0 },
+    { "action": "stop_attack", "actor": "k_ap" },
+    { "action": "pet_stance", "actor": "k_sp", "stance": 0 },
+    { "action": "stop_attack", "actor": "k_sp" },
+    { "action": "wait", "ms": 500 },
+
+    { "action": "set_power", "actor": "k", "pet": true, "power": 0, "value": 500, "label": "Lower k Greater Imp mana so 630933 can cast and restore mana" },
+    { "action": "set_health", "actor": "k", "pet": true, "value": 500, "label": "Lower Greater Imp HP to verify 631225 heal" },
+    { "action": "pet_autocast", "actor": "k", "spell": 630933, "enabled": true },
+    { "action": "pet_autocast", "actor": "k", "spell": 520666, "enabled": true },
+
+    { "action": "assert", "label": "CONTRACT: Burning Mischief 630933 autocasts on Greater Imp", "actor": "k", "metric": "pet_aura_stacks", "spell": 630933, "equals": 1, "within_ms": 8000 },
+    { "action": "snapshot", "actor": "k", "metric": "owned_creature_damage_total", "entry": 510100, "save_as": "mischief_dmg0" },
+    { "action": "snapshot", "actor": "k", "metric": "spell_heal_total", "spell": 631225, "caster_entry": 510100, "save_as": "mischief_heal0" },
+    { "action": "snapshot", "actor": "k", "metric": "spell_energize_total", "spell": 631225, "pet": true, "save_as": "mischief_mana0" },
+
+    { "action": "assert", "label": "CONTRACT: Burst 520666 hits primary d1 AND nearby d2 (10 yd AoE)", "actor": "k", "metric": "spell_damage_count", "spell": 520666, "pet": true, "target": "d2", "min": 1, "within_ms": 14000 },
+    { "action": "assert", "label": "CONTRACT: Burst 520666 applies -40% movement slow debuff on d2", "actor": "d2", "metric": "aura", "spell": 520666, "equals": 1 },
+    { "action": "wait", "label": "Wait past Burning Mischief 10s base duration while Burning Slap extends it (still < 30s CD)", "ms": 10500 },
+    { "action": "assert", "label": "CONTRACT: Burning Slap extends Burning Mischief 630933 past 10s", "actor": "k", "metric": "pet_aura_stacks", "spell": 630933, "equals": 1 },
+
+    { "action": "pet_stance", "actor": "k", "stance": 0 },
+    { "action": "stop_attack", "actor": "k" },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "SETUP: Greater Imp dealt substantial damage during Burning Mischief window", "actor": "k", "metric": "owned_creature_damage_total", "entry": 510100, "relative_to": "mischief_dmg0", "min": 400 },
+    { "action": "snapshot", "actor": "k", "metric": "owned_creature_damage_total", "entry": 510100, "relative_to": "mischief_dmg0", "save_as": "mischief_dmg_delta" },
+    { "action": "assert", "label": "CONTRACT: Burning Mischief heals Greater Imp for 100% of damage dealt (631225)", "actor": "k", "metric": "spell_heal_total", "spell": 631225, "caster_entry": 510100, "relative_to": "mischief_heal0", "ratio_to": "mischief_dmg_delta", "min": 0.90, "max": 1.10 },
+    { "action": "assert", "label": "CONTRACT: Burning Mischief restores mana for 100% of damage dealt (631225)", "actor": "k", "metric": "spell_energize_total", "spell": 631225, "pet": true, "relative_to": "mischief_mana0", "ratio_to": "mischief_dmg_delta", "min": 0.90, "max": 1.10 },
+
+    { "action": "set_power", "actor": "k", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "k", "spell": 804883, "label": "Call: Hellfire Imp uses collision-safe ImpPosition" },
+    { "action": "assert", "label": "CONTRACT: Hellfire Imp 50301 summoned cleanly", "actor": "k", "metric": "owned_creature_count", "entry": 50301, "equals": 1, "within_ms": 2000 }
+  ]
+}

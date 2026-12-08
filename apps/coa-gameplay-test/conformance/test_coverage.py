@@ -567,6 +567,20 @@ class EvidenceStatusTest(unittest.TestCase):
             with self.subTest(words=words):
                 self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [DATA])
 
+    def test_total_or_all_stats_promise_a_stat_read(self):
+        for metric in ('stat', 'stat_exact'):
+            label = f'561236 behaviour_metric_delta total_stats {metric}'
+            verdicts = [judged(label, BEHAVIOUR_METRIC_DELTA, metric, contrast=LEARNED_CONTRAST)]
+            for words in ('Enhance an ally, increasing their total stats by $s1%.',
+                          'Enhance all party and raid members, increasing their total stats by $s1%.',
+                          'all stats by $s2', 'Increases your Agility by 10%.'):
+                with self.subTest(metric=metric, words=words):
+                    self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [BEHAVIOUR])
+            for words in ('Increases your armor by 10%.', 'Increases all primary attributes by $s1%.',
+                          'Increases your stats by 10%.'):
+                with self.subTest(metric=metric, words=words):
+                    self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [DATA])
+
     def test_the_point_distance_rows_leave_the_unit_distance_rows_alone(self):
         self.assertEqual(STATE_PROMISES['distance_2d'],
                          r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*'
@@ -849,6 +863,25 @@ class EvidenceStatusTest(unittest.TestCase):
                          [BEHAVIOUR])
         self.assertEqual(evidence_of([claim('Opens a portal to Dalaran.', label)], [read])[0], [DATA])
         self.assertEqual(evidence_of([claim('Your chests are locked.', label)], [read])[0], [DATA])
+
+    def test_a_loot_count_is_promised_by_smashing_something_open(self):
+        label = '1 behaviour_metric_delta smash_lock'
+        read = judged(label, BEHAVIOUR_METRIC_DELTA, 'loot_count', contrast=LEARNED_CONTRAST)
+        smash = 'Target a locked chest or item to smash them open!'
+        self.assertEqual(evidence_of([claim(smash, label)], [read])[0], [BEHAVIOUR])
+        self.assertEqual(evidence_of([claim('Smash the target for 50% weapon damage.', label)], [read])[0], [DATA])
+        self.assertEqual(evidence_of([claim('Smash the target, opening a wound.', label)], [read])[0], [DATA])
+        unlearned = judged(label, BEHAVIOUR_METRIC_DELTA, 'loot_count')
+        self.assertEqual(evidence_of([claim(smash, label)], [unlearned])[0], [DATA])
+
+    def test_an_honor_gain_is_promised_by_its_honor_words(self):
+        label = '1 behaviour_metric_delta honor_gain'
+        self.assertEqual(METRIC_EVIDENCE['honor_points'], STATE)
+        read = judged(label, BEHAVIOUR_METRIC_DELTA, 'honor_points', contrast=OWN_CAST_CONTRAST)
+        self.assertEqual(evidence_of([claim('and gain $s2% increased honor.', label)], [read])[0], [BEHAVIOUR])
+        self.assertEqual(evidence_of([claim('Deals 50 Fire damage.', label)], [read])[0], [DATA])
+        uncontrasted = judged(label, BEHAVIOUR_METRIC_DELTA, 'honor_points')
+        self.assertEqual(evidence_of([claim('and gain $s2% increased honor.', label)], [uncontrasted])[0], [DATA])
 
     def test_mutant_a_loot_count_without_its_row_fails_the_coverage_run(self):
         label = '1 behaviour_metric_delta pick_pocket'

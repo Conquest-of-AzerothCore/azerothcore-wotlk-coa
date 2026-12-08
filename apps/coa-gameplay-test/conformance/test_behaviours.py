@@ -14104,6 +14104,29 @@ class ResurrectAmountTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'requires a resurrection effect'):
             cast_combat_scenario(bloodmage, non_res)
 
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_cast_combat_adds_the_reagent_before_the_cast(self):
+        spec = cast_combat_spec({'spell': 807679, 'name': 'Reborn from Ash', 'quote': 'Can be used in combat.',
+                                 'resurrect': True, 'resurrect_amounts': True})
+        scenario, _ = cast_combat_scenario(load_class_file(24), spec)
+        run.validate(scenario)
+        steps = scenario['steps']
+        learn = next(index for index, step in enumerate(steps)
+                     if step.get('action') == 'learn' and step.get('spell') == 807679)
+        cast = next(index for index, step in enumerate(steps)
+                    if step.get('action') == 'cast' and step.get('spell') == 807679)
+        added = [step for step in steps[learn:] if step.get('action') == 'add_item']
+        self.assertEqual(added, [{'action': 'add_item', 'actor': 'caster', 'item': 7068, 'count': 1}])
+        self.assertLess(steps.index(added[0], learn), cast)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_cast_combat_adds_no_item_for_a_spell_without_reagent(self):
+        scenario, _ = cast_combat_scenario(CLASS_FILE, cast_combat_spec(spiritual_ascension_cast_combat_entry()))
+        steps = scenario['steps']
+        learn = next(index for index, step in enumerate(steps)
+                     if step.get('action') == 'learn' and step.get('spell') == SPIRITUAL_ASCENSION)
+        self.assertFalse(any(step.get('action') == 'add_item' for step in steps[learn:]))
+
 
 class MetricDeltaDummyDistanceTests(unittest.TestCase):
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
@@ -14610,7 +14633,7 @@ from test_hit_ratio_pooled_pilot import (PooledPilotSizeTests, TreatmentAmountJu
                                          TreatmentAmountReadTests)
 from test_hit_ratio_mean_ratio import MeanRatioGenerationTests, MeanRatioJudgeTests  # noqa: E402,F401
 from test_hit_ratio_stat_slope import (SpellPowerSlopeJudgeTests, SpellPowerSlopeScenarioTests,  # noqa: E402,F401
-                                       StatSlopeJudgeTests, StatSlopeScenarioTests)
+                                       StatSlopeJudgeTests, StatSlopeScenarioTests, RangedAttackPowerSlopeTests)
 from test_restart_auras import RestartAurasTests  # noqa: E402,F401
 
 
@@ -15739,7 +15762,10 @@ class TargetCastsDispelTests(unittest.TestCase):
 def load_tests(loader, tests, pattern):
     from importlib import import_module
     for name in ('test_script_hit_target_entry', 'test_hit_ratio_caster_health', 'test_hit_ratio_restore_charges',
-                 'test_hit_ratio_owned', 'test_script_hit_creature'):
+                 'test_cast_condition_engage_after_cast', 'test_threat_redirect_direction',
+                 'test_dispel_count_enemy_target', 'test_icd_gate_forced_percent', 'test_phase_aura_area_dummy',
+                 'test_metric_delta_strike_crit', 'test_hit_ratio_owned', 'test_script_hit_creature',
+                 'test_hit_ratio_swing_target_armor'):
         tests.addTests(loader.loadTestsFromModule(import_module(name)))
     return tests
 

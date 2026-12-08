@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "Eclipsing Arrows marks a full-health ally healed by Hand of Elune (#15110)",
+  "contract": [
+    "#15110: Eclipsing Arrows 800504 does not always mark the ally healed by Hand of Elune or Touch of Moonlight.",
+    "The tooltip reads 'Healing done by Hand of Elune or Touch of Moonlight now marks allies for $574154d'. The mark",
+    "574154 was cast only when the heal restored health (OnSpellHitResult's effective healing), so an ally at full",
+    "health was never marked; the PR author's ruling is that an overheal still marks. Expected: a full-health ally",
+    "healed by Hand of Elune 801990 carries 574154 from the Starcaller; a second full-health ally healed by a",
+    "Starcaller without the talent carries no mark (control). Self-target heals cannot miss."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "star", "race": 1, "class": 26, "level": 60, "spell_hit_rating": 10000 },
+    { "id": "control", "race": 1, "class": 26, "level": 60, "spell_hit_rating": 10000 },
+    { "id": "ally", "race": 1, "class": 1, "level": 60 },
+    { "id": "ally2", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI, level scaling and the login patch stream settle", "ms": 7000 },
+    { "action": "learn", "actor": "star", "spell": 800504 },
+    { "action": "learn", "actor": "star", "spell": 801990 },
+    { "action": "learn", "actor": "control", "spell": 801990 },
+    { "action": "unlearn", "actor": "control", "spell": 800504, "all_specs": true },
+    { "action": "unlearn", "actor": "control", "spell": 803554, "all_specs": true },
+    { "action": "assert", "label": "SETUP: the talent aura is present", "actor": "star", "metric": "aura",
+      "spell": 800504, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "SETUP: the ally is at full health", "actor": "ally", "metric": "health_pct",
+      "equals": 100 },
+    { "action": "cast", "actor": "star", "spell": 801990, "target": "ally" },
+    { "action": "assert", "label": "SETUP: Hand of Elune cast accepted", "actor": "star", "metric": "cast_failure",
+      "spell": 801990, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: the full-health ally carries the Eclipsing Arrows mark",
+      "actor": "ally", "metric": "aura", "spell": 574154, "caster": "star", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "SETUP: the control ally is at full health", "actor": "ally2",
+      "metric": "health_pct", "equals": 100 },
+    { "action": "cast", "actor": "control", "spell": 801990, "target": "ally2" },
+    { "action": "assert", "label": "SETUP: the control Hand of Elune cast accepted", "actor": "control",
+      "metric": "cast_failure", "spell": 801990, "equals": 0 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "Control: without the talent the ally carries no mark", "actor": "ally2",
+      "metric": "aura", "spell": 574154, "caster": "control", "equals": 0 }
+  ]
+}

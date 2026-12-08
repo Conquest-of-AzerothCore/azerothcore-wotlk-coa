@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Neltharion's Resolve makes the party immune to fear (#3711)",
-  "contract": "#3711: Neltharion's Resolve 520488 is APPLY_AREA_AURA_PARTY (effect 35, radius index 9 = 20 yd) carrying aura 77 (MECHANIC_IMMUNITY) with MiscValue 5 = MECHANIC_FEAR, 60 s. Spell::EffectApplyAreaAura and AuraEffect::HandleModMechanicImmunity are native. Probe: Fear 5782 (Spell.dbc Mechanic 5, read in the group 4 audit), queried with spell_immune against a hostile dummy as the caster. Both the caster and the grouped ally must become immune; both must stop being immune when the aura ends. Note: the ward is not consumed by the first fear (stock Fear Ward 6346 has the same shape), so no consumption is asserted.",
+  "contract": "#3711: Neltharion's Resolve 520488 is APPLY_AREA_AURA_PARTY (effect 35, radius index 9 = 20 yd) carrying aura 77 (MECHANIC_IMMUNITY) with MiscValue 5 = MECHANIC_FEAR, 60 s. Spell::EffectApplyAreaAura and AuraEffect::HandleModMechanicImmunity are native. Probe: Fear 5782 (Spell.dbc Mechanic 5, read in the group 4 audit), queried with spell_immune against a hostile dummy as the caster. Both the caster and the grouped ally must become immune; both must stop being immune when the aura ends. The text says \"The next fear effect used against the target will fail, using up the ward.\" Live logs (four logs, 2026-08-02 to 2026-08-30) agree: 169 of 169 fears refused as IMMUNE on a holder remove the ward of that cast from every holder at once. This scenario keeps to the immunity and its duration; the consumption is asserted by pyromancer-neltharions-resolve-used-up.json (ADR 0042).",
   "timeout_ms": 150000,
   "players": [
     {

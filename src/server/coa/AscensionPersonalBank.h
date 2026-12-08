@@ -29,6 +29,8 @@ namespace AscensionPersonalBank
 
     void SendKindHint(Player* player, uint8 kind);
 
+    void ClearKindHint(Player* player);
+
     using AccessGuard = bool (*)(Player*, uint8 kind);
 
     void RegisterAccessGuard(AccessGuard guard);
@@ -42,6 +44,8 @@ namespace AscensionPersonalBank
     };
 
     [[nodiscard]] std::vector<StoredItem> StoredItems(Player const* player);
+
+    uint32 RefundStoredMoney();
 }
 
 #endif

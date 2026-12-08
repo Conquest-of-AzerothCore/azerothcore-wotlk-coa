@@ -23,7 +23,8 @@ token as written in the DBC, `value` the number before any player modifier.
 
 Inside `${...}`: `$mN`/`$MN` (signed), `$h $u $i`, `$d` in seconds, `$aN`, `$xN`, `$tN`/`$TN` the period in ms, each with
 an optional spell id; `$pplN`/`$<id>pplN` (below); `$AP`, `$RAP`, `$PL`; `$SP` is the lowest spell power of schools
-1 to 6, `$sph $spfi $spn $spfr $sps $spa` one school each; `$STR $AGI $STA $INT $SPI` the effective stats 0 to 4;
+1 to 6, `$sph $spfi $spn $spfr $sps $spa` one school each; `$STR $AGI $STA $INT $SPI` the effective stats 0 to 4, and
+`$spi` Spirit like `$SPI` (ADR 1653; other lower-case stat names stay unreadable);
 `$POWER1` the caster's maximum mana (ADR 1442, provisional; uppercase only): a value scenario with such a token reads
 `max_power` (power 0) into the `max_power 0` label next to its base stats, and other scenarios leave it unreadable;
 `$<name>` a variable defined earlier.
@@ -101,7 +102,9 @@ branch, empty, is read instead; see
 `$d $h $u $i $aN` without an id, the named spell otherwise. Zealotry 92108 thus shows `$s2` 80 of 801450. The mark of
 a multi-rank talent replacement's first rank reads the rank reached at the caster level instead
 (`CasterStats.replacement_ranks`, [ADR 1500](../../../docs/adr/1500-talent-replacement-ranks-are-chains-in-the-conformance-tool.md)):
-Warbringer 570727 shows `${$m1+0}` 83 of 802586 at level 60. Their
+Warbringer 570727 shows `${$m1+0}` 83 of 802586 at level 60. A class file's `code_rank_chains` adds the same reading
+for ranks that only server code groups ([ADR 1653](../../../docs/adr/1653-code-chained-rank-groups-and-lower-case-spirit-in-the-conformance-tool.md)):
+Echo of Nozdormu 520937 reads 567590 at level 60. Their
 unreadable parts join `unreadable`. A markup stays unreadable, with its reason, when its flags are negative (the
 shift-reveal and partial renderings), when the spell is missing from the DBC set, when it closes a cycle, and when
 the nesting is deeper than `MAX_EXPANSION_DEPTH` (3) expansions. A referenced tooltip without a token adds nothing:

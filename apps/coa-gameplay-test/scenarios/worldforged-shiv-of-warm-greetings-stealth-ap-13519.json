@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "name": "Shiv of Warm Greetings grants its attack power only while stealthed (#13519)",
+  "contract": [
+    "Tooltip 304111 Shadow's Strength: Increases your attack power by ${$304112m1+$304112ppl1} while stealthed and for",
+    "$304112d after exiting stealth. 304111 triggers 304112 (SPELL_ATTR0_ONLY_STEALTHED, 4000 ms) every 2000 ms, but",
+    "the periodic trigger casts with TRIGGERED_FULL_MASK, whose TRIGGERED_IGNORE_SHAPESHIFT skips the stealth check, so",
+    "the buff was refreshed without stealth. Expected: no buff while unstealthed; the buff within one tick of entering",
+    "Stealth (1784); the buff still present right after leaving Stealth and gone once its 4000 ms run out."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "rogue",
+      "race": 1,
+      "class": 4,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the character settle",
+      "ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "rogue",
+      "item": 415093
+    },
+    {
+      "action": "equip",
+      "label": "Wield Shiv of Warm Greetings",
+      "actor": "rogue",
+      "item": 415093,
+      "slot": 15
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the item passive Shadow's Strength is active",
+      "actor": "rogue",
+      "metric": "aura",
+      "spell": 304111,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let two periodic ticks pass unstealthed",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no attack power buff without stealth",
+      "actor": "rogue",
+      "metric": "aura",
+      "spell": 304112,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "rogue",
+      "spell": 1784
+    },
+    {
+      "action": "cast",
+      "label": "Enter Stealth",
+      "actor": "rogue",
+      "spell": 1784
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the rogue is stealthed",
+      "actor": "rogue",
+      "metric": "aura",
+      "spell": 1784,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "the buff applies within one tick of stealth",
+      "actor": "rogue",
+      "metric": "aura",
+      "spell": 304112,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cancel_aura",
+      "label": "Leave Stealth",
+      "actor": "rogue",
+      "spell": 1784
+    },
+    {
+      "action": "assert",
+      "label": "the buff lasts past leaving stealth",
+      "actor": "rogue",
+      "metric": "aura",
+      "spell": 304112,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the 4000 ms buff run out",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the buff is not refreshed after stealth ends",
+      "actor": "rogue",
+      "metric": "aura",
+      "spell": 304112,
+      "equals": 0
+    }
+  ]
+}

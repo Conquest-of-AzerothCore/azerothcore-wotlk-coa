@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "name": "Pyromancer percent cooldown cuts take a share of the full cooldown (owner ruling Q-py-1 B)",
+  "contract": "Owner ruling Q-py-1 B: a percent cooldown cut removes that percentage of the spell's full cooldown, not of the time left. Draconic Invocation 802119 has RecoveryTime 180000. Echo of Nozdormu (talent 520937 turns Explode 800792 into the level 60 rank 567590) cuts every learned spell by 5% ($802804s1, the ability loop in AscensionPyromancerAbilities.cpp); Black Magic 520381 cuts Draconic Invocation by $520824s1 = 3% on a Heat gain, once per second (ReducePercent in AscensionPyromancer.cpp), driven here by the class helper Generate 5 Heat 807392. Four Pyromancers start the cooldown together; the control never cuts it, so each reading relative to the control removes the natural decay. One Echo right after the start and one at about half time each remove 9000 ms; one Black Magic cut at the start and two at half time remove 3 x 5400 ms. Under the old remaining-time reading the half-time Echo removes about 4500 ms and the Black Magic series about 10600 ms.",
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "control",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "echo_early",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "echo_late",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "black_magic",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "echo_early_dummy",
+      "owner": "echo_early",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 10
+    },
+    {
+      "id": "echo_late_dummy",
+      "owner": "echo_late",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 10
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 802119
+    },
+    {
+      "action": "learn",
+      "actor": "echo_early",
+      "spell": 802119
+    },
+    {
+      "action": "learn",
+      "actor": "echo_late",
+      "spell": 802119
+    },
+    {
+      "action": "learn",
+      "actor": "black_magic",
+      "spell": 802119
+    },
+    {
+      "action": "learn",
+      "actor": "echo_early",
+      "spell": 800792
+    },
+    {
+      "action": "learn",
+      "actor": "echo_early",
+      "spell": 520937
+    },
+    {
+      "action": "assert",
+      "label": "echo_early: Echo of Nozdormu level 60 rank replaces Explode",
+      "actor": "echo_early",
+      "metric": "temporary_spell_replacement",
+      "spell": 800792,
+      "equals": 567590,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "echo_late",
+      "spell": 800792
+    },
+    {
+      "action": "learn",
+      "actor": "echo_late",
+      "spell": 520937
+    },
+    {
+      "action": "assert",
+      "label": "echo_late: Echo of Nozdormu level 60 rank replaces Explode",
+      "actor": "echo_late",
+      "metric": "temporary_spell_replacement",
+      "spell": 800792,
+      "equals": 567590,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "black_magic",
+      "spell": 520381
+    },
+    {
+      "action": "learn",
+      "actor": "black_magic",
+      "spell": 807392
+    },
+    {
+      "action": "cast",
+      "label": "control: Draconic Invocation starts its 180 s cooldown",
+      "actor": "control",
+      "spell": 802119
+    },
+    {
+      "action": "cast",
+      "label": "echo_early: Draconic Invocation starts its 180 s cooldown",
+      "actor": "echo_early",
+      "spell": 802119
+    },
+    {
+      "action": "cast",
+      "label": "echo_late: Draconic Invocation starts its 180 s cooldown",
+      "actor": "echo_late",
+      "spell": 802119
+    },
+    {
+      "action": "cast",
+      "label": "black_magic: Draconic Invocation starts its 180 s cooldown",
+      "actor": "black_magic",
+      "spell": 802119
+    },
+    {
+      "action": "assert",
+      "label": "control: Draconic Invocation is on cooldown",
+      "actor": "control",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "min": 175000,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "echo_early: Draconic Invocation is on cooldown",
+      "actor": "echo_early",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "min": 175000,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "echo_late: Draconic Invocation is on cooldown",
+      "actor": "echo_late",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "min": 175000,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "black_magic: Draconic Invocation is on cooldown",
+      "actor": "black_magic",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "min": 175000,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown clear",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "label": "Echo of Nozdormu needs Ember (CasterAuraSpell 807533)",
+      "actor": "echo_early",
+      "spell": 807533,
+      "stacks": 5
+    },
+    {
+      "action": "cast",
+      "label": "Echo of Nozdormu right after the cooldown starts",
+      "actor": "echo_early",
+      "spell": 567590,
+      "target": "echo_early_dummy"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "black_magic",
+      "spell": 807392
+    },
+    {
+      "action": "cast",
+      "label": "Black Magic cut 1: Generate 5 Heat right after the cooldown starts",
+      "actor": "black_magic",
+      "spell": 807392,
+      "target": "black_magic",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Early Echo of Nozdormu was cast",
+      "actor": "echo_early",
+      "metric": "spell_cast_count",
+      "spell": 567590,
+      "within_ms": 5000,
+      "min": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the Echo cast finish",
+      "ms": 3500
+    },
+    {
+      "action": "snapshot",
+      "label": "The control's remaining Draconic Invocation cooldown",
+      "actor": "control",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "save_as": "control_early"
+    },
+    {
+      "action": "assert",
+      "label": "Early Echo cut 5% of the full 180 s cooldown: 9000 ms",
+      "actor": "echo_early",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "relative_to": "control_early",
+      "min": -9600,
+      "max": -8400
+    },
+    {
+      "action": "assert",
+      "label": "Black Magic cut 1 took 3% of the full 180 s cooldown: 5400 ms",
+      "actor": "black_magic",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "relative_to": "control_early",
+      "min": -6000,
+      "max": -4800
+    },
+    {
+      "action": "wait",
+      "label": "Let the cooldowns run down to about half",
+      "ms": 85000
+    },
+    {
+      "action": "snapshot",
+      "label": "The control's cooldown near half time",
+      "actor": "control",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "save_as": "control_half"
+    },
+    {
+      "action": "assert",
+      "label": "The control's cooldown is near half time",
+      "actor": "control",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "min": 80000,
+      "max": 95000
+    },
+    {
+      "action": "set_aura",
+      "label": "Echo of Nozdormu needs Ember (CasterAuraSpell 807533)",
+      "actor": "echo_late",
+      "spell": 807533,
+      "stacks": 5
+    },
+    {
+      "action": "cast",
+      "label": "Echo of Nozdormu at half time",
+      "actor": "echo_late",
+      "spell": 567590,
+      "target": "echo_late_dummy"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "black_magic",
+      "spell": 807392
+    },
+    {
+      "action": "cast",
+      "label": "Black Magic cut 2 at half time",
+      "actor": "black_magic",
+      "spell": 807392,
+      "target": "black_magic",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Late Echo of Nozdormu was cast",
+      "actor": "echo_late",
+      "metric": "spell_cast_count",
+      "spell": 567590,
+      "within_ms": 5000,
+      "min": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the Black Magic once-per-second gate pass",
+      "ms": 1200
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "black_magic",
+      "spell": 807392
+    },
+    {
+      "action": "cast",
+      "label": "Black Magic cut 3 at half time",
+      "actor": "black_magic",
+      "spell": 807392,
+      "target": "black_magic",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the Echo cast finish",
+      "ms": 2500
+    },
+    {
+      "action": "snapshot",
+      "label": "The control's remaining cooldown after the half-time cuts",
+      "actor": "control",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "save_as": "control_late"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Echo at half time still cuts 9000 ms (5% of the remaining time would be about 4500)",
+      "actor": "echo_late",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "relative_to": "control_late",
+      "min": -9600,
+      "max": -8400
+    },
+    {
+      "action": "assert",
+      "label": "The early Echo cut is unchanged by the wait",
+      "actor": "echo_early",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "relative_to": "control_late",
+      "min": -9600,
+      "max": -8400
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: three Black Magic cuts take 3 x 5400 ms (the remaining-time reading gives about 10600)",
+      "actor": "black_magic",
+      "metric": "cooldown_ms",
+      "spell": 802119,
+      "relative_to": "control_late",
+      "min": -16800,
+      "max": -15600
+    }
+  ]
+}

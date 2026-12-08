@@ -82,6 +82,16 @@ void WorldSession::HandleAutoBankItemOpcode(WorldPackets::Bank::AutoBankItem& pa
     if (!item)
         return;
 
+    if (item->IsEquipped())
+    {
+        InventoryResult unequip = _player->CanUnequipItem(item->GetPos(), false);
+        if (unequip != EQUIP_ERR_OK)
+        {
+            _player->SendEquipError(unequip, item, nullptr);
+            return;
+        }
+    }
+
     ItemPosCountVec dest;
     InventoryResult msg = _player->CanBankItem(NULL_BAG, NULL_SLOT, dest, item, false);
     if (msg != EQUIP_ERR_OK)

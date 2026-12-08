@@ -1,24 +1,44 @@
 {
   "schema": 1,
-  "name": "Pyromancer Flames of Fate gives Aspect's Blessing extra charges (#945)",
-  "contract": "Flames of Fate 707325 reads \"Your Aspect's Blessing now affects $s1 additional casts of Echo of Nozdormu, but its cooldown is doubled, and its mana cost is increased by $s3%.\" Its effects on class mask 0x20 (Aspect's Blessing 802168) are SPELLMOD_CHARGES +2 (BasePoints 1), SPELLMOD_COOLDOWN +60000 ms (BasePoints 59999) and SPELLMOD_COST +50%. Aspect's Blessing has DBC ProcCharges 0 and RecoveryTime 60000, so the native mod gives it 2 charges and a 120000 ms cooldown. Before the fix Finish() in AscensionPyromancerAbilities.cpp removed the aura after every consuming cast (only 524707 decremented charges), so it vanished after the first Echo of Nozdormu and the second charge was never usable. The expected charge count is the DBC-derived 2; a maintainer could read '2 additional casts' as 3 total, which the DBC does not support.",
+  "name": "Pyromancer Flames of Fate gives Aspect's Blessing three uses (#945, #11857)",
+  "contract": "Flames of Fate 707325 reads \"Your Aspect's Blessing now affects $s1 additional casts of Echo of Nozdormu, but its cooldown is doubled, and its mana cost is increased by $s3%.\" ($s1 = 2, $s3 = 50). Aspect's Blessing 802168: \"Your next Echo of Nozdormu or Flames of Neltharion is guaranteed to critically strike and triggers Aspect of Time\". 707325 effect 0 is SPELLMOD_CHARGES +2 on 802168, effect 1 SPELLMOD_COOLDOWN +60000 ms; 802168 has DBC ProcCharges 0, so the stock arithmetic gives 0 + 2 = 2 uses in all, one additional. The text says 1 + 2 = 3, and live logs agree: for three players (2026-07-12, 2026-08-10, 2026-08-23) every one of 18 blessing windows that holds Echo hits and ends before the 15 s expiry ends at the third consuming hit, none at the second, none at a fourth (mentor M-2e-3, issue #11857). The earlier #945 reading (\"the DBC-derived 2\") is reversed on that evidence: the class contract gives 802168 a base of one use (ADR conformance/pyromancer/0019). With crits off, the talented caster sees 3 charges after the cast, 2 after the first Echo of Nozdormu (567590, the level 60 rank), 1 after the second and no blessing after the third; four Echo casts give three critical hits. Without the talent one Echo ends the blessing and one of two Echoes is critical. The doubled cooldown is kept.",
   "timeout_ms": 90000,
   "players": [
     {
-      "id": "p",
+      "id": "talent",
       "race": 1,
       "class": 24,
-      "level": 80,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "control",
+      "race": 1,
+      "class": 24,
+      "level": 60,
       "spell_hit_rating": 10000
     }
   ],
   "creatures": [
     {
-      "id": "dummy",
-      "owner": "p",
+      "id": "dummy_talent",
+      "owner": "talent",
       "entry": 36,
-      "health": 1000000,
-      "distance": 3
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_control",
+      "owner": "control",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
     }
   ],
   "steps": [
@@ -29,33 +49,229 @@
     },
     {
       "action": "learn",
-      "actor": "p",
+      "actor": "talent",
       "spell": 802168
     },
     {
       "action": "learn",
-      "actor": "p",
-      "spell": 802174
+      "actor": "talent",
+      "spell": 800792
     },
     {
       "action": "learn",
-      "actor": "p",
+      "actor": "talent",
+      "spell": 520937
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 802168
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 800792
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 520937
+    },
+    {
+      "action": "learn",
+      "actor": "talent",
       "spell": 707325
     },
     {
+      "action": "set_aura",
+      "label": "talent: spell penetration, no resist",
+      "actor": "talent",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "talent",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "talent: natural critical strikes off",
+      "actor": "talent",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
       "action": "set_power",
-      "actor": "p",
-      "value": 3000
+      "actor": "talent",
+      "power": 0,
+      "value": 2500
     },
     {
       "action": "cast",
-      "actor": "p",
+      "label": "talent: Aspect's Blessing",
+      "actor": "talent",
+      "spell": 802168
+    },
+    {
+      "action": "set_aura",
+      "label": "control: spell penetration, no resist",
+      "actor": "control",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "control: natural critical strikes off",
+      "actor": "control",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "cast",
+      "label": "control: Aspect's Blessing",
+      "actor": "control",
       "spell": 802168
     },
     {
       "action": "assert",
-      "label": "Aspect's Blessing is applied with the two charges Flames of Fate adds (SPELLMOD_CHARGES +2 on a base of 0)",
-      "actor": "p",
+      "label": "talent: Aspect's Blessing holds 3 charges, 1 use plus the 2 of Flames of Fate",
+      "actor": "talent",
+      "metric": "aura_charges",
+      "spell": 802168,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "talent: the cooldown is doubled from the DBC 60000 ms (SPELLMOD_COOLDOWN +60000)",
+      "actor": "talent",
+      "metric": "cooldown_ms",
+      "spell": 802168,
+      "min": 100000,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "control: Aspect's Blessing is active",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 802168,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "control: the cooldown stays at most the DBC 60000 ms",
+      "actor": "control",
+      "metric": "cooldown_ms",
+      "spell": 802168,
+      "min": 40000,
+      "max": 60000
+    },
+    {
+      "action": "wait",
+      "ms": 1600,
+      "label": "Let the global cooldown expire"
+    },
+    {
+      "action": "set_aura",
+      "actor": "talent",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "talent",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "talent",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "talent",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "talent",
+      "spell": 567590
+    },
+    {
+      "action": "cast",
+      "label": "talent: Echo of Nozdormu 1",
+      "actor": "talent",
+      "spell": 567590,
+      "target": "dummy_talent"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 567590
+    },
+    {
+      "action": "cast",
+      "label": "control: Echo of Nozdormu 1",
+      "actor": "control",
+      "spell": 567590,
+      "target": "dummy_control"
+    },
+    {
+      "action": "wait",
+      "ms": 3500,
+      "label": "Echo of Nozdormu has a 2500 ms cast and a flight"
+    },
+    {
+      "action": "assert",
+      "label": "talent: the first Echo of Nozdormu leaves 2 charges",
+      "actor": "talent",
       "metric": "aura_charges",
       "spell": 802168,
       "equals": 2,
@@ -63,71 +279,245 @@
     },
     {
       "action": "assert",
-      "label": "Its cooldown is doubled from the DBC 60000 ms to 120000 ms (SPELLMOD_COOLDOWN +60000)",
-      "actor": "p",
-      "metric": "cooldown_ms",
+      "label": "control: one Echo of Nozdormu ends the blessing",
+      "actor": "control",
+      "metric": "aura",
       "spell": 802168,
-      "min": 100000,
-      "within_ms": 2000
-    },
-    {
-      "action": "wait",
-      "ms": 2500,
-      "label": "Let the global cooldown expire"
+      "equals": 0,
+      "within_ms": 3000
     },
     {
       "action": "set_aura",
-      "actor": "p",
+      "actor": "talent",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "talent",
       "spell": 807533,
-      "stacks": 2
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "talent",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "talent",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "talent",
+      "spell": 567590
     },
     {
       "action": "cast",
-      "actor": "p",
-      "spell": 802174,
-      "target": "dummy"
+      "label": "talent: Echo of Nozdormu 2",
+      "actor": "talent",
+      "spell": 567590,
+      "target": "dummy_talent"
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 567590
+    },
+    {
+      "action": "cast",
+      "label": "control: Echo of Nozdormu 2",
+      "actor": "control",
+      "spell": 567590,
+      "target": "dummy_control"
     },
     {
       "action": "wait",
-      "ms": 2500
+      "ms": 3500,
+      "label": "Echo of Nozdormu has a 2500 ms cast and a flight"
     },
     {
       "action": "assert",
-      "label": "The first Echo of Nozdormu consumes one charge and the blessing stays",
-      "actor": "p",
+      "label": "talent: the second Echo of Nozdormu leaves 1 charge",
+      "actor": "talent",
       "metric": "aura_charges",
       "spell": 802168,
       "equals": 1,
       "within_ms": 3000
     },
     {
-      "action": "set_power",
-      "actor": "p",
-      "value": 3000
+      "action": "set_aura",
+      "actor": "talent",
+      "spell": 807389,
+      "stacks": 0
     },
     {
       "action": "set_aura",
-      "actor": "p",
+      "actor": "talent",
       "spell": 807533,
-      "stacks": 2
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "talent",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "talent",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "talent",
+      "spell": 567590
     },
     {
       "action": "cast",
-      "actor": "p",
-      "spell": 802174,
-      "target": "dummy"
+      "label": "talent: Echo of Nozdormu 3",
+      "actor": "talent",
+      "spell": 567590,
+      "target": "dummy_talent"
     },
     {
       "action": "wait",
-      "ms": 2500
+      "ms": 3500,
+      "label": "Echo of Nozdormu has a 2500 ms cast and a flight"
     },
     {
       "action": "assert",
-      "label": "The second Echo of Nozdormu consumes the last charge",
-      "actor": "p",
+      "label": "talent: the third Echo of Nozdormu ends the blessing",
+      "actor": "talent",
       "metric": "aura",
       "spell": 802168,
       "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "talent",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "talent",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "talent",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "talent",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "talent",
+      "spell": 567590
+    },
+    {
+      "action": "cast",
+      "label": "talent: Echo of Nozdormu 4",
+      "actor": "talent",
+      "spell": 567590,
+      "target": "dummy_talent"
+    },
+    {
+      "action": "wait",
+      "ms": 3500,
+      "label": "Echo of Nozdormu has a 2500 ms cast and a flight"
+    },
+    {
+      "action": "assert",
+      "label": "talent: the blessing stays gone after the fourth Echo",
+      "actor": "talent",
+      "metric": "aura",
+      "spell": 802168,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "talent: 3 Echo of Nozdormu hit(s) critical",
+      "actor": "talent",
+      "metric": "spell_damage_count",
+      "spell": 567590,
+      "target": "dummy_talent",
+      "periodic": false,
+      "critical": true,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "talent: 1 Echo of Nozdormu hit(s) not critical",
+      "actor": "talent",
+      "metric": "spell_damage_count",
+      "spell": 567590,
+      "target": "dummy_talent",
+      "periodic": false,
+      "critical": false,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "control: 1 Echo of Nozdormu hit(s) critical",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 567590,
+      "target": "dummy_control",
+      "periodic": false,
+      "critical": true,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "control: 1 Echo of Nozdormu hit(s) not critical",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 567590,
+      "target": "dummy_control",
+      "periodic": false,
+      "critical": false,
+      "equals": 1,
       "within_ms": 3000
     }
   ]

@@ -13,17 +13,21 @@
 | `pet_attack_ms` | `null` | After a trigger cast (required there, refused under `attack_swings`): the attack time |
 | `pet_attack_in_before` | `true` | After a trigger cast: also send the pet in the control phase |
 | `pet_auras` | `[]` | `[spell, stacks]` pairs (stacks 1..255) set once on the pet after the summon (ADR 1609) |
+| `pet_health` | `null` | `[value]` or `[value, maximum]` set on the pet in each phase, before the trigger (ADR 1649) |
 
 The summon steps go after the learns that follow the base steps, so the passives an entry learns are known when the pet
 is raised; a gate learned between the phases is not. After the summon the pet is set passive (stance 0) and its autocast
 list applied, then each `pet_auras` aura set on it (`set_aura` with `pet: true`; the contract and the expectation model
-name them). In each phase the pet takes `pet_stance`, is sent at the dummy (`attack` with `pet: true`) and its
-`pet_entry` is read (`<spell> summoned_pet engaged before|after`). After a trigger cast the pet attacks for
-`pet_attack_ms` and is set passive; under `attack_swings` it attacks from the start of the phase and is set passive
-after the caster's `stop_attack`.
+name them). With `pet_health`, each phase starts with a `set_health` step on the pet (`tamed_pet`'s parse and step), so
+a heal on the pet has missing health to fill; under `attack_swings` it comes before the pet is sent at the dummy. In
+each phase the pet takes `pet_stance`, is sent at the dummy (`attack` with `pet: true`) and its `pet_entry` is read
+(`<spell> summoned_pet engaged before|after`). After a trigger cast the pet attacks for `pet_attack_ms` and is set
+passive; under `attack_swings` it attacks from the start of the phase and is set passive after the caster's
+`stop_attack`.
 
 The judge returns `unmeasured` unless the ready read and every engaged read equal `entry`. Refused: with `tamed_pet`;
-`pet_auras` empty, with stacks outside 1..255, a third item or a repeated spell; with a setup cast or gate cast of the
+`pet_auras` empty, with stacks outside 1..255, a third item or a repeated spell; `pet_health` other than one or two
+positive ints, or a value above its maximum; with a setup cast or gate cast of the
 summon spell (a second summon is refused in game); without the dummy; with `pet_attack_ms` under `attack_swings` or
 without it after a trigger cast; `pet_attack_in_before` true when the control phase does not cast the trigger.
 

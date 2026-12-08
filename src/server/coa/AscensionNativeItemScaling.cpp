@@ -438,6 +438,9 @@ void QuestRewardStored(Player* player, Item* item, Quest const* quest)
         return;
 
     LocalLevelScaling::QuestCurve const* curve = LocalLevelScaling::QuestCurveFor(quest->GetQuestId());
+    if (curve && int32(player->GetLevel()) < std::max<int32>(1, curve->MinLevel))
+        curve = nullptr;
+
     uint32 const key = curve ? uint32(std::max<int32>(1, LocalLevelScaling::CurveLevel(*curve, player->GetLevel())))
                              : ItemLadder::ClientKey(player->GetLevel());
     AssignLevel(player, item, key);
@@ -501,8 +504,23 @@ uint32 AuctionLevel(uint32 itemGuidLow, ItemTemplate const* proto)
     return IsScalingItem(proto) ? proto->ItemLevel : 0;
 }
 
+uint32 AuctionRequiredLevel(uint32 itemGuidLow, ItemTemplate const* proto)
+{
+    uint32 level = 0;
+    {
+        std::shared_lock lock(levelsMutex);
+        if (auto const stored = instanceLevels.find(itemGuidLow); stored != instanceLevels.end())
+            level = stored->second;
+    }
+    if (!level || level == proto->ItemLevel)
+        return proto->RequiredLevel;
+
+    ItemLadder::Row const* row = LadderStore::Instance().Row(proto->ItemId, level);
+    return row ? row->RequiredLevel : proto->RequiredLevel;
+}
+
 constexpr LocalLevelScaling::ItemPreviewHooks PreviewHooks = { &RollLevel, &CorpseLevel, &Inspected,
-    &MailListed, &AuctionLevel };
+    &MailListed, &AuctionLevel, &AuctionRequiredLevel };
 
 void SendClientState(Player* player)
 {

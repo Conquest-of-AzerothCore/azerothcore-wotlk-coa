@@ -1,8 +1,11 @@
 {
   "schema": 1,
   "exclusive": {
+    "personal-bank-gold-refund-mail": "Mails back and deletes every stored Personal and Realm bank gold row on the server, including rows other cases seed",
+    "personal-bank-gold-refund-trial-account": "Mails back and deletes every stored Personal and Realm bank gold row on the server, including rows other cases seed",
     "setis-world-boss-altar-loot": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "snowgrave-world-boss-instance": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
+    "ascension-reward-items": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "kazzak-throne-follows-release-stage": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "lfg-mythic-dungeons-follow-release-stage": "Sets the process-global raid release stage (.raidphase) that gates every raid map and Dungeon Finder difficulty",
     "bloodforged-high-risk-drop": "set_phase 1 affects live creatures outside the case's lane phase",
@@ -109,10 +112,12 @@
     "mythic-plus-boon-never-by-mail": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-boon-pickup-gives-items-11381": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-chests-give-no-loot-11757": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-death-costs-five-seconds": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-edrim-mass-recycle-window-6547": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-edrim-sells-brc-items-8177": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-edrim-sells-normal-items-8313": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-edrim": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-upgrade-keeps-enchant-12657": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-member-leaves-group-bricks": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-owner-leaves-group-bricks-7354": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-owner-leaves-instance-bricks-7354": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
@@ -122,6 +127,7 @@
     "mythic-plus-start-window-and-preparation": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-wing-rewards": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-release-stage-0-and-caps": "Sets the process-global Mythic+ release stage (.mythic stage), which would change concurrent cases",
-    "mythic-plus-release-stage-keystone-stays-at-cap": "Sets the process-global Mythic+ release stage (.mythic stage), which would change concurrent cases"
+    "mythic-plus-release-stage-keystone-stays-at-cap": "Sets the process-global Mythic+ release stage (.mythic stage), which would change concurrent cases",
+    "mythic-plus-pack-tactics-ends-with-run": "Sets the process-global Mythic+ release stage and affix week (.mythic stage, .mythic week) that other cases read"
   }
 }

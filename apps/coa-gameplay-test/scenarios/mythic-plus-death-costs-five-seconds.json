@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "name": "Mythic+ deaths cost 5 seconds and are counted for the tracker",
+  "contract": [
+    "A player death during a running key takes MythicPlus.DeathPenaltySeconds (5) off the timer at once and",
+    "tells every client in the instance the death count and the time lost, for the tracker's death counter",
+    "(addon whisper COAMythic DEATHS <deaths> <seconds lost>). A tracker that reloads asks again with COAMythic SYNC.",
+    "Scarlet Monastery - Armory (LFG 2853, limit 1620 s): set to 1000 s elapsed, 620 s left; one death leaves at most 615 s."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "name": "Deathcount"
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "label": "PREREQUISITE: MythicPlus.DeathPenaltySeconds is 5",
+      "command": "mythic deathpenalty 5"
+    },
+    {
+      "action": "console",
+      "label": "SETUP: Mythic+ released up to +40",
+      "command": "mythic stage 4",
+      "restore": "mythic stage"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "hero",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 1630.3,
+      "y": -333.9,
+      "z": 18.6
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 1233263,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "actor": "hero",
+      "item": 1233263,
+      "spell": 161
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: socket window",
+      "actor": "hero",
+      "metric": "server_packets",
+      "opcode": 2310,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "client_packet",
+      "actor": "hero",
+      "opcode": 1319
+    },
+    {
+      "action": "wait",
+      "ms": 10500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the run is under way",
+      "actor": "hero",
+      "metric": "rooted",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "console",
+      "label": "SETUP: the run is 1000 s old, 620 s of the Armory's 1620 s are left",
+      "command": "mythic elapsed 1000 Deathcount"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no death yet",
+      "actor": "hero",
+      "metric": "server_packet_u32",
+      "opcode": 2314,
+      "min": 616500,
+      "max": 620000,
+      "within_ms": 1500
+    },
+    {
+      "action": "die",
+      "label": "The hero dies during the run",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "The death takes 5 s off the timer at once",
+      "actor": "hero",
+      "metric": "server_packet_u32",
+      "opcode": 2314,
+      "min": 610000,
+      "max": 614500,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The tracker is told: 1 death, 5 s lost",
+      "actor": "hero",
+      "metric": "whispers_received",
+      "from": "hero",
+      "text": "COAMythic\tDEATHS\t1\t5",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "whisper",
+      "label": "A reloaded tracker asks for the count again",
+      "actor": "hero",
+      "to": "Deathcount",
+      "language": 4294967295,
+      "text": "COAMythic\tSYNC"
+    },
+    {
+      "action": "assert",
+      "label": "The count comes back on request",
+      "actor": "hero",
+      "metric": "whispers_received",
+      "from": "hero",
+      "text": "COAMythic\tDEATHS\t1\t5",
+      "equals": 2,
+      "within_ms": 1500
+    },
+    {
+      "action": "console",
+      "label": "SETUP: Revive the hero for a second death",
+      "command": "revive Deathcount"
+    },
+    {
+      "action": "die",
+      "label": "The same hero dies again during the run",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "The tracker counts each death once and reports the accumulated time lost",
+      "actor": "hero",
+      "metric": "whispers_received",
+      "from": "hero",
+      "text": "COAMythic\tDEATHS\t2\t10",
+      "equals": 1,
+      "within_ms": 1500
+    }
+  ]
+}

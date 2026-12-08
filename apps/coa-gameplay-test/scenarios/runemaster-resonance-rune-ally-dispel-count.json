@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "name": "Runemaster Resonance Rune dispels 3 harmful magic effects from an ally (F-18)",
+  "contract": [
+    "Resonance Rune 803679 Effect[1] SPELL_EFFECT_DISPEL BasePoints 2 + 1 = 3 on TARGET_UNIT_DEST_AREA_ALLY, MiscValue 1 (magic), SPELL_ATTR6_DO_NOT_CHAIN_TO_CROWD_CONTROLLED_TARGETS: an area effect skips a unit under UNIT_STATE_CONTROLLED, which includes fear (SpellInfo::CheckTarget).",
+    "Two grouped allies carry four harmful magic effects (Shadow Word: Pain 589, Corruption 172, Flame Shock 8050, Moonfire 8921); 'feared' also carries Fear 5782. With no cast all four hold. One cast at 'ally' leaves exactly 1 of 4 on it (3 removed) and all 4 on the feared ally."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "feared",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "feared"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 803679
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 589,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "feared",
+      "spell": 589,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 172,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "feared",
+      "spell": 172,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 8050,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "feared",
+      "spell": 8050,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 8921,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "feared",
+      "spell": 8921,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "feared",
+      "spell": 5782,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "snapshot",
+      "label": "ctl: ally holds 589 (running sum)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 589,
+      "save_as": "ctl_ally_sum_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "ctl_ally_sum_0",
+      "save_as": "ctl_ally_neg_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "ctl: ally holds 172 (running sum)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 172,
+      "relative_to": "ctl_ally_neg_0",
+      "save_as": "ctl_ally_sum_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "ctl_ally_sum_1",
+      "save_as": "ctl_ally_neg_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "ctl: ally holds 8050 (running sum)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 8050,
+      "relative_to": "ctl_ally_neg_1",
+      "save_as": "ctl_ally_sum_2"
+    },
+    {
+      "action": "snapshot",
+      "label": "negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "ctl_ally_sum_2",
+      "save_as": "ctl_ally_neg_2"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: with no cast the free ally holds all 4 harmful magic effects",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 8921,
+      "relative_to": "ctl_ally_neg_2",
+      "equals": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "ctlr: feared holds 589 (running sum)",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 589,
+      "save_as": "ctlr_feared_sum_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "ctlr_feared_sum_0",
+      "save_as": "ctlr_feared_neg_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "ctlr: feared holds 172 (running sum)",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 172,
+      "relative_to": "ctlr_feared_neg_0",
+      "save_as": "ctlr_feared_sum_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "ctlr_feared_sum_1",
+      "save_as": "ctlr_feared_neg_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "ctlr: feared holds 8050 (running sum)",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 8050,
+      "relative_to": "ctlr_feared_neg_1",
+      "save_as": "ctlr_feared_sum_2"
+    },
+    {
+      "action": "snapshot",
+      "label": "negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "ctlr_feared_sum_2",
+      "save_as": "ctlr_feared_neg_2"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: with no cast the feared ally holds all 4 harmful magic effects",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 8921,
+      "relative_to": "ctlr_feared_neg_2",
+      "equals": 4
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803679
+    },
+    {
+      "action": "cast",
+      "label": "Resonance Rune at the free ally",
+      "actor": "caster",
+      "spell": 803679,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "snapshot",
+      "label": "cast: ally holds 589 (running sum)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 589,
+      "save_as": "cast_ally_sum_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "cast_ally_sum_0",
+      "save_as": "cast_ally_neg_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "cast: ally holds 172 (running sum)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 172,
+      "relative_to": "cast_ally_neg_0",
+      "save_as": "cast_ally_sum_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "cast_ally_sum_1",
+      "save_as": "cast_ally_neg_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "cast: ally holds 8050 (running sum)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 8050,
+      "relative_to": "cast_ally_neg_1",
+      "save_as": "cast_ally_sum_2"
+    },
+    {
+      "action": "snapshot",
+      "label": "negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "cast_ally_sum_2",
+      "save_as": "cast_ally_neg_2"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one cast removes 3 of the 4 harmful magic effects from the free ally (1 left; 1 removed before the fix)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 8921,
+      "relative_to": "cast_ally_neg_2",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "castr: feared holds 589 (running sum)",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 589,
+      "save_as": "castr_feared_sum_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "castr_feared_sum_0",
+      "save_as": "castr_feared_neg_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "castr: feared holds 172 (running sum)",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 172,
+      "relative_to": "castr_feared_neg_0",
+      "save_as": "castr_feared_sum_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "castr_feared_sum_1",
+      "save_as": "castr_feared_neg_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "castr: feared holds 8050 (running sum)",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 8050,
+      "relative_to": "castr_feared_neg_1",
+      "save_as": "castr_feared_sum_2"
+    },
+    {
+      "action": "snapshot",
+      "label": "negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "castr_feared_sum_2",
+      "save_as": "castr_feared_neg_2"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a feared ally (UNIT_STATE_FLEEING) is not chosen by the area effect and keeps all 4",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 8921,
+      "relative_to": "castr_feared_neg_2",
+      "equals": 4
+    }
+  ]
+}
