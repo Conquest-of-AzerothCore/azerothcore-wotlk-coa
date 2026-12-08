@@ -14005,7 +14005,8 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "804753 Effect[0] SPELL_EFFECT_TELEPORT_UNITS TargetB TARGET_DEST_DB: spell_target_position row 804753 is map 1 (-8167.18, -4766.8, 33.9648), the Tanaris Caverns of Time entrance of the stock spells 37778 and 46343 (acore_world and the coa_test world of the run). CastingTimeIndex 7; reagent 17031 granted by the harness. map_id reads 0 before and 1 after the 10000 ms cast (SpellCastTimes 7).",
-      "cast_in_before": false
+      "cast_in_before": false,
+      "own_cast_position": true
     },
     {
       "spell": 804753,
@@ -14026,7 +14027,8 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "804753 Effect[0] SPELL_EFFECT_TELEPORT_UNITS TargetB TARGET_DEST_DB: spell_target_position row 804753 is map 1 (-8167.18, -4766.8, 33.9648), the Tanaris Caverns of Time entrance of the stock spells 37778 and 46343 (acore_world and the coa_test world of the run). CastingTimeIndex 7; reagent 17031 granted by the harness. position_x reads the start (-8949.95, the home bind of the reference character) before and the entrance after the 10000 ms cast.",
-      "cast_in_before": false
+      "cast_in_before": false,
+      "own_cast_position": true
     },
     {
       "spell": 583403,
@@ -14055,7 +14057,8 @@
         "z": 55.5,
         "o": 0.0,
         "source": "Elwynn Forest location of apps/coa-gameplay-test/scenarios/innkeeper-hearthstone-5671.json"
-      }
+      },
+      "own_cast_position": true
     },
     {
       "spell": 510236,
@@ -15193,7 +15196,8 @@
       "ally_arm": {
         "allies": 1,
         "arms": []
-      }
+      },
+      "own_cast_position": true
     },
     {
       "spell": 520855,
@@ -17437,6 +17441,568 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "520936 DurationIndex 32 = 6000 ms (SpellDuration.dbc); the roll is forced to 100 % (forced_roll); the remaining duration is read 1900 ms after the Unmake cast (its last periodic tick refreshes the buff)."
+    },
+    {
+      "spell": 801294,
+      "name": "Rewind returns the caster to the clone's position (x)",
+      "kind": "metric_delta",
+      "variant": "rewind_x",
+      "label_suffix": "rewind_x",
+      "quote": "You rewind back to your last Infinite Clone, setting your health, mana, and position to what it was when the clone was created.",
+      "trigger_spell": 801294,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        804492
+      ],
+      "setup_in_before": true,
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": -8949.95,
+      "expected": -8964.95,
+      "tolerance": 2,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "recorded_shift": {
+        "index": 0,
+        "dx": -15
+      },
+      "own_cast_position": true,
+      "observe_source": "801294 Rewind: Effect[0] DUMMY (spell_ascension_rewind, AscensionChronomancerMovement.cpp:91-131: CheckCast needs the caster's recorded Infinite Clone; Restore casts 572883 at the caster, removes 704154, unsummons the clone, NearTeleportTo the recorded position and sets the recorded health and mana, each capped at the maximum), Effect[1] REMOVE_AURA 704154, Effect[2] aura 31 MOD_INCREASE_SPEED 49 + 1 = 50 %, DurationIndex 32 = 6000 ms, CasterAuraSpell 704154, AttributesEx5 0x60008 (usable while stunned, feared, confused). Infinite Clone 804492 forces 801299, whose clone records the caster's position, health and mana when it is summoned (:49-58) and gives 704154. recorded_shift: each phase moves the caster 15 yd along -x before the clone cast and back to the start after it, so the before phase (no Rewind) reads the shifted state and the treatment reads the restored one. position_x reads the start (-8949.95, the home bind of the reference character) without Rewind and the clone's place 15 yd along -x (-8964.95) after it."
+    },
+    {
+      "spell": 801294,
+      "name": "Rewind sets the caster's health to the recorded value",
+      "kind": "metric_delta",
+      "variant": "rewind_health",
+      "label_suffix": "rewind_health",
+      "quote": "You rewind back to your last Infinite Clone, setting your health, mana, and position to what it was when the clone was created.",
+      "trigger_spell": 801294,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        804492
+      ],
+      "setup_in_before": true,
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 500,
+      "expected": 1000,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "recorded_shift": {
+        "index": 0,
+        "dx": -15,
+        "health": 500
+      },
+      "caster_health": [
+        1000,
+        2000
+      ],
+      "observe_source": "801294 Rewind: Effect[0] DUMMY (spell_ascension_rewind, AscensionChronomancerMovement.cpp:91-131: CheckCast needs the caster's recorded Infinite Clone; Restore casts 572883 at the caster, removes 704154, unsummons the clone, NearTeleportTo the recorded position and sets the recorded health and mana, each capped at the maximum), Effect[1] REMOVE_AURA 704154, Effect[2] aura 31 MOD_INCREASE_SPEED 49 + 1 = 50 %, DurationIndex 32 = 6000 ms, CasterAuraSpell 704154, AttributesEx5 0x60008 (usable while stunned, feared, confused). Infinite Clone 804492 forces 801299, whose clone records the caster's position, health and mana when it is summoned (:49-58) and gives 704154. recorded_shift: each phase moves the caster 15 yd along -x before the clone cast and back to the start after it, so the before phase (no Rewind) reads the shifted state and the treatment reads the restored one. caster_health sets 1000 of 2000 at the start of each phase, so the clone records 1000; recorded_shift sets 500 after it. health reads 500 without Rewind and 1000 after it (regeneration off)."
+    },
+    {
+      "spell": 801294,
+      "name": "Rewind sets the caster's mana to the recorded value",
+      "kind": "metric_delta",
+      "variant": "rewind_mana",
+      "label_suffix": "rewind_mana",
+      "quote": "You rewind back to your last Infinite Clone, setting your health, mana, and position to what it was when the clone was created.",
+      "trigger_spell": 801294,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        804492
+      ],
+      "setup_in_before": true,
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 400,
+      "expected": 1225,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "recorded_shift": {
+        "index": 0,
+        "dx": -15,
+        "mana": 400
+      },
+      "observe_source": "801294 Rewind: Effect[0] DUMMY (spell_ascension_rewind, AscensionChronomancerMovement.cpp:91-131: CheckCast needs the caster's recorded Infinite Clone; Restore casts 572883 at the caster, removes 704154, unsummons the clone, NearTeleportTo the recorded position and sets the recorded health and mana, each capped at the maximum), Effect[1] REMOVE_AURA 704154, Effect[2] aura 31 MOD_INCREASE_SPEED 49 + 1 = 50 %, DurationIndex 32 = 6000 ms, CasterAuraSpell 704154, AttributesEx5 0x60008 (usable while stunned, feared, confused). Infinite Clone 804492 forces 801299, whose clone records the caster's position, health and mana when it is summoned (:49-58) and gives 704154. recorded_shift: each phase moves the caster 15 yd along -x before the clone cast and back to the start after it, so the before phase (no Rewind) reads the shifted state and the treatment reads the restored one. The treatment clone is cast at cast_power 1376 and pays 11 % of the base mana 1376 (ManaCostPercentage 11, SpellInfo::CalcPowerCost int32 of 151.36 = 151), so it records 1225; recorded_shift sets 400 after it. power 0 reads 400 without Rewind and 1225 after it (Rewind costs nothing; regeneration off)."
+    },
+    {
+      "spell": 801294,
+      "name": "Rewind raises the caster's run speed by 50 %",
+      "kind": "metric_delta",
+      "variant": "rewind_speed",
+      "label_suffix": "rewind_speed",
+      "quote": "and your movement speed is increased by $s3% for $d.",
+      "trigger_spell": 801294,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        804492
+      ],
+      "setup_in_before": true,
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.5,
+      "tolerance": 0.01,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "recorded_shift": {
+        "index": 0,
+        "dx": -15
+      },
+      "observe_source": "801294 Rewind: Effect[0] DUMMY (spell_ascension_rewind, AscensionChronomancerMovement.cpp:91-131: CheckCast needs the caster's recorded Infinite Clone; Restore casts 572883 at the caster, removes 704154, unsummons the clone, NearTeleportTo the recorded position and sets the recorded health and mana, each capped at the maximum), Effect[1] REMOVE_AURA 704154, Effect[2] aura 31 MOD_INCREASE_SPEED 49 + 1 = 50 %, DurationIndex 32 = 6000 ms, CasterAuraSpell 704154, AttributesEx5 0x60008 (usable while stunned, feared, confused). Infinite Clone 804492 forces 801299, whose clone records the caster's position, health and mana when it is summoned (:49-58) and gives 704154. recorded_shift: each phase moves the caster 15 yd along -x before the clone cast and back to the start after it, so the before phase (no Rewind) reads the shifted state and the treatment reads the restored one. run_speed_rate reads 1.0 without Rewind and 1.5 (Effect[2] +50 %) 800 ms after it."
+    },
+    {
+      "spell": 801294,
+      "name": "Rewind slows an enemy at the caster's initial location",
+      "kind": "metric_delta",
+      "variant": "rewind_slow",
+      "label_suffix": "rewind_slow",
+      "quote": "Enemies in your initial location are slowed by $572883s1%",
+      "trigger_spell": 801294,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        804492
+      ],
+      "setup_in_before": true,
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.5,
+      "tolerance": 0.01,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "recorded_shift": {
+        "index": 0,
+        "dx": -15
+      },
+      "measure_actor": "dummy",
+      "dummy_distance": 3,
+      "expected_ratio": 0.5,
+      "observe_source": "801294 Rewind: Effect[0] DUMMY (spell_ascension_rewind, AscensionChronomancerMovement.cpp:91-131: CheckCast needs the caster's recorded Infinite Clone; Restore casts 572883 at the caster, removes 704154, unsummons the clone, NearTeleportTo the recorded position and sets the recorded health and mana, each capped at the maximum), Effect[1] REMOVE_AURA 704154, Effect[2] aura 31 MOD_INCREASE_SPEED 49 + 1 = 50 %, DurationIndex 32 = 6000 ms, CasterAuraSpell 704154, AttributesEx5 0x60008 (usable while stunned, feared, confused). Infinite Clone 804492 forces 801299, whose clone records the caster's position, health and mana when it is summoned (:49-58) and gives 704154. recorded_shift: each phase moves the caster 15 yd along -x before the clone cast and back to the start after it, so the before phase (no Rewind) reads the shifted state and the treatment reads the restored one. 572883 Effect[0] aura 33 MOD_DECREASE_SPEED -51 + 1 = -50 % at TARGET_SRC_CASTER / TARGET_UNIT_SRC_AREA_ENEMY, radius index 14 = 8 yd, cast by Restore before the teleport. The dummy stands 3 yd from the start, where Rewind is cast, and 18 yd from the clone's place: its run_speed_rate after Rewind is judged as 0.5 of its reading without it (expected_ratio; the dummy's own run rate, 1.14286 in prove t7a, is at least the least before reading 1.0)."
+    },
+    {
+      "spell": 801294,
+      "name": "Rewind is cast and restores the health while stunned",
+      "kind": "metric_delta",
+      "variant": "rewind_stunned",
+      "label_suffix": "rewind_stunned",
+      "quote": "Usable while stunned, feared, or disoriented.",
+      "trigger_spell": 801294,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        804492
+      ],
+      "setup_in_before": true,
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 500,
+      "expected": 1000,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 3500,
+      "recorded_shift": {
+        "index": 0,
+        "dx": -15,
+        "health": 500
+      },
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            853,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      },
+      "caster_health": [
+        1000,
+        2000
+      ],
+      "observe_source": "801294 Rewind: Effect[0] DUMMY (spell_ascension_rewind, AscensionChronomancerMovement.cpp:91-131: CheckCast needs the caster's recorded Infinite Clone; Restore casts 572883 at the caster, removes 704154, unsummons the clone, NearTeleportTo the recorded position and sets the recorded health and mana, each capped at the maximum), Effect[1] REMOVE_AURA 704154, Effect[2] aura 31 MOD_INCREASE_SPEED 49 + 1 = 50 %, DurationIndex 32 = 6000 ms, CasterAuraSpell 704154, AttributesEx5 0x60008 (usable while stunned, feared, confused). Infinite Clone 804492 forces 801299, whose clone records the caster's position, health and mana when it is summoned (:49-58) and gives 704154. recorded_shift: each phase moves the caster 15 yd along -x before the clone cast and back to the start after it, so the before phase (no Rewind) reads the shifted state and the treatment reads the restored one. after_setup_auras makes the caster stunned (Hammer of Justice 853, aura 12 MOD_STUN, mechanic 12, 3000 ms) right after the clone cast of each phase; caster_health sets 1000 of 2000 at the start of each phase, so the clone records 1000; recorded_shift sets 500 after it. health reads 500 without Rewind and 1000 after it (regeneration off). A refused Rewind leaves 500. expire_ms 3500 outlasts the before phase's aura, so the treatment clone is not cast under it."
+    },
+    {
+      "spell": 801294,
+      "name": "Rewind is cast and restores the health while feared",
+      "kind": "metric_delta",
+      "variant": "rewind_feared",
+      "label_suffix": "rewind_feared",
+      "quote": "Usable while stunned, feared, or disoriented.",
+      "trigger_spell": 801294,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        804492
+      ],
+      "setup_in_before": true,
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 500,
+      "expected": 1000,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 10500,
+      "recorded_shift": {
+        "index": 0,
+        "dx": -15,
+        "health": 500
+      },
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            5782,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      },
+      "caster_health": [
+        1000,
+        2000
+      ],
+      "observe_source": "801294 Rewind: Effect[0] DUMMY (spell_ascension_rewind, AscensionChronomancerMovement.cpp:91-131: CheckCast needs the caster's recorded Infinite Clone; Restore casts 572883 at the caster, removes 704154, unsummons the clone, NearTeleportTo the recorded position and sets the recorded health and mana, each capped at the maximum), Effect[1] REMOVE_AURA 704154, Effect[2] aura 31 MOD_INCREASE_SPEED 49 + 1 = 50 %, DurationIndex 32 = 6000 ms, CasterAuraSpell 704154, AttributesEx5 0x60008 (usable while stunned, feared, confused). Infinite Clone 804492 forces 801299, whose clone records the caster's position, health and mana when it is summoned (:49-58) and gives 704154. recorded_shift: each phase moves the caster 15 yd along -x before the clone cast and back to the start after it, so the before phase (no Rewind) reads the shifted state and the treatment reads the restored one. after_setup_auras makes the caster feared (Fear 5782, aura 7 MOD_FEAR, mechanic 5, 10000 ms) right after the clone cast of each phase; caster_health sets 1000 of 2000 at the start of each phase, so the clone records 1000; recorded_shift sets 500 after it. health reads 500 without Rewind and 1000 after it (regeneration off). A refused Rewind leaves 500. expire_ms 10500 outlasts the before phase's aura, so the treatment clone is not cast under it."
+    },
+    {
+      "spell": 801294,
+      "name": "Rewind is cast and restores the health while disoriented",
+      "kind": "metric_delta",
+      "variant": "rewind_disoriented",
+      "label_suffix": "rewind_disoriented",
+      "quote": "Usable while stunned, feared, or disoriented.",
+      "trigger_spell": 801294,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        804492
+      ],
+      "setup_in_before": true,
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 500,
+      "expected": 1000,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 10500,
+      "recorded_shift": {
+        "index": 0,
+        "dx": -15,
+        "health": 500
+      },
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            2094,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      },
+      "caster_health": [
+        1000,
+        2000
+      ],
+      "observe_source": "801294 Rewind: Effect[0] DUMMY (spell_ascension_rewind, AscensionChronomancerMovement.cpp:91-131: CheckCast needs the caster's recorded Infinite Clone; Restore casts 572883 at the caster, removes 704154, unsummons the clone, NearTeleportTo the recorded position and sets the recorded health and mana, each capped at the maximum), Effect[1] REMOVE_AURA 704154, Effect[2] aura 31 MOD_INCREASE_SPEED 49 + 1 = 50 %, DurationIndex 32 = 6000 ms, CasterAuraSpell 704154, AttributesEx5 0x60008 (usable while stunned, feared, confused). Infinite Clone 804492 forces 801299, whose clone records the caster's position, health and mana when it is summoned (:49-58) and gives 704154. recorded_shift: each phase moves the caster 15 yd along -x before the clone cast and back to the start after it, so the before phase (no Rewind) reads the shifted state and the treatment reads the restored one. after_setup_auras makes the caster disoriented (Blind 2094, aura 5 MOD_CONFUSE, mechanic 2, 10000 ms) right after the clone cast of each phase; caster_health sets 1000 of 2000 at the start of each phase, so the clone records 1000; recorded_shift sets 500 after it. health reads 500 without Rewind and 1000 after it (regeneration off). A refused Rewind leaves 500. expire_ms 10500 outlasts the before phase's aura, so the treatment clone is not cast under it."
+    },
+    {
+      "spell": 574308,
+      "name": "Wand Expert (Wand of Time follows 0.2 per point of Spirit)",
+      "kind": "hit_ratio",
+      "variant": "spirit_slope",
+      "label_suffix": "spirit_slope",
+      "quote": "Increases your ranged attack power by $s1% of your Spirit",
+      "observe_spell": 520707,
+      "cast_power": 1376,
+      "learn": [
+        520707,
+        574308
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 42,
+      "expected": 0.2,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            486,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            486,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            486,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            486,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spirit",
+        "coefficient": 0.2,
+        "source": "Wand Expert 574308 Effect[0] aura 212 MOD_RANGED_ATTACK_POWER_OF_STAT_PERCENT misc 4 (Spirit), BasePoints 99 + 1 = 100 %: one ranged attack power per point of Spirit. Wand of Time 520707 Effect[0] NORMALIZED_WEAPON_DMG with the wand (Blackbone Wand 5239, INVTYPE_RANGEDRIGHT): ranged attack power / 14 x 2.8 (Unit::GetAPMultiplier, Unit.cpp:15317-15328) = 0.2 per point, so 0.2 per point of Spirit; Effect[1] 121 to 140 Arcane is fixed (Arcane spell power held). QA Test +1000 Spirit 486 (Effect[0] aura 29 MOD_STAT misc 4, the only effect) at 1000 (control) and 3000 (treatment); spirit (stat 4) read before every cast; spell penetration 823764 in both arms",
+        "held": [
+          "spell_power"
+        ],
+        "done_factor": true,
+        "school": 6
+      },
+      "expected_source": "Wand Expert 574308 Effect[0] aura 212 MOD_RANGED_ATTACK_POWER_OF_STAT_PERCENT misc 4 (Spirit), BasePoints 99 + 1 = 100 %: one ranged attack power per point of Spirit. Wand of Time 520707 Effect[0] NORMALIZED_WEAPON_DMG with the wand (Blackbone Wand 5239, INVTYPE_RANGEDRIGHT): ranged attack power / 14 x 2.8 (Unit::GetAPMultiplier, Unit.cpp:15317-15328) = 0.2 per point, so 0.2 per point of Spirit; Effect[1] 121 to 140 Arcane is fixed (Arcane spell power held). QA Test +1000 Spirit 486 (Effect[0] aura 29 MOD_STAT misc 4, the only effect) at 1000 (control) and 3000 (treatment); spirit (stat 4) read before every cast; spell penetration 823764 in both arms"
+    },
+    {
+      "spell": 806216,
+      "name": "Wand Mastery (Crystal Cannon attacks follow 0.2 per point of Spirit with Wand Expert)",
+      "kind": "hit_ratio",
+      "variant": "spirit_slope",
+      "label_suffix": "spirit_slope",
+      "quote": "launching 2 quick lesser Wand auto attacks at the enemy over $704481d, scaling with Spirit.",
+      "observe_spell": 560134,
+      "cast_power": 1376,
+      "learn": [
+        560134,
+        574308
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 28,
+      "expected": 0.2,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            486,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            486,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            486,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            486,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spirit",
+        "coefficient": 0.2,
+        "source": "Crystal Cannon 560134 (the wand attack 704481 triggers every 500 ms) Effect[0] NORMALIZED_WEAPON_DMG, no base points: the wand roll plus ranged attack power / 14 x 2.8 = 0.2 per point; no CoA code names 560134 or 704481, so its Spirit scaling is Wand Expert 574308 (100 % of Spirit as ranged attack power): 0.2 per point of Spirit. Arcane spell power held. QA Test +1000 Spirit 486 (Effect[0] aura 29 MOD_STAT misc 4, the only effect) at 1000 (control) and 3000 (treatment); spirit (stat 4) read before every cast; spell penetration 823764 in both arms",
+        "held": [
+          "spell_power"
+        ],
+        "done_factor": true,
+        "school": 6
+      },
+      "expected_source": "Crystal Cannon 560134 (the wand attack 704481 triggers every 500 ms) Effect[0] NORMALIZED_WEAPON_DMG, no base points: the wand roll plus ranged attack power / 14 x 2.8 = 0.2 per point; no CoA code names 560134 or 704481, so its Spirit scaling is Wand Expert 574308 (100 % of Spirit as ranged attack power): 0.2 per point of Spirit. Arcane spell power held. QA Test +1000 Spirit 486 (Effect[0] aura 29 MOD_STAT misc 4, the only effect) at 1000 (control) and 3000 (treatment); spirit (stat 4) read before every cast; spell penetration 823764 in both arms"
+    },
+    {
+      "spell": 704197,
+      "name": "Discovery bonus hit Spirit term: 0.25",
+      "kind": "hit_ratio",
+      "variant": "spirit_slope",
+      "label_suffix": "spirit_slope",
+      "quote": "your next Wand of Time or Artificer's Wand causes an additional ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+      "observe_spell": 806201,
+      "cast_power": 1376,
+      "learn": [
+        806201
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.25,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            486,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            486,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            486,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            486,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spirit",
+        "coefficient": 0.25,
+        "source": "tooltip $spi*0.25 of Discovery 500116 (the bonus hit 806201, Effect[0] NORMALIZED_WEAPON_DMG, Arcane); Arcane spell power and ranged attack power held. Lane F28 (M-2-5) adds the term; before it the slope reads 0. QA Test +1000 Spirit 486 (Effect[0] aura 29 MOD_STAT misc 4, the only effect) at 1000 (control) and 3000 (treatment); spirit (stat 4) read before every cast; spell penetration 823764 in both arms",
+        "held": [
+          "spell_power",
+          "ranged_attack_power"
+        ],
+        "done_factor": true,
+        "school": 6
+      },
+      "expected_source": "tooltip $spi*0.25 of Discovery 500116 (the bonus hit 806201, Effect[0] NORMALIZED_WEAPON_DMG, Arcane); Arcane spell power and ranged attack power held. Lane F28 (M-2-5) adds the term; before it the slope reads 0. QA Test +1000 Spirit 486 (Effect[0] aura 29 MOD_STAT misc 4, the only effect) at 1000 (control) and 3000 (treatment); spirit (stat 4) read before every cast; spell penetration 823764 in both arms"
+    },
+    {
+      "spell": 801281,
+      "name": "Gravity Bomb explosion ranged attack power term: 0.3",
+      "kind": "hit_ratio",
+      "variant": "rap_slope",
+      "label_suffix": "rap_slope",
+      "quote": "After $d they explode for ${($801282m1+$801282ppl1+$SP*1.2+$RAP*0.3)} Chromatic Damage in a $801254a1 yds radius.",
+      "observe_spell": 801282,
+      "cast_power": 1376,
+      "learn": [
+        801281
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.3,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            1,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            1,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "ranged_attack_power",
+        "coefficient": 0.3,
+        "source": "tooltip $RAP*0.3 of Gravity Bomb 801281 (the explosion 801282, SPELL_EFFECT_SCHOOL_DAMAGE, school mask 124, the lowest school 2 read for the held spell power); spell_bonus_data 801282 ap_bonus 0.3 (pending_db_world rev_1790822517027484912.sql) with UseRangedAttackPowerForDamage (AscensionChronomancerSecondary.cpp). QA Test +1000 Melee and Ranged AP 10031 Effect[1] aura 124 at 1000 (control) and 3000 (treatment), attack power moves too and is not used by the explosion; spell power held; spell penetration 823764 in both arms. The done factor is read on the spell path of Effect[0] (done_effect 0): the plain 1000 probe carries the 0.3 ranged attack power term itself and moved between the arms (1307 against 1907 in prove t8a).",
+        "held": [
+          "spell_power"
+        ],
+        "done_factor": true,
+        "done_effect": 0,
+        "school": 2
+      },
+      "cast_spell": 801281,
+      "cast_wait_ms": 6500,
+      "expected_source": "tooltip $RAP*0.3 of Gravity Bomb 801281 (the explosion 801282, SPELL_EFFECT_SCHOOL_DAMAGE, school mask 124, the lowest school 2 read for the held spell power); spell_bonus_data 801282 ap_bonus 0.3 (pending_db_world rev_1790822517027484912.sql) with UseRangedAttackPowerForDamage (AscensionChronomancerSecondary.cpp). QA Test +1000 Melee and Ranged AP 10031 Effect[1] aura 124 at 1000 (control) and 3000 (treatment), attack power moves too and is not used by the explosion; spell power held; spell penetration 823764 in both arms. The done factor is read on the spell path of Effect[0] (done_effect 0): the plain 1000 probe carries the 0.3 ranged attack power term itself and moved between the arms (1307 against 1907 in prove t8a)."
     }
   ],
   "player_observations": [],
