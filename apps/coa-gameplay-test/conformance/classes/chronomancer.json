@@ -3689,7 +3689,7 @@
         ]
       },
       "critical": false,
-      "trials": 20,
+      "trials": 52,
       "parts": 2,
       "void_on_cast_failure": true,
       "expected_source": "Spell.dbc 503831 Effect[0] aura 107 SPELLMOD_EFFECT2 (misc 12) and Effect[1] aura 107 SPELLMOD_EFFECT3 (misc 23), BasePoints 5 + 1 = 6 ($s1) on the class mask of 503829 (SpellFamilyFlags word 0 0x40); 503829 Effect[1] aura 108 SPELLMOD_DAMAGE on Chromatic Shard (base 0, +0 %) and Effect[2] aura 107 SPELLMOD_CRITICAL_CHANCE (base 0): 6 % per stack. Three stacks set by set_aura before every trial: +18 % damage expected on the non-critical hits, 1.18 (a first run with ten stacks read only 14 non-critical hits in 40 casts: the crit chance bonus of 503831 made most hits critical, which the non-critical filter drops). 823764 removes resists in both arms."
@@ -3848,7 +3848,7 @@
       },
       "critical": true,
       "force_crit": "spell",
-      "trials": 20,
+      "trials": 86,
       "parts": 2,
       "void_on_cast_failure": true,
       "expected_source": "Spell.dbc 706040 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, misc 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 49 + 1 = 50 ($s1), class mask word 2 0x2000000. Unit::SpellCriticalDamageBonus: a spell critical hit adds damage / 2 as its bonus and the modifier scales that bonus (bonus-only, as the Guardian Legionnaire 504730 entries, ADR 1441 live logs): 1.5 x D becomes 1.75 x D, a ratio of 1.1667. Forced spell crits, 823764 removes resists in both arms."
@@ -3898,7 +3898,7 @@
       },
       "critical": true,
       "force_crit": "spell",
-      "trials": 20,
+      "trials": 52,
       "parts": 2,
       "void_on_cast_failure": true,
       "expected_source": "Spell.dbc 706040 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, misc 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 49 + 1 = 50 ($s1), class mask word 2 0x2000000. Unit::SpellCriticalDamageBonus: a spell critical hit adds damage / 2 as its bonus and the modifier scales that bonus (bonus-only, as the Guardian Legionnaire 504730 entries, ADR 1441 live logs): 1.5 x D becomes 1.75 x D, a ratio of 1.1667. Forced spell crits, 823764 removes resists in both arms."
