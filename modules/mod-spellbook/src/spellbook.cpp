@@ -59,6 +59,7 @@
 #include "AscensionFelsworn.h"
 #include "AscensionGuardianCompletion.h"
 #include "AscensionPyromancerData.h"
+#include "AscensionStarcaller.h"
 #include "AscensionSpellProgressionData.h"
 #include "AscensionTalentReplacementData.h"
 #include "AscensionTrainerProficiency.h"
@@ -315,7 +316,8 @@ namespace
                 return;
             if (windowView && requiredLevel > maxPlayerLevel)
                 return;
-            if (!AscensionFelsworn::CanLearnRift(player, spellId))
+            if (!AscensionFelsworn::CanLearnRift(player, spellId) ||
+                !AscensionStarcaller::CanLearnMount(player, spellId))
                 return;
             if (windowView && classId == CLASS_FLESHWARDEN && player->HasAura(301302) &&
                 sSpellMgr->GetFirstSpellInChain(spellId) == 801016)
@@ -714,6 +716,7 @@ namespace
         if (found == rows.end())
         {
             if (!AscensionFelsworn::CanLearnRift(player, wanted) ||
+                !AscensionStarcaller::CanLearnMount(player, wanted) ||
                 !CanLearnTalentReplacement(player, wanted) ||
                 ReplacedByEchoOfNozdormu(player, wanted) ||
                 AscensionTrainerProficiency::ReplacedByTalent(player, wanted) ||

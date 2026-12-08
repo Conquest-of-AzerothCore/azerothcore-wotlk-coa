@@ -5154,7 +5154,7 @@ bool Unit::CanCastSpellWhileMoving(SpellInfo const* info) const
     if (IsPlayer() && info->SpellFamilyName == SPELLFAMILY_MAGE && (info->SpellFamilyFlags[0] & 0x10) && HasAura(1584166))
         return true;
     if (IsPlayer() && getClass() == CLASS_STARCALLER &&
-        (info->Id == 801990 || info->Id == 802682 || (HasAura(704772) && !info->IsPositive())))
+        (info->Id == 801990 || info->Id == 802682 || ((HasAura(704772) || HasAura(707752)) && !info->IsPositive())))
         return true;
     if (IsPlayer() && getClass() == CLASS_DEMON_HUNTER && info->Id == 800206)
         return true;

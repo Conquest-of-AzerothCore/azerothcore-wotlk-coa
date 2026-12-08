@@ -42,7 +42,7 @@ struct Row
 // Sorted by SpellId; the id a row of our own takes starts just past the table's last.
 inline constexpr std::uint32_t FIRST_FRESH_ROW_ID = 58653;
 inline constexpr std::uint32_t ROW_COUNT = 7535;
-inline constexpr std::array<Row, 7535> Rows =
+inline constexpr std::array<Row, 7536> Rows =
 {{
     { 75, 58653, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
     { 81, 58654, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
@@ -2415,6 +2415,7 @@ inline constexpr std::array<Row, 7535> Rows =
     { 525059, 59535, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
     { 525060, 59536, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
     { 525065, 59537, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
+    { 525075, 20415, 0, 0, 66560, 0, 0, 0, 0, 0, 0 },
     { 525078, 59538, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
     { 525079, 59539, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
     { 525080, 59540, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
