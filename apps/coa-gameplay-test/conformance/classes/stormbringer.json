@@ -21877,6 +21877,31 @@
       "observe_source": "Storm Sorcery 705689 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) +20% on class mask word 1 16384 = Greater Call of the Wind 680291 (family 22, flags[1] 16384, Effect[0] aura 85 MOD_POWER_REGEN BasePoints 32 + 1 = 33 per 5 s = 6.6 per second: the regen_caster entry reads that gain without the talent). With 705689 known throughout, the caster's mana_regen gain after a real cast (33 x 1.2 = 39.6, 39 or 40 per 5 s: 7.8 to 8.0 per second, band 0.25)."
     },
     {
+      "kind": "effectiveness_delta",
+      "spell": 705689,
+      "name": "Storm Sorcery (Greater Call of the Wind effectiveness: mana regeneration without and with the talent)",
+      "variant": "storm_regen_effectiveness",
+      "label_suffix": "storm_regen_effectiveness",
+      "quote": "Increases the effectiveness of Call of the Winds and Call of the Storm by $s1%.",
+      "trigger_spell": 680291,
+      "gate_spell": 705689,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 15.64,
+      "expected": 16.84,
+      "tolerance": 0.25,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 1500,
+      "ally_arm": {
+        "allies": 1
+      },
+      "observe_source": "Storm Sorcery 705689 Effect[0] ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) +20% on class mask word 1 16384 = Greater Call of the Wind 680291 (Effect[0] aura 85 MOD_POWER_REGEN BasePoints 32 + 1 = 33 per 5 s = 6.6 per second). The metric is the caster's absolute regeneration flat modifier: 9.03735 per second before any cast on this fixture (read in the storm_regen entry, p31), 15.64 after a real cast without the talent (+6.6), then the talent is learned and a second real cast past the 1500 ms global cooldown refreshes the aura with the caster's modifiers (as the Aegis effectiveness entries): 33 x 1.2 = 39.6 per 5 s, int32 39 or 40, +7.8 to 8.0 per second, 16.84 within 0.25. The two bands do not overlap, so an unmodified second cast alerts. T-D 4: the clause word 'effectiveness' promises this learned-contrast read (effectiveness_mana_regen, ADR 1647)."
+    },
+    {
       "kind": "metric_delta",
       "spell": 705693,
       "trigger_spell": 500041,
