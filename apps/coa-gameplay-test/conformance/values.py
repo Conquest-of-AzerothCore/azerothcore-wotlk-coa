@@ -34,6 +34,7 @@ VALUE_REAGENTS_KEY = 'value_reagents'
 VALUE_READ_EFFECTS_KEY = 'value_read_effects'
 HONOUR_MIN_RANGE_KEY = 'honour_min_range'
 SKIP_RANKS_ABOVE_LEVEL_KEY = 'skip_ranks_above_level'
+AURA_AMOUNT_REQUIRES_AURA_EFFECT_KEY = 'aura_amount_requires_aura_effect'
 MISSILE_WAIT_AT_MELEE_DISTANCE_KEY = 'missile_wait_at_melee_distance'
 SPELL_ATTR0_COOLDOWN_ON_EVENT = 0x02000000
 COOLDOWN_ON_EVENT_RULE = ('; read after cancelling the rank\'s own aura: SPELL_ATTR0_COOLDOWN_ON_EVENT holds the '
@@ -190,6 +191,10 @@ def class_flag(class_file: dict | None, key: str) -> bool:
     return value
 
 
+def aura_amount_requires_aura_effect(class_file: dict | None) -> bool:
+    return class_flag(class_file, AURA_AMOUNT_REQUIRES_AURA_EFFECT_KEY)
+
+
 def honour_min_range(class_file: dict | None) -> bool:
     return class_flag(class_file, HONOUR_MIN_RANGE_KEY)
 
@@ -313,6 +318,7 @@ def aura_carrier(facts: RankFacts, effect: int, ally_cast: bool = False,
 
 
 SUMMON_AURA_EFFECT = 190
+AURA_APPLYING_EFFECTS = frozenset({6, PERSISTENT_AREA_AURA, 35, 65, 119, 128, 129, 143, SUMMON_AURA_EFFECT})
 SUMMON_AURA_METRICS = {'aura': 'owned_creature_count', 'aura_duration_ms': 'owned_creature_aura_max_duration_ms'}
 SUMMON_AURA_SETTLE_MS = 8000
 SUMMON_AURA_ONLY = ("the aura is applied to the caster's summons only (SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS "
@@ -755,7 +761,7 @@ def base_health_for_power_cost(class_file: dict | None) -> int | None:
 
 
 def base_energy_for_power_cost(class_file: dict | None) -> int | None:
-    if base_mana_for_power_cost(class_file) is None or BASE_ENERGY_KEY not in class_file:
+    if class_file is None or BASE_ENERGY_KEY not in class_file:
         return None
     base = class_file[BASE_ENERGY_KEY]
     if (not isinstance(base, dict) or base.get('power') != ENERGY
@@ -958,7 +964,9 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             measured.extend(effect_measurements(label, rank_id, effect))
             expect(label, 'effect_value', effect, shown.text, note_rule(f'read {shown.kind}', note))
             sample_rolled(label, ordinal, shown.text, rank_id, effect)
-            if facts.aura_names[effect] and not facts.passive:
+            if (facts.aura_names[effect] and not facts.passive
+                    and (facts.effects[effect] in AURA_APPLYING_EFFECTS
+                         or not aura_amount_requires_aura_effect(class_file))):
                 aura_label = f'{rank_id} aura_amount e{effect} #{ordinal}'
                 gap = summon_gap(effect, 'aura_amount')
                 if gap:

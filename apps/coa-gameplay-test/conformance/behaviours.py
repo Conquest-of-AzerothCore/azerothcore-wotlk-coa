@@ -10,6 +10,7 @@ import hit_ratio_avoided
 import hit_ratio_mean_ratio
 import hit_ratio_owned
 import hit_ratio_stat_slope
+import hit_ratio_swing_cast
 import hit_ratio_versus
 import hit_ratio_void
 from hits import (ARMOR_LABEL, CREATURE_WEAPON, DAMAGE_TAKEN, DRAIN_MS, HEAL_KINDS, MAIN_HAND,
@@ -23,7 +24,7 @@ from metric_delta_options.use_time_contrast import class_model as use_time_class
 from metric_delta_options import (checked_options, forbids_expected, option_after_trigger_steps,
                                   option_attack_phase_steps, option_class_file, option_fixtures, option_model,
                                   option_phase_steps, option_setup_cast_steps, option_setup_cast_target,
-                                  option_trigger_cast, parsed_options)
+                                  option_swing_steps, option_trigger_cast, parsed_options)
 from procs import cast_interval, swing_interval
 from profile import (CASTER, DBC_DIR, DISPEL_TYPE_NAMES, base_steps, measurement, off_hand_steps, off_hand_weapon,
                      USES_RANGED_SLOT_ATTRIBUTE, one_hand_main, player_fixture)
@@ -2329,7 +2330,7 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
             tail = [] if peaceful_gate else option_after_trigger_steps(spec, after)
             if spec.post_swing_wait_ms:
                 tail += [{'action': 'wait', 'label': 'after swings', 'ms': spec.post_swing_wait_ms}]
-            return prefix + swings + tail
+            return prefix + (option_swing_steps(spec, records, swing_interval(class_file), after) or swings) + tail
 
         if peaceful_gate:
             unsupported = [name for name, value in (('forced_chance', spec.forced_chance),
@@ -2339,7 +2340,8 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
                                                     ('game_time', spec.game_time),
                                                     ('post_swing_wait_ms', spec.post_swing_wait_ms or None),
                                                     ('after_trigger_casts',
-                                                     dict(spec.options).get('after_trigger_casts')))
+                                                     dict(spec.options).get('after_trigger_casts')),
+                                                    ('swing_cast', dict(spec.options).get('swing_cast')))
                            if value is not None]
             if unsupported:
                 raise ValueError(f'{spec.spell} peaceful gate-cast attack_swings runs after before before and does '
@@ -7949,6 +7951,8 @@ class HitRatioSpec:
     restore_charges: bool = False
     relocate_before_cast: float | None = None
     stated_additive: bool = False
+    swing_cast: int | None = None
+    clear_target_diminishing: bool = False
     armor_probe_spell: int | None = None
 
 
@@ -8140,7 +8144,8 @@ def arm_cast_power(spec: HitRatioSpec, arm: HitArm) -> int | None:
 
 
 def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> list[dict]:
-    fields = ({'hand': spec.swing_hand, 'glancing': False} if spec.swing_hand is not None
+    fields = (hit_ratio_swing_cast.fields(spec, TARGET) if spec.swing_cast is not None
+              else {'hand': spec.swing_hand, 'glancing': False} if spec.swing_hand is not None
               else {'spell': spec.observe_spell} if spec.metric == ENERGIZE_METRIC
               else {'spell': spec.observe_spell, 'target': spec.read_target or spec.target})
     if spec.critical is not None:
@@ -8201,6 +8206,8 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
                 steps += hit_arm_cast_steps(records, arm)
                 if spec.versus is not None:
                     steps += hit_ratio_versus.trial_steps(spec.versus, versus_prefix, name, trial)
+                if spec.swing_cast is not None:
+                    steps += hit_ratio_cast(records, spec.swing_cast, CASTER, swing_target, spec.cast_power)
                 steps += [{'action': 'attack', 'actor': CASTER, 'target': swing_target},
                           {'action': 'wait', 'label': f'{name} swing {trial}', 'ms': swing_ms},
                           {'action': 'stop_attack', 'actor': CASTER},
@@ -8238,6 +8245,8 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
             steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks, 'target': spec.target,
                        'caster': CASTER} for spell, stacks in spec.target_auras]
             steps += hit_ratio_target_amount_steps(spec, arm)
+            if spec.clear_target_diminishing:
+                steps.append({'action': 'clear_diminishing', 'actor': CASTER, 'target': spec.target})
             steps += hit_arm_cast_steps(records, arm)
             if arm.casts_wait_ms:
                 steps.append({'action': 'wait', 'label': f'{name} trial {trial} lead', 'ms': arm.casts_wait_ms})
@@ -8348,6 +8357,10 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                                                   or spec.target != TARGET or spec.second_hit_expected is not None):
         raise ValueError(f'{spec.spell} hit_ratio relocate_before_cast moves the player before each observed cast at '
                          f'the dummy, with no swings and no second cast')
+    if spec.clear_target_diminishing and (spec.swing_hand is not None or spec.target == spec.caster):
+        raise ValueError(f'{spec.spell} hit_ratio clear_target_diminishing clears the diminishing returns of the '
+                         f'cast target before each trial\'s casts, which needs a cast target other than the casting '
+                         f'unit and no swings')
     if (spec.expected_token or spec.scale_auras) and spec.swing_hand is None:
         raise ValueError(f'{spec.spell} hit_ratio judges a flat expected_token on swings only')
     if spec.scale_auras and not spec.expected_token:
@@ -8392,8 +8405,9 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                                            or spec.rate == 'critical'):
         raise ValueError(f'{spec.spell} hit_ratio reads energizes, which carry no critical flag')
     swinging = spec.swing_hand is not None
-    if swinging != (spec.metric == SWING_METRIC) or (swinging and spec.swing_hand not in SWING_HANDS):
-        raise ValueError(f'{spec.spell} hit_ratio reads {SWING_METRIC} exactly when it sets a swing_hand of '
+    swing_metric = SWING_METRIC if spec.swing_cast is None else hit_ratio_swing_cast.METRIC
+    if swinging != (spec.metric == swing_metric) or (swinging and spec.swing_hand not in SWING_HANDS):
+        raise ValueError(f'{spec.spell} hit_ratio reads {swing_metric} exactly when it sets a swing_hand of '
                          f'{sorted(SWING_HANDS)}, here metric {spec.metric!r} and swing_hand {spec.swing_hand!r}')
     arm_health = any(getattr(spec, name).target_health_pct is not None for name in HIT_RATIO_ARMS)
     if arm_health and (swinging or spec.target != TARGET or spec.target_health_pct is not None):
@@ -8463,6 +8477,7 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         raise ValueError(f'{spec.spell} hit_ratio arm casts target {unrouted}, not a unit of its scenario '
                          f'{sorted(routed_units)}')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
+    hit_ratio_swing_cast.check(records, spec)
     if spec.relocate_before_cast is not None:
         cast_spell = spec.cast_spell or spec.observe_spell
         if not any(records.field('Spell', cast_spell, f'Effect[{effect}]') == SPELL_EFFECT_CHARGE
@@ -8486,7 +8501,8 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         if not swinging:
             class_file = armed_for(class_file, records, spec.cast_spell or spec.observe_spell)
     swing_ms = (off_hand['speed_ms'] if spec.swing_hand else swing_interval(class_file)) if swinging else 0
-    learned = (*spec.learn, *spec.control.casts, *spec.treatment.casts, *spec.warmup)
+    learned = (*spec.learn, *spec.control.casts, *spec.treatment.casts, *spec.warmup,
+               *(() if spec.swing_cast is None else (spec.swing_cast,)))
     observed = [] if swinging else [{'action': 'learn', 'actor': spec.caster,
                                      'spell': spec.cast_spell or spec.observe_spell}]
     grouped = ([] if spec.ally_distance is None else [{'action': 'group', 'actor': CASTER, 'target': ALLY}]
@@ -8564,6 +8580,11 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         scenario['contract'] += arm_lead_contract(records, spec, (spec.cast_spell or spec.observe_spell,))
     if spec.restore_charges:
         scenario['contract'] += restore_charges_contract(spec.cast_spell or spec.observe_spell)
+    if spec.clear_target_diminishing:
+        scenario['contract'] += (f'; at the start of every trial of both arms, after the arm\'s auras and before its '
+                                 f'casts, the diminishing returns of {spec.target} are cleared (the harness '
+                                 f'clear_diminishing step), so each control effect cast at it lands at its full '
+                                 f'duration instead of a diminished one or immunity')
     if spec.relocate_before_cast is not None:
         scenario['contract'] += (f'; right before every observed cast of {spec.cast_spell or spec.observe_spell} the '
                                  f'caster is moved {spec.relocate_before_cast:g} yd along x from where it stands, '
@@ -8586,7 +8607,10 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         model['expected_delta'] = delta
     if spec.band_points is not None:
         model['band_points'] = spec.band_points
-    if spec.void_on_cast_failure:
+    if spec.swing_cast is not None:
+        model[hit_ratio_swing_cast.NAME] = spec.swing_cast
+        scenario['contract'] += hit_ratio_swing_cast.contract(spec.swing_cast, TARGET)
+    if spec.void_on_cast_failure or spec.swing_cast is not None:
         model[hit_ratio_void.NAME] = True
         scenario['contract'] += hit_ratio_void.CONTRACT
     if spec.treatment_amounts:
@@ -8700,8 +8724,8 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                                  f'arm casts and judges the second hit against '
                                  f'{(spec.second_hit_expected - 1) * 100:+g}%')
     expectation = Expectation(hit_ratio_label(spec.spell, spec.label_suffix), BEHAVIOUR_HIT_RATIO, spec.spell,
-                              spec.observe_spell, None, str(spec.expected), prose_rule(entry.quote, spec.spell),
-                              model)
+                              spec.swing_cast or spec.observe_spell, None, str(spec.expected),
+                              prose_rule(entry.quote, spec.spell), model)
     if spec.mean_ratio is None:
         return scenario, [expectation]
     option = spec.mean_ratio
@@ -8819,7 +8843,18 @@ def hit_ratio_spec(entry: dict) -> HitRatioSpec:
                         None if entry.get('second_hit_expected') is None else float(entry['second_hit_expected']),
                         entry.get('read_target'), hit_ratio_stat_slope.parse(entry.get(hit_ratio_stat_slope.NAME)),
                         hit_ratio_restore_charges(entry), hit_ratio_relocate_before_cast(entry),
-                        bool((entry.get('stated') or {}).get('additive', False)), hit_ratio_armor_probe(entry))
+                        bool((entry.get('stated') or {}).get('additive', False)),
+                        swing_cast=hit_ratio_swing_cast.parse(entry),
+                        clear_target_diminishing=hit_ratio_clear_target_diminishing(entry),
+                        armor_probe_spell=hit_ratio_armor_probe(entry))
+
+
+def hit_ratio_clear_target_diminishing(entry: dict) -> bool:
+    clear = entry.get('clear_target_diminishing', False)
+    if type(clear) is not bool:
+        raise ValueError(f'{entry["spell"]} {entry.get("kind", "hit_ratio")} clear_target_diminishing is true or '
+                         f'false, not {clear!r}')
+    return clear
 
 
 def hit_ratio_armor_probe(entry: dict) -> int | None:
@@ -8908,6 +8943,8 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                        overrides: dict[str, CritRateArm] | None = None,
                        treatment_share: float | None = None) -> tuple[dict, list[Expectation]]:
     overrides = overrides or {}
+    if spec.clear_target_diminishing:
+        raise ValueError(f'{spec.spell} crit_rate does not take clear_target_diminishing, a hit_ratio option')
     if treatment_share is not None and (isinstance(treatment_share, bool) or
                                         not 0 < treatment_share <= 100 or treatment_share != spec.expected):
         raise ValueError(f'{spec.spell} crit_rate treatment_share {treatment_share!r} must lie in (0, 100] and equal '

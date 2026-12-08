@@ -281,5 +281,38 @@ class DebuffResistRateAddedTests(unittest.TestCase):
             with self.subTest(treatment_auras=wrong), self.assertRaises(ValueError):
                 debuff_resist_rate_spec({**ADDED_ENTRY, 'treatment_auras': wrong})
 
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class DebuffResistRateFixtureTests(unittest.TestCase):
+    FEAR = {**ADDED_ENTRY, 'strike_spell': 6215, 'parts': 20, 'clear_diminishing': True, 'return_to_striker': True}
+
+    def test_every_strike_follows_a_diminishing_clear_and_a_return_to_the_striker(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(21), self.FEAR)
+        steps = run.validate(scenario)['steps']
+        strikes = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['actor'] == STRIKER]
+        self.assertEqual(len(strikes), sum(expectation.model['trials'].values()))
+        for index in strikes:
+            self.assertEqual([step['action'] for step in steps[index - 4:index]],
+                             ['set_aura', 'clear_diminishing', 'relocate_to_creature', 'set_health'])
+            self.assertEqual(steps[index - 2]['entry'], 36)
+        self.assertIn("the caster's diminishing returns are cleared", scenario['contract'])
+        self.assertIn('moved back onto the striker', scenario['contract'])
+
+    def test_each_fixture_is_optional_and_absent_leaves_the_scenario_unchanged(self):
+        scenario, _ = behaviour_scenario(load_class_file(21), {**self.FEAR, 'return_to_striker': False})
+        actions = {step['action'] for step in scenario['steps']}
+        self.assertIn('clear_diminishing', actions)
+        self.assertNotIn('relocate_to_creature', actions)
+        plain, _ = behaviour_scenario(load_class_file(21), ADDED_ENTRY)
+        self.assertFalse({'clear_diminishing', 'relocate_to_creature'} & {step['action'] for step in plain['steps']})
+        self.assertNotIn('diminishing returns are cleared', plain['contract'])
+
+    def test_the_fixtures_are_booleans(self):
+        for name in ('clear_diminishing', 'return_to_striker'):
+            for raw in (1, 'yes', None):
+                with self.subTest(name=name, raw=raw), self.assertRaises(ValueError):
+                    debuff_resist_rate_spec({**ADDED_ENTRY, name: raw})
+
+
 if __name__ == '__main__':
     unittest.main()

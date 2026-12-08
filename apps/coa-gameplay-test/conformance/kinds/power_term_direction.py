@@ -4,8 +4,8 @@ from pathlib import Path
 import re
 from statistics import NormalDist, fmean, variance
 
-from behaviours import (BEHAVIOUR_METRIC_DELTA, STRIKER, STRIKER_DISTANCE, STRIKER_HEALTH, TAKEN_HIT_STRIKER_ENTRY,
-                        behaviour_entry, prose_rule, waited_ms)
+from behaviours import (BEHAVIOUR_METRIC_DELTA, METRIC_DELTA_MAX_DUMMY_DISTANCE, STRIKER, STRIKER_DISTANCE,
+                        STRIKER_HEALTH, TAKEN_HIT_STRIKER_ENTRY, behaviour_entry, prose_rule, waited_ms)
 from compare import Run, Verdict, missing_measurement
 from hits import MAX_ACCELERATED_SCENARIO_MS, base_mana_steps, creature_fixture, timed
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
@@ -30,10 +30,13 @@ DEFENSE_RATING_MASK = 1 << DEFENSE_RATING
 HEALTH_AURAS = frozenset({34, 133})
 BLOCK_VALUE_AURAS = frozenset({150, 158})
 ABSORB_AURA = 69
+HEAL_EFFECT = 10
+PERIODIC_HEAL_AURA = 8
 ATTACK_POWER = 'attack_power'
 POWER_METRICS = {ATTACK_POWER: 'attack power', 'agility': 'Agility', 'max_health': 'maximum health',
                  'defense_rating': 'defense rating', 'block_value': 'block value'}
 ABSORB = 'absorb'
+HEAL = 'heal'
 STRIKE_SETTLE_MS = 500
 ARMS = ('control low', 'control high', 'learned high', 'learned low')
 REFUSED_FIELDS = frozenset({'expected', 'expected_gain', 'coefficient', 'tolerance'})
@@ -65,6 +68,7 @@ class PowerTermDirectionSpec:
     power_settle_ms: int = 0
     restore_charges: bool = False
     control_spell: int | None = None
+    dummy_distance: float | None = None
 
 
 def power_term_direction_spec(entry: dict) -> PowerTermDirectionSpec:
@@ -98,6 +102,12 @@ def power_term_direction_spec(entry: dict) -> PowerTermDirectionSpec:
     if (entry.get('talent') is not None) == (entry.get('control_spell') is not None):
         raise ValueError(f'{spell} {KIND} contrasts a learned talent or a control spell: it takes exactly one of '
                          f'talent and control_spell')
+    dummy_distance = entry.get('dummy_distance')
+    if dummy_distance is not None and (isinstance(dummy_distance, bool) or not isinstance(dummy_distance, (int, float))
+                                       or not 0 < dummy_distance <= METRIC_DELTA_MAX_DUMMY_DISTANCE
+                                       or entry.get('sample') == ABSORB):
+        raise ValueError(f'{spell} {KIND} dummy_distance places the dummy a number of yards above 0 and at most '
+                         f'{METRIC_DELTA_MAX_DUMMY_DISTANCE}, for casts at the dummy (not an absorb sample)')
     control_spell = entry.get('control_spell')
     if control_spell is not None and (isinstance(control_spell, bool) or not isinstance(control_spell, int)
                                       or entry.get('hit_spell') is not None or entry.get('sample') is not None):
@@ -113,15 +123,16 @@ def power_term_direction_spec(entry: dict) -> PowerTermDirectionSpec:
                                   entry.get('cast_power'), entry.get('sample'), entry.get('strike_spell'),
                                   entry.get('refill_spell'), power_stacks,
                                   tuple((aura['spell'], aura['stacks'], aura['source']) for aura in companions),
-                                  power_settle_ms, restore_charges, control_spell)
+                                  power_settle_ms, restore_charges, control_spell,
+                                  None if dummy_distance is None else float(dummy_distance))
     if spec.power_metric not in POWER_METRICS:
         raise ValueError(f'{spell} {KIND} power_metric is one of {sorted(POWER_METRICS)}')
     if spec.hit_spell is not None and (not isinstance(spec.hit_spell, int) or spec.sample == ABSORB):
         raise ValueError(f'{spell} {KIND} hit_spell names the damage spell of a damage sample')
     if spec.cast_power is not None and (not isinstance(spec.cast_power, int) or spec.cast_power < 1):
         raise ValueError(f'{spell} {KIND} cast_power is a positive power value')
-    if spec.sample not in (None, ABSORB):
-        raise ValueError(f'{spell} {KIND} sample is {ABSORB!r} or absent')
+    if spec.sample not in (None, ABSORB, HEAL):
+        raise ValueError(f'{spell} {KIND} sample is {ABSORB!r}, {HEAL!r} or absent')
     if (spec.sample == ABSORB) != (isinstance(spec.strike_spell, int) and isinstance(spec.refill_spell, int)):
         raise ValueError(f'{spell} {KIND} an absorb sample needs, and only it takes, a strike_spell and a '
                          f'refill_spell')
@@ -215,6 +226,12 @@ def absorb_text(spec: PowerTermDirectionSpec) -> str:
             f'that the barrier absorbs damage.')
 
 
+def heal_text(spec: PowerTermDirectionSpec, hit_spell: int) -> str:
+    return (f' and each cast of {spec.cast_spell} is one sample: the healing of {hit_spell} on the caster '
+            f'(spell_heal_total, overhealing included) over its non-critical heals since the previous cast, the mean '
+            f'non-critical heal of that cast; a cast without a non-critical heal is no sample.')
+
+
 def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, KIND, spec.quote, 0.0)
@@ -223,6 +240,13 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
     if spec.sample == ABSORB and facts.aura_names[0] != ABSORB_AURA:
         raise ValueError(f'{spec.spell} {KIND} absorb sample needs {spec.cast_spell} effect 0 '
                          f'SPELL_AURA_SCHOOL_ABSORB')
+    hit_spell = spec.cast_spell if spec.hit_spell is None else spec.hit_spell
+    if spec.sample == HEAL:
+        heals = facts_of(records, hit_spell)
+        if not any(effect == HEAL_EFFECT or aura == PERIODIC_HEAL_AURA
+                   for effect, aura in zip(heals.effects, heals.aura_names)):
+            raise ValueError(f'{spec.spell} {KIND} heal sample needs {hit_spell} to carry SPELL_EFFECT_HEAL or '
+                             f'SPELL_AURA_PERIODIC_HEAL')
     if spec.cast_power is not None:
         if spec.cast_power < facts.mana_cost or facts.mana_cost_percentage:
             raise ValueError(f'{spec.spell} {KIND} cast_power {spec.cast_power} does not pay the flat cost '
@@ -241,7 +265,6 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
         control_mana = [{'action': 'set_power', 'actor': CASTER, 'power': control_facts.power_type,
                          'value': spec.cast_power}]
     power_name = POWER_METRICS[spec.power_metric]
-    hit_spell = spec.cast_spell if spec.hit_spell is None else spec.hit_spell
     fixtures = [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks}
                 for spell, stacks in spec.attempt_auras]
     named = (f'{records.field("Spell", spec.power_aura, "SpellName[enUS]")} {spec.power_aura}'
@@ -252,7 +275,8 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
                  f', {records.field("Spell", spell, "SpellName[enUS]")} {spell} ({stacks} stacks) before each cast'
                  for spell, stacks in spec.attempt_auras))
     reads = {arm: arm_reads(spec, arm) for arm in ARMS}
-    where = 'on the caster' if spec.sample == ABSORB else 'at the dummy'
+    where = ('on the caster' if spec.sample in (ABSORB, HEAL) else 'at the dummy' if spec.dummy_distance is None
+             else f'at the dummy {spec.dummy_distance:g} yd away')
     if spec.power_metric == ATTACK_POWER:
         read_text = 'The attack power is read before each arm'
     else:
@@ -261,6 +285,8 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
                      f'the same in every read, voids the run')
     if spec.sample == ABSORB:
         read_text += absorb_text(spec)
+    elif spec.sample == HEAL:
+        read_text += heal_text(spec, hit_spell)
     elif spec.hit_spell is not None:
         read_text += f' and each non-critical hit of {spec.hit_spell} is one sample.'
     else:
@@ -273,6 +299,11 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
         if spec.sample == ABSORB:
             return absorb_reads(spec, reads[arm], cast)
         hit = spec.control_spell if controlled(arm) else hit_spell
+        if spec.sample == HEAL:
+            return [measurement(reads[arm]['totals'][cast], CASTER, 'spell_heal_total', spell=hit, target=CASTER,
+                                critical=False),
+                    measurement(reads[arm]['counts'][cast], CASTER, 'spell_heal_count', spell=hit, target=CASTER,
+                                critical=False)]
         return [measurement(reads[arm]['totals'][cast], CASTER, 'spell_damage_total', spell=hit,
                             target=TARGET, critical=False),
                 measurement(reads[arm]['counts'][cast], CASTER, 'spell_damage_count', spell=hit,
@@ -290,9 +321,10 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
             cast_spell = spec.control_spell if controlled(arm) else spec.cast_spell
             reset = ([{'action': 'restore_charges', 'actor': CASTER, 'spell': cast_spell}]
                      if spec.restore_charges else [])
+            cast_step = ({'action': 'cast', 'actor': CASTER, 'spell': cast_spell} if spec.sample == HEAL
+                         else {'action': 'cast', 'actor': CASTER, 'spell': cast_spell, 'target': TARGET})
             steps += [*(control_mana if controlled(arm) else mana), *fixtures, *reset,
-                      {'action': 'reset_cooldown', 'actor': CASTER, 'spell': cast_spell},
-                      {'action': 'cast', 'actor': CASTER, 'spell': cast_spell, 'target': TARGET},
+                      {'action': 'reset_cooldown', 'actor': CASTER, 'spell': cast_spell}, cast_step,
                       {'action': 'wait', 'label': f'{arm} cast', 'ms': spec.cast_wait_ms}] + sample(arm, cast)
         if spec.power_metric != ATTACK_POWER:
             steps += [power_read(spec, reads[arm]['power after']),
@@ -351,19 +383,21 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
                          f'auras refresh.') if spec.power_settle_ms else '')
                      + (f' Restores charges of {spec.cast_spell} before each cast.' if spec.restore_charges else '')),
         'players': [player_fixture(class_file)],
-        'creatures': [creature_fixture(class_file)] + ([
+        'creatures': [creature_fixture(class_file) if spec.dummy_distance is None
+                      else creature_fixture(class_file, spec.dummy_distance)] + ([
             {'id': STRIKER, 'owner': CASTER, 'entry': TAKEN_HIT_STRIKER_ENTRY, 'level': class_file['level'],
              'health': STRIKER_HEALTH, 'distance': STRIKER_DISTANCE, 'stationary': True, 'spell_hit_bonus': 100}]
             if spec.sample == ABSORB else []),
         'steps': steps}
-    model = {'kind': KIND, 'metric': 'spell_absorb_total' if spec.sample == ABSORB else 'spell_damage_total',
+    model = {'kind': KIND, 'metric': {ABSORB: 'spell_absorb_total', HEAL: 'spell_heal_total'}.get(
+                 spec.sample, 'spell_damage_total'),
              'quote': entry.quote,
              'direction_probability': DIRECTION_PROBABILITY, 'control_probability': CONTROL_PROBABILITY,
              'minimum_samples': MIN_SAMPLES, 'power_aura': spec.power_aura, 'fixture': named, 'reads': reads}
     if spec.power_metric != ATTACK_POWER:
         model['power_name'] = power_name
-    if spec.sample == ABSORB:
-        model['sample'] = ABSORB
+    if spec.sample in (ABSORB, HEAL):
+        model['sample'] = spec.sample
     if spec.control_spell is not None:
         model['control_spell'] = spec.control_spell
         model['cast_spell'] = spec.cast_spell
@@ -373,13 +407,16 @@ def power_term_direction_scenario(class_file: dict, spec: PowerTermDirectionSpec
     return timed(scenario, waited_ms(steps), MAX_ACCELERATED_SCENARIO_MS), [expectation]
 
 
-def arm_samples(values: dict, reads: dict) -> list[float]:
+def arm_samples(values: dict, reads: dict, sample: str | None = None) -> list[float]:
     if 'absorbs' in reads:
         absorbs, logs = [values[label] for label in reads['absorbs']], [values[label] for label in reads['logs']]
         return [absorbs[cast] - absorbs[cast - 1] for cast in range(1, len(absorbs))
                 if values[reads['held'][cast - 1]] == 1 and values[reads['remaining'][cast - 1]] == 0
                 and logs[cast] - logs[cast - 1] == 1]
     totals, counts = [values[label] for label in reads['totals']], [values[label] for label in reads['counts']]
+    if sample == HEAL:
+        return [(totals[cast] - totals[cast - 1]) / (counts[cast] - counts[cast - 1])
+                for cast in range(1, len(totals)) if counts[cast] - counts[cast - 1] >= 1]
     return [totals[cast] - totals[cast - 1] for cast in range(1, len(totals))
             if counts[cast] - counts[cast - 1] == 1]
 
@@ -469,16 +506,18 @@ def power_term_direction_verdict(base: Verdict, run: Run, model: dict) -> Verdic
                                    + '; attack power before / after '
                                    + ', '.join(f'{arm} {attack[arm]:g} / {attack_after.get(arm, attack[arm]):g}'
                                                for arm in attack))
-    samples = {arm: arm_samples(run.values, reads[arm]) for arm in reads}
+    samples = {arm: arm_samples(run.values, reads[arm], model.get('sample')) for arm in reads}
     short = {arm: len(found) for arm, found in samples.items() if len(found) < model['minimum_samples']}
     if short:
-        unit = 'barriers' if model.get('sample') == ABSORB else 'non-critical hits'
+        unit = {ABSORB: 'barriers', HEAL: 'casts with a non-critical heal'}.get(model.get('sample'),
+                                                                                 'non-critical hits')
         return replace(base, status='insufficient_trials',
                        explanation=f'fewer than {model["minimum_samples"]} {unit} in {short}')
     found = judged_samples(samples)
     control, interaction = found.control, found.interaction
     control_p, direction_p = model['control_probability'], model['direction_probability']
-    sampled = 'mean barrier' if model.get('sample') == ABSORB else 'mean non-critical hit'
+    sampled = {ABSORB: 'mean barrier', HEAL: 'mean non-critical heal'}.get(model.get('sample'),
+                                                                         'mean non-critical hit')
     stated = (f'{name} {power["control low"]:g} / {power["control high"]:g} (control), '
               f'{power["learned low"]:g} / {power["learned high"]:g} (learned)'
               + (f', after the arms {after["control low"]:g} / {after["control high"]:g} (control), '
@@ -499,7 +538,7 @@ def power_term_direction_verdict(base: Verdict, run: Run, model: dict) -> Verdic
         detail = {**detail, 'attack_power': attack, 'attack_power_after': attack_after, 'power': power,
                   'power_after': after}
     measured = interaction.difference
-    quantity = 'absorb' if model.get('sample') == ABSORB else 'damage'
+    quantity = {ABSORB: 'absorb', HEAL: 'healing'}.get(model.get('sample'), 'damage')
     control_spell = model.get('control_spell')
     if control_alerts(found, control_p):
         return replace(base, status='alert', measured=measured, detail=detail,

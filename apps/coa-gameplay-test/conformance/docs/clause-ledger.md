@@ -301,7 +301,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   attribute name, "total stats" or "all stats", ADR 1626; `max_power` takes the power names of
   `passives.POWER_NAMES` and `combat_rating` "rating" or a
   `passives.RATING_NAMES` phrase such as "armor penetration", ADR 0190; `loot_count`, the unlooted items of the
-  caster's open loot window, "pocket" or "loot", ADR 1378). A `stat_exact` read in a learned or
+  caster's open loot window, "pocket" or "loot", ADR 1378, opening something locked, or "smash ... open",
+  ADR 1644). A `stat_exact` read in a learned or
   own-cast `behaviour_metric_delta` contrast also counts as behaviour for a clause naming `primary attributes`
   (`coverage.PRIMARY_ATTRIBUTES_WORDS`, ADR 1304), only when the claim's own conformant `stat_exact` verdicts cover
   all five primary attributes (`0..4`: Strength, Agility, Stamina, Intellect, Spirit) via stamped `detail.stat`; a

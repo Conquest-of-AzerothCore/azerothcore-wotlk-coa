@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "name": "Barbarian: Sen'jin's Guidance 707661 raises the critical strike chance of Javelin Toss 504217 by 5",
+  "contract": [
+    "Sen'jin's Guidance 707661: \"increases the critical strike chance of Javelin Toss by $s1%.\" Effect[0] aura 107",
+    "SPELLMOD_CRITICAL_CHANCE BasePoints 4 + 1 = 5 on family mask (0, 4, 0), the bit of the older Javelin Toss and",
+    "of Headhunter's Spear. Javelin Toss 504217, the spell the talent gives, has family flags (1024, 262144, 0):",
+    "1024 is Barbed Spear's bit and 262144 Throw Weapon's, so no mask can name it alone; the class code makes the",
+    "modifier of 707661 reach 504217 by id. Arm 1, 707661 not known: the critical strike chance of 504217, of",
+    "Barbed Spear 560559 (1024) and of Throw Weapon 572614 (262144) at the dummy are taken as baselines; the two",
+    "controls are crit-capable (above 0). Arm 2, 707661 learned: Javelin Toss reads 5 points above its baseline,",
+    "Barbed Spear and Throw Weapon read their baselines (the fix names Javelin Toss alone). Arm 3, 707661",
+    "unlearned: Javelin Toss is back at its baseline. The caster holds 500 melee critical strike rating: the three",
+    "spells (DmgClass 3) read the melee critical field, which is 0 on a bare character, so a baseline above 0 shows",
+    "each spell is crit-capable and the control columns can see a leak."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "b", "race": 1, "class": 12, "level": 60, "melee_crit_rating": 500 }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "b", "entry": 36, "level": 60, "health": 50000000, "distance": 15, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "settle", "ms": 5000 },
+    { "action": "unlearn", "actor": "b", "spell": 707661, "all_specs": true },
+    { "action": "assert", "label": "SETUP: Sen'jin's Guidance is not known", "actor": "b", "metric": "aura",
+      "spell": 707661, "equals": 0 },
+    { "action": "snapshot", "actor": "b", "metric": "spell_done_crit_chance", "spell": 504217, "target": "dummy",
+      "save_as": "javelin_base" },
+    { "action": "snapshot", "actor": "b", "metric": "spell_done_crit_chance", "spell": 560559, "target": "dummy",
+      "save_as": "barbed_base" },
+    { "action": "snapshot", "actor": "b", "metric": "spell_done_crit_chance", "spell": 572614, "target": "dummy",
+      "save_as": "throw_base" },
+    { "action": "assert", "label": "SETUP: Javelin Toss is crit-capable", "actor": "b",
+      "metric": "spell_done_crit_chance", "spell": 504217, "target": "dummy", "min": 0.01 },
+    { "action": "assert", "label": "SETUP: Barbed Spear is crit-capable (control)", "actor": "b",
+      "metric": "spell_done_crit_chance", "spell": 560559, "target": "dummy", "min": 0.01 },
+    { "action": "assert", "label": "SETUP: Throw Weapon is crit-capable (control)", "actor": "b",
+      "metric": "spell_done_crit_chance", "spell": 572614, "target": "dummy", "min": 0.01 },
+
+    { "action": "learn", "actor": "b", "spell": 707661 },
+    { "action": "assert", "label": "SETUP: Sen'jin's Guidance is known", "actor": "b", "metric": "aura",
+      "spell": 707661, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Javelin Toss reads 5 points above its baseline", "actor": "b",
+      "metric": "spell_done_crit_chance", "spell": 504217, "target": "dummy", "relative_to": "javelin_base",
+      "min": 4.99, "max": 5.01 },
+    { "action": "assert", "label": "CONTROL: Barbed Spear (bit 1024) keeps its baseline", "actor": "b",
+      "metric": "spell_done_crit_chance", "spell": 560559, "target": "dummy", "relative_to": "barbed_base",
+      "min": -0.001, "max": 0.001 },
+    { "action": "assert", "label": "CONTROL: Throw Weapon (bit 262144) keeps its baseline", "actor": "b",
+      "metric": "spell_done_crit_chance", "spell": 572614, "target": "dummy", "relative_to": "throw_base",
+      "min": -0.001, "max": 0.001 },
+
+    { "action": "unlearn", "actor": "b", "spell": 707661, "all_specs": true },
+    { "action": "assert", "label": "SETUP: Sen'jin's Guidance is unlearned again", "actor": "b", "metric": "aura",
+      "spell": 707661, "equals": 0 },
+    { "action": "assert", "label": "Without the talent Javelin Toss is back at its baseline", "actor": "b",
+      "metric": "spell_done_crit_chance", "spell": 504217, "target": "dummy", "relative_to": "javelin_base",
+      "min": -0.001, "max": 0.001 }
+  ]
+}

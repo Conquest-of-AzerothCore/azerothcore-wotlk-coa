@@ -45,6 +45,7 @@ import hit_ratio_amounts
 import hit_ratio_avoided
 import hit_ratio_mean_ratio
 import hit_ratio_stat_slope
+import hit_ratio_swing_cast
 import hit_ratio_versus
 import hit_ratio_void
 from expiry import BEHAVIOUR_EXPIRY, EXPIRY_KIND, combined_status, expiry_readings, fixture_note
@@ -5418,6 +5419,8 @@ def behaviour_hit_ratio_verdict(base: Verdict, run: Run | list[Run], model: dict
                      else hit_ratio_series(part, model['reads'][arm]))
             if isinstance(found, str):
                 return replace(base, explanation=found)
+            if model.get(hit_ratio_swing_cast.NAME):
+                found = hit_ratio_swing_cast.landed(*found)
             if 'health_reads' in model:
                 found = health_loss_series(part, model['health_reads'][arm], float(model['health_set']), found[1])
                 if isinstance(found, str):

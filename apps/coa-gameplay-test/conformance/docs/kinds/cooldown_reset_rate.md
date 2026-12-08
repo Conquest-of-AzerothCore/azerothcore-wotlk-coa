@@ -42,6 +42,16 @@ Options for a trigger with a cooldown and a percent cost (ADR 1192, provisional)
 - `trial_casts`: the trials are the trigger's completed casts (`spell_cast_count`), for a handler that rolls on the
   cast, hit or not.
 
+- `prime_casts` and `prime_wait_ms` (ADR 1646, provisional): a non-empty list of distinct spell ids other than the
+  trigger, and a positive wait. Before every trigger cast (control and treatment) the harness resets each prime's
+  cooldown and the caster casts it at the dummy, `prime_wait_ms` after the previous step, then the power and aura
+  refills and the trigger follow; the primes are learned with the trigger. Use it for a handler that resets only a
+  spell already in the cooldown map. Each fixture reset sends one `SMSG_CLEAR_COOLDOWN` of the prime, so when
+  `reset_spell` is a prime the control must read exactly one packet per fixture reset (else alert) and the treatment
+  fixture resets are subtracted, as for `reset_between_attempts`. Refused without `trial_casts`. Each cast then takes
+  three more steps per prime, inside the 10000-step limit. Barbarian: Spear Thrower 574321 (Throw Weapon 572614
+  priming Headhunter's Spear 503406, 30%, 9 pooled parts).
+
 Sun Cleric: Piety 300367 on Horusath Blast 572801 (11 parts) and Rapture 806477 (19 parts), 20%, with all four,
 `residual_target` 0.001 and `min_detectable` 4 (twice the 2-point band).
 
