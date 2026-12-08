@@ -15565,6 +15565,27 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705725,
+      "name": "Whirling Maelstrom (spell cast speed with 20 percent of Intellect as haste rating)",
+      "variant": "haste_cast_speed",
+      "label_suffix": "haste_cast_speed",
+      "quote": "Increases your spell haste by $s1% of your Intellect.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.980392,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705725 Effect[0] aura 220 MOD_RATING_FROM_STAT (CR_HASTE_SPELL from Intellect), BasePoints 19 + DieSides 1 = 20% ($s1): +20 spell haste rating at the reference Intellect 101 (sibling entry haste_rating, same run, exact). Read from the server, not from the tooltip: the cast speed multiplier is 1 before and 0.980392 = 1 / 1.02 after the learn, i.e. +2.0% haste for 20 rating (10 rating per percent at level 60, an observation of this run; direction and size: haste appears, scales with the rating read in the sibling entry)."
     }
   ],
   "player_observations": [],
