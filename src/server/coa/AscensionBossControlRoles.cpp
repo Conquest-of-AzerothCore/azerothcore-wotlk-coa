@@ -69,7 +69,7 @@ public:
                         rules.modes);
                     rules.modes = DungeonMode::All;
                 }
-                BossControl::SetRules(entry, rules);
+                BossControl::AddRules(entry, rules);
                 ++count;
             } while (result->NextRow());
         }
