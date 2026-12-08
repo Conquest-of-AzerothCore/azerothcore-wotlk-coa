@@ -346,6 +346,9 @@ phase's dispel with no debuff is not refused. Reaper Soulrot 805196 (claim 338, 
 Dispel 2, deals 805089 to its dispeller through an `AfterDispel` hook on any dispeller,
 AscensionReaperTalentProcs.cpp:221-241) reads `spell_damage_total` of 805089 from the caster to the dummy after the
 dummy's curse dispel 475 (Effect[0] 38, misc 2); no option is needed (`TargetCastsDispelTests`).
+`setup_only_after` always casts the trigger in the before phase and reads no expiry: `cast_in_before` is inert there
+(kept, 58 entries of other classes carry it), `expiry_wait_ms` is refused (ADR 1641); for "no cast before, setup and
+trigger after" use `gate_timing: start` with `trigger_only_after` and `setup_casts`.
 
 ### Health-threshold ratio scenarios (`behaviour_ratio`, `kind: "health_ratio"`)
 

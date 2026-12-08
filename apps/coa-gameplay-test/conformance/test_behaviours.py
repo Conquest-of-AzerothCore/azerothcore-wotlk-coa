@@ -2535,6 +2535,19 @@ class CastAppliesAuraScenarioTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             metric_delta_scenario(CLASS_FILE, metric_delta_spec(entry))
 
+    def test_metric_delta_setup_only_after_with_an_expiry_read_is_rejected(self):
+        entry = {**transcending_strikes_target_gate_entry(), 'gate_timing': 'start', 'expiry_wait_ms': 600,
+                 'after_expiry_expected': 0}
+        with self.assertRaisesRegex(ValueError, 'setup_only_after with expiry_wait_ms'):
+            metric_delta_scenario(CLASS_FILE, metric_delta_spec(entry))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_metric_delta_setup_only_after_keeps_the_before_cast_when_cast_in_before_is_false(self):
+        entry = transcending_strikes_target_gate_entry()
+        default, _ = metric_delta_scenario(CLASS_FILE, metric_delta_spec(entry))
+        uncast, _ = metric_delta_scenario(CLASS_FILE, metric_delta_spec({**entry, 'cast_in_before': False}))
+        self.assertEqual(uncast, default)
+
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_dispatch_chakra_of_power_through_behaviour_scenario(self):
         scenario, expectations = behaviour_scenario(CLASS_FILE, chakra_of_power_entry())
