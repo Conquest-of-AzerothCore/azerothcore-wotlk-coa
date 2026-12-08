@@ -14144,6 +14144,435 @@
         "z": 57.3053,
         "o": 0
       }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705727,
+      "name": "Disciple of Thorim 705727 (spell hit chance +2%)",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and increases your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 1250,
+      "expected": 1252,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705727 Effect[1] aura 333 BasePoints 1 + DieSides 1 = +2 ($s2; Spell.dbc). Reads live spell_hit_chance before (control) and after the real learn of 705727: expected gain +2 points (tol 0.01)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707795,
+      "name": "Disciple of Thorim 707795 (spell hit chance +4%)",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and increases your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 1250,
+      "expected": 1254,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707795 Effect[1] aura 333 BasePoints 3 + DieSides 1 = +4 ($s2; Spell.dbc). Reads live spell_hit_chance before (control) and after the real learn of 707795: expected gain +4 points (tol 0.01)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707798,
+      "name": "Disciple of Thorim 707798 (spell hit chance +6%)",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and increases your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 1250,
+      "expected": 1256,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707798 Effect[1] aura 333 BasePoints 5 + DieSides 1 = +6 ($s2; Spell.dbc). Reads live spell_hit_chance before (control) and after the real learn of 707798: expected gain +6 points (tol 0.01)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705725,
+      "name": "Whirling Maelstrom (spell haste rating 20% of Intellect 101)",
+      "variant": "haste_rating",
+      "label_suffix": "haste_rating",
+      "quote": "Increases your spell haste by $s1% of your Intellect.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 19
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705725 Effect[0] aura 220 MOD_RATING_FROM_STAT MiscValue 524288 (bit 19 = CR_HASTE_SPELL), MiscValueB 3 Intellect, BasePoints 19 + DieSides 1 = 20 ($s1). At reference Intellect 101 (class file reference_stats) int32(101 * 0.20) = +20 spell haste rating after a real learn vs 0 control (tol 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300611,
+      "name": "Stormcaller 300611 (Eye of the Storm mana cost -16%)",
+      "variant": "eye_cost",
+      "label_suffix": "eye_cost",
+      "quote": "Reduces the cooldown and mana cost of Eye of the Storm by $s1%.",
+      "trigger_spell": 807585,
+      "cast_in_before": true,
+      "cast_power": 500,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807585
+      },
+      "before_expected": 85,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300611 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -17 + DieSides 1 = -16%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc ManaCostPercentage 37 of base mana 1535 = 568 mana). With the caster's mana set to 500 before the cast, the cast is refused without the talent (cast_failure 85, NO_POWER: 568 > 500) and goes through with it (cost about 568 x 84% = 477); the -16% amount sits between 500 and 568"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300615,
+      "name": "Stormcaller 300615 (Eye of the Storm mana cost -31%)",
+      "variant": "eye_cost",
+      "label_suffix": "eye_cost",
+      "quote": "Reduces the cooldown and mana cost of Eye of the Storm by $s1%.",
+      "trigger_spell": 807585,
+      "cast_in_before": true,
+      "cast_power": 450,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807585
+      },
+      "before_expected": 85,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300615 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -32 + DieSides 1 = -31%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc ManaCostPercentage 37 of base mana 1535 = 568 mana). With the caster's mana set to 450 before the cast, the cast is refused without the talent (cast_failure 85, NO_POWER: 568 > 450) and goes through with it (cost about 568 x 69% = 392); the -31% amount sits between 450 and 568"
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 300611,
+      "name": "Stormcaller 300611 (Eye of the Storm cooldown -16%)",
+      "variant": "eye_cooldown",
+      "label_suffix": "eye_cooldown",
+      "quote": "Reduces the cooldown and mana cost of Eye of the Storm by $s1%.",
+      "gated_spell": 807585,
+      "resource": "cooldown",
+      "reduction": 4800,
+      "target": "dummy",
+      "observe_source": "300611 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -17 + DieSides 1 = -16%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc CategoryRecoveryTime 30000): refused at 25200 ms less the margin without the talent, through with it, refused beyond."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 300615,
+      "name": "Stormcaller 300615 (Eye of the Storm cooldown -31%)",
+      "variant": "eye_cooldown",
+      "label_suffix": "eye_cooldown",
+      "quote": "Reduces the cooldown and mana cost of Eye of the Storm by $s1%.",
+      "gated_spell": 807585,
+      "resource": "cooldown",
+      "reduction": 9300,
+      "target": "dummy",
+      "observe_source": "300615 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -32 + DieSides 1 = -31%, class mask word 2 1024 = Eye of the Storm 807585 (Spell.dbc CategoryRecoveryTime 30000): refused at 20700 ms less the margin without the talent, through with it, refused beyond."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 807657,
+      "name": "Washed Away (Drown cooldown -15 sec)",
+      "variant": "drown_cooldown",
+      "label_suffix": "drown_cooldown",
+      "quote": "Reduces the cooldown of Drown by $/1000;s1 sec.",
+      "gated_spell": 572764,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "target": "dummy",
+      "observe_source": "807657 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN) BasePoints -15001 + 1 = -15000 ms, class mask word 1 134217728 = Drown (572764 CategoryRecoveryTime 60000, SpellFamilyFlags[1] 134217728). Refused at 45000 ms less the margin without the talent, through with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705727,
+      "name": "Disciple of Thorim 705727 (Torrential Wrath cast time -200 ms, idle at 2900 ms)",
+      "variant": "cast_end_after",
+      "label_suffix": "cast_end_after",
+      "quote": "Reduces the cast time of your Torrential Wrath by $/1000;S1 sec",
+      "trigger_spell": 503359,
+      "gate_spell": 705727,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2900,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "game_time": {
+        "after": [
+          2840,
+          2960
+        ]
+      },
+      "observe_source": "705727 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -201 + DieSides 1 = -200 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2900 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2800 ms, so the read is idle (0). Static 100 (phase_auras) pays the 40 Static cost."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705727,
+      "name": "Disciple of Thorim 705727 (Torrential Wrath cast time -200 ms, still casting at 2700 ms)",
+      "variant": "cast_end_before",
+      "label_suffix": "cast_end_before",
+      "quote": "Reduces the cast time of your Torrential Wrath by $/1000;S1 sec",
+      "trigger_spell": 503359,
+      "gate_spell": 705727,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "game_time": {
+        "after": [
+          2640,
+          2760
+        ]
+      },
+      "observe_source": "705727 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -201 + DieSides 1 = -200 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2700 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2800 ms, so the read is still casting (1): the cut is not larger than stated. Static 100 (phase_auras) pays the 40 Static cost."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707795,
+      "name": "Disciple of Thorim 707795 (Torrential Wrath cast time -400 ms, idle at 2800 ms)",
+      "variant": "cast_end_after",
+      "label_suffix": "cast_end_after",
+      "quote": "Reduces the cast time of your Torrential Wrath by $/1000;S1 sec",
+      "trigger_spell": 503359,
+      "gate_spell": 707795,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "game_time": {
+        "after": [
+          2740,
+          2860
+        ]
+      },
+      "observe_source": "707795 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -401 + DieSides 1 = -400 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2800 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2600 ms, so the read is idle (0). Static 100 (phase_auras) pays the 40 Static cost."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707795,
+      "name": "Disciple of Thorim 707795 (Torrential Wrath cast time -400 ms, still casting at 2500 ms)",
+      "variant": "cast_end_before",
+      "label_suffix": "cast_end_before",
+      "quote": "Reduces the cast time of your Torrential Wrath by $/1000;S1 sec",
+      "trigger_spell": 503359,
+      "gate_spell": 707795,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "game_time": {
+        "after": [
+          2440,
+          2560
+        ]
+      },
+      "observe_source": "707795 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -401 + DieSides 1 = -400 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2500 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2600 ms, so the read is still casting (1): the cut is not larger than stated. Static 100 (phase_auras) pays the 40 Static cost."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707798,
+      "name": "Disciple of Thorim 707798 (Torrential Wrath cast time -600 ms, idle at 2700 ms)",
+      "variant": "cast_end_after",
+      "label_suffix": "cast_end_after",
+      "quote": "Reduces the cast time of your Torrential Wrath by $/1000;S1 sec",
+      "trigger_spell": 503359,
+      "gate_spell": 707798,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "game_time": {
+        "after": [
+          2640,
+          2760
+        ]
+      },
+      "observe_source": "707798 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -601 + DieSides 1 = -600 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2700 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2400 ms, so the read is idle (0). Static 100 (phase_auras) pays the 40 Static cost."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707798,
+      "name": "Disciple of Thorim 707798 (Torrential Wrath cast time -600 ms, still casting at 2300 ms)",
+      "variant": "cast_end_before",
+      "label_suffix": "cast_end_before",
+      "quote": "Reduces the cast time of your Torrential Wrath by $/1000;S1 sec",
+      "trigger_spell": 503359,
+      "gate_spell": 707798,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "game_time": {
+        "after": [
+          2240,
+          2360
+        ]
+      },
+      "observe_source": "707798 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -601 + DieSides 1 = -600 ms, class mask word 1 17 (Torrential Wrath 503359, CastingTimeIndex 14 = 3000 ms). The casting state is read 2300 ms after the cast start: the 3000 ms cast of the control arm is still casting (1); with the talent the cast ends at 2400 ms, so the read is still casting (1): the cut is not larger than stated. Static 100 (phase_auras) pays the 40 Static cost."
     }
   ],
   "player_observations": [],
