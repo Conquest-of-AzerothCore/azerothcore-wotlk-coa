@@ -1,12 +1,13 @@
 {
   "schema": 1,
-  "name": "Ghamoo-ra starts his Torrent sweep where he faces when the channel begins",
+  "name": "Ghamoo-ra casts and starts his Torrent sweep where he faces",
   "contract": [
     "Torrent (2102687) walks Ghomoo-ra Dummy (300206) along path 4200001 and Ghamoo-ra turns after it. The dummy",
-    "used to start on a random point of the path, so the sweep began anywhere around him. It now starts on the",
-    "path point nearest to the direction he faces his victim when the channel begins, so the cone opens where",
-    "he was looking. A World Trigger next to the player marks that direction: right after the channel begins,",
-    "Ghamoo-ra (who faces the dummy) also faces the marker."
+    "used to start on a random point of the path when the channel began, after he had spent the 3 s cast facing",
+    "wherever the dummy was left, so he turned to a new direction once the channel started. The dummy now moves",
+    "to the path point nearest to the direction he faces his victim when the cast starts, so the cast, the start",
+    "of the channel and the opening cone point the same way. A World Trigger next to the player marks that",
+    "direction: during the cast and right after the channel begins, Ghamoo-ra faces the dummy and the marker."
   ],
   "timeout_ms": 90000,
   "location": {
@@ -95,6 +96,34 @@
       "target_entry": 21252,
       "max": 0.35,
       "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "His SmartAI starts casting Torrent at the dummy",
+      "actor": "p",
+      "metric": "spell_start_unit_target",
+      "spell": 2102687,
+      "min": 0,
+      "within_ms": 16000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: during the cast Ghamoo-ra faces the dummy",
+      "actor": "p",
+      "metric": "nearby_creature_facing_offset",
+      "entry": 4887,
+      "target_entry": 300206,
+      "max": 0.2,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: during the cast the dummy already stands in the direction he faced, toward the player",
+      "actor": "p",
+      "metric": "nearby_creature_facing_offset",
+      "entry": 4887,
+      "target_entry": 21252,
+      "max": 0.35
     },
     {
       "action": "assert",
