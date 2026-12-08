@@ -3255,7 +3255,7 @@
       "after_at_least": 157,
       "after_at_most": 161,
       "tolerance": 0,
-      "wait_ms": 8000,
+      "wait_ms": 10000,
       "expire_ms": 500,
       "phase_auras": [
         [
@@ -3290,7 +3290,7 @@
       "after_at_least": 407,
       "after_at_most": 411,
       "tolerance": 0,
-      "wait_ms": 8000,
+      "wait_ms": 10000,
       "expire_ms": 500,
       "phase_auras": [
         [
@@ -3311,7 +3311,7 @@
     },
     {
       "spell": 807690,
-      "name": "End of Time: the debuff 525050 reduces the damage dealt of the affected enemy",
+      "name": "End of Time: the Clasp of Infinity end casts the damage-reduction debuff 525050 on the enemy",
       "kind": "metric_delta",
       "variant": "eot_debuff",
       "label_suffix": "eot_debuff",
@@ -3319,16 +3319,16 @@
       "trigger_spell": 805847,
       "gate_spell": 807690,
       "target": "dummy",
-      "measure_actor": "dummy",
+      "measure_actor": "caster",
       "cast_power": 1376,
-      "metric": "aura",
+      "metric": "spell_cast_count",
       "fields": {
         "spell": 525050
       },
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 8000,
+      "wait_ms": 10000,
       "expire_ms": 500,
       "phase_auras": [
         [
@@ -3339,7 +3339,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 525050 Effect[1] aura 79 (damage done percent, -11 + 1 = -10 %, $525050s2) for DurationIndex 35: the debuff is on the dummy after the Clasp ends only with 807690 learned (read at 8000 ms; the read waits for the Clasp end)."
+      "observe_source": "AscensionChronomancerRipple.cpp:60-63: when Clasp of Infinity 805847 ends on an enemy of a caster holding 807690, the caster casts 525050 at it (Effect[1] aura 79, damage done -10 %, $525050s2). The cast is counted, not the aura at an instant: reads of the aura at 8000 ms were unstable (present in some runs, absent in others), since the Clasp ends about 8000 ms after the cast starts. Clasp is cast at the dummy in both phases: no 525050 cast without 807690, one with it."
     },
     {
       "spell": 503825,
@@ -3560,6 +3560,652 @@
         "source": "Unmake 574345 Effect[0] TargetA 6 (one enemy), Anomaly Spike 503826 TargetA 6 (one enemy) and Hourglass 504726 / Null Orbs 572723 are caster-only (TargetA 1); the streams stand 100/(streams-1) yd apart (beyond 5 + 2 x 2 yd) and are ungrouped."
       },
       "observe_source": "Spell.dbc 572722 ProcChance 20 ($h), Effect[0] aura 42 -> 572723; pending_db_world/rev_20260919_89_chronomancer_null_orbs_proc.sql: ProcFlags 262144, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 (critical), Chance 20. Impeccable Timing 560949 and QA Test +100% School Crit 10043 force every tick critical (a crit-gated proc is forced, never waited for); the trials are the critical periodic damage events of Unmake 574345, the events the 572723 casts. Control: 630 trials, expects 0 events. Treatment: 77 x 7 x 5 x 6 = 16170 trials (>= 15852, the flip-proof size for 20 % with the 2-point band over 5 parts)."
+    },
+    {
+      "spell": 583248,
+      "name": "Aeon Rend: a Chromatic Shard strikes again (forced roll)",
+      "kind": "metric_delta",
+      "variant": "aeon_restrike",
+      "label_suffix": "aeon_restrike",
+      "quote": "Your Chromatic Shard now has a $h% chance to strike again and incur no cooldown.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292,
+        567544
+      ],
+      "gate_spell": 583248,
+      "forced_roll": 583248,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 567544,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503829,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 583248 Effect[0] aura 42 -> 801292, ProcChance 25 ($h); pending_db_world/rev_20261126_13614: spell_proc Chance 25, SpellFamilyMask 0/4096/33554432, ProcFlags 65536. aura_ascension_aeon_rend::Restrike casts the shard rank again on the target. The roll is forced to 100 % (forced_roll mutant, SPELLMOD_CHANCE_OF_SUCCESS +1000 %): one Chromatic Shard cast (instant with ten cast-time stacks 503829) lands twice (2 hits of 567544 on the dummy) with 583248 learned, none without (the cast is made in the second phase only)."
+    },
+    {
+      "spell": 807569,
+      "name": "Pure Chaos: the Time Loop casts Chromatic Shard every second",
+      "kind": "metric_delta",
+      "variant": "loop_casts",
+      "label_suffix": "loop_casts",
+      "quote": "While active, you cast Chromatic Shard free of cost, repeating every $807571t1 sec.",
+      "trigger_spell": 807571,
+      "learn": [
+        801292,
+        567544
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 567544,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "after_at_least": 2,
+      "after_at_most": 4,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 807571 Effect[0] aura 23 (periodic trigger spell, Amplitude 1000) -> 807989 -> 801292, DurationIndex 27 (3000 ms); spell_ascension_time_loop_shard casts the owned Chromatic Shard rank as a triggered spell at the target. Time Loop 807571 is cast at the dummy in the second phase only: its three ticks (1 s, 2 s, 3 s) cast the shard on the dummy, 2 to 4 hits in 4000 ms (the tick at 3000 ms may fall on the expiry); none in the first phase. A first attempt with the Time Loop aura set on the caster before a manual shard cast was refused (SPELL_FAILED_DONT_REPORT, SPELL_FAILED_SPELL_IN_PROGRESS)."
+    },
+    {
+      "spell": 503831,
+      "name": "Unearthed Power: three Chromatic Shard stacks raise its damage (+6 % per stack)",
+      "kind": "hit_ratio",
+      "variant": "unearthed_damage",
+      "label_suffix": "unearthed_damage",
+      "quote": "Damage dealt by Anomaly Spikes now also increases your damage and critical strike chance with Chromatic Shard by $s1% per stack.",
+      "expected": 1.18,
+      "observe_spell": 567544,
+      "cast_power": 1376,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            3
+          ]
+        ],
+        "learn": [
+          801292,
+          567544
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            3
+          ]
+        ],
+        "learn": [
+          801292,
+          567544,
+          503831
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 503831 Effect[0] aura 107 SPELLMOD_EFFECT2 (misc 12) and Effect[1] aura 107 SPELLMOD_EFFECT3 (misc 23), BasePoints 5 + 1 = 6 ($s1) on the class mask of 503829 (SpellFamilyFlags word 0 0x40); 503829 Effect[1] aura 108 SPELLMOD_DAMAGE on Chromatic Shard (base 0, +0 %) and Effect[2] aura 107 SPELLMOD_CRITICAL_CHANCE (base 0): 6 % per stack. Three stacks set by set_aura before every trial: +18 % damage expected on the non-critical hits, 1.18 (a first run with ten stacks read only 14 non-critical hits in 40 casts: the crit chance bonus of 503831 made most hits critical, which the non-critical filter drops). 823764 removes resists in both arms."
+    },
+    {
+      "spell": 572357,
+      "name": "Time Means Nothing: Chromatic Shard damage puts the spell-damage-taken debuff 572405 on the target",
+      "kind": "metric_delta",
+      "variant": "debuff_applied",
+      "label_suffix": "debuff_applied",
+      "quote": "and damage dealt by Chromatic Shard now increases the target's spell damage taken by $572405s1% for $572405d.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292,
+        567544
+      ],
+      "gate_spell": 572357,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 572405
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503829,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 572357 Effect[1] aura 42 -> 572405 (class mask word 0 0x2000000 | 0x1000000: Chromatic Shard and Anomaly Spikes), 572405 Effect[0] aura 87 (spell damage taken, 9 + 1 = 10 %, $572405s1), DurationIndex 9. One instant Chromatic Shard (ten cast-time stacks) at the dummy: the debuff 572405 is on it with 572357 learned, not without."
+    },
+    {
+      "spell": 706059,
+      "name": "Shifting Chaos: an Anomaly Spike's damage is replicated at 20 % as 801269 on a nearby enemy",
+      "kind": "metric_delta",
+      "variant": "shifting_blast",
+      "label_suffix": "shifting_blast",
+      "quote": "Your Chromatic Shard and Anomaly Spikes now deal an additional $s1% their damage dealt as Chromatic Damage all nearby enemies.",
+      "trigger_spell": 503826,
+      "gate_spell": 706059,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "area_dummies": [
+        3
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 801269,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 31.5,
+      "after_at_least": 30,
+      "after_at_most": 33,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 706059 Effect[0] BasePoints 19 + 1 = 20 ($s1); AscensionChronomancerSecondary.cpp ReplicateShiftingChaos: damage x 20 / 100 as 801269 on the target (Effect[0] TargetA 16, MaxAffectedTargets 8, ignores caster modifiers, cannot crit). An Anomaly Spike 503826 deals 159 (about 157-161; proven in the spike_damage entry), so the blast on the second dummy 3 yd from the first is about 31-32. Not learned: no 801269 damage."
+    },
+    {
+      "spell": 583245,
+      "name": "Chaotic Time: a periodic tick (roll forced) cuts the Incarnation of Chaos cooldown",
+      "kind": "metric_delta",
+      "variant": "chaotic_time_cut",
+      "label_suffix": "chaotic_time_cut",
+      "quote": "In addition, periodic damage dealt now reduces the cooldown of Incarnation of Chaos by $/1000;583258S1 sec.",
+      "trigger_spell": 574345,
+      "gate_spell": 583245,
+      "forced_roll": 583245,
+      "setup_casts": [
+        570067
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 570067
+      },
+      "before_expected": 174300,
+      "expected": 167300,
+      "tolerance": 1500,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 583245 Effect[2] aura 42 -> 583258 (class mask word 0 0x400000: periodic spells), 583258 ProcChance 50 and Effect[0] 165 BasePoints -1001 + 1 = -1000 ms ($583258s1 / 1000 = 1 sec). Incarnation of Chaos 570067 (RecoveryTime 180000) is cast in both phases; Unmake 574345 ticks seven times; forced roll 100 %: about 7 x 1000 ms less cooldown with 583245 than without."
+    },
+    {
+      "spell": 706040,
+      "name": "Infinity Crash: critical damage of Discordance +50 % of the critical bonus",
+      "kind": "hit_ratio",
+      "variant": "crit_discordance",
+      "label_suffix": "crit_discordance",
+      "quote": "Increases the critical damage of Discordance and Chromatic Shard by $s1%.",
+      "expected": 1.1667,
+      "observe_spell": 582760,
+      "cast_power": 1376,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          801292,
+          567544
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          801292,
+          567544,
+          706040
+        ]
+      },
+      "critical": true,
+      "force_crit": "spell",
+      "trials": 20,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 706040 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, misc 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 49 + 1 = 50 ($s1), class mask word 2 0x2000000. Unit::SpellCriticalDamageBonus: a spell critical hit adds damage / 2 as its bonus and the modifier scales that bonus (bonus-only, as the Guardian Legionnaire 504730 entries, ADR 1441 live logs): 1.5 x D becomes 1.75 x D, a ratio of 1.1667. Forced spell crits, 823764 removes resists in both arms."
+    },
+    {
+      "spell": 706040,
+      "name": "Infinity Crash: critical damage of Chromatic Shard +50 % of the critical bonus",
+      "kind": "hit_ratio",
+      "variant": "crit_shard",
+      "label_suffix": "crit_shard",
+      "quote": "Increases the critical damage of Discordance and Chromatic Shard by $s1%.",
+      "expected": 1.1667,
+      "observe_spell": 567544,
+      "cast_power": 1376,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            503829,
+            10
+          ]
+        ],
+        "learn": [
+          801292,
+          567544,
+          706040
+        ]
+      },
+      "critical": true,
+      "force_crit": "spell",
+      "trials": 20,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 706040 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, misc 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 49 + 1 = 50 ($s1), class mask word 2 0x2000000. Unit::SpellCriticalDamageBonus: a spell critical hit adds damage / 2 as its bonus and the modifier scales that bonus (bonus-only, as the Guardian Legionnaire 504730 entries, ADR 1441 live logs): 1.5 x D becomes 1.75 x D, a ratio of 1.1667. Forced spell crits, 823764 removes resists in both arms."
+    },
+    {
+      "spell": 572723,
+      "name": "Null Orbs: the critical damage bonus of the buff 572723 grows with spell critical rating",
+      "kind": "metric_delta",
+      "variant": "rating_amount",
+      "label_suffix": "rating_amount",
+      "quote": "Increases the critical damage of Chromatic Shard and Anomaly Spikes based on your spell critical strike rating.",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 572723,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "after_at_most": 1000,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          572723,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          10036,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572723,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          572723,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 572723 Effect[0] and Effect[1] aura 107 SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) with BasePoints -1 + 1 = 0 on Anomaly Spikes (word 0 0x8000000) and Chromatic Shard (word 2 0x2000000); no script of the server reads a rating for it. The buff is set in both phases and re-set after QA Test +100 all crit rating 10036 in the second: the amount of Effect[0] should grow with the rating (any positive value; the tooltip states no formula)."
+    },
+    {
+      "spell": 807569,
+      "name": "Pure Chaos: damage while Incarnation of Chaos is active rolls Time Loop, whose shards land on the dummy (roll forced)",
+      "kind": "metric_delta",
+      "variant": "loop_active_hits",
+      "label_suffix": "loop_active_hits",
+      "quote": "While Incarnation of Chaos is active, all damage dealt now has a $h% chance to lock yourself in a time loop for $807571d, making you unable to cast any spells other than Chromatic Shard.",
+      "trigger_spell": 574345,
+      "gate_spell": 807569,
+      "forced_roll": 807569,
+      "setup_casts": [
+        570067
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801292,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "after_at_least": 1,
+      "after_at_most": 40,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 807569 Effect[0] aura 42 -> 807571 (Time Loop), ProcChance 10 ($h); pending_db_world/rev_20260919_91_chronomancer_pure_chaos_proc.sql: ProcFlags 332116, SpellTypeMask 1, SpellPhaseMask 2, Chance 10, condition (source type 24) aura 570067 on the caster. Incarnation of Chaos is cast in both phases and Unmake 574345 ticks with the roll forced to 100 %: the Chromatic Shard 801292 hits of the Time Loop (807571 -> 807989 -> 801292, one per second) land on the dummy with 807569 learned (7 in 4000 ms in the first runs, the loop renewing itself on its own hits), none without. A read of the aura 807571 on the caster at 3000 ms returned 0 although the shards landed (gaps.md)."
+    },
+    {
+      "spell": 807569,
+      "name": "Pure Chaos: without Incarnation of Chaos the damage does not roll Time Loop (roll forced)",
+      "kind": "metric_delta",
+      "variant": "loop_inactive",
+      "label_suffix": "loop_inactive",
+      "quote": "While Incarnation of Chaos is active, all damage dealt now has a $h% chance to lock yourself in a time loop for $807571d, making you unable to cast any spells other than Chromatic Shard.",
+      "trigger_spell": 574345,
+      "gate_spell": 807569,
+      "forced_roll": 807569,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801292,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 807569 Effect[0] aura 42 -> 807571 (Time Loop), ProcChance 10 ($h); pending_db_world/rev_20260919_91_chronomancer_pure_chaos_proc.sql: ProcFlags 332116, SpellTypeMask 1, SpellPhaseMask 2, Chance 10, condition (source type 24) aura 570067 on the caster. The same cast with the roll forced to 100 % and no Incarnation of Chaos: no Chromatic Shard 801292 hit of the Time Loop lands on the dummy in either phase (the condition holds the proc)."
+    },
+    {
+      "spell": 807569,
+      "name": "Pure Chaos: 10 % chance per damage dealt while Incarnation of Chaos is active to start Time Loop",
+      "kind": "flat_chance_rate",
+      "variant": "loop_rate",
+      "label_suffix": "loop_rate",
+      "quote": "While Incarnation of Chaos is active, all damage dealt now has a $h% chance to lock yourself in a time loop for $807571d, making you unable to cast any spells other than Chromatic Shard.",
+      "chance_pct": 10,
+      "trigger_spell": 574345,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every Unmake tick deals damage and enters the proc check (test-only aura, no player cast)"
+        }
+      ],
+      "cast_wait_ms": 8000,
+      "learn": [
+        570067
+      ],
+      "setup": {
+        "spell": 570067,
+        "target": "caster",
+        "every": 1,
+        "power": 1376
+      },
+      "setup_wait_ms": 1700,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 574345,
+        "target": "dummy",
+        "periodic": true,
+        "also_spells": [
+          801292
+        ]
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 807571
+      },
+      "cycles": 43,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 7,
+      "parts": 5,
+      "streams": 6,
+      "isolation": {
+        "reach_yd": 5.0,
+        "source": "Unmake 574345 Effect[0] TargetA 6 and the Chromatic Shard 801292 hit one enemy; Time Loop 807571 and Incarnation of Chaos 570067 are caster-only; the streams stand 100/(streams-1) yd apart and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 807569 Effect[0] aura 42 -> 807571 (Time Loop), ProcChance 10 ($h); pending_db_world/rev_20260919_91_chronomancer_pure_chaos_proc.sql: ProcFlags 332116, SpellTypeMask 1, SpellPhaseMask 2, Chance 10, condition (source type 24) aura 570067 on the caster. Each cycle casts Incarnation of Chaos (cooldown reset by the fixture) and Unmake 574345 (7 periodic ticks), waits 8000 ms so a Time Loop lock (3 s, renewed by its own shard hits) ends before the next cycle; the trials are the Unmake ticks plus the Chromatic Shard 801292 hits of the loop (also_spells: they are damage dealt too and roll again), the events the 807571 casts. Control: 630 trials, no events. Treatment 43 x 7 x 5 x 6 = 9030 trials (>= 8916, the flip-proof size for 10 % with the 2-point band over 5 parts)."
+    },
+    {
+      "spell": 567544,
+      "name": "Chromatic Shard hits an enemy under Divine Shield (immune to every school)",
+      "kind": "metric_delta",
+      "variant": "pierce_immune",
+      "label_suffix": "pierce_immune",
+      "quote": "Fling a shard of chaos at an enemy, dealing ${$m1+0+$SP*2} Chromatic Damage, piercing immunities and resistances.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292,
+        567544
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 567544,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503829,
+          10,
+          "caster",
+          "caster"
+        ],
+        [
+          642,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 642 Divine Shield Effect[1] aura 39 (SPELL_AURA_SCHOOL_IMMUNITY) misc 127: every school; set on the dummy by the caster. One instant Chromatic Shard (ten cast-time stacks) lands one hit on it (the cast is made in the second phase only)."
+    },
+    {
+      "spell": 567544,
+      "name": "Control: Unmake does not hit an enemy under Divine Shield",
+      "kind": "metric_delta",
+      "variant": "immune_control",
+      "label_suffix": "immune_control",
+      "quote": "Fling a shard of chaos at an enemy, dealing ${$m1+0+$SP*2} Chromatic Damage, piercing immunities and resistances.",
+      "trigger_spell": 574345,
+      "learn": [
+        801292,
+        567544
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 574345,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          642,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "The same Divine Shield on the dummy stops Unmake 574345 (a Chromatic Damage over time spell): no periodic hit in either phase, so the one Chromatic Shard hit above comes from the shard piercing the immunity."
+    },
+    {
+      "spell": 704489,
+      "name": "Erasion: Anomaly Spike damage +20 % (159 -> 191)",
+      "kind": "metric_delta",
+      "variant": "erasion_damage",
+      "label_suffix": "erasion_damage",
+      "quote": "and their damage by $s2%.",
+      "trigger_spell": 503826,
+      "gate_spell": 704489,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 503826,
+        "target": "dummy"
+      },
+      "before_expected": 159,
+      "expected": 191,
+      "tolerance": 3,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 704489 Effect[1] aura 108 SPELLMOD_DAMAGE (misc 0) BasePoints 19 + 1 = +20 % ($s2) on the class mask of Anomaly Spikes (word 0 0x8000000). One Anomaly Spike 503826 cast at the dummy in both phases: about 159 without (157 to 161, the spike_damage entry) and 159 x 1.2 = about 191 with Erasion learned."
     }
   ],
   "player_observations": [],
