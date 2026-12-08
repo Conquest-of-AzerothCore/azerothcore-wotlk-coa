@@ -62,6 +62,7 @@ enum TimeSpells : uint32
     SingularityCoreTrigger = 804437,
     SingularityCore = 804438,
     CheatingTimeExtension = 524944,
+    FabricOfTimeBuff = 706774,
     SpellRangeThirtyYards = 4
 };
 
@@ -451,6 +452,8 @@ void ApplyTimeContracts(SpellInfo* info)
     }
     if (IsRank(info->Id, Fortify))
         info->Effects[EFFECT_1].Effect = 0;
+    if (info->Id == FabricOfTimeBuff)
+        info->ProcCharges = 1;
     if (info->Id == CheatingTimeExtension && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_ASCENSION_REFRESH_AURA)
         info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DUMMY;
     if (info->Id == Sands)
