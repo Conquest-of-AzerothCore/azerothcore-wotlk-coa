@@ -34,8 +34,9 @@ which is summoned at its owner's level, once.
 
 - Flurry ticks 111 at 0 spell power (109 x 1.019) and 4225 at 20000; Skyfall strikes 3553 at 0 and 30047 at 20000
   spell power (Invigoration at 10, crits excluded). Measured by lane F round 12.
-- The Flurry ticks carry a small pet-side term of about 0.0019 per point of the owner's spell power (3 / 9 / 38 a tick
-  at 1000 / 5000 / 20000, linear): about +1% of the `$spn*.2` slope, inside the 5% tolerance; its source is not traced.
+- The Flurry ticks carry a small residue of about 0.0019 per point of the owner's spell power (3 / 9 / 38 a tick at
+  1000 / 5000 / 20000, linear): about +1% of the `$spn*.2` slope, inside the 5% tolerance. Its source is one stack of
+  Invigoration on the pet (see the amendment); there is no pet-side spell-power term.
 - Regression: class file `707543 dot_sp0` / `dot_sp20000` and `804830 strike_sp0` / `strike_sp20000` re-banded to the
   new reads, the spell-power arm of scenario `stormbringer-skyfall-strike`, and scenario
   `stormbringer-flurry-dot-level-term` (7 ticks of 111, then 2219 at +1000 spell power).
@@ -47,5 +48,9 @@ which is summoned at its owner's level, once.
 The Flurry route also lands the curse 807464 on the target, and its Magic damage taken modifier counts on the DoT
 ticks: the reads above (111, 4225, 2219 at +1000) carry the curse's DBC -2%. Under ADR 0018 (+2%) the same ticks read
 116 and 4398 (812 / 30786, 2310 at +1000), a ratio of 1.02 / 0.98. "111 = 109 x 1.019" was therefore a coincidence of
-rounding. The untraced spell-power residue is consistent with a +3% damage-done multiplier on the pet (x 0.98 =
-+0.94% of the slope); that source is a hypothesis, not read.
+rounding. The spell-power residue is traced (mentor M-16b-1): `Invigorate` casts Generate Invigoration 500348 before
+the DoT, and its trigger Invigoration 680918 (aura 79, misc 126, BasePoints 2 + 1 = +3% a stack) is on the pet when the
+DoT snapshots, one stack after a cleared start. A tick is floor(floor(floor((109 + 0.2 x SP) x 1.03) x 1.019) x c),
+1.019 the fixture gear's PvE power and c the curse (0.98 before ADR 0018, 1.02 after): 111 / 317 / 1139 / 4225 and
+116 / 330 / 4398 at 0 / 1000 / 5000 / 20000 Nature spell power, every stored read to the point; with the pre-fix base
+159 the same formula gives 162 and 4276. The base is the DBC's 109.

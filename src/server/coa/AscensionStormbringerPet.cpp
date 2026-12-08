@@ -28,7 +28,8 @@ enum AirElementalSpells : uint32
     SPELL_COMFORTING_WINDS = 704209,
     SPELL_COMFORTING_WINDS_PET_BOND = 584238,
     SPELL_GIFT_OF_AIR_PET = 804033,
-    SPELL_GIFT_OF_AIR_TAILWIND = 583254
+    SPELL_GIFT_OF_AIR_TAILWIND = 583254,
+    SPELL_UNBOUND_ELEMENTALIST = 705702
 };
 
 enum AirElementalEntries : uint32
@@ -42,6 +43,19 @@ enum StormbringerSpellFamily : uint32
     FAMILY_MASK_GALE = 0x4000,
     FAMILY_MASK_KISS_OF_THE_CLOUDS = 0x100000
 };
+
+constexpr uint32 UNBOUND_ELEMENTALIST_RETRY_MS = 1000;
+
+struct UnboundElementalistRetry final : DataMap::Base
+{
+    uint32 WaitMs = 0;
+};
+
+bool HoldsUnboundElementalist(Player* owner, Pet* pet)
+{
+    return owner->HasAura(SPELL_UNBOUND_ELEMENTALIST) &&
+        pet->HasAura(SPELL_UNBOUND_ELEMENTALIST, owner->GetGUID());
+}
 
 Player* AirElementalOwner(Unit* unit)
 {
@@ -92,7 +106,7 @@ public:
             type = SUMMON_PET;
     }
 
-    void OnPlayerUpdate(Player* player, uint32) override
+    void OnPlayerUpdate(Player* player, uint32 diff) override
     {
         if (player->getClass() != CLASS_STORMBRINGER)
             return;
@@ -110,6 +124,18 @@ public:
         if (!pet->HasAura(SPELL_AIR_ELEMENTAL_PASSIVE, player->GetGUID()) ||
             !pet->HasAura(SPELL_INVIGORATION_PROC, pet->GetGUID()))
             player->CastSpell(pet, SPELL_AIR_ELEMENTAL_PASSIVE, true);
+        if (player->HasSpell(SPELL_UNBOUND_ELEMENTALIST) && !HoldsUnboundElementalist(player, pet))
+        {
+            UnboundElementalistRetry* retry =
+                player->CustomData.GetDefault<UnboundElementalistRetry>("stormbringer_unbound_elementalist");
+            if (retry->WaitMs > diff)
+                retry->WaitMs -= diff;
+            else
+            {
+                player->CastSpell(player, SPELL_UNBOUND_ELEMENTALIST, true);
+                retry->WaitMs = HoldsUnboundElementalist(player, pet) ? 0 : UNBOUND_ELEMENTALIST_RETRY_MS;
+            }
+        }
         bool const bonded = player->HasAura(SPELL_COMFORTING_WINDS);
         bool const petBonded = pet->HasAura(SPELL_COMFORTING_WINDS_PET_BOND, player->GetGUID());
         if (bonded && !petBonded)
@@ -164,8 +190,8 @@ class aura_ascension_air_invigoration : public AuraScript
         if (owner && owner->HasActiveSpell(SPELL_AURAT_SCRIPTS) &&
             roll_chance_i(sSpellMgr->GetSpellInfo(SPELL_AURAT_SCRIPTS_PROC)->ProcChance))
         {
-            owner->CastSpell(owner, SPELL_AURAT_GALE, true);
-            if (Aura* empowerment = owner->GetAura(SPELL_AURAT_GALE, owner->GetGUID()))
+            GetTarget()->CastSpell(owner, SPELL_AURAT_GALE, true);
+            if (Aura* empowerment = owner->GetAura(SPELL_AURAT_GALE, GetTarget()->GetGUID()))
                 empowerment->SetCharges(1);
         }
     }
