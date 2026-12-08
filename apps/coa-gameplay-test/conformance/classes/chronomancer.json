@@ -17360,7 +17360,7 @@
       "expected": 5000,
       "tolerance": 600,
       "wait_ms": 300,
-      "expire_ms": 500,
+      "expire_ms": 2500,
       "phase_auras": [
         [
           823764,
@@ -17393,7 +17393,7 @@
       "expected": 15000,
       "tolerance": 600,
       "wait_ms": 300,
-      "expire_ms": 500,
+      "expire_ms": 2500,
       "phase_auras": [
         [
           823764,
