@@ -816,9 +816,11 @@ When the class reaches its count of record:
   changes cannot be re-audited on it until its next counted pair;
 - add the class to `FINISHED_CLASSES` and `GENERATIONS` in `CONF/snapshots.py` and commit its digest file
   (`python -B snapshots.py write --class N`) in the commit that records the count (ADR 0590);
-- record a count of record per generation in the records map of the rerun: the archived compare output above holds
-  `verdicts.json` and is accepted; which output is recorded is the owner's call (ADR 1438, owner question O-4), and
-  the PR names it ([conformance-start-a-class.md](conformance-start-a-class.md), step 13).
+- record a count of record per generation in the records map of the rerun, `records.json` of
+  [coa-conformance-records](https://github.com/Conquest-of-AzerothCore/coa-conformance-records) (ADR 1632): the
+  archived compare output above holds `verdicts.json` and is accepted; which output is recorded is the owner's call
+  (ADR 1438), and the PR names it and the records commit
+  ([conformance-start-a-class.md](conformance-start-a-class.md), step 13).
 
 Publication (push, PR) needs the owner's go.
 
@@ -1189,7 +1191,9 @@ in the same commit; the owner assigns the final number at merge.
   `conformance_reruns`, key `command`). It does not fail the stage: the rule is yours to apply. The command is
   `python -B apps/coa-gameplay-test/conformance/conformance.py rerun --records <count-of-record map>` (ADR 1437): one
   build and one gameplay run over every finished class and generation, then `compare` and `diff` per generation
-  against its count of record. `rerun.json` in its output directory states each generation `clean`, `review`,
+  against its count of record. The `<count-of-record map>` is `records.json` of a clone of
+  [coa-conformance-records](https://github.com/Conquest-of-AzerothCore/coa-conformance-records) (ADR 1632), pulled
+  before the rerun. `rerun.json` in its output directory states each generation `clean`, `review`,
   `incomplete`, `no_record` or `error`; the PR states each diff's result. Another engine file (`Player.cpp`, for
   example) prints nothing, and the same rerun applies when it can reach a finished class's measurements.
   The short rerun (ADR 1438) needs a count of record per generation; what a finishing session records is in
