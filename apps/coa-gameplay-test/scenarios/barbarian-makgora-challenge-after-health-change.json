@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "name": "Barbarian: Mak'Gora 561360 challenges an enemy whose health dropped below 20% before its next update",
+  "contract": [
+    "Mak'Gora 561360: \"Critical strikes on enemies above 80% or below 20% health now challenges them to a Mak'Gora.\"",
+    "The proc gate in aura_ascension_barbarian_event reads the target's live health; the challenge 801753 carries",
+    "TargetAuraState 2 (HEALTHLESS_20_PERCENT) and 803908 TargetAuraState 28 (ASCENSION_TARGET_HEALTH_ABOVE_80_PERCENT),",
+    "states Unit::Update refreshes once per update. The dummy's health is set to 15% right before the Smash 501034, so",
+    "whether the dummy's update runs between the health change and the Smash depends on the map's update order: when",
+    "it does not, the stale state refused the challenge cast with SPELL_FAILED_TARGET_AURASTATE (111) although the gate",
+    "had passed (server log trace of 48 copies in one run: 6/48 refused; the controller's earlier run 25/48). Class code",
+    "now refreshes both health states on the target before casting the challenge. Run as many copies in one run to",
+    "load the map. The critical strike is forced (melee_crit_rating 100000, chance asserted at or above 100%), so no",
+    "roll is sampled: one critical Smash on a 15% dummy must leave 801753 on it and no 803908."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "b",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "melee_crit_rating": 100000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "b",
+      "entry": 299,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "settle", "ms": 5000 },
+    { "action": "add_item", "actor": "b", "item": 2531 },
+    { "action": "equip", "actor": "b", "item": 2531, "slot": 15 },
+    { "action": "set_skill", "actor": "b", "skill": 41, "value": 300, "maximum": 300 },
+    { "action": "set_skill", "actor": "b", "skill": 42, "value": 300, "maximum": 300 },
+    { "action": "set_skill", "actor": "b", "skill": 47, "value": 300, "maximum": 300 },
+    { "action": "set_skill", "actor": "b", "skill": 172, "value": 300, "maximum": 300 },
+    { "action": "set_skill", "actor": "b", "skill": 176, "value": 300, "maximum": 300 },
+    { "action": "learn", "actor": "b", "spell": 501034 },
+    { "action": "learn", "actor": "b", "spell": 561360 },
+    {
+      "action": "assert", "label": "SETUP: the fixture melee critical strike chance is at least 100%",
+      "actor": "b", "metric": "melee_crit_chance", "min": 100
+    },
+    {
+      "action": "assert", "label": "SETUP: no challenge on the dummy before the Smash",
+      "actor": "dummy", "metric": "aura", "spell": 801753, "equals": 0
+    },
+    { "action": "set_aura", "actor": "b", "spell": 705213, "stacks": 1 },
+    { "action": "set_health_pct", "actor": "b", "target": "dummy", "pct": 15 },
+    { "action": "reset_cooldown", "actor": "b", "spell": 501034 },
+    { "action": "cast", "actor": "b", "spell": 501034, "target": "dummy" },
+    {
+      "action": "assert", "label": "SETUP: the Smash landed one critical strike on the dummy",
+      "actor": "b", "metric": "spell_damage_count", "spell": 501034, "target": "dummy", "critical": true,
+      "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "SETUP: the dummy is below 20% health",
+      "actor": "dummy", "metric": "health_pct", "max": 19
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the critical Smash challenged the dummy (801753)",
+      "actor": "dummy", "metric": "aura", "spell": 801753, "equals": 1
+    },
+    {
+      "action": "assert", "label": "CONTROL: no above-80% challenge (803908) on a 15% dummy",
+      "actor": "dummy", "metric": "aura", "spell": 803908, "equals": 0
+    }
+  ]
+}

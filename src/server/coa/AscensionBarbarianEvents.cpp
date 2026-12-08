@@ -52,6 +52,12 @@ int32 OutrageExtension(Player* player)
     return sSpellMgr->AssertSpellInfo(560016)->Effects[EFFECT_0].CalcValue(player);
 }
 
+void RefreshChallengeHealthStates(Unit* target)
+{
+    target->ModifyAuraState(AURA_STATE_HEALTHLESS_20_PERCENT, target->HealthBelowPct(20));
+    target->ModifyAuraState(AuraStateType(ASCENSION_TARGET_HEALTH_ABOVE_80_PERCENT), target->HealthAbovePct(80));
+}
+
 void Bleed(Unit* owner, Unit* target, uint32 id, uint32 damage, uint32 percent)
 {
     SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
@@ -279,6 +285,8 @@ class aura_ascension_barbarian_event : public AuraScript
                     previous->RemoveAurasDueToSpell(803908, owner->GetGUID());
                 }
                 _challenge = other->GetGUID();
+                if (other->IsAlive())
+                    RefreshChallengeHealthStates(other);
                 cast(other->HealthAbovePct(80) ? 803908 : 801753, false);
                 break;
             case 573256: cast(560821); break;
