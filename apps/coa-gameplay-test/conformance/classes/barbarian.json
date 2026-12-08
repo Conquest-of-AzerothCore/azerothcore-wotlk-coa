@@ -16908,6 +16908,913 @@
         ]
       },
       "observe_source": "$850025d = 6000 ms (c0 readback 850025 d 6000): held 5.6-5.95 s, gone 6.2-6.55 s after Born in Blood."
+    },
+    {
+      "spell": 503092,
+      "name": "line_reach",
+      "kind": "metric_delta",
+      "variant": "line_reach",
+      "label_suffix": "line_reach",
+      "quote": "Hurl a spear in a $a1 yd frontal line,",
+      "trigger_spell": 503092,
+      "target": "dummy",
+      "dummy_distance": 28,
+      "cast_power": 100,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503092,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "observe_source": "503092 EffectRadiusIndex 217 = 30 yd ($a1, c0 ok): a dummy at 28 yd in the line is struck.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 503092,
+      "name": "line_order",
+      "kind": "metric_delta",
+      "variant": "line_order",
+      "label_suffix": "line_order",
+      "quote": "dealing $s3% Ranged Weapon Damage plus $s1, dealing less damage with each enemy struck.",
+      "trigger_spell": 503092,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "area_dummies": [
+        14,
+        18
+      ],
+      "area_sum": true,
+      "cast_power": 100,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503092,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "target_order": {
+        "spell": 503092,
+        "events": 1,
+        "centre": "dummy",
+        "casts": 16
+      },
+      "observe_source": "Tooltip 'dealing less damage with each enemy struck': 3 units in the line, 3 hits, ordered by distance (Felsworn 707444 target_order shape). Held by Q-bb-10 for the amount.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 503092,
+      "name": "shatter_hits",
+      "kind": "metric_delta",
+      "variant": "shatter_hits",
+      "label_suffix": "shatter_hits",
+      "quote": "At the spear's impact location the spear shatters, dealing ${$255846m2+$255846ppl2+$RAP*0.15} Physical damage to nearby enemies.",
+      "trigger_spell": 503092,
+      "target": "dummy",
+      "dummy_distance": 28,
+      "cast_power": 100,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 255846,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "observe_source": "255846 Effect[1] SCHOOL_DAMAGE at the impact (radius 29) (Spell.dbc): one 255846 hit on the dummy.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520539,
+      "name": "next_strike_aura",
+      "kind": "metric_delta",
+      "variant": "next_strike_aura",
+      "label_suffix": "next_strike_aura",
+      "quote": "and cause your next Ancestral Strike to deal $524684s1% increased damage.",
+      "metric": "aura",
+      "fields": {
+        "spell": 524684
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "measure_actor": "caster",
+      "trigger_spell": 802450,
+      "gate_spell": 520539,
+      "forced_roll": 520539,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          500061,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520539 Effect[1] aura 42 PROC_TRIGGER_SPELL 524684 (Spell.dbc); :265-267 casts 524684 after the heal.",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "disable_regeneration": true
+    },
+    {
+      "spell": 520539,
+      "name": "strike_bonus",
+      "kind": "hit_ratio",
+      "variant": "strike_bonus",
+      "label_suffix": "strike_bonus",
+      "quote": "and cause your next Ancestral Strike to deal $524684s1% increased damage.",
+      "expected": 1.5,
+      "observe_spell": 802450,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            524684,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "524684 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 49 + 1 = 50% ($524684s1, c0 ok) on Ancestral Strike 802450; ProcCharges 1 (ApplyContracts) so the aura is set before every trial."
+    },
+    {
+      "spell": 561359,
+      "name": "Maximum Carnage (7 ticks: 6 s of the aura plus the talent own 1 s)",
+      "kind": "metric_delta",
+      "variant": "whirl_ticks",
+      "label_suffix": "whirl_ticks",
+      "quote": "Casting Unbridled Rage now causes you to begin swinging your weapon around you, dealing ${$560932m1+$560932ppl1+$AP*.3} Physical damage to up to $560932i nearby enemies every second for $560933d.",
+      "trigger_spell": 801761,
+      "gate_spell": 561359,
+      "target": "caster",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560932,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 7,
+      "tolerance": 0,
+      "wait_ms": 7500,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "560933 DurationIndex 32 = 6000 ms, amplitude 1000; 561359 Effect[1] aura 107 MiscValue 1 BasePoints 999+1 = 1000 on the 560933 family: 7000 ms, 7 ticks; live windows end at 7 s (Crshx 23 of 25, Odgrub 11 of 11 on 2026-08-24), never at 6 s (M-10-5); designs-m10.md D-m10-3."
+    },
+    {
+      "spell": 561359,
+      "name": "whirl_target_cap",
+      "kind": "metric_delta",
+      "variant": "whirl_target_cap",
+      "label_suffix": "whirl_target_cap",
+      "quote": "Casting Unbridled Rage now causes you to begin swinging your weapon around you, dealing ${$560932m1+$560932ppl1+$AP*.3} Physical damage to up to $560932i nearby enemies every second for $560933d.",
+      "trigger_spell": 801761,
+      "gate_spell": 561359,
+      "target": "dummy",
+      "dummy_distance": 2,
+      "area_dummies": [
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5
+      ],
+      "area_sum": true,
+      "cast_power": 100,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560932,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1400,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "560932 MaxAffectedTargets 5 ($560932i, Spell.dbc): 6 units in range, 5 damage events on the first tick."
+    },
+    {
+      "spell": 705235,
+      "name": "tick_rate",
+      "kind": "metric_delta",
+      "variant": "tick_rate",
+      "label_suffix": "tick_rate",
+      "quote": "Increases the tick rate of Born in Blood by $s2%, allows its healing to scale with your Agility, and it can now critically heal you.",
+      "trigger_spell": 560521,
+      "gate_spell": 705235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "caster_health": [
+        2000,
+        100000
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560521
+      },
+      "before_expected": 4,
+      "expected": 9,
+      "tolerance": 0,
+      "wait_ms": 4300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip $s2 = 25 (705235 s2 -25 readback): tick rate +25% -> 1000/1.25 = 800 ms on Born in Blood 560521 (amplitude 1000, 4000 ms, Spell.dbc) -> 5 heals instead of 4.",
+      "expected_gain": 5
+    },
+    {
+      "spell": 712673,
+      "name": "To The Bone (Magic damage taken +2%, Q-bb-9 answer A, F-bb-14)",
+      "kind": "hit_ratio",
+      "variant": "magic_taken_ratio",
+      "label_suffix": "magic_taken_ratio",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "expected": 1.02,
+      "observe_spell": 802391,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            806055,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            806055,
+            1
+          ]
+        ],
+        "casts": [
+          803513
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected_source": "803513 Effect[1] Magic damage taken; tooltip $803513s2 = 2 (+2%) per Q-bb-9 answer A; c0 readback 803513 s2 = -2 (server). Guardian 505202 magic_taken_ratio shape.",
+      "parts": 2
+    },
+    {
+      "spell": 800131,
+      "name": "kill_grant",
+      "kind": "metric_delta",
+      "variant": "kill_grant",
+      "label_suffix": "kill_grant",
+      "quote": "Killing an enemy that yields experience or honor now grants you $802760s1% increased armor penetration",
+      "metric": "aura",
+      "fields": {
+        "spell": 802760
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "trigger_spell": 501034,
+      "gate_spell": 800131,
+      "target": "dummy",
+      "cast_power": 100,
+      "after_target_health": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 5500,
+      "observe_source": "AscensionBarbarianEvents.cpp:179 (800131 passes PROC_FLAG_KILL) and :255 (casts 802760). Unverified: the dummy kill raises PROC_FLAG_KILL (yields experience or honor); kill_grant of 712468 uses the same after_target_health kill."
+    },
+    {
+      "spell": 800131,
+      "name": "kill_arp",
+      "kind": "hit_ratio",
+      "variant": "kill_arp",
+      "label_suffix": "kill_arp",
+      "quote": "Killing an enemy that yields experience or honor now grants you $802760s1% increased armor penetration",
+      "expected": 1.0169,
+      "observe_spell": 501034,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            705213,
+            1
+          ],
+          [
+            802760,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 10,
+      "expected_source": "802760 Effect[0] aura 280 ARMOR_PENETRATION_PCT BasePoints 4 + 1 = 5% (Spell.dbc). Engine rule as 561326: armor 5528, C 5500, cap 3676, 5% removed = 183.8; ratio 11028 / 10844.2 = 1.0169."
+    },
+    {
+      "spell": 800131,
+      "name": "kill_speed",
+      "kind": "metric_delta",
+      "variant": "kill_speed",
+      "label_suffix": "kill_speed",
+      "quote": "and $802760s2% increased movement speed for $802760d,",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.1,
+      "trigger_spell": 501034,
+      "gate_spell": 800131,
+      "target": "dummy",
+      "cast_power": 100,
+      "after_target_health": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0.005,
+      "wait_ms": 800,
+      "expire_ms": 5500,
+      "observe_source": "802760 Effect[1] aura 31 MOD_INCREASE_SPEED BasePoints 9 + 1 = 10% ($802760s2) -> run_speed_rate 1.10 after the kill."
+    },
+    {
+      "spell": 800131,
+      "name": "kill_expiry",
+      "kind": "metric_delta",
+      "variant": "kill_expiry",
+      "label_suffix": "kill_expiry",
+      "quote": "and $802760s2% increased movement speed for $802760d,",
+      "metric": "aura",
+      "fields": {
+        "spell": 802760
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4700,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          4600,
+          4950
+        ],
+        "expired": [
+          5200,
+          5550
+        ]
+      },
+      "trigger_spell": 501034,
+      "gate_spell": 800131,
+      "target": "dummy",
+      "cast_power": 100,
+      "after_target_health": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "observe_source": "802760 DurationIndex 28 = 5000 ms (c0 readback d 5000): held 4.6-4.95 s, gone 5.2-5.55 s.",
+      "gate_timing": "start"
+    },
+    {
+      "spell": 800131,
+      "name": "kill_stack_two",
+      "kind": "metric_delta",
+      "variant": "kill_stack_two",
+      "label_suffix": "kill_stack_two",
+      "quote": "stacking $802760u times.",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802760
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "expected_gain": 1,
+      "trigger_spell": 501034,
+      "gate_spell": 800131,
+      "target": "dummy",
+      "cast_power": 100,
+      "after_target_health": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802760,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 5500,
+      "observe_source": "802760 StackAmount 10 ($802760u, c0 ok): 1 preset stack + a kill = 2."
+    },
+    {
+      "spell": 800131,
+      "name": "kill_stack_cap",
+      "kind": "metric_delta",
+      "variant": "kill_stack_cap",
+      "label_suffix": "kill_stack_cap",
+      "quote": "stacking $802760u times.",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802760
+      },
+      "before_expected": 10,
+      "expected": 10,
+      "expected_gain": 0,
+      "trigger_spell": 501034,
+      "gate_spell": 800131,
+      "target": "dummy",
+      "cast_power": 100,
+      "after_target_health": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705213,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802760,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 5500,
+      "observe_source": "802760 StackAmount 10: 10 preset stacks + a kill stay 10."
+    },
+    {
+      "spell": 804748,
+      "name": "Ancestral Keg (entering combat ends the drink)",
+      "kind": "metric_delta",
+      "variant": "drink_combat",
+      "label_suffix": "drink_combat",
+      "quote": "Entering combat or moving while drinking from the keg will end the effect.",
+      "trigger_spell": 570762,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570762
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionBarbarianCompletion.cpp barbarian_ancestral_keg_combat removes the drink 570762 on entering combat; a striker hit (11976) puts the caster in combat: 0 (control drink_holds reads 1).",
+      "after_trigger_strike": {
+        "spell": 11976,
+        "delay_ms": 1000,
+        "count": 1,
+        "wait_ms": 300
+      }
+    },
+    {
+      "spell": 805804,
+      "name": "ally_enraged",
+      "kind": "metric_delta",
+      "variant": "ally_enraged",
+      "label_suffix": "ally_enraged",
+      "quote": "Enrage party and raid members near you for $d,",
+      "observe_source": "805804 Effects target 56 (raid around caster), radius 14 (Spell.dbc); grouped ally holds 805804 after the cast.",
+      "trigger_spell": 805804,
+      "gate_spell": 805804,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          805813,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805804
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 3500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 805804,
+      "name": "ally_expiry",
+      "kind": "metric_delta",
+      "variant": "ally_expiry",
+      "label_suffix": "ally_expiry",
+      "quote": "Enrage party and raid members near you for $d,",
+      "observe_source": "805804 DurationIndex 27 = 3000 ms (c0 aura_duration 3000): held 2.6-2.95 s, gone 3.3-3.65 s on the ally.",
+      "trigger_spell": 805804,
+      "gate_spell": 805804,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          805813,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805804
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2700,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2600,
+          2950
+        ],
+        "expired": [
+          3300,
+          3650
+        ]
+      },
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 805804,
+      "name": "ally_heal_ticks",
+      "kind": "metric_delta",
+      "variant": "ally_heal_ticks",
+      "label_suffix": "ally_heal_ticks",
+      "quote": "and regenerating $805805s1% of their maximum health every $t1 sec.",
+      "observe_source": "805804 Effect[0] aura 23 trigger 805805 amplitude 1500 ($t1, c0 ok); 805805 HEAL_PCT 2% ($805805s1 = 2, c0 ok): 2 heals on the ally in 3 s.",
+      "trigger_spell": 805804,
+      "gate_spell": 805804,
+      "target": "caster",
+      "measure_actor": "caster",
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": true
+      },
+      "ally_health_pct": 50,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          805813,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 805805,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 805804,
+      "name": "gcd_ready",
+      "kind": "metric_delta",
+      "variant": "gcd_ready",
+      "label_suffix": "gcd_ready",
+      "quote": "@s:804337:0@",
+      "observe_source": "Ancestral Strike 802450 StartRecoveryTime 1500, category 133 (Spell.dbc). 30% -> 1050 ms; flat -500 -> 1000 ms: a second strike at 1100 ms goes in both readings.",
+      "trigger_spell": 802450,
+      "gate_spell": 805804,
+      "setup_casts": [
+        805804
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          805813,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 802450,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "reset_cooldown": false,
+          "set_power": {
+            "power": 3,
+            "value": 100
+          }
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802450
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 50,
+      "expire_ms": 3500,
+      "void_on_cast_failure": true,
+      "setup_only_after": true,
+      "expected_gain": 2
+    },
+    {
+      "spell": 805804,
+      "name": "gcd_early_blocked",
+      "kind": "metric_delta",
+      "variant": "gcd_early_blocked",
+      "label_suffix": "gcd_early_blocked",
+      "quote": "@s:804337:0@",
+      "observe_source": "Second strike at 980 ms: blocked under both readings (1).",
+      "trigger_spell": 802450,
+      "gate_spell": 805804,
+      "setup_casts": [
+        805804
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          805813,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 802450,
+          "target": "dummy",
+          "delay_ms": 980,
+          "in_before": true,
+          "reset_cooldown": false,
+          "set_power": {
+            "power": 3,
+            "value": 100
+          }
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802450
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 50,
+      "expire_ms": 3500,
+      "setup_only_after": true,
+      "expected_gain": 1
+    },
+    {
+      "spell": 807875,
+      "name": "Crusher (auto attacks 20% chance to reset Crush)",
+      "kind": "swing_reset_rate",
+      "quote": "Melee auto attacks now have a $h% chance to reset the cooldown of Crush.",
+      "talent": 807875,
+      "reset_spell": 501009,
+      "chance_pct": 20,
+      "control_ms": 60000,
+      "attack_ms": 3400000,
+      "parts": 21,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "radius_reason": "807875 ProcChance 20 ($h), ProcFlags 4 (auto attack), trigger 807911 (effect 195 reset cooldown) (Spell.dbc); Crush 501009 RecoveryTime 25000. Felsworn 300480 shape; 21 parts x 3400000 ms are needed at the 3600 ms two-hander speed (generator band). Unverified: 807911 misc 500915 resolves to the learned Crush 501009."
+    },
+    {
+      "spell": 705221,
+      "name": "Rage of the North (hasted Ancestor: 10 Ale hits without the talent, 18 to 20 more with it)",
+      "kind": "metric_delta",
+      "variant": "ale_diag",
+      "label_suffix": "ale_diag",
+      "quote": "Increases the amount of attacks that can trigger your Ale of The God-King by $s1.",
+      "trigger_spell": 573064,
+      "gate_spell": 705221,
+      "learn": [
+        573064
+      ],
+      "target": "caster",
+      "phase_auras": [
+        [
+          805814,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "owned_creature_attack_time_ms",
+      "fields": {
+        "entry": 51265,
+        "spell": 573065
+      },
+      "before_expected": 1000,
+      "expected": 1000,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "summoned_pet": {
+        "spell": 804834,
+        "entry": 51265,
+        "pet_stance": 0,
+        "pet_attack_ms": 21000,
+        "pet_auras": [
+          [
+            62531,
+            1
+          ]
+        ]
+      },
+      "select_dummy": true,
+      "observe_source": "573064 ProcCharges 10 / 20000 ms; 705221 +10 charges; pet swing 2000 ms halved to 1000 ms by Molten 62531 (aura 138, +100% melee haste, a fixture); control 10 hits, treatment cumulative 18 to 20 more (designs-m10.md D-m10-1)."
     }
   ],
   "player_observations": [],
