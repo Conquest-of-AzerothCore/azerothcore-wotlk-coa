@@ -24245,14 +24245,14 @@
     },
     {
       "spell": 570149,
-      "name": "Rapid Acceleration: the instant heal is 15% of the whole periodic heal",
+      "name": "Rapid Acceleration: the instant heal is 15% of the whole periodic heal times the class factor",
       "kind": "metric_delta",
       "variant": "ra_instant",
       "label_suffix": "ra_instant",
       "quote": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
       "cast_power": 1376,
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2); Accelerated Recovery 501777 15000 ms, 1000 ms amplitude (15 ticks). After phase only: one Accelerated Recovery at a grouped ally at 10000 of 100000 health, crits removed (16255 at -100); heal of 804500 over the sum of the 15 ticks: 0.15.",
+      "observe_source": "Spell.dbc 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2); Accelerated Recovery 501777 15000 ms, 1000 ms amplitude (15 ticks). After phase only: one Accelerated Recovery at a grouped ally at 10000 of 100000 health, crits removed (16255 at -100); heal of 804500 over the sum of the 15 ticks: 0.15 x 0.8 = 0.12 (class ADR 0034, M-3-10: 0.15 x 15 received ticks x the class factor 887010 Effect[2] -20% at level 60 = 1.8 ticks).",
       "trigger_spell": 501777,
       "gate_spell": 570149,
       "target": "ally",
@@ -24324,9 +24324,9 @@
           {
             "numerator": 0,
             "denominator": 1,
-            "expected": 0.15,
+            "expected": 0.12,
             "tolerance": 0.005,
-            "source": "570149 Effect[1] 14+1 = 15% of the total periodic effect"
+            "source": "570149 Effect[1] 14+1 = 15% of the total periodic effect, times the class factor 0.8 (887010 Effect[2] -20% at level 60; class ADR 0034, M-3-10): 0.12"
           }
         ]
       }
@@ -24967,7 +24967,8 @@
       "control_casts": 100,
       "cast_wait_ms": 1700,
       "parts": 12,
-      "observe_source": "704482 Effect[1] SPELLMOD_CHANCE_OF_SUCCESS +2 per stack ($704482s2) on mask [0, 2048, 0] (707602, the reset proc carrier, ProcChance 1); 712444 resets 806299 (MiscValue). Rank 806299 is the level-60 Fabric of Time (AscensionSpellProgressionData.h:1371 {22, 806299, 572361, 60}); 18% base mana, RecoveryTime 15000 reset by the fixture before every cast (one SMSG_CLEAR_COOLDOWN per fixture reset, subtracted). Fabric of Time is TargetA 21 (TARGET_UNIT_TARGET_ALLY): cast at the caster (cast_target). Expected 10 x 2% = 20%. Sizing as Sun Cleric Piety (20%, residual 0.001, min_detectable 4): 1700 casts x 12 parts."
+      "clear_packets_per_reset": 2,
+      "observe_source": "704482 Effect[1] SPELLMOD_CHANCE_OF_SUCCESS +2 per stack ($704482s2) on mask [0, 2048, 0] (707602, the reset proc carrier, ProcChance 1); 712444 resets 806299 (MiscValue) with MiscValueB 1: ResetAscensionCooldown sends one SMSG_CLEAR_COOLDOWN of 806299 and RemoveCategoryCooldown(19) one more (category 19 holds 806299), so 2 packets per reset (I-10: every part even; class ADR 0035, ADR 1674). Rank 806299 is the level-60 Fabric of Time (AscensionSpellProgressionData.h:1371 {22, 806299, 572361, 60}); 18% base mana, RecoveryTime 15000 reset by the fixture before every cast (one SMSG_CLEAR_COOLDOWN per fixture reset, subtracted). Fabric of Time is TargetA 21 (TARGET_UNIT_TARGET_ALLY): cast at the caster (cast_target). Expected 10 x 2% = 20%. Sizing as Sun Cleric Piety (20%, residual 0.001, min_detectable 4): 1700 casts x 12 parts."
     },
     {
       "spell": 806290,

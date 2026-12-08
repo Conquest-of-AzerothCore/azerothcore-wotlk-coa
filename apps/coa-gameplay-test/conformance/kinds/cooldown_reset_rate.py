@@ -45,6 +45,7 @@ class CooldownResetRateSpec:
     prime_casts: tuple[int, ...] = ()
     prime_wait_ms: int = 0
     cast_target: str = TARGET
+    clear_packets_per_reset: int = 1
 
 
 def kind_residual(spell: int, entry: dict, chance_pct: float) -> dict | None:
@@ -104,6 +105,15 @@ def cast_target_of(spell: int, entry: dict) -> str:
     return CASTER
 
 
+def clear_packets_per_reset_of(spell: int, entry: dict) -> int:
+    raw = entry.get('clear_packets_per_reset')
+    if raw is None:
+        return 1
+    if type(raw) is not int or raw < 2:
+        raise ValueError(f'{spell} {KIND} clear_packets_per_reset is an integer of at least 2, not {raw!r}')
+    return raw
+
+
 def minimum_trials(chance_pct: float, residual: dict | None) -> int:
     needed = band_trials_needed(chance_pct / 100)
     return max(needed, residual['trials']) if residual else needed
@@ -160,7 +170,8 @@ def cooldown_reset_rate_spec(entry: dict) -> CooldownResetRateSpec:
                                  base_learn=base_learn, control_chance_pct=control_chance,
                                  control_attempt_auras=control_auras, control_residual=control_residual,
                                  prime_casts=primes, prime_wait_ms=prime_wait_ms,
-                                 cast_target=cast_target_of(spell, entry))
+                                 cast_target=cast_target_of(spell, entry),
+                                 clear_packets_per_reset=clear_packets_per_reset_of(spell, entry))
     if spec.dummy_distance is not None and not 0 < spec.dummy_distance <= MAX_DUMMY_DISTANCE_YD:
         raise ValueError(f'{spec.spell} {KIND} places the dummy {spec.dummy_distance:g} yd away, outside (0, '
                          f'{MAX_DUMMY_DISTANCE_YD}] yd')
@@ -332,6 +343,10 @@ def cooldown_reset_rate_scenario(class_file: dict, spec: CooldownResetRateSpec) 
                         f'probability of at most 1%), and a missing part leaves the claim unmeasured.'
                         if spec.parts > 1 else '')
                      + residual_text
+                     + (f' Each reset sends {spec.clear_packets_per_reset} SMSG_CLEAR_COOLDOWN of '
+                        f'{spec.reset_spell}: the packets beyond the fixture resets must be a multiple of '
+                        f'{spec.clear_packets_per_reset} in every case (else alert) and count as one reset per '
+                        f'{spec.clear_packets_per_reset}.' if spec.clear_packets_per_reset > 1 else '')
                      + (f' The dummy stands {spec.dummy_distance:g} yd from the caster.'
                         if spec.dummy_distance is not None else '')),
         'players': [player_fixture(class_file)],
@@ -346,6 +361,8 @@ def cooldown_reset_rate_scenario(class_file: dict, spec: CooldownResetRateSpec) 
         model['residual'] = spec.residual
     if spec.cast_target != TARGET:
         model['cast_target'] = spec.cast_target
+    if spec.clear_packets_per_reset > 1:
+        model['clear_packets_per_reset'] = spec.clear_packets_per_reset
     if spec.control_chance_pct is not None:
         model['control_chance_pct'] = spec.control_chance_pct
         model['control_minimum_trials'] = minimum_trials(spec.control_chance_pct, spec.control_residual)
@@ -383,6 +400,7 @@ def cooldown_reset_rate_pooled_verdict(base: Verdict, runs: list[Run], model: di
     reads = model['reads']
     fixtures = model.get('fixture_resets', {'control': 0, 'treatment': 0})
     two_rate = 'control_chance_pct' in model
+    per_reset = int(model.get('clear_packets_per_reset', 1))
     values = {mark: 0.0 for mark in reads}
     for run in runs:
         found = {mark: run.values.get(label) for mark, label in reads.items()}
@@ -398,10 +416,18 @@ def cooldown_reset_rate_pooled_verdict(base: Verdict, runs: list[Run], model: di
                                            f'(control): fixture packets not 1:1{where}')
             return replace(base, status='alert', explanation=f'{found["control resets"]:g} resets before the talent '
                                                              f'was learned (control){where}')
+        packets = {'treatment': found['treatment resets'] - found['control resets'] - fixtures['treatment'],
+                   'control': found['control resets'] - fixtures['control']}
+        uneven = next((arm for arm, count in packets.items() if count % per_reset), None) if per_reset > 1 else None
+        if uneven:
+            where = f' in {run.key}' if len(runs) > 1 else ''
+            return replace(base, status='alert',
+                           explanation=f'{packets[uneven]:g} {uneven} clear-cooldown packets beyond the fixture '
+                                       f'resets, not a multiple of the {per_reset} packets of one reset{where}')
         for mark, value in found.items():
             values[mark] += value
     trials = values['treatment hits'] - values['control hits']
-    events = values['treatment resets'] - values['control resets'] - fixtures['treatment'] * len(runs)
+    events = (values['treatment resets'] - values['control resets'] - fixtures['treatment'] * len(runs)) / per_reset
     expected = float(model['chance_pct']) / 100
     status, low, high, why = judged_arm_rate(events, trials, int(model['minimum_trials']), expected,
                                              model.get('residual'))
@@ -409,13 +435,14 @@ def cooldown_reset_rate_pooled_verdict(base: Verdict, runs: list[Run], model: di
         control = (f'exactly one packet per fixture reset in the control ({fixtures["control"] * len(runs):g}), '
                    f'{fixtures["treatment"] * len(runs):g} fixture packets subtracted with the talent'
                    if fixtures['control'] else 'no reset in the control')
+        packets = f'; {per_reset} clear-cooldown packets per reset' if per_reset > 1 else ''
         return replace(base, status=status, measured=events / trials if trials > 0 else None, expected=expected,
                        low=low, high=high, detail={'resets': events, 'hits': trials},
-                       explanation=f'{control} ({values["control hits"]:g} hits); {events:g} resets in '
+                       explanation=f'{control} ({values["control hits"]:g} hits){packets}; {events:g} resets in '
                                    f'{trials:g} hits with the talent' + (f' over {len(runs)} pooled parts'
                                                                           if len(runs) > 1 else '') + f': {why}')
     ctrl_trials = values['control hits']
-    ctrl_events = values['control resets'] - fixtures['control'] * len(runs)
+    ctrl_events = (values['control resets'] - fixtures['control'] * len(runs)) / per_reset
     ctrl_expected = float(model['control_chance_pct']) / 100
     ctrl_status, ctrl_low, ctrl_high, ctrl_why = judged_arm_rate(
         ctrl_events, ctrl_trials, int(model['control_minimum_trials']), ctrl_expected, model.get('control_residual'))
