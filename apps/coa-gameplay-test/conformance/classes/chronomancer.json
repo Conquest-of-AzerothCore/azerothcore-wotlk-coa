@@ -13852,7 +13852,7 @@
     },
     {
       "spell": 560528,
-      "name": "Timerend rank 1 spell power term per tick under Q-ch-23 B: 0.1 (0.12 with Infinite Horizon) x level factor 0.0667",
+      "name": "Timerend rank 1 spell power term per tick: 0.19 x level factor 0.0667",
       "kind": "hit_ratio",
       "variant": "timerend_slope_base",
       "label_suffix": "timerend_slope_base",
@@ -13865,7 +13865,7 @@
       "critical": false,
       "void_on_cast_failure": true,
       "trials": 20,
-      "expected": 0.0066666667,
+      "expected": 0.0126666667,
       "cast_wait_ms": 2500,
       "control": {
         "auras": [
@@ -13908,18 +13908,19 @@
       "stat_slope": {
         "stat": "spell_power",
         "school": 2,
-        "coefficient": 0.0066666667,
-        "source": "Card-bound, Q-ch-23: the expected value is the card's answer B, not today's server. Infinite Horizon's text gives Timerend bonus spell scaling. Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, but AscensionStockCoefficients.cpp clears it at load (801291 is in AscensionStockCoefficientData.h) and spell_bonus_data has no row for the chain, so the server applies no spell power term at any rank and this entry alerts (lot V2a: 11 per hit in both arms, twice). Under answer B (a spell_bonus_data row on the chain head 801291, dot_bonus 0.1) the term per tick is 0.1 x SP x CalculateLevelPenalty (Unit.cpp:3725-3744): for a level 60 player, SpellLevel 4 below MaxLevel 12, LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667, AddPct(0.1667, -60) = 0.0667 (the code, not a run): 0.006667 per tick and point of spell power. No Infinite Horizon learned. The spell power read is that of unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2). Control of the rank-1 pair.",
+        "coefficient": 0.0126666667,
+        "source": "Infinite Horizon's text gives Timerend bonus spell scaling. spell_bonus_data row 801291 dot_bonus 0.19 (rev_20261209_03, owner card Q-ch-23 = C with v = 0.19, class ADR 0041). Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, which AscensionStockCoefficients.cpp clears at load (801291 is in AscensionStockCoefficientData.h); the row replaces that column in Unit::SpellDamageBonusDone (coefficient taken from the row when SpellMgr::GetSpellBonusData finds one), and GetSpellBonusData falls back to the chain head 801291 for the ranks 501831-501835 and 572578 (spell_ranks). Level factor of rank 1 801291 (CalculateLevelPenalty, Unit.cpp:3725-3744): SpellLevel 4 below MaxLevel 12, LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667, AddPct(0.1667, -60) = 0.0667 (the code, not a run). No Infinite Horizon learned; control of the rank-1 pair. 0.19 x 0.0667 = 0.0126667 per tick and point of spell power. Spell power read as in unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2).",
         "held": [
           "attack_power"
-        ]
+        ],
+        "done_factor": true
       },
-      "expected_source": "Card-bound, Q-ch-23: the expected value is the card's answer B, not today's server. Infinite Horizon's text gives Timerend bonus spell scaling. Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, but AscensionStockCoefficients.cpp clears it at load (801291 is in AscensionStockCoefficientData.h) and spell_bonus_data has no row for the chain, so the server applies no spell power term at any rank and this entry alerts (lot V2a: 11 per hit in both arms, twice). Under answer B (a spell_bonus_data row on the chain head 801291, dot_bonus 0.1) the term per tick is 0.1 x SP x CalculateLevelPenalty (Unit.cpp:3725-3744): for a level 60 player, SpellLevel 4 below MaxLevel 12, LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667, AddPct(0.1667, -60) = 0.0667 (the code, not a run): 0.006667 per tick and point of spell power. No Infinite Horizon learned. The spell power read is that of unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2). Control of the rank-1 pair.",
+      "expected_source": "Infinite Horizon's text gives Timerend bonus spell scaling. spell_bonus_data row 801291 dot_bonus 0.19 (rev_20261209_03, owner card Q-ch-23 = C with v = 0.19, class ADR 0041). Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, which AscensionStockCoefficients.cpp clears at load (801291 is in AscensionStockCoefficientData.h); the row replaces that column in Unit::SpellDamageBonusDone (coefficient taken from the row when SpellMgr::GetSpellBonusData finds one), and GetSpellBonusData falls back to the chain head 801291 for the ranks 501831-501835 and 572578 (spell_ranks). Level factor of rank 1 801291 (CalculateLevelPenalty, Unit.cpp:3725-3744): SpellLevel 4 below MaxLevel 12, LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667, AddPct(0.1667, -60) = 0.0667 (the code, not a run). No Infinite Horizon learned; control of the rank-1 pair. 0.19 x 0.0667 = 0.0126667 per tick and point of spell power. Spell power read as in unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2).",
       "observe_source": ""
     },
     {
       "spell": 560528,
-      "name": "Timerend rank 1 spell power term per tick under Q-ch-23 B, with Infinite Horizon: 0.1 x 1.2 x level factor 0.0667",
+      "name": "Timerend rank 1 spell power term per tick: 0.19 x 1.2 (Infinite Horizon) x level factor 0.0667",
       "kind": "hit_ratio",
       "variant": "timerend_slope_horizon",
       "label_suffix": "timerend_slope_horizon",
@@ -13933,7 +13934,7 @@
       "critical": false,
       "void_on_cast_failure": true,
       "trials": 20,
-      "expected": 0.008,
+      "expected": 0.0152,
       "cast_wait_ms": 2500,
       "control": {
         "auras": [
@@ -13976,13 +13977,151 @@
       "stat_slope": {
         "stat": "spell_power",
         "school": 2,
-        "coefficient": 0.008,
-        "source": "Card-bound, Q-ch-23: the expected value is the card's answer B, not today's server. Infinite Horizon's text gives Timerend bonus spell scaling. Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, but AscensionStockCoefficients.cpp clears it at load (801291 is in AscensionStockCoefficientData.h) and spell_bonus_data has no row for the chain, so the server applies no spell power term at any rank and this entry alerts (lot V2a: 11 per hit in both arms, twice). Under answer B (a spell_bonus_data row on the chain head 801291, dot_bonus 0.1) the term per tick is 0.1 x SP x CalculateLevelPenalty (Unit.cpp:3725-3744): for a level 60 player, SpellLevel 4 below MaxLevel 12, LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667, AddPct(0.1667, -60) = 0.0667 (the code, not a run). 560528 Effect[1] aura 108 SPELLMOD_BONUS_MULTIPLIER, BasePoints 19 + 1 = +20 % ($s2) on class mask word 1 0x3000000, which Timerend 801291 carries (SpellFamilyFlags[1] 16777216): the coefficient is raised in percent before the level factor (Unit.cpp:10104-10110), 0.1 x 1.2 x 0.0667 = 0.008 per tick and point of spell power.",
+        "coefficient": 0.0152,
+        "source": "Infinite Horizon's text gives Timerend bonus spell scaling. spell_bonus_data row 801291 dot_bonus 0.19 (rev_20261209_03, owner card Q-ch-23 = C with v = 0.19, class ADR 0041). Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, which AscensionStockCoefficients.cpp clears at load (801291 is in AscensionStockCoefficientData.h); the row replaces that column in Unit::SpellDamageBonusDone (coefficient taken from the row when SpellMgr::GetSpellBonusData finds one), and GetSpellBonusData falls back to the chain head 801291 for the ranks 501831-501835 and 572578 (spell_ranks). Level factor of rank 1 801291 (CalculateLevelPenalty, Unit.cpp:3725-3744): SpellLevel 4 below MaxLevel 12, LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667, AddPct(0.1667, -60) = 0.0667 (the code, not a run). 560528 Effect[1] aura 108 SPELLMOD_BONUS_MULTIPLIER, BasePoints 19 + 1 = +20 % ($s2) on class mask word 1 0x3000000, which Timerend carries (SpellFamilyFlags[1] 16777216): the coefficient is raised in percent before the level factor (Unit.cpp:10104-10110), x 1.2. Infinite Horizon's party damage (Effect[0]) is divided out by done_factor, as in unmake_slope_horizon. 0.19 x 1.2 x 0.0667 = 0.0152 per tick and point of spell power. Spell power read as in unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2).",
         "held": [
           "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "Infinite Horizon's text gives Timerend bonus spell scaling. spell_bonus_data row 801291 dot_bonus 0.19 (rev_20261209_03, owner card Q-ch-23 = C with v = 0.19, class ADR 0041). Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, which AscensionStockCoefficients.cpp clears at load (801291 is in AscensionStockCoefficientData.h); the row replaces that column in Unit::SpellDamageBonusDone (coefficient taken from the row when SpellMgr::GetSpellBonusData finds one), and GetSpellBonusData falls back to the chain head 801291 for the ranks 501831-501835 and 572578 (spell_ranks). Level factor of rank 1 801291 (CalculateLevelPenalty, Unit.cpp:3725-3744): SpellLevel 4 below MaxLevel 12, LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667, AddPct(0.1667, -60) = 0.0667 (the code, not a run). 560528 Effect[1] aura 108 SPELLMOD_BONUS_MULTIPLIER, BasePoints 19 + 1 = +20 % ($s2) on class mask word 1 0x3000000, which Timerend carries (SpellFamilyFlags[1] 16777216): the coefficient is raised in percent before the level factor (Unit.cpp:10104-10110), x 1.2. Infinite Horizon's party damage (Effect[0]) is divided out by done_factor, as in unmake_slope_horizon. 0.19 x 1.2 x 0.0667 = 0.0152 per tick and point of spell power. Spell power read as in unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2).",
+      "observe_source": ""
+    },
+    {
+      "spell": 560528,
+      "name": "Timerend rank 7 spell power term per tick: 0.19 x level factor 58/60",
+      "kind": "hit_ratio",
+      "variant": "timerend_r7_slope_base",
+      "label_suffix": "timerend_r7_slope_base",
+      "quote": "In addition, your Unmake and Timerend gain an additional $s2% bonus spell scaling.",
+      "observe_spell": 572578,
+      "cast_power": 1376,
+      "learn": [
+        572578
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.1836666667,
+      "cast_wait_ms": 2500,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
         ]
       },
-      "expected_source": "Card-bound, Q-ch-23: the expected value is the card's answer B, not today's server. Infinite Horizon's text gives Timerend bonus spell scaling. Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, but AscensionStockCoefficients.cpp clears it at load (801291 is in AscensionStockCoefficientData.h) and spell_bonus_data has no row for the chain, so the server applies no spell power term at any rank and this entry alerts (lot V2a: 11 per hit in both arms, twice). Under answer B (a spell_bonus_data row on the chain head 801291, dot_bonus 0.1) the term per tick is 0.1 x SP x CalculateLevelPenalty (Unit.cpp:3725-3744): for a level 60 player, SpellLevel 4 below MaxLevel 12, LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667, AddPct(0.1667, -60) = 0.0667 (the code, not a run). 560528 Effect[1] aura 108 SPELLMOD_BONUS_MULTIPLIER, BasePoints 19 + 1 = +20 % ($s2) on class mask word 1 0x3000000, which Timerend 801291 carries (SpellFamilyFlags[1] 16777216): the coefficient is raised in percent before the level factor (Unit.cpp:10104-10110), 0.1 x 1.2 x 0.0667 = 0.008 per tick and point of spell power.",
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.1836666667,
+        "source": "Infinite Horizon's text gives Timerend bonus spell scaling. spell_bonus_data row 801291 dot_bonus 0.19 (rev_20261209_03, owner card Q-ch-23 = C with v = 0.19, class ADR 0041). Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, which AscensionStockCoefficients.cpp clears at load (801291 is in AscensionStockCoefficientData.h); the row replaces that column in Unit::SpellDamageBonusDone (coefficient taken from the row when SpellMgr::GetSpellBonusData finds one), and GetSpellBonusData falls back to the chain head 801291 for the ranks 501831-501835 and 572578 (spell_ranks). Level factor of rank 7 572578 (CalculateLevelPenalty, Unit.cpp:3725-3744): SpellLevel 52 below MaxLevel 60, no penalty under level 20, LvlFactor (52 + 6) / 60 = 0.966667 (the code, not a run). No Infinite Horizon learned; control of the rank-7 pair. 0.19 x 58 / 60 = 0.183667 per tick and point of spell power. Spell power read as in unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2).",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "Infinite Horizon's text gives Timerend bonus spell scaling. spell_bonus_data row 801291 dot_bonus 0.19 (rev_20261209_03, owner card Q-ch-23 = C with v = 0.19, class ADR 0041). Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, which AscensionStockCoefficients.cpp clears at load (801291 is in AscensionStockCoefficientData.h); the row replaces that column in Unit::SpellDamageBonusDone (coefficient taken from the row when SpellMgr::GetSpellBonusData finds one), and GetSpellBonusData falls back to the chain head 801291 for the ranks 501831-501835 and 572578 (spell_ranks). Level factor of rank 7 572578 (CalculateLevelPenalty, Unit.cpp:3725-3744): SpellLevel 52 below MaxLevel 60, no penalty under level 20, LvlFactor (52 + 6) / 60 = 0.966667 (the code, not a run). No Infinite Horizon learned; control of the rank-7 pair. 0.19 x 58 / 60 = 0.183667 per tick and point of spell power. Spell power read as in unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2).",
+      "observe_source": ""
+    },
+    {
+      "spell": 560528,
+      "name": "Timerend rank 7 spell power term per tick: 0.19 x 1.2 (Infinite Horizon) x level factor 58/60",
+      "kind": "hit_ratio",
+      "variant": "timerend_r7_slope_horizon",
+      "label_suffix": "timerend_r7_slope_horizon",
+      "quote": "In addition, your Unmake and Timerend gain an additional $s2% bonus spell scaling.",
+      "observe_spell": 572578,
+      "cast_power": 1376,
+      "learn": [
+        572578,
+        560528
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.2204,
+      "cast_wait_ms": 2500,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.2204,
+        "source": "Infinite Horizon's text gives Timerend bonus spell scaling. spell_bonus_data row 801291 dot_bonus 0.19 (rev_20261209_03, owner card Q-ch-23 = C with v = 0.19, class ADR 0041). Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, which AscensionStockCoefficients.cpp clears at load (801291 is in AscensionStockCoefficientData.h); the row replaces that column in Unit::SpellDamageBonusDone (coefficient taken from the row when SpellMgr::GetSpellBonusData finds one), and GetSpellBonusData falls back to the chain head 801291 for the ranks 501831-501835 and 572578 (spell_ranks). Level factor of rank 7 572578 (CalculateLevelPenalty, Unit.cpp:3725-3744): SpellLevel 52 below MaxLevel 60, no penalty under level 20, LvlFactor (52 + 6) / 60 = 0.966667 (the code, not a run). 560528 Effect[1] aura 108 SPELLMOD_BONUS_MULTIPLIER, BasePoints 19 + 1 = +20 % ($s2) on class mask word 1 0x3000000, which Timerend carries (SpellFamilyFlags[1] 16777216): the coefficient is raised in percent before the level factor (Unit.cpp:10104-10110), x 1.2. Infinite Horizon's party damage (Effect[0]) is divided out by done_factor, as in unmake_slope_horizon. 0.19 x 1.2 x 58 / 60 = 0.2204 per tick and point of spell power. Spell power read as in unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2).",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "Infinite Horizon's text gives Timerend bonus spell scaling. spell_bonus_data row 801291 dot_bonus 0.19 (rev_20261209_03, owner card Q-ch-23 = C with v = 0.19, class ADR 0041). Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, which AscensionStockCoefficients.cpp clears at load (801291 is in AscensionStockCoefficientData.h); the row replaces that column in Unit::SpellDamageBonusDone (coefficient taken from the row when SpellMgr::GetSpellBonusData finds one), and GetSpellBonusData falls back to the chain head 801291 for the ranks 501831-501835 and 572578 (spell_ranks). Level factor of rank 7 572578 (CalculateLevelPenalty, Unit.cpp:3725-3744): SpellLevel 52 below MaxLevel 60, no penalty under level 20, LvlFactor (52 + 6) / 60 = 0.966667 (the code, not a run). 560528 Effect[1] aura 108 SPELLMOD_BONUS_MULTIPLIER, BasePoints 19 + 1 = +20 % ($s2) on class mask word 1 0x3000000, which Timerend carries (SpellFamilyFlags[1] 16777216): the coefficient is raised in percent before the level factor (Unit.cpp:10104-10110), x 1.2. Infinite Horizon's party damage (Effect[0]) is divided out by done_factor, as in unmake_slope_horizon. 0.19 x 1.2 x 58 / 60 = 0.2204 per tick and point of spell power. Spell power read as in unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2).",
       "observe_source": ""
     },
     {
