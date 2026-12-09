@@ -31,7 +31,8 @@ Each guard is a refusal at generation, with its own message. An entry valid toda
 - `before_at_least`: the after range must end below the floor, that is `expected` plus the tolerance, or
   `after_at_most` when `after_at_least` is set (no `after_at_most` leaves the range open and is refused).
 - `own_cast_position`: refused with `before_at_least`, `after_at_least`, `after_at_most`, `after_auras`,
-  `phase_power` and `setup_only_before`.
+  `phase_power` and `setup_only_before`; later also `before_auras` (mirror of `after_auras`) and `expected_ratio`
+  (the ratio judge reads its tolerance relatively, so the separation check is void there).
 - `peaceful_resurrect`: `alive_fighting` 0 joins the readings of the `dead` claim (first in the list, so the claim's
   displayed value stays `alive_dead`); a raised ally alerts the claim.
 - `script_hit`: `value_overrides` is refused without `normalized_value`.
