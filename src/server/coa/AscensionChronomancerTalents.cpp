@@ -667,6 +667,26 @@ void ApplyBlackHoleSlowedDamageContract(SpellInfo* info)
     effect.MiscValueB = ASCENSION_CLASSMASK_AURASTATE_DAMAGE;
     effect.SpellClassMask = flag96(0, MeltRealityAndUnmakeFamilyFlags1, ChromaticShardRanksFamilyFlags2);
 }
+
+constexpr uint32 ChaoticTime = 583245;
+constexpr uint32 MeltRealityReplicationFamilyFlag2 = 0x00400000;
+constexpr uint32 IncarnationOfChaosFamilyFlag2 = 0x00002000;
+
+void ApplyChaoticTimeMaskContract(SpellInfo* info)
+{
+    if (info->Id != ChaoticTime)
+        return;
+
+    SpellEffectInfo& effect = info->Effects[EFFECT_0];
+    if (!effect.IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) || effect.MiscValue != SPELLMOD_EFFECT1 ||
+        effect.SpellClassMask != flag96(0, 0, MeltRealityReplicationFamilyFlag2))
+    {
+        LOG_ERROR("coa", "Skipped unexpected Chaotic Time record {}", info->Id);
+        return;
+    }
+
+    effect.SpellClassMask = flag96(0, 0, IncarnationOfChaosFamilyFlag2);
+}
 }
 
 void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
@@ -676,6 +696,7 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
     ApplyBlackHoleSlowedDamageContract(info);
     ApplySplittingTimeTargetContract(info);
     ApplyTimewalkingMaskContract(info);
+    ApplyChaoticTimeMaskContract(info);
     if (info->Id == SPELL_ROLL_BACK)
     {
         info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DISPEL;

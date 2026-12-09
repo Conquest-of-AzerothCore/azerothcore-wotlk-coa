@@ -25604,7 +25604,7 @@
       "critical": false,
       "trials": 21,
       "void_on_cast_failure": true,
-      "expected_source": "Tooltip $s1 = 30 (Effect[0] BasePoints 29 + 1). Both arms cast Incarnation of Chaos 570067 before every Melt Reality 572835 (2500 ms cast, first tick at 4000 ms; cast_wait_ms 6900 holds one tick per trial); its own +15% is in both arms. DBC: 583245 Effect[0] is aura 107 SPELLMOD_EFFECT1 on mask word 2 4194304, the flags of the replication passive 504727, not a damage modifier of Melt Reality, and no class code names 583245: suspected defect (M-3).",
+      "expected_source": "Tooltip $s1 = 30 (Effect[0] BasePoints 29 + 1). Both arms cast Incarnation of Chaos 570067 before every Melt Reality 572835 (2500 ms cast, first tick at 4000 ms; cast_wait_ms 6900 holds one tick per trial); its own +15% is in both arms. Shipped DBC: 583245 Effect[0] aura 107 SPELLMOD_EFFECT1 on mask word 2 4194304 (the replication passive 504727). Owner card Q-ch-14 B (follow the text): the class contract moves that mask to Incarnation of Chaos (word 2 8192), whose Effect[0] is the 0% periodic damage modifier on Melt Reality (mask word 1 512), raised to +30 while Incarnation of Chaos is active (class ADR 0043).",
       "observe_spell": 572835,
       "learn": [
         572835,
@@ -25686,7 +25686,7 @@
       "quote": "and replicates an additional $s2%",
       "cast_power": 1376,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip: 504727 $s1 20% + 583245 $s2 20% (Effect[1] aura 107 misc 12 BasePoints 19 + 1 on Incarnation of Chaos, whose Effect[1] adds to 504727's Effect[0]). After phase only: Incarnation of Chaos set up, then Melt Reality at the dummy with two area dummies; the copy 807570 on area1 over the tick on the dummy: 0.40 (repl_tick read 20% exactly without the talent). If the copy also takes the +15% done of Incarnation, the ratio reads 0.46: report, do not retune.",
+      "observe_source": "Tooltip: 504727 $s1 20% + 583245 $s2 20% (Effect[1] aura 107 misc 12 BasePoints 19 + 1 on Incarnation of Chaos, whose Effect[1] adds to 504727's Effect[0]); Effect[0]'s +30 reaches Incarnation of Chaos's damage modifier, not the replication (owner card Q-ch-14 B, class ADR 0043). After phase only: Incarnation of Chaos set up, then Melt Reality at the dummy with two area dummies; the copy 807570 on area1 over the tick on the dummy: 0.40 (repl_tick read 20% exactly without the talent). If the copy also takes the +15% done of Incarnation, the ratio reads 0.46: report, do not retune.",
       "trigger_spell": 572835,
       "gate_spell": 583245,
       "target": "dummy",
@@ -25759,6 +25759,85 @@
             "expected": 0.4,
             "tolerance": 0.01,
             "source": "504727 Effect[0] 19+1 = 20 plus 583245 Effect[1] 19+1 = 20 while Incarnation of Chaos is active"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 583245,
+      "name": "Chaotic Time: Melt Reality replicates 20% of each tick without Incarnation of Chaos",
+      "kind": "metric_delta",
+      "variant": "ct_repl_off",
+      "label_suffix": "ct_repl_off",
+      "quote": "and replicates an additional $s2%",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of the condition of 583245 $s2: without Incarnation of Chaos the talent adds nothing to the replication, which stays 504727 $s1 = 20% (Effect[0] BasePoints 19 + 1). Owner card Q-ch-14 B (class ADR 0043): Effect[0]'s +30 reaches Incarnation of Chaos, so the shipped permanent 20 + 30 = 50% (live log 168, 2026-08-15) is gone. After phase only (talent known, no Incarnation of Chaos): Melt Reality at the dummy with two area dummies; the copy 807570 on area1 over the tick on the dummy: 0.20.",
+      "trigger_spell": 572835,
+      "gate_spell": 583245,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        572835
+      ],
+      "cast_in_before": false,
+      "area_dummies": [
+        4.0,
+        5.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807570,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 807570,
+              "target": "area1"
+            },
+            "source": "replicated copy on area1"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 572835,
+              "target": "dummy"
+            },
+            "source": "Melt Reality tick on the dummy"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "expected": 0.2,
+            "tolerance": 0.01,
+            "source": "504727 Effect[0] 19+1 = 20; 583245 adds nothing without Incarnation of Chaos (Q-ch-14 B)"
           }
         ]
       }
