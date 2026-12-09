@@ -214,7 +214,9 @@
       "500116 effect_value 806201e0 #2",
       "704197 behaviour_hit_ratio slope_discovery",
       "704197 behaviour_hit_ratio spirit_slope",
-      "704197 behaviour_metric_delta disc_three_hit"
+      "704197 behaviour_metric_delta disc_three_hit",
+      "704197 script_hit 806201 disc_base",
+      "704197 behaviour_hit_ratio rap_slope"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -249,12 +251,13 @@
     "clause": "Damage dealt by Anomaly Spikes now also increases your damage and critical strike chance with Chromatic Shard by $s1% per stack.",
     "labels": [
       "503831 behaviour_hit_ratio unearthed_damage",
-      "503831 effect_value e0 #0"
+      "503831 effect_value e0 #0",
+      "503831 behaviour_metric_delta unearthed_crit"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 503836,
@@ -287,12 +290,13 @@
     "clause": "Blast an enemy and up to ${$x1-1} nearby enemies for ${$m1+0+$SP*0.250505} Chromatic Damage.",
     "labels": [
       "582760 behaviour_hit_ratio slope_discordance",
-      "582760 discordance_targets behaviour_fixed_count"
+      "582760 discordance_targets behaviour_fixed_count",
+      "582760 behaviour_metric_delta disc_amount"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i8-all (merged head pair)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 582760,
@@ -319,12 +323,13 @@
     "labels": [
       "504602 behaviour_metric_delta wr_grant",
       "504602 behaviour_metric_delta wr_duration",
-      "504602 spell_duration 504603 #0"
+      "504602 spell_duration 504603 #0",
+      "504602 behaviour_metric_delta wr_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 504602,
@@ -333,12 +338,13 @@
       "504603 behaviour_metric_delta wr_unmake_moving",
       "504603 behaviour_metric_delta wr_melt_moving",
       "504603 behaviour_metric_delta wr_shard_control",
-      "504602 spell_duration 504603 #1"
+      "504602 spell_duration 504603 #1",
+      "504602 behaviour_metric_delta wr_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 504886,
@@ -662,12 +668,13 @@
     "clause": "Shield an ally with 10 charges of Infinite Shield for $d.",
     "labels": [
       "520457 behaviour_metric_delta ten_hits",
-      "520457 aura_duration_ms #0"
+      "520457 aura_duration_ms #0",
+      "520457 behaviour_metric_delta shield_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "h3b:h3b-is + i3e-pair"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 520457,
@@ -757,7 +764,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i12 pair (lane LH, lot U1 on merged head)",
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)",
     "dropped_labels": [
       "520855 aura_duration_ms #0"
     ],
@@ -766,7 +773,8 @@
         "claim": "Instantly transform all enemies into a baby, preventing them from acting for $d",
         "labels": [
           "520855 behaviour_metric_delta stun",
-          "520855 behaviour_metric_delta dummy_held"
+          "520855 behaviour_metric_delta dummy_held",
+          "520855 behaviour_metric_delta dummy_lasts"
         ]
       },
       {
@@ -838,12 +846,16 @@
       "520875 behaviour_metric_delta re_rate",
       "520875 behaviour_metric_delta re_duration",
       "520875 effect_value 520936e0 #1",
-      "520875 spell_duration 520936 #2"
+      "520875 spell_duration 520936 #2",
+      "520875 behaviour_metric_delta re_haste",
+      "520875 behaviour_metric_delta re_melee",
+      "520875 behaviour_metric_delta re_ally_replenish",
+      "520875 behaviour_metric_delta re_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)",
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)",
     "dropped_labels": [
       "520875 effect_value #0"
     ]
@@ -905,12 +917,13 @@
     "clause": "Create a timestorm around an enemy that causes them and up to $i nearby enemies to take ${($d*1000/$T1)*($m1+0+$SP*0.12)} Arcane damage,",
     "labels": [
       "524853 behaviour_hit_ratio slope_arc",
-      "524853 arc_targets behaviour_fixed_count"
+      "524853 arc_targets behaviour_fixed_count",
+      "524853 behaviour_metric_delta arc_tick"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i8-all (merged head pair)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 524853,
@@ -1070,12 +1083,13 @@
     "clause": "Your next Aeon used within $706774d will trigger with no cooldown.",
     "labels": [
       "555737 spell_duration 706774 #0",
-      "572378 behaviour_metric_delta aeon_ready"
+      "572378 behaviour_metric_delta aeon_ready",
+      "572361 behaviour_metric_delta fabric_window_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 560129,
@@ -1089,12 +1103,14 @@
       "560129 behaviour_metric_delta elder_sc",
       "560129 behaviour_metric_delta elder_duration",
       "560129 effect_value 560128e0 #1",
-      "560129 spell_duration 560128 #2"
+      "560129 spell_duration 560128 #2",
+      "560129 behaviour_hit_ratio elder_aw_bonus",
+      "560129 behaviour_metric_delta elder_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)",
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)",
     "dropped_labels": [
       "560129 effect_value #0"
     ]
@@ -1318,12 +1334,13 @@
       "560541 spell_duration 806728 #2",
       "560541 effect_value 806728e0 #3",
       "806728 behaviour_metric_delta es_wonders_cast_held",
-      "806728 behaviour_metric_delta es_wonders_cast_ended"
+      "806728 behaviour_metric_delta es_wonders_cast_ended",
+      "806728 behaviour_metric_delta sands_window_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 560541,
@@ -1345,12 +1362,14 @@
       "560948 behaviour_metric_delta nine_none",
       "560948 behaviour_metric_delta ten_buff",
       "560948 behaviour_metric_delta ten_counter",
-      "560948 behaviour_metric_delta ten_duration"
+      "560948 behaviour_metric_delta ten_duration",
+      "560948 behaviour_metric_delta ten_sp",
+      "560948 behaviour_metric_delta ten_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fE"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 560949,
@@ -1425,12 +1444,15 @@
       "570067 behaviour_metric_delta ic_reset",
       "570067 behaviour_metric_delta ic_next_free",
       "570067 behaviour_metric_delta ic_once",
-      "570067 behaviour_metric_delta ic_moving"
+      "570067 behaviour_metric_delta ic_moving",
+      "570067 behaviour_metric_delta ic_reset_cast",
+      "570067 behaviour_metric_delta ic_free_cast",
+      "570067 behaviour_metric_delta ic_once_cast"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 570067,
@@ -1503,12 +1525,13 @@
     "spell": 572360,
     "clause": "healing them for ${($m1+0+$BH*0.42)*((100+$887010ppl3)/100)}.",
     "labels": [
-      "572360 behaviour_hit_ratio bh_slope"
+      "572360 behaviour_hit_ratio bh_slope",
+      "572360 behaviour_metric_delta correct_amount"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "x1:xc2"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 572357,
@@ -1528,12 +1551,14 @@
     "labels": [
       "572357 behaviour_metric_delta debuff_applied",
       "572357 effect_value 572405e0 #1",
-      "572357 spell_duration 572405 #2"
+      "572357 spell_duration 572405 #2",
+      "572357 behaviour_hit_ratio tmn_taken",
+      "572357 behaviour_metric_delta tmn_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 572395,
@@ -1696,12 +1721,13 @@
     "clause": "Periodic critical damage dealt now has a $h% chance to grant Null Orbs for $572723d.",
     "labels": [
       "572722 behaviour_metric_delta nullorbs_rate",
-      "572722 spell_duration 572723 #1"
+      "572722 spell_duration 572723 #1",
+      "572722 behaviour_metric_delta nullorbs_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 572722,
@@ -1720,12 +1746,18 @@
     "labels": [
       "572771 behaviour_metric_delta mm_first",
       "572771 effect_value 572851e1 #0",
-      "572771 effect_value e0 #1"
+      "572771 effect_value e0 #1",
+      "572771 behaviour_metric_delta mm_stat_0",
+      "572771 behaviour_metric_delta mm_stat_1",
+      "572771 behaviour_metric_delta mm_stat_2",
+      "572771 behaviour_metric_delta mm_stat_3",
+      "572771 behaviour_metric_delta mm_stat_4",
+      "572771 behaviour_metric_delta mm_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 572771,
@@ -1898,12 +1930,13 @@
       "583245 cost_gate 570067 chaos_gate beyond",
       "583245 cost_gate 570067 chaos_gate released",
       "583245 cost_gate 570067 chaos_gate with",
-      "583245 cost_gate 570067 chaos_gate without"
+      "583245 cost_gate 570067 chaos_gate without",
+      "583245 behaviour_metric_delta chaotic_time_every_tick"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 583248,
@@ -1946,12 +1979,14 @@
     "clause": "Every $t1 sec,",
     "labels": [
       "592008 behaviour_metric_delta chron_period",
-      "592008 behaviour_metric_delta chron_buff"
+      "592008 behaviour_metric_delta chron_buff",
+      "592008 behaviour_metric_delta chron_tick_one",
+      "592008 behaviour_metric_delta chron_tick_two"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 592008,
@@ -2045,12 +2080,13 @@
       "536263 behaviour_metric_delta attacker_slow",
       "536263 effect_value 536265e0 #2",
       "536263 spell_duration 536265 #3",
-      "536263 behaviour_metric_delta slow_applied"
+      "536263 behaviour_metric_delta slow_applied",
+      "536263 behaviour_metric_delta warped_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 680390,
@@ -2223,12 +2259,14 @@
     "clause": "Gaining stacks does not extend the duration of the spell.",
     "labels": [
       "680971 behaviour_metric_delta no_extend",
-      "680971 behaviour_metric_delta stack_gain"
+      "680971 behaviour_metric_delta stack_gain",
+      "680971 behaviour_metric_delta no_extend_stacks",
+      "680971 behaviour_metric_delta no_extend_slow"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 704487,
@@ -2238,12 +2276,13 @@
       "704487 behaviour_metric_delta gift_duration",
       "704487 behaviour_metric_delta gift_timerend_interval",
       "704487 behaviour_metric_delta gift_unmake_interval",
-      "704487 spell_duration 503903 #0"
+      "704487 spell_duration 503903 #0",
+      "704487 behaviour_metric_delta gift_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 704488,
@@ -2386,12 +2425,14 @@
       "706046 behaviour_metric_delta me_applies",
       "706046 behaviour_metric_delta me_duration",
       "706046 effect_value 570060e0 #1",
-      "706046 spell_duration 570060 #2"
+      "706046 spell_duration 570060 #2",
+      "706046 behaviour_metric_delta me_hit",
+      "706046 behaviour_metric_delta me_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 706053,
@@ -2520,12 +2561,16 @@
       "706079 behaviour_metric_delta res_aw",
       "706079 behaviour_metric_delta res_cc",
       "706079 behaviour_metric_delta res_wot",
-      "706079 effect_value 570084e0 #1"
+      "706079 effect_value 570084e0 #1",
+      "706079 cost_gate 801304 res_gate without",
+      "706079 cost_gate 801304 res_gate with",
+      "706079 cost_gate 801304 res_gate beyond",
+      "706079 cost_gate 801304 res_gate released"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i7-all (merged head pair)",
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)",
     "dropped_labels": [
       "706079 effect_value #0"
     ]
@@ -2535,12 +2580,13 @@
     "clause": "All party and raid members become one, equally sharing 25% of all damage dealt to them for $d,",
     "labels": [
       "706083 behaviour_metric_delta share",
-      "706083 aura_duration_ms #0"
+      "706083 aura_duration_ms #0",
+      "706083 behaviour_metric_delta vast_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fc"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 706083,
@@ -2672,7 +2718,8 @@
     "clause": "While Hasten is active the ally now has a $803382h% chance when they deal damage to strike the target an additional time equal to $803382s1% of the damage dealt.",
     "labels": [
       "706107 effect_value 803382e0 #1",
-      "706107 behaviour_metric_delta hasty_rate"
+      "706107 behaviour_metric_delta hasty_rate",
+      "706107 behaviour_metric_delta hasty_share"
     ],
     "kind": "claim",
     "dropped_labels": [
@@ -2680,7 +2727,7 @@
     ],
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 706114,
@@ -2718,12 +2765,13 @@
     "clause": "Singularity Core now increases the damage of Shatter Echo while its active by $s2% and allows Shatter Echo to trigger its damage.",
     "labels": [
       "706121 effect_value e1 #0",
-      "706121 behaviour_hit_ratio pd_se"
+      "706121 behaviour_hit_ratio pd_se",
+      "706121 behaviour_metric_delta pd_trigger"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i9 pair (lots P1 P2 on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 706122,
@@ -2905,7 +2953,8 @@
     "spell": 706973,
     "clause": "Marks an enemy's location, yanking them back to the location after $d.",
     "labels": [
-      "706973 behaviour_metric_delta backtrack_return"
+      "706973 behaviour_metric_delta backtrack_return",
+      "706973 behaviour_metric_delta backtrack_before_yank"
     ],
     "kind": "claim",
     "dropped_labels": [
@@ -2913,7 +2962,7 @@
     ],
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 707430,
@@ -3442,12 +3491,14 @@
     "labels": [
       "567544 behaviour_metric_delta pierce_immune",
       "567544 behaviour_metric_delta immune_control",
-      "567544 effect_value e0 #0"
+      "567544 effect_value e0 #0",
+      "567544 behaviour_metric_delta shard_amount",
+      "567544 behaviour_hit_ratio shard_sp_slope"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 567544,
@@ -3458,12 +3509,15 @@
       "567544 behaviour_metric_delta cast_time_3",
       "567544 behaviour_metric_delta cast_time_10",
       "567544 effect_value 503829e0 #1",
-      "567544 spell_duration 503829 #2"
+      "567544 spell_duration 503829 #2",
+      "567544 behaviour_metric_delta shard_cut_held",
+      "567544 behaviour_metric_delta shard_cut_ended",
+      "567544 behaviour_metric_delta shard_stacks_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 567544,
@@ -3509,12 +3563,14 @@
     "spell": 801294,
     "clause": "and your movement speed is increased by $s3% for $d.",
     "labels": [
-      "801294 behaviour_metric_delta rewind_speed"
+      "801294 behaviour_metric_delta rewind_speed",
+      "801294 behaviour_metric_delta rewind_speed_held",
+      "801294 behaviour_metric_delta rewind_speed_gone"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)",
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)",
     "dropped_labels": [
       "801294 effect_value e2 #1",
       "801294 aura_amount e2 #1",
@@ -3679,12 +3735,13 @@
       "803897 behaviour_metric_delta breaks_direct",
       "803897 behaviour_metric_delta holds_no_damage",
       "803897 behaviour_metric_delta periodic_holds",
-      "803897 effect_value e0 #3"
+      "803897 effect_value e0 #3",
+      "803897 behaviour_hit_ratio timeout_taken"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "h3b:h3b-fb + i3e-pair"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 802790,
@@ -3900,12 +3957,14 @@
       "804444 behaviour_metric_delta plain_none",
       "804444 behaviour_metric_delta taken_one",
       "804444 behaviour_metric_delta taken_three",
-      "804444 effect_value 804445e0 #0"
+      "804444 effect_value 804445e0 #0",
+      "804444 behaviour_hit_ratio pv_taken_1",
+      "804444 behaviour_hit_ratio pv_taken_3"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "h3b:h3b-soa + i3e-pair"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 804444,
@@ -3915,12 +3974,15 @@
       "804444 behaviour_metric_delta healing_one",
       "804444 behaviour_metric_delta healing_three",
       "804444 effect_value 804445e1 #1",
-      "804444 spell_duration 804445 #2"
+      "804444 spell_duration 804445 #2",
+      "804444 behaviour_hit_ratio pv_heal_1",
+      "804444 behaviour_hit_ratio pv_heal_3",
+      "804444 behaviour_metric_delta pv_held_2700"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "h3b:h3b-soa + i3e-pair"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 804444,
@@ -3953,7 +4015,8 @@
       "804452 behaviour_hit_ratio cb_core",
       "804452 behaviour_hit_ratio cb_flux",
       "804452 behaviour_hit_ratio cb_paradox",
-      "804452 behaviour_hit_ratio cb_none"
+      "804452 behaviour_hit_ratio cb_none",
+      "804452 behaviour_hit_ratio cb_aether"
     ],
     "kind": "claim"
   },
@@ -4020,12 +4083,13 @@
     "labels": [
       "804462 behaviour_metric_delta holds_direct",
       "804462 behaviour_metric_delta taken",
-      "804462 effect_value e2 #0"
+      "804462 effect_value e2 #0",
+      "804462 behaviour_hit_ratio to_shared_taken"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "h3b:h3b-fb + i3e-pair"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 804478,
@@ -4047,12 +4111,13 @@
       "561357 behaviour_metric_delta aw_two_attacks",
       "561357 behaviour_metric_delta aw_spacing_1",
       "561357 behaviour_metric_delta aw_spacing_2",
-      "561357 behaviour_metric_delta aw_spacing_after"
+      "561357 behaviour_metric_delta aw_spacing_after",
+      "561357 script_hit 561064 aw_flat"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 804478,
@@ -4401,12 +4466,15 @@
       "806165 behaviour_metric_delta immune_interrupt",
       "806165 behaviour_metric_delta removes_banish",
       "806165 behaviour_metric_delta removes_silence",
-      "806165 aura_duration_ms #0"
+      "806165 aura_duration_ms #0",
+      "806165 behaviour_metric_delta focus_silence_blocked",
+      "806165 behaviour_metric_delta focus_lasts",
+      "806165 behaviour_metric_delta focus_interrupt_blocked"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "x1:xa2"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 806167,
@@ -4741,7 +4809,8 @@
         "labels": [
           "806292 effect_value e0 #2",
           "806292 aura_amount e0 #2",
-          "806292 behaviour_metric_delta protection_shield"
+          "806292 behaviour_metric_delta protection_shield",
+          "806292 behaviour_metric_delta protection_shield_sp"
         ]
       },
       {
@@ -4755,7 +4824,7 @@
     ],
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i9 pair (lots P1 P2 on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 806292,
@@ -4871,12 +4940,13 @@
     "spell": 572361,
     "clause": "Alter the fabric of time, healing an ally for ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)}.",
     "labels": [
-      "572361 behaviour_hit_ratio bh_slope"
+      "572361 behaviour_hit_ratio bh_slope",
+      "572361 behaviour_metric_delta fabric_amount"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "x1:xc2"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 572361,
@@ -4885,12 +4955,13 @@
       "572361 behaviour_metric_delta aeon_free",
       "572361 spell_duration 706774 #0",
       "572361 behaviour_metric_delta aeon_ready",
-      "572361 behaviour_metric_delta aeon_no_cost"
+      "572361 behaviour_metric_delta aeon_no_cost",
+      "572361 behaviour_metric_delta fabric_window_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 806300,
@@ -4931,35 +5002,46 @@
     "spell": 806301,
     "clause": "Ripple periodically heals allies within $560385a yds for ${$560385m1+$560385ppl1+$SP*0.125} every $560384t sec.",
     "labels": [
-      "806301 behaviour_metric_delta renewal_ticks"
+      "806301 behaviour_metric_delta renewal_ticks",
+      "560382 behaviour_metric_delta ripple_renewal_tick",
+      "560382 behaviour_metric_delta ripple_renewal_sp",
+      "560382 behaviour_metric_delta ripple_renewal_reach",
+      "560382 behaviour_metric_delta ripple_renewal_out"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fd"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 806301,
     "clause": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
     "labels": [
-      "806301 behaviour_metric_delta oblivion_ticks"
+      "806301 behaviour_metric_delta oblivion_ticks",
+      "560386 behaviour_metric_delta ripple_oblivion_tick",
+      "560386 behaviour_metric_delta ripple_oblivion_sp",
+      "560386 behaviour_metric_delta ripple_oblivion_edge",
+      "560386 behaviour_metric_delta ripple_oblivion_out"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fd"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 806301,
     "clause": "Ripple now places a damage absorb for ${$560394m1+$560394ppl1+$BH*0.75} on allies within $560394a yds for the duration of its channel.",
     "labels": [
       "806301 behaviour_metric_delta protection_present",
-      "806301 behaviour_metric_delta protection_gone"
+      "806301 behaviour_metric_delta protection_gone",
+      "560393 behaviour_metric_delta ripple_protection_amount",
+      "560393 behaviour_metric_delta ripple_protection_reach",
+      "560393 behaviour_metric_delta ripple_protection_out"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fd"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 806301,
@@ -5005,12 +5087,13 @@
     "labels": [
       "806302 spell_duration 806303 #1",
       "806302 behaviour_metric_delta shimmer_lasts_held",
-      "806302 behaviour_metric_delta shimmer_lasts_gone"
+      "806302 behaviour_metric_delta shimmer_lasts_gone",
+      "806302 behaviour_hit_ratio shimmer_heal"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 806302,
@@ -5077,12 +5160,13 @@
     "labels": [
       "572835 behaviour_metric_delta melt_duration",
       "572835 behaviour_metric_delta melt_ticks",
-      "572835 effect_value #0"
+      "572835 effect_value #0",
+      "572835 behaviour_metric_delta melt_total"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 572835,
@@ -5120,12 +5204,14 @@
     "labels": [
       "806337 behaviour_metric_delta hourglass_rate",
       "806337 effect_value 504726e0 #1",
-      "806337 spell_duration 504726 #2"
+      "806337 spell_duration 504726 #2",
+      "806337 behaviour_metric_delta hourglass_haste",
+      "806337 behaviour_metric_delta hourglass_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 806338,
@@ -5146,12 +5232,13 @@
       "806338 spell_duration 806728 #0",
       "806338 effect_value 806728e0 #1",
       "806728 behaviour_metric_delta es_epoch_cast_held",
-      "806728 behaviour_metric_delta es_epoch_cast_ended"
+      "806728 behaviour_metric_delta es_epoch_cast_ended",
+      "806728 behaviour_metric_delta sands_window_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 806338,
@@ -5223,12 +5310,13 @@
       "807309 spell_duration 806728 #0",
       "807309 effect_value 806728e0 #1",
       "806728 behaviour_metric_delta es_ctm_cast_held",
-      "806728 behaviour_metric_delta es_ctm_cast_ended"
+      "806728 behaviour_metric_delta es_ctm_cast_ended",
+      "806728 behaviour_metric_delta sands_window_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 807309,
@@ -5325,12 +5413,14 @@
       "807690 behaviour_metric_delta eot_spike",
       "807690 behaviour_metric_delta eot_debuff",
       "807690 effect_value 525050e1 #0",
-      "807690 spell_duration 525050 #1"
+      "807690 spell_duration 525050 #1",
+      "807690 behaviour_metric_delta clasp_debuff_lasts",
+      "807690 behaviour_metric_delta clasp_damage_done"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
   },
   {
     "spell": 807690,
