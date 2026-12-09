@@ -45,10 +45,9 @@ words below changed (`ToolTip` NULL keeps the client's own):
 T8 (Erode Armaments 520386) is withdrawn: the lab client renders 208 for its formula (lane LR, C-145).
 
 T17 (Shimmering Shard 806302, "4 % damage and 2 % healing") is withdrawn: the raw Spell.dbc Effect[1] of 806303 holds
-+2 %, but the class contract copies Effect[0]'s points onto it (`AscensionChronomancerTalents.cpp:813-815`, Effect[1].BasePoints =
-Effect[0].BasePoints), so the server delivers 4 % healing: the value scenario reads 806303 Effect[1] = 4 and
-`806302 shimmer_heal` reads 1.04 (ok x2, tooltip first, then effective data). The text "increased damage and healing" is
-right and stays.
++2 %, but the class contract copies Effect[0]'s points onto it (`AscensionChronomancerTalents.cpp:813-815`), so the
+server delivers 4 % healing: the value scenario reads 806303 Effect[1] = 4 and `806302 shimmer_heal` reads 1.04 (ok x2,
+tooltip first, then effective data). The text "increased damage and healing" is right and stays.
 
 The class file quotes follow the new words; the Discovery effect override and the `value_overrides` of `disc_base`
 go, because the description now states the per-level points the override added.
