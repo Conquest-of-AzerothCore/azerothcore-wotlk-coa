@@ -50,6 +50,7 @@ enum Events
 constexpr float HeatwaveFirstPatchDistance = 3.0f;
 constexpr float HeatwavePatchSpacing = 2.0f;
 constexpr uint8 HeatwavePatchCount = 14;
+constexpr Milliseconds HeavyHitSpacing = 3s;
 
 struct boss_drakkisath : public BossAI
 {
@@ -132,6 +133,13 @@ struct boss_drakkisath : public BossAI
         me->CastSpell(x, y, z, SPELL_HEATWAVE_PATCH, true);
     }
 
+    void SpaceHeavyHits(uint32 castEvent)
+    {
+        for (uint32 eventId : { EVENT_FLAMESTRIKE, EVENT_CLEAVE, EVENT_FIERCE_BLOW })
+            if (eventId != castEvent && events.GetTimeUntilEvent(eventId) < HeavyHitSpacing)
+                events.RescheduleEvent(eventId, HeavyHitSpacing);
+    }
+
     void UpdateAI(uint32 diff) override
     {
         if (!UpdateVictim())
@@ -158,10 +166,12 @@ struct boss_drakkisath : public BossAI
                     if (Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 40.0f, true))
                         me->CastSpell(target, SPELL_FLAMESTRIKE, TRIGGERED_IGNORE_POWER_AND_REAGENT_COST);
                     events.ScheduleEvent(EVENT_FLAMESTRIKE, 12s, 15s);
+                    SpaceHeavyHits(EVENT_FLAMESTRIKE);
                     break;
                 case EVENT_CLEAVE:
                     DoCastVictim(SPELL_CLEAVE);
                     events.ScheduleEvent(EVENT_CLEAVE, 8s);
+                    SpaceHeavyHits(EVENT_CLEAVE);
                     break;
                 case EVENT_CONFLAGRATION:
                     if (Unit* target = me->GetVictim())
@@ -190,6 +200,7 @@ struct boss_drakkisath : public BossAI
                 case EVENT_FIERCE_BLOW:
                     DoCastVictim(SPELL_FIERCE_BLOW);
                     events.ScheduleEvent(EVENT_FIERCE_BLOW, 9s, 10s);
+                    SpaceHeavyHits(EVENT_FIERCE_BLOW);
                     break;
                 case EVENT_CHECK_CONFLAGRATION_TARGET:
                     if (Unit* target = ObjectAccessor::GetUnit(*me, _conflagrateTarget))
