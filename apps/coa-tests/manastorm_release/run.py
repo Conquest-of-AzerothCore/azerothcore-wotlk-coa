@@ -582,6 +582,7 @@ def main():
     rewards = (MODULE / 'ManastormRewards.cpp').read_text()
     sources = [(MODULE / 'ManastormClientBridge.cpp', ['char const* ValidateEnter(']),
                (MODULE / 'ManastormRewards.cpp', ['bool ManastormRewards::LoadWeeklyCacheAllowance(',
+                'bool ManastormRewards::BuildWeeklyCacheAllowance(',
                 'bool ManastormRewards::PrepareNormalCacheReward(',
                 'std::vector<ManastormRewardVisibilityRecord>\nManastormRewards::BuildVisibilityRecords('])]
     methods = '\n'.join(method(path.read_text(), signature) for path, signatures in sources for signature in signatures)
@@ -625,6 +626,35 @@ def main():
         db.execute('CREATE TABLE character_manastorm_completed_depth (guid INTEGER, mode INTEGER, track INTEGER, depth INTEGER)')
         db.execute('INSERT INTO character_manastorm_completed_depth VALUES (1,1,1,100)')
         db.commit()
+        progression = (ROOT / 'modules/mod-manastorm-endless/src/ManastormProgression.cpp').read_text()
+        depth_query = re.search(r'"(SELECT `mode`, `track`, `depth` "\s*"FROM `character_manastorm_completed_depth` "[^;]*?)",\s*characterGuid\)', progression)
+        assert depth_query, 'completed-depth list query'
+        depth_sql = ''.join(re.findall(r'"([^"]*)"', '"' + depth_query.group(1) + '"')).replace('{}', '?')
+        assert db.execute(depth_sql, (2,)).fetchall() == [(0, 0, 0)]
+        assert db.execute(depth_sql, (1,)).fetchall() == [(0, 0, 0), (1, 1, 100)]
+        load_lists = method(progression, 'bool ManastormProgression::LoadCompletedDepthLists(')
+        assert 'generation = sCompletedDepthGeneration;' in load_lists
+        store = load_lists[load_lists.index('if (read && ObjectAccessor::FindConnectedPlayer('):]
+        assert store.index('sCompletedDepthGeneration == generation') < store.index('try_emplace')
+        for name in ('void AddCachedCompletedDepth(', 'void ManastormProgression::ForgetCompletedDepthLists('):
+            assert '++sCompletedDepthGeneration;' in method(progression, name)
+        after_commit = progression[progression.index('pendingCommit->coaTokenClaims.Keep();'):
+                                   progression.index('AddCachedCompletedDepth(guid, pendingCommit->completedDepthIndex')]
+        assert after_commit.index('if (saved == pendingCommit->savedRewardStates.end())') < \
+            after_commit.index('InvalidateCharacterCache(guid)') < after_commit.index('StoreCommittedRewardState(')
+        store_state = method(rewards, 'void ManastormRewards::StoreCommittedRewardState(')
+        assert store_state.index('if (!online)') < store_state.index('_characterCaches.erase(itr);') < \
+            store_state.index('CoATokenState.reset()')
+        stage_reads = (MODULE / 'ManastormStageReads.cpp').read_text()
+        assert 'MAX(depth) AS max_depth, MAX(depth = {}) AS depth_completed' in stage_reads
+        load_reads = method(stage_reads, 'bool ManastormStageReads::Load(')
+        assert 'Get<uint32>' not in load_reads and 'Get<uint8>' not in load_reads and 'Get<uint16>' not in load_reads
+        assert load_reads.count('CAST(0 AS UNSIGNED)') == 4
+        assert 'if (!offline.empty() && !ForEachRow(' in load_reads and 'JoinIds(offline)' in load_reads
+        gamemode = load_reads[load_reads.index('if (!unresolvedGameMode.empty())'):
+                              load_reads.index('bool const anyNormalLoot')]
+        assert 'JoinIds(unresolvedGameMode)' in gamemode and 'return false' not in gamemode
+        assert 'WeeklyCacheLockoutEnabled() && anyNormalLoot &&' in load_reads
         clear = sql('CHAR_SEL_MANASTORM_FIRST_CLEAR')
         assert db.execute(clear, (1,1,1,100)).fetchone()[0] == 1
         assert db.execute(clear, (1,2,1,100)).fetchone()[0] == 0

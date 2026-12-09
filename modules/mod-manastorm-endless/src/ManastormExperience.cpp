@@ -3,6 +3,7 @@
 #include "AscensionAsyncCharacterSave.h"
 #include "ManastormModuleConfig.h"
 #include "ManastormRun.h"
+#include "ManastormStageReads.h"
 #include "LFGMgr.h"
 #include "Log.h"
 #include "ObjectAccessor.h"
@@ -79,7 +80,7 @@ bool ManastormExperience::Load()
     return true;
 }
 
-bool ManastormExperience::PrepareCompletion(ManastormRun const& run,
+bool ManastormExperience::PrepareCompletion(ManastormRun const& run, ManastormStageReads const& reads,
     CharacterDatabaseTransaction const& transaction, std::string& error) const
 {
     if (!_loaded)
@@ -107,19 +108,15 @@ bool ManastormExperience::PrepareCompletion(ManastormRun const& run,
         }
         else
         {
-            CharacterDatabasePreparedStatement* statement =
-                CharacterDatabase.GetPreparedStatement(CHAR_SEL_MANASTORM_XP_LEVEL);
-            statement->SetData(0, guid);
-            PreparedQueryResult result = CharacterDatabase.Query(statement);
-            if (!result)
+            ManastormStageMemberReads const& stored = reads.For(guid);
+            if (!stored.HasCharacterRow)
             {
                 error = "Unable to read an offline Manastorm member's level for floor XP.";
                 return false;
             }
 
-            Field* fields = result->Fetch();
-            level = fields[0].Get<uint8>();
-            blocksExperience = (fields[1].Get<uint32>() & (PLAYER_FLAGS_NO_XP_GAIN | PLAYER_FLAGS_NO_PLAY_TIME)) != 0;
+            level = stored.Level;
+            blocksExperience = (stored.PlayerFlags & (PLAYER_FLAGS_NO_XP_GAIN | PLAYER_FLAGS_NO_PLAY_TIME)) != 0;
         }
 
         // A max-level member carries the floor; nobody earns the repeatable dungeon quest XP for it.

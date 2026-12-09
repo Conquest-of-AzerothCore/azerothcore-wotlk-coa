@@ -9,14 +9,15 @@
 
 class ManastormRun;
 class Player;
+struct ManastormStageReads;
 
 class ManastormExperience
 {
 public:
     static ManastormExperience& Instance();
     bool Load();
-    bool PrepareCompletion(ManastormRun const& run, CharacterDatabaseTransaction const& transaction,
-        std::string& error) const;
+    bool PrepareCompletion(ManastormRun const& run, ManastormStageReads const& reads,
+        CharacterDatabaseTransaction const& transaction, std::string& error) const;
     bool ShouldSettleAfterCompletion(ManastormRun const& run) const;
     void Settle(Player* player);
     void OnMapEntry(Player* player);

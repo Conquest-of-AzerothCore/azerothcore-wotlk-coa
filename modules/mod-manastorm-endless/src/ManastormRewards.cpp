@@ -18,6 +18,7 @@
 #include "ManastormRun.h"
 #include "ManastormMgr.h"
 #include "ManastormModuleConfig.h"
+#include "ManastormStageReads.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Player.h"
@@ -455,7 +456,8 @@ bool ManastormRewards::ResolveCacheItemEntry(
     uint32& itemEntry,
     ObjectGuid::LowType characterGuid,
     uint8 mode,
-    uint32 completingDepth) const
+    uint32 completingDepth,
+    std::optional<uint32> knownCompletedDepth) const
 {
     itemEntry = 0;
 
@@ -496,7 +498,12 @@ bool ManastormRewards::ResolveCacheItemEntry(
             if (!historyLoaded)
             {
                 historyLoaded = true;
-                if (characterGuid && mode >= 1 && mode <= 4)
+                if (characterGuid && mode >= 1 && mode <= 4 && knownCompletedDepth)
+                {
+                    completedDepth = std::max(*knownCompletedDepth, completingDepth);
+                    historyValid = true;
+                }
+                else if (characterGuid && mode >= 1 && mode <= 4)
                 {
                     QueryResult history = CharacterDatabase.Query(
                         "SELECT COALESCE(MAX(depth), 0) FROM character_manastorm_completed_depth "
@@ -1052,6 +1059,11 @@ bool ManastormRewards::LoadCoATokenRules()
     return true;
 }
 
+bool ManastormRewards::IsWildcardGameMode(uint32 gameModeMask)
+{
+    return (gameModeMask & GAME_MODE_WILDCARD) != 0;
+}
+
 bool ManastormRewards::IsCoALootMode(ObjectGuid::LowType characterGuid) const
 {
     return _loaded && ManastormModuleConfig::CoALootModeEnabled() &&
@@ -1074,23 +1086,34 @@ bool ManastormRewards::LoadCoATokenState(ObjectGuid::LowType characterGuid, Mana
     if (!result)
         return false;
     Field* fields = result->Fetch();
-    state.Window = ManastormCoALoot::CurrentWindow(
-        {fields[0].Get<uint32>(), fields[1].Get<uint32>(), fields[2].Get<uint32>()},
-        uint32(GameTime::GetGameTime().count()));
-    state.Revision = fields[3].Get<uint64>();
+    ManastormCoALoot::Window const saved{fields[0].Get<uint32>(), fields[1].Get<uint32>(), fields[2].Get<uint32>()};
+    uint64 const revision = fields[3].Get<uint64>();
     auto* clears = CharacterDatabase.GetPreparedStatement(CHAR_SEL_MANASTORM_COA_TOKEN_CLEARS);
     clears->SetData(0, characterGuid);
     PreparedQueryResult rows = CharacterDatabase.Query(clears);
     if (!rows)
         return false;
+    std::vector<std::array<uint32, 4>> clearRows;
     do
     {
         Field* row = rows->Fetch();
-        if (row[2].Get<uint32>() && (!ManastormModuleConfig::CoAFirstClearResetsWithWindow() ||
-            (state.Window.Start && row[3].Get<uint32>() == state.Window.Start)))
-            state.Clears.push_back({row[0].Get<uint32>(), row[1].Get<uint32>(), row[2].Get<uint32>()});
+        clearRows.push_back({row[0].Get<uint32>(), row[1].Get<uint32>(), row[2].Get<uint32>(), row[3].Get<uint32>()});
     } while (rows->NextRow());
+    state = BuildCoATokenState(saved, revision, clearRows);
     return true;
+}
+
+ManastormCoATokenState ManastormRewards::BuildCoATokenState(ManastormCoALoot::Window savedWindow, uint64 revision,
+    std::vector<std::array<uint32, 4>> const& clears) const
+{
+    ManastormCoATokenState state;
+    state.Window = ManastormCoALoot::CurrentWindow(savedWindow, uint32(GameTime::GetGameTime().count()));
+    state.Revision = revision;
+    bool const resetsWithWindow = ManastormModuleConfig::CoAFirstClearResetsWithWindow();
+    for (auto const& [mode, track, depth, windowStart] : clears)
+        if (depth && (!resetsWithWindow || (state.Window.Start && windowStart == state.Window.Start)))
+            state.Clears.push_back({mode, track, depth});
+    return state;
 }
 
 bool ManastormRewards::LoadCachedCoATokenState(ObjectGuid::LowType characterGuid, ManastormCoATokenState& state) const
@@ -1155,14 +1178,11 @@ uint32 ManastormRewards::CoATokenReward(ManastormMode mode, bool endgame, uint32
 }
 
 bool ManastormRewards::PrepareCoATokenReward(ObjectGuid::LowType characterGuid, ManastormRun const& run,
+    ManastormStageMemberReads const& reads,
     CharacterDatabaseTransaction const& transaction, ManastormCoATokenClaims& claims, uint32& quantity,
-    ManastormCoATokenState& state, std::string& error, uint32 extraTokens) const
+    ManastormCoATokenState& state, std::string& /*error*/, uint32 extraTokens) const
 {
-    if (!LoadCoATokenState(characterGuid, state))
-    {
-        error = "Unable to read CoA Manastorm token allowance.";
-        return false;
-    }
+    state = BuildCoATokenState(reads.SavedTokenWindow, reads.TokenRevision, reads.TokenClears);
     bool const first = IsCoAFirstClear(state, run.GetMode(), run.IsEndgame(), run.GetDepth());
     AppendCoAAllowance(characterGuid, SaturatingAdd(
         CoATokenReward(run.GetMode(), run.IsEndgame(), run.GetDepth(), first), extraTokens),
@@ -1449,14 +1469,15 @@ bool ManastormRewards::ValidateCharacterSchema() const
 }
 
 bool ManastormRewards::PrepareNormalCacheReward(ObjectGuid::LowType characterGuid, bool endgame,
-    ManastormRewardStateSnapshot const& state, CharacterDatabaseTransaction const& transaction,
+    ManastormRewardStateSnapshot const& state, ManastormStageMemberReads const& reads,
+    CharacterDatabaseTransaction const& transaction,
     bool& wonNormalCache, uint32& nextCacheChance, ManastormWeeklyCacheAllowance& allowance,
     std::string& error) const
 {
     wonNormalCache = false;
     nextCacheChance = state.CacheChancePct;
     allowance = {};
-    if (endgame && !LoadWeeklyCacheAllowance(characterGuid, allowance))
+    if (endgame && !BuildWeeklyCacheAllowance(reads.WeeklyResetAt, reads.WeeklyEarned, allowance))
     {
         error = "Unable to read Manastorm weekly cache state.";
         return false;
@@ -1491,6 +1512,26 @@ bool ManastormRewards::PrepareNormalCacheReward(ObjectGuid::LowType characterGui
 bool ManastormRewards::LoadWeeklyCacheAllowance(ObjectGuid::LowType characterGuid,
     ManastormWeeklyCacheAllowance& allowance) const
 {
+    if (!ManastormModuleConfig::WeeklyCacheLockoutEnabled())
+        return BuildWeeklyCacheAllowance(0, 0, allowance);
+
+    auto* statement = CharacterDatabase.GetPreparedStatement(CHAR_SEL_MANASTORM_WEEKLY_CACHE);
+    statement->SetData(0, characterGuid);
+    PreparedQueryResult result = CharacterDatabase.Query(statement);
+    if (!result)
+    {
+        // Keep the configured cap and reset in place: callers show a failed
+        // read as locked, never as earnable.
+        BuildWeeklyCacheAllowance(0, 0, allowance);
+        return false;
+    }
+    Field* fields = result->Fetch();
+    return BuildWeeklyCacheAllowance(fields[0].Get<uint32>(), fields[1].Get<uint32>(), allowance);
+}
+
+bool ManastormRewards::BuildWeeklyCacheAllowance(uint32 savedResetTime, uint32 savedEarned,
+    ManastormWeeklyCacheAllowance& allowance) const
+{
     allowance = {};
     allowance.Enabled = ManastormModuleConfig::WeeklyCacheLockoutEnabled();
     allowance.Limit = ManastormModuleConfig::WeeklyCacheLockoutLimit();
@@ -1502,14 +1543,8 @@ bool ManastormRewards::LoadWeeklyCacheAllowance(ObjectGuid::LowType characterGui
     if (reset <= now)
         reset = Seconds(Acore::Time::GetNextTimeWithDayAndHour(4, 6, now.count()));
     allowance.ResetTime = uint32(reset.count());
-    auto* statement = CharacterDatabase.GetPreparedStatement(CHAR_SEL_MANASTORM_WEEKLY_CACHE);
-    statement->SetData(0, characterGuid);
-    PreparedQueryResult result = CharacterDatabase.Query(statement);
-    if (!result)
-        return false;
-    Field* fields = result->Fetch();
-    allowance.SavedResetTime = fields[0].Get<uint32>();
-    allowance.SavedEarned = fields[1].Get<uint32>();
+    allowance.SavedResetTime = savedResetTime;
+    allowance.SavedEarned = savedEarned;
     if (allowance.SavedResetTime > allowance.ResetTime)
         return false;
     allowance.Earned = allowance.SavedResetTime == allowance.ResetTime ? allowance.SavedEarned : 0;
@@ -1562,6 +1597,36 @@ void ManastormRewards::InvalidateCharacterCache(ObjectGuid::LowType characterGui
     std::lock_guard<std::mutex> lock(_cacheMutex);
     ++_cacheGeneration;
     _characterCaches.erase(characterGuid);
+}
+
+void ManastormRewards::StoreCommittedRewardState(ObjectGuid::LowType characterGuid, ManastormMode mode,
+    bool endgame, ManastormRewardStateSnapshot const& state) const
+{
+    bool const online =
+        ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(characterGuid)) != nullptr;
+    uint16 const key = (uint16(uint8(mode)) << 8) | uint16(endgame ? 1 : 0);
+
+    std::lock_guard<std::mutex> lock(_cacheMutex);
+    ++_cacheGeneration;
+    auto itr = _characterCaches.find(characterGuid);
+    if (itr == _characterCaches.end())
+    {
+        // Same rule as LoadCachedState: only online characters are cached.
+        if (online)
+            _characterCaches[characterGuid].RewardStates.insert_or_assign(key, state);
+        return;
+    }
+
+    if (!online)
+    {
+        _characterCaches.erase(itr);
+        return;
+    }
+
+    // The commit also changed the token and weekly rows: reload those.
+    itr->second.CoATokenState.reset();
+    itr->second.WeeklyCacheAllowance.reset();
+    itr->second.RewardStates.insert_or_assign(key, state);
 }
 
 bool ManastormRewards::LoadState(
@@ -1814,12 +1879,15 @@ double ManastormRewards::GetGroupRewardMultiplier(
 
 bool ManastormRewards::PrepareStageCompletion(
     ManastormRun const& run,
+    ManastormStageReads const& reads,
     CharacterDatabaseTransaction const& transaction,
     ManastormCoATokenClaims& claims,
     std::vector<std::shared_ptr<ManastormRewardPublication>>& publications,
+    std::vector<std::pair<ObjectGuid::LowType, ManastormRewardStateSnapshot>>& savedStates,
     std::string& error) const
 {
     publications.clear();
+    savedStates.clear();
     error.clear();
 
     if (!_loaded ||
@@ -1929,18 +1997,8 @@ bool ManastormRewards::PrepareStageCompletion(
         // their durable reward mail must still be prepared atomically with
         // progression. Online players merely provide richer item creation
         // context and receive the post-commit inventory fast path.
-        ManastormRewardStateSnapshot state;
-
-        if (!LoadState(
-            characterGuid,
-            run.GetMode(),
-            run.IsEndgame(),
-            state,
-            error))
-        {
-            publications.clear();
-            return false;
-        }
+        ManastormStageMemberReads const& memberReads = reads.For(characterGuid);
+        ManastormRewardStateSnapshot const state = memberReads.RewardState;
 
         auto* receipt = CharacterDatabase.GetPreparedStatement(CHAR_INS_MANASTORM_STAGE_RECEIPT);
         receipt->SetData(0, characterGuid);
@@ -1949,28 +2007,17 @@ bool ManastormRewards::PrepareStageCompletion(
         receipt->SetData(3, run.GetDepth());
         transaction->Append(receipt);
 
-        auto* selectClear = CharacterDatabase.GetPreparedStatement(CHAR_SEL_MANASTORM_FIRST_CLEAR);
-        selectClear->SetData(0, characterGuid);
-        selectClear->SetData(1, uint8(run.GetMode()));
-        selectClear->SetData(2, track);
-        selectClear->SetData(3, run.GetDepth());
-        PreparedQueryResult completed = CharacterDatabase.Query(selectClear);
         ManastormWeeklyCacheAllowance allowance;
-        if (!completed)
-        {
-            error = "Unable to read Manastorm first-clear state.";
-            publications.clear();
-            return false;
-        }
-        bool const firstClear = completed->Fetch()[0].Get<uint64>() == 0;
-        bool const wildcard = (GetActiveGameModeMask(characterGuid) & GAME_MODE_WILDCARD) != 0;
+        bool const firstClear = !memberReads.DepthCompleted;
+        bool const wildcard =
+            (GetActiveGameModeMask(characterGuid, memberReads.StoredGameModeMask) & GAME_MODE_WILDCARD) != 0;
         bool const coaLoot = ManastormModuleConfig::CoALootModeEnabled() && !wildcard;
         uint32 coaTokens = 0;
         ManastormCoATokenState coaState;
 
         bool wonNormalCache = false;
         uint32 nextCacheChance = state.CacheChancePct;
-        if (!coaLoot && !PrepareNormalCacheReward(characterGuid, run.IsEndgame(), state, transaction,
+        if (!coaLoot && !PrepareNormalCacheReward(characterGuid, run.IsEndgame(), state, memberReads, transaction,
             wonNormalCache, nextCacheChance, allowance, error))
         {
             publications.clear();
@@ -2024,11 +2071,7 @@ bool ManastormRewards::PrepareStageCompletion(
             uint32 playerLevel = player ? player->GetLevel() : 0;
             if (!run.IsEndgame() && !player)
             {
-                CharacterDatabasePreparedStatement* statement =
-                    CharacterDatabase.GetPreparedStatement(CHAR_SEL_MANASTORM_XP_LEVEL);
-                statement->SetData(0, characterGuid);
-                PreparedQueryResult levelResult = CharacterDatabase.Query(statement);
-                if (!levelResult)
+                if (!memberReads.HasCharacterRow)
                 {
                     error = "Unable to read offline Manastorm member level for cache rewards: character=" +
                         std::to_string(characterGuid) + ".";
@@ -2036,7 +2079,7 @@ bool ManastormRewards::PrepareStageCompletion(
                     return false;
                 }
 
-                playerLevel = levelResult->Fetch()[0].Get<uint8>();
+                playerLevel = memberReads.Level;
             }
 
             if (!ResolveCacheItemEntry(
@@ -2046,7 +2089,8 @@ bool ManastormRewards::PrepareStageCompletion(
                     cacheItemEntry,
                     characterGuid,
                     uint8(run.GetMode()),
-                    run.GetDepth()))
+                    run.GetDepth(),
+                    memberReads.MaxCompletedDepth))
             {
                 if (run.IsEndgame())
                 {
@@ -2086,7 +2130,7 @@ bool ManastormRewards::PrepareStageCompletion(
                 cacheCount = 0;
             }
         }
-        if (coaLoot && !PrepareCoATokenReward(characterGuid, run, transaction, claims, coaTokens, coaState,
+        if (coaLoot && !PrepareCoATokenReward(characterGuid, run, memberReads, transaction, claims, coaTokens, coaState,
             error, encounterTokens))
         {
             publications.clear();
@@ -2138,6 +2182,16 @@ bool ManastormRewards::PrepareStageCompletion(
             nextCachesEarned,
             nextBedlamEarned,
             nextBonzoEarned);
+
+        // What LoadState would read back once this commits.
+        ManastormRewardStateSnapshot saved;
+        saved.CacheChancePct = std::min<uint32>(100, uint8(nextCacheChance));
+        saved.BedlamRemainderBp = uint32(uint16(nextBedlamRemainder)) % BASIS_POINTS;
+        saved.BonzoRemainderBp = uint32(uint16(nextBonzoRemainder)) % BASIS_POINTS;
+        saved.CachesEarned = nextCachesEarned;
+        saved.BedlamEarned = nextBedlamEarned;
+        saved.BonzoEarned = nextBonzoEarned;
+        savedStates.emplace_back(characterGuid, saved);
 
         std::vector<
             std::pair<uint32, uint32>>
@@ -2234,19 +2288,14 @@ bool ManastormRewards::PrepareStageCompletion(
                 (rule.EndgameOnly && track != TrackBit(true)))
                 continue;
 
+            // Read with the group's other rows in ManastormStageReads.
             uint32 previousRemainder = 0;
             uint64 earned = 0;
-            auto* selectState = CharacterDatabase.GetPreparedStatement(CHAR_SEL_MANASTORM_COMPLETION_REWARD);
-            selectState->SetData(0, characterGuid);
-            selectState->SetData(1, uint8(run.GetMode()));
-            selectState->SetData(2, track);
-            selectState->SetData(3, rule.Key);
-            PreparedQueryResult optionalState = CharacterDatabase.Query(selectState);
-            if (optionalState)
+            auto const stored = memberReads.CompletionRewards.find(rule.Key);
+            if (stored != memberReads.CompletionRewards.end())
             {
-                Field* optionalFields = optionalState->Fetch();
-                previousRemainder = optionalFields[0].Get<uint32>() % BASIS_POINTS;
-                earned = optionalFields[1].Get<uint64>();
+                previousRemainder = stored->second.first;
+                earned = stored->second.second;
             }
 
             uint32 nextRemainder = previousRemainder;
@@ -3080,6 +3129,16 @@ uint32 ManastormRewards::GetActiveGameModeMask(ObjectGuid::LowType characterGuid
     QueryResult result = CharacterDatabase.Query(
         "SELECT gameMode FROM coa_character_gamemode WHERE guid = {} LIMIT 1", characterGuid);
     return result ? result->Fetch()[0].Get<uint32>() : 0;
+}
+
+uint32 ManastormRewards::GetActiveGameModeMask(ObjectGuid::LowType characterGuid, uint32 storedMask) const
+{
+    Player* player = ObjectAccessor::FindConnectedPlayer(
+        ObjectGuid::Create<HighGuid::Player>(characterGuid));
+    if (player)
+        if (std::optional<uint32> mask = sScriptMgr->OnPlayerGetGameModeMask(player))
+            return *mask;
+    return storedMask;
 }
 
 std::vector<ManastormRewardVisibilityRecord>

@@ -71,7 +71,7 @@ namespace
         void OnPlayerSendInitialPacketsBeforeAddToMap(Player* player, WorldPacket&) override
         {
             WorldSession* session = player->GetSession();
-            if (session->IsBot())
+            if (session->IsBot() || !session->PlayerLoading())
                 return;
 
             std::string const query = Acore::StringFormat("SELECT `name`, `gender`, `level`, `race`, `class` "
