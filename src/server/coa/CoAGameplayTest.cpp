@@ -2011,29 +2011,39 @@ std::unordered_map<uint32, uint32> const& NativeCustomAttributes()
     return attributes;
 }
 
-std::unordered_map<uint32, uint32> const& NativeNotableAttributes()
+struct NativeNotableTable
 {
-    static std::unordered_map<uint32, uint32> const attributes = []
+    bool loaded = false;
+    std::unordered_map<uint32, uint32> attributes;
+};
+
+NativeNotableTable const& NativeNotableAttributes()
+{
+    static NativeNotableTable const state = []
     {
-        std::unordered_map<uint32, uint32> thirdDwords;
+        NativeNotableTable result;
         ClientDBC table;
-        if (table.Load(sWorld->GetDataPath() + "dbc/SpellCustomAttr.dbc", 11))
-            for (uint32 index = 0; index < table.GetRecordCount(); ++index)
-            {
-                ClientDBC::Record const row = table.GetRecord(index);
-                thirdDwords[row.GetUInt32(1)] = row.GetUInt32(4);
-            }
-        return thirdDwords;
+        if (!table.Load(sWorld->GetDataPath() + "dbc/SpellCustomAttr.dbc", 11))
+            return result;
+        result.loaded = true;
+        for (uint32 index = 0; index < table.GetRecordCount(); ++index)
+        {
+            ClientDBC::Record const row = table.GetRecord(index);
+            result.attributes[row.GetUInt32(1)] = row.GetUInt32(4);
+        }
+        return result;
     }();
-    return attributes;
+    return state;
 }
 
 bool IsClientNotable(Actor const& actor, uint32 spell)
 {
     if (auto const found = actor.clientNotable.find(spell); found != actor.clientNotable.end())
         return found->second;
-    auto const native = NativeNotableAttributes().find(spell);
-    return native != NativeNotableAttributes().end() && (native->second & 0x400) != 0;
+    NativeNotableTable const& table = NativeNotableAttributes();
+    Require(table.loaded, "SpellCustomAttr.dbc could not be loaded for native notable check");
+    auto const native = table.attributes.find(spell);
+    return native != table.attributes.end() && (native->second & 0x400) != 0;
 }
 
 std::unordered_map<uint32, uint32> const& NativeCustomAttrRowIds()

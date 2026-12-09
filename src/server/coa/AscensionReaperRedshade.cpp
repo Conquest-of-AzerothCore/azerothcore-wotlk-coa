@@ -82,7 +82,9 @@ void ApplyReapReplacement(Player* player, uint32 replacement, bool includeHeal, 
     {
         if (rank == clientRank)
             continue;
-        bool const clientSwap = !replacement || HasSpellOnActionBar(player, rank);
+        bool const alreadyClientSwapped = player->GetTemporarySpellReplacement(rank) != rank &&
+            !player->IsTemporarySpellReplacementServerOnly(rank);
+        bool const clientSwap = !replacement || alreadyClientSwapped || HasSpellOnActionBar(player, rank);
         batch.push_back({ rank, replacement, true, clientSwap });
     }
     batch.push_back({ clientRank, replacement, true, true });

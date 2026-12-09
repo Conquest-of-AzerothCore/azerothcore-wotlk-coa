@@ -1364,7 +1364,10 @@ public:
                 uint32 const orig = activeOriginals[index];
                 replacements[orig] =
                     reachedRanks[reachedRanks.size() - 1 - std::min(index, reachedRanks.size() - 1)];
-                clientSwap[orig] = !singleAuraProc || index == 0 || hasSpellOnActionBar(player, orig);
+                bool const alreadyClientSwapped = player->GetTemporarySpellReplacement(orig) != orig &&
+                    !player->IsTemporarySpellReplacementServerOnly(orig);
+                clientSwap[orig] = !singleAuraProc || index == 0 || alreadyClientSwapped ||
+                    hasSpellOnActionBar(player, orig);
             }
         }
 
