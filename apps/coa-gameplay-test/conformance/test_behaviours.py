@@ -33,7 +33,7 @@ from behaviours import (AFTER, AGGRO_REDIRECT_REACTION, BEFORE, BEHAVIOUR_ABSORB
                         OathConsumptionRemovalSpec,
                         absorb_pierce_ratio_scenario, absorb_pierce_ratio_spec,
                         aggro_redirect_label, aggro_redirect_scenario, aggro_redirect_spec,
-                        ally_heal_breadth_scenario, ally_heal_breadth_spec,
+                        ally_heal_breadth_scenario, ally_heal_breadth_spec, settled_health_gates,
                         amount_delta_scenario, amount_delta_spec, aura_grant_scenario, aura_grant_spec,
                         aura_metric_delta_scenario, aura_metric_delta_spec,
                         aura_presence_scenario, aura_presence_spec,
@@ -84,7 +84,7 @@ from profile import (CASTER, DBC_DIR, base_steps, control_entries, for_entry, lo
                      load_fixture_class_file)
 from tooltip import Records
 from values import (ALLY, CAST_MARGIN_MS, DUMMY_DISTANCE, TARGET, Expectation, FORCED_CRIT_RATING, cast_distance,
-                    dataset)
+                    dataset, TARGET_HEALTH_WAIT_MS)
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 import run
@@ -12558,6 +12558,16 @@ class NecromancerB2TargetsAndHealthTests(unittest.TestCase):
         for change in ({'target': 'caster', 'measure_actor': 'caster'}, {'target_health_pct': 100}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 metric_delta_scenario(load_fixture_class_file(23), metric_delta_spec({**entry, **change}))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_health_gated_cast_waits_for_the_target_state_before_the_phase_auras(self):
+        aura = {'action': 'set_aura', 'actor': CASTER, 'spell': 680276, 'stacks': 1}
+        health = {'action': 'set_health_pct', 'actor': CASTER, 'target': TARGET, 'pct': 10}
+        gated = {'action': 'cast', 'actor': CASTER, 'spell': 681350, 'target': TARGET}
+        self.assertEqual(settled_health_gates(RECORDS, [aura, health, gated]),
+                         [health, {'action': 'wait', 'ms': TARGET_HEALTH_WAIT_MS}, aura, gated])
+        ungated = {**gated, 'spell': 503640}
+        self.assertEqual(settled_health_gates(RECORDS, [aura, health, ungated]), [aura, health, ungated])
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_a_health_loss_ratio_reads_the_health_after_every_strike(self):
