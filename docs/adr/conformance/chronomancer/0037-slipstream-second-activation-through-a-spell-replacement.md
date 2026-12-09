@@ -50,6 +50,9 @@ In `AscensionChronomancerMovement.cpp`:
   same phase that still carries the caster's `707555`. The engine keeps its own range check: a point beyond 20 yd is
   refused out of range.
 - A successful `707566` moves that unit to the ground point and closes the window. The banish keeps running.
+- As stock `Spell::EffectTeleportUnits`, `707566` is also refused for a unit on a transport or vehicle, in flight or
+  being teleported (`CanRecordPosition`) or immune to forced movement (`Unit::IsImmuneToForcedMovement`); scenario
+  `chronomancer-slipstream-forced-movement-immune` (Lava Annihilator `11665`).
 - The window closes when the banish ends; closing it gives the button back and removes the temporary `707566`.
 - The spell contract drops `707566` effect 0 (the summon of the missing `52119`); effect 1 stays.
 
