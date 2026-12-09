@@ -2467,13 +2467,16 @@ InventoryResult Player::CanUseItem(ItemTemplate const* proto) const
 
 InventoryResult Player::CanRollForItemInLFG(ItemTemplate const* proto, WorldObject const* lootedObject) const
 {
-    if (!GetGroup() || !GetGroup()->isLFGGroup(true))
-        return EQUIP_ERR_OK;    // not in LFG group
+    if (!GetGroup())
+        return EQUIP_ERR_OK;    // not in a group
 
-    // check if looted object is inside the lfg dungeon
+    // check if looted object is inside a dungeon or raid
     Map const* map = lootedObject->GetMap();
-    if (!sLFGMgr->inLfgDungeonMap(GetGroup()->GetGUID(), map->GetId(), map->GetDifficulty()))
+    if (!map->IsDungeon())
         return EQUIP_ERR_OK;
+
+    bool const lfgDungeon = GetGroup()->isLFGGroup(true)
+        && sLFGMgr->inLfgDungeonMap(GetGroup()->GetGUID(), map->GetId(), map->GetDifficulty());
 
     if (!proto)
         return EQUIP_ERR_ITEM_NOT_FOUND;
@@ -2556,7 +2559,7 @@ InventoryResult Player::CanRollForItemInLFG(ItemTemplate const* proto, WorldObje
         }
         else if (IsClass(CLASS_WARRIOR, CLASS_CONTEXT_EQUIP_ARMOR_CLASS))
         {
-            if (!IsAscensionClass(getClass()) && (proto->HasStat(ITEM_MOD_SPELL_POWER) || proto->HasSpellPowerStat()))
+            if (lfgDungeon && !IsAscensionClass(getClass()) && (proto->HasStat(ITEM_MOD_SPELL_POWER) || proto->HasSpellPowerStat()))
             {
                 return EQUIP_ERR_CANT_DO_RIGHT_NOW;
             }
@@ -2572,7 +2575,7 @@ InventoryResult Player::CanRollForItemInLFG(ItemTemplate const* proto, WorldObje
         }
         else if (IsClass(CLASS_ROGUE, CLASS_CONTEXT_EQUIP_ARMOR_CLASS))
         {
-            if (!IsAscensionClass(getClass()) && (proto->HasStat(ITEM_MOD_SPELL_POWER) || proto->HasSpellPowerStat()))
+            if (lfgDungeon && !IsAscensionClass(getClass()) && (proto->HasStat(ITEM_MOD_SPELL_POWER) || proto->HasSpellPowerStat()))
             {
                 return EQUIP_ERR_CANT_DO_RIGHT_NOW;
             }
@@ -2596,7 +2599,7 @@ InventoryResult Player::CanRollForItemInLFG(ItemTemplate const* proto, WorldObje
         {
             return EQUIP_ERR_CANT_DO_RIGHT_NOW;
         }
-        else if (sWorld->getIntConfig(CONFIG_LOOT_NEED_BEFORE_GREED_ILVL_RESTRICTION) && proto->ItemLevel > sWorld->getIntConfig(CONFIG_LOOT_NEED_BEFORE_GREED_ILVL_RESTRICTION))
+        else if (lfgDungeon && sWorld->getIntConfig(CONFIG_LOOT_NEED_BEFORE_GREED_ILVL_RESTRICTION) && proto->ItemLevel > sWorld->getIntConfig(CONFIG_LOOT_NEED_BEFORE_GREED_ILVL_RESTRICTION))
         {
             if (proto->SubClass < subclassToCompare)
             {

@@ -409,11 +409,8 @@ uint32 GlobalCooldownMgr::GetGlobalCooldown(SpellInfo const* spellInfo) const
     if (itr == m_GlobalCooldowns.end() || itr->second.duration == 0)
         return 0;
 
-    uint32 start = itr->second.cast_time;
-    uint32 delay = itr->second.duration;
-    uint32 now = getMSTime();
-
-    return (start + delay > now) ? (start + delay) - now : 0;
+    uint32 const elapsed = getMSTimeDiff(itr->second.cast_time, GameTime::GetGameTimeMS().count());
+    return elapsed < itr->second.duration ? itr->second.duration - elapsed : 0;
 }
 
 uint32 GlobalCooldownMgr::AddGlobalCooldown(SpellInfo const* spellInfo, uint32 gcd)

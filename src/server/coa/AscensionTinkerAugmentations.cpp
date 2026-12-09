@@ -25,6 +25,7 @@ constexpr uint32 SPELL_TRACER_REVEAL = 653252;
 constexpr uint32 SPELL_STIM_PASSIVE = 653240;
 constexpr uint32 SPELL_STIM_HEAL = 653241;
 constexpr uint32 SPELL_STIM_PACK_COOLDOWN = 653255;
+constexpr uint32 SPELL_PIERCING_HIT = 653268;
 
 struct Augmentation
 {
@@ -466,6 +467,25 @@ public:
         NormalizeStimWeaponRequirement(spellInfo);
     }
 };
+
+class tinker_piercing_augmentation_crit : public AllSpellScript
+{
+public:
+    tinker_piercing_augmentation_crit() : AllSpellScript("tinker_piercing_augmentation_crit",
+        {ALLSPELLHOOK_ON_CRIT_CHANCE}) { }
+
+    void OnSpellCritChance(Spell* spell, Unit* target, float& chance) override
+    {
+        Unit* caster = spell->GetCaster();
+        SpellInfo const* info = spell->GetSpellInfo();
+        if (!target || !caster->IsPlayer() || caster->getClass() != CLASS_TINKER || info->Id != SPELL_PIERCING_HIT ||
+            info->DmgClass != SPELL_DAMAGE_CLASS_MAGIC || info->GetSchoolMask() != SPELL_SCHOOL_MASK_NORMAL ||
+            !info->IsCritCapable() || info->HasAttribute(SPELL_ATTR2_CANT_CRIT))
+            return;
+        chance += caster->SpellDoneCritChance(target, info, SPELL_SCHOOL_MASK_FIRE, BASE_ATTACK, false) -
+            caster->SpellDoneCritChance(target, info, info->GetSchoolMask(), BASE_ATTACK, false);
+    }
+};
 }
 
 void AddAscensionTinkerAugmentationScripts()
@@ -476,4 +496,5 @@ void AddAscensionTinkerAugmentationScripts()
     RegisterSpellScript(aura_ascension_tinker_tracer);
     RegisterSpellScript(aura_ascension_tinker_stim);
     new AscensionTinkerAugmentationMetadata();
+    new tinker_piercing_augmentation_crit();
 }

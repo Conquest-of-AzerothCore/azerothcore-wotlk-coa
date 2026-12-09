@@ -15,7 +15,9 @@
 
 #include "TestMap.h"
 #include "DBCStores.h"
+#include "MovementGenerator.h"
 #include "ScriptMgr.h"
+#include "ScriptDefines/AchievementScript.h"
 #include "ScriptDefines/AllMapScript.h"
 #include "ScriptDefines/AllSpellScript.h"
 #include "ScriptDefines/CombatLogScript.h"
@@ -58,6 +60,7 @@ TestMap::~TestMap()
 
     // Initialize all script registries so CALL_ENABLED_HOOKS doesn't
     // crash on uninitialized vectors during Object/Unit/Map operations
+    ScriptRegistry<AchievementScript>::InitEnabledHooksIfNeeded(ACHIEVEMENTHOOK_END);
     ScriptRegistry<AllMapScript>::InitEnabledHooksIfNeeded(ALLMAPHOOK_END);
     ScriptRegistry<AllSpellScript>::InitEnabledHooksIfNeeded(ALLSPELLHOOK_END);
     ScriptRegistry<CombatLogScript>::InitEnabledHooksIfNeeded(COMBATLOGHOOK_END);
@@ -67,4 +70,7 @@ TestMap::~TestMap()
     ScriptRegistry<UnitScript>::InitEnabledHooksIfNeeded(UNITHOOK_END);
     ScriptRegistry<WorldObjectScript>::InitEnabledHooksIfNeeded(WORLDOBJECTHOOK_END);
     ScriptRegistry<CommandSC>::InitEnabledHooksIfNeeded(ALLCOMMANDHOOK_END);
+
+    if (!sMovementGeneratorRegistry->HasItem(IDLE_MOTION_TYPE))
+        (new IdleMovementFactory())->RegisterSelf();
 }

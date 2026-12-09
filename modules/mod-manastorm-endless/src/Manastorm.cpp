@@ -3,6 +3,7 @@
 #include "ManastormClientUIFixes.h"
 #include "ManastormMobilityClient.h"
 #include "ManastormPotionClient.h"
+#include "ManastormProgression.h"
 #include "ManastormRewards.h"
 #include "ManastormMgr.h"
 
@@ -825,6 +826,7 @@ public:
         {
             ObjectGuid::LowType const guid = player->GetGUID().GetCounter();
             ManastormRewards::Instance().InvalidateCharacterCache(guid);
+            ManastormProgression::ForgetCompletedDepthLists(guid);
             ManastormClientBridge::Instance().ClearPendingLoadoutUpdates(guid);
         }
     }
@@ -832,6 +834,7 @@ public:
     void OnPlayerDeleteFromDB(CharacterDatabaseTransaction transaction, uint32 guid) override
     {
         ManastormRewards::Instance().InvalidateCharacterCache(guid);
+        ManastormProgression::ForgetCompletedDepthLists(guid);
         for (auto index : {CHAR_DEL_MANASTORM_COA_TOKEN_WINDOW, CHAR_DEL_MANASTORM_COA_TOKEN_CLEARS})
         {
             auto* statement = CharacterDatabase.GetPreparedStatement(index);
@@ -1254,6 +1257,12 @@ public:
             ManastormMgr::Instance().FindActiveRunForMap(casterUnit->FindMap());
         if (!run)
         {
+            // No run owns this map any more (it ended with players still inside,
+            // or moved on to the next stage's instance), so the per-run helper
+            // caps below cannot apply. A leftover creature must not summon
+            // helpers without them.
+            if (casterCreature && helperEntry)
+                result = SPELL_FAILED_DONT_REPORT;
             return;
         }
 

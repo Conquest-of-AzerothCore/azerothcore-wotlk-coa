@@ -23,6 +23,8 @@ class ManastormRun;
 class Player;
 
 struct ManastormRewardPublication;
+struct ManastormStageReads;
+struct ManastormStageMemberReads;
 
 struct ManastormRewardStateSnapshot
 {
@@ -93,6 +95,7 @@ public:
     uint32 CoAEncounterTokens(uint8 source, uint8 quality) const;
     bool IsCoAMaterialCache(uint32 entry) const;
     bool IsCoALootMode(ObjectGuid::LowType characterGuid) const;
+    static bool IsWildcardGameMode(uint32 gameModeMask);
     bool LoadCoATokenState(ObjectGuid::LowType characterGuid, ManastormCoATokenState& state) const;
     bool LoadCachedCoATokenState(ObjectGuid::LowType characterGuid, ManastormCoATokenState& state) const;
     bool IsCoAFirstClear(ManastormCoATokenState const& state, ManastormMode mode, bool endgame, uint32 depth) const;
@@ -115,11 +118,14 @@ public:
         ManastormRewardStateSnapshot& snapshot,
         std::string& error) const;
 
+    // Reads nothing from the database: every per-member row comes from `reads`.
     bool PrepareStageCompletion(
         ManastormRun const& run,
+        ManastormStageReads const& reads,
         CharacterDatabaseTransaction const& transaction,
         ManastormCoATokenClaims& claims,
         std::vector<std::shared_ptr<ManastormRewardPublication>>& publications,
+        std::vector<std::pair<ObjectGuid::LowType, ManastormRewardStateSnapshot>>& savedStates,
         std::string& error) const;
 
     bool LoadWeeklyCacheAllowance(ObjectGuid::LowType characterGuid,
@@ -129,6 +135,12 @@ public:
         ManastormWeeklyCacheAllowance& allowance) const;
 
     void InvalidateCharacterCache(ObjectGuid::LowType characterGuid) const;
+
+    // After a stage commit: drop the character's cached reads, but keep the
+    // reward state the commit itself wrote, so the next state push does not
+    // read back what was just saved.
+    void StoreCommittedRewardState(ObjectGuid::LowType characterGuid, ManastormMode mode, bool endgame,
+        ManastormRewardStateSnapshot const& state) const;
 
     bool SettlePendingCurrency(ObjectGuid::LowType characterGuid) const;
 
@@ -145,7 +157,8 @@ public:
         uint32& itemEntry,
         ObjectGuid::LowType characterGuid = 0,
         uint8 mode = 0,
-        uint32 completingDepth = 0) const;
+        uint32 completingDepth = 0,
+        std::optional<uint32> knownCompletedDepth = std::nullopt) const;
 
     bool IsCacheItemEntry(
         uint32 itemEntry) const;
@@ -252,9 +265,18 @@ private:
     };
 
     bool PrepareNormalCacheReward(ObjectGuid::LowType characterGuid, bool endgame,
-        ManastormRewardStateSnapshot const& state, CharacterDatabaseTransaction const& transaction,
+        ManastormRewardStateSnapshot const& state, ManastormStageMemberReads const& reads,
+        CharacterDatabaseTransaction const& transaction,
         bool& wonNormalCache, uint32& nextCacheChance, ManastormWeeklyCacheAllowance& allowance,
         std::string& error) const;
+
+    bool BuildWeeklyCacheAllowance(uint32 savedResetTime, uint32 savedEarned,
+        ManastormWeeklyCacheAllowance& allowance) const;
+
+    ManastormCoATokenState BuildCoATokenState(ManastormCoALoot::Window savedWindow, uint64 revision,
+        std::vector<std::array<uint32, 4>> const& clears) const;
+
+    uint32 GetActiveGameModeMask(ObjectGuid::LowType characterGuid, uint32 storedMask) const;
 
     bool PrepareItemDelivery(
         ObjectGuid::LowType characterGuid,
@@ -273,6 +295,7 @@ private:
         CharacterDatabaseTransaction const& transaction, ManastormCoATokenClaims& claims,
         ManastormCoATokenState& state, uint32& quantity) const;
     bool PrepareCoATokenReward(ObjectGuid::LowType characterGuid, ManastormRun const& run,
+        ManastormStageMemberReads const& reads,
         CharacterDatabaseTransaction const& transaction, ManastormCoATokenClaims& claims, uint32& quantity,
         ManastormCoATokenState& state, std::string& error, uint32 extraTokens = 0) const;
     bool LoadCacheUnlockRequirements();

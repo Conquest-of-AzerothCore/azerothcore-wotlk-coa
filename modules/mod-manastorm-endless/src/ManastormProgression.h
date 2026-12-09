@@ -65,10 +65,15 @@ public:
         ManastormProgressionSnapshot& snapshot,
         std::string& error);
 
+    // Served from a per-character cache while the character is online; the
+    // stage-completion commit adds its depth to the cached lists.
     static bool LoadCompletedDepthLists(
         ObjectGuid::LowType characterGuid,
         ManastormCompletedDepthLists& depths,
         std::string& error);
+
+    static void ForgetCompletedDepthLists(
+        ObjectGuid::LowType characterGuid);
 
     static bool LoadBestCompletedDepths(
         ObjectGuid::LowType characterGuid,
