@@ -3,6 +3,7 @@
 #include "Creature.h"
 #include "Map.h"
 #include "TemporarySummon.h"
+#include "Vehicle.h"
 #include <algorithm>
 #include <array>
 
@@ -128,7 +129,10 @@ bool ClassDevice::Ignores(Unit const* caster, Unit const* target)
         return false;
 
     Creature const* device = target->ToCreature();
-    if (!device || !IsDeviceEntry(device->GetEntry()) || !OwnedByPlayer(device))
+    if (!device || !IsDeviceEntry(device->GetEntry()) || !OwnedByPlayer(device) || !caster->IsHostileTo(device))
+        return false;
+
+    if (Vehicle* vehicle = device->GetVehicleKit(); vehicle && vehicle->IsVehicleInUse())
         return false;
 
     Map const* map = caster->FindMap();
